@@ -2474,8 +2474,8 @@ html = r"""<!DOCTYPE html>
 <meta name="x5-orientation" content="portrait" />
 <meta name="description" content="JLPT __TRACK_LABEL__ · 做题 · 随身听 · 单手记词 · 体律" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#F2ECE0" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0E1623" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#D5E0EC" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#142945" media="(prefers-color-scheme: dark)" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -2489,102 +2489,103 @@ html = r"""<!DOCTYPE html>
 <title>__TRACK_LABEL__</title>
 <style>
   :root {
-    /* Kawase Hasui Shin-Hanga Pigments (川瀬巴水 新版画): 雪晴奉書和紙 · 藍墨 · 広重藍 · 青磁苔 · 行灯琥珀 · 朱印 */
-    --washi: #F2ECE0;
-    --sheet: #F9F5EC;
-    --sheet-top: #FDFBF5;
-    --sumi: #17202B;
-    --ink-2: #3D4A58;
-    --ink-3: #747E88;
-    --hairline: rgba(23, 36, 54, 0.10);
-    --hairline-strong: rgba(23, 36, 54, 0.20);
-    --track: #DDD6C8;
-    --moss: #285C52;
-    --moss-solid: #266A5D;
-    --moss-soft: rgba(40, 92, 82, 0.095);
-    --moss-border: rgba(40, 92, 82, 0.30);
-    --ochre: #B9732F;
-    --ochre-soft: rgba(185, 115, 47, 0.11);
-    --bengara: #B54336;
-    --bengara-soft: rgba(181, 67, 54, 0.10);
-    --tap-bg: #E6DFD0;
-    --hover-bg: #FCF9F2;
-    --soft-bg: rgba(27, 44, 66, 0.048);
+    /* Kawase Hasui Shin-Hanga (川瀬巴水 新版画): 雪晴浅葱空 · 越前奉書雪紙 · 藍墨 · 青磁苔 · 行灯琥珀 · 巴水朱印 */
+    --washi: #F5F1E8;
+    --sheet: #FBF8F2;
+    --sheet-top: #FEFDF9;
+    --sumi: #152130;
+    --ink-2: #3A495B;
+    --ink-3: #717F8F;
+    --hairline: rgba(21, 36, 56, 0.10);
+    --hairline-strong: rgba(21, 36, 56, 0.20);
+    --track: #D8D3C8;
+    --moss: #265D53;
+    --moss-solid: #24685C;
+    --moss-soft: rgba(38, 93, 83, 0.095);
+    --moss-border: rgba(38, 93, 83, 0.30);
+    --ochre: #BA742E;
+    --ochre-soft: rgba(186, 116, 46, 0.11);
+    --bengara: #B8382C;
+    --bengara-soft: rgba(184, 56, 44, 0.10);
+    --seal: #B8382C;
+    --tap-bg: #E7E2D6;
+    --hover-bg: #FCF9F4;
+    --soft-bg: rgba(24, 42, 66, 0.048);
     /* Hasui Prussian-Indigo Woodblock Stamp Primary Surface (藍染木版) */
-    --cta-bg: #1B2C42;
-    --cta-top: #233854;
-    --cta-fg: #F6F2E9;
-    --cta-border: rgba(23, 36, 54, 0.18);
-    --cta-rim: rgba(255, 250, 240, 0.16);
-    --cta-shadow: 0 3px 12px rgba(20, 34, 54, 0.18);
-    --cta-hover: #253C59;
-    /* Bokashi Atmospheric Sky-to-Lantern Ink Wash & Tactile Washi Fiber (ぼかし · 空摺り · 越前奉書) */
+    --cta-bg: #1B2D44;
+    --cta-top: #233A57;
+    --cta-fg: #F7F3EA;
+    --cta-border: rgba(21, 36, 56, 0.18);
+    --cta-rim: rgba(255, 251, 242, 0.17);
+    --cta-shadow: 0 3px 12px rgba(18, 32, 52, 0.18);
+    --cta-hover: #253E5C;
+    /* True Two-Thirds Hasui Yukibare Sky-to-Snow Bokashi (雪晴ぼかし: matches theme-color #D5E0EC 0% -> zero status-bar seam!) */
     --bokashi:
-      radial-gradient(118% 44% at 50% -6%, rgba(56, 94, 138, 0.115) 0%, rgba(74, 108, 146, 0.045) 48%, transparent 82%),
-      radial-gradient(64% 34% at 88% 96%, rgba(196, 134, 62, 0.09) 0%, transparent 72%),
-      linear-gradient(180deg, #EBE6DA 0%, #F2ECE0 30%, #EFE8D9 100%);
-    --card-rim: rgba(255, 253, 248, 0.72);
-    --sheet-shadow: 0 12px 34px rgba(17, 29, 46, 0.12), inset 0 1px 0 rgba(255, 253, 248, 0.75);
-    --print-shadow: 0 10px 26px rgba(16, 28, 44, 0.15), inset 0 0 0 1px rgba(255, 251, 242, 0.22);
-    --grain-op: 0.052;
+      radial-gradient(66% 36% at 88% 96%, rgba(206, 138, 56, 0.088) 0%, transparent 72%),
+      linear-gradient(180deg, #D5E0EC 0%, #E4EBF1 14%, #F1EFE9 30%, #F5F1E8 56%, #F1EBE0 100%);
+    --card-rim: rgba(255, 254, 250, 0.78);
+    --sheet-shadow: 0 12px 34px rgba(15, 28, 46, 0.13), inset 0 1px 0 rgba(255, 254, 250, 0.80);
+    --print-shadow: 0 9px 24px rgba(16, 28, 44, 0.14), 0 1px 3px rgba(16, 28, 44, 0.08);
+    --grain-op: 0.068;
     --grain-blend: multiply;
     /* Unified Pan-CJK Kyoto Zen Retreat Typography (一砚墨 · Noto Sans JP + SC 300/400/500) */
     --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
     --sans-jp: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
     /* Living Kyoto Blackboard (Hasui Stone-Paper Day / Deep Indigo Slate Night) */
-    --kb-surface: #EAE4D7;
-    --kb-border: rgba(23, 36, 54, 0.09);
-    --kb-divider: rgba(23, 36, 54, 0.10);
-    --kb-ink: #17202B;
-    --kb-ink-2: #3D4A58;
-    --kb-ink-3: #747E88;
-    --kb-red: #B54336;
-    --kb-moss: #285C52;
-    --kb-ochre: #A96828;
+    --kb-surface: #ECE7DC;
+    --kb-border: rgba(21, 36, 56, 0.10);
+    --kb-divider: rgba(21, 36, 56, 0.10);
+    --kb-ink: #152130;
+    --kb-ink-2: #3A495B;
+    --kb-ink-3: #717F8F;
+    --kb-red: #B8382C;
+    --kb-moss: #265D53;
+    --kb-ochre: #AA6726;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      /* Kawase Hasui Twilight Night (巴水暮藍 · ベロリン藍 · 雪白奉書 · 行灯暖光) */
-      --washi: #0F1722;
-      --sheet: #162130;
-      --sheet-top: #1B283A;
-      --sumi: #F0EBE1;
-      --ink-2: #B7C1CE;
-      --ink-3: #7C8B9E;
-      --hairline: rgba(188, 208, 232, 0.11);
-      --hairline-strong: rgba(188, 208, 232, 0.22);
-      --track: #223044;
+      /* Kawase Hasui Twilight Night (巴水暮藍 · ベロリン藍 · 雪白奉書 · 行灯暖光 · 朱印) */
+      --washi: #0B121D;
+      --sheet: #131F2F;
+      --sheet-top: #18273B;
+      --sumi: #F1ECE2;
+      --ink-2: #B7C2D0;
+      --ink-3: #7C8CA0;
+      --hairline: rgba(188, 208, 234, 0.11);
+      --hairline-strong: rgba(188, 208, 234, 0.22);
+      --track: #1F2E43;
       --moss: #68B29A;
       --moss-solid: #3C8973;
       --moss-soft: rgba(104, 178, 154, 0.14);
       --moss-border: rgba(104, 178, 154, 0.36);
-      --ochre: #E0A254;
-      --ochre-soft: rgba(224, 162, 84, 0.14);
-      --bengara: #DC7264;
-      --bengara-soft: rgba(220, 114, 100, 0.15);
-      --tap-bg: #1D2B3E;
-      --hover-bg: #1A2738;
-      --soft-bg: rgba(188, 208, 232, 0.06);
-      --cta-bg: #1C2D42;
-      --cta-top: #243954;
-      --cta-fg: #F4EFE6;
-      --cta-border: rgba(198, 218, 240, 0.24);
-      --cta-rim: rgba(212, 230, 250, 0.18);
-      --cta-shadow: 0 4px 16px rgba(3, 8, 16, 0.42);
-      --cta-hover: #28405D;
+      --ochre: #E4A452;
+      --ochre-soft: rgba(228, 164, 82, 0.14);
+      --bengara: #E26554;
+      --bengara-soft: rgba(226, 101, 84, 0.15);
+      --seal: #E26554;
+      --tap-bg: #1B293C;
+      --hover-bg: #182536;
+      --soft-bg: rgba(188, 208, 234, 0.06);
+      --cta-bg: #1B2D44;
+      --cta-top: #243B58;
+      --cta-fg: #F5F0E6;
+      --cta-border: rgba(198, 218, 242, 0.24);
+      --cta-rim: rgba(214, 232, 252, 0.18);
+      --cta-shadow: 0 4px 16px rgba(3, 8, 16, 0.44);
+      --cta-hover: #294362;
+      /* True Hasui Berorin-ai Twilight Sky (matches dark theme-color #142945 0% -> zero status-bar seam + warm Andon lantern!) */
       --bokashi:
-        radial-gradient(125% 48% at 50% -8%, rgba(44, 84, 132, 0.38) 0%, rgba(24, 48, 80, 0.18) 46%, transparent 82%),
-        radial-gradient(58% 36% at 86% 94%, rgba(224, 148, 66, 0.11) 0%, transparent 70%),
-        linear-gradient(180deg, #0D1624 0%, #0F1824 44%, #0B121C 100%);
-      --card-rim: rgba(202, 222, 246, 0.10);
-      --sheet-shadow: 0 18px 46px rgba(3, 8, 16, 0.56), inset 0 1px 0 rgba(202, 222, 246, 0.12);
-      --print-shadow: 0 14px 34px rgba(3, 8, 16, 0.52), inset 0 0 0 1px rgba(204, 224, 246, 0.15);
-      --grain-op: 0.058;
+        radial-gradient(60% 38% at 86% 94%, rgba(232, 156, 68, 0.14) 0%, transparent 70%),
+        linear-gradient(180deg, #142945 0%, #102036 18%, #0D1726 38%, #0B121D 68%, #090F19 100%);
+      --card-rim: rgba(202, 222, 246, 0.11);
+      --sheet-shadow: 0 18px 46px rgba(3, 8, 16, 0.58), inset 0 1px 0 rgba(202, 222, 246, 0.12);
+      --print-shadow: 0 14px 34px rgba(3, 8, 16, 0.52), 0 1px 3px rgba(3, 8, 16, 0.35);
+      --grain-op: 0.068;
       --grain-blend: soft-light;
-      --kb-surface: #121C29;
-      --kb-border: rgba(188, 208, 232, 0.12);
-      --kb-divider: rgba(188, 208, 232, 0.13);
+      --kb-surface: #111C2B;
+      --kb-border: rgba(188, 208, 234, 0.12);
+      --kb-divider: rgba(188, 208, 234, 0.13);
       --kb-ink: #F2EDE4;
       --kb-ink-2: #C2CBD6;
       --kb-ink-3: #8392A5;
@@ -2638,7 +2639,7 @@ html = r"""<!DOCTYPE html>
     align-items: center;
     padding: calc(14px + env(safe-area-inset-top)) 26px max(16px, env(safe-area-inset-bottom));
   }
-  /* Echizen Hosho Mulberry Paper Fiber & Baren Tactile Grain (越前奉書和紙 · 馬連手拓質感) */
+  /* Echizen Hosho Laid Mulberry Paper & Baren Woodblock Fiber (越前奉書簀目和紙 · 馬連摺り質感) */
   body::after {
     content: "";
     position: fixed;
@@ -2647,8 +2648,8 @@ html = r"""<!DOCTYPE html>
     z-index: 115;
     opacity: var(--grain-op);
     mix-blend-mode: var(--grain-blend);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23w)'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.14 0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23w)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
   }
 
   .zen-shell {
@@ -2976,10 +2977,10 @@ html = r"""<!DOCTYPE html>
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding: 16px 0 22px;
+    padding: 16px 0 34px;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 22px), transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 22px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 30px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 30px), transparent 100%);
   }
   .focal-space > * { flex-shrink: 0; }
   .focal-space::-webkit-scrollbar { display: none; }
@@ -3023,13 +3024,15 @@ html = r"""<!DOCTYPE html>
       margin-right: -10px;
       position: relative;
     }
+    /* Kawase Hasui Vermilion Rakkan Seal Indicator (巴水朱印 · sits cleanly beneath active tab, never collides above) */
     .thumb-ink-bar {
       position: absolute;
-      top: -1px;
+      top: auto;
+      bottom: 8px;
       left: 0;
-      width: 18px;
-      height: 1.8px;
-      background: var(--sumi);
+      width: 14px;
+      height: 3px;
+      background: var(--seal);
       border-radius: 2px;
       pointer-events: none;
       will-change: transform, width;
@@ -3098,10 +3101,10 @@ html = r"""<!DOCTYPE html>
     .zen-shell.has-mini-bar .vc-dock,
     .zen-shell.has-mini-bar .rv-dock,
     .zen-shell.has-mini-bar .ga-spec-wrap {
-      padding-bottom: 4px;
+      padding-bottom: 8px;
     }
     .zen-shell.has-mini-bar .ledger-scroll {
-      padding-bottom: 12px;
+      padding-bottom: 56px;
     }
     #tutor-view .stage-quiz .focal-space {
       justify-content: center;
@@ -3823,14 +3826,15 @@ html = r"""<!DOCTYPE html>
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 108px;
-    z-index: 20;
-    height: 114px;
+    bottom: 6px;
+    z-index: 25;
+    min-height: 88px;
+    max-height: 124px;
     padding: 12px 15px;
     border-radius: 12px;
-    background: var(--sheet);
+    background: linear-gradient(180deg, var(--sheet-top) 0%, var(--sheet) 100%);
     border: 1px solid var(--hairline-strong);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+    box-shadow: var(--sheet-shadow);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -3847,7 +3851,7 @@ html = r"""<!DOCTYPE html>
   #radio-inline-lex,
   #gpod-inline-lex {
     bottom: 0;
-    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.14);
+    box-shadow: var(--sheet-shadow);
   }
   @media (min-width: 860px) and (min-height: 521px) {
     #tutor-inline-lex {
@@ -4092,12 +4096,13 @@ html = r"""<!DOCTYPE html>
     position: relative;
     width: 100%;
     max-width: 100%;
-    height: clamp(98px, 14vh, 134px);
+    height: clamp(104px, 14.5vh, 140px);
     margin: 2px 0 0;
-    border-radius: 12px;
+    padding: 4px;
+    border-radius: 4px;
     overflow: hidden;
-    background: var(--sheet);
-    border: 1px solid var(--hairline);
+    background: var(--sheet-top);
+    border: 1px solid var(--hairline-strong);
     box-shadow: var(--print-shadow);
     display: flex;
     align-items: center;
@@ -4109,26 +4114,28 @@ html = r"""<!DOCTYPE html>
   .radio-art-card::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 4px;
+    border-radius: 2px;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(15, 24, 38, 0.07) 0%, transparent 26%, transparent 74%, rgba(11, 18, 28, 0.30) 100%);
+    background: linear-gradient(180deg, rgba(15, 24, 38, 0.06) 0%, transparent 26%, transparent 74%, rgba(11, 18, 28, 0.26) 100%);
   }
   @media (min-width: 860px) and (min-height: 521px) {
     .radio-center { padding-top: 14px; gap: 12px; }
     .radio-topic { font-size: 24px; line-height: 1.4; }
     .radio-ja { font-size: 20px; line-height: 1.66; }
-    .radio-art-card { height: clamp(128px, 19vh, 158px); }
+    .radio-art-card { height: clamp(132px, 19vh, 162px); }
   }
   @media (max-height: 700px) {
     .radio-center { padding-top: 6px; gap: 6px; }
     .radio-topic { font-size: 17.5px; line-height: 1.3; }
     .radio-ja { font-size: 15.5px; line-height: 1.46; }
-    .radio-art-card { height: 64px; }
+    .radio-art-card { height: 68px; }
   }
   .radio-art-card:active { opacity: 0.86; }
   .radio-art-img {
     width: 100%;
     height: 100%;
+    border-radius: 2px;
     object-fit: cover;
     object-position: center;
     transition: opacity 0.35s ease;
@@ -4364,26 +4371,27 @@ html = r"""<!DOCTYPE html>
     justify-content: flex-start;
     align-items: center;
     gap: 6px;
+    padding-right: 28px;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--hairline);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    -webkit-mask-image: none;
-    mask-image: none;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 30px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 30px), transparent 100%);
   }
   .chapter-strip.fade-right {
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 30px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 30px), transparent 100%);
   }
   .chapter-strip.fade-left {
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 100%);
   }
   .chapter-strip.fade-both {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 24px), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 24px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 28px), transparent 100%);
   }
   .chapter-strip.at-end:not(.fade-left) {
     -webkit-mask-image: none;
@@ -5154,22 +5162,27 @@ html = r"""<!DOCTYPE html>
     height: 4.5px;
   }
 
-  /* Quiet frameless vignette fallback (used on silent speaking cards) */
+  /* Tipped-in Kawase Hasui museum woodblock plate framing (版画貼り込み装裱) */
   .rv-art-vignette {
-    width: 184px;
-    height: 86px;
-    border-radius: 7px;
+    width: 212px;
+    height: 98px;
+    padding: 4px;
+    border-radius: 3px;
+    background: var(--sheet-top);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: var(--print-shadow);
     overflow: hidden;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
     cursor: pointer;
     flex-shrink: 0;
-    opacity: 0.92;
-    transition: opacity 0.18s ease;
+    opacity: 0.96;
+    transition: opacity 0.18s ease, transform 0.18s ease;
   }
-  .rv-art-vignette:active { opacity: 0.72; }
+  .rv-art-vignette:active { opacity: 0.78; transform: scale(0.985); }
   .rv-art-vignette-img {
     width: 100%;
     height: 100%;
+    border-radius: 1.5px;
     object-fit: cover;
     object-position: center 45%;
     display: block;
@@ -9213,29 +9226,28 @@ html = r"""<!DOCTYPE html>
   .zb-toast {
     position: fixed;
     left: 50%;
-    bottom: calc(74px + env(safe-area-inset-bottom));
-    transform: translateX(-50%) translateY(6px);
+    top: calc(104px + env(safe-area-inset-top));
+    bottom: auto;
+    transform: translateX(-50%) translateY(-6px);
     background: var(--cta-bg);
     color: var(--cta-fg);
     border: 1px solid var(--cta-border);
+    box-shadow: var(--cta-shadow);
     font-size: 12.5px;
     padding: 7px 16px;
     border-radius: 999px;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 60;
+    z-index: 90;
     white-space: nowrap;
   }
-  .zen-shell.has-mini-bar .zb-toast {
-    bottom: calc(146px + env(safe-area-inset-bottom));
-  }
+  .zen-shell.has-mini-bar .zb-toast,
   .zb-toast.in-radio {
-    bottom: calc(133px + env(safe-area-inset-bottom));
-    padding: 5px 14px;
-    font-size: 12px;
+    top: calc(104px + env(safe-area-inset-top));
+    bottom: auto;
   }
-  .zb-toast.show { opacity: 0.94; transform: translateX(-50%) translateY(0); }
+  .zb-toast.show { opacity: 0.96; transform: translateX(-50%) translateY(0); }
   @media (max-height: 700px) {
     .zb-ma { min-height: 8px; max-height: 30px; }
     .zb-ma-tail { min-height: 4px; }
@@ -10266,7 +10278,7 @@ html = r"""<!DOCTYPE html>
         </div>
       </div>
       <div class="rmb-actions">
-        <button type="button" class="rmb-play-btn" id="rmb-play-btn" onclick="onMiniBarPlayToggle(event)" aria-label="播放"></button>
+        <button type="button" class="rmb-play-btn" id="rmb-play-btn" onclick="onMiniBarPlayToggle(event)" aria-label="播放"><svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z"/></svg></button>
       </div>
     </div>
   </aside>
@@ -19810,7 +19822,7 @@ function positionMainThumbBar(immediate) {
         const b = document.getElementById("btab-" + k);
         if (b) {
           const bw = b.offsetWidth || 50;
-          const w = Math.max(18, bw - 24);
+          const w = 14;
           map[k] = { w, left: (b.offsetLeft || 0) + (bw - w) / 2 };
         }
       });
@@ -19836,6 +19848,8 @@ function switchMode(m, autoPlayRadio) {
   if (m === activeMode && m === lastThumbPointerMode && (performance.now() - lastThumbPointerSwitchAt) < 420) {
     return;
   }
+  const _zt = document.getElementById("zb-toast");
+  if (_zt && m !== activeMode) _zt.classList.remove("show");
   if (m === "radio" && activeMode === "radio" && radioReviewOpen) {
     closeRadioReview();
     return;
@@ -32592,18 +32606,15 @@ if (Array.isArray(vm.runInNewContext('SLEEP_LIST', sb)) && vm.runInNewContext('S
   sb.switchRadioChannel('daily');
 }
 
-// Self-test 43 (v101): Kawase Hasui Shin-Hanga Tactile Materiality Gate (Yukibare Washi + Berorin-ai Indigo + Bokashi + SVG Fiber Grain + Karazuri Bevel)
-if (!html.includes('--washi: #F2ECE0') || !html.includes('--washi: #0F1722') || !html.includes('--cta-bg: #1B2C42')) {
-  throw new Error('Self-test 43 failed: Kawase Hasui Yukibare light (#F2ECE0) or Berorin-ai twilight dark (#0F1722) palette missing');
+// Self-test 43 (v102): Kawase Hasui Shin-Hanga Tactility & Zero-Overlap Papercut Gate
+if (!html.includes('--washi: #F5F1E8') || !html.includes('--washi: #0B121D') || !html.includes('--seal: #B8382C') || !html.includes('--seal: #E26554')) {
+  throw new Error('Self-test 43 failed: Kawase Hasui Yukibare (#F5F1E8), Berorin-ai (#0B121D), or vermilion rakkan seal tokens missing');
 }
-if (!html.includes('--bokashi:') || !html.includes('background-image: var(--bokashi);')) {
-  throw new Error('Self-test 43 failed: Hasui atmospheric bokashi gradient missing on body');
+if (!html.includes('content="#D5E0EC"') || !html.includes('#D5E0EC 0%') || !html.includes('content="#142945"') || !html.includes('#142945 0%')) {
+  throw new Error('Self-test 43 failed: status-bar theme-color must match exact 0% top stop of Hasui sky bokashi to prevent horizontal seam');
 }
 if (!html.includes('body::after') || !html.includes('feTurbulence') || !html.includes('z-index: 115')) {
-  throw new Error('Self-test 43 failed: Echizen hosho SVG paper-fiber texture overlay missing or wrong z-index');
-}
-if (!html.includes('--cta-rim:') || !html.includes('--card-rim:') || !html.includes('--print-shadow:')) {
-  throw new Error('Self-test 43 failed: woodblock karazuri bevel / print mounting tokens missing');
+  throw new Error('Self-test 43 failed: Echizen hosho laid-paper SVG texture overlay missing or wrong z-index');
 }
 if (html.includes('rgba(28, 27, 24, 0.34)') || html.includes('rgba(10, 9, 8, 0.68)')) {
   throw new Error('Self-test 43 failed: legacy warm-gray modal scrim regressed');
@@ -32611,11 +32622,17 @@ if (html.includes('rgba(28, 27, 24, 0.34)') || html.includes('rgba(10, 9, 8, 0.6
 if (/\.thumb-nav\s*\{[^}]*background:\s*var\(--washi\)/.test(html)) {
   throw new Error('Self-test 43 failed: opaque .thumb-nav cuts across Hasui bokashi gradient');
 }
+if (/\.inline-lex\s*\{[^}]*bottom:\s*108px/.test(html)) {
+  throw new Error('Self-test 43 failed: .inline-lex regressed to mid-screen bottom:108px covering option explanations');
+}
+if (/\.thumb-ink-bar\s*\{[^}]*top:\s*-1px/.test(html)) {
+  throw new Error('Self-test 43 failed: .thumb-ink-bar regressed to top:-1px colliding with controls above nav');
+}
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v101"
+SW_CACHE_NAME = "n3-studio-tutor-v102"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()
