@@ -2283,7 +2283,90 @@ def test_v99_kyoto_bedtime_story_sanctuary_guard() -> None:
                 assert "—" not in str(ep.get(field) or ""), f"Em-dash forbidden in sleep story {field}: {ep.get(field)}"
             for sc in (ep.get("timeline") or []):
                 assert "—" not in str(sc.get("hint_zh") or ""), f"Em-dash forbidden in sleep hint_zh: {sc.get('hint_zh')}"
-    print("[PASS 33/33] v100 Kyoto Gentle Japanese Bedtime Story Sanctuary (lazy DSP, sw.js streaming, 7-ch mutex, zero check-in, & archive integrity) verified!")
+    print("[PASS 33/34] v100 Kyoto Gentle Japanese Bedtime Story Sanctuary (lazy DSP, sw.js streaming, 7-ch mutex, zero check-in, & archive integrity) verified!")
+
+
+def test_v101_verbatim_podcast_review_and_true_landscape_guard() -> None:
+    """Gate 34 (v101): Guard Original Podcast Sentence Iron Law across all 12 pre-exam volumes + today's live meta, and True Landscape Video Theater (.jpv-fs-viewport + manifest orientation:any)."""
+    import importlib
+    import radio_review_builder as rrb
+
+    # 1. Original Podcast Sentence Iron Law across ALL 12 upcoming volumes (zero quiz-bank fallbacks, zero formula leaks)
+    banned_examples = {
+        "秘密を話すわけがない。",
+        "聞いてみたところ届いていた。",
+        "知識が増えるうちに大切な感覚を忘れやすい。",
+    }
+    checked_cards = 0
+    for v in (26, 27, 28, 29, 12, 24, 13, 14, 25, 15, 16, 17):
+        mod = importlib.import_module(f"radio_salon_uchi_vol{v}")
+        sts = getattr(mod, f"SALON_STORIES_UCHI_VOL{v}")
+        blocks = [
+            {
+                "chapter": i,
+                "id": s["id"],
+                "short_tab": s["short_tab"],
+                "title": s["title"],
+                "point_ids": s["point_ids"],
+                "ja_focus": s["ja_focus"],
+                "raw_turns": s["turns"],
+            }
+            for i, s in enumerate(sts)
+        ]
+        segs = [
+            {
+                "chapter": i,
+                "start": i * 300,
+                "end": (i + 1) * 300,
+                "short_tab": s["short_tab"],
+                "title": s["title"],
+                "ja_focus": s["ja_focus"],
+                "point_ids": s["point_ids"],
+            }
+            for i, s in enumerate(sts)
+        ]
+        items = rrb.build_episode_review_items(blocks, segs, {}, max_total=18)
+        assert len(items) == 6, f"Vol.{v} expected 6 grammar review cards, got {len(items)}"
+        for it in items:
+            checked_cards += 1
+            ex = str(it.get("ja_example") or "").strip()
+            assert ex and "＋" not in ex and "+" not in ex, f"Vol.{v} {it['id']} formula leak: {ex!r}"
+            assert ex not in banned_examples, f"Vol.{v} {it['id']} regressed to substituted sentence: {ex!r}"
+            s = sts[int(it["chapter_idx"])]
+            pool = str(s.get("ja_focus") or "") + " " + " ".join(str(t[1]) for t in s["turns"])
+            ex_head = ex.rstrip("。！？")[:6]
+            assert ex_head in pool, f"Vol.{v} ch{it['chapter_idx']} {it['id']} fell back to non-podcast sentence: {ex!r}"
+            if v == 26 and it["id"] == "RVR-N3-G39":
+                assert ex == "知識が増えるうちに、大切な直感を忘れてしまう。", f"Vol.26 〜うちに mismatch: {ex!r}"
+            if v == 29 and it["id"] == "RVR-N3-G30":
+                assert ex == "忘れかけの歴史が街角に息づいている。", f"Vol.29 〜かけだ mismatch: {ex!r}"
+
+    # 2. Today's live daily_radio_meta.json (2026-11-28) must carry verbatim podcast sentences
+    rm_path = BASE_DIR / "audio" / "daily_radio_meta.json"
+    if rm_path.exists():
+        rm = json.loads(rm_path.read_text(encoding="utf-8"))
+        if str(rm.get("date") or "") == "2026-11-28":
+            by_id = {it.get("id"): it.get("ja_example") for it in (rm.get("review_items") or [])}
+            assert by_id.get("RVR-N3-G39") == "知識が増えるうちに、大切な直感を忘れてしまう。", f"Live RVR-N3-G39 mismatch: {by_id.get('RVR-N3-G39')!r}"
+            assert by_id.get("RVR-N3-G38") == "激しい情熱を持つ彼が、山寺で静かに暮らせるわけがない。", f"Live RVR-N3-G38 mismatch: {by_id.get('RVR-N3-G38')!r}"
+            assert by_id.get("RVR-N3-G49") == "社員に制服を提案したところ、会場から大ブーイングが起きた。", f"Live RVR-N3-G49 mismatch: {by_id.get('RVR-N3-G49')!r}"
+
+    # 3. True Landscape Video Theater + manifest orientation unlock invariants
+    mf_app = json.loads((BASE_DIR / "manifest.json").read_text(encoding="utf-8"))
+    assert mf_app.get("orientation") == "any", f"manifest.json must allow orientation='any' for landscape video, got {mf_app.get('orientation')!r}"
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    assert 'name="screen-orientation" content="portrait"' not in bh_txt, "Hard portrait <meta> blocks landscape video!"
+    for sym in (
+        "function enterNativeLandscapeFullscreen(",
+        "function startJpVideoRaf(",
+        "function onJpVideoFsStageTap(",
+        "jpv-fs-viewport",
+        ".jpv-fs-overlay.is-rot90 > .jpv-fs-viewport",
+        "jpv-frame-fs",
+    ):
+        assert sym in bh_txt, f"build_html.py missing v101 true-landscape video symbol: {sym}"
+    assert 'onclick="scrubJpVideoRail(' not in bh_txt, "Duplicate onclick=scrubJpVideoRail on scrub rail regressed!"
+    print(f"[PASS 34/34] v101 Original Podcast Sentence Iron Law ({checked_cards}/72 verbatim cards across 12 volumes) & True Landscape Video Theater verified!")
 
 
 def main() -> int:
@@ -2320,7 +2403,8 @@ def main() -> int:
     test_v48_additive_daily_jp_news_45m_guard()
     test_v98_historical_footage_and_zen_cinema_guard()
     test_v99_kyoto_bedtime_story_sanctuary_guard()
-    print("[ALL PASS] tests_ci_guard.py 33/33 gates green!")
+    test_v101_verbatim_podcast_review_and_true_landscape_guard()
+    print("[ALL PASS] tests_ci_guard.py 34/34 gates green!")
     return 0
 
 

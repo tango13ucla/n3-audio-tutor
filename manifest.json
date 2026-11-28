@@ -10,7 +10,7 @@
   "launch_handler": {
     "client_mode": ["focus-existing", "auto"]
   },
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#F5F1E8",
   "theme_color": "#D5E0EC",
   "icons": [

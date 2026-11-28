@@ -108,26 +108,68 @@ _GRAMMAR_KANJI_TO_KANA = [
 ]
 
 
+_SPECIAL_GRAMMAR_STEMS: dict[str, list[str]] = {
+    "謙譲語特殊動詞组": ["伺う", "伺い", "うかがい", "拝見", "はいけん", "申す", "もうす", "参る", "まいる"],
+    "尊敬語特殊動詞组": ["いらっしゃる", "召し上がる", "おっしゃる", "ご覧", "ごらん", "なさる"],
+    "授受敬语升级": ["くださる", "ください", "いただく", "いただき", "差し上げる", "さしあげる"],
+    "〜ていく／〜てくる": ["ていく", "てくる", "ていった", "てきた", "でいく", "でくる", "でいった", "できた"],
+    "〜てばかりいる": ["てばかり", "ばかりして", "ばかりいる", "ばかりいた"],
+    "〜てしまう": ["てしまう", "てしまった", "でしまう", "でしまった"],
+    "〜かけだ": ["かけの", "かけだ", "かけた"],
+    "〜がちだ": ["がちだ", "がちの", "がちな", "がちで"],
+    "〜気味": ["気味", "ぎみ"],
+    "〜だらけ": ["だらけ"],
+    "〜きり": ["きり"],
+    "〜たあとで": ["たあとで", "だあとで", "あとで"],
+    "〜たとたん": ["たとたん", "だとたん", "とたん"],
+    "〜たところ": ["たところ", "だところ", "ところ"],
+    "〜た結果": ["た結果", "だ結果", "たけっか", "だけっか", "結果", "けっか"],
+    "〜ば〜ほど": ["ば", "ほど"],
+}
+
+
 def _strip_point_stem(point_name: str) -> list[str]:
     """Extract searchable Japanese stems (both Kanji and hiragana TTS forms) from a grammar/vocab label."""
     raw = str(point_name or "").strip()
+    if raw in _SPECIAL_GRAMMAR_STEMS:
+        return list(_SPECIAL_GRAMMAR_STEMS[raw])
     raw = re.sub(r"[（(][^）)]*[）)]", "", raw).strip()
+    if raw in _SPECIAL_GRAMMAR_STEMS:
+        return list(_SPECIAL_GRAMMAR_STEMS[raw])
     parts = re.split(r"[/／・]", raw)
     stems: list[str] = []
     for p in parts:
-        p = p.strip().replace("〜", "").replace("~", "").replace("～", "").strip()
-        if len(p) >= 2:
-            stems.append(p)
-            p_kana = p
-            for kj, kn in _GRAMMAR_KANJI_TO_KANA:
-                if kj in p_kana:
-                    p_kana = p_kana.replace(kj, kn)
-            if p_kana != p and len(p_kana) >= 2:
-                stems.append(p_kana)
-            # Also add kana-only tail if mixed with leading particle/kanji
-            m_tail = re.search(r"[ぁ-んァ-ヶー]{3,}$", p_kana)
-            if m_tail and m_tail.group(0) != p_kana:
-                stems.append(m_tail.group(0))
+        p = p.strip()
+        # Handle split correlative patterns like `せっかく〜のに`, `少しも〜ない`, `必ずしも〜ない`, `〜いくら〜ても`, `〜めったに〜ない`
+        pieces = [x.strip() for x in re.split(r"[〜~～]+", p) if x.strip()]
+        cands: list[str] = []
+        if len(pieces) >= 2:
+            # Prefer specific anchor tokens (e.g. `せっかく`, `少しも`, `必ずしも`, `めったに`, `いくら`, `たとえ`, `決して`, `ほど`)
+            for pc in pieces:
+                if len(pc) >= 2 and pc not in ("ない", "ても", "でも", "のに"):
+                    cands.append(pc)
+            if not cands:
+                cands.extend(pc for pc in pieces if len(pc) >= 2)
+        elif len(pieces) == 1:
+            cands.append(pieces[0])
+        for cand in cands:
+            if len(cand) >= 2:
+                stems.append(cand)
+                p_kana = cand
+                for kj, kn in _GRAMMAR_KANJI_TO_KANA:
+                    if kj in p_kana:
+                        p_kana = p_kana.replace(kj, kn)
+                if p_kana != cand and len(p_kana) >= 2:
+                    stems.append(p_kana)
+                m_tail = re.search(r"[ぁ-んァ-ヶー]{3,}$", p_kana)
+                if m_tail and m_tail.group(0) != p_kana:
+                    stems.append(m_tail.group(0))
+                # Support past/polite conjugations for い/だ/る endings (e.g. しかない -> しかな, かけだ -> かけ, がちだ -> がち)
+                for base_s in (cand, p_kana):
+                    if len(base_s) >= 4 and base_s.endswith(("ない", "たい", "しい", "すい", "くい")):
+                        stems.append(base_s[:-1])
+                    elif len(base_s) >= 3 and base_s.endswith("だ"):
+                        stems.append(base_s[:-1])
     return list(dict.fromkeys(stems))
 
 
@@ -321,16 +363,28 @@ def _extract_snippet(readable_txt: str, anchor: str = "", max_chars: int = 86) -
     return txt[:max_chars] + "…"
 
 
-def _extract_ja_demo_from_turn(txt: str) -> str:
-    """Extract an inline Japanese demo sentence after `：` / `叫` inside a teaching turn if present."""
+def _extract_ja_demo_from_turn(txt: str, stems: list[str] | None = None) -> str:
+    """Extract the exact inline Japanese demo sentence spoken after `：` / `比如` inside a teaching turn."""
     clean = SWAP_TOKEN_RE.sub(lambda m: m.group(2), str(txt or ""))
-    # Look for a long kana sentence after colon `：`
-    m = re.search(r"：\s*([ぁ-んァ-ヶー、，。！？\s]{8,70})", clean)
-    if m:
-        cand = re.sub(r"\s+", "", m.group(1)).strip("，、。！？ ")
-        if len(cand) >= 8:
-            return cand + "。"
-    return ""
+    _zh_meta_re = re.compile(r"(?:或者|比如|就是|注意|记住|前面|后面|书面|口语|动词|名词|形容词|意思|表达|专门|区别|反义|表示)")
+    # Collect all inline Japanese utterances after `：` or `比如 `
+    cands: list[str] = []
+    for m in re.finditer(r"(?:：|比如\s*)([ぁ-んァ-ヶー・一-龥、，。！？\s]{6,85})", clean):
+        raw_seg = m.group(1)
+        # Stop at first Chinese explanation clause
+        raw_seg = re.split(r"(?:。|、或者|，或者|，记住|，注意)", raw_seg)[0]
+        if _zh_meta_re.search(raw_seg):
+            continue
+        cand = re.sub(r"\s+", "", raw_seg).strip("，、。！？ ")
+        if len(cand) >= 6 and len(re.findall(r"[ぁ-んァ-ヶー]", cand)) >= 5:
+            cands.append(cand + "。")
+    if not cands:
+        return ""
+    if stems:
+        for c in cands:
+            if any(st in c for st in stems):
+                return c
+    return cands[0]
 
 
 def _resolve_word_audio(word: str, manifest: dict[str, Any]) -> str:
@@ -378,22 +432,34 @@ def _short_zh(s: str, max_chars: int = 16) -> str:
     return txt
 
 
-def _short_ja_example(s: str, stems: list[str], fallback_short: str = "", max_chars: int = 24) -> str:
+def _short_ja_example(
+    s: str,
+    stems: list[str],
+    fallback_short: str = "",
+    max_chars: int = 48,
+    from_podcast: bool = False,
+) -> str:
+    """
+    Preserve the exact complete Japanese sentence heard in today's podcast (Original Sentence Iron Law).
+    NEVER substitute an unrelated quiz-bank `fallback_short` when `from_podcast=True` or a real
+    sentence already exists, and NEVER chop a valid sentence at a comma into an incomplete fragment!
+    """
     txt = _clean_text(s)
     fb = _clean_text(fallback_short)
-    if txt and len(txt) <= max_chars and (not fb or re.search(r"[\u4e00-\u9faf]", txt)):
-        return txt
-    loose_stems = list(dict.fromkeys(stems + [st[:-1] for st in stems if len(st) >= 4]))
-    parts = [p.strip("、，。 ") for p in re.split(r"[、，。]", txt) if p.strip("、，。 ")]
-    for p in parts:
-        if (
-            any(st in p for st in loose_stems)
-            and 5 <= len(p) <= max_chars
-            and (not fb or re.search(r"[\u4e00-\u9faf]", p))
-            and not re.search(r"(とともに|によって|かわりに|うえで|最中に|のに|ので|から|が)$", p)
-        ):
-            return p + "。"
-    if fb and len(fb) <= max_chars:
+    if txt:
+        # If multiple sentences were concatenated, isolate ONLY the exact sentence containing our stem
+        sents = [seg.strip() for seg in re.split(r"(?<=[。！？])", txt) if seg.strip()]
+        if len(sents) > 1 and stems:
+            loose_stems = list(dict.fromkeys(stems + [st[:-1] for st in stems if len(st) >= 4]))
+            for seg in sents:
+                if any(st in seg for st in loose_stems):
+                    txt = seg
+                    break
+        if from_podcast:
+            return txt
+        if len(txt) <= max_chars and (not fb or re.search(r"[\u4e00-\u9faf]", txt)):
+            return txt
+    if not txt and fb and not re.search(r"[＋+]", fb):
         return fb
     return txt
 
@@ -549,15 +615,45 @@ def build_episode_review_items(
             spk_code, t_raw = turns[best_t_idx]
             readable = _readable_turn(str(t_raw), ive.VOCAB_BY_KANA)
             ctx_line = _extract_snippet(readable, matched_stem, max_chars=92)
-            ja_ex = _extract_ja_demo_from_turn(str(t_raw)) or ja_fallback
-            # Prefer crisp sentence from chapter's `ja_focus` if it contains our stem (exact Japanese orthography!)
-            chap_ja = str(blk.get("ja_focus") or "")
-            if chap_ja:
-                for js in re.split(r"(?<=[。！？])", chap_ja):
-                    js = js.strip()
-                    if js and any(s in js for s in stems):
-                        ja_ex = js
-                        break
+            turn_demo = _extract_ja_demo_from_turn(str(t_raw), stems=stems)
+            # Original Podcast Sentence Iron Law (2026-11-28 Yangfan feedback):
+            # Review cards MUST display the EXACT sentence heard in today's podcast, NEVER an unrelated quiz-bank sentence!
+            explicit_map = blk.get("point_examples") or {}
+            ja_ex = str(explicit_map.get(pid) or "").strip()
+            from_pod = bool(ja_ex)
+            if not ja_ex:
+                chap_ja = str(blk.get("ja_focus") or "")
+                jf_match = ""
+                if chap_ja:
+                    for js in re.split(r"(?<=[。！？])", chap_ja):
+                        js = js.strip()
+                        if js and any(s in js for s in stems):
+                            jf_match = js
+                            break
+                # Only prefer `ja_focus` sentence if it is crisp/self-contained (not a 3-point mashup)
+                # AND agrees with the spoken turn's ending if `turn_demo` was extracted.
+                if jf_match and len(jf_match) <= 48:
+                    # Check tail harmony if both exist (e.g. catch 忘れやすい vs 忘れてしまう drift!)
+                    if turn_demo:
+                        td_tail = re.sub(r"[、，。！？\s]", "", turn_demo)[-4:]
+                        jf_tail = re.sub(r"[、，。！？\s]", "", jf_match)[-4:]
+                        # If jf ends in kana matching spoken turn (or shares >=2 of last 4 chars), use kanji+kana jf_match;
+                        # otherwise prefer the exact spoken turn sentence!
+                        if td_tail[-2:] == jf_tail[-2:] or sum(1 for ch in td_tail if ch in jf_tail) >= 2:
+                            ja_ex = jf_match
+                        else:
+                            ja_ex = turn_demo
+                    else:
+                        ja_ex = jf_match
+                    from_pod = True
+                elif turn_demo:
+                    ja_ex = turn_demo
+                    from_pod = True
+                elif jf_match:
+                    ja_ex = jf_match
+                    from_pod = True
+                else:
+                    ja_ex = ja_fallback
 
             # Clip window: cover the teaching turn (and if the prior turn was a short question leading into it, include 2s lead-in)
             t0, t1 = turn_timings.get((ch_idx, best_t_idx), (seg_start + 30.0, min(seg_end, seg_start + 46.0)))
@@ -581,6 +677,8 @@ def build_episode_review_items(
                 prio += 35.0
             if best_t_score >= 30:
                 prio += 20.0
+            if not from_pod:
+                prio -= 120.0
             # Small bonus for first point per chapter so all chapters get represented
             prio -= p_order * 3.0
 
@@ -608,7 +706,7 @@ def build_episode_review_items(
                     "speaker": SPK_NAMES.get(spk_code, "文道"),
                     "context_line": ctx_line,
                     "full_context": readable,
-                    "ja_example": _short_ja_example(ja_ex, stems, fallback_short=short_ex_fallback, max_chars=24),
+                    "ja_example": _short_ja_example(ja_ex, stems, fallback_short=short_ex_fallback, max_chars=48, from_podcast=from_pod),
                     "nuance": nuance,
                     "twin": twin,
                     "mnemonic": _clean_text(mn),

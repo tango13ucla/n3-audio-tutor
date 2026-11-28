@@ -2470,8 +2470,6 @@ html = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="screen-orientation" content="portrait" />
-<meta name="x5-orientation" content="portrait" />
 <meta name="description" content="JLPT __TRACK_LABEL__ · 做题 · 随身听 · 单手记词 · 体律" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#D5E0EC" media="(prefers-color-scheme: light)" />
@@ -5312,6 +5310,7 @@ html = r"""<!DOCTYPE html>
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   .jpv-video {
     width: 100%;
@@ -5322,59 +5321,127 @@ html = r"""<!DOCTYPE html>
   }
   .jpv-frame.is-paused .rv-cinema-pause-badge {
     opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
   }
+  .jpv-frame .rv-cinema-pause-badge {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  .jpv-buf-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(242, 238, 230, 0.22);
+    border-top-color: rgba(242, 238, 230, 0.92);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.16s ease;
+  }
+  .jpv-frame.is-buffering .jpv-buf-ring,
+  .jpv-fs-overlay.is-buffering .jpv-buf-ring {
+    opacity: 1;
+    animation: jpvSpin 0.8s linear infinite;
+  }
+  .jpv-frame.is-buffering .rv-cinema-pause-badge { opacity: 0; }
+  @keyframes jpvSpin { to { transform: rotate(360deg); } }
+  .jpv-frame-fs {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(242, 238, 230, 0.24);
+    background: rgba(13, 18, 26, 0.64);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(245, 242, 235, 0.96);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 5;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.14s ease, background 0.16s ease, opacity 0.2s ease;
+  }
+  .jpv-frame-fs::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+  }
+  .jpv-frame:not(.is-paused) .jpv-frame-fs { opacity: 0.78; }
+  .jpv-frame-fs:active { transform: scale(0.93); background: rgba(13, 18, 26, 0.88); opacity: 1; }
   .jpv-scrub-wrap {
     width: 100%;
     max-width: min(480px, calc(35dvh * 16 / 9));
-    margin: 6px auto 0;
+    margin: 2px auto 0;
     flex-shrink: 0;
   }
   .jpv-scrub-rail {
     position: relative;
     width: 100%;
-    height: 30px;
+    height: 44px;
+    padding: 0 8px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     cursor: pointer;
     touch-action: none;
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
   .jpv-scrub-track {
     position: relative;
     width: 100%;
-    height: 2.5px;
-    border-radius: 2px;
+    height: 3.5px;
+    border-radius: 999px;
     background: var(--hairline-strong);
     overflow: visible;
+    transition: height 0.14s ease;
+  }
+  .jpv-scrub-rail.is-dragging .jpv-scrub-track {
+    height: 5.5px;
   }
   .jpv-scrub-fill {
     position: relative;
     height: 100%;
     width: 0%;
-    border-radius: 2px;
+    border-radius: 999px;
     background: var(--moss);
-    transition: width 0.12s linear;
-  }
-  .jpv-scrub-rail.is-dragging .jpv-scrub-fill {
-    transition: none;
+    will-change: width;
   }
   .jpv-scrub-knob {
     position: absolute;
-    right: -5px;
+    right: -6px;
     top: 50%;
-    transform: translateY(-50%);
-    width: 10px;
-    height: 10px;
+    transform: translateY(-50%) scale(1);
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     background: var(--moss);
-    box-shadow: 0 0 0 3px var(--moss-soft);
+    box-shadow: 0 0 0 3.5px var(--moss-soft);
     pointer-events: none;
+    transition: transform 0.12s ease;
+  }
+  .jpv-scrub-rail.is-dragging .jpv-scrub-knob {
+    transform: translateY(-50%) scale(1.32);
   }
   .jpv-scrub-tick {
     position: absolute;
     top: -1.5px;
     width: 1.5px;
-    height: 5.5px;
+    height: 6.5px;
     border-radius: 1px;
     background: var(--ink-3);
     opacity: 0.35;
@@ -5384,7 +5451,8 @@ html = r"""<!DOCTYPE html>
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: -3px;
+    margin-top: -9px;
+    padding: 0 8px;
     font-size: 11.5px;
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
@@ -5393,8 +5461,8 @@ html = r"""<!DOCTYPE html>
   .jpv-sub-stage {
     width: 100%;
     max-width: 500px;
-    min-height: 78px;
-    margin: 14px auto 0;
+    min-height: 76px;
+    margin: 12px auto 0;
     padding: 0 6px;
     text-align: center;
     flex-shrink: 0;
@@ -5428,7 +5496,7 @@ html = r"""<!DOCTYPE html>
     font-size: 13.5px;
     color: var(--ink-3);
     line-height: 1.48;
-    text-wrap: pretty;
+    text-wrap: balance;
     min-height: 20px;
   }
   .jpv-sub-stage.ja-only .jpv-sub-zh {
@@ -5438,7 +5506,7 @@ html = r"""<!DOCTYPE html>
     width: 100%;
     max-width: 560px;
     margin: 0 auto 10px;
-    padding-top: 8px;
+    padding-top: 6px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -5448,10 +5516,10 @@ html = r"""<!DOCTYPE html>
   .jpv-back-link {
     background: none;
     border: none;
-    padding: 8px 4px 8px 0;
-    min-height: 38px;
+    padding: 8px 10px 8px 0;
+    min-height: 44px;
     font-family: var(--sans);
-    font-size: 13.5px;
+    font-size: 14px;
     color: var(--ink-3);
     letter-spacing: 0.03em;
     display: inline-flex;
@@ -5459,20 +5527,21 @@ html = r"""<!DOCTYPE html>
     gap: 4px;
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     transition: color 0.16s ease, opacity 0.16s ease;
   }
   .jpv-back-link:active { color: var(--sumi); opacity: 0.7; }
   .jpv-thumb-right {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     flex-shrink: 0;
   }
   .jpv-lite-btn {
     background: none;
     border: none;
-    padding: 8px 2px;
-    min-height: 38px;
+    padding: 8px 6px;
+    min-height: 44px;
     font-family: var(--sans);
     font-size: 13.5px;
     color: var(--ink-2);
@@ -5482,6 +5551,7 @@ html = r"""<!DOCTYPE html>
     gap: 6px;
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     white-space: nowrap;
     transition: color 0.16s ease, opacity 0.16s ease;
   }
@@ -5495,25 +5565,31 @@ html = r"""<!DOCTYPE html>
     flex-shrink: 0;
   }
   .jpv-icon-circle {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 1px solid var(--hairline-strong);
     background: var(--sheet);
     color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     flex-shrink: 0;
-    transition: background 0.16s ease, color 0.16s ease;
+    transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
   }
-  .jpv-icon-circle:active { background: var(--tap-bg); color: var(--sumi); }
+  .jpv-icon-circle:active { background: var(--tap-bg); color: var(--sumi); transform: scale(0.93); }
   .jpv-primary-dock {
     width: 100%;
     max-width: 560px;
     margin: 0 auto;
+    padding-bottom: 10px;
     flex-shrink: 0;
   }
   .jpv-primary-cta {
@@ -5521,8 +5597,9 @@ html = r"""<!DOCTYPE html>
     height: 48px;
     border-radius: 12px;
     border: 1px solid var(--cta-border, transparent);
-    background: var(--cta-bg);
+    background: linear-gradient(180deg, var(--cta-top, var(--cta-bg)) 0%, var(--cta-bg) 100%);
     color: var(--cta-fg);
+    box-shadow: inset 0 1px 0 var(--cta-rim, rgba(255,255,255,0.1)), var(--cta-shadow, none);
     font-family: var(--sans);
     font-size: 15px;
     font-weight: 500;
@@ -5538,13 +5615,15 @@ html = r"""<!DOCTYPE html>
   @media (max-height: 700px) {
     .jpv-stage { padding: 2px 0 4px; }
     .jpv-title-ja { font-size: 14.5px; line-height: 1.36; margin-bottom: 6px; }
-    .jpv-frame, .jpv-scrub-wrap { max-width: min(100%, calc(min(26dvh, 174px) * 16 / 9)); }
-    .jpv-scrub-wrap { margin-top: 3px; }
-    .jpv-scrub-rail { height: 24px; }
-    .jpv-sub-stage { margin-top: 6px; min-height: 54px; }
-    .jpv-sub-ja { font-size: 15.5px; line-height: 1.48; min-height: 22px; }
-    .jpv-sub-zh { font-size: 12px; margin-top: 3px; line-height: 1.4; }
-    .jpv-thumb-bar { margin-bottom: 6px; padding-top: 4px; }
+    .jpv-frame, .jpv-scrub-wrap { max-width: min(100%, calc(min(24dvh, 162px) * 16 / 9)); }
+    .jpv-scrub-wrap { margin-top: 0; }
+    .jpv-scrub-rail { height: 36px; }
+    .jpv-time-row { margin-top: -7px; }
+    .jpv-sub-stage { margin-top: 4px; min-height: 50px; }
+    .jpv-sub-ja { font-size: 15.5px; line-height: 1.46; min-height: 22px; }
+    .jpv-sub-zh { font-size: 12px; margin-top: 3px; line-height: 1.38; }
+    .jpv-thumb-bar { margin-bottom: 4px; padding-top: 2px; }
+    .jpv-primary-dock { padding-bottom: 10px; }
     .jpv-primary-cta { height: 44px; font-size: 14.5px; }
   }
 
@@ -5565,17 +5644,18 @@ html = r"""<!DOCTYPE html>
     letter-spacing: 0.04em;
   }
   .jpv-sheet-close {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     border: 1px solid var(--hairline);
     background: transparent;
     color: var(--ink-3);
-    font-size: 16px;
+    font-size: 18px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    touch-action: manipulation;
   }
   .jpv-sheet-sec {
     padding: 13px 0;
@@ -5599,7 +5679,7 @@ html = r"""<!DOCTYPE html>
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    min-height: 40px;
+    min-height: 44px;
   }
   .jpv-ctrl-lbl {
     font-size: 14px;
@@ -5611,7 +5691,8 @@ html = r"""<!DOCTYPE html>
     gap: 6px;
   }
   .jpv-seg-btn {
-    padding: 6px 11px;
+    padding: 8px 13px;
+    min-height: 38px;
     border-radius: 9px;
     border: 1px solid var(--hairline-strong);
     background: transparent;
@@ -5631,13 +5712,14 @@ html = r"""<!DOCTYPE html>
   .jpv-word-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 8px;
+    gap: 7px 8px;
   }
   .jpv-chip {
     display: inline-flex;
     align-items: baseline;
     gap: 4px;
-    padding: 6px 10px;
+    padding: 8px 12px;
+    min-height: 38px;
     border-radius: 9px;
     border: 1px solid var(--hairline);
     background: var(--sheet);
@@ -5678,7 +5760,8 @@ html = r"""<!DOCTYPE html>
     background: transparent;
     border: none;
     border-radius: 10px;
-    padding: 10px 6px;
+    padding: 12px 6px;
+    min-height: 48px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -5714,37 +5797,105 @@ html = r"""<!DOCTYPE html>
     opacity: 0.65;
   }
 
-  /* Pure Obsidian True Landscape Cinema Overlay (Natural horizontal viewing) */
+  /* Pure Obsidian Full-Bleed True Landscape Cinema Overlay (Hardware Lock + Zero-Fail 90° Inner Viewport Fallback + Auto-Fade HUD) */
   .jpv-fs-overlay {
     position: fixed;
     inset: 0;
     z-index: 950;
-    background: #0d0c0b;
+    background: #000;
     color: #f2eee6;
     display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: max(10px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
     overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
   }
   .jpv-fs-overlay.open {
+    display: block;
+  }
+  .jpv-fs-viewport {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+  .jpv-fs-overlay.is-rot90 > .jpv-fs-viewport {
+    width: 100vh;
+    height: 100vw;
+    width: 100dvh;
+    height: 100dvw;
+    left: 50%;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+  }
+  .jpv-fs-stage {
+    position: absolute;
+    inset: 0;
     display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+  .jpv-fs-video-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .jpv-fs-video-box .jpv-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+  .jpv-fs-video-box iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .jpv-fs-hud {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(8,10,14,0.74) 0%, rgba(8,10,14,0) 24%, rgba(8,10,14,0) 64%, rgba(8,10,14,0.86) 100%);
+    padding: max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    transition: opacity 0.24s ease;
+    opacity: 1;
+  }
+  .jpv-fs-overlay.hud-hidden .jpv-fs-hud {
+    opacity: 0;
+  }
+  .jpv-fs-overlay.hud-hidden .jpv-fs-hud * {
+    pointer-events: none !important;
   }
   .jpv-fs-top {
     width: 100%;
-    max-width: 960px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 6px;
-    flex-shrink: 0;
+    pointer-events: auto;
   }
   .jpv-fs-title {
     font-family: var(--sans-jp);
-    font-size: 13.5px;
-    color: rgba(242, 238, 230, 0.72);
+    font-size: 14px;
+    color: rgba(242, 238, 230, 0.9);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.78);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -5756,101 +5907,148 @@ html = r"""<!DOCTYPE html>
     flex-shrink: 0;
   }
   .jpv-fs-pill {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(20, 26, 36, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(242, 238, 230, 0.22);
     border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 12.5px;
+    padding: 0 14px;
+    min-height: 38px;
+    font-size: 13px;
     color: #f2eee6;
-    cursor: pointer;
-    text-decoration: none;
-  }
-  .jpv-fs-close {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.08);
-    color: #f2eee6;
-    font-size: 18px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: transform 0.14s ease, background 0.16s ease;
   }
-  .jpv-fs-stage {
-    position: relative;
-    width: 100%;
-    max-width: 960px;
-    flex: 1 1 0;
-    min-height: 0;
-    overflow: hidden;
+  .jpv-fs-pill:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.18); }
+  .jpv-fs-close {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(242, 238, 230, 0.24);
+    background: rgba(20, 26, 36, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f2eee6;
+    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.14s ease, background 0.16s ease;
+  }
+  .jpv-fs-close:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.2); }
+  .jpv-fs-center {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 36px;
+    pointer-events: none;
   }
-  .jpv-fs-video-box {
-    position: relative;
-    height: 100%;
-    max-height: 100%;
-    max-width: 100%;
-    width: auto;
-    aspect-ratio: 16 / 9;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #000;
+  .jpv-fs-ctrl-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(242, 238, 230, 0.22);
+    background: rgba(14, 19, 28, 0.58);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #f5f2eb;
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    transition: transform 0.14s ease, background 0.16s ease;
   }
-  @media (orientation: portrait) {
-    .jpv-fs-video-box {
-      width: 100%;
-      height: auto;
-      max-height: 100%;
-    }
+  .jpv-fs-ctrl-btn.is-main {
+    width: 64px;
+    height: 64px;
+    font-size: 22px;
+    background: rgba(22, 34, 52, 0.78);
+    border-color: rgba(242, 238, 230, 0.34);
   }
-  .jpv-fs-video-box iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-  }
+  .jpv-fs-ctrl-btn:active { transform: scale(0.9); background: rgba(255, 255, 255, 0.22); }
   .jpv-fs-sub {
-    width: 100%;
-    max-width: 820px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 66px;
+    z-index: 10;
+    pointer-events: none;
+    padding: 20px 32px 8px;
     text-align: center;
-    margin-top: 8px;
-    flex-shrink: 0;
+    background: linear-gradient(180deg, rgba(8,10,14,0) 0%, rgba(8,10,14,0.44) 55%, rgba(8,10,14,0.62) 100%);
+    transition: bottom 0.24s ease, opacity 0.2s ease;
+  }
+  .jpv-fs-overlay.hud-hidden .jpv-fs-sub {
+    bottom: 14px;
+    background: linear-gradient(180deg, rgba(8,10,14,0) 0%, rgba(8,10,14,0.62) 60%, rgba(8,10,14,0.78) 100%);
   }
   .jpv-fs-sub-ja {
     font-family: var(--sans-jp);
-    font-size: 17px;
-    color: #f5f2eb;
-    line-height: 1.48;
+    font-size: 18px;
+    font-weight: 400;
+    color: #f8f6f0;
+    line-height: 1.44;
     text-wrap: balance;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.96), 0 0 3px rgba(0, 0, 0, 0.92);
   }
   .jpv-fs-sub-zh {
-    margin-top: 2px;
-    font-size: 12.5px;
-    color: rgba(242, 238, 230, 0.62);
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: rgba(248, 245, 238, 0.92);
+    text-wrap: balance;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.96), 0 0 3px rgba(0, 0, 0, 0.92);
   }
   .jpv-fs-sub.ja-only .jpv-fs-sub-zh { display: none; }
   .jpv-fs-sub.sub-hidden { opacity: 0; }
   .jpv-fs-rail-wrap {
     width: 100%;
-    max-width: 820px;
-    margin-top: 4px;
-    flex-shrink: 0;
+    pointer-events: auto;
   }
-  .jpv-fs-overlay .jpv-scrub-rail { height: 24px; }
-  .jpv-fs-overlay .jpv-scrub-track { background: rgba(255, 255, 255, 0.22); }
-  .jpv-fs-overlay .jpv-time-row { color: rgba(242, 238, 230, 0.62); }
-  @media (orientation: landscape) and (max-height: 500px) {
-    .jpv-fs-overlay { padding: 8px max(18px, env(safe-area-inset-right)) 8px max(18px, env(safe-area-inset-left)); }
-    .jpv-fs-top { margin-bottom: 4px; }
-    .jpv-fs-sub { margin-top: 5px; }
-    .jpv-fs-sub-ja { font-size: 15px; line-height: 1.36; }
-    .jpv-fs-sub-zh { font-size: 11.5px; }
-    .jpv-fs-rail-wrap { margin-top: 2px; }
+  .jpv-fs-overlay .jpv-scrub-rail { height: 42px; }
+  .jpv-fs-overlay .jpv-scrub-track { background: rgba(255, 255, 255, 0.28); }
+  .jpv-fs-overlay .jpv-time-row { color: rgba(242, 238, 230, 0.86); margin-top: -8px; }
+  .jpv-fs-seek-toast {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.92);
+    z-index: 15;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(14, 19, 28, 0.78);
+    border: 1px solid rgba(242, 238, 230, 0.24);
+    color: #f5f2eb;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+  .jpv-fs-seek-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .jpv-fs-overlay.is-yt .jpv-fs-hud {
+    bottom: auto;
+    height: auto;
+    background: linear-gradient(180deg, rgba(8,10,14,0.82) 0%, rgba(8,10,14,0) 100%);
+  }
+  .vc-aux-btn.seal {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 10px 0 4px;
   }
 
   .vc-aux-btn.is-on {
@@ -16634,13 +16832,167 @@ function formatJpVideoLineHTML(cue) {
   return out;
 }
 
+let jpvRafId = 0;
+let jpvHudTimer = null;
+let jpvLastTapAt = 0;
+let jpvLastTapSide = "";
+let jpvSeekToastTimer = null;
+let jpvFsBound = false;
+
+function startJpVideoRaf() {
+  if (jpvRafId || typeof requestAnimationFrame !== "function") return;
+  const tick = () => {
+    jpvRafId = 0;
+    if (!jpvVideoEl || jpvVideoEl.paused || jpvVideoEl.ended || (rvMode !== "video" && !jpvLandscapeOpen)) return;
+    syncJpVideoCue(jpvVideoEl.currentTime || 0);
+    jpvRafId = requestAnimationFrame(tick);
+  };
+  jpvRafId = requestAnimationFrame(tick);
+}
+
+function stopJpVideoRaf() {
+  if (jpvRafId && typeof cancelAnimationFrame === "function") {
+    try { cancelAnimationFrame(jpvRafId); } catch (e) {}
+  }
+  jpvRafId = 0;
+}
+
+function syncJpVideoPlayStateUI(isPlaying) {
+  const fr = document.getElementById("jpv-frame");
+  if (fr) fr.classList.toggle("is-paused", !isPlaying);
+  const fsBtn = document.getElementById("jpv-fs-play-btn");
+  if (fsBtn) {
+    fsBtn.innerHTML = isPlaying
+      ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>'
+      : '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12 8 5.2z"/></svg>';
+    fsBtn.setAttribute("aria-label", isPlaying ? "暂停" : "播放");
+  }
+  if (jpvLandscapeOpen) {
+    if (isPlaying) scheduleJpVideoHudHide();
+    else showJpVideoHud(true);
+  }
+}
+
+function showJpVideoHud(keepOpen) {
+  const overlay = document.getElementById("jpv-fs-overlay");
+  if (overlay) overlay.classList.remove("hud-hidden");
+  if (jpvHudTimer) { clearTimeout(jpvHudTimer); jpvHudTimer = null; }
+  if (!keepOpen && jpvVideoEl && !jpvVideoEl.paused) {
+    scheduleJpVideoHudHide();
+  }
+}
+
+function scheduleJpVideoHudHide() {
+  if (jpvHudTimer) clearTimeout(jpvHudTimer);
+  jpvHudTimer = setTimeout(() => {
+    jpvHudTimer = null;
+    const overlay = document.getElementById("jpv-fs-overlay");
+    if (!overlay || !jpvLandscapeOpen || overlay.classList.contains("is-yt")) return;
+    const rail = document.getElementById("jpv-fs-scrub-rail");
+    if (rail && rail.classList.contains("is-dragging")) return;
+    if (jpvVideoEl && !jpvVideoEl.paused) {
+      overlay.classList.add("hud-hidden");
+    }
+  }, 3000);
+}
+
+function showJpVideoSeekToast(label) {
+  const el = document.getElementById("jpv-fs-seek-toast");
+  if (!el) return;
+  el.textContent = label;
+  el.classList.add("show");
+  if (jpvSeekToastTimer) clearTimeout(jpvSeekToastTimer);
+  jpvSeekToastTimer = setTimeout(() => {
+    const el2 = document.getElementById("jpv-fs-seek-toast");
+    if (el2) el2.classList.remove("show");
+  }, 650);
+}
+
+function seekJpVideoBy(deltaSec, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const v = ensureJpVideoEl();
+  const jpv = getRadioJpVideo();
+  if (!v || !jpv) return;
+  const dur = Math.max(1, Number((v.duration && isFinite(v.duration)) ? v.duration : (jpv.duration_sec || 80)));
+  const next = Math.max(0, Math.min(dur, (v.currentTime || 0) + Number(deltaSec || 0)));
+  try { v.currentTime = next; } catch (e) {}
+  jpvLastCueIdx = -2;
+  syncJpVideoCue(next);
+  showJpVideoSeekToast(deltaSec > 0 ? `+${deltaSec}s` : `${deltaSec}s`);
+  if (jpvLandscapeOpen) showJpVideoHud(false);
+}
+
+function onJpVideoFsStageTap(ev) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest("button, a, .jpv-scrub-rail")) return;
+  const overlay = document.getElementById("jpv-fs-overlay");
+  if (!overlay) return;
+  // Double-tap left/right third skips -5s / +5s cleanly (accounts for 90° rotated fallback!)
+  const rect = overlay.getBoundingClientRect ? overlay.getBoundingClientRect() : null;
+  let rel = 0.5;
+  if (rect && rect.width && rect.height) {
+    const isRot90 = overlay.classList.contains("is-rot90");
+    rel = isRot90
+      ? ((ev.clientY - rect.top) / rect.height)
+      : ((ev.clientX - rect.left) / rect.width);
+  }
+  const side = rel < 0.33 ? "left" : (rel > 0.67 ? "right" : "mid");
+  const now = Date.now();
+  if (side !== "mid" && side === jpvLastTapSide && (now - jpvLastTapAt) < 320) {
+    jpvLastTapAt = 0;
+    jpvLastTapSide = "";
+    seekJpVideoBy(side === "left" ? -5 : 5);
+    return;
+  }
+  jpvLastTapAt = now;
+  jpvLastTapSide = side;
+  if (overlay.classList.contains("hud-hidden")) {
+    showJpVideoHud(false);
+  } else if (jpvVideoEl && !jpvVideoEl.paused) {
+    overlay.classList.add("hud-hidden");
+    if (jpvHudTimer) { clearTimeout(jpvHudTimer); jpvHudTimer = null; }
+  }
+}
+
+function syncJpVideoFsOrientation() {
+  const overlay = document.getElementById("jpv-fs-overlay");
+  if (!overlay || !jpvLandscapeOpen) return;
+  const r = overlay.getBoundingClientRect ? overlay.getBoundingClientRect() : null;
+  const w = (r && r.width) || window.innerWidth || 0;
+  const h = (r && r.height) || window.innerHeight || 0;
+  const sw = (screen && screen.width) || w;
+  const sh = (screen && screen.height) || h;
+  const isPhone = Math.min(sw, sh) < 760 || Math.min(w, h) < 760;
+  // If browser/OS refused hardware landscape rotation and viewport is still portrait on a phone,
+  // engage crisp full-bleed CSS 90° inner viewport rotation so ONE TAP always yields true landscape!
+  overlay.classList.toggle("is-rot90", !!(isPhone && h > w));
+}
+
+function bindJpVideoGlobalFsListeners() {
+  if (jpvFsBound || typeof document === "undefined") return;
+  jpvFsBound = true;
+  const onFsChange = () => {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement || null;
+    if (jpvLandscapeOpen && !fsEl && document._jpvNativeFsEntered) {
+      document._jpvNativeFsEntered = false;
+      closeJpVideoLandscape(false);
+      return;
+    }
+    if (fsEl) document._jpvNativeFsEntered = true;
+    syncJpVideoFsOrientation();
+  };
+  document.addEventListener("fullscreenchange", onFsChange);
+  document.addEventListener("webkitfullscreenchange", onFsChange);
+  window.addEventListener("resize", syncJpVideoFsOrientation);
+  window.addEventListener("orientationchange", () => setTimeout(syncJpVideoFsOrientation, 120));
+}
+
 function syncJpVideoCue(curSec) {
   const jpv = getRadioJpVideo();
   if (!jpv) return;
   const cues = Array.isArray(jpv.cues) ? jpv.cues : [];
   const dur = Math.max(1, Number((jpvVideoEl && jpvVideoEl.duration && isFinite(jpvVideoEl.duration)) ? jpvVideoEl.duration : (jpv.duration_sec || 80)));
   const t = Math.max(0, Number(curSec || 0));
-  const pctStr = `${Math.max(0, Math.min(100, (t / dur) * 100)).toFixed(1)}%`;
+  const pctStr = `${Math.max(0, Math.min(100, (t / dur) * 100)).toFixed(2)}%`;
   const fillEl = document.getElementById("jpv-rail-fill");
   if (fillEl) fillEl.style.width = pctStr;
   const fsFillEl = document.getElementById("jpv-fs-rail-fill");
@@ -16702,11 +17054,19 @@ function scrubJpVideoRail(ev, railOverride) {
   const rail = railOverride || (ev && ev.currentTarget) || document.getElementById("jpv-scrub-rail");
   const jpv = getRadioJpVideo();
   if (!rail || !jpv) return;
-  const rect = rail.getBoundingClientRect ? rail.getBoundingClientRect() : null;
-  if (!rect || !rect.width) return;
+  const track = (rail.querySelector && rail.querySelector(".jpv-scrub-track")) || rail;
+  const rect = track.getBoundingClientRect ? track.getBoundingClientRect() : null;
+  if (!rect) return;
   const pt = (ev && ev.touches && ev.touches[0]) ? ev.touches[0] : ev;
-  const clientX = Number((pt && pt.clientX) || 0);
-  const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+  const isRot90 = !!(rail.closest && rail.closest(".jpv-fs-overlay.is-rot90"));
+  let pct = 0;
+  if (isRot90) {
+    if (!rect.height) return;
+    pct = Math.max(0, Math.min(1, (Number((pt && pt.clientY) || 0) - rect.top) / rect.height));
+  } else {
+    if (!rect.width) return;
+    pct = Math.max(0, Math.min(1, (Number((pt && pt.clientX) || 0) - rect.left) / rect.width));
+  }
   const v = ensureJpVideoEl();
   const dur = Math.max(1, Number((v && v.duration && isFinite(v.duration)) ? v.duration : (jpv.duration_sec || 80)));
   const targetSec = pct * dur;
@@ -16722,19 +17082,24 @@ function bindJpVideoScrubDrag(railEl) {
   railEl._scrubBound = true;
   let dragging = false;
   railEl.addEventListener("pointerdown", e => {
+    if (e && e.stopPropagation) e.stopPropagation();
     dragging = true;
     railEl.classList.add("is-dragging");
+    if (jpvLandscapeOpen) showJpVideoHud(true);
     try { if (railEl.setPointerCapture) railEl.setPointerCapture(e.pointerId); } catch (err) {}
     scrubJpVideoRail(e, railEl);
   });
   railEl.addEventListener("pointermove", e => {
     if (!dragging) return;
+    if (e && e.stopPropagation) e.stopPropagation();
     scrubJpVideoRail(e, railEl);
   });
-  const endDrag = () => {
+  const endDrag = e => {
     if (!dragging) return;
+    if (e && e.stopPropagation) e.stopPropagation();
     dragging = false;
     railEl.classList.remove("is-dragging");
+    if (jpvLandscapeOpen && jpvVideoEl && !jpvVideoEl.paused) scheduleJpVideoHudHide();
   };
   railEl.addEventListener("pointerup", endDrag);
   railEl.addEventListener("pointercancel", endDrag);
@@ -16749,31 +17114,46 @@ function ensureJpVideoEl() {
     jpvVideoEl.preload = "auto";
     jpvVideoEl.setAttribute("playsinline", "");
     jpvVideoEl.setAttribute("webkit-playsinline", "");
-    jpvVideoEl.addEventListener("timeupdate", () => {
-      if (rvMode === "video") syncJpVideoCue(jpvVideoEl.currentTime || 0);
-    });
-    jpvVideoEl.addEventListener("play", () => {
+    const setBuf = on => {
       const fr = document.getElementById("jpv-frame");
-      if (fr) fr.classList.remove("is-paused");
+      if (fr) fr.classList.toggle("is-buffering", !!on);
+      const ov = document.getElementById("jpv-fs-overlay");
+      if (ov) ov.classList.toggle("is-buffering", !!on);
+    };
+    jpvVideoEl.addEventListener("timeupdate", () => {
+      if (rvMode === "video" || jpvLandscapeOpen) syncJpVideoCue(jpvVideoEl.currentTime || 0);
+    });
+    jpvVideoEl.addEventListener("waiting", () => setBuf(true));
+    jpvVideoEl.addEventListener("playing", () => {
+      setBuf(false);
+      syncJpVideoPlayStateUI(true);
+      startJpVideoRaf();
+    });
+    jpvVideoEl.addEventListener("canplay", () => setBuf(false));
+    jpvVideoEl.addEventListener("play", () => {
+      syncJpVideoPlayStateUI(true);
+      startJpVideoRaf();
     });
     jpvVideoEl.addEventListener("pause", () => {
-      const fr = document.getElementById("jpv-frame");
-      if (fr) fr.classList.add("is-paused");
+      setBuf(false);
+      syncJpVideoPlayStateUI(false);
+      stopJpVideoRaf();
     });
     jpvVideoEl.addEventListener("ended", () => {
+      setBuf(false);
+      stopJpVideoRaf();
       const fillEl = document.getElementById("jpv-rail-fill");
       if (fillEl) fillEl.style.width = "100%";
       const fsFillEl = document.getElementById("jpv-fs-rail-fill");
       if (fsFillEl) fsFillEl.style.width = "100%";
-      const fr = document.getElementById("jpv-frame");
-      if (fr) fr.classList.add("is-paused");
+      syncJpVideoPlayStateUI(false);
     });
   }
   return jpvVideoEl;
 }
 
 function toggleJpVideoPlay(ev) {
-  if (ev && ev.target && ev.target.closest && ev.target.closest("button, .jpv-scrub-rail")) return;
+  if (ev && ev.target && ev.target.closest && ev.target.closest("button, .jpv-scrub-rail, .jpv-frame-fs")) return;
   const v = ensureJpVideoEl();
   if (!v) return;
   if (!v.paused && v.muted) {
@@ -16812,6 +17192,8 @@ function setJpVideoSpeed(val, ev) {
   if (spdTag) spdTag.textContent = jpvSpeed !== 1.0 ? `${jpvSpeed}x` : "";
   const btn = document.getElementById("jpv-spd-btn");
   if (btn) btn.textContent = `${jpvSpeed}x`;
+  const fsSpd = document.getElementById("jpv-fs-spd-btn");
+  if (fsSpd) fsSpd.textContent = `${jpvSpeed}x`;
   document.querySelectorAll(".jpv-spd-opt").forEach(el => {
     el.classList.toggle("is-on", Number(el.getAttribute("data-spd")) === jpvSpeed);
   });
@@ -16822,6 +17204,7 @@ function toggleJpVideoSpeed(ev) {
   const order = [1.0, 0.85, 1.1];
   const curIdx = order.indexOf(jpvSpeed);
   setJpVideoSpeed(order[(curIdx + 1) % order.length]);
+  if (jpvLandscapeOpen) showJpVideoHud(false);
 }
 
 function toggleJpVideoShadowMode(ev) {
@@ -16889,6 +17272,7 @@ function cycleJpVideoSubMode(ev) {
   if (btn) btn.textContent = lbl;
   const fsBtn = document.getElementById("jpv-fs-sub-btn");
   if (fsBtn) fsBtn.textContent = lbl;
+  if (jpvLandscapeOpen) showJpVideoHud(false);
 }
 
 function seekJpVideoToWord(word) {
@@ -16997,59 +17381,121 @@ function openJpVideoWordsSheet(ev) {
   openJpVideoSheet(ev);
 }
 
-function openJpVideoLandscape(ev) {
-  if (ev && ev.stopPropagation) ev.stopPropagation();
-  const jpv = getRadioJpVideo();
-  const overlay = document.getElementById("jpv-fs-overlay");
-  if (!jpv || !overlay) return;
-  jpvLandscapeOpen = true;
-  applyPortraitGuard();
+function enterNativeLandscapeFullscreen(overlay) {
+  bindJpVideoGlobalFsListeners();
   try {
     if (screen && screen.orientation && typeof screen.orientation.unlock === "function") {
       screen.orientation.unlock();
     }
   } catch (e) {}
+  try {
+    const reqFs = overlay && (overlay.requestFullscreen || overlay.webkitRequestFullscreen);
+    if (typeof reqFs === "function") {
+      const p = reqFs.call(overlay, { navigationUI: "hide" });
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          document._jpvNativeFsEntered = true;
+          try {
+            if (screen && screen.orientation && typeof screen.orientation.lock === "function") {
+              screen.orientation.lock("landscape").catch(() => {}).finally(() => setTimeout(syncJpVideoFsOrientation, 120));
+            } else {
+              setTimeout(syncJpVideoFsOrientation, 120);
+            }
+          } catch (e) { syncJpVideoFsOrientation(); }
+        }).catch(() => {
+          try {
+            if (screen && screen.orientation && typeof screen.orientation.lock === "function") {
+              screen.orientation.lock("landscape").catch(() => {}).finally(() => setTimeout(syncJpVideoFsOrientation, 120));
+            }
+          } catch (e) {}
+          syncJpVideoFsOrientation();
+        });
+      }
+    } else if (screen && screen.orientation && typeof screen.orientation.lock === "function") {
+      screen.orientation.lock("landscape").catch(() => {}).finally(() => setTimeout(syncJpVideoFsOrientation, 120));
+    }
+  } catch (e) {}
+  syncJpVideoFsOrientation();
+  setTimeout(syncJpVideoFsOrientation, 280);
+}
+
+function openJpVideoLandscape(ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const jpv = getRadioJpVideo();
+  const overlay = document.getElementById("jpv-fs-overlay");
+  if (!jpv || !overlay) return;
+  const v = ensureJpVideoEl();
+  const wasPlaying = !!(v && !v.paused && !v.ended);
+  const savedTime = v ? (v.currentTime || 0) : 0;
+
+  jpvLandscapeOpen = true;
+  document._jpvNativeFsEntered = false;
+  applyPortraitGuard();
 
   const cues = Array.isArray(jpv.cues) ? jpv.cues : [];
   const initCue = (jpvLastCueIdx >= 0 && cues[jpvLastCueIdx]) ? cues[jpvLastCueIdx] : (cues[0] || { ja: "", zh: "" });
   const subCls = jpvSubMode === "ja" ? " ja-only" : (jpvSubMode === "off" ? " sub-hidden" : "");
   const subLbl = jpvSubMode === "bi" ? "日中字幕" : (jpvSubMode === "ja" ? "纯日字幕" : "无字幕");
 
+  overlay.classList.remove("is-yt", "hud-hidden", "is-rot90");
   overlay.innerHTML = `
-    <div class="jpv-fs-top">
-      <span class="jpv-fs-title" lang="ja">${escapeHtml(jpv.title_ja || "今日日语短片")}</span>
-      <div class="jpv-fs-actions">
-        <button type="button" class="jpv-fs-pill" id="jpv-fs-sub-btn" onclick="cycleJpVideoSubMode(event)">${subLbl}</button>
-        <button type="button" class="jpv-fs-close" onclick="closeJpVideoLandscape()" aria-label="退出横屏">×</button>
+    <div class="jpv-fs-viewport" id="jpv-fs-viewport">
+      <div class="jpv-fs-stage" onclick="onJpVideoFsStageTap(event)">
+        <div class="jpv-fs-video-box" id="jpv-fs-slot"></div>
+        <div class="jpv-buf-ring" aria-hidden="true"></div>
+        <div class="jpv-fs-seek-toast" id="jpv-fs-seek-toast" aria-hidden="true"></div>
       </div>
-    </div>
-    <div class="jpv-fs-stage">
-      <div class="jpv-fs-video-box" id="jpv-fs-slot" onclick="toggleJpVideoPlay(event)"></div>
-    </div>
-    <div class="jpv-fs-sub${subCls}" id="jpv-fs-sub">
-      <div class="jpv-fs-sub-ja" lang="ja" id="jpv-fs-sub-ja">${escapeHtml(initCue.ja || "")}</div>
-      <div class="jpv-fs-sub-zh" id="jpv-fs-sub-zh">${escapeHtml(initCue.zh || "")}</div>
-    </div>
-    <div class="jpv-fs-rail-wrap">
-      <div class="jpv-scrub-rail" id="jpv-fs-scrub-rail" onclick="scrubJpVideoRail(event, this)" role="slider" aria-label="横屏进度">
-        <div class="jpv-scrub-track"><div class="jpv-scrub-fill" id="jpv-fs-rail-fill"><span class="jpv-scrub-knob"></span></div></div>
+      <div class="jpv-fs-sub${subCls}" id="jpv-fs-sub">
+        <div class="jpv-fs-sub-ja" lang="ja" id="jpv-fs-sub-ja">${escapeHtml(initCue.ja || "")}</div>
+        <div class="jpv-fs-sub-zh" id="jpv-fs-sub-zh">${escapeHtml(initCue.zh || "")}</div>
       </div>
-      <div class="jpv-time-row">
-        <span id="jpv-fs-time-cur">00:00</span>
-        <span>${escapeHtml(jpv.duration_label || "02:00")}</span>
+      <div class="jpv-fs-hud" id="jpv-fs-hud">
+        <div class="jpv-fs-top">
+          <span class="jpv-fs-title" lang="ja">${escapeHtml(jpv.title_ja || "今日日语短片")}</span>
+          <div class="jpv-fs-actions">
+            <button type="button" class="jpv-fs-pill" id="jpv-fs-spd-btn" onclick="toggleJpVideoSpeed(event)">${jpvSpeed}x</button>
+            <button type="button" class="jpv-fs-pill" id="jpv-fs-sub-btn" onclick="cycleJpVideoSubMode(event)">${subLbl}</button>
+            <button type="button" class="jpv-fs-close" onclick="closeJpVideoLandscape()" aria-label="退出横屏">×</button>
+          </div>
+        </div>
+        <div class="jpv-fs-center">
+          <button type="button" class="jpv-fs-ctrl-btn" onclick="seekJpVideoBy(-5, event)" aria-label="后退5秒">↺5</button>
+          <button type="button" class="jpv-fs-ctrl-btn is-main" id="jpv-fs-play-btn" onclick="event.stopPropagation(); toggleJpVideoPlay();" aria-label="播放暂停"></button>
+          <button type="button" class="jpv-fs-ctrl-btn" onclick="seekJpVideoBy(5, event)" aria-label="前进5秒">5↻</button>
+        </div>
+        <div class="jpv-fs-rail-wrap">
+          <div class="jpv-scrub-rail" id="jpv-fs-scrub-rail" role="slider" aria-label="横屏进度">
+            <div class="jpv-scrub-track"><div class="jpv-scrub-fill" id="jpv-fs-rail-fill"><span class="jpv-scrub-knob"></span></div></div>
+          </div>
+          <div class="jpv-time-row">
+            <span id="jpv-fs-time-cur">00:00</span>
+            <span>${escapeHtml(jpv.duration_label || "02:00")}</span>
+          </div>
+        </div>
       </div>
     </div>
   `;
   const fsSlot = document.getElementById("jpv-fs-slot");
-  const v = ensureJpVideoEl();
   if (fsSlot && v) {
     fsSlot.innerHTML = "";
     fsSlot.appendChild(v);
+    try { if (savedTime > 0 && Math.abs((v.currentTime || 0) - savedTime) > 0.3) v.currentTime = savedTime; } catch (e) {}
+    v.muted = false;
+    v.playbackRate = jpvSpeed;
+    // Preserve uninterrupted playback across DOM reparenting (Chromium pauses video on move!)
+    if (wasPlaying || v.paused) {
+      try {
+        const pr = v.play();
+        if (pr && typeof pr.catch === "function") pr.catch(() => {});
+      } catch (e) {}
+    }
   }
   bindJpVideoScrubDrag(document.getElementById("jpv-fs-scrub-rail"));
   overlay.classList.add("open");
   overlay.setAttribute("aria-hidden", "false");
+  enterNativeLandscapeFullscreen(overlay);
   pushNavLayer("jpv_fs");
+  syncJpVideoPlayStateUI(!!(v && !v.paused));
   syncJpVideoCue(v ? (v.currentTime || 0) : 0);
 }
 
@@ -17066,52 +17512,72 @@ function openYtArchivalViewer(idx) {
   }
   if (typeof pauseSleepSilently === "function") pauseSleepSilently();
   jpvLandscapeOpen = true;
+  document._jpvNativeFsEntered = false;
   applyPortraitGuard();
-  try {
-    if (screen && screen.orientation && typeof screen.orientation.unlock === "function") {
-      screen.orientation.unlock();
-    }
-  } catch (e) {}
 
   const stSec = Math.max(0, Number(yt.start || 0));
   const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.vid)}?start=${stSec}&autoplay=1&rel=0&playsinline=1&modestbranding=1`;
   const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(yt.vid)}${stSec > 0 ? `&t=${stSec}s` : ""}`;
+  overlay.classList.add("is-yt");
+  overlay.classList.remove("hud-hidden", "is-rot90");
   overlay.innerHTML = `
-    <div class="jpv-fs-top">
-      <span class="jpv-fs-title">${escapeHtml(yt.title || "历史原片")}</span>
-      <div class="jpv-fs-actions">
-        <a class="jpv-fs-pill" href="${watchUrl}" target="_blank" rel="noopener">YouTube 打开</a>
-        <button type="button" class="jpv-fs-close" onclick="closeJpVideoLandscape()" aria-label="关闭原片">×</button>
+    <div class="jpv-fs-viewport" id="jpv-fs-viewport">
+      <div class="jpv-fs-stage">
+        <div class="jpv-fs-video-box">
+          <iframe src="${embedUrl}" title="${escapeHtml(yt.title || "历史影像")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
       </div>
-    </div>
-    <div class="jpv-fs-stage">
-      <div class="jpv-fs-video-box">
-        <iframe src="${embedUrl}" title="${escapeHtml(yt.title || "历史影像")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <div class="jpv-fs-hud">
+        <div class="jpv-fs-top">
+          <span class="jpv-fs-title">${escapeHtml(yt.title || "历史原片")}</span>
+          <div class="jpv-fs-actions">
+            <a class="jpv-fs-pill" href="${watchUrl}" target="_blank" rel="noopener">YouTube 打开</a>
+            <button type="button" class="jpv-fs-close" onclick="closeJpVideoLandscape()" aria-label="关闭原片">×</button>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="jpv-fs-sub">
-      <div class="jpv-fs-sub-zh">${escapeHtml(yt.source || "历史档案")} · 横握手机即可宽屏观看</div>
     </div>
   `;
   overlay.classList.add("open");
   overlay.setAttribute("aria-hidden", "false");
+  enterNativeLandscapeFullscreen(overlay);
   pushNavLayer("jpv_fs");
 }
 
 function closeJpVideoLandscape(fromPopstate) {
   const overlay = document.getElementById("jpv-fs-overlay");
   if (!overlay) return;
+  if (jpvHudTimer) { clearTimeout(jpvHudTimer); jpvHudTimer = null; }
+  const wasPlaying = !!(jpvVideoEl && !jpvVideoEl.paused && !jpvVideoEl.ended);
   const slot = document.getElementById("jpv-slot");
   if (slot && jpvVideoEl && jpvVideoEl.parentNode !== slot) {
     slot.innerHTML = "";
     slot.appendChild(jpvVideoEl);
+    if (wasPlaying) {
+      try {
+        const pr = jpvVideoEl.play();
+        if (pr && typeof pr.catch === "function") pr.catch(() => {});
+      } catch (e) {}
+    }
   }
-  overlay.classList.remove("open");
+  overlay.classList.remove("open", "is-rot90", "hud-hidden", "is-yt", "is-buffering");
   overlay.setAttribute("aria-hidden", "true");
   overlay.innerHTML = "";
   jpvLandscapeOpen = false;
+  document._jpvNativeFsEntered = false;
+  try {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement || null;
+    if (fsEl) {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (typeof ex === "function") {
+        const p = ex.call(document);
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      }
+    }
+  } catch (e) {}
   tryLockPortrait();
   applyPortraitGuard();
+  syncJpVideoPlayStateUI(!!(jpvVideoEl && !jpvVideoEl.paused));
   if (!fromPopstate) popNavLayer("jpv_fs");
 }
 
@@ -17210,11 +17676,16 @@ function renderRadioJpVideoStage(host) {
         <div class="rv-cinema-slot" id="jpv-slot">
           ${jpv.poster_url ? `<img class="rv-cinema-poster" src="${escapeHtml(jpv.poster_url)}" alt="" />` : ""}
         </div>
-        <div class="rv-cinema-pause-badge" aria-hidden="true">▶</div>
+        <div class="rv-cinema-pause-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><path d="M8 5.2v13.6L19 12 8 5.2z"/></svg></div>
+        <div class="jpv-buf-ring" aria-hidden="true"></div>
+        <button type="button" class="jpv-frame-fs" id="jpv-fs-btn" onclick="openJpVideoLandscape(event)" aria-label="横屏全屏">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6V3.5C2.5 2.95 2.95 2.5 3.5 2.5H6M10 2.5H12.5C13.05 2.5 13.5 2.95 13.5 3.5V6M13.5 10V12.5C13.5 13.05 13.05 13.5 12.5 13.5H10M6 13.5H3.5C2.95 13.5 2.5 13.05 2.5 12.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>横屏</span>
+        </button>
       </div>
 
       <div class="jpv-scrub-wrap">
-        <div class="jpv-scrub-rail" id="jpv-scrub-rail" onclick="scrubJpVideoRail(event, this)" role="slider" aria-label="短片进度">
+        <div class="jpv-scrub-rail" id="jpv-scrub-rail" role="slider" aria-label="短片进度">
           <div class="jpv-scrub-track">
             ${ticks.join("")}
             <div class="jpv-scrub-fill" id="jpv-rail-fill"><span class="jpv-scrub-knob"></span></div>
@@ -17239,9 +17710,7 @@ function renderRadioJpVideoStage(host) {
       <div class="jpv-thumb-right">
         <button type="button" class="jpv-lite-btn" id="jpv-sub-btn" onclick="cycleJpVideoSubMode(event)">${subLabel}</button>
         <button type="button" class="jpv-lite-btn${jpvShadowMode ? " is-on" : ""}" id="jpv-more-btn" onclick="openJpVideoSheet(event)">${ytList.length ? `<span class="jpv-dot-pip" aria-hidden="true"></span>` : ""}${sheetLbl} ▾</button>
-        <button type="button" class="jpv-icon-circle" id="jpv-fs-btn" onclick="openJpVideoLandscape(event)" aria-label="横屏全屏">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6V3.5C2.5 2.95 2.95 2.5 3.5 2.5H6M10 2.5H12.5C13.05 2.5 13.5 2.95 13.5 3.5V6M13.5 10V12.5C13.5 13.05 13.05 13.5 12.5 13.5H10M6 13.5H3.5C2.95 13.5 2.5 13.05 2.5 12.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        </button>
+        <button type="button" class="jpv-icon-circle" id="jpv-spd-btn" onclick="toggleJpVideoSpeed(event)" aria-label="切换语速">${jpvSpeed}x</button>
       </div>
     </div>
 
@@ -17276,8 +17745,7 @@ function renderRadioJpVideoStage(host) {
       const pr = v.play();
       if (pr && typeof pr.catch === "function") {
         pr.catch(() => {
-          const fr = document.getElementById("jpv-frame");
-          if (fr) fr.classList.add("is-paused");
+          syncJpVideoPlayStateUI(false);
         });
       }
     } catch (e) {}
@@ -18451,7 +18919,7 @@ function renderRadioReviewStage() {
     ${lexBoxHTML("rv-inline-lex")}
 
     <div class="vc-aux-row">
-      <button type="button" class="vc-aux-btn seal" onclick="${jpVid ? "openRadioJpVideo()" : "closeRadioReview()"}">${jpVid ? "日语短片" : "随身听"}</button>
+      <button type="button" class="vc-aux-btn seal" onclick="${jpVid ? "openRadioJpVideo()" : "closeRadioReview()"}">${jpVid ? `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2.2" stroke="currentColor" stroke-width="1.35"/><path d="M6.8 6.1L10.4 8L6.8 9.9V6.1Z" fill="currentColor"/></svg><span>日语短片</span>` : "随身听"}</button>
       <div class="vc-aux-right">
         <button type="button" class="vc-aux-btn voice-entry" id="rv-voice-entry-btn" onclick="openRadioVoiceWrapUp(event)"><span class="vc-voice-dot" aria-hidden="true"></span>语音收尾</button>
         ${showMic ? `<button type="button" class="vc-aux-btn mic-btn" id="rv-mic-btn" onclick="toggleReviewMicCheck()">试读</button>` : ""}
@@ -32528,8 +32996,12 @@ if (gpods37.length > 0) {
   }
   sb.closeModal();
   sb.openJpVideoLandscape();
-  if (!vm.runInNewContext('jpvLandscapeOpen', sb) || !els['jpv-fs-overlay'].classList.contains('open')) {
-    throw new Error('Self-test 41 failed: openJpVideoLandscape did not unlock portrait guard or open #jpv-fs-overlay');
+  const jpvFsHtml41 = (els['jpv-fs-overlay'] && els['jpv-fs-overlay'].innerHTML) || '';
+  if (!vm.runInNewContext('jpvLandscapeOpen', sb) || !els['jpv-fs-overlay'].classList.contains('open') || !jpvFsHtml41.includes('jpv-fs-viewport')) {
+    throw new Error('Self-test 41 failed: openJpVideoLandscape did not unlock portrait guard or mount inner .jpv-fs-viewport');
+  }
+  if (jpvStage41.includes('onclick="scrubJpVideoRail') || jpvFsHtml41.includes('onclick="scrubJpVideoRail')) {
+    throw new Error('Self-test 41 failed: duplicate onclick=scrubJpVideoRail regressed on scrub rails');
   }
   sb.closeJpVideoLandscape();
   if (vm.runInNewContext('jpvLandscapeOpen', sb) || els['jpv-fs-overlay'].classList.contains('open')) {
@@ -32537,8 +33009,8 @@ if (gpods37.length > 0) {
   }
   sb.openYtArchivalViewer(0);
   const ytFsHtml41 = (els['jpv-fs-overlay'] && els['jpv-fs-overlay'].innerHTML) || '';
-  if (!vm.runInNewContext('jpvLandscapeOpen', sb) || !ytFsHtml41.includes('youtube-nocookie.com/embed/')) {
-    throw new Error('Self-test 41 failed: openYtArchivalViewer(0) did not open landscape YouTube archival embed');
+  if (!vm.runInNewContext('jpvLandscapeOpen', sb) || !ytFsHtml41.includes('youtube-nocookie.com/embed/') || !ytFsHtml41.includes('jpv-fs-viewport')) {
+    throw new Error('Self-test 41 failed: openYtArchivalViewer(0) did not open landscape YouTube archival embed inside .jpv-fs-viewport');
   }
   sb.closeJpVideoLandscape();
   if (vm.runInNewContext('jpvLandscapeOpen', sb)) {
@@ -32632,7 +33104,7 @@ if (/\.thumb-ink-bar\s*\{[^}]*top:\s*-1px/.test(html)) {
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v102"
+SW_CACHE_NAME = "n3-studio-tutor-v103"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()
