@@ -391,6 +391,57 @@ CURATED_ARCHIVAL_FOOTAGE: dict[str, list[dict[str, Any]]] = {
     "uchi26_s4_world_attention_neuro": [
         {"src": "wm", "id": "File:7 Tesla MRI of the ex vivo human brain at 100 micron resolution (100 micron MRI acquired FA25 coronal).webm", "ss": 35, "label": "7-Tesla Brain MRI"},
     ],
+    # ---- Vol.27 (Bay Area Japanese Roots / Sen no Rikyu Tea / SF Taiko / Asawa & Noguchi / Concert Hall Acoustics & Timber) ----
+    "uchi27_s1_news_fallback": [
+        {"src": "ia", "id": "SanFrancisco1955CinemascopeFilm", "ss": 35, "label": "1955 San Francisco Cinemascope"},
+    ],
+    "uchi27_s2a_rikyu_tea_part1": [
+        {"src": "wm", "id": "File:Un pont à Kyoto (1897).webm", "ss": 22, "label": "1897 Historical Kyoto"},
+        {"src": "wm", "id": "File:L'éclat d'été au pavillon d'Or.webm", "ss": 35, "label": "Kyoto Classical Architecture"},
+    ],
+    "uchi27_s3a_taiko_sf_part1": [
+        {"src": "ia", "id": "SanFranc1963", "ss": 45, "label": "1963 San Francisco Archive"},
+    ],
+    "uchi27_s3b_asawa_noguchi_part2": [
+        {"src": "ia", "id": "USAF-1064", "ss": 88, "label": "1946 Kyoto Master Artisans"},
+    ],
+    "uchi27_s4_world_acoustics_timber": [
+        {"src": "ia", "id": "USAF-11059", "ss": 600, "label": "1946 Kyoto Traditional Woodwork"},
+    ],
+    # ---- Vol.28 (1860 Kanrin Maru / Gary Snyder & Cold Mountain / Sausalito & Tassajara / Blue Bottle & Kissaten / Forest Bathing) ----
+    "uchi28_s1_news_fallback": [
+        {"src": "ia", "id": "SanFrancisco1955CinemascopeFilm", "ss": 20, "label": "1955 San Francisco Bay Archive"},
+    ],
+    "uchi28_s2a_snyder_northbeach_part1": [
+        {"src": "ia", "id": "SanFranc1963", "ss": 25, "label": "1963 San Francisco North Beach Archive"},
+        {"src": "wm", "id": "File:Un pont à Kyoto (1897).webm", "ss": 22, "label": "1897 Kyoto Classical Temple Stream"},
+    ],
+    "uchi28_s3a_watts_tassajara_part1": [
+        {"src": "wm", "id": "File:Drone flyover video of Mount Hiei.webm", "ss": 35, "label": "Mountain Zen Sanctuary"},
+    ],
+    "uchi28_s3b_bluebottle_kissaten_part2": [
+        {"src": "wm", "id": "File:Tokyo station - fromabove-2017-12-12.webm", "ss": 6, "label": "Tokyo Roastery & Kissaten City"},
+    ],
+    "uchi28_s4_world_forest_bathing": [
+        {"src": "wm", "id": "File:Drone flyover video of Mount Hiei.webm", "ss": 15, "label": "Japanese Forest Bathing Cedar Canopy"},
+    ],
+    # ---- Vol.29 (First Bay Tradition Redwood / Kurosawa Lucas Coppola / Levi's to Kojima Denim / Kanaye Nagasawa Sonoma / Craft Time Capsule) ----
+    "uchi29_s1_news_fallback": [
+        {"src": "ia", "id": "SanFrancisco1955CinemascopeFilm", "ss": 55, "label": "1955 San Francisco Hills & Architecture"},
+    ],
+    "uchi29_s2a_kurosawa_lucas_part1": [
+        {"src": "ia", "id": "SanFranc1963", "ss": 75, "label": "1963 San Francisco Bay Cinema Era"},
+        {"src": "wm", "id": "File:L'éclat d'été au pavillon d'Or.webm", "ss": 30, "label": "Japanese Classical Period Cinema Mood"},
+    ],
+    "uchi29_s3a_levis_kojima_part1": [
+        {"src": "ia", "id": "gov.archives.arc.642010", "ss": 960, "label": "1960 Japan Precision Craft & Looms"},
+    ],
+    "uchi29_s3b_nagasawa_sonoma_part2": [
+        {"src": "ia", "id": "SanFrancisco1955CinemascopeFilm", "ss": 85, "label": "1955 Northern California Coast & Valleys"},
+    ],
+    "uchi29_s4_world_craft_capsule": [
+        {"src": "ia", "id": "USAF-1064", "ss": 120, "label": "1946 Japanese Master Artisans"},
+    ],
 }
 
 # Theme-matched visually-audited HD footage fallback pool for future live-authored news / N2 episodes
@@ -2632,6 +2683,24 @@ async def _build_jp_documentary_video(
         ("盛田昭夫", "もりたあきお"),
         ("三宅一生", "みやけいっせい"),
         ("燕三条", "つばめさんじょう"),
+        ("萩原真", "はぎわらまこと"),
+        ("千利休", "せんのりきゅう"),
+        ("待庵", "たいあん"),
+        ("躙口", "にじりぐち"),
+        ("田中誠一", "たなかせいいち"),
+        ("豊田泰久", "とよたやすひさ"),
+        ("木組み", "きぐみ"),
+        ("咸臨丸", "かんりんまる"),
+        ("福沢諭吉", "ふくざわゆきち"),
+        ("勝海舟", "かつかいしゅう"),
+        ("大徳寺", "だいとくじ"),
+        ("茶亭羽当", "ちゃていはとう"),
+        ("清澄白河", "きよすみしらかわ"),
+        ("森林浴", "しんりんよく"),
+        ("黒澤明", "くろさわあきら"),
+        ("影武者", "かげむしゃ"),
+        ("長澤鼎", "ながさわかなえ"),
+        ("児島", "こじま"),
         ("稲盛和夫", "いなもりかずお"),
         ("柳宗悦", "やなぎむねよし"),
         ("葛飾北斎", "かつしかほくさい"),

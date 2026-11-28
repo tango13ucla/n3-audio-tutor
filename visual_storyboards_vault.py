@@ -475,7 +475,458 @@ CURATED_BEAT_STORYBOARDS: dict[str, list[dict[str, Any]]] = {
         },
     ],
     # =========================================================================
-    # Vol.12 (2026-11-29): Ice Age Generation · 1988 Seikan Undersea Tunnel ·
+    # Vol.27 (2026-11-29): Japanese Culture Across the Pacific
+    #   1894 SF Japanese Tea Garden & Hakone · Sen no Rikyu Tai-an & Urasenke ·
+    #   1968 SF Taiko Dojo · Ruth Asawa & Isamu Noguchi ·
+    #   Yasuhisa Toyota Concert Hall Acoustics & Kigumi Timber Engineering
+    # =========================================================================
+    "uchi27_s2a_rikyu_tea_part1": [
+        # Line 0 (ch 0): 1894 SF Japanese Tea Garden & Makoto Hagiwara
+        {
+            "kind": "wm_image",
+            "id": "File:Japanese Tea Garden San Francisco December 2016 006.jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "1894 · サンフランシスコ日本茶園",
+            "label": "San Francisco Japanese Tea Garden",
+        },
+        # Line 1 (ch 0): Bay Area Japantowns & 100-year living history
+        {
+            "kind": "ia_video",
+            "id": "SanFrancisco1955CinemascopeFilm",
+            "ss": 35,
+            "grade": "warm_archive",
+            "stamp": "1955 · サンフランシスコの記憶",
+            "label": "1955 San Francisco Cinemascope Archive",
+            "fallback_img": "File:Peace Pagoda, San Francisco, CA.jpg",
+        },
+        # Line 2 (ch 0): 1918 Hakone Estate & Gardens in Saratoga
+        {
+            "kind": "wm_image",
+            "id": "File:Hakone Gardens Bridge.jpg",
+            "grade": "editorial",
+            "motion": "pan_right",
+            "stamp": "1918 · シリコンバレー 箱根園",
+            "label": "Hakone Estate and Gardens Saratoga",
+        },
+        # Line 3 (ch 1): Sen no Rikyu & 16th-century Wabi-cha
+        {
+            "kind": "wm_image",
+            "id": "File:Sen no Rikyu JPN.jpg",
+            "grade": "warm_archive",
+            "motion": "push_in",
+            "stamp": "十六世紀 · 茶聖 千利休",
+            "label": "Portrait of Sen no Rikyu",
+        },
+        # Line 4 (ch 1): Two-tatami Tai-an & Nijiriguchi low entrance
+        {
+            "kind": "ia_video",
+            "id": "USAF-11059",
+            "ss": 600,
+            "grade": "warm_archive",
+            "stamp": "1946 · 畳と茶室の静寂",
+            "label": "1946 Kyoto Traditional Tatami & Architecture Archive",
+            "fallback_img": "File:Ro and Kama.jpg",
+        },
+        # Line 5 (ch 1): Wabi-cha quiet refinement
+        {
+            "kind": "wm_image",
+            "id": "File:Ro and Kama.jpg",
+            "grade": "editorial",
+            "motion": "drift_up",
+            "stamp": "侘び茶 · 炉と鉄釜の静けさ",
+            "label": "Urasenke Hearth Ro and Iron Kettle Kama",
+        },
+        # Line 6 (ch 2): Rikyu vs Hideyoshi morning glory & Ichi-go Ichi-e
+        {
+            "kind": "wm_video",
+            "id": "File:Un pont à Kyoto (1897).webm",
+            "ss": 22,
+            "grade": "warm_archive",
+            "stamp": "1897 · 京都の原風景と一期一会",
+            "label": "1897 Lumiere Kyoto Archival Film",
+            "fallback_img": "File:Saihō-ji (Nishikyo Kyoto) hdsr Garden S5 91.jpg",
+        },
+        # Line 7 (ch 2): Urasenke SF & Green Gulch valley tea house
+        {
+            "kind": "wm_video",
+            "id": "File:L'éclat d'été au pavillon d'Or.webm",
+            "ss": 35,
+            "grade": "editorial",
+            "stamp": "茶禅一味 · 受け継がれる茶の湯",
+            "label": "Kyoto Classical Pavilion & Garden",
+            "fallback_img": "File:Ro and Kama.jpg",
+        },
+        # Line 8 (ch 3): 1968 San Francisco Taiko Dojo Seiichi Tanaka
+        {
+            "kind": "ia_video",
+            "id": "SanFranc1963",
+            "ss": 45,
+            "grade": "warm_archive",
+            "stamp": "1963 · サンフランシスコと太平洋",
+            "label": "1963 San Francisco Pacific Coast Film",
+            "fallback_img": "File:Wadaiko drum performance in Bansho-ji - 2.jpg",
+        },
+        # Line 9 (ch 3): North American Wadaiko movement
+        {
+            "kind": "wm_image",
+            "id": "File:Wadaiko drum performance in Bansho-ji - 2.jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "和太鼓 · 北米へ響く鼓動",
+            "label": "Japanese Wadaiko Drum Performance",
+        },
+        # Line 10 (ch 4): Ruth Asawa looped wire sculptures in SF
+        {
+            "kind": "ia_video",
+            "id": "USAF-1064",
+            "ss": 90,
+            "grade": "warm_archive",
+            "stamp": "1946 · 線と空間の手仕事",
+            "label": "1946 Kyoto Fine Craft & Line Archive",
+            "fallback_img": "File:Peace Pagoda, San Francisco, CA.jpg",
+        },
+        # Line 11 (ch 4): Isamu Noguchi Gifu washi Akari lanterns
+        {
+            "kind": "ia_video",
+            "id": "USAF-1064",
+            "ss": 240,
+            "grade": "warm_archive",
+            "stamp": "1951 · 岐阜和紙と光の彫刻",
+            "label": "1946 Japanese Washi Paper Craft Archive",
+            "fallback_img": "File:Nihon mingeikan meguro 2009.JPG",
+        },
+        # Line 12 (ch 5): Yasuhisa Toyota & World Concert Hall Acoustics
+        {
+            "kind": "wm_image",
+            "id": "File:Walt Disney Concert Hall, LA, CA, jjron 22.03.2012.jpg",
+            "grade": "crisp_modern",
+            "motion": "pan_left",
+            "stamp": "建築音響 · 世界の音楽ホール",
+            "label": "Walt Disney Concert Hall Acoustics",
+        },
+        # Line 13 (ch 5): Kigumi nail-free wooden joinery & seismic timber towers
+        {
+            "kind": "wm_image",
+            "id": "File:Katsura Villa, Kyoto 2.jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "木組み · 地震を逃がす木造建築",
+            "label": "Traditional Japanese Wooden Architecture Kyoto",
+        },
+        # Line 14 (ch 5): Deep Japanese cultural resonance across the Pacific
+        {
+            "kind": "wm_video",
+            "id": "File:Drone flyover video of Mount Hiei.webm",
+            "ss": 40,
+            "grade": "editorial",
+            "stamp": "海を越えて響き合う日本文化",
+            "label": "Kyoto Mount Hiei Aerial Forest",
+            "fallback_img": "File:Kare-sansui zen garden, Ryōan-ji, Kyoto 20190416 1.jpg",
+        },
+    ],
+    # =========================================================================
+    # Vol.28 (2026-11-30): Bay Area × Japan Hidden Cultural Map Trilogy Part 2
+    #   1860 Kanrin Maru & Yukichi Fukuzawa · North Beach City Lights & Gary Snyder ·
+    #   Sausalito Watts & Tassajara · SF Ferry Building Blue Bottle & Tokyo Kissaten ·
+    #   Shinrin-yoku Forest Bathing Immunology
+    # =========================================================================
+    "uchi28_s2a_snyder_northbeach_part1": [
+        # Line 0 (ch 0): 1860 Kanrin Maru crossing the Pacific to SF Bay
+        {
+            "kind": "wm_image",
+            "id": "File:Kanrin-Maru-Artwork-by-Suzufuji-Yujiro-c1860.jpg",
+            "grade": "warm_archive",
+            "motion": "push_in",
+            "stamp": "1860 · 幕府軍艦 咸臨丸の太平洋横断",
+            "label": "1860 Kanrin Maru Historic Painting",
+        },
+        # Line 1 (ch 0): Yukichi Fukuzawa iconic 1860 San Francisco portrait
+        {
+            "kind": "wm_image",
+            "id": "File:Fukuzawa Yukichi with the girl of the photo studio.jpg",
+            "grade": "warm_archive",
+            "motion": "drift_up",
+            "stamp": "1860 · 二十五歳の福沢諭吉と旧金山",
+            "label": "1860 Yukichi Fukuzawa in San Francisco",
+        },
+        # Line 2 (ch 0): San Francisco Bay & Golden Gate archive
+        {
+            "kind": "ia_video",
+            "id": "SanFrancisco1955CinemascopeFilm",
+            "ss": 20,
+            "grade": "warm_archive",
+            "stamp": "1955 · 太平洋をつなぐサンフランシスコ湾",
+            "label": "1955 San Francisco Bay Archival Film",
+            "fallback_img": "File:Memorial to the Kanrin Maru.jpg",
+        },
+        # Line 3 (ch 1): North Beach City Lights Bookstore
+        {
+            "kind": "wm_image",
+            "id": "File:City Lights outside.jpg",
+            "grade": "editorial",
+            "motion": "pan_right",
+            "stamp": "1953 · ノースビーチ シティライツ書店",
+            "label": "City Lights Bookstore San Francisco",
+        },
+        # Line 4 (ch 1): 1963 San Francisco Beat & literary streets
+        {
+            "kind": "ia_video",
+            "id": "SanFranc1963",
+            "ss": 25,
+            "grade": "warm_archive",
+            "stamp": "1963 · ビート世代と禅の出会い",
+            "label": "1963 San Francisco Archival Footage",
+            "fallback_img": "File:City Lights outside.jpg",
+        },
+        # Line 5 (ch 1): Gary Snyder decade of Zen training in Kyoto Daitoku-ji
+        {
+            "kind": "wm_video",
+            "id": "File:Un pont à Kyoto (1897).webm",
+            "ss": 22,
+            "grade": "warm_archive",
+            "stamp": "京都 大徳寺 · 十年の禅修行",
+            "label": "1897 Lumiere Historical Kyoto",
+            "fallback_img": "File:Kare-sansui zen garden, Ryōan-ji, Kyoto 20190416 1.jpg",
+        },
+        # Line 6 (ch 2): Han Shan Cold Mountain Poems & Yosemite peaks
+        {
+            "kind": "wm_image",
+            "id": "File:Ansel-adams-monolith-the-face-of-half-dome - edit1.jpg",
+            "grade": "warm_archive",
+            "motion": "push_in",
+            "stamp": "寒山詩とヨセミテ · 東洋の自然観",
+            "label": "Ansel Adams Monolith Half Dome Yosemite",
+        },
+        # Line 7 (ch 2): Northern California mountains & zen stillness
+        {
+            "kind": "wm_video",
+            "id": "File:Drone flyover video of Mount Hiei.webm",
+            "ss": 30,
+            "grade": "editorial",
+            "stamp": "山川草木 · カリフォルニアの深い森",
+            "label": "Mountain Zen Forest Canopy",
+            "fallback_img": "File:Yakushima Cedar (52931597565).jpg",
+        },
+        # Line 8 (ch 3): Alan Watts houseboat community in Sausalito
+        {
+            "kind": "wm_image",
+            "id": "File:Sausalito Bridgway, Hausboot Siedlung (8528459616).jpg",
+            "grade": "editorial",
+            "motion": "pan_left",
+            "stamp": "サウサリート · 海の上の禅と哲学",
+            "label": "Sausalito San Francisco Bay Houseboats",
+        },
+        # Line 9 (ch 3): Tassajara Zen monastery & mindful cooking
+        {
+            "kind": "ia_video",
+            "id": "USAF-11059",
+            "ss": 580,
+            "grade": "warm_archive",
+            "stamp": "1967 · 曹洞宗の禅堂と典座の精神",
+            "label": "1946 Japanese Zen Temple Architecture Archive",
+            "fallback_img": "File:Eihei-ji Temple, Fukui Prefecture; September 2019 (02).jpg",
+        },
+        # Line 10 (ch 4): San Francisco Ferry Building Farmers Market
+        {
+            "kind": "wm_image",
+            "id": "File:San Francisco Ferry Building (cropped).jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "2003 · フェリービルディングの屋台から",
+            "label": "San Francisco Ferry Building",
+        },
+        # Line 11 (ch 4): Pour-over coffee & Tokyo Kissaten Kiyosumi-Shirakawa full circle
+        {
+            "kind": "wm_video",
+            "id": "File:Tokyo station - fromabove-2017-12-12.webm",
+            "ss": 6,
+            "grade": "crisp_modern",
+            "stamp": "2015 · 東京喫茶店から清澄白河へ",
+            "label": "Tokyo Aerial Cityscape",
+            "fallback_img": "File:Blue Bottle Coffee Company.jpg",
+        },
+        # Line 12 (ch 5): Japan 1982 Shinrin-yoku forest bathing immunology
+        {
+            "kind": "wm_image",
+            "id": "File:Yakushima Cedar (52931597565).jpg",
+            "grade": "editorial",
+            "motion": "drift_up",
+            "stamp": "1982 · 森林浴と最新免疫科学",
+            "label": "Yakushima Ancient Cedar Forest Japan",
+        },
+        # Line 13 (ch 5): Biophilic Bay Area Presidio & Golden Gate coast
+        {
+            "kind": "wm_image",
+            "id": "File:Golden Gate Bridge at sunset 1.jpg",
+            "grade": "editorial",
+            "motion": "pan_right",
+            "stamp": "プレシディオ · 自然と共生する都市設計",
+            "label": "Golden Gate Bridge and Presidio San Francisco",
+        },
+        # Line 14 (ch 5): Finding deep cultural roots where you live
+        {
+            "kind": "wm_video",
+            "id": "File:Drone flyover video of Mount Hiei.webm",
+            "ss": 48,
+            "grade": "editorial",
+            "stamp": "足元から広がる太平洋の文化地図",
+            "label": "Forest Ridge Aerial View",
+            "fallback_img": "File:San Francisco Ferry Building (cropped).jpg",
+        },
+    ],
+    # =========================================================================
+    # Vol.29 (2026-12-01): Bay Area × Japan Hidden Cultural Map Trilogy Part 3 (Finale)
+    #   First Bay Tradition Redwood Homes · Kurosawa × Lucas & Coppola Rescuing Kagemusha ·
+    #   SF Levi's to Okayama Kojima Selvedge Denim · Sonoma Grape King Kanaye Nagasawa ·
+    #   Japan as Humanity's Craft Time Capsule in the AI Era
+    # =========================================================================
+    "uchi29_s2a_kurosawa_lucas_part1": [
+        # Line 0 (ch 0): Bernard Maybeck & First Bay Tradition SF/Berkeley architecture
+        {
+            "kind": "wm_image",
+            "id": "File:Palace of Fine Arts San Francisco January 2014 003.jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "1900年代 · 湾岸第一建築伝統と紅木",
+            "label": "Bernard Maybeck Palace of Fine Arts San Francisco",
+        },
+        # Line 1 (ch 0): Honest natural wood & Japanese joinery resonance
+        {
+            "kind": "ia_video",
+            "id": "USAF-11059",
+            "ss": 605,
+            "grade": "warm_archive",
+            "stamp": "素木と借景 · 日本建築との共鳴",
+            "label": "1946 Japanese Traditional Wood Joinery Archive",
+            "fallback_img": "File:Katsura Villa, Kyoto 2.jpg",
+        },
+        # Line 2 (ch 0): San Francisco historic hillside neighborhoods
+        {
+            "kind": "ia_video",
+            "id": "SanFrancisco1955CinemascopeFilm",
+            "ss": 55,
+            "grade": "warm_archive",
+            "stamp": "1955 · サンフランシスコとバークレーの坂道",
+            "label": "1955 San Francisco Hills Archive",
+            "fallback_img": "File:Palace of Fine Arts San Francisco January 2014 003.jpg",
+        },
+        # Line 3 (ch 1): Akira Kurosawa directing on set (1953 Seven Samurai)
+        {
+            "kind": "wm_image",
+            "id": "File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg",
+            "grade": "warm_archive",
+            "motion": "push_in",
+            "stamp": "1953 · 黒澤明監督 撮影現場の記録",
+            "label": "Akira Kurosawa on Set of Seven Samurai 1953",
+        },
+        # Line 4 (ch 1): Lucasfilm Presidio SF Yoda Fountain & Kurosawa inspiration
+        {
+            "kind": "wm_image",
+            "id": "File:Always pass on what you have learned – Yoda, Wiki Education, and guests.jpg",
+            "grade": "editorial",
+            "motion": "pan_left",
+            "stamp": "プレシディオ · 時代劇から生まれた銀河叙事詩",
+            "label": "Yoda Fountain at Lucasfilm Presidio San Francisco",
+        },
+        # Line 5 (ch 1): 1963 San Francisco film pioneers era
+        {
+            "kind": "ia_video",
+            "id": "SanFranc1963",
+            "ss": 75,
+            "grade": "warm_archive",
+            "stamp": "1963 · 湾岸映画人たちの青春時代",
+            "label": "1963 San Francisco Bay Cinema Era",
+            "fallback_img": "File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg",
+        },
+        # Line 6 (ch 2): Rescuing 70-year-old Kurosawa's Kagemusha (1980 Palme d'Or)
+        {
+            "kind": "wm_video",
+            "id": "File:L'éclat d'été au pavillon d'Or.webm",
+            "ss": 30,
+            "grade": "warm_archive",
+            "stamp": "1980 · 太平洋を越えた『影武者』救出劇",
+            "label": "Classical Japanese Historical Atmosphere",
+            "fallback_img": "File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg",
+        },
+        # Line 7 (ch 2): Samurai sword & Kurosawa legacy
+        {
+            "kind": "wm_image",
+            "id": "File:Japanese Samurai Sword And Scabbard; Katana (48708894038).jpg",
+            "grade": "editorial",
+            "motion": "pan_right",
+            "stamp": "1990 · アカデミー名誉賞と師弟の礼",
+            "label": "Traditional Japanese Samurai Katana",
+        },
+        # Line 8 (ch 3): Kojima Jeans Street Okayama & vintage shuttle looms
+        {
+            "kind": "wm_image",
+            "id": "File:Kojima Jeans Street 2021-08 ac (5).jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "岡山県倉敷市児島 · 国産ジーンズの聖地",
+            "label": "Kojima Jeans Street Okayama Japan",
+        },
+        # Line 9 (ch 3): Traditional Japanese aizome indigo & vintage shuttle weaving
+        {
+            "kind": "ia_video",
+            "id": "gov.archives.arc.642010",
+            "ss": 960,
+            "grade": "warm_archive",
+            "stamp": "1960 · 織機と藍染が救った赤耳デニム",
+            "label": "1960 Japanese Precision Craft Archive",
+            "fallback_img": "File:Selvedge denim (4139624603).jpg",
+        },
+        # Line 10 (ch 4): Kanaye Nagasawa Sonoma vineyards ("Grape King of California")
+        {
+            "kind": "wm_image",
+            "id": "File:Bedrock Vineyard in Sonoma Valley California.jpg",
+            "grade": "editorial",
+            "motion": "pan_right",
+            "stamp": "1875 · ソノマの葡萄王 長澤鼎の軌跡",
+            "label": "Sonoma Valley Historic Vineyard California",
+        },
+        # Line 11 (ch 4): California seasonal cuisine & Japanese Kaiseki Shun
+        {
+            "kind": "wm_image",
+            "id": "File:Kaiseki - Kyoto.jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "旬の美学 · カリフォルニア料理と懐石",
+            "label": "Traditional Kyoto Kaiseki Seasonal Cuisine",
+        },
+        # Line 12 (ch 5): Japan as humanity's craft time capsule in AI era
+        {
+            "kind": "ia_video",
+            "id": "USAF-1064",
+            "ss": 120,
+            "grade": "warm_archive",
+            "stamp": "1946 · 手仕事を未来へ渡すタイムカプセル",
+            "label": "1946 Japanese Traditional Master Artisans",
+            "fallback_img": "File:Furusyo aizome.jpg",
+        },
+        # Line 13 (ch 5): Analog film cameras & vinyl revival
+        {
+            "kind": "wm_image",
+            "id": "File:Vintage Bell & Howell Focus-Matic 671 XL Super 8 Zoom Movie Camera, Made In Japan, Circa 1973 (27938881080).jpg",
+            "grade": "warm_archive",
+            "motion": "drift_up",
+            "stamp": "アナログ復権 · フィルムとレコードの温もり",
+            "label": "Vintage Made-in-Japan 1973 Film Camera",
+        },
+        # Line 14 (ch 5): Trilogy grand finale — living deeply in the Bay Area
+        {
+            "kind": "wm_video",
+            "id": "File:Un pont à Kyoto (1897).webm",
+            "ss": 18,
+            "grade": "editorial",
+            "stamp": "三部作完結 · 自分の目で確かめる日常の深み",
+            "label": "Pacific Cultural Bridge Kyoto 1897",
+            "fallback_img": "File:Golden Gate Bridge at sunset 1.jpg",
+        },
+    ],
+    # =========================================================================
+    # Vol.12 (2026-11-30): Ice Age Generation · 1988 Seikan Undersea Tunnel ·
     #                      Kazuo Inamori & JAL Turnaround · Lunar Rover Tech
     # =========================================================================
     "uchi12_s2a_seikan_part1": [
@@ -686,6 +1137,75 @@ CURATED_YOUTUBE_ARCHIVES: dict[str, list[dict[str, Any]]] = {
             "dur": "11:59",
         },
     ],
+    "uchi27_s2a_rikyu_tea_part1": [
+        {
+            "vid": "7KIuwGY7pTk",
+            "title": "旧金山金门公园百年日本茶园历史巡礼（1894 萩原真家族故事）",
+            "source": "旧金山历史影像档案",
+            "start": 10,
+            "dur": "09:40",
+        },
+        {
+            "vid": "kOZC9X97-fQ",
+            "title": "MoMA 纪录片：旧金山日裔雕塑大师露丝·浅泽（铁丝云与公共艺术）",
+            "source": "MoMA 纽约现代艺术博物馆",
+            "start": 15,
+            "dur": "12:15",
+        },
+        {
+            "vid": "7icHjkZwDXc",
+            "title": "世界顶级音乐厅声学大师丰田泰久专访（迪士尼音乐厅与易北爱乐）",
+            "source": "路易威登基金会访谈",
+            "start": 5,
+            "dur": "05:30",
+        },
+    ],
+    "uchi28_s2a_snyder_northbeach_part1": [
+        {
+            "vid": "vOVwsAFjrcQ",
+            "title": "1966 历史珍藏影像：旧金山诗僧加里·斯奈德与禅宗生态诗（THIRTEEN 档案）",
+            "source": "美国公共电视 THIRTEEN 档案",
+            "start": 10,
+            "dur": "08:40",
+        },
+        {
+            "vid": "WxVZxJIYj6o",
+            "title": "加州大学伯克利分校现场：加里·斯奈德谈坐禅、诗与山野（Lunch Poems）",
+            "source": "UC Berkeley 官方影像",
+            "start": 15,
+            "dur": "32:10",
+        },
+        {
+            "vid": "v4irHNuIx4w",
+            "title": "蓝瓶咖啡灵魂原型：东京涩谷百年气息老派吃茶店「茶亭羽当」手冲实拍",
+            "source": "PLAY TOKYO 纪录片",
+            "start": 5,
+            "dur": "04:50",
+        },
+    ],
+    "uchi29_s2a_kurosawa_lucas_part1": [
+        {
+            "vid": "V5pvAm04EgQ",
+            "title": "欧洲电影博物馆致敬黑泽明大银幕回顾展官方预告（《七武士》与《影武者》时代）",
+            "source": "Eye Filmmuseum",
+            "start": 0,
+            "dur": "02:15",
+        },
+        {
+            "vid": "y8WHivuP97c",
+            "title": "好莱坞名导群像致敬黑泽明诞辰：从《罗生门》到《战国英豪》的跨洋师承",
+            "source": "影史访谈档案",
+            "start": 5,
+            "dur": "06:20",
+        },
+        {
+            "vid": "jXol8vcOwyk",
+            "title": "走进日本冈山仓敷儿岛：老式窄幅梭织机与天然蓝染赤耳丹宁圣地巡礼",
+            "source": "Another Side of Japan",
+            "start": 12,
+            "dur": "10:15",
+        },
+    ],
     "uchi12_s2a_seikan_part1": [
         {
             "vid": "GXrEUWjY5qc",
@@ -835,6 +1355,30 @@ CURATED_CHAPTER_POSTERS: dict[str, dict[int, str]] = {
         3: "File:Kawase Zôjôji.jpg",
         4: "File:Saihō-ji (Nishikyo Kyoto) hdsr Garden S5 91.jpg",
         5: "File:A Star of Neurons, Uma Estrela de Neurónios.jpg",
+    },
+    "uchi27_s2a_rikyu_tea_part1": {
+        0: "File:Japanese Tea Garden San Francisco December 2016 006.jpg",
+        1: "File:Sen no Rikyu JPN.jpg",
+        2: "File:Ro and Kama.jpg",
+        3: "File:Wadaiko drum performance in Bansho-ji - 2.jpg",
+        4: "File:Peace Pagoda, San Francisco, CA.jpg",
+        5: "File:Walt Disney Concert Hall, LA, CA, jjron 22.03.2012.jpg",
+    },
+    "uchi28_s2a_snyder_northbeach_part1": {
+        0: "File:Kanrin-Maru-Artwork-by-Suzufuji-Yujiro-c1860.jpg",
+        1: "File:City Lights outside.jpg",
+        2: "File:Ansel-adams-monolith-the-face-of-half-dome - edit1.jpg",
+        3: "File:Sausalito Bridgway, Hausboot Siedlung (8528459616).jpg",
+        4: "File:San Francisco Ferry Building (cropped).jpg",
+        5: "File:Yakushima Cedar (52931597565).jpg",
+    },
+    "uchi29_s2a_kurosawa_lucas_part1": {
+        0: "File:Palace of Fine Arts San Francisco January 2014 003.jpg",
+        1: "File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg",
+        2: "File:Always pass on what you have learned – Yoda, Wiki Education, and guests.jpg",
+        3: "File:Kojima Jeans Street 2021-08 ac (5).jpg",
+        4: "File:Bedrock Vineyard in Sonoma Valley California.jpg",
+        5: "File:Vintage Bell & Howell Focus-Matic 671 XL Super 8 Zoom Movie Camera, Made In Japan, Circa 1973 (27938881080).jpg",
     },
     "uchi12_s2a_seikan_part1": {
         0: "File:Shibuya Crossing at night.jpg",

@@ -994,7 +994,7 @@ def test_v44_anti_tourist_kanazawa_and_feedback_guard() -> None:
 
     # 3. Zero banned tourist/Japan-101 cliches across ALL upcoming pre-exam, reserve, and N2 preview volumes
     pat = dnsg.BANNED_TOURIST_CLICHE_RE
-    for vnum in (12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 26):
+    for vnum in (12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 26, 27, 28, 29):
         mod = importlib.import_module(f"radio_salon_uchi_vol{vnum}")
         for st in getattr(mod, f"SALON_STORIES_UCHI_VOL{vnum}"):
             txt = st.get("title", "") + "\n" + "\n".join(t[1] for t in st.get("turns", []))
@@ -1012,6 +1012,28 @@ def test_v44_anti_tourist_kanazawa_and_feedback_guard() -> None:
     tot_chars26 = sum(len(t[1]) for s in stories26 for t in s["turns"])
     tot_pts26 = sum(len(s.get("point_ids") or []) for s in stories26)
     assert tot_pts26 <= 20 and tot_chars26 / max(1, tot_pts26) >= 580, f"Vol.26 pacing violation: {tot_chars26} chars / {tot_pts26} pts"
+    # 3c. 2026-11-29 dry-test MUST select Vol.27, and FIFO queue order MUST guarantee Vol.27 -> Vol.28 -> Vol.29 consecutively
+    import radio_dialogue_bank as _rdb
+    rad_29 = subprocess.run(
+        [sys.executable, str(BASE_DIR / "generate_daily_radio.py"), "--dry-test", "--dry-date", "2026-11-29"],
+        cwd=str(BASE_DIR), check=True, capture_output=True, text=True,
+    ).stdout
+    for exp27 in ("uchi27_s2a_rikyu_tea_part1", "uchi27_s2b_rikyu_hideyoshi_part2", "uchi27_s3a_taiko_sf_part1", "uchi27_s3b_asawa_noguchi_part2"):
+        assert exp27 in rad_29, f"2026-11-29 dry-test missing Vol.27 chapter {exp27}: {rad_29}"
+    _vol_seq: list[str] = []
+    for _st in _rdb.SALON_STORIES:
+        _m_vp = re.match(r"^(uchi\d+_)", str(_st.get("id") or ""))
+        if _m_vp and _m_vp.group(1) not in _vol_seq:
+            _vol_seq.append(_m_vp.group(1))
+    _i26 = _vol_seq.index("uchi26_")
+    assert _vol_seq[_i26 : _i26 + 4] == ["uchi26_", "uchi27_", "uchi28_", "uchi29_"], f"Expected consecutive Bay Area trilogy after Vol.26, got {_vol_seq[_i26 : _i26 + 4]}"
+    for _vnum in (27, 28, 29):
+        _vmod = importlib.import_module(f"radio_salon_uchi_vol{_vnum}")
+        _sts = getattr(_vmod, f"SALON_STORIES_UCHI_VOL{_vnum}")
+        assert len(_sts) == 6, f"Vol.{_vnum} must have 6 cohesive chapters, got {len(_sts)}"
+        _tc = sum(len(t[1]) for s in _sts for t in s["turns"])
+        _tp = sum(len(s.get("point_ids") or []) for s in _sts)
+        assert _tp <= 20 and _tc / max(1, _tp) >= 580, f"Vol.{_vnum} pacing violation: {_tc} chars / {_tp} pts"
     n2_prev_txt = (BASE_DIR / "n2_prep" / "n2_radio_vol1_preview.py").read_text(encoding="utf-8")
     assert not pat.search(n2_prev_txt), "n2_radio_vol1_preview.py contains banned tourist cliche!"
 
@@ -1125,8 +1147,8 @@ def test_v45_broadcast_authenticity_guard() -> None:
     evs = gdr.split_mandarin_natural("W", "《锵锵三人行》！前些年我坐北陆新干线去石川。", "W_MID")
     assert len(evs) >= 3 and evs[0] == ("W_JAB", "《锵锵三人行》。") and evs[1] == ("PAUSE", 0.34), f"Missing Dou Wentao 0.34s opening beat: {evs}"
 
-    # 5. Upcoming episodes (Vol.18, 12, 13, 24, 25, 26) MUST end with >=10 pure-Chinese banter turns (>=250 chars) for 12s smooth fade-out
-    for vnum in (18, 12, 13, 24, 25, 26):
+    # 5. Upcoming episodes (Vol.18, 12, 13, 24, 25, 26, 27, 28, 29) MUST end with >=10 pure-Chinese banter turns (>=250 chars) for 12s smooth fade-out
+    for vnum in (18, 12, 13, 24, 25, 26, 27, 28, 29):
         mod = importlib.import_module(f"radio_salon_uchi_vol{vnum}")
         last_st = getattr(mod, f"SALON_STORIES_UCHI_VOL{vnum}")[-1]
         tail10 = last_st["turns"][-10:]
@@ -1135,6 +1157,12 @@ def test_v45_broadcast_authenticity_guard() -> None:
         assert len(tail10_txt) >= 250, f"Vol.{vnum} final 10 turns too short for 12s smooth fade-out ({len(tail10_txt)} < 250)!"
 
     assert "apply_backchannel_room_filter" in gdr_src and "_maybe_layer_backchannel" in gdr_src, "Missing v45 studio backchannel engine!"
+    # 6. Anti-ghostly-whisper backchannel guard (2026-11-28 real-ear fix):
+    #    Zero muffled '嗯嗯。' hum, no hollow 210Hz low-cut, and lapel-mic presence gain >= 0.50
+    for spk_bc, cues_bc in gdr.STUDIO_BACKCHANNEL_POOL.items():
+        assert "嗯嗯。" not in cues_bc and "嗯。" not in cues_bc, f"Muffled hum leaked into STUDIO_BACKCHANNEL_POOL[{spk_bc}]: {cues_bc}"
+    assert "freqs - 210.0" not in gdr_src, "Hollow 210Hz backchannel low-cut regressed!"
+    assert "bc_gain = 0.56" in gdr_src and "bc_gain = 0.52" in gdr_src, "Backchannel lapel-mic gain regressed to ghostly whisper!"
     print(f"[PASS 17/18] v45 broadcast authenticity (native W/D/X + Keita JP, real 2012 Zhang Miaoyang {zmy_dur:.2f}s WAV, polyphone map, 0.34s opening beat & 10-turn fade-outs) verified")
 
 
@@ -2169,9 +2197,12 @@ def test_v98_historical_footage_and_zen_cinema_guard() -> None:
     """Gate 32 (v98): Guard 9 curated pre-exam historical storyboards (Vol.26 11/28 .. Vol.17 12/06), YouTube archival footage refs, IA unquote fix, static-MP4 rejection & Jobs x Kyoto Zen video theater."""
     import visual_storyboards_vault as vsv
 
-    # 1. All 9 upcoming episodes (starting tomorrow 2026-11-28 Vol.26 through 2026-12-06 Vol.17) have 15-beat storyboards
+    # 1. All 12 upcoming episodes (2026-11-28 Vol.26, 11/29-12/01 Bay Area Trilogy Vol.27-29, through Vol.17) have 15-beat storyboards
     upcoming_sids = (
         "uchi26_s2a_otogawa_zen_part1",
+        "uchi27_s2a_rikyu_tea_part1",
+        "uchi28_s2a_snyder_northbeach_part1",
+        "uchi29_s2a_kurosawa_lucas_part1",
         "uchi12_s2a_seikan_part1",
         "uchi24_s2a_renaissance_ukiyoe_part1",
         "uchi13_s2a_heisei_1989_part1",

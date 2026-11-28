@@ -616,9 +616,9 @@ HOST_PAN_MAP: dict[str, float] = {
     "ANN": 0.0,
 }
 
-# Natural off-axis studio backchannel murmurs (2-char natural Chinese listening cues, safe on all native voices)
+# Natural lapel-mic studio backchannel cues (2-char crisp Chinese listening cues, zero muffled '嗯嗯' hum)
 STUDIO_BACKCHANNEL_POOL: dict[str, tuple[str, ...]] = {
-    "W": ("没错。", "对对。", "是啊。", "嗯嗯。"),
+    "W": ("没错。", "对对。", "是啊。", "对啊。"),
     "D": ("对啊。", "没错。", "确实。"),
     "X": ("对对。", "没错。", "就是。"),
 }
@@ -1611,17 +1611,24 @@ def apply_host_vocal_timbre(arr: np.ndarray, spk_key: str) -> np.ndarray:
 
 def apply_backchannel_room_filter(arr: np.ndarray) -> np.ndarray:
     """
-    Softly distances a studio backchannel murmur (`对啊`/`没错`/`对对`) to sit ~1.2m across the round table
-    (gentle 260-3400Hz off-axis bandpass + smooth edge fades) so it adds live Phoenix TV room presence
-    without ever competing with the foreground speaker.
+    Preserves full lapel-mic vocal warmth for round-table backchannel cues (`对啊`/`没错`/`对对`)
+    with gentle 75Hz sub-rumble cleanup, subtle >5.2kHz air softness, and consistent RMS leveling
+    so listening cues always sound clearly human and solid across the tea table (never hollow or ghostly).
     """
     if np is None or len(arr) < 320:
         return arr
     spec = np.fft.rfft(arr)
     freqs = np.fft.rfftfreq(len(arr), d=1.0 / SR).astype(np.float32)
-    bp = np.clip((freqs - 210.0) / 140.0, 0.0, 1.0) * np.clip((3800.0 - freqs) / 900.0, 0.25, 1.0)
-    out = np.fft.irfft(spec * bp, n=len(arr)).astype(np.float32)
-    fn = min(int(SR * 0.014), len(out) // 4)
+    hp = np.clip((freqs - 75.0) / 45.0, 0.0, 1.0)
+    air_shelf = np.clip((7200.0 - freqs) / 2000.0, 0.72, 1.0)
+    out = np.fft.irfft(spec * hp * air_shelf, n=len(arr)).astype(np.float32)
+    cur_rms = float(np.sqrt(np.mean(out * out) + 1e-12))
+    if cur_rms > 1e-4:
+        out *= float(np.clip(0.100 / cur_rms, 0.55, 1.85))
+    peak = float(np.max(np.abs(out)))
+    if peak > 0.78:
+        out *= (0.78 / peak)
+    fn = min(int(SR * 0.012), len(out) // 4)
     if fn > 4:
         ramp = 0.5 - 0.5 * np.cos(np.linspace(0.0, np.pi, fn, dtype=np.float32))
         out[:fn] *= ramp
@@ -3546,29 +3553,29 @@ async def main():
                 return
             if has_ja and not has_zh:
                 active_pool = bc_ja_pcm_pool
-                bc_gain = 0.26
+                bc_gain = 0.52
             else:
                 active_pool = bc_pcm_pool
-                bc_gain = 0.31
+                bc_gain = 0.56
             if not active_pool:
                 return
-            # Locate the deepest natural interior comma/breath energy dip inside [32%..68%] of this turn
+            # Locate the deepest natural interior comma/breath pause (100ms window) inside [32%..68%] of this turn
             lo_i = max(0, int(round((t0 + dur * 0.32) * SR)))
             hi_i = min(len(mixer.buf), int(round((t0 + dur * 0.68) * SR)))
             fl = 480  # 20ms frame
             nf = (hi_i - lo_i) // fl
-            if nf < 8:
+            if nf < 10:
                 return
             raw_slice = mixer.buf[lo_i : lo_i + nf * fl]
             mono_slice = 0.5 * (raw_slice[:, 0] + raw_slice[:, 1]) if raw_slice.ndim == 2 else raw_slice
             seg = mono_slice.reshape(nf, fl)
             frms = np.sqrt(np.mean(seg * seg, axis=1) + 1e-12)
-            # 3-frame (60ms) smoothed minimum finds natural breath valleys cleanly
-            sm = np.convolve(frms, np.ones(3, dtype=np.float32) / 3.0, mode="valid")
+            # 5-frame (100ms) smoothed minimum lands cleanly on genuine clause/sentence breath pauses
+            sm = np.convolve(frms, np.ones(5, dtype=np.float32) / 5.0, mode="valid")
             best_f = int(np.argmin(sm))
-            if float(sm[best_f]) > 0.038:
+            if float(sm[best_f]) > 0.028:
                 return
-            dip_sec = (lo_i + (best_f + 1) * fl) / float(SR)
+            dip_sec = (lo_i + (best_f + 2) * fl) / float(SR)
             listeners = [h for h in ("W", "D", "X") if h != spk and active_pool.get(h)]
             if not listeners:
                 return
@@ -3576,7 +3583,7 @@ async def main():
             cues = active_pool[l_spk]
             cue_arr = cues[(bc_state["count"] // max(1, len(listeners))) % len(cues)]
             mixer.place_at(
-                max(t0 + 1.5, dip_sec - 0.03),
+                max(t0 + 1.5, dip_sec - 0.04),
                 cue_arr,
                 gain=bc_gain,
                 pan=host_pan_for(l_spk),
