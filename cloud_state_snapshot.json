@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1795892029,
+  "updatedAt": 1795899973,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -4612,13 +4612,20 @@
       "resetAt": 0,
       "radioMaxSec": 2590,
       "radioPos": [
-        0,
-        1795892029
+        2438,
+        1795899973
       ],
       "radioSig": "59caf390",
       "greenAt": {},
-      "retestAt": {},
-      "learning": {},
+      "retestAt": {
+        "N3-G72": 1795898956
+      },
+      "learning": {
+        "N3-G72": [
+          1,
+          0
+        ]
+      },
       "sched": {
         "N3-G39": [
           0,
@@ -4635,11 +4642,11 @@
           1795887830058
         ],
         "N3-G72": [
-          0,
+          3,
+          3,
           1,
           0,
-          0,
-          1795888215352
+          1795898956406
         ],
         "N3-G85": [
           0,
@@ -4676,7 +4683,14 @@
           0,
           1795892017454
         ]
-      }
+      },
+      "cursor": [
+        "N3-G72",
+        1,
+        "N3-G72",
+        "change_trend",
+        1795898956406
+      ]
     },
     "2026-12-06": {
       "resetAt": 0,
@@ -6003,12 +6017,12 @@
       1795763964
     ],
     "〜とともに": [
-      "todo:20261126",
-      1795764306
+      "todo:20261128",
+      1795898956
     ],
     "〜とともに（伴随着变化／与某人一同）": [
-      "todo:20261126",
-      1795764306
+      "todo:20261128",
+      1795898956
     ],
     "N3L-039": [
       "wip1:20261123",
@@ -7765,62 +7779,6 @@
     }
   },
   "records": [
-    {
-      "id": "VAR9-47",
-      "point": "N3L-403",
-      "choice": "姉から平日の午前中が空いていると聞いて行く予定だ",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-27T06:39:29.000Z"
-    },
-    {
-      "id": "HES:N3-G123",
-      "point": "〜させてもらう",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-27T06:40:04.000Z"
-    },
-    {
-      "id": "N3-G123",
-      "point": "〜させてもらう",
-      "choice": "せてもらっ",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-27T06:40:04.000Z"
-    },
-    {
-      "id": "VAR11-02",
-      "point": "〜てもかまわない",
-      "choice": "でもかまわない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-27T06:42:26.000Z"
-    },
-    {
-      "id": "VAR11-14",
-      "point": "〜きる／〜きれない",
-      "choice": "読みきれない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-27T06:46:24.000Z"
-    },
-    {
-      "id": "HES:VAR6-01",
-      "point": "〜にしたがって",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-27T06:47:29.000Z"
-    },
-    {
-      "id": "VAR6-01",
-      "point": "〜にしたがって",
-      "choice": "にしたがって",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-27T06:47:29.000Z"
-    },
     {
       "id": "VAR12-32",
       "point": "〜だらけ",
@@ -10164,6 +10122,62 @@
       "correct": "true",
       "ask_again": "false",
       "ts": "2026-11-28T06:16:31.000Z"
+    },
+    {
+      "id": "VAR12-21",
+      "point": "〜とともに",
+      "choice": "かわりに",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-28T20:49:16.000Z"
+    },
+    {
+      "id": "RV:RVP-2404",
+      "point": "40:04 原声片段",
+      "choice": "听后复盘:过",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-28T20:52:07.000Z"
+    },
+    {
+      "id": "RV:RVR-N3-G39",
+      "point": "〜うちに",
+      "choice": "听后复盘:再过",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-28T20:52:15.000Z"
+    },
+    {
+      "id": "RV:RVR-N3-G72",
+      "point": "〜とともに",
+      "choice": "听后复盘:过",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-28T20:54:14.000Z"
+    },
+    {
+      "id": "RV:RVR-N3-G38",
+      "point": "〜わけがない",
+      "choice": "听后复盘:过",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-28T20:54:16.000Z"
+    },
+    {
+      "id": "RV:RVW-じゅんび",
+      "point": "準備",
+      "choice": "听后复盘:过",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-28T20:54:20.000Z"
+    },
+    {
+      "id": "RV:RVR-N3-G46",
+      "point": "〜ずに",
+      "choice": "听后复盘:再过",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-28T20:54:30.000Z"
     }
   ]
 }

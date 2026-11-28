@@ -2262,3 +2262,10 @@
 {"id": "VC-話題", "point": "話題", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-11-28T06:16:27.000Z"}
 {"id": "VC-頼る", "point": "頼る", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-11-28T06:16:29.000Z"}
 {"id": "VC-囲む", "point": "囲む", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-11-28T06:16:31.000Z"}
+{"id": "VAR12-21", "point": "〜とともに", "choice": "かわりに", "correct": "false", "ask_again": "false", "ts": "2026-11-28T20:49:16.000Z"}
+{"id": "RV:RVP-2404", "point": "40:04 原声片段", "choice": "听后复盘:过", "correct": "true", "ask_again": "false", "ts": "2026-11-28T20:52:07.000Z"}
+{"id": "RV:RVR-N3-G39", "point": "〜うちに", "choice": "听后复盘:再过", "correct": "false", "ask_again": "false", "ts": "2026-11-28T20:52:15.000Z"}
+{"id": "RV:RVR-N3-G72", "point": "〜とともに", "choice": "听后复盘:过", "correct": "true", "ask_again": "false", "ts": "2026-11-28T20:54:14.000Z"}
+{"id": "RV:RVR-N3-G38", "point": "〜わけがない", "choice": "听后复盘:过", "correct": "true", "ask_again": "false", "ts": "2026-11-28T20:54:16.000Z"}
+{"id": "RV:RVW-じゅんび", "point": "準備", "choice": "听后复盘:过", "correct": "true", "ask_again": "false", "ts": "2026-11-28T20:54:20.000Z"}
+{"id": "RV:RVR-N3-G46", "point": "〜ずに", "choice": "听后复盘:再过", "correct": "false", "ask_again": "false", "ts": "2026-11-28T20:54:30.000Z"}
