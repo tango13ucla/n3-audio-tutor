@@ -2474,8 +2474,8 @@ html = r"""<!DOCTYPE html>
 <meta name="x5-orientation" content="portrait" />
 <meta name="description" content="JLPT __TRACK_LABEL__ · 做题 · 随身听 · 单手记词 · 体律" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#F2ECE0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0E1623" media="(prefers-color-scheme: dark)" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -2489,78 +2489,108 @@ html = r"""<!DOCTYPE html>
 <title>__TRACK_LABEL__</title>
 <style>
   :root {
-    /* Traditional Japanese Pigments (日本の伝統色): 生成り · 白練 · 墨 · 苔色 · 黄土 · 弁柄 */
-    --washi: #F5F2EB;
-    --sheet: #FCFBF8;
-    --sumi: #1C1B18;
-    --ink-2: #48443C;
-    --ink-3: #847E72;
-    --hairline: rgba(28, 27, 24, 0.09);
-    --hairline-strong: rgba(28, 27, 24, 0.17);
-    --track: #E5E0D5;
-    --moss: #2B5F49;
-    --moss-solid: #2D7A56;
-    --moss-soft: rgba(43, 95, 73, 0.10);
-    --moss-border: rgba(43, 95, 73, 0.28);
-    --ochre: #B07D3A;
-    --bengara: #9E3E36;
-    --bengara-soft: rgba(158, 62, 54, 0.10);
-    --tap-bg: #EDEAE1;
-    --hover-bg: #FFFFFF;
-    --soft-bg: #F4F1E8;
-    /* Kyoto Zen Retreat Primary Surface (墨印 on Washi, Quiet Temple Stone in Night) */
-    --cta-bg: #252420;
-    --cta-fg: #F7F5EF;
-    --cta-border: transparent;
-    --cta-hover: #35332D;
+    /* Kawase Hasui Shin-Hanga Pigments (川瀬巴水 新版画): 雪晴奉書和紙 · 藍墨 · 広重藍 · 青磁苔 · 行灯琥珀 · 朱印 */
+    --washi: #F2ECE0;
+    --sheet: #F9F5EC;
+    --sheet-top: #FDFBF5;
+    --sumi: #17202B;
+    --ink-2: #3D4A58;
+    --ink-3: #747E88;
+    --hairline: rgba(23, 36, 54, 0.10);
+    --hairline-strong: rgba(23, 36, 54, 0.20);
+    --track: #DDD6C8;
+    --moss: #285C52;
+    --moss-solid: #266A5D;
+    --moss-soft: rgba(40, 92, 82, 0.095);
+    --moss-border: rgba(40, 92, 82, 0.30);
+    --ochre: #B9732F;
+    --ochre-soft: rgba(185, 115, 47, 0.11);
+    --bengara: #B54336;
+    --bengara-soft: rgba(181, 67, 54, 0.10);
+    --tap-bg: #E6DFD0;
+    --hover-bg: #FCF9F2;
+    --soft-bg: rgba(27, 44, 66, 0.048);
+    /* Hasui Prussian-Indigo Woodblock Stamp Primary Surface (藍染木版) */
+    --cta-bg: #1B2C42;
+    --cta-top: #233854;
+    --cta-fg: #F6F2E9;
+    --cta-border: rgba(23, 36, 54, 0.18);
+    --cta-rim: rgba(255, 250, 240, 0.16);
+    --cta-shadow: 0 3px 12px rgba(20, 34, 54, 0.18);
+    --cta-hover: #253C59;
+    /* Bokashi Atmospheric Sky-to-Lantern Ink Wash & Tactile Washi Fiber (ぼかし · 空摺り · 越前奉書) */
+    --bokashi:
+      radial-gradient(118% 44% at 50% -6%, rgba(56, 94, 138, 0.115) 0%, rgba(74, 108, 146, 0.045) 48%, transparent 82%),
+      radial-gradient(64% 34% at 88% 96%, rgba(196, 134, 62, 0.09) 0%, transparent 72%),
+      linear-gradient(180deg, #EBE6DA 0%, #F2ECE0 30%, #EFE8D9 100%);
+    --card-rim: rgba(255, 253, 248, 0.72);
+    --sheet-shadow: 0 12px 34px rgba(17, 29, 46, 0.12), inset 0 1px 0 rgba(255, 253, 248, 0.75);
+    --print-shadow: 0 10px 26px rgba(16, 28, 44, 0.15), inset 0 0 0 1px rgba(255, 251, 242, 0.22);
+    --grain-op: 0.052;
+    --grain-blend: multiply;
     /* Unified Pan-CJK Kyoto Zen Retreat Typography (一砚墨 · Noto Sans JP + SC 300/400/500) */
     --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
     --sans-jp: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-    /* Living Kyoto Blackboard (Single-Focus Zen Stage: Warm Stone-Washi Day / Deep Matte Slate Night) */
-    --kb-surface: #EFECE3;
-    --kb-border: rgba(28, 27, 24, 0.08);
-    --kb-divider: rgba(28, 27, 24, 0.09);
-    --kb-ink: #1C1B18;
-    --kb-ink-2: #48443C;
-    --kb-ink-3: #847E72;
-    --kb-red: #A43B32;
-    --kb-moss: #2B5F49;
-    --kb-ochre: #9A6B2C;
+    /* Living Kyoto Blackboard (Hasui Stone-Paper Day / Deep Indigo Slate Night) */
+    --kb-surface: #EAE4D7;
+    --kb-border: rgba(23, 36, 54, 0.09);
+    --kb-divider: rgba(23, 36, 54, 0.10);
+    --kb-ink: #17202B;
+    --kb-ink-2: #3D4A58;
+    --kb-ink-3: #747E88;
+    --kb-red: #B54336;
+    --kb-moss: #285C52;
+    --kb-ochre: #A96828;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --washi: #171614;
-      --sheet: #201F1C;
-      --sumi: #EAE5DA;
-      --ink-2: #B9B2A5;
-      --ink-3: #868074;
-      --hairline: rgba(234, 229, 218, 0.09);
-      --hairline-strong: rgba(234, 229, 218, 0.18);
-      --track: #2F2D28;
-      --moss: #62AD89;
-      --moss-solid: #3F8B66;
-      --moss-soft: rgba(98, 173, 137, 0.14);
-      --moss-border: rgba(98, 173, 137, 0.34);
-      --ochre: #D2A35C;
-      --bengara: #D46F66;
-      --bengara-soft: rgba(212, 111, 102, 0.15);
-      --tap-bg: #2B2925;
-      --hover-bg: #272521;
-      --soft-bg: #22201D;
-      --cta-bg: #2A2824;
-      --cta-fg: #F2EDE3;
-      --cta-border: rgba(234, 229, 218, 0.22);
-      --cta-hover: #33312C;
-      --kb-surface: #151715;
-      --kb-border: rgba(234, 229, 218, 0.09);
-      --kb-divider: rgba(234, 229, 218, 0.11);
-      --kb-ink: #F3EFE7;
-      --kb-ink-2: #C8C2B6;
-      --kb-ink-3: #8E887C;
-      --kb-red: #EA8F7E;
-      --kb-moss: #7EC39C;
-      --kb-ochre: #E1B773;
+      /* Kawase Hasui Twilight Night (巴水暮藍 · ベロリン藍 · 雪白奉書 · 行灯暖光) */
+      --washi: #0F1722;
+      --sheet: #162130;
+      --sheet-top: #1B283A;
+      --sumi: #F0EBE1;
+      --ink-2: #B7C1CE;
+      --ink-3: #7C8B9E;
+      --hairline: rgba(188, 208, 232, 0.11);
+      --hairline-strong: rgba(188, 208, 232, 0.22);
+      --track: #223044;
+      --moss: #68B29A;
+      --moss-solid: #3C8973;
+      --moss-soft: rgba(104, 178, 154, 0.14);
+      --moss-border: rgba(104, 178, 154, 0.36);
+      --ochre: #E0A254;
+      --ochre-soft: rgba(224, 162, 84, 0.14);
+      --bengara: #DC7264;
+      --bengara-soft: rgba(220, 114, 100, 0.15);
+      --tap-bg: #1D2B3E;
+      --hover-bg: #1A2738;
+      --soft-bg: rgba(188, 208, 232, 0.06);
+      --cta-bg: #1C2D42;
+      --cta-top: #243954;
+      --cta-fg: #F4EFE6;
+      --cta-border: rgba(198, 218, 240, 0.24);
+      --cta-rim: rgba(212, 230, 250, 0.18);
+      --cta-shadow: 0 4px 16px rgba(3, 8, 16, 0.42);
+      --cta-hover: #28405D;
+      --bokashi:
+        radial-gradient(125% 48% at 50% -8%, rgba(44, 84, 132, 0.38) 0%, rgba(24, 48, 80, 0.18) 46%, transparent 82%),
+        radial-gradient(58% 36% at 86% 94%, rgba(224, 148, 66, 0.11) 0%, transparent 70%),
+        linear-gradient(180deg, #0D1624 0%, #0F1824 44%, #0B121C 100%);
+      --card-rim: rgba(202, 222, 246, 0.10);
+      --sheet-shadow: 0 18px 46px rgba(3, 8, 16, 0.56), inset 0 1px 0 rgba(202, 222, 246, 0.12);
+      --print-shadow: 0 14px 34px rgba(3, 8, 16, 0.52), inset 0 0 0 1px rgba(204, 224, 246, 0.15);
+      --grain-op: 0.058;
+      --grain-blend: soft-light;
+      --kb-surface: #121C29;
+      --kb-border: rgba(188, 208, 232, 0.12);
+      --kb-divider: rgba(188, 208, 232, 0.13);
+      --kb-ink: #F2EDE4;
+      --kb-ink-2: #C2CBD6;
+      --kb-ink-3: #8392A5;
+      --kb-red: #EA887A;
+      --kb-moss: #7BC4AA;
+      --kb-ochre: #E6B268;
     }
   }
 
@@ -2593,7 +2623,8 @@ html = r"""<!DOCTYPE html>
     overflow: hidden;
     overscroll-behavior: none;
     touch-action: manipulation;
-    background: var(--washi);
+    background-color: var(--washi);
+    background-image: var(--bokashi);
     color: var(--sumi);
     font-family: var(--sans);
     -webkit-font-smoothing: antialiased;
@@ -2606,6 +2637,18 @@ html = r"""<!DOCTYPE html>
     flex-direction: column;
     align-items: center;
     padding: calc(14px + env(safe-area-inset-top)) 26px max(16px, env(safe-area-inset-bottom));
+  }
+  /* Echizen Hosho Mulberry Paper Fiber & Baren Tactile Grain (越前奉書和紙 · 馬連手拓質感) */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 115;
+    opacity: var(--grain-op);
+    mix-blend-mode: var(--grain-blend);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23w)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
   }
 
   .zen-shell {
@@ -2967,7 +3010,7 @@ html = r"""<!DOCTYPE html>
     .thumb-nav {
       position: relative;
       z-index: 6;
-      background: var(--washi);
+      background: transparent;
       flex-shrink: 0;
       display: flex;
       justify-content: flex-end;
@@ -3295,7 +3338,7 @@ html = r"""<!DOCTYPE html>
   }
   @media (prefers-color-scheme: dark) {
     .recall-veil-overlay {
-      background: rgba(26, 25, 23, 0.58);
+      background: rgba(15, 23, 34, 0.62);
     }
   }
   .recall-veil-title {
@@ -3328,6 +3371,7 @@ html = r"""<!DOCTYPE html>
     padding: 13px 20px;
     background: var(--sheet);
     border: 1px solid var(--hairline);
+    box-shadow: inset 0 1px 0 var(--card-rim);
     border-radius: 12px;
     font-family: var(--sans-jp);
     font-size: 18.5px;
@@ -3344,7 +3388,7 @@ html = r"""<!DOCTYPE html>
   }
   @media (prefers-color-scheme: dark) {
     .zen-choice {
-      border-color: rgba(234, 229, 218, 0.12);
+      border-color: rgba(188, 208, 232, 0.14);
     }
   }
   .zen-choice:active {
@@ -3381,6 +3425,7 @@ html = r"""<!DOCTYPE html>
     min-height: 64px;
     background: var(--sheet);
     border: 1px solid var(--hairline);
+    box-shadow: inset 0 1px 0 var(--card-rim);
     border-radius: 12px;
     font-family: var(--sans-jp);
     font-size: 24px;
@@ -3394,7 +3439,7 @@ html = r"""<!DOCTYPE html>
   }
   @media (prefers-color-scheme: dark) {
     .listen-num-btn {
-      border-color: rgba(234, 229, 218, 0.12);
+      border-color: rgba(188, 208, 232, 0.14);
     }
   }
   .listen-num-btn:active { background: var(--tap-bg); transform: scale(0.97); }
@@ -3955,9 +4000,10 @@ html = r"""<!DOCTYPE html>
   .sumi-btn {
     flex: 1.45;
     height: 52px;
-    background: var(--cta-bg);
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
     color: var(--cta-fg);
     border: 1px solid var(--cta-border);
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
     border-radius: 12px;
     font-size: 16px;
     font-weight: 500;
@@ -4041,7 +4087,7 @@ html = r"""<!DOCTYPE html>
     flex-shrink: 0;
   }
 
-  /* Story Artwork Presentation (Quiet Documentary Aesthetics) */
+  /* Story Artwork Presentation (Kawase Hasui Shin-Hanga Mounted Print Framing) */
   .radio-art-card {
     position: relative;
     width: 100%;
@@ -4052,12 +4098,20 @@ html = r"""<!DOCTYPE html>
     overflow: hidden;
     background: var(--sheet);
     border: 1px solid var(--hairline);
+    box-shadow: var(--print-shadow);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     cursor: pointer;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.2s ease, box-shadow 0.35s ease;
+  }
+  .radio-art-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(15, 24, 38, 0.07) 0%, transparent 26%, transparent 74%, rgba(11, 18, 28, 0.30) 100%);
   }
   @media (min-width: 860px) and (min-height: 521px) {
     .radio-center { padding-top: 14px; gap: 12px; }
@@ -4487,18 +4541,22 @@ html = r"""<!DOCTYPE html>
     gap: 10px;
   }
   .sleep-moon-wrap {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--ink-3);
-    opacity: 0.65;
-    margin-bottom: 2px;
-    transition: opacity 0.6s ease, color 0.6s ease;
+    color: var(--ochre);
+    opacity: 0.78;
+    margin-bottom: 4px;
+    background: radial-gradient(circle, var(--ochre-soft) 0%, transparent 72%);
+    transition: opacity 0.6s ease, color 0.6s ease, filter 0.6s ease;
   }
   .sleep-moon-wrap.is-playing {
-    color: var(--ink-2);
+    color: var(--ochre);
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(224, 162, 84, 0.34));
     animation: sleepBreath 11s ease-in-out infinite;
   }
   .sleep-act-lbl {
@@ -5234,8 +5292,9 @@ html = r"""<!DOCTYPE html>
     aspect-ratio: 16 / 9;
     border-radius: 12px;
     overflow: hidden;
-    background: #141311;
+    background: #0B121C;
     border: 1px solid var(--hairline);
+    box-shadow: var(--print-shadow);
     flex-shrink: 0;
     cursor: pointer;
     user-select: none;
@@ -6171,6 +6230,7 @@ html = r"""<!DOCTYPE html>
     flex-direction: column;
     justify-content: center;
     touch-action: pan-y;
+    box-shadow: inset 0 1px 0 var(--card-rim);
   }
   .kb-step {
     display: none;
@@ -6421,7 +6481,8 @@ html = r"""<!DOCTYPE html>
     height: 46px;
     border-radius: 12px;
     border: 1px solid var(--cta-border);
-    background: var(--cta-bg);
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
     color: var(--cta-fg);
     font-size: 14.5px;
     font-weight: 500;
@@ -6439,6 +6500,7 @@ html = r"""<!DOCTYPE html>
     background: var(--moss-soft);
     border-color: var(--moss-border);
     color: var(--moss);
+    box-shadow: none;
   }
   .kb-cat-tabs {
     display: flex;
@@ -6674,13 +6736,13 @@ html = r"""<!DOCTYPE html>
       height: 44px;
       padding: 0 18px;
       border-radius: 22px;
-      background: var(--cta-bg);
+      background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
       color: var(--cta-fg);
       border: 1px solid var(--cta-border);
       font-size: 14.5px;
       font-weight: 500;
       letter-spacing: 0.06em;
-      box-shadow: 0 4px 16px rgba(28, 27, 24, 0.16);
+      box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
     }
   }
 
@@ -7106,7 +7168,9 @@ html = r"""<!DOCTYPE html>
   .modal-mask {
     position: fixed;
     inset: 0;
-    background: rgba(28, 27, 24, 0.34);
+    background: rgba(15, 24, 38, 0.36);
+    -webkit-backdrop-filter: blur(2.5px);
+    backdrop-filter: blur(2.5px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -7118,7 +7182,7 @@ html = r"""<!DOCTYPE html>
     transition: opacity 0.2s ease, visibility 0s linear 0.22s;
   }
   @media (prefers-color-scheme: dark) {
-    .modal-mask { background: rgba(10, 9, 8, 0.68); }
+    .modal-mask { background: rgba(5, 10, 18, 0.72); }
   }
   .modal-mask.open {
     opacity: 1;
@@ -7138,8 +7202,9 @@ html = r"""<!DOCTYPE html>
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    background: var(--sheet);
+    background: linear-gradient(180deg, var(--sheet-top) 0%, var(--sheet) 100%);
     border: 1px solid var(--hairline-strong);
+    box-shadow: var(--sheet-shadow);
     border-radius: 16px;
     padding: 24px 22px;
     transform: translate3d(0, 18px, 0) scale(0.985);
@@ -7866,9 +7931,10 @@ html = r"""<!DOCTYPE html>
   }
   .vc-btn.ok {
     flex: 1.32;
-    background: var(--cta-bg);
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
     color: var(--cta-fg);
     border: 1px solid var(--cta-border);
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
     font-weight: 500;
     letter-spacing: 0.08em;
   }
@@ -7884,9 +7950,10 @@ html = r"""<!DOCTYPE html>
   }
   .vc-btn.ga-fuzzy {
     flex: 1.05;
-    background: var(--cta-bg);
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
     color: var(--cta-fg);
     border: 1px solid var(--cta-border);
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
     font-weight: 500;
   }
 
@@ -8724,9 +8791,10 @@ html = r"""<!DOCTYPE html>
     height: 52px;
     padding: 0 20px;
     border-radius: 12px;
-    background: var(--cta-bg);
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
     color: var(--cta-fg);
     border: 1px solid var(--cta-border);
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
     font-size: 15.5px;
     font-weight: 500;
     letter-spacing: 0.07em;
@@ -8734,12 +8802,13 @@ html = r"""<!DOCTYPE html>
     align-items: center;
     justify-content: center;
     gap: 7px;
-    transition: opacity 0.15s ease, transform 0.12s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    transition: opacity 0.15s ease, transform 0.12s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
   }
   .zb-btn-primary.is-done {
     background: var(--moss-soft);
     border-color: var(--moss-border);
     color: var(--moss);
+    box-shadow: none;
     font-weight: 500;
   }
   .zb-btn-primary:active { transform: scale(0.985); opacity: 0.86; }
@@ -9189,10 +9258,10 @@ html = r"""<!DOCTYPE html>
     width: 100%;
     margin-top: 8px;
     margin-bottom: 10px;
-    background: var(--sheet);
+    background: linear-gradient(180deg, var(--sheet-top) 0%, var(--sheet) 100%);
     border: 1px solid var(--hairline);
     border-radius: 12px;
-    box-shadow: none;
+    box-shadow: inset 0 1px 0 var(--card-rim);
     overflow: hidden;
     cursor: pointer;
     z-index: 80;
@@ -9511,6 +9580,7 @@ html = r"""<!DOCTYPE html>
     border-radius: 12px;
     border: 1px solid var(--hairline);
     background: var(--sheet);
+    box-shadow: inset 0 1px 0 var(--card-rim);
     color: var(--sumi);
     font-family: var(--sans-jp);
     font-size: 17.5px;
@@ -9527,14 +9597,15 @@ html = r"""<!DOCTYPE html>
   }
   .mock-opt:active { transform: scale(0.988); }
   .mock-opt.picked {
-    background: var(--cta-bg);
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
     border-color: var(--cta-border);
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
     color: var(--cta-fg);
     font-weight: 500;
   }
   @media (prefers-color-scheme: dark) {
-    .mock-opt { border-color: rgba(234, 229, 218, 0.12); }
-    .mock-opt.picked { border-color: rgba(234, 229, 218, 0.36); }
+    .mock-opt { border-color: rgba(188, 208, 232, 0.14); }
+    .mock-opt.picked { border-color: rgba(188, 208, 232, 0.38); }
   }
   @media (max-height: 700px) {
     .mock-stem { font-size: 20px; line-height: 1.58; margin-bottom: 16px; }
@@ -32520,11 +32591,31 @@ if (Array.isArray(vm.runInNewContext('SLEEP_LIST', sb)) && vm.runInNewContext('S
   }
   sb.switchRadioChannel('daily');
 }
+
+// Self-test 43 (v101): Kawase Hasui Shin-Hanga Tactile Materiality Gate (Yukibare Washi + Berorin-ai Indigo + Bokashi + SVG Fiber Grain + Karazuri Bevel)
+if (!html.includes('--washi: #F2ECE0') || !html.includes('--washi: #0F1722') || !html.includes('--cta-bg: #1B2C42')) {
+  throw new Error('Self-test 43 failed: Kawase Hasui Yukibare light (#F2ECE0) or Berorin-ai twilight dark (#0F1722) palette missing');
+}
+if (!html.includes('--bokashi:') || !html.includes('background-image: var(--bokashi);')) {
+  throw new Error('Self-test 43 failed: Hasui atmospheric bokashi gradient missing on body');
+}
+if (!html.includes('body::after') || !html.includes('feTurbulence') || !html.includes('z-index: 115')) {
+  throw new Error('Self-test 43 failed: Echizen hosho SVG paper-fiber texture overlay missing or wrong z-index');
+}
+if (!html.includes('--cta-rim:') || !html.includes('--card-rim:') || !html.includes('--print-shadow:')) {
+  throw new Error('Self-test 43 failed: woodblock karazuri bevel / print mounting tokens missing');
+}
+if (html.includes('rgba(28, 27, 24, 0.34)') || html.includes('rgba(10, 9, 8, 0.68)')) {
+  throw new Error('Self-test 43 failed: legacy warm-gray modal scrim regressed');
+}
+if (/\.thumb-nav\s*\{[^}]*background:\s*var\(--washi\)/.test(html)) {
+  throw new Error('Self-test 43 failed: opaque .thumb-nav cuts across Hasui bokashi gradient');
+}
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v100"
+SW_CACHE_NAME = "n3-studio-tutor-v101"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()
