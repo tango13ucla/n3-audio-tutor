@@ -6094,29 +6094,54 @@ html = r"""<!DOCTYPE html>
   .mp-pair-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
-    max-width: 340px;
+    max-width: 344px;
     margin: 14px auto 4px;
   }
   .mp-choice-btn {
     background: var(--sheet);
     border: 1px solid var(--hairline-strong);
-    border-radius: 12px;
-    padding: 13px 10px;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    padding: 14px 10px 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     cursor: pointer;
     touch-action: manipulation;
-    transition: background 0.16s ease, border-color 0.16s ease;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
   }
-  .mp-choice-btn:active { background: var(--tap-bg); }
-  .mp-choice-btn.is-right { background: var(--moss-soft); border-color: var(--moss-border); }
-  .mp-choice-btn.is-wrong { border-color: var(--bengara); }
-  .mp-choice-num { font-size: 11px; color: var(--ink-3); letter-spacing: 0.08em; }
-  .mp-choice-ja { font-family: var(--sans-jp); font-size: 20px; font-weight: 400; color: var(--sumi); line-height: 1.25; }
+  .mp-choice-btn:active { background: var(--tap-bg); transform: scale(0.98); }
+  .mp-choice-btn.is-right { background: var(--moss-soft); border-color: var(--moss-border); box-shadow: none; }
+  .mp-choice-btn.is-wrong { background: var(--bengara-soft); border-color: var(--bengara-border); box-shadow: none; }
+  .mp-choice-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--seal);
+    letter-spacing: 0.06em;
+  }
+  .mp-choice-seal {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    border: 1px solid var(--hairline-strong);
+    color: var(--sumi);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mp-choice-btn.is-right .mp-choice-num { color: var(--moss); }
+  .mp-choice-btn.is-right .mp-choice-seal { background: var(--moss); border-color: var(--moss); color: #F7F3EA; }
+  .mp-choice-btn.is-wrong .mp-choice-num { color: var(--bengara); }
+  .mp-choice-btn.is-wrong .mp-choice-seal { background: var(--bengara); border-color: var(--bengara); color: #F7F3EA; }
+  .mp-choice-ja { font-family: var(--sans-jp); font-size: 21px; font-weight: 400; color: var(--sumi); line-height: 1.25; }
   .mp-choice-kana { font-family: var(--sans-jp); font-size: 12px; color: var(--ink-3); }
   .mp-choice-zh { font-size: 12px; color: var(--ink-2); }
   .mp-pitch-svg { display: block; margin: 2px auto 0; height: 14px; color: var(--ink-2); }
@@ -8168,7 +8193,7 @@ html = r"""<!DOCTYPE html>
     font-weight: 500;
   }
 
-  /* v84 Hands-Free Interactive Voice Vocab Coach ("语音对考" · Jobs x Kyoto Zen) */
+  /* v104 Hands-Free Interactive Voice Studio (Kawase Hasui Shin-Hanga × Kyoto Zen) */
   .vc-aux-btn.voice-entry {
     gap: 6px;
     padding: 0 11px;
@@ -8190,65 +8215,73 @@ html = r"""<!DOCTYPE html>
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 12px 8px 6px;
+    padding: 10px 8px 6px;
     gap: 0;
   }
   @keyframes zenOrbListen {
     0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 var(--moss-soft); }
-    50% { transform: scale(1.045); box-shadow: 0 0 0 14px transparent; }
+    50% { transform: scale(1.03); box-shadow: 0 0 0 10px transparent; }
   }
   @keyframes zenOrbSpeak {
-    0%, 100% { transform: scale(1); opacity: 0.92; }
-    50% { transform: scale(1.03); opacity: 1; }
+    0%, 100% { transform: scale(1); opacity: 0.88; }
+    50% { transform: scale(1.02); opacity: 1; }
   }
   .vc-voice-orb {
-    width: 60px;
-    height: 60px;
+    width: 46px;
+    height: 46px;
     flex-shrink: 0;
     border-radius: 50%;
-    border: 1.5px solid var(--hairline-strong);
-    background: transparent;
+    border: 1px solid var(--hairline-strong);
+    background: var(--sheet);
+    box-shadow: inset 0 1px 0 var(--card-rim);
     color: var(--ink-2);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 14px;
-    transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    margin-bottom: 11px;
+    transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, transform 0.22s ease;
     cursor: pointer;
     touch-action: manipulation;
   }
+  .vc-voice-orb svg { width: 19px; height: 19px; }
   .vc-voice-orb.is-speaking {
-    border-color: var(--sumi);
-    color: var(--sumi);
+    border-color: var(--ochre);
+    background: var(--ochre-soft);
+    color: var(--ochre);
+    box-shadow: none;
     animation: zenOrbSpeak 1.9s ease-in-out infinite;
   }
   .vc-voice-orb.is-listening {
     border-color: var(--moss);
     background: var(--moss-soft);
     color: var(--moss);
-    animation: zenOrbListen 1.5s ease-in-out infinite;
+    box-shadow: none;
+    animation: zenOrbListen 1.55s ease-in-out infinite;
   }
   .vc-voice-orb.is-ok {
     border-color: var(--moss-border);
     background: var(--moss-soft);
     color: var(--moss);
+    box-shadow: none;
   }
   .vc-voice-orb.is-coach {
-    border-color: var(--bengara);
+    border-color: var(--bengara-border);
+    background: var(--bengara-soft);
     color: var(--bengara);
+    box-shadow: none;
   }
   .vc-voice-status {
     font-size: 13px;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
     min-height: 20px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     text-wrap: balance;
   }
   .vc-voice-status.ok { color: var(--moss); }
   .vc-voice-status.ng { color: var(--bengara); }
-  .vc-voice-status.live { color: var(--ink-2); }
+  .vc-voice-status.live { color: var(--sumi); }
   .vc-voice-cue-kanji {
     font-family: var(--sans-jp);
     font-size: 40px;
@@ -8260,25 +8293,25 @@ html = r"""<!DOCTYPE html>
     text-wrap: balance;
   }
   .vc-voice-cue-zh {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 400;
     color: var(--sumi);
     line-height: 1.5;
-    max-width: 310px;
+    max-width: 314px;
     text-wrap: balance;
   }
   .vc-voice-cue-zh.sub {
-    font-size: 16px;
+    font-size: 15.5px;
     color: var(--ink-2);
   }
   .vc-voice-heard {
-    margin-top: 14px;
-    min-height: 22px;
-    font-size: 13.5px;
+    margin-top: 12px;
+    min-height: 20px;
+    font-size: 13px;
     color: var(--ink-3);
     letter-spacing: 0.02em;
-    max-width: 310px;
-    line-height: 1.5;
+    max-width: 316px;
+    line-height: 1.48;
     text-wrap: balance;
   }
   .vc-voice-heard.ok { color: var(--moss); font-weight: 500; }
@@ -8305,72 +8338,135 @@ html = r"""<!DOCTYPE html>
     margin-top: 12px;
     font-size: 12px;
     color: var(--ink-3);
-    opacity: 0.78;
     letter-spacing: 0.03em;
     text-wrap: balance;
-  }
-  .voice-num-row {
-    display: flex;
+    display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    margin-top: 18px;
+    gap: 6px 10px;
+  }
+  .voice-kw-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .voice-kw-chip b {
+    font-weight: 500;
+    color: var(--seal);
+    letter-spacing: 0.03em;
+  }
+  .voice-kw-chip.quiet b {
+    color: var(--ink-2);
+  }
+  .voice-num-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 316px;
+    margin-top: 16px;
   }
   .voice-num-pill {
-    width: 54px;
-    height: 54px;
-    flex-shrink: 0;
-    border-radius: 50%;
+    padding: 12px 6px 11px;
+    border-radius: 6px;
     border: 1px solid var(--hairline-strong);
-    background: transparent;
+    background: var(--sheet);
+    box-shadow: inset 0 1px 0 var(--card-rim);
     color: var(--sumi);
     font-family: var(--sans);
-    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
+  }
+  .voice-num-seal {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    border: 1px solid var(--hairline-strong);
+    font-size: 12px;
     font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--sumi);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.14s ease;
   }
-  .voice-num-pill:active {
-    transform: scale(0.95);
+  .voice-num-kw {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--seal);
+    letter-spacing: 0.05em;
+  }
+  .voice-num-pill.is-live {
+    border-color: var(--moss-border);
+  }
+  .voice-num-pill.is-dim,
+  .mp-choice-btn.is-dim {
+    opacity: 0.44;
+    box-shadow: none;
+  }
+  .voice-num-pill.is-dim .voice-num-kw,
+  .mp-choice-btn.is-dim .mp-choice-num {
+    color: var(--ink-3);
+  }
+  .voice-num-pill.is-right {
     border-color: var(--moss-border);
     background: var(--moss-soft);
-    color: var(--moss);
+    box-shadow: none;
+  }
+  .voice-num-pill.is-right .voice-num-seal { background: var(--moss); border-color: var(--moss); color: #F7F3EA; }
+  .voice-num-pill.is-right .voice-num-kw { color: var(--moss); }
+  .voice-num-pill.is-wrong {
+    border-color: var(--bengara-border);
+    background: var(--bengara-soft);
+    box-shadow: none;
+  }
+  .voice-num-pill.is-wrong .voice-num-seal { background: var(--bengara); border-color: var(--bengara); color: #F7F3EA; }
+  .voice-num-pill.is-wrong .voice-num-kw { color: var(--bengara); }
+  .voice-num-pill:active {
+    transform: scale(0.97);
+    border-color: var(--moss-border);
+    background: var(--moss-soft);
   }
   .voice-conj-tag {
     display: inline-block;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
     letter-spacing: 0.06em;
-    color: var(--moss);
+    color: var(--seal);
     margin-bottom: 6px;
   }
   .voice-rule-line {
     margin-top: 10px;
     font-size: 14.5px;
-    line-height: 1.6;
+    line-height: 1.62;
     color: var(--ink-2);
-    max-width: 316px;
+    max-width: 336px;
     text-wrap: pretty;
   }
   .voice-model-ja {
     font-family: var(--sans-jp);
-    font-size: 21px;
+    font-size: 19.5px;
     font-weight: 400;
     color: var(--sumi);
     line-height: 1.5;
-    max-width: 320px;
-    margin-top: 6px;
+    max-width: 344px;
+    margin-top: 12px;
     text-wrap: balance;
   }
   .voice-model-zh {
     font-size: 13.5px;
     color: var(--ink-3);
     margin-top: 4px;
-    max-width: 310px;
+    max-width: 324px;
     line-height: 1.5;
     text-wrap: pretty;
   }
@@ -8385,11 +8481,11 @@ html = r"""<!DOCTYPE html>
   .vc-btn.voice-exhale:active { opacity: 0.82; transform: scale(0.988); }
   @media (max-height: 700px) {
     .vc-voice-stage { padding: 4px 6px 2px; }
-    .vc-voice-orb { width: 42px; height: 42px; margin-bottom: 6px; }
-    .vc-voice-orb svg { width: 18px; height: 18px; }
+    .vc-voice-orb { width: 38px; height: 38px; margin-bottom: 6px; }
+    .vc-voice-orb svg { width: 16px; height: 16px; }
     .vc-voice-status { margin-bottom: 6px; font-size: 12px; min-height: 18px; }
     .vc-voice-cue-kanji { font-size: 30px; margin-bottom: 4px; }
-    .vc-voice-cue-zh { font-size: 17px; }
+    .vc-voice-cue-zh { font-size: 16.5px; }
     .vc-voice-cue-zh.sub { font-size: 14px; }
     .vc-voice-heard { margin-top: 6px; min-height: 18px; font-size: 12px; }
     .vc-voice-reveal .vc-chunk { font-size: 25px; }
@@ -8397,9 +8493,11 @@ html = r"""<!DOCTYPE html>
     .vc-voice-reveal .vc-kana { font-size: 17.5px; margin-top: 4px; margin-bottom: 3px; }
     .vc-voice-reveal .vc-zh { font-size: 14.5px; }
     .vc-voice-reveal .vc-hook { margin-top: 8px; padding-top: 8px; }
-    .vc-voice-hint { margin-top: 7px; font-size: 11.5px; }
-    .voice-num-row { margin-top: 10px; gap: 12px; }
-    .voice-num-pill { width: 44px; height: 44px; font-size: 16px; }
+    .vc-voice-hint { margin-top: 7px; font-size: 11.5px; gap: 4px 8px; }
+    .voice-num-row { margin-top: 10px; gap: 8px; }
+    .voice-num-pill { padding: 9px 4px 8px; gap: 3px; }
+    .voice-num-seal { width: 20px; height: 20px; font-size: 11px; }
+    .voice-num-kw { font-size: 12.5px; }
     .voice-conj-tag { font-size: 12px; margin-bottom: 3px; }
     .voice-rule-line { margin-top: 6px; font-size: 13px; line-height: 1.48; }
     .voice-model-ja { font-size: 17.5px; margin-top: 4px; line-height: 1.42; }
@@ -16015,19 +16113,22 @@ const JA_ASR = (() => {
       .filter(Boolean);
     const tgtH = toHira(targetKana || "");
     for (let i = 0; i < alts.length; i++) {
-      const h = toHira(alts[i]);
-      const k = resolveKana(alts[i]);
-      if (tgtH && (h === tgtH || k === tgtH)) continue;
-      if (/^(?:もういちど|もう1ど|もっかい|もういっかい|りぴーと|もう一度|もう一回)$/.test(h) || /^(?:もういちど|もっかい|もういっかい|りぴーと)$/.test(k)) {
+      const raw = alts[i];
+      const norm = raw.replace(/[\s。、？！.,!?「」『』]+/g, "").toLowerCase();
+      const h = toHira(norm);
+      const k = resolveKana(norm);
+      if (tgtH && (h === tgtH || k === tgtH || h.includes(tgtH) || k.includes(tgtH) || (h.length >= 2 && tgtH.includes(h)) || (k.length >= 2 && tgtH.includes(k)))) continue;
+      // Bilingual JP + ZH voice commands (natural phrases, never brittle ^...$ only!)
+      if (/(?:もういちど|もう1ど|もっかい|もういっかい|りぴーと|もう一度|もう一回)/.test(h) || /(?:もういちど|もっかい|もういっかい|りぴーと)/.test(k) || /(?:重听|再听|再念|再问|再读|重复|再来一遍|没听清)/.test(norm)) {
         return "repeat";
       }
-      if (/^(?:ゆっくり|おそく|遅く|もうすこしゆっくり|もう少しゆっくり|すろー)$/.test(h) || /^(?:ゆっくり|おそく|もうすこしゆっくり|すろー)$/.test(k)) {
+      if (/(?:ゆっくり|おそく|遅く|もうすこしゆっくり|もう少しゆっくり|すろー)/.test(h) || /(?:ゆっくり|おそく|もうすこしゆっくり|すろー)/.test(k) || /(?:慢听|慢一点|慢点|放慢|太快)/.test(norm)) {
         return "slow";
       }
-      if (/^(?:すとっぷ|ぽーず|おわり|終わり|やめる|とめて|止めて|いちじていし|一時停止)$/.test(h) || /^(?:すとっぷ|ぽーず|おわり|やめる|とめて|いちじていし)$/.test(k)) {
+      if (/(?:すとっぷ|ぽーず|おわり|終わり|やめる|とめて|止めて|いちじていし|一時停止)/.test(h) || /(?:すとっぷ|ぽーず|おわり|やめる|とめて|いちじていし)/.test(k) || /(?:暂停|停一下|先停|停止|别练了|退出)/.test(norm)) {
         return "pause";
       }
-      if (/^(?:わからない|わかんない|わかりません|分かりません|分からない|ぱす|すきっぷ|つぎ|次|とばす|飛ばす)$/.test(h) || /^(?:わからない|わかんない|わかりません|ぱす|すきっぷ|つぎ|とばす)$/.test(k)) {
+      if (/(?:わからない|わかんない|わかりません|分かりません|分からない|ぱす|すきっぷ|とばす|飛ばす)/.test(h) || /^(?:つぎ|次)$/.test(h) || /(?:わからない|わかんない|わかりません|ぱす|すきっぷ|とばす)/.test(k) || /(?:不知道|不会|忘了|跳过|听答案|听讲解|不清楚|不记得)/.test(norm)) {
         return "skip";
       }
     }
@@ -16040,31 +16141,61 @@ const JA_ASR = (() => {
       .filter(Boolean);
     const list = Array.isArray(choices) ? choices : [];
     const maxN = Math.min(3, list.length || 3);
+
+    const stripZhFillers = s => s
+      .replace(/^(?:嗯|呃|额|啊|哦|えっと|えーと|あの|那个|就是|应该是|可能是|我选|我想选|答えは|こたえは)+/, "")
+      .replace(/(?:です|だ|かな|ね|よ|ですね|だと思います|吧|啊|呀|呢|哦|啦|号|项|个|选项)+$/, "");
+
     for (let i = 0; i < alts.length; i++) {
       const raw = alts[i];
-      const norm = raw.replace(/[\s。、？！.,!?「」『』]/g, "").toLowerCase();
+      const norm = raw.replace(/[\s。、？！.,!?「」『』：:]+/g, "").toLowerCase();
+      if (!norm) continue;
       const h = toHira(norm);
       const k = resolveKana(norm);
-      if (/^(?:1|１|一|いち|いちばん|1ばん|１ばん|一番|1番|１番|ひとつ|1つ|一つ|さいしょ|最初|第1|第一|one|1ばんめ|一番目)(?:です|だ|かな|ね|よ)?$/.test(norm) || /^(?:いち|いちばん|ひとつ|さいしょ|いちばんめ)(?:です|だ|かな)?$/.test(h) || /^(?:いち|いちばん|ひとつ|さいしょ)$/.test(k)) {
+      const st = stripZhFillers(norm);
+      const sh = stripZhFillers(h);
+
+      // 1. Explicit Chinese + Japanese prefixed/ordinal patterns (zero \b bug!)
+      if (/(?:选项|选个|选的?是?|选|第|答案是?|应该是?|要)(?:1|１|一|壹|a|诶|衣|医|依)|(?:1|１|一|a)(?:号|项|个|选项|番|ばん|番目|ばんめ|つ)|(?:いちばん|一番|ひとつ|一つ|さいしょ|最初|一鸡班|一起帮)/.test(norm) || /(?:いちばん|ひとつ|さいしょ|いちばんめ)/.test(h) || /(?:いちばん|ひとつ|さいしょ)/.test(k)) {
         if (maxN >= 1) return { idx: 0, heard: raw };
       }
-      if (/^(?:2|２|二|に|にばん|2ばん|２ばん|二番|2番|２番|ふたつ|2つ|二つ|まんなか|真ん中|第2|第二|two|2ばんめ|二番目)(?:です|だ|かな|ね|よ)?$/.test(norm) || /^(?:に|にばん|ふたつ|まんなか|にばんめ)(?:です|だ|かな)?$/.test(h) || /^(?:に|にばん|ふたつ|まんなか)$/.test(k)) {
+      if (/(?:选项|选个|选的?是?|选|第|答案是?|应该是?|要)(?:2|２|二|两|俩|贰|b|逼|儿|而|耳|尔)|(?:2|２|二|两|b)(?:号|项|个|选项|番|ばん|番目|ばんめ|つ)|(?:にばん|二番|ふたつ|二つ|まんなか|真ん中|尼班|你班)/.test(norm) || /(?:にばん|ふたつ|まんなか|にばんめ)/.test(h) || /(?:にばん|ふたつ|まんなか)/.test(k)) {
         if (maxN >= 2) return { idx: 1, heard: raw };
       }
-      if (/^(?:3|３|三|さん|さんばん|3ばん|３ばん|三番|3番|３番|みっつ|3つ|三つ|さいご|最後|第3|第三|three|3ばんめ|三番目)(?:です|だ|かな|ね|よ)?$/.test(norm) || /^(?:さん|さんばん|みっつ|さいご|さんばんめ)(?:です|だ|かな)?$/.test(h) || /^(?:さん|さんばん|みっつ|さいご)$/.test(k)) {
+      if (/(?:选项|选个|选的?是?|选|第|答案是?|应该是?|要)(?:3|３|三|叁|c|西|山|散|伞)|(?:3|３|三|c)(?:号|项|个|选项|番|ばん|番目|ばんめ|つ)|(?:さんばん|三番|みっつ|三つ|さいご|最後|三班)/.test(norm) || /(?:さんばん|みっつ|さいご|さんばんめ)/.test(h) || /(?:さんばん|みっつ|さいご)/.test(k)) {
+        if (maxN >= 3) return { idx: 2, heard: raw };
+      }
+      // Left / Middle / Right natural spoken cues matching horizontal harikomi plate layout!
+      if (maxN === 2) {
+        if (/^(?:左|左边|左侧|左面|ひだり|左のほう)$/.test(st) || /左边|左侧|ひだり/.test(norm)) return { idx: 0, heard: raw };
+        if (/^(?:右|右边|右侧|右面|みぎ|右のほう)$/.test(st) || /右边|右侧|みぎ/.test(norm)) return { idx: 1, heard: raw };
+      } else if (maxN === 3) {
+        if (/^(?:左|左边|左侧|左面|ひだり)$/.test(st) || /左边|左侧|ひだり/.test(norm)) return { idx: 0, heard: raw };
+        if (/^(?:中|中间|当中|まんなか)$/.test(st) || /中间|まんなか/.test(norm)) return { idx: 1, heard: raw };
+        if (/^(?:右|右边|右侧|右面|みぎ)$/.test(st) || /右边|右侧|みぎ/.test(norm)) return { idx: 2, heard: raw };
+      }
+
+      // 2. Standalone / short spoken number or ASR homophone (both ZH & JP!)
+      if (["1", "１", "一", "壹", "衣", "医", "移", "依", "a", "诶", "one", "first", "いち", "いっち", "位置", "市", "いー", "イー"].includes(st) || ["いち", "いっち", "いちばん"].includes(sh) || ["いち", "いちばん"].includes(k)) {
+        if (maxN >= 1) return { idx: 0, heard: raw };
+      }
+      if (["2", "２", "二", "两", "俩", "贰", "儿", "而", "耳", "尔", "b", "逼", "two", "second", "に", "ニ", "荷", "煮", "似", "あー", "アー"].includes(st) || ["に", "にばん"].includes(sh) || ["に", "にばん"].includes(k)) {
+        if (maxN >= 2) return { idx: 1, heard: raw };
+      }
+      if (["3", "３", "三", "叁", "山", "散", "伞", "删", "c", "西", "three", "third", "さん", "サン", "参", "酸", "産"].includes(st) || ["さん", "さんばん"].includes(sh) || ["さん", "さんばん"].includes(k)) {
         if (maxN >= 3) return { idx: 2, heard: raw };
       }
     }
-    // Fallback: if he repeated a distinctive Japanese option phrase directly
+    // 3. Fallback: if he repeated a distinctive Japanese option phrase directly
     if (list.length >= 2) {
       let bestIdx = -1;
       let bestScore = 0;
       for (let i = 0; i < alts.length; i++) {
         const aK = resolveKana(alts[i]);
-        if (aK.length < 4) continue;
+        if (aK.length < 3) continue;
         list.forEach((opt, idx) => {
           const oK = resolveKana(opt);
-          if (!oK || oK.length < 4) return;
+          if (!oK || oK.length < 3) return;
           if (oK.includes(aK) || aK.includes(oK)) {
             const sc = Math.min(aK.length, oK.length) / Math.max(aK.length, oK.length);
             if (sc > bestScore && sc >= 0.45) {
@@ -16373,9 +16504,11 @@ const JA_ASR = (() => {
     const isSentenceMode = !!(handlers && handlers.sentenceMode);
     const silenceMs = (handlers && handlers.silenceMs) || (isSentenceMode ? 2100 : 1200);
     const maxCapMs = (handlers && handlers.maxCapMs) || (isSentenceMode ? 12500 : 7500);
+    const earlySettleMs = (handlers && handlers.earlySettleMs) || 320;
+    const reqLang = String((handlers && handlers.lang) || "ja-JP");
     try {
       rec = new SR();
-      rec.lang = "ja-JP";
+      rec.lang = reqLang;
       rec.interimResults = true;
       rec.maxAlternatives = 5;
       // Continuous capture prevents Android Chrome from chopping you off when pausing 0.6s mid-sentence!
@@ -16385,14 +16518,35 @@ const JA_ASR = (() => {
       return false;
     }
 
+    const myRec = rec;
     active = true;
     activeTag = String(tag || "");
     let committed = false;
     let latestAlts = [];
+    const startedAt = Date.now();
+    let restartedOnce = false;
+    let rearmTimer = null;
+
+    function clearRearm() {
+      if (rearmTimer) {
+        clearTimeout(rearmTimer);
+        rearmTimer = null;
+      }
+    }
+
+    function trySilentRearm() {
+      restartedOnce = true;
+      clearRearm();
+      rearmTimer = setTimeout(() => {
+        if (!active || committed || rec !== myRec) return;
+        try { myRec.start(); } catch (e) { commitCaptured(); }
+      }, 120);
+    }
 
     function commitCaptured() {
       if (committed) return;
       committed = true;
+      clearRearm();
       const doneCb = handlers && handlers.onFinal;
       const emptyCb = handlers && handlers.onEmpty;
       const endCb = handlers && handlers.onEnd;
@@ -16409,53 +16563,93 @@ const JA_ASR = (() => {
     commitFn = commitCaptured;
 
     rec.onresult = (ev) => {
-      if (!active || committed || !ev || !ev.results) return;
-      // Assemble complete utterance across all continuous segments (primary + up to 5 alternatives of tail)
-      let prefixFinal = "";
-      const tailAlts = [];
+      if (!active || committed || rec !== myRec || !ev || !ev.results) return;
+      // Assemble utterance cleanly across continuous segments with Android Chrome duplicate suppression
+      const finalPieces = [];
+      const interimAlts = [];
+      let lastFinalAlts = [];
       for (let i = 0; i < ev.results.length; i++) {
         const res = ev.results[i];
         if (!res || !res.length) continue;
-        if (i < ev.results.length - 1) {
-          prefixFinal += String((res[0] && res[0].transcript) || "").trim();
+        const primary = String((res[0] && res[0].transcript) || "").trim();
+        if (res.isFinal) {
+          if (primary) {
+            const joinedSoFar = finalPieces.join("");
+            if (joinedSoFar && primary.startsWith(joinedSoFar)) {
+              finalPieces.length = 0;
+              finalPieces.push(primary);
+            } else if (!finalPieces.length || finalPieces[finalPieces.length - 1] !== primary) {
+              finalPieces.push(primary);
+            }
+          }
+          lastFinalAlts = [];
+          for (let j = 0; j < res.length; j++) {
+            const tr = String((res[j] && res[j].transcript) || "").trim();
+            if (tr && !lastFinalAlts.includes(tr)) lastFinalAlts.push(tr);
+          }
         } else {
           for (let j = 0; j < res.length; j++) {
             const tr = String((res[j] && res[j].transcript) || "").trim();
-            if (tr && !tailAlts.includes(tr)) tailAlts.push(tr);
+            if (tr && !interimAlts.includes(tr)) interimAlts.push(tr);
           }
         }
       }
+      const prefixFinal = finalPieces.join("");
       const combined = [];
-      if (tailAlts.length) {
-        tailAlts.forEach(t => {
-          const full = (prefixFinal + t).trim();
-          if (full && !combined.includes(full)) combined.push(full);
+      const pushUnique = (s) => {
+        const v = String(s || "").trim();
+        if (v && !combined.includes(v)) combined.push(v);
+      };
+      if (interimAlts.length) {
+        interimAlts.forEach(t => {
+          if (prefixFinal && t.startsWith(prefixFinal)) pushUnique(t);
+          else pushUnique(prefixFinal + t);
+          pushUnique(t);
         });
-      } else if (prefixFinal) {
-        combined.push(prefixFinal.trim());
       }
+      if (lastFinalAlts.length) {
+        const headWithoutLast = finalPieces.slice(0, -1).join("");
+        lastFinalAlts.forEach(t => {
+          if (headWithoutLast && t.startsWith(headWithoutLast)) pushUnique(t);
+          else pushUnique(headWithoutLast + t);
+          pushUnique(t);
+        });
+      }
+      if (prefixFinal) pushUnique(prefixFinal);
       if (!combined.length) return;
       latestAlts = combined;
       if (handlers && handlers.onInterim) {
-        handlers.onInterim(combined[0]);
+        handlers.onInterim(combined[0], combined);
       }
-      // Reset smart silence auto-finish timer whenever speech progresses!
+      // Early snap-settle when user clearly spoke a valid command or choice keyword
+      let waitMs = silenceMs;
+      if (handlers && typeof handlers.canEarlySettle === "function") {
+        try {
+          if (handlers.canEarlySettle(combined)) waitMs = Math.min(waitMs, earlySettleMs);
+        } catch (e) {}
+      }
       if (silenceTimer) clearTimeout(silenceTimer);
       silenceTimer = setTimeout(() => {
         commitCaptured();
-      }, silenceMs);
+      }, waitMs);
     };
 
     rec.onerror = (ev) => {
-      if (!active || committed) return;
+      if (!active || committed || rec !== myRec) return;
       const code = String((ev && ev.error) || "");
       // If we already captured real speech before a minor timeout/no-speech event, commit it cleanly!
       if (latestAlts.length && (code === "no-speech" || code === "aborted")) {
         commitCaptured();
         return;
       }
+      // On premature Android Chrome no-speech right after opening the mic, silently re-arm once
+      if (code === "no-speech" && !latestAlts.length && !restartedOnce && (Date.now() - startedAt) < 2200) {
+        trySilentRearm();
+        return;
+      }
       if (code === "no-speech" && handlers && handlers.onEmpty) {
         committed = true;
+        clearRearm();
         stop();
         handlers.onEmpty();
         return;
@@ -16471,12 +16665,17 @@ const JA_ASR = (() => {
       const msg = (code in errMap) ? errMap[code] : "没听清，再试一次就行。";
       const errCb = handlers && handlers.onError;
       committed = true;
+      clearRearm();
       stop();
       if (msg && errCb) errCb(msg, code);
     };
 
     rec.onend = () => {
-      if (!active || committed) return;
+      if (!active || committed || rec !== myRec) return;
+      if (!latestAlts.length && !restartedOnce && (Date.now() - startedAt) < 2200) {
+        trySilentRearm();
+        return;
+      }
       commitCaptured();
     };
 
@@ -16489,6 +16688,7 @@ const JA_ASR = (() => {
       return true;
     } catch (e) {
       committed = true;
+      clearRearm();
       stop();
       if (handlers && handlers.onError) handlers.onError("麦克风启动失败，再点一次试试。", "start");
       return false;
@@ -22271,7 +22471,7 @@ function runVoiceCoachTeachingBranch(card, subkind, verdictLine, heardTxt, allow
             vcVoiceTimer = setTimeout(() => {
               if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
               openVoiceCoachShadowMic(card, runTok);
-            }, 180);
+            }, 340);
           }, 260);
         });
       };
@@ -22288,10 +22488,12 @@ function openVoiceCoachShadowMic(card, runTok) {
   if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
   const targetSurface = card.target || card.word;
   JA_ASR.start("vc_coach", {
+    lang: "ja-JP",
     sentenceMode: false,
     skipStopVocab: true,
-    silenceMs: 1200,
+    silenceMs: 1150,
     maxCapMs: 5600,
+    canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, card.kana) || JA_ASR.analyzePronunciation(alts, targetSurface, card.kana, card.chunk_ja).ok),
     onInterim: (txt) => {
       if (vcVoiceToken !== runTok) return;
       const hEl = document.getElementById("vc-voice-heard");
@@ -22447,21 +22649,24 @@ function askCurrentVoiceCard(runTok) {
       return;
     }
 
-    // 280ms Bluetooth A2DP->HFP settle buffer + Kyoto listen chime -> open mic hands-free!
+    // 280ms Bluetooth A2DP->HFP settle buffer + Kyoto listen chime + 340ms echo guard -> open mic hands-free!
     vcVoiceTimer = setTimeout(() => {
       if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
       vcVoiceState.phase = "listening";
-      vcVoiceState.statusText = "请用日语回答";
+      vcVoiceState.statusText = "请直接用日语回答";
       vcVoiceState.heardText = "";
       renderVocabStage();
       playZenVoiceChime("listen");
       vcVoiceTimer = setTimeout(() => {
         if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
+        const targetSurface = card.target || card.word;
         JA_ASR.start("vc_coach", {
+          lang: "ja-JP",
           sentenceMode: false,
           skipStopVocab: true,
-          silenceMs: 1350,
+          silenceMs: 1250,
           maxCapMs: 6800,
+          canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, card.kana) || JA_ASR.analyzePronunciation(alts, targetSurface, card.kana, card.chunk_ja).ok),
           onInterim: (txt) => {
             if (vcVoiceToken !== runTok) return;
             const hEl = document.getElementById("vc-voice-heard");
@@ -22500,7 +22705,7 @@ function askCurrentVoiceCard(runTok) {
             renderVocabStage();
           }
         });
-      }, 180);
+      }, 340);
     }, 280);
   });
 }
@@ -22722,7 +22927,7 @@ function renderVocabVoiceStage(box, sess) {
       <div class="vc-voice-cue-zh${isKanjiCard ? " sub" : ""}">${escapeHtml(zhDisplay || card.ask_spoken || "")}</div>
       <div class="${heardCls}" id="vc-voice-heard">${escapeHtml(st.heardText || "")}</div>
       ${(!st.audioOnly && (st.phase === "listening" || st.phase === "idle"))
-        ? `<div class="vc-voice-hint">可说「もういちど」重问 · 「わからない」听讲解</div>`
+        ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>もういちど</b>重问</span><span class="voice-kw-chip"><b>わからない</b>听讲</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>`
         : ""}
     `;
   }
@@ -23083,12 +23288,49 @@ function buildMinimalPairSession(wantN) {
       if (!b.length) continue;
       const item = b[(round + seed) % b.length];
       if (item && !out.some(x => x.id === item.id)) {
-        const pickSide = ((out.length + seed) % 2 === 0) ? "a" : "b";
-        out.push(Object.assign({}, item, { targetSide: pickSide }));
+        out.push(Object.assign({}, item, { targetSide: "a" }));
       }
     }
     round += 1;
   }
+  // Balanced half-a / half-b Fisher-Yates shuffle (never predictable A-B-A-B alternation, max 2 consecutive)
+  const n = out.length;
+  const halfA = Math.floor(n / 2);
+  let sides = [];
+  for (let i = 0; i < n; i++) sides.push(i < halfA ? "a" : "b");
+  let rng = ((seed * 2654435761) + 1013904223) >>> 0;
+  const nextRand = () => {
+    rng = (Math.imul(rng, 1664525) + 1013904223) >>> 0;
+    return rng / 4294967296;
+  };
+  const isGoodSides = (arr) => {
+    if (arr.length < 4) return true;
+    let strictAlt = true;
+    for (let i = 1; i < arr.length; i++) {
+      if (arr[i] === arr[i - 1]) strictAlt = false;
+      if (i >= 2 && arr[i] === arr[i - 1] && arr[i] === arr[i - 2]) return false;
+    }
+    return !strictAlt;
+  };
+  let foundGood = false;
+  for (let attempt = 0; attempt < 24; attempt++) {
+    const cand = sides.slice();
+    for (let i = cand.length - 1; i > 0; i--) {
+      const j = Math.floor(nextRand() * (i + 1));
+      const tmp = cand[i]; cand[i] = cand[j]; cand[j] = tmp;
+    }
+    if (isGoodSides(cand)) {
+      sides = cand;
+      foundGood = true;
+      break;
+    }
+  }
+  if (!foundGood && n >= 4) {
+    const pat = ["a", "a", "b", "a", "b", "b", "a", "b", "a", "a", "b", "b"];
+    sides = [];
+    for (let i = 0; i < n; i++) sides.push(pat[i % pat.length]);
+  }
+  for (let i = 0; i < n; i++) out[i].targetSide = sides[i];
   return out;
 }
 
@@ -23125,7 +23367,7 @@ function startQuizVoiceMode(mode, ev) {
     const queue = (replay ? allL : pendL).map(p => p.id);
     qvState = Object.assign(baseState, {
       phase: queue.length ? "idle" : "done",
-      statusText: !JA_ASR.supported() ? "免看屏听题模式" : "听完直接说一、二、或三",
+      statusText: !JA_ASR.supported() ? "免看屏听题模式" : "听完说「选一」「选二」或「选三」",
       replayMode: replay,
       listenQueue: queue,
       listenTotal: queue.length
@@ -23138,7 +23380,7 @@ function startQuizVoiceMode(mode, ev) {
     const drills = buildConjDrillSession(12);
     qvState = Object.assign(baseState, {
       phase: drills.length ? "idle" : "done",
-      statusText: !JA_ASR.supported() ? "免看屏听答模式" : "听原形，直接用日语说出变形",
+      statusText: !JA_ASR.supported() ? "免看屏听答模式" : "听中文提示，直接说日语变形",
       conjQueue: drills,
       conjTotal: drills.length
     });
@@ -23146,7 +23388,7 @@ function startQuizVoiceMode(mode, ev) {
     const slips = buildFossilSlipSession(10);
     qvState = Object.assign(baseState, {
       phase: slips.length ? "idle" : "done",
-      statusText: !JA_ASR.supported() ? "免看屏 3 秒默答模式" : "听中文情境，3 秒内脱口说出日语",
+      statusText: !JA_ASR.supported() ? "免看屏 3 秒默答模式" : "听中文情境，3 秒内直接说日语",
       slipQueue: slips,
       slipTotal: slips.length
     });
@@ -23154,7 +23396,7 @@ function startQuizVoiceMode(mode, ev) {
     const pairs = buildMinimalPairSession(12);
     qvState = Object.assign(baseState, {
       phase: pairs.length ? "idle" : "done",
-      statusText: "盲听多声线东京发音，选 1 或 2",
+      statusText: !JA_ASR.supported() ? "盲听双声线辨音，轻点 1 或 2" : "听完直接说「选一」或「选二」",
       mpQueue: pairs,
       mpTotal: pairs.length
     });
@@ -23344,7 +23586,7 @@ function openQuizVoiceListeningMic(runTok) {
   if (qvState.audioOnly || !JA_ASR.supported()) {
     qvState.audioOnly = true;
     qvState.phase = "listening";
-    qvState.statusText = "默选 1 / 2 / 3（或轻点下方数字）";
+    qvState.statusText = "默选 1 / 2 / 3（或轻点下方卡片）";
     qvState.heardText = "";
     renderTutor();
     qvTimer = setTimeout(() => {
@@ -23355,7 +23597,7 @@ function openQuizVoiceListeningMic(runTok) {
   }
 
   qvState.phase = "listening";
-  qvState.statusText = "请说出 1、2 或 3";
+  qvState.statusText = "请直接说「选一」「选二」或「选三」";
   qvState.heardText = "";
   qvState.verdictTone = "";
   renderTutor();
@@ -23364,15 +23606,24 @@ function openQuizVoiceListeningMic(runTok) {
   qvTimer = setTimeout(() => {
     if (qvToken !== runTok || !qvState.running) return;
     const started = JA_ASR.start("quiz_listen", {
+      lang: "zh-CN",
       sentenceMode: false,
       skipStopVocab: true,
       silenceMs: 950,
       maxCapMs: 7000,
-      onInterim: (txt) => {
+      canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, "") || JA_ASR.parseListeningChoice(alts, currentChoices)),
+      onInterim: (txt, alts) => {
         if (qvToken !== runTok) return;
-        qvState.heardText = `听到：${txt}`;
+        const preview = JA_ASR.parseListeningChoice(alts || [txt], currentChoices);
+        const kwNames = ["选一", "选二", "选三"];
         const el = document.getElementById("qv-voice-heard");
-        if (el) { el.className = "vc-voice-heard"; el.textContent = qvState.heardText; }
+        if (preview && preview.idx >= 0 && preview.idx < kwNames.length) {
+          qvState.heardText = `锁定 ${preview.idx + 1} · ${kwNames[preview.idx]}`;
+          if (el) { el.className = "vc-voice-heard ok"; el.textContent = qvState.heardText; }
+        } else {
+          qvState.heardText = `听到：${txt}`;
+          if (el) { el.className = "vc-voice-heard"; el.textContent = qvState.heardText; }
+        }
       },
       onFinal: (alts) => {
         if (qvToken !== runTok || !qvState.running) return;
@@ -23408,7 +23659,7 @@ function openQuizVoiceListeningMic(runTok) {
         if (!qvState.unclearTried) {
           qvState.unclearTried = true;
           qvState.phase = "asking";
-          qvState.statusText = "没听清，请直接说 1、2 或 3";
+          qvState.statusText = "没听清，直接说「选一」「选二」或「选三」";
           qvState.heardText = alts[0] ? `听到「${alts[0]}」` : "";
           renderTutor();
           playGenericCoachCue("listen_unclear", () => qvToken, runTok, () => openQuizVoiceListeningMic(runTok));
@@ -23445,7 +23696,7 @@ function openQuizVoiceListeningMic(runTok) {
       qvState.audioOnly = true;
       openQuizVoiceListeningMic(runTok);
     }
-  }, 280);
+  }, 340);
 }
 
 function askCurrentQuizVoiceListen(runTok, rateVal) {
@@ -23519,10 +23770,12 @@ function openConjShadowMic(drill, runTok) {
   qvTimer = setTimeout(() => {
     if (qvToken !== runTok || !qvState.running) return;
     JA_ASR.start("quiz_conj", {
+      lang: "ja-JP",
       sentenceMode: false,
       skipStopVocab: true,
-      silenceMs: 900,
+      silenceMs: 950,
       maxCapMs: 5500,
+      canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, drill.target_kana) || JA_ASR.analyzeConjugation(alts, drill).ok),
       onInterim: (txt) => {
         if (qvToken !== runTok) return;
         const el = document.getElementById("qv-voice-heard");
@@ -23551,7 +23804,7 @@ function openConjShadowMic(drill, runTok) {
         qvTimer = setTimeout(() => advanceQuizVoiceConjNext(runTok), 450);
       }
     });
-  }, 260);
+  }, 340);
 }
 
 function handleQuizVoiceConjOutcome(drill, res, isBlank, runTok) {
@@ -23650,16 +23903,18 @@ function askCurrentQuizVoiceConj(runTok) {
       return;
     }
     qvState.phase = "listening";
-    qvState.statusText = "请用日语说出变形";
+    qvState.statusText = "请直接用日语说出变形";
     renderTutor();
     playZenVoiceChime("listen");
     qvTimer = setTimeout(() => {
       if (qvToken !== runTok || !qvState.running) return;
       const started = JA_ASR.start("quiz_conj", {
+        lang: "ja-JP",
         sentenceMode: false,
         skipStopVocab: true,
         silenceMs: 950,
         maxCapMs: 6500,
+        canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, drill.target_kana) || JA_ASR.analyzeConjugation(alts, drill).ok),
         onInterim: (txt) => {
           if (qvToken !== runTok) return;
           qvState.heardText = `听到：${txt}`;
@@ -23711,7 +23966,7 @@ function askCurrentQuizVoiceConj(runTok) {
         qvState.audioOnly = true;
         askCurrentQuizVoiceConj(runTok);
       }
-    }, 280);
+    }, 340);
   }, 1.0);
 }
 
@@ -23868,16 +24123,18 @@ function askCurrentQuizVoiceSlip(runTok) {
       return;
     }
     qvState.phase = "listening";
-    qvState.statusText = "请立刻用日语脱口说出…";
+    qvState.statusText = "请立刻直接说日语";
     renderTutor();
     playZenVoiceChime("listen");
     qvTimer = setTimeout(() => {
       if (qvToken !== runTok || !qvState.running) return;
       const started = JA_ASR.start("quiz_slip", {
+        lang: "ja-JP",
         sentenceMode: false,
         skipStopVocab: true,
         silenceMs: 950,
         maxCapMs: 5500,
+        canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, drill.target_kana) || analyzeFossilSlip(alts, drill).ok),
         onInterim: (txt) => {
           if (qvToken !== runTok) return;
           const el = document.getElementById("qv-voice-heard");
@@ -23909,7 +24166,7 @@ function askCurrentQuizVoiceSlip(runTok) {
         qvState.audioOnly = true;
         askCurrentQuizVoiceSlip(runTok);
       }
-    }, 220);
+    }, 340);
   }, 1.0);
 }
 
@@ -23951,10 +24208,10 @@ function pickQuizVoiceMpSide(side, ev) {
   qvState.mpPickedSide = side;
   qvState.mpOk = ok;
   qvState.verdictTone = ok ? "ok" : "ng";
-  qvState.statusText = ok ? `听准了 · ${pair.focus_phoneme}` : `听混了 · 对比听一遍 A 和 B`;
+  qvState.statusText = ok ? `听准了 · ${pair.focus_phoneme}` : `听混了 · 对比听一遍 1 和 2`;
   renderTutor();
 
-  // Instant back-to-back acoustic contrast playback (A -> B) across different Tokyo speakers!
+  // Instant back-to-back acoustic contrast playback (1 -> 2) across different Tokyo speakers!
   playZenVoiceChime(ok ? "ok" : "coach");
   qvTimer = setTimeout(() => {
     playGenericVoiceUrl(pair.audio_a, pair.a.ja, "ja-JP", () => qvToken, runTok, () => {
@@ -23967,12 +24224,91 @@ function pickQuizVoiceMpSide(side, ev) {
   }, 180);
 }
 
+function openQuizVoiceMpMic(pair, runTok, isRetry) {
+  if (qvToken !== runTok || !qvState.running || quizVoiceMode !== "mp" || qvState.revealed) return;
+  qvState.phase = "listening";
+  qvState.statusText = isRetry ? "没听清，直接说「选一」或「选二」" : "请直接说「选一」或「选二」";
+  if (!isRetry) qvState.heardText = "";
+  qvState.verdictTone = "";
+  renderTutor();
+  if (qvState.audioOnly || !JA_ASR.supported()) {
+    qvState.statusText = "请轻点下方 1 或 2 卡片";
+    renderTutor();
+    return;
+  }
+  playZenVoiceChime("listen");
+  const mpChoices = [pair.a.ja, pair.b.ja];
+  qvTimer = setTimeout(() => {
+    if (qvToken !== runTok || !qvState.running || qvState.revealed) return;
+    JA_ASR.start("quiz_mp", {
+      lang: "zh-CN",
+      sentenceMode: false,
+      skipStopVocab: true,
+      silenceMs: 950,
+      maxCapMs: 6500,
+      canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, "") || JA_ASR.parseListeningChoice(alts, mpChoices)),
+      onInterim: (txt, alts) => {
+        if (qvToken !== runTok) return;
+        const preview = JA_ASR.parseListeningChoice(alts || [txt], mpChoices);
+        const el = document.getElementById("qv-voice-heard");
+        if (preview && (preview.idx === 0 || preview.idx === 1)) {
+          qvState.heardText = preview.idx === 0 ? "锁定 1 · 选一" : "锁定 2 · 选二";
+          if (el) { el.className = "vc-voice-heard ok"; el.textContent = qvState.heardText; }
+        } else {
+          qvState.heardText = `听到：${txt}`;
+          if (el) { el.className = "vc-voice-heard"; el.textContent = qvState.heardText; }
+        }
+      },
+      onFinal: (alts) => {
+        if (qvToken !== runTok || !qvState.running || qvState.revealed) return;
+        qvState.silentStreak = 0;
+        const cmd = JA_ASR.detectVoiceCommand(alts, "");
+        if (cmd === "pause") { pauseQuizVoiceRun("已暂停"); return; }
+        if (cmd === "repeat") { askCurrentQuizVoiceMp(runTok); return; }
+        if (cmd === "skip") { pickQuizVoiceMpSide(pair.targetSide === "a" ? "b" : "a"); return; }
+        const parsed = JA_ASR.parseListeningChoice(alts, mpChoices);
+        if (parsed && parsed.idx === 0) { pickQuizVoiceMpSide("a"); return; }
+        if (parsed && parsed.idx === 1) { pickQuizVoiceMpSide("b"); return; }
+        if (!qvState.unclearTried) {
+          qvState.unclearTried = true;
+          qvState.heardText = alts[0] ? `听到「${alts[0]}」` : "";
+          playZenVoiceChime("coach");
+          qvTimer = setTimeout(() => openQuizVoiceMpMic(pair, runTok, true), 420);
+          return;
+        }
+        qvState.statusText = "没听清，可直接轻点下方 1 或 2";
+        qvState.heardText = alts[0] ? `听到「${alts[0]}」` : "";
+        renderTutor();
+      },
+      onEmpty: () => {
+        if (qvToken !== runTok || !qvState.running || qvState.revealed) return;
+        qvState.silentStreak = (qvState.silentStreak || 0) + 1;
+        if (qvState.silentStreak >= 2) {
+          pauseQuizVoiceRun("连续两题无回应，已自动暂停");
+          return;
+        }
+        qvState.statusText = "可直接轻点卡片，或点重听再说「选一」「选二」";
+        renderTutor();
+      },
+      onError: (msg, code) => {
+        if (qvToken !== runTok || !qvState.running || qvState.revealed) return;
+        if (code === "not-allowed" || code === "service-not-allowed" || code === "audio-capture") {
+          qvState.audioOnly = true;
+          qvState.statusText = "请轻点下方 1 或 2 卡片";
+          renderTutor();
+        }
+      }
+    });
+  }, 340);
+}
+
 function askCurrentQuizVoiceMp(runTok) {
   if (qvToken !== runTok || !qvState.running || quizVoiceMode !== "mp") return;
   const pair = qvState.mpQueue[0];
   if (!pair) { advanceQuizVoiceMpNext(runTok); return; }
   qvState.phase = "asking";
   qvState.revealed = false;
+  qvState.unclearTried = false;
   qvState.mpFeedbackPair = null;
   qvState.mpPickedSide = "";
   qvState.heardText = "";
@@ -23985,31 +24321,7 @@ function askCurrentQuizVoiceMp(runTok) {
   const txt = pair.targetSide === "a" ? pair.a.ja : pair.b.ja;
   playGenericVoiceUrl(url, txt, "ja-JP", () => qvToken, runTok, () => {
     if (qvToken !== runTok || !qvState.running) return;
-    qvState.phase = "listening";
-    qvState.statusText = "点选或口答 1 / 2";
-    renderTutor();
-    if (!qvState.audioOnly && JA_ASR.supported()) {
-      qvTimer = setTimeout(() => {
-        if (qvToken !== runTok || !qvState.running || qvState.revealed) return;
-        JA_ASR.start("quiz_mp", {
-          sentenceMode: false,
-          skipStopVocab: true,
-          silenceMs: 900,
-          maxCapMs: 6500,
-          onFinal: (alts) => {
-            if (qvToken !== runTok || !qvState.running || qvState.revealed) return;
-            const cmd = JA_ASR.detectVoiceCommand(alts, "");
-            if (cmd === "pause") { pauseQuizVoiceRun("已暂停"); return; }
-            if (cmd === "repeat") { askCurrentQuizVoiceMp(runTok); return; }
-            const num = parseListeningChoice(alts);
-            if (num === 0) { pickQuizVoiceMpSide("a"); return; }
-            if (num === 1) { pickQuizVoiceMpSide("b"); return; }
-          },
-          onEmpty: () => {},
-          onError: () => {}
-        });
-      }, 180);
-    }
+    openQuizVoiceMpMic(pair, runTok, false);
   }, 1.0);
 }
 
@@ -24176,23 +24488,31 @@ function renderQuizVoiceStage(box) {
   if (isListen) {
     const q = activeQuizObj;
     const ansChoice = q ? q.answer : "";
+    const kwLabels = ["选一", "选二", "选三"];
+    const pillsHTML = [0, 1, 2].map(i => {
+      let cls = "voice-num-pill";
+      if (st.revealed) {
+        if (st.lastAnsIdx === i + 1) cls += " is-right";
+        else if (!st.lastOk && st.lastPickedIdx === i + 1) cls += " is-wrong";
+        else cls += " is-dim";
+      } else if (st.phase === "listening") {
+        cls += " is-live";
+      }
+      return `<button type="button" class="${cls}" onclick="pickQuizVoiceListeningNum(${i}, event)"><span class="voice-num-seal">${i + 1}</span><span class="voice-num-kw">${kwLabels[i]}</span></button>`;
+    }).join("");
     if (st.revealed && q) {
       centerHTML = `
+        <div class="voice-num-row">${pillsHTML}</div>
         <div class="voice-model-ja" lang="ja">${escapeHtml(ansChoice)}</div>
         ${q.why_line ? `<div class="voice-rule-line">${escapeHtml(q.why_line)}</div>` : ""}
-        ${st.heardText ? `<div class="vc-voice-heard ${st.verdictTone}" id="qv-voice-heard">${escapeHtml(st.heardText)}</div>` : ""}
+        <div class="vc-voice-heard ${st.verdictTone}" id="qv-voice-heard">${escapeHtml(st.heardText || "")}</div>
       `;
     } else {
       centerHTML = `
-        <div class="vc-voice-cue-zh">${st.running ? "专注听对话与 1、2、3 选项" : "开车或走路时免看屏刷听力"}</div>
-        ${st.phase === "listening" ? `
-        <div class="voice-num-row">
-          <button type="button" class="voice-num-pill" onclick="pickQuizVoiceListeningNum(0, event)">1</button>
-          <button type="button" class="voice-num-pill" onclick="pickQuizVoiceListeningNum(1, event)">2</button>
-          <button type="button" class="voice-num-pill" onclick="pickQuizVoiceListeningNum(2, event)">3</button>
-        </div>` : ""}
+        <div class="vc-voice-cue-zh">${st.running ? "专注听对话与三个选项" : "开车或走路时免看屏刷听力"}</div>
+        <div class="voice-num-row">${pillsHTML}</div>
         <div class="vc-voice-heard" id="qv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-        ${!st.audioOnly ? `<div class="vc-voice-hint">可说「もういちど」重听 · 「ゆっくり」慢听</div>` : ""}
+        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip quiet">可说 <b>重听</b> · <b>慢听</b> · <b>跳过</b> · <b>暂停</b></span></div>` : ""}
       `;
     }
   } else if (isConj) {
@@ -24212,7 +24532,7 @@ function renderQuizVoiceStage(box) {
         <div class="vc-voice-cue-kanji" lang="ja">${escapeHtml(d.base_ja)}</div>
         <div class="vc-voice-cue-zh sub">${escapeHtml(d.base_zh)}</div>
         <div class="vc-voice-heard" id="qv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-        ${!st.audioOnly ? `<div class="vc-voice-hint">可说「もういちど」重问 · 「わからない」听讲解</div>` : ""}
+        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>もういちど</b>重问</span><span class="voice-kw-chip"><b>わからない</b>听讲</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>` : ""}
       `;
     }
   } else if (isSlip) {
@@ -24227,35 +24547,36 @@ function renderQuizVoiceStage(box) {
         ${st.heardText ? `<div class="vc-voice-heard ${st.verdictTone}" id="qv-voice-heard">${escapeHtml(st.heardText)}</div>` : ""}
       `;
     } else if (d) {
-      const cueHtml = escapeHtml(d.cue_zh).replace(/：「/, "：<br>「");
+      const cueHtml = escapeHtml(d.cue_zh).replace(/：「/, "：<br>「").replace(/」\s*用\s*/, "」<br>用 ");
       centerHTML = `
-        <span class="voice-conj-tag">${escapeHtml(d.category)} · 3 秒快答</span>
+        <span class="voice-conj-tag">${escapeHtml(d.category)}</span>
         <div class="vc-voice-cue-zh slip-cue-bal">${cueHtml}</div>
         <div class="vc-voice-cue-zh sub" lang="ja">${escapeHtml(d.prompt_hint)}</div>
         <div class="vc-voice-heard" id="qv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-        ${!st.audioOnly ? `<div class="vc-voice-hint">听完立刻脱口说出日语 · 防老口误石化</div>` : ""}
+        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>直接说日语</b></span><span class="voice-kw-chip quiet"><b>もういちど</b>重问</span><span class="voice-kw-chip quiet"><b>とめて</b>暂停</span></div>` : ""}
       `;
     }
   } else {
     const pair = activeMp;
     if (pair) {
-      const aCls = st.revealed ? (pair.targetSide === "a" ? " is-right" : (st.mpPickedSide === "a" ? " is-wrong" : "")) : "";
-      const bCls = st.revealed ? (pair.targetSide === "b" ? " is-right" : (st.mpPickedSide === "b" ? " is-wrong" : "")) : "";
+      const aCls = st.revealed ? (pair.targetSide === "a" ? " is-right" : (st.mpPickedSide === "a" ? " is-wrong" : " is-dim")) : "";
+      const bCls = st.revealed ? (pair.targetSide === "b" ? " is-right" : (st.mpPickedSide === "b" ? " is-wrong" : " is-dim")) : "";
       centerHTML = `
         ${!st.revealed ? `<span class="voice-conj-tag">${escapeHtml(pair.axis)} · ${escapeHtml(pair.focus_phoneme)}</span>` : ""}
         <div class="mp-pair-row">
           <button type="button" class="mp-choice-btn${aCls}" id="mp-btn-a" onclick="pickQuizVoiceMpSide('a', event)">
-            <span class="mp-choice-num">1</span>
+            <span class="mp-choice-num"><span class="mp-choice-seal">1</span>选一</span>
             <span class="mp-choice-ja" lang="ja">${escapeHtml(pair.a.ja)}</span>
             ${st.revealed ? `<span class="mp-choice-kana">${escapeHtml(pair.a.kana)}</span>${renderPitchContourSVG(pair.a.pitch)}<span class="mp-choice-zh">${escapeHtml(pair.a.zh)}</span>` : `<span class="mp-choice-zh">${escapeHtml(pair.a.zh)}</span>`}
           </button>
           <button type="button" class="mp-choice-btn${bCls}" id="mp-btn-b" onclick="pickQuizVoiceMpSide('b', event)">
-            <span class="mp-choice-num">2</span>
+            <span class="mp-choice-num"><span class="mp-choice-seal">2</span>选二</span>
             <span class="mp-choice-ja" lang="ja">${escapeHtml(pair.b.ja)}</span>
             ${st.revealed ? `<span class="mp-choice-kana">${escapeHtml(pair.b.kana)}</span>${renderPitchContourSVG(pair.b.pitch)}<span class="mp-choice-zh">${escapeHtml(pair.b.zh)}</span>` : `<span class="mp-choice-zh">${escapeHtml(pair.b.zh)}</span>`}
           </button>
         </div>
-        ${st.revealed ? `<div class="voice-rule-line">${escapeHtml(pair.tip)}</div>` : `<div class="vc-voice-hint">听清声带震动、促音停拍或音高转折，点选或口答 1 / 2</div>`}
+        <div class="vc-voice-heard ${st.verdictTone}" id="qv-voice-heard">${escapeHtml(st.heardText || "")}</div>
+        ${st.revealed ? `<div class="voice-rule-line">${escapeHtml(pair.tip)}</div>` : `<div class="vc-voice-hint"><span class="voice-kw-chip quiet">可说 <b>重听</b> · <b>暂停</b></span></div>`}
       `;
     }
   }
@@ -24283,8 +24604,7 @@ function renderQuizVoiceStage(box) {
     : `辨音盲听 · ${shownIdx} / ${totalCnt}`));
   const rightOverline = isListen ? (st.replayMode ? "重刷巩固" : "同步今日进度")
     : (isConj ? (st.conjQueue[0] ? st.conjQueue[0].family_zh : "")
-    : (isSlip ? (activeSlip ? activeSlip.category : "")
-    : (activeMp ? activeMp.axis : "")));
+    : (isSlip ? "3 秒脱口" : "多声线盲听"));
 
   box.innerHTML = `
     <div class="meta-bar">
@@ -24486,6 +24806,7 @@ function openRadioVoiceShadow(entry, modelUrl, modelJa, runTok) {
   rvvTimer = setTimeout(() => {
     if (rvvToken !== runTok || !rvvState.running) return;
     JA_ASR.start("rv_voice", {
+      lang: "ja-JP",
       sentenceMode: entry.stepType !== "vocab",
       skipStopVocab: true,
       silenceMs: entry.stepType === "vocab" ? 950 : 1250,
@@ -24515,7 +24836,7 @@ function openRadioVoiceShadow(entry, modelUrl, modelJa, runTok) {
         rvvTimer = setTimeout(() => advanceRadioVoiceNext(runTok), 450);
       }
     });
-  }, 260);
+  }, 340);
 }
 
 function handleRadioVoiceResponse(entry, alts, isBlank, runTok) {
@@ -24646,10 +24967,18 @@ function openRadioVoiceMic(entry, runTok) {
   rvvTimer = setTimeout(() => {
     if (rvvToken !== runTok || !rvvState.running) return;
     const started = JA_ASR.start("rv_voice", {
+      lang: "ja-JP",
       sentenceMode: isSentence,
       skipStopVocab: true,
       silenceMs: entry.stepType === "speak" ? 1450 : (isSentence ? 1200 : 950),
       maxCapMs: entry.stepType === "speak" ? 10000 : (isSentence ? 8000 : 6500),
+      canEarlySettle: (alts) => {
+        if (JA_ASR.detectVoiceCommand(alts, entry.item ? entry.item.kana : "")) return true;
+        if (entry.stepType === "vocab" && entry.item) {
+          return JA_ASR.analyzePronunciation(alts, entry.item.title, entry.item.kana, entry.item.ja_example).ok;
+        }
+        return false;
+      },
       onInterim: (txt) => {
         if (rvvToken !== runTok) return;
         rvvState.heardText = `听到：${txt}`;
@@ -24700,7 +25029,7 @@ function openRadioVoiceMic(entry, runTok) {
       rvvState.audioOnly = true;
       openRadioVoiceMic(entry, runTok);
     }
-  }, 280);
+  }, 340);
 }
 
 function runRadioVoiceCurrentStep(runTok) {
@@ -24863,7 +25192,7 @@ function renderRadioVoiceStage(host) {
         ${hasK ? `<div class="vc-voice-cue-kanji" lang="ja">${escapeHtml(it.title)}</div>` : ""}
         <div class="vc-voice-cue-zh${hasK ? " sub" : ""}">${escapeHtml(it.zh_card || it.zh || "")}</div>
         <div class="vc-voice-heard" id="rvv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-        ${!st.audioOnly ? `<div class="vc-voice-hint">可说「もういちど」重问 · 「わからない」听讲</div>` : ""}
+        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>もういちど</b>重问</span><span class="voice-kw-chip"><b>わからない</b>听讲</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>` : ""}
       `;
     }
   } else if (entry.stepType === "grammar") {
@@ -24874,7 +25203,7 @@ function renderRadioVoiceStage(host) {
       <div class="voice-model-ja" lang="ja">${escapeHtml(it.ja_example || it.title)}</div>
       <div class="voice-model-zh">${escapeHtml(it.zh_card || it.zh || "")}</div>
       <div class="vc-voice-heard ${st.verdictTone}" id="rvv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-      ${!st.audioOnly && !st.revealed ? `<div class="vc-voice-hint">听完原句顺口跟读，或说「わからない」跳过</div>` : ""}
+      ${!st.audioOnly && !st.revealed ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>顺口跟读日语</b></span><span class="voice-kw-chip"><b>わからない</b>跳过</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>` : ""}
     `;
   } else {
     const p = entry.prompt;
@@ -24892,7 +25221,7 @@ function renderRadioVoiceStage(host) {
         <span class="voice-conj-tag">用「${escapeHtml(p.title || "")}」造句</span>
         <div class="vc-voice-cue-zh">${escapeHtml(p.prompt_short || p.prompt_zh || "")}</div>
         <div class="vc-voice-heard" id="rvv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-        ${!st.audioOnly ? `<div class="vc-voice-hint">直接用日语说一句 · 说「わからない」听东京示范</div>` : ""}
+        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>直接说一句日语</b></span><span class="voice-kw-chip"><b>わからない</b>听示范</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>` : ""}
       `;
     }
   }
@@ -33100,11 +33429,73 @@ if (/\.inline-lex\s*\{[^}]*bottom:\s*108px/.test(html)) {
 if (/\.thumb-ink-bar\s*\{[^}]*top:\s*-1px/.test(html)) {
   throw new Error('Self-test 43 failed: .thumb-ink-bar regressed to top:-1px colliding with controls above nav');
 }
+
+// Self-test 44 (v104): Kawase Hasui Voice Studio + Bilingual ASR Parser + Minimal-Pair Bugfix & Balanced Shuffle
+const v104Choices = ['図書館へ行く', '駅で待つ', 'うちで休む'];
+const v104ChoiceCases = [
+  ['选一', 0], ['选二', 1], ['选项三', 2], ['第二个', 1], ['第三个', 2],
+  ['儿', 1], ['两', 1], ['山', 2], ['左边', 0], ['中间', 1], ['右边', 2],
+  ['いちばん', 0], ['2番', 1], ['えっと3番です', 2], ['A', 0], ['B', 1], ['C', 2]
+];
+for (const [utt, wantIdx] of v104ChoiceCases) {
+  const got = asr29.parseListeningChoice([utt], v104Choices);
+  if (!got || got.idx !== wantIdx) {
+    throw new Error('Self-test 44 failed: parseListeningChoice(' + utt + ') expected ' + wantIdx + ', got ' + JSON.stringify(got));
+  }
+}
+for (const [utt, wantIdx] of [['选一', 0], ['选二', 1], ['左边', 0], ['右边', 1]]) {
+  const got2 = asr29.parseListeningChoice([utt], ['かき', 'かぎ']);
+  if (!got2 || got2.idx !== wantIdx) {
+    throw new Error('Self-test 44 failed: 2-choice parseListeningChoice(' + utt + ') expected ' + wantIdx + ', got ' + JSON.stringify(got2));
+  }
+}
+const v104CmdCases = [
+  ['重听', '', 'repeat'], ['再听一遍', '', 'repeat'], ['もう一回お願い', '', 'repeat'],
+  ['慢听', '', 'slow'], ['慢一点', '', 'slow'], ['ゆっくり', 'しゅっちょう', 'slow'], ['ゆっくり', 'ゆっくり', ''],
+  ['跳过', '', 'skip'], ['不会', '', 'skip'], ['不知道', '', 'skip'], ['つぎ', 'つぎつぎに', ''],
+  ['暂停', '', 'pause'], ['停一下', '', 'pause'], ['とめて', 'たべる', 'pause']
+];
+for (const [utt, tgt, wantCmd] of v104CmdCases) {
+  const gotCmd = asr29.detectVoiceCommand([utt], tgt);
+  if (gotCmd !== wantCmd) {
+    throw new Error('Self-test 44 failed: detectVoiceCommand(' + utt + ', ' + tgt + ') expected ' + wantCmd + ', got ' + gotCmd);
+  }
+}
+if (/const\s+num\s*=\s*parseListeningChoice\(/.test(html)) {
+  throw new Error('Self-test 44 failed: bare parseListeningChoice ReferenceError regressed in askCurrentQuizVoiceMp');
+}
+if (!html.includes('lang: "zh-CN"') || !html.includes('canEarlySettle') || !html.includes('trySilentRearm')) {
+  throw new Error('Self-test 44 failed: JA_ASR bilingual routing, early snap-settle, or silent re-arm missing');
+}
+const mpSess44 = sb.buildMinimalPairSession(12);
+const mpSides44 = mpSess44.map(x => x.targetSide);
+const mpACount44 = mpSides44.filter(x => x === 'a').length;
+const mpStrictAlt44 = mpSides44.every((v, k) => k === 0 || v !== mpSides44[k - 1]);
+let mpTripleRun44 = false;
+for (let k = 2; k < mpSides44.length; k++) {
+  if (mpSides44[k] === mpSides44[k - 1] && mpSides44[k] === mpSides44[k - 2]) mpTripleRun44 = true;
+}
+if (mpSides44.length !== 12 || mpACount44 !== 6 || mpStrictAlt44 || mpTripleRun44) {
+  throw new Error('Self-test 44 failed: buildMinimalPairSession sides not balanced/unpredictable: ' + mpSides44.join(','));
+}
+sb.window.webkitSpeechRecognition = function() {};
+sb.switchMode('tutor');
+sb.startQuizVoiceMode('listen');
+const listenHtml44 = (els['voice-card'] && els['voice-card'].innerHTML) || '';
+if (!listenHtml44.includes('voice-num-seal') || !listenHtml44.includes('选一') || !listenHtml44.includes('选二') || !listenHtml44.includes('选三') || !listenHtml44.includes('voice-kw-chip') || listenHtml44.includes('—')) {
+  throw new Error('Self-test 44 failed: Listening Voice stage missing Kawase Hasui 1/2/3 harikomi plates or pulled-out command chips');
+}
+sb.startQuizVoiceMode('mp');
+const mpHtml44 = (els['voice-card'] && els['voice-card'].innerHTML) || '';
+if (!mpHtml44.includes('mp-choice-seal') || !mpHtml44.includes('选一') || !mpHtml44.includes('选二') || !mpHtml44.includes('id="qv-voice-heard"') || !mpHtml44.includes('voice-kw-chip') || mpHtml44.includes('—')) {
+  throw new Error('Self-test 44 failed: Minimal-Pair Voice stage missing harikomi seals, #qv-voice-heard, or pulled-out command chips');
+}
+sb.exitQuizVoiceMode();
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v103"
+SW_CACHE_NAME = "n3-studio-tutor-v104"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()

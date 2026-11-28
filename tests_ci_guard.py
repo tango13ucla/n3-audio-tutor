@@ -2366,7 +2366,27 @@ def test_v101_verbatim_podcast_review_and_true_landscape_guard() -> None:
     ):
         assert sym in bh_txt, f"build_html.py missing v101 true-landscape video symbol: {sym}"
     assert 'onclick="scrubJpVideoRail(' not in bh_txt, "Duplicate onclick=scrubJpVideoRail on scrub rail regressed!"
-    print(f"[PASS 34/34] v101 Original Podcast Sentence Iron Law ({checked_cards}/72 verbatim cards across 12 volumes) & True Landscape Video Theater verified!")
+    print(f"[PASS 34/35] v101 Original Podcast Sentence Iron Law ({checked_cards}/72 verbatim cards across 12 volumes) & True Landscape Video Theater verified!")
+
+
+def test_v104_kawase_hasui_voice_studio_and_bilingual_asr_guard() -> None:
+    """Gate 35: Guard v104 Kawase Hasui Voice Studio, bilingual ZH/JP ASR routing, pulled-out keywords, and minimal-pair bugfix & balanced shuffle."""
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    assert 'SW_CACHE_NAME = "n3-studio-tutor-v104"' in bh_txt, "build_html.py must set SW_CACHE_NAME to n3-studio-tutor-v104"
+    assert not re.search(r"const\s+num\s*=\s*parseListeningChoice\(", bh_txt), "Bare parseListeningChoice ReferenceError regressed in askCurrentQuizVoiceMp!"
+    for req_tok in (
+        'lang: "zh-CN"',
+        'canEarlySettle',
+        'trySilentRearm',
+        'openQuizVoiceMpMic',
+        'voice-num-seal',
+        'voice-num-kw',
+        'voice-kw-chip',
+        'mp-choice-seal',
+        'Self-test 44 (v104)',
+    ):
+        assert req_tok in bh_txt, f"build_html.py missing v104 voice studio token: {req_tok}"
+    print("[PASS 35/35] v104 Kawase Hasui Voice Studio, bilingual ZH/JP ASR routing, pulled-out keywords & minimal-pair fix verified!")
 
 
 def main() -> int:
@@ -2404,7 +2424,8 @@ def main() -> int:
     test_v98_historical_footage_and_zen_cinema_guard()
     test_v99_kyoto_bedtime_story_sanctuary_guard()
     test_v101_verbatim_podcast_review_and_true_landscape_guard()
-    print("[ALL PASS] tests_ci_guard.py 34/34 gates green!")
+    test_v104_kawase_hasui_voice_studio_and_bilingual_asr_guard()
+    print("[ALL PASS] tests_ci_guard.py 35/35 gates green!")
     return 0
 
 
