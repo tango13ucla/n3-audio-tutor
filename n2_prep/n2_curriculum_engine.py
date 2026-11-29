@@ -1195,6 +1195,19 @@ def select_n2_daily_quiz_deck(
     def _fsrs_sort_key(p: dict[str, Any]) -> tuple:
         st_obj = n2_status_map.get(p["point_key"]) or {}
         st = str(st_obj.get("status") or "gray")
+        streak_n = int(st_obj.get("streak") or 0)
+        ok_d = str(st_obj.get("last_ok_date") or "").replace("-", "")[:8]
+        ng_d = str(st_obj.get("last_ng_date") or "").replace("-", "")[:8]
+        last_seen_d = max(ok_d, ng_d)
+        dsl_n = 999
+        if last_seen_d and len(last_seen_d) == 8 and last_seen_d.isdigit() and len(day_tag) == 8 and day_tag.isdigit():
+            try:
+                d_cur = datetime.date(int(day_tag[:4]), int(day_tag[4:6]), int(day_tag[6:8]))
+                d_prev = datetime.date(int(last_seen_d[:4]), int(last_seen_d[4:6]), int(last_seen_d[6:8]))
+                dsl_n = max(0, (d_cur - d_prev).days)
+            except Exception:
+                dsl_n = 2
+        clean_yesterday = bool(streak_n >= 1 and ok_d and (not ng_d or ok_d > ng_d) and dsl_n <= 1)
         if item_retrievability_on_day is not None and st_obj:
             r_now, overdue, _s = item_retrievability_on_day(st_obj, day_tag)
             is_fsrs_due = (overdue >= 0) or (r_now <= 0.88)
@@ -1202,6 +1215,9 @@ def select_n2_daily_quiz_deck(
             r_now, overdue, is_fsrs_due = 0.5, 0, (st != "green")
         if st in ("red", "orange"):
             tier = 0
+        elif clean_yesterday and not is_final_sprint:
+            # Never waste tomorrow re-drilling an N2 point passed cleanly yesterday!
+            tier = 3
         elif st != "green" and is_fsrs_due:
             tier = 1
         elif st == "green" and is_fsrs_due:
@@ -1211,7 +1227,7 @@ def select_n2_daily_quiz_deck(
             tier = 3
         else:
             tier = 4
-        return (tier, r_now, -overdue, -p["day"], p["id"])
+        return (tier, -dsl_n if tier == 0 else r_now, -overdue, -p["day"], p["id"])
 
     unlocked.sort(key=_fsrs_sort_key)
     for p in unlocked:

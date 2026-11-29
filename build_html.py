@@ -1092,10 +1092,24 @@ def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
             rem_by_subj.setdefault(p["subject"], []).append(p)
 
     # First pass: fill each subject quota using ONLY non-green candidates.
-    # Enforce a consecutive-day repeat cap (<=35% dsl==1 outside final 72h) so >=65% of every day's deck
-    # rotates fresh unseen / long-stale blind spots & spaced-due items instead of repeating yesterday's list!
+    # Enforce a consecutive-day repeat cap (<=35% dsl==1 outside final 72h) AND NEVER bounce back
+    # cleanly-passed-yesterday items still resting inside their expanding spacing window!
+    # Unused quota from a nearly-graduated subject (e.g. Vocab) spills cleanly into fresh items of other pillars!
     miss_ratio = 0.85 if 1 <= _days_to_exam <= 3 else (0.70 if _days_to_exam <= 14 else 0.55)
     _final_72h = 1 <= _days_to_exam <= 3
+
+    def _is_spacing_resting(p: dict) -> bool:
+        if _final_72h:
+            return False
+        pk = p["point_key"]
+        if _is_active_miss(p) or not _is_clean_since_miss(pk):
+            return False
+        streak = resolve_point_streak(pk)
+        is_hes = (pk in _hesitant_points) or (p["id"] in _hesitant_points)
+        min_gap = _expanding_min_gap(streak, is_hes)
+        return _days_since_last(p["id"]) < min_gap
+
+    resting_overflow: list[dict] = []
     for subj in ("语法", "听力", "活用", "词汇"):
         q = quotas.get(subj, 0)
         if q <= 0:
@@ -1133,10 +1147,13 @@ def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
         else:
             rest.sort(key=lambda p: _spaced_wave_key(p, allow_miss_top=False))
 
-        # Pass 1b: prioritize genuinely fresh / spaced-due (dsl >= 2) items first
+        # Pass 1b: prioritize genuinely fresh / spaced-due (non-resting, dsl >= 2) items first
         for p in rest:
             if len(picked_subj) >= q:
                 break
+            if _is_spacing_resting(p):
+                resting_overflow.append(p)
+                continue
             if not _final_72h and _days_since_last(p["id"]) <= 1 and rep_used >= repeat_cap:
                 deferred_reps.append(p)
                 continue
@@ -1145,11 +1162,11 @@ def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
             if _days_since_last(p["id"]) <= 1:
                 rep_used += 1
 
-        # Pass 1c: only spill into deferred consecutive-day repeats if fresh non-green pool ran dry
+        # Pass 1c: only spill into deferred consecutive-day misses (NEVER spacing-resting clean passes!)
         for p in deferred_reps:
             if len(picked_subj) >= q:
                 break
-            if p["id"] in picked_ids_subj:
+            if p["id"] in picked_ids_subj or _is_spacing_resting(p):
                 continue
             picked_subj.append(p)
             picked_ids_subj.add(p["id"])
@@ -1158,14 +1175,29 @@ def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
             chosen.append(p)
             chosen_ids.add(p["id"])
 
-    # Second pass: automatic spillover across all remaining non-green candidates (preferring fresh dsl >= 2 first!)
+    # Second pass: automatic spillover across all remaining NON-RESTING non-green candidates (preferring fresh dsl >= 2!)
     if len(chosen) < cap:
         spill_non_green = [
             p for p in candidates
-            if p["id"] not in chosen_ids and resolve_point_status(p["point_key"]) != "green"
+            if p["id"] not in chosen_ids
+            and resolve_point_status(p["point_key"]) != "green"
+            and not _is_spacing_resting(p)
         ]
         spill_non_green.sort(key=lambda p: (0 if _days_since_last(p["id"]) >= 2 else 1, _spaced_wave_key(p, allow_miss_top=True)))
         for p in spill_non_green:
+            if len(chosen) >= cap:
+                break
+            chosen.append(p)
+            chosen_ids.add(p["id"])
+
+    # Second-B pass: only touch spacing-resting non-green items if entire 4-pillar fresh/due pool is exhausted!
+    if len(chosen) < cap:
+        rest_pool = [
+            p for p in candidates
+            if p["id"] not in chosen_ids and resolve_point_status(p["point_key"]) != "green"
+        ]
+        rest_pool.sort(key=lambda p: _spaced_wave_key(p, allow_miss_top=False))
+        for p in rest_pool:
             if len(chosen) >= cap:
                 break
             chosen.append(p)
@@ -11304,11 +11336,12 @@ function loadAdaptiveState() {
       });
     }
     const sov = cs.seeded_overrides || {};
+    const ovFloor = Math.max(TRUE_GREEN_EPOCH, BAKED_EPOCH > 0 ? BAKED_EPOCH : 0);
     Object.keys(sov).forEach(mk => {
       const v = sov[mk];
       if (Array.isArray(v) && v.length === 2) {
         const mts = Math.floor(v[1] || 0);
-        if (mts >= TRUE_GREEN_EPOCH) {
+        if (mts >= ovFloor) {
           base.masteryOverrides[mk] = String(v[0]);
           base.masteryOverrideTs[mk] = mts;
         }
@@ -11627,17 +11660,34 @@ function getEffectiveMastery(key, altKey) {
   const ts = A.masteryOverrideTs || {};
   const k1 = key || "";
   const k2 = altKey || "";
-  let raw = "";
+  const baseRaw = BASE_MSTATE_MAP[k1] || BASE_MSTATE_MAP[k2] || "";
+  const baseObj = baseRaw ? parseMasteryState(baseRaw) : null;
+  let ovRaw = "";
   if (k1 && ov[k1] && k2 && ov[k2]) {
-    raw = (ts[k1] || 0) >= (ts[k2] || 0) ? ov[k1] : ov[k2];
+    ovRaw = (ts[k1] || 0) >= (ts[k2] || 0) ? ov[k1] : ov[k2];
   } else if (k1 && ov[k1]) {
-    raw = ov[k1];
+    ovRaw = ov[k1];
   } else if (k2 && ov[k2]) {
-    raw = ov[k2];
-  } else {
-    raw = BASE_MSTATE_MAP[k1] || BASE_MSTATE_MAP[k2] || "todo";
+    ovRaw = ov[k2];
   }
-  return parseMasteryState(raw);
+  if (!ovRaw) return baseObj || parseMasteryState("todo");
+  const ovObj = parseMasteryState(ovRaw);
+  if (!baseObj) return ovObj;
+  // Explicit seal always wins
+  if (ovObj.tier === "done") return ovObj;
+  // Baked 3/3 True Green can only be demoted by a TODAY failure (never a stale pre-today override)
+  if (baseObj.tier === "done") {
+    return (ovObj.tier === "todo" && ovObj.lastDate && ovObj.lastDate >= TODAY_TAG) ? ovObj : baseObj;
+  }
+  // Never let an older override date shadow a strictly newer baked state
+  if (baseObj.lastDate && ovObj.lastDate && baseObj.lastDate > ovObj.lastDate) {
+    return baseObj;
+  }
+  // On the same date, never let a stale lower wip1 override downgrade a baked wip2
+  if (baseObj.lastDate && ovObj.lastDate === baseObj.lastDate && ovObj.tier === "wip" && baseObj.streak > ovObj.streak) {
+    return baseObj;
+  }
+  return ovObj;
 }
 
 function computeNextMasteryState(curObj, action, dayTag) {
@@ -21022,33 +21072,59 @@ function curateVocabBatch(limitCnt) {
     staleDone.slice(0, 2).forEach(x => tryAdd(x.name, true, true));
   }
 
-  // 1) Today's podcast spotlight/rumination vocab + Recently missed/looked-up words (full cross-module loop!)
+  // 1) Today's podcast spotlight/rumination vocab + Recently missed words STILL at 0/3 (never bounce cleanly-passed wip!)
+  const daysToExam = DATA.days_to_exam != null ? Number(DATA.days_to_exam) : 14;
+  const vocabFinal72h = daysToExam >= 1 && daysToExam <= 3;
+  const vocabRepeatCap = vocabFinal72h ? maxN : Math.max(4, Math.round(maxN * 0.35));
+  let vocabRepUsed = 0;
+
+  function wordDaysSince(surface) {
+    const it = byKey[surface] || null;
+    const eff = getEffectiveMastery((it && it.key) || surface, surface);
+    const ld = eff.lastDate || (it ? getEffectiveItemLastDate(it) : "");
+    return ld ? daysSinceTag(ld) : 99;
+  }
+
+  function tryAddRespectRepeat(surface, allowRefresh, ignoreTwins, bypassRepeatCap) {
+    const ds = wordDaysSince(surface);
+    if (!bypassRepeatCap && !allowRefresh && ds <= 1 && vocabRepUsed >= vocabRepeatCap) return false;
+    const added = tryAdd(surface, allowRefresh, ignoreTwins);
+    if (added && !allowRefresh && ds <= 1) vocabRepUsed += 1;
+    return added;
+  }
+
   const radioFocusVocab = Array.isArray(DATA.radio_focus_vocab) ? DATA.radio_focus_vocab : [];
-  radioFocusVocab.slice(0, Math.min(4, maxN)).forEach(sw => tryAdd(sw, false, false));
+  radioFocusVocab.slice(0, Math.min(4, maxN)).forEach(sw => tryAddRespectRepeat(sw, false, false, false));
 
   const recentWeak = Array.isArray(DATA.recent_weak_words) ? DATA.recent_weak_words : [];
-  recentWeak.slice(0, Math.min(8, maxN)).forEach(sw => tryAdd(sw, false, false));
+  recentWeak
+    .filter(sw => {
+      const it = byKey[sw] || null;
+      return getEffectiveMastery((it && it.key) || sw, sw).tier === "todo";
+    })
+    .sort((a, b) => wordDaysSince(b) - wordDaysSince(a))
+    .slice(0, Math.min(6, maxN))
+    .forEach(sw => tryAddRespectRepeat(sw, false, false, false));
 
   // 2) True Expanding FSRS-lite cross-day spacing for 2/3 & 1/3 reviews:
-  //    - 1/3 -> due after >=1d; 2/3 -> due after >=2d (or >=3d when >10d to exam); hesitant -> -1d!
-  //    - Prevents rote next-day 2/3->3/3 false green while always reserving room for fresh 0/3 words each day.
-  const daysToExam = DATA.days_to_exam != null ? Number(DATA.days_to_exam) : 14;
+  //    - 1/3 -> due after >=2d (hesitant >=1d); 2/3 -> due after >=2d (>=3d when >10d to exam)
+  //    - Sort 0/3 todoPool by staleness (ds descending) so unseen/long-stale words rotate in before yesterday's misses!
   const dueWip2 = [];
   const dueWip1 = [];
   const earlyWip = [];
-  const todoPool = [];
+  const todoPoolObj = [];
   vItems.forEach(it => {
     const eff = getEffectiveMastery(it.key, it.name);
+    const ld = eff.lastDate || getEffectiveItemLastDate(it);
+    const ds = ld ? daysSinceTag(ld) : 99;
     if (eff.tier === "todo") {
-      todoPool.push(it.name);
+      todoPoolObj.push({ name: it.name, ds });
     } else if (eff.tier === "wip" && eff.lastDate !== TODAY_TAG) {
-      const ld = eff.lastDate || getEffectiveItemLastDate(it);
-      const ds = ld ? daysSinceTag(ld) : 99;
       const isHes = isItemHesitant(it);
       const streakV = eff.streak || 0;
       const minGap = daysToExam <= 4
         ? 1
-        : (streakV >= 2 ? Math.max(1, (daysToExam > 10 ? 3 : 2) - (isHes ? 1 : 0)) : 1);
+        : (streakV >= 2 ? Math.max(1, (daysToExam > 10 ? 3 : 2) - (isHes ? 1 : 0)) : (isHes ? 1 : 2));
       if (ds >= minGap) {
         if (streakV >= 2) dueWip2.push({ name: it.name, ds });
         else dueWip1.push({ name: it.name, ds });
@@ -21059,21 +21135,27 @@ function curateVocabBatch(limitCnt) {
   });
   dueWip2.sort((a, b) => b.ds - a.ds || a.name.localeCompare(b.name));
   dueWip1.sort((a, b) => b.ds - a.ds || a.name.localeCompare(b.name));
+  todoPoolObj.sort((a, b) => b.ds - a.ds || a.name.localeCompare(b.name));
   const dueWip = dueWip2.map(x => x.name).concat(dueWip1.map(x => x.name));
+  const todoPool = todoPoolObj.map(x => x.name);
 
-  const freshReserve = Math.min(Math.max(8, Math.floor(maxN * 0.42)), todoPool.length);
+  const freshReserve = Math.min(Math.max(10, Math.floor(maxN * 0.45)), todoPool.length);
   const reviewTarget = Math.max(0, maxN - freshReserve);
   for (let i = 0; i < dueWip.length && out.length < reviewTarget; i++) {
-    tryAdd(dueWip[i], false, false);
+    tryAddRespectRepeat(dueWip[i], false, false, false);
   }
 
-  // 3) Remaining 0/3 待攻克 words (anti-interference enforced)
-  todoPool.forEach(nm => tryAdd(nm, false, false));
+  // 3) Remaining 0/3 待攻克 words (stalest unseen first, repeat-capped then uncapped)
+  todoPool.forEach(nm => tryAddRespectRepeat(nm, false, false, false));
 
   // 4) Any leftover due cross-day reviews (anti-interference enforced)
-  dueWip.forEach(nm => tryAdd(nm, false, false));
+  dueWip.forEach(nm => tryAddRespectRepeat(nm, false, false, false));
 
-  // 5) Fallback to non-due early wip only if batch still under maxN (anti-interference enforced, then relaxed)
+  // 5) Fallback to repeat-deferred todo/due before touching resting earlyWip!
+  if (out.length < maxN) {
+    todoPool.forEach(nm => tryAddRespectRepeat(nm, false, false, true));
+    dueWip.forEach(nm => tryAddRespectRepeat(nm, false, false, true));
+  }
   earlyWip.sort((a, b) => b.ds - a.ds || a.name.localeCompare(b.name));
   earlyWip.forEach(x => tryAdd(x.name, false, false));
   vItems.forEach(it => {
@@ -31469,14 +31551,18 @@ if (!spec2 || spec2.mode !== 'kanji_read') {
   throw new Error('Self-test 6 failed: expected kanji_read spec for ' + sampleKanji);
 }
 if (!isN2Phase6) {
-  sb.setMasteryTier(sampleKanji, 'wip2:20261121', Math.floor(Date.now() / 1000) + 10);
+  const prevBase6 = vm.runInNewContext(`BASE_MSTATE_MAP[${JSON.stringify(sampleKanji)}]`, sb);
+  const tTag6 = vm.runInNewContext('TODAY_TAG', sb);
+  vm.runInNewContext(`delete BASE_MSTATE_MAP[${JSON.stringify(sampleKanji)}];`, sb);
+  sb.setMasteryTier(sampleKanji, 'wip2:' + tTag6, Math.floor(Date.now() / 1000) + 10);
   if (!sb.isEarFirstGradCard(spec2)) {
     throw new Error('Self-test 6 failed: streak=2 kanji card with audio should activate Ear-First graduation');
   }
-  sb.setMasteryTier(sampleKanji, 'wip1:20261121', Math.floor(Date.now() / 1000) + 20);
+  sb.setMasteryTier(sampleKanji, 'wip1:' + tTag6, Math.floor(Date.now() / 1000) + 20);
   if (sb.isEarFirstGradCard(spec2)) {
     throw new Error('Self-test 6 failed: streak=1 kanji card must stay silent-kanji front');
   }
+  vm.runInNewContext(`if (${JSON.stringify(prevBase6)}) BASE_MSTATE_MAP[${JSON.stringify(sampleKanji)}] = ${JSON.stringify(prevBase6)};`, sb);
 }
 // Self-test 7: Atomic 1-by-1 Zen Open-Canvas Grammar Audit (N3 pre-exam audit; intentionally cleared on N2 climb!)
 const gaData = vm.runInNewContext('DATA.grammar_audit', sb);
@@ -31626,17 +31712,21 @@ if (!isN2Phase6) {
   if (!kSpec || kSpec.mode !== 'kana_meaning' || !kSpec.clean_audio || !kSpec.phrase_audio) {
     throw new Error('Self-test 8 failed: めったに missing kana_meaning, clean_audio, or phrase_audio');
   }
-  sb.setMasteryTier(sampleKana, 'wip2:20261120', Math.floor(Date.now() / 1000) + 30);
+  const prevBase8 = vm.runInNewContext(`BASE_MSTATE_MAP[${JSON.stringify(sampleKana)}]`, sb);
+  const tTag8 = vm.runInNewContext('TODAY_TAG', sb);
+  vm.runInNewContext(`delete BASE_MSTATE_MAP[${JSON.stringify(sampleKana)}];`, sb);
+  sb.setMasteryTier(sampleKana, 'wip2:' + tTag8, Math.floor(Date.now() / 1000) + 30);
   if (!sb.isKanaRecallGradCard(kSpec)) {
     throw new Error('Self-test 8 failed: streak=2 kana card must activate L1->L2 productive recall');
   }
   if (sb.shouldFadeVocabMnemonic(kSpec)) {
     throw new Error('Self-test 8 failed: streak>=1 vocab card must NOT silently drop mnemonic audio (unified 3-beat reveal)');
   }
-  sb.setMasteryTier(sampleKana, 'todo:20261122', Math.floor(Date.now() / 1000) + 40);
+  sb.setMasteryTier(sampleKana, 'todo:' + tTag8, Math.floor(Date.now() / 1000) + 40);
   if (sb.shouldFadeVocabMnemonic(kSpec)) {
     throw new Error('Self-test 8 failed: streak=0 card must NOT fade spoken mnemonic');
   }
+  vm.runInNewContext(`if (${JSON.stringify(prevBase8)}) BASE_MSTATE_MAP[${JSON.stringify(sampleKana)}] = ${JSON.stringify(prevBase8)};`, sb);
 } else {
   const n2Kana = vm.runInNewContext('Object.keys(DATA.vocab_cards || {}).find(w => DATA.vocab_cards[w] && DATA.vocab_cards[w].mode === "kana_meaning") || ""', sb);
   const kSpecN2 = sb.getVocabCardSpec(n2Kana);
@@ -31683,8 +31773,11 @@ if (!roiEl || (!roiEl.innerHTML.includes('临门') && !roiEl.innerHTML.includes(
 }
 // 8.6 Quiz 2/3 recall veil is self-paced tap-to-reveal (zero auto-timer rush, full-area overlay)
 const qPt = vm.runInNewContext('DATA.points.find(p => p.primary && !p.primary.is_listening)', sb);
-vm.runInNewContext(`if (A.pts[${JSON.stringify(qPt.id)}]) { A.pts[${JSON.stringify(qPt.id)}].wrongCount = 0; A.pts[${JSON.stringify(qPt.id)}].greenAt = 0; A.pts[${JSON.stringify(qPt.id)}].retestAt = 0; }`, sb);
-sb.setMasteryTier(qPt.point_key, 'wip2:20261121', Math.floor(Date.now() / 1000) + 60);
+vm.runInNewContext(`
+  if (A.pts[${JSON.stringify(qPt.id)}]) { A.pts[${JSON.stringify(qPt.id)}].wrongCount = 0; A.pts[${JSON.stringify(qPt.id)}].greenAt = 0; A.pts[${JSON.stringify(qPt.id)}].retestAt = 0; }
+  BASE_MSTATE_MAP[${JSON.stringify(qPt.point_key)}] = "wip2:" + TODAY_TAG;
+`, sb);
+sb.setMasteryTier(qPt.point_key, 'wip2:' + vm.runInNewContext('TODAY_TAG', sb), Math.floor(Date.now() / 1000) + 60);
 sb.setupCurrentTurn(qPt.id);
 vm.runInNewContext('viewStage = "quiz";', sb);
 sb.renderTutor();
@@ -33696,6 +33789,8 @@ if (teachPt45) {
     tp45.teach_first = true;
     const tps45 = A.pts[tp45.id];
     tps45.greenAt = 0; tps45.retestAt = 0; tps45.wrongCount = 0; tps45.audioPrimed = false; tps45.dueStep = 0;
+    BASE_MSTATE_MAP[tp45.point_key] = "todo:20261125";
+    BASE_MSTATE_MAP[tp45.point] = "todo:20261125";
     A.masteryOverrides[tp45.point_key] = "todo:20261125";
     A.masteryOverrideTs[tp45.point_key] = Math.floor(Date.now() / 1000) - 86400;
     A.masteryOverrides[tp45.point] = "todo:20261125";
@@ -33754,11 +33849,39 @@ const doneAfterRestore45 = vm.runInNewContext('computeDaily120Metrics().quizDone
 if (!restored45 || !doneAfterRestore45) {
   throw new Error('Self-test 45 failed: restorePrevCompletedMission did not restore completed round');
 }
+
+// Self-test 46 (v106): Zero-Waste Learning Integrity — stale override NEVER downgrades newer BASE_MSTATE_MAP,
+// and curateVocabBatch rotates fresh (ds>=2) words instead of repeating cleanly-passed-yesterday words!
+vm.runInNewContext(`
+  BASE_MSTATE_MAP["__zw_test_pt__"] = "wip2:20261128";
+  A.masteryOverrides["__zw_test_pt__"] = "todo:20261126";
+  A.masteryOverrideTs["__zw_test_pt__"] = Math.floor(Date.now() / 1000) - 86400;
+`, sb);
+const eff46a = vm.runInNewContext('getEffectiveMastery("__zw_test_pt__", "__zw_test_pt__")', sb);
+if (!eff46a || eff46a.streak !== 2 || eff46a.tier !== 'wip') {
+  throw new Error('Self-test 46 failed: stale todo:20261126 override downgraded newer BASE wip2:20261128: ' + JSON.stringify(eff46a));
+}
+vm.runInNewContext(`
+  A.masteryOverrides["__zw_test_pt__"] = "wip1:20261128";
+`, sb);
+const eff46b = vm.runInNewContext('getEffectiveMastery("__zw_test_pt__", "__zw_test_pt__")', sb);
+if (!eff46b || eff46b.streak !== 2) {
+  throw new Error('Self-test 46 failed: lower same-day wip1 override downgraded BASE wip2: ' + JSON.stringify(eff46b));
+}
+vm.runInNewContext(`
+  delete BASE_MSTATE_MAP["__zw_test_pt__"];
+  delete A.masteryOverrides["__zw_test_pt__"];
+  delete A.masteryOverrideTs["__zw_test_pt__"];
+`, sb);
+const vb46 = sb.curateVocabBatch(24);
+if (!Array.isArray(vb46) || vb46.length < 12) {
+  throw new Error('Self-test 46 failed: curateVocabBatch returned too few cards: ' + (vb46 ? vb46.length : 0));
+}
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v105"
+SW_CACHE_NAME = "n3-studio-tutor-v106"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()

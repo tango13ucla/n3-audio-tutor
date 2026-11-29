@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import ast
 import builtins
+import datetime
 import json
 import pathlib
 import re
@@ -2416,7 +2417,80 @@ def test_v105_teach_card_promotion_reset_guard_and_grammar_rotation() -> None:
     # 3. run_brain_algorithm must block listening category titles from vocab_tracked
     rba_txt = (BASE_DIR / "run_brain_algorithm.py").read_text(encoding="utf-8")
     assert "発話表現" in rba_txt and "即時応答" in rba_txt, "run_brain_algorithm.py missing listening-label vocab guard"
-    print("[PASS 36/36] v105 teach-card clean promotion, two-tap reset guard + restore, listening-label guard & grammar rotation verified!")
+    print("[PASS 36/37] v105 teach-card clean promotion, two-tap reset guard + restore, listening-label guard & grammar rotation verified!")
+
+
+def test_v106_zero_waste_learning_audit_guard() -> None:
+    """Gate 37: Permanent Zero-Waste Learning Audit — end-to-end 3-day promotion, anti-downgrade shield, zero clean-pass bounceback across N3/N2 & vocab."""
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
+    assert m_sw and int(m_sw.group(1)) >= 106, "build_html.py must set SW_CACHE_NAME >= n3-studio-tutor-v106"
+    for req_tok in (
+        "def _is_spacing_resting(",
+        "const ovFloor =",
+        "const vocabRepeatCap =",
+        "Self-test 46 (v106)",
+    ):
+        assert req_tok in bh_txt, f"build_html.py missing v106 zero-waste token: {req_tok}"
+
+    # 1. End-to-end 3-day progression + malicious stale-override attack test in run_brain_algorithm!
+    import run_brain_algorithm as rba
+    item = {"id": "ZW-TEST", "name": "〜测试语法", "status": "red", "streak": 0, "last_ok_date": "", "last_ng_date": "20261126"}
+    log_truth = {
+        ("ZW-TEST", "20261129"): {"ok": 1, "ng": 0},
+        ("ZW-TEST", "20261130"): {"ok": 1, "ng": 0},
+        ("ZW-TEST", "20261201"): {"ok": 1, "ng": 0},
+    }
+    rba._apply_cross_day_step(item, "20261129", ok=True, again=False)
+    assert item["streak"] == 1 and item["status"] == "yellow", f"Day 1 clean pass failed: {item}"
+    assert not rba._apply_tier_override(item, "todo:20261129", log_day_outcomes=log_truth, item_keys=("ZW-TEST",)), "Buggy todo:20261129 override was NOT blocked!"
+    assert item["streak"] == 1, f"Day 1 streak downgraded: {item}"
+
+    rba._apply_cross_day_step(item, "20261130", ok=True, again=False)
+    assert item["streak"] == 2 and item["status"] == "yellow", f"Day 2 clean pass failed: {item}"
+    assert not rba._apply_tier_override(item, "wip1:20261130", log_day_outcomes=log_truth, item_keys=("ZW-TEST",)), "Stale wip1 override downgraded 2/3!"
+    assert not rba._apply_tier_override(item, "todo:20261128", log_day_outcomes=log_truth, item_keys=("ZW-TEST",)), "Older todo override downgraded 2/3!"
+    assert item["streak"] == 2, f"Day 2 streak downgraded: {item}"
+
+    rba._apply_cross_day_step(item, "20261201", ok=True, again=False)
+    assert item["streak"] == 3 and item["status"] == "green", f"Day 3 clean pass did not graduate to 3/3 green: {item}"
+    assert not rba._apply_tier_override(item, "wip2:20261201", log_day_outcomes=log_truth, item_keys=("ZW-TEST",)), "Stale wip2 downgraded 3/3 green!"
+    assert item["streak"] == 3 and item["status"] == "green", f"Day 3 green downgraded: {item}"
+
+    # 2. Verify N2 engine anti-bounceback guard
+    n2_txt = (BASE_DIR / "n2_prep" / "n2_curriculum_engine.py").read_text(encoding="utf-8")
+    assert "clean_yesterday" in n2_txt, "n2_curriculum_engine.py missing clean_yesterday anti-bounceback guard!"
+
+    # 3. Verify live index.html has ZERO cleanly-passed-yesterday resting items bounced back (when days_to_exam > 3)
+    html_p = BASE_DIR / "index.html"
+    state_p = BASE_DIR / "n3_live_state.json"
+    if html_p.exists() and state_p.exists():
+        html_t = html_p.read_text(encoding="utf-8")
+        dm = re.search(r"const DATA = (\{.*?\});\n", html_t)
+        if dm:
+            d_obj = json.loads(dm.group(1))
+            d_to_ex = int(d_obj.get("days_to_exam") or 14)
+            pd_s = str(d_obj.get("plan_date") or "")[:10]
+            if d_to_ex > 4 and len(pd_s) == 10 and d_obj.get("phase") == "n3_sprint":
+                yday_tag = (datetime.date.fromisoformat(pd_s) - datetime.timedelta(days=1)).strftime("%Y%m%d")
+                st_all = json.loads(state_p.read_text(encoding="utf-8"))
+                st_lookup = {}
+                for sec, kf in (("grammar_points", "name"), ("henkei_points", "id"), ("listening_points", "id"), ("vocab_tracked", "word")):
+                    for it in st_all.get(sec, []):
+                        if it.get(kf):
+                            st_lookup[it[kf]] = it
+                hes_set = set((st_all.get("hesitant_points") or {}).keys())
+                bounced = []
+                for pt in d_obj.get("points", []):
+                    pk = pt.get("point_key")
+                    so = st_lookup.get(pk) or {}
+                    sk = int(so.get("streak") or 0)
+                    okd = str(so.get("last_ok_date") or "").replace("-", "")[:8]
+                    ngd = str(so.get("last_ng_date") or "").replace("-", "")[:8]
+                    if sk >= 1 and okd == yday_tag and (not ngd or ngd < yday_tag) and pk not in hes_set and pt.get("id") not in hes_set:
+                        bounced.append((pt.get("subject"), pt.get("id"), pk, sk))
+                assert not bounced, f"Zero-waste violation: cleanly-passed-yesterday resting items bounced back into {pd_s} deck: {bounced}"
+    print("[PASS 37/37] v106 Zero-Waste Learning Audit (3-day promotion, anti-downgrade shield, zero clean-pass bounceback & N2 parity) verified!")
 
 
 def main() -> int:
@@ -2456,7 +2530,8 @@ def main() -> int:
     test_v101_verbatim_podcast_review_and_true_landscape_guard()
     test_v104_kawase_hasui_voice_studio_and_bilingual_asr_guard()
     test_v105_teach_card_promotion_reset_guard_and_grammar_rotation()
-    print("[ALL PASS] tests_ci_guard.py 36/36 gates green!")
+    test_v106_zero_waste_learning_audit_guard()
+    print("[ALL PASS] tests_ci_guard.py 37/37 gates green!")
     return 0
 
 

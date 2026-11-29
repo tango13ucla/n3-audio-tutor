@@ -112,34 +112,60 @@ def _apply_cross_day_step(item: dict, day_tag: str, ok: bool, again: bool, insta
     _update_item_fsrs_safe(item, day_tag, ok=True, again=False, instant_done=False)
 
 
-def _apply_tier_override(item: dict, tier_raw: str) -> bool:
+def _apply_tier_override(item: dict, tier_raw: str, log_day_outcomes: dict | None = None, item_keys: tuple[str, ...] = ()) -> bool:
     t = str(tier_raw or "").strip()
     if not t:
         return False
+    cur_s = _cur_streak(item)
+    cur_ok = str(item.get("last_ok_date") or "").replace("-", "")[:8]
+    cur_ng = str(item.get("last_ng_date") or "").replace("-", "")[:8]
+
     if t == "done":
         item["streak"] = 3
         item["status"] = "green"
         return True
     if t.startswith("todo"):
         parts = t.split(":", 1)
+        day_s = parts[1][:8] if len(parts) == 2 and len(parts[1]) >= 8 else ""
+        # Server-side honesty guard: NEVER allow a stale/buggy client todo override to wipe out
+        # a newer clean pass, or downgrade a day where practice_log proved clean pass with 0 misses!
+        if day_s and cur_ok and cur_ok > day_s:
+            return False
+        if day_s and log_day_outcomes:
+            for ik in item_keys:
+                rec_d = log_day_outcomes.get((ik, day_s))
+                if rec_d and rec_d.get("ok", 0) > 0 and rec_d.get("ng", 0) == 0:
+                    return False
         item["streak"] = 0
         item["status"] = "red"
-        if len(parts) == 2 and len(parts[1]) == 8:
-            item["last_ng_date"] = parts[1]
+        if day_s:
+            item["last_ng_date"] = day_s
         return True
     if t.startswith("wip2"):
         parts = t.split(":", 1)
-        item["streak"] = 2
+        day_s = parts[1][:8] if len(parts) == 2 and len(parts[1]) >= 8 else ""
+        # NEVER downgrade 3/3 true green or a newer miss/pass with a stale wip2 override!
+        if cur_s >= 3 or (day_s and cur_ok and cur_ok > day_s) or (day_s and cur_ng and cur_ng >= day_s):
+            return False
+        if cur_s >= 2 and (not day_s or day_s <= cur_ok):
+            return False
+        item["streak"] = max(cur_s, 2)
         item["status"] = "yellow"
-        if len(parts) == 2 and len(parts[1]) == 8:
-            item["last_ok_date"] = parts[1]
+        if day_s and day_s > cur_ok:
+            item["last_ok_date"] = day_s
         return True
     if t.startswith("wip"):
         parts = t.split(":", 1)
-        item["streak"] = 1
+        day_s = parts[1][:8] if len(parts) == 2 and len(parts[1]) >= 8 else ""
+        # NEVER downgrade 2/3 or 3/3 back down to 1/3 via a stale client wip1 override!
+        if cur_s >= 2 or (day_s and cur_ok and cur_ok > day_s) or (day_s and cur_ng and cur_ng >= day_s):
+            return False
+        if cur_s >= 1 and (not day_s or day_s <= cur_ok):
+            return False
+        item["streak"] = max(cur_s, 1)
         item["status"] = "yellow"
-        if len(parts) == 2 and len(parts[1]) == 8:
-            item["last_ok_date"] = parts[1]
+        if day_s and day_s > cur_ok:
+            item["last_ok_date"] = day_s
         return True
     return False
 
@@ -697,6 +723,53 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                 g_item["audit_ts"] = max(int(g_item.get("audit_ts") or 0), ts_i)
                 applied += 1
 
+            # Build ground-truth (key, day_tag) outcomes from practice_log.jsonl so a stale or buggy
+            # client masteryOverride can NEVER overwrite a verified clean pass back to 0/3 or downgrade streak!
+            log_day_outcomes: dict[tuple[str, str], dict[str, int]] = {}
+            if os.path.exists(LOG_PATH):
+                try:
+                    with open(LOG_PATH, encoding="utf-8") as _lf_chk:
+                        for _raw_ln in _lf_chk:
+                            _raw_ln = _raw_ln.strip()
+                            if not _raw_ln:
+                                continue
+                            try:
+                                _rec_c = json.loads(_raw_ln)
+                            except Exception:
+                                continue
+                            _rid_c = str(_rec_c.get("id") or "")
+                            if not _rid_c or _rid_c.startswith(("LK:", "HES:", "SPK:", "SLIP:", "MP:", "SHAD:", "RET432:", "READ:", "TUTOR_USE:", "CLINIC:", "RADIO_FB:", "N3_SCORE:")):
+                                continue
+                            _ts_c = str(_rec_c.get("ts") or "")
+                            if not _ts_c or not _ts_c[0].isdigit():
+                                continue
+                            _d_c = _iso_to_day_tag(_ts_c, "")
+                            if not _d_c:
+                                continue
+                            _pt_c = str(_rec_c.get("point") or "").strip()
+                            _ch_c = str(_rec_c.get("choice") or "").strip()
+                            if _rid_c.startswith("GA-"):
+                                if _ch_c in ("盘点:陌生", "盘点:易混", "盘点:不熟", "盘点:模糊"):
+                                    for _k_c in (_pt_c, _rid_c[3:]):
+                                        if _k_c:
+                                            _slot = log_day_outcomes.setdefault((_k_c, _d_c), {"ok": 0, "ng": 0})
+                                            _slot["ng"] += 1
+                                continue
+                            _ok_c = (str(_rec_c.get("correct", "")).lower() == "true" or _rec_c.get("correct") is True) and not (str(_rec_c.get("ask_again", "")).lower() == "true" or _rec_c.get("ask_again") is True)
+                            if _ch_c in ("不确定", "记词:没记住", "闪卡:没记住", "听后复盘:重学", "听后复盘:再过"):
+                                _ok_c = False
+                            _keys_c = {_pt_c} if _pt_c else set()
+                            if _rid_c.startswith("VC-"):
+                                _keys_c.add(_rid_c[3:])
+                            for _k_c in _keys_c:
+                                _slot = log_day_outcomes.setdefault((_k_c, _d_c), {"ok": 0, "ng": 0})
+                                if _ok_c:
+                                    _slot["ok"] += 1
+                                else:
+                                    _slot["ng"] += 1
+                except Exception:
+                    pass
+
             ov_seen = state.setdefault("_applied_override_ts", {})
             for mk, mv in (snap.get("masteryOverrides") or {}).items():
                 if not (isinstance(mv, list) and len(mv) >= 2):
@@ -716,9 +789,19 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                     target_item = l_map.get(mk) or l_name_map.get(mk)
                 else:
                     target_item = v_map.get(mk) or _enroll_vocab_if_needed(state, v_map, mk, extra_meta, "red")
-                if target_item is not None and _apply_tier_override(target_item, tier):
+                if target_item is not None:
+                    _item_keys = tuple(
+                        x for x in (
+                            mk,
+                            str(target_item.get("id") or ""),
+                            str(target_item.get("name") or ""),
+                            str(target_item.get("word") or ""),
+                            str(target_item.get("point") or ""),
+                        ) if x
+                    )
+                    if _apply_tier_override(target_item, tier, log_day_outcomes=log_day_outcomes, item_keys=_item_keys):
+                        applied += 1
                     ov_seen[mk] = ts_i
-                    applied += 1
 
             for surf, lobj in (snap.get("wordLookups") or {}).items():
                 if isinstance(lobj, dict) and surf:
