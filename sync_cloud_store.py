@@ -105,7 +105,7 @@ def get_latest_plan_date() -> str:
                 sd_obj = json.load(f)
                 sd = str(sd_obj.get("study_date") or "").strip()
                 if len(sd) == 10 and sd[4] == "-" and sd[7] == "-":
-                    candidates.append(sd)
+                    return sd
                 ua = str(sd_obj.get("updated_at") or "").strip()
                 if len(ua) >= 10 and ua[4] == "-" and ua[7] == "-":
                     candidates.append(ua[:10])
@@ -327,6 +327,16 @@ def merge_day_bucket(dst: dict, src: dict) -> dict:
     gp_tgt = gp_b[1] if gp_b[3] >= gp_a[3] and gp_b[1] > 0 else (gp_a[1] or gp_b[1])
     if gp_seen > 0 or gp_done > 0:
         out["gaProg"] = [gp_seen, max(gp_seen, gp_tgt), gp_done, gp_upd]
+
+    rv_a = dst.get("radioReview") if isinstance(dst.get("radioReview"), list) else [0, 0, 0]
+    rv_b = src.get("radioReview") if isinstance(src.get("radioReview"), list) else [0, 0, 0]
+    rv_a = [int(x or 0) for x in (rv_a + [0, 0, 0])[:3]]
+    rv_b = [int(x or 0) for x in (rv_b + [0, 0, 0])[:3]]
+    rv_done = 1 if (rv_a[0] or rv_b[0]) else 0
+    rv_idx = max(rv_a[1], rv_b[1])
+    rv_ts = max(rv_a[2], rv_b[2])
+    if rv_done or rv_idx > 0:
+        out["radioReview"] = [rv_done, rv_idx, rv_ts]
     return out
 
 
@@ -464,6 +474,13 @@ def unpack_compact_ntfy(pkt: dict) -> dict | None:
             int(gp[2] or 0),
             int(gp[3] if len(gp) >= 4 and gp[3] else (pkt.get("u") or 0)),
         ]
+    if isinstance(pkt.get("rv"), list) and len(pkt["rv"]) >= 2:
+        rv = pkt["rv"]
+        day["radioReview"] = [
+            1 if rv[0] else 0,
+            int(rv[1] or 0),
+            int(rv[2] if len(rv) >= 3 and rv[2] else (pkt.get("u") or 0)),
+        ]
     recs = []
     for item in pkt.get("l") or []:
         if isinstance(item, list) and len(item) >= 4:
@@ -584,6 +601,10 @@ def pack_compact_ntfy(state: dict, plan_date: str, baked_epoch: int = 0) -> dict
         gp = [int(x or 0) for x in (day["gaProg"] + [0, 0, 0, 0])[:4]]
         if gp[0] > 0 or gp[2] > 0:
             pkt["gp"] = gp
+    if isinstance(day.get("radioReview"), list):
+        rv = [int(x or 0) for x in (day["radioReview"] + [0, 0, 0])[:3]]
+        if rv[0] > 0 or rv[1] > 0:
+            pkt["rv"] = rv
 
     def size(obj) -> int:
         return len(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))

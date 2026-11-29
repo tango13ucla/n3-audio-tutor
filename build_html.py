@@ -896,6 +896,23 @@ _hesitant_points = set((live_state.get("hesitant_points") or {}).keys())
 _radio_relearn_points = set((live_state.get("radio_relearn_queue") or {}).keys())
 
 
+def _point_state_obj(point_key: str) -> dict:
+    for sm in (g_state_map, h_state_map, v_state_map, l_state_map):
+        if point_key in sm:
+            return sm[point_key] or {}
+    return {}
+
+
+def _is_clean_since_miss(point_key: str) -> bool:
+    obj = _point_state_obj(point_key)
+    streak = resolve_point_streak(point_key)
+    if streak < 1:
+        return False
+    ok_d = str(obj.get("last_ok_date") or "").replace("-", "")[:8]
+    ng_d = str(obj.get("last_ng_date") or "").replace("-", "")[:8]
+    return bool(ok_d and (not ng_d or ok_d > ng_d))
+
+
 def _is_active_miss(p: dict) -> bool:
     st = resolve_point_status(p["point_key"])
     if st == "green":
@@ -908,6 +925,8 @@ def _is_active_miss(p: dict) -> bool:
         return True
     if st in ("red", "orange"):
         return True
+    if _is_clean_since_miss(pk):
+        return False
     return (qid in recent_weak_keys) or (pk in recent_weak_keys)
 
 
@@ -923,6 +942,19 @@ def _expanding_min_gap(streak: int, is_hesitant: bool) -> int:
     return 1
 
 
+def _dsl_rotation_bonus(dsl: int) -> float:
+    """Reward unseen/long-stale non-green points and gently damp consecutive-day fatigue."""
+    if dsl >= 999:
+        return 1.15
+    if dsl >= 7:
+        return 0.95
+    if dsl >= 4:
+        return 0.60
+    if dsl >= 2:
+        return 0.25
+    return -0.45
+
+
 def _spaced_wave_key(p: dict, allow_miss_top: bool = True):
     qid = p["id"]
     pk = p["point_key"]
@@ -935,20 +967,24 @@ def _spaced_wave_key(p: dict, allow_miss_top: bool = True):
     in_radio_today = 1 if (qid in _radio_today_pids or pk in _radio_today_keys) else 0
     g_obj = g_state_map.get(pk) or {}
     ga_verdict = str(g_obj.get("audit_verdict") or "")
+    # Once a blank/confuse grammar point has been passed cleanly in a real quiz (streak >= 1 & last_ok > last_ng),
+    # graduate it out of Tier-0 emergency pinning so expanding spacing lets fresh unseen grammar rotate in!
+    ga_unconquered = (ga_verdict in ("blank", "weak", "confuse")) and (streak == 0 or not _is_clean_since_miss(pk))
+    dsl_bonus = _dsl_rotation_bonus(dsl)
     if st == "green":
         return (5, -dsl, -p["exam_weight"], qid)
-    if ga_verdict in ("blank", "weak") and allow_miss_top:
-        # Spectrum 1 (陌生): absolute P0 priority — teach first then quiz!
-        return (0, -(p["roi_score"] + 0.65 + (0.20 if in_radio_today else 0.0)), -p["exam_weight"], qid)
-    if (is_miss or ga_verdict == "confuse") and allow_miss_top:
-        # Spectrum 2 (易混) or recent miss / speaking slip: contrast quiz battle!
-        return (0, -(p["roi_score"] + (0.35 if ga_verdict == "confuse" else 0.0) + (0.20 if in_radio_today else 0.0)), -p["exam_weight"], qid)
-    if in_radio_today and dsl >= 1:
+    if ga_verdict in ("blank", "weak") and ga_unconquered and allow_miss_top:
+        # Unconquered Spectrum 1 (陌生, 0/3): P0 priority, rotated by staleness so stale/unseen blind spots lead!
+        return (0, -(p["roi_score"] + 0.65 + dsl_bonus + (0.20 if in_radio_today else 0.0)), -p["exam_weight"], qid)
+    if (is_miss or (ga_verdict == "confuse" and ga_unconquered)) and allow_miss_top:
+        # Unconquered Spectrum 2 (易混) or active red/orange miss: contrast quiz battle rotated by staleness!
+        return (0, -(p["roi_score"] + (0.35 if (ga_verdict == "confuse" and ga_unconquered) else 0.0) + dsl_bonus + (0.20 if in_radio_today else 0.0)), -p["exam_weight"], qid)
+    if in_radio_today and (dsl >= 2 or streak == 0):
         # Today's 40-min podcast just warmed up this non-green point -> immediate listen-then-quiz synergy!
         return (1, -1, -p["exam_weight"], -p["roi_score"], qid)
-    if ga_verdict == "passive" and dsl >= 1:
+    if ga_verdict == "passive" and dsl >= 2:
         # Spectrum 3 (看懂): streak=2, single clean quiz verification turns True Green!
-        return (1, 0, -p["exam_weight"], -p["roi_score"], qid)
+        return (1, 0, -dsl, -p["exam_weight"], -p["roi_score"], qid)
     if dsl >= 999:
         # Tier 1: Brand-new unseen syllabus point — rollout systematically by exam ROI!
         return (1, 1 - in_focus, -p["exam_weight"], -p["roi_score"], qid)
@@ -957,10 +993,10 @@ def _spaced_wave_key(p: dict, allow_miss_top: bool = True):
         # Tier 2: Spaced-repetition due (expanding 1d -> 2d -> 3-4d confirmation gap; hesitant points resurface slightly sooner)
         return (2, -dsl, streak, -p["exam_weight"], -in_focus, qid)
     if is_miss:
-        # Tier 3: Overflow active misses beyond per-subject miss cap
-        return (3, -p["roi_score"], -p["exam_weight"], qid)
+        # Tier 3: Overflow active misses beyond per-subject miss cap (prefer staler misses first)
+        return (3, -(p["roi_score"] + dsl_bonus), -p["exam_weight"], qid)
     # Tier 4: Recently practiced yellow — only used when fresh & due are exhausted
-    return (4, streak, -p["exam_weight"], -p["roi_score"], qid)
+    return (4, -dsl, streak, -p["exam_weight"], -p["roi_score"], qid)
 
 
 def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
@@ -990,13 +1026,14 @@ def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
 
     # Step B1 (Listen-Then-Quiz Synergy, Adaptive Engine v7.0):
     # Pull up to 5 non-green points taught in TODAY's 40-min 《锵锵》 into today's Quiz deck
-    # so what his ears just warmed up on gets verified immediately in active testing!
+    # (skipping items cleanly passed yesterday so spacing stays clean).
     if cap >= 25 and (_radio_today_keys or _radio_today_pids):
         radio_synergy = [
             p for p in candidates
             if p["id"] not in chosen_ids
             and resolve_point_status(p["point_key"]) != "green"
             and (p["id"] in _radio_today_pids or p["point_key"] in _radio_today_keys)
+            and (_days_since_last(p["id"]) >= 2 or resolve_point_streak(p["point_key"]) == 0)
         ]
         radio_synergy.sort(key=lambda p: _spaced_wave_key(p, allow_miss_top=True))
         for p in radio_synergy[:5]:
@@ -1055,9 +1092,9 @@ def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
             rem_by_subj.setdefault(p["subject"], []).append(p)
 
     # First pass: fill each subject quota using ONLY non-green candidates.
-    # During D-14..D-4 sprint: 75% miss_cap clears blind spots; during D-3..D-1 final 72h polish:
-    # 85% miss_cap + prioritize near-green (1/3 & 2/3) & confusion_pairs over zero-seen low-yield traps!
-    miss_ratio = 0.85 if 1 <= _days_to_exam <= 3 else (0.75 if _days_to_exam <= 14 else 0.55)
+    # Enforce a consecutive-day repeat cap (<=35% dsl==1 outside final 72h) so >=65% of every day's deck
+    # rotates fresh unseen / long-stale blind spots & spaced-due items instead of repeating yesterday's list!
+    miss_ratio = 0.85 if 1 <= _days_to_exam <= 3 else (0.70 if _days_to_exam <= 14 else 0.55)
     _final_72h = 1 <= _days_to_exam <= 3
     for subj in ("语法", "听力", "活用", "词汇"):
         q = quotas.get(subj, 0)
@@ -1065,13 +1102,27 @@ def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
             continue
         non_green = [p for p in rem_by_subj.get(subj, []) if resolve_point_status(p["point_key"]) != "green"]
         miss_cap = max(1, int(round(q * miss_ratio)))
+        repeat_cap = q if _final_72h else max(1, int(round(q * 0.35)))
+        already_rep_subj = sum(1 for p in chosen if p.get("subject") == subj and _days_since_last(p["id"]) <= 1)
+        rep_used = already_rep_subj
+
         misses = [p for p in non_green if _is_active_miss(p)]
         misses.sort(key=lambda p: _spaced_wave_key(p, allow_miss_top=True))
         picked_subj: list[dict] = []
         picked_ids_subj: set[str] = set()
-        for p in misses[:miss_cap]:
+        deferred_reps: list[dict] = []
+        for p in misses:
+            if len(picked_subj) >= miss_cap:
+                break
+            is_rep = _days_since_last(p["id"]) <= 1
+            if is_rep and rep_used >= repeat_cap:
+                deferred_reps.append(p)
+                continue
             picked_subj.append(p)
             picked_ids_subj.add(p["id"])
+            if is_rep:
+                rep_used += 1
+
         rest = [p for p in non_green if p["id"] not in picked_ids_subj]
         if _final_72h:
             def _final_polish_key(p: dict) -> tuple:
@@ -1081,22 +1132,39 @@ def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
             rest.sort(key=_final_polish_key)
         else:
             rest.sort(key=lambda p: _spaced_wave_key(p, allow_miss_top=False))
+
+        # Pass 1b: prioritize genuinely fresh / spaced-due (dsl >= 2) items first
         for p in rest:
             if len(picked_subj) >= q:
                 break
+            if not _final_72h and _days_since_last(p["id"]) <= 1 and rep_used >= repeat_cap:
+                deferred_reps.append(p)
+                continue
             picked_subj.append(p)
             picked_ids_subj.add(p["id"])
+            if _days_since_last(p["id"]) <= 1:
+                rep_used += 1
+
+        # Pass 1c: only spill into deferred consecutive-day repeats if fresh non-green pool ran dry
+        for p in deferred_reps:
+            if len(picked_subj) >= q:
+                break
+            if p["id"] in picked_ids_subj:
+                continue
+            picked_subj.append(p)
+            picked_ids_subj.add(p["id"])
+
         for p in picked_subj:
             chosen.append(p)
             chosen_ids.add(p["id"])
 
-    # Second pass: automatic spillover across all remaining non-green candidates (e.g. once Vocab/Listening graduate!)
+    # Second pass: automatic spillover across all remaining non-green candidates (preferring fresh dsl >= 2 first!)
     if len(chosen) < cap:
         spill_non_green = [
             p for p in candidates
             if p["id"] not in chosen_ids and resolve_point_status(p["point_key"]) != "green"
         ]
-        spill_non_green.sort(key=lambda p: _spaced_wave_key(p, allow_miss_top=True))
+        spill_non_green.sort(key=lambda p: (0 if _days_since_last(p["id"]) >= 2 else 1, _spaced_wave_key(p, allow_miss_top=True)))
         for p in spill_non_green:
             if len(chosen) >= cap:
                 break
@@ -4029,6 +4097,8 @@ html = r"""<!DOCTYPE html>
     transition: background 0.15s ease, transform 0.12s ease;
   }
   .ghost-btn:active, .dock-replay-btn:active { background: var(--tap-bg); transform: scale(0.985); }
+  .ghost-btn.is-armed { color: var(--bengara); border-color: var(--bengara); background: var(--bengara-soft); }
+  .ghost-btn.is-restore { color: var(--moss); border-color: var(--moss-border); background: var(--moss-soft); }
 
   /* ================= 4. THREE-HOST PODCAST SANCTUARY ("随身听") ================= */
   #radio-view,
@@ -11211,6 +11281,22 @@ function loadAdaptiveState() {
     if (Array.isArray(sd.speeds)) applySpeedTuple(base, sd.speeds);
     if (Array.isArray(sd.flashProg)) mergeFlashProgTuple(base, sd.flashProg);
     if (Array.isArray(sd.gaProg)) mergeGaProgTuple(base, sd.gaProg);
+    if (Array.isArray(sd.radioReview) && sd.radioReview.length >= 2) {
+      const rvDoneSd = !!sd.radioReview[0];
+      const rvIdxSd = Math.max(0, Math.floor(sd.radioReview[1] || 0));
+      const rvTsSd = Math.floor(sd.radioReview[2] || 0);
+      if (rvDoneSd || rvIdxSd > 0) {
+        base.radioReview = {
+          sig: RADIO_SIG,
+          date: DATA.plan_date,
+          triageIdx: rvIdxSd,
+          tailQueue: [],
+          tailDoneIds: [],
+          done: rvDoneSd,
+          updatedAt: rvTsSd
+        };
+      }
+    }
     if (Array.isArray(sd.tappedWords)) {
       sd.tappedWords.forEach(w => {
         const ws = String(w || "").trim();
@@ -12606,7 +12692,7 @@ function selectNextPointId(forcedId) {
 
   const dueQuizzes = pool.filter(p => {
     const s = A.pts[p.id];
-    return s.status === "learning" && s.dueStep <= A.step;
+    return (s.status === "learning" || (s.audioPrimed && s.dueStep > 0)) && s.dueStep <= A.step;
   });
   if (dueQuizzes.length) {
     dueQuizzes.sort((a, b) => {
@@ -19182,8 +19268,7 @@ function completeTeachCard() {
   const p = getPointById(curPointId);
   if (p) {
     const ps = A.pts[p.id];
-    ps.retestAt = nowUnixSec();
-    ps.status = "learning";
+    ps.audioPrimed = true;
     ps.dueStep = A.step + 4;
     A.step += 1;
     A.lastPointId = p.id;
@@ -19427,8 +19512,109 @@ function jumpToPointById(pid) {
   autoPlayCurrentTurn();
 }
 
+const PREV_DONE_BACKUP_KEY = "n3_prev_done_backup_v1_" + DATA.plan_date;
+let resetArmTimer = null;
+
+function savePrevCompletedBackup() {
+  try {
+    const m = computeDaily120Metrics();
+    if (!m || !m.quizDone) return;
+    const ptsSnap = {};
+    DATA.points.forEach(p => {
+      const ps = A.pts[p.id];
+      if (!ps) return;
+      ptsSnap[p.id] = [Math.floor(ps.greenAt || 0), Math.floor(ps.retestAt || 0)];
+    });
+    localStorage.setItem(PREV_DONE_BACKUP_KEY, JSON.stringify({
+      d: DATA.plan_date,
+      savedAt: nowUnixSec(),
+      step: Math.floor(A.step || 0),
+      lastPointId: A.lastPointId || "",
+      pts: ptsSnap
+    }));
+  } catch (e) {}
+}
+
+function hasPrevCompletedBackup() {
+  try {
+    const raw = localStorage.getItem(PREV_DONE_BACKUP_KEY);
+    if (!raw) return false;
+    const obj = JSON.parse(raw);
+    return !!(obj && obj.d === DATA.plan_date && obj.pts && Object.keys(obj.pts).length >= DATA.points.length);
+  } catch (e) {
+    return false;
+  }
+}
+
+function restorePrevCompletedMission() {
+  try {
+    const raw = localStorage.getItem(PREV_DONE_BACKUP_KEY);
+    if (!raw) return false;
+    const obj = JSON.parse(raw);
+    if (!obj || obj.d !== DATA.plan_date || !obj.pts) return false;
+    stopQuizAudio();
+    const stamp = Math.max(nowUnixSec(), (A.resetAt || 0) + 2);
+    DATA.points.forEach(p => {
+      const ps = A.pts[p.id];
+      if (!ps) return;
+      const pair = obj.pts[p.id];
+      const origG = Array.isArray(pair) ? Math.floor(pair[0] || 0) : 0;
+      const origR = Array.isArray(pair) ? Math.floor(pair[1] || 0) : 0;
+      ps.retestAt = Math.max(ps.retestAt || 0, origR);
+      ps.greenAt = Math.max(origG, stamp, (ps.retestAt || 0) + 1, (A.resetAt || 0) + 2);
+      ps.retryCardId = "";
+      ps.status = "green";
+    });
+    A.step = Math.max(A.step || 0, obj.step || 0);
+    A.lastPointId = obj.lastPointId || A.lastPointId || null;
+    A.cur = "";
+    A.ct = Math.max(Date.now(), (A.resetAt || 0) * 1000 + 2000, (A.ct || 0) + 1);
+    recomputeStatusesFromCRDT(A);
+    saveAdaptiveState();
+    scheduleCloudPush(60);
+    closeModal();
+    setupCurrentTurn();
+    stageEnteredAt = performance.now();
+    renderGreenBoard();
+    if (activeMode === "tutor") renderTutor();
+    if (typeof showToast === "function") showToast("已找回刚才做完的这一轮");
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function armResetTodayMission(btnEl) {
+  if (!btnEl) {
+    resetTodayMission();
+    return;
+  }
+  const idleLabel = (btnEl.dataset && btnEl.dataset.idleLabel) || String(btnEl.textContent || "再来一轮");
+  if (btnEl.dataset && btnEl.dataset.armed === "1") {
+    if (resetArmTimer) { clearTimeout(resetArmTimer); resetArmTimer = null; }
+    btnEl.dataset.armed = "0";
+    if (btnEl.classList) btnEl.classList.remove("is-armed");
+    btnEl.textContent = idleLabel;
+    resetTodayMission();
+    return;
+  }
+  if (btnEl.dataset) btnEl.dataset.armed = "1";
+  if (btnEl.classList) btnEl.classList.add("is-armed");
+  btnEl.textContent = "确认重做？";
+  if (resetArmTimer) clearTimeout(resetArmTimer);
+  resetArmTimer = setTimeout(() => {
+    resetArmTimer = null;
+    try {
+      if (btnEl.dataset) btnEl.dataset.armed = "0";
+      if (btnEl.classList) btnEl.classList.remove("is-armed");
+      btnEl.textContent = idleLabel;
+    } catch (e) {}
+  }, 4000);
+}
+
 function resetTodayMission() {
   stopQuizAudio();
+  savePrevCompletedBackup();
   const stamp = nowUnixSec();
   const keepOverrides = A.masteryOverrides || {};
   const keepOverrideTs = A.masteryOverrideTs || {};
@@ -19468,6 +19654,7 @@ function resetTodayMission() {
   closeModal();
   setupCurrentTurn();
   stageEnteredAt = performance.now();
+  renderGreenBoard();
   renderTutor();
 }
 
@@ -19685,12 +19872,12 @@ function renderTutor() {
       <div class="focal-space">
         <h2 class="point-heading">${m.allThreeDone ? "今日三样皆已圆满" : `${m.totalCards} 道题已全部过关`}</h2>
         <p class="logic-line">${m.allThreeDone
-          ? `做题、三人随身听与记词皆已收笔，预计总分稳锁在 ${m.projScore} 分。安心休息，考场稳站 120 分以上。`
+          ? `做题、三人随身听与记词皆已收笔，预计总分稳锁在 ${m.projScore} 分。安心休息，考场稳过 120 分。`
           : `做题部分已拿满，当前预计 ${m.projScore} 分。${!m.radioDone ? "顺手听完今日随身听，" : ""}去第 3 栏收完今晚任务，就能把圆印全部点亮。`}</p>
       </div>
       <div class="action-dock">
         <div class="dock-row">
-          <button class="ghost-btn" onclick="resetTodayMission()">再来一轮</button>
+          <button type="button" class="ghost-btn" data-idle-label="再来一轮" onclick="armResetTodayMission(this)">再来一轮</button>
           ${nextBtn}
         </div>
       </div>
@@ -21660,7 +21847,8 @@ function triggerVocabAction(dir) {
     if (Array.isArray(sess.refreshWords)) sess.refreshWords = sess.refreshWords.filter(w => w !== word);
 
     applyMasteryAction(card.key, card.word, "fail", stamp);
-    if (card.pointId && A.pts[card.pointId]) {
+    const _quizAlreadyDoneM = computeDaily120Metrics().quizDone;
+    if (card.pointId && A.pts[card.pointId] && !_quizAlreadyDoneM) {
       const ps = A.pts[card.pointId];
       ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1);
       ps.status = "learning";
@@ -22376,7 +22564,8 @@ function commitVocabVoiceOutcome(card, isOk, spkLabel, deferQueueAdvance) {
     if (!sess.failedWords.includes(word)) sess.failedWords.push(word);
     if (Array.isArray(sess.refreshWords)) sess.refreshWords = sess.refreshWords.filter(w => w !== word);
     applyMasteryAction(card.key, card.word, "fail", stamp);
-    if (card.pointId && A.pts[card.pointId]) {
+    const _quizAlreadyDoneV = computeDaily120Metrics().quizDone;
+    if (card.pointId && A.pts[card.pointId] && !_quizAlreadyDoneV) {
       const ps = A.pts[card.pointId];
       ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1);
       ps.status = "learning";
@@ -28109,6 +28298,10 @@ function openSessionModal() {
        </div>
        <div class="install-app-hint" id="install-app-hint" style="display:none;"></div>`
     : "";
+  const canRestoreDone = !m.quizDone && typeof hasPrevCompletedBackup === "function" && hasPrevCompletedBackup();
+  const modalLeftBtn = canRestoreDone
+    ? `<button type="button" class="ghost-btn is-restore" onclick="restorePrevCompletedMission()">恢复已完成</button>`
+    : `<button type="button" class="ghost-btn" data-idle-label="重做题" onclick="armResetTodayMission(this)">重做题</button>`;
   document.getElementById("modal-content").innerHTML = `
     <h3 class="modal-h">今日四修</h3>
     <div class="sess-ledger">
@@ -28125,7 +28318,7 @@ function openSessionModal() {
     </div>
     ${installRow}
     <div class="dock-row">
-      <button type="button" class="ghost-btn" onclick="resetTodayMission()">重做题</button>
+      ${modalLeftBtn}
       <button type="button" class="sumi-btn" onclick="closeModal()">继续</button>
     </div>
   `;
@@ -33491,11 +33684,81 @@ if (!mpHtml44.includes('mp-choice-seal') || !mpHtml44.includes('选一') || !mpH
   throw new Error('Self-test 44 failed: Minimal-Pair Voice stage missing harikomi seals, #qv-voice-heard, or pulled-out command chips');
 }
 sb.exitQuizVoiceMode();
+
+// Self-test 45 (v105): Teach-card clean pass promotes streak (zero infinite 0/3 prison) + two-tap reset guard & instant restore
+sb.switchMode('tutor');
+const teachPt45 = vm.runInNewContext('DATA.points.find(p => p && p.subject === "语法" && p.primary && !p.primary.is_listening && p.teach && (!getGpodForPoint(p) || !isGpodHeard(getGpodForPoint(p).gid))) || DATA.points.find(p => p && p.primary && !p.primary.is_listening && p.teach)', sb);
+if (teachPt45) {
+  vm.runInNewContext(`
+    const tp45 = DATA.points.find(p => p.id === ${JSON.stringify(teachPt45.id)});
+    const gp45 = getGpodForPoint(tp45);
+    if (gp45 && typeof gpodHeardSet !== "undefined" && gpodHeardSet && gpodHeardSet.delete) gpodHeardSet.delete(gp45.gid);
+    tp45.teach_first = true;
+    const tps45 = A.pts[tp45.id];
+    tps45.greenAt = 0; tps45.retestAt = 0; tps45.wrongCount = 0; tps45.audioPrimed = false; tps45.dueStep = 0;
+    A.masteryOverrides[tp45.point_key] = "todo:20261125";
+    A.masteryOverrideTs[tp45.point_key] = Math.floor(Date.now() / 1000) - 86400;
+    A.masteryOverrides[tp45.point] = "todo:20261125";
+    A.masteryOverrideTs[tp45.point] = Math.floor(Date.now() / 1000) - 86400;
+    recomputeStatusesFromCRDT(A);
+    setupCurrentTurn(tp45.id);
+  `, sb);
+  const stBefore45 = vm.runInNewContext('viewStage', sb);
+  if (stBefore45 !== 'teach') {
+    throw new Error('Self-test 45 failed: expected teach stage before completeTeachCard, got ' + stBefore45);
+  }
+  sb.completeTeachCard();
+  const afterTeach45 = vm.runInNewContext(`({ primed: !!A.pts[${JSON.stringify(teachPt45.id)}].audioPrimed, retestAt: A.pts[${JSON.stringify(teachPt45.id)}].retestAt || 0, dueStep: A.pts[${JSON.stringify(teachPt45.id)}].dueStep || 0 })`, sb);
+  if (!afterTeach45.primed || afterTeach45.retestAt !== 0 || afterTeach45.dueStep <= 0) {
+    throw new Error('Self-test 45 failed: completeTeachCard must prime without setting retestAt: ' + JSON.stringify(afterTeach45));
+  }
+  vm.runInNewContext(`setupCurrentTurn(${JSON.stringify(teachPt45.id)});`, sb);
+  const stAfterTeach45 = vm.runInNewContext('viewStage', sb);
+  if (stAfterTeach45 !== 'quiz') {
+    throw new Error('Self-test 45 failed: primed teach card did not enter quiz stage: ' + stAfterTeach45);
+  }
+  const rightAns45 = vm.runInNewContext('activeQuizObj.answer', sb);
+  sb.submitAnswer(rightAns45);
+  const ovAfter45 = vm.runInNewContext(`A.masteryOverrides[${JSON.stringify(teachPt45.point_key)}]`, sb);
+  if (!String(ovAfter45 || '').startsWith('wip1:')) {
+    throw new Error('Self-test 45 failed: clean pass after teach card trapped mastery instead of wip1: ' + ovAfter45);
+  }
+}
+// Verify two-tap reset guard + restorePrevCompletedMission
+vm.runInNewContext(`
+  const sNow45 = nowUnixSec();
+  DATA.points.forEach(p => { A.pts[p.id].greenAt = Math.max(sNow45, (A.resetAt || 0) + 5, (A.pts[p.id].retestAt || 0) + 1); });
+  recomputeStatusesFromCRDT(A);
+  setupCurrentTurn();
+  renderTutor();
+`, sb);
+const doneBefore45 = vm.runInNewContext('computeDaily120Metrics().quizDone', sb);
+if (!doneBefore45) {
+  throw new Error('Self-test 45 failed: expected quizDone=true before testing reset guard');
+}
+const fakeBtn45 = makeEl('reset-btn-45');
+fakeBtn45.dataset = {};
+fakeBtn45.textContent = '再来一轮';
+sb.armResetTodayMission(fakeBtn45);
+const doneAfter1Tap45 = vm.runInNewContext('computeDaily120Metrics().quizDone', sb);
+if (!doneAfter1Tap45 || !fakeBtn45.textContent.includes('确认')) {
+  throw new Error('Self-test 45 failed: single tap on 再来一轮 wiped progress or did not arm confirm');
+}
+sb.armResetTodayMission(fakeBtn45);
+const doneAfter2Tap45 = vm.runInNewContext('computeDaily120Metrics().quizDone', sb);
+if (doneAfter2Tap45 || !sb.hasPrevCompletedBackup()) {
+  throw new Error('Self-test 45 failed: second tap did not reset or save completed backup');
+}
+const restored45 = sb.restorePrevCompletedMission();
+const doneAfterRestore45 = vm.runInNewContext('computeDaily120Metrics().quizDone', sb);
+if (!restored45 || !doneAfterRestore45) {
+  throw new Error('Self-test 45 failed: restorePrevCompletedMission did not restore completed round');
+}
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v104"
+SW_CACHE_NAME = "n3-studio-tutor-v105"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()

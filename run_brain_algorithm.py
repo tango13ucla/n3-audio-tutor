@@ -181,7 +181,11 @@ def _can_enroll_word(word: str, extra_meta: dict) -> bool:
         return False
     if word in extra_meta:
         return True
+    if any(tok in word for tok in ("・", "（", "）", "(", ")", "／", "/", "発話表現", "即時応答", "聴解", "課題理解", "ポイント理解", "概要理解", "敬語", "尊敬語", "謙譲語", "授受")):
+        return False
     if re.match(r"^(?:N3L?|[VTKAQGH])-?\d", word):
+        return False
+    if len(word) > 8:
         return False
     return bool(CLEAN_JA_WORD_RE.match(word))
 

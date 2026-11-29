@@ -2372,7 +2372,8 @@ def test_v101_verbatim_podcast_review_and_true_landscape_guard() -> None:
 def test_v104_kawase_hasui_voice_studio_and_bilingual_asr_guard() -> None:
     """Gate 35: Guard v104 Kawase Hasui Voice Studio, bilingual ZH/JP ASR routing, pulled-out keywords, and minimal-pair bugfix & balanced shuffle."""
     bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
-    assert 'SW_CACHE_NAME = "n3-studio-tutor-v104"' in bh_txt, "build_html.py must set SW_CACHE_NAME to n3-studio-tutor-v104"
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
+    assert m_sw and int(m_sw.group(1)) >= 104, "build_html.py must set SW_CACHE_NAME >= n3-studio-tutor-v104"
     assert not re.search(r"const\s+num\s*=\s*parseListeningChoice\(", bh_txt), "Bare parseListeningChoice ReferenceError regressed in askCurrentQuizVoiceMp!"
     for req_tok in (
         'lang: "zh-CN"',
@@ -2386,7 +2387,36 @@ def test_v104_kawase_hasui_voice_studio_and_bilingual_asr_guard() -> None:
         'Self-test 44 (v104)',
     ):
         assert req_tok in bh_txt, f"build_html.py missing v104 voice studio token: {req_tok}"
-    print("[PASS 35/35] v104 Kawase Hasui Voice Studio, bilingual ZH/JP ASR routing, pulled-out keywords & minimal-pair fix verified!")
+    print("[PASS 35/36] v104 Kawase Hasui Voice Studio, bilingual ZH/JP ASR routing, pulled-out keywords & minimal-pair fix verified!")
+
+
+def test_v105_teach_card_promotion_reset_guard_and_grammar_rotation() -> None:
+    """Gate 36: Guard v105 completeTeachCard clean promotion (no retestAt trap), two-tap reset guard + restore backup, vocab enrollment filter, and grammar rotation."""
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
+    assert m_sw and int(m_sw.group(1)) >= 105, "build_html.py must set SW_CACHE_NAME >= n3-studio-tutor-v105"
+    # 1. completeTeachCard must NEVER set ps.retestAt
+    m_tc = re.search(r"function completeTeachCard\(\)\s*\{[\s\S]*?\n\}", bh_txt)
+    assert m_tc, "completeTeachCard not found in build_html.py"
+    assert "retestAt" not in m_tc.group(0), "Regression: completeTeachCard sets retestAt (traps 0/3 streak forever!)"
+    assert "ps.audioPrimed = true" in m_tc.group(0), "completeTeachCard must set ps.audioPrimed = true"
+    # 2. No single-tap direct onclick="resetTodayMission()" left in HTML templates
+    assert 'onclick="resetTodayMission()"' not in bh_txt, "Regression: unprotected single-tap resetTodayMission() button found!"
+    for req_tok in (
+        "function armResetTodayMission(",
+        "function restorePrevCompletedMission(",
+        "function hasPrevCompletedBackup(",
+        "def _dsl_rotation_bonus(",
+        "def _is_clean_since_miss(",
+        "ga_unconquered",
+        "repeat_cap",
+        "Self-test 45 (v105)",
+    ):
+        assert req_tok in bh_txt, f"build_html.py missing v105 guard token: {req_tok}"
+    # 3. run_brain_algorithm must block listening category titles from vocab_tracked
+    rba_txt = (BASE_DIR / "run_brain_algorithm.py").read_text(encoding="utf-8")
+    assert "発話表現" in rba_txt and "即時応答" in rba_txt, "run_brain_algorithm.py missing listening-label vocab guard"
+    print("[PASS 36/36] v105 teach-card clean promotion, two-tap reset guard + restore, listening-label guard & grammar rotation verified!")
 
 
 def main() -> int:
@@ -2425,7 +2455,8 @@ def main() -> int:
     test_v99_kyoto_bedtime_story_sanctuary_guard()
     test_v101_verbatim_podcast_review_and_true_landscape_guard()
     test_v104_kawase_hasui_voice_studio_and_bilingual_asr_guard()
-    print("[ALL PASS] tests_ci_guard.py 35/35 gates green!")
+    test_v105_teach_card_promotion_reset_guard_and_grammar_rotation()
+    print("[ALL PASS] tests_ci_guard.py 36/36 gates green!")
     return 0
 
 
