@@ -262,12 +262,19 @@ def _sanitize_generated_turns(turns: list) -> list[tuple[str, str]]:
         txt = txt.replace("——", "，").replace("—", "，")
         txt = re.sub(r"哈哈+", "哎呀", txt)
         txt = re.sub(r"(\d+)%", lambda m: "百分之" + m.group(1).translate(_DIGIT_ZH), txt)
-        txt = re.sub(r"\d+", lambda m: m.group(0).translate(_DIGIT_ZH), txt)
+        txt = re.sub(r"(?<![A-Za-z-])\d+(?![A-Za-z])", lambda m: m.group(0).translate(_DIGIT_ZH), txt)
         txt = re.sub(r"([\u4e00-\u9fff])([\u30a0-\u30ff])", r"\1 \2", txt)
         txt = re.sub(r"([\u30a0-\u30ff])([\u4e00-\u9fff])", r"\1 \2", txt)
         txt = re.sub(r"\s{2,}", " ", txt).strip()
         cleaned.append((spk, txt))
     return cleaned
+
+
+BANNED_AWKWARD_TRANSLIT_RE = re.compile(
+    r"萨拉托加|诺伊谷|索萨利托|普雷西迪奥|塔萨哈拉|吉拉德里|笛洋|海耶斯谷|自边缘|潘尼斯之家|"
+    r"露丝·浅泽|加里·斯奈德|艾伦·瓦茨|朱莉娅·摩根|乔治·卢卡斯|法兰克·盖里|布鲁诺·陶特|威廉·莫里斯|"
+    r"人工智能|发光二极管|蓝光二极管|交叉层压木材|新免税投资账户|减重神药|核酸新疫苗|油管|脸书"
+)
 
 
 def validate_generated_story(st: dict, require_light_explain: bool = True, min_chars: int = 0) -> bool:
@@ -287,7 +294,9 @@ def validate_generated_story(st: dict, require_light_explain: bool = True, min_c
         spk, txt = str(entry[0]).strip(), str(entry[1]).strip()
         if spk not in ("W", "D", "X") or len(txt) < 2:
             return False
-        if re.search(r"哈哈|噗|倒计时|还有\d+天考试|[A-Za-z0-9—]", txt):
+        if re.search(r"哈哈|噗|倒计时|还有\d+天考试|—|(?<![A-Za-z-])\d+(?![A-Za-z])", txt):
+            return False
+        if BANNED_AWKWARD_TRANSLIT_RE.search(txt):
             return False
         if BANNED_CLASSROOM_RE.search(txt):
             return False
@@ -302,7 +311,7 @@ def validate_generated_story(st: dict, require_light_explain: bool = True, min_c
         parts = re.split(r"([\u3040-\u30ffー・]+(?:[、。！？\s]+[\u3040-\u30ffー・]+)*[。！？]?)", txt)
         for p_i, pt in enumerate(parts):
             if p_i % 2 == 0:
-                zh_core = re.sub(r"[^\u4e00-\u9fff]", "", pt)
+                zh_core = re.sub(r"[^\u4e00-\u9fffA-Za-z]", "", pt)
                 if 0 < len(zh_core) <= 1:
                     return False
     if require_light_explain and explain_hits < 2:
@@ -704,7 +713,7 @@ def maybe_generate_live_news_story(
         "4. 【轻盈自然的日语节奏（本章只顺手带出 1 到 2 个核心日语表达，绝不急刹车上课！）】：让新闻聊天一气呵成，只在情绪到位处自然抛出一两句完整日文表达并一两句大白话点透。\n"
         "5. 【零洋泾浜碎词 · 自然带出高价值词账】：严禁在中文句里像撒胡椒面一样乱塞 `いえ / くるま / じかん / おかね / せかい / くに / みせ` 这类入门小词把句子切碎！只保留真正带日式文化质感的新闻专词。\n"
         f"6. {ramp_line}\n"
-        "7. 【语音合成硬铁律】：对白文本中凡出现日文词句，必须 100% 写成纯平假名或纯片假名（前后留空格或中文标点），严禁汉字紧贴假名，严禁夹杂单字中文孤岛，严禁破折号（—/——），严禁任何英文字母或阿拉伯数字（数字全写中文），严禁『哈哈』『噗』或考试倒计时。\n"
+        "7. 【语音合成与直称原词铁律】：对白文本中凡出现日文词句，必须 100% 写成纯平假名或纯片假名（前后留空格或中文标点），严禁汉字紧贴假名，严禁夹杂单字中文孤岛，严禁破折号（—/——）与『哈哈』『噗』或考试倒计时；凡地名、街区、地标、欧美/国际人名、品牌、科技与金融术语（如 Saratoga、Berkeley、San Jose、Google、Apple、AI、LED、NISA、PBR、CLT、mRNA、GLP-1、MoMA、Blue Bottle、きっさてん），一律直接写原词英文或日文，严禁生硬中文音译！年份和数量词写中文（如『二零二六年』『百分之三十八』）。\n"
         "输出严格为 JSON：{\"short_tab\": \"今日新闻\", \"title\": \"...\", \"ja_focus\": \"...(此处可正常写日文汉字假名供屏幕显示)\", "
         "\"turns\": [[\"W\", \"...\"], [\"X\", \"...\"], [\"D\", \"...\"], ...]}"
     )
@@ -817,7 +826,7 @@ def maybe_generate_live_world_finale_story(
         "3. 【呼吸感黄金文法节奏（本章严格只放 3 个核心语法点，每 600 字左右才顺嘴带出 1 个！）】：严禁每隔三两句就急刹车上课！先让三人把世界大事和各国心态聊出火花，再由 D/X 顺嘴抛出一句地道日文示范并用一两句大白话点透，保持老友茶桌谈笑的丝滑节奏。\n"
         "4. 【零洋泾浜碎词 · 自然带出高价值词账】：严禁把 `いえ / くるま / じかん / せかい / くに / おかね` 这类幼儿园小词撒胡椒面一样切进中文句子！参考 `immersion_vocab_ledger` 的 `priority_to_introduce` 与 `learning_in_progress` 自然提到 1 到 2 个高价值 N3/N2 实词即可。\n"
         f"5. {ramp_line}\n"
-        "6. 【语音合成硬铁律】：对白文本中所有日文必须 100% 纯平假名或纯片假名（前后空格或标点隔开），严禁汉字紧贴假名，严禁单字中文孤岛，严禁破折号（—/——），严禁英文字母与阿拉伯数字（全写中文，如『人工智能』『量子』『百分之三十八』），严禁『哈哈』『噗』或考试倒计时。\n"
+        "6. 【语音合成与直称原词铁律】：对白文本中所有日文必须 100% 纯平假名或纯片假名（前后空格或标点隔开），严禁汉字紧贴假名，严禁单字中文孤岛，严禁破折号（—/——）与『哈哈』『噗』或考试倒计时；凡地名、地标、欧美/国际人名、品牌、科技医学与财经原词（如 AI、LED、CLT、NISA、mRNA、GLP-1、Saratoga、Berkeley、Google、Apple、MoMA、きっさてん），一律直接用原词英文或日文，严禁生硬中文音译！年份与数量词写中文（如『百分之三十八』）。\n"
         "输出严格为 JSON：{\"short_tab\": \"日本看世界\", \"title\": \"...\", \"ja_focus\": \"...(此处可正常写日文汉字假名供屏幕显示)\", "
         "\"turns\": [[\"W\", \"...\"], [\"D\", \"...\"], [\"X\", \"...\"], ...]}"
     )

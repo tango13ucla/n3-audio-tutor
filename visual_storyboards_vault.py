@@ -1147,7 +1147,7 @@ CURATED_YOUTUBE_ARCHIVES: dict[str, list[dict[str, Any]]] = {
         },
         {
             "vid": "kOZC9X97-fQ",
-            "title": "MoMA 纪录片：旧金山日裔雕塑大师露丝·浅泽（铁丝云与公共艺术）",
+            "title": "MoMA 纪录片：旧金山日裔雕塑大师Ruth Asawa（铁丝云与公共艺术）",
             "source": "MoMA 纽约现代艺术博物馆",
             "start": 15,
             "dur": "12:15",
@@ -1163,21 +1163,21 @@ CURATED_YOUTUBE_ARCHIVES: dict[str, list[dict[str, Any]]] = {
     "uchi28_s2a_snyder_northbeach_part1": [
         {
             "vid": "vOVwsAFjrcQ",
-            "title": "1966 历史珍藏影像：旧金山诗僧加里·斯奈德与禅宗生态诗（THIRTEEN 档案）",
+            "title": "1966 历史珍藏影像：旧金山诗僧Gary Snyder与禅宗生态诗（THIRTEEN 档案）",
             "source": "美国公共电视 THIRTEEN 档案",
             "start": 10,
             "dur": "08:40",
         },
         {
             "vid": "WxVZxJIYj6o",
-            "title": "加州大学伯克利分校现场：加里·斯奈德谈坐禅、诗与山野（Lunch Poems）",
+            "title": "UC Berkeley现场：Gary Snyder谈坐禅、诗与山野（Lunch Poems）",
             "source": "UC Berkeley 官方影像",
             "start": 15,
             "dur": "32:10",
         },
         {
             "vid": "v4irHNuIx4w",
-            "title": "蓝瓶咖啡灵魂原型：东京涩谷百年气息老派吃茶店「茶亭羽当」手冲实拍",
+            "title": "Blue Bottle灵魂原型：东京涩谷百年气息老派吃茶店「茶亭羽当」手冲实拍",
             "source": "PLAY TOKYO 纪录片",
             "start": 5,
             "dur": "04:50",
@@ -1225,7 +1225,7 @@ CURATED_YOUTUBE_ARCHIVES: dict[str, list[dict[str, Any]]] = {
     "uchi24_s2a_renaissance_ukiyoe_part1": [
         {
             "vid": "5EBpIrYDcCk",
-            "title": "京都桂离宫 建筑与庭园实景漫步（布鲁诺·陶特之眼）",
+            "title": "京都桂离宫 建筑与庭园实景漫步（Bruno Taut之眼）",
             "source": "京都建筑映像",
             "start": 15,
             "dur": "06:55",

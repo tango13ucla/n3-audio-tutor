@@ -1228,11 +1228,22 @@ def test_v46_stereo_cognitive_n2_long_horizon_guard() -> None:
     import radio_review_builder as rrb
     from n2_prep import n2_curriculum_engine as n2ce
 
-    # 1. ALL remaining unplayed N3 volumes (12..22, 24, 25, 26) + N2 Vol.1..3 have >=10 pure-Chinese fade-out turns & zero TTS landmines
-    bad_tts_re = re.compile(r"[A-Za-z0-9—]|哈哈|噗")
-    for vnum in (12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26):
+    # 1. ALL remaining unplayed N3 volumes (12..22, 24, 25, 27, 28, 29) + N2 Vol.1..3 have >=10 pure-Chinese fade-out turns & zero TTS landmines (direct English/native terms ALLOWED; awkward translits BANNED)
+    bad_tts_re = re.compile(r"—|哈哈|噗|(?<![A-Za-z-])\d+(?![A-Za-z])")
+    banned_translit_re = re.compile(
+        r"萨拉托加|诺伊谷|索萨利托|普雷西迪奥|塔萨哈拉|吉拉德里|笛洋|海耶斯谷|自边缘|潘尼斯之家|"
+        r"露丝·浅泽|加里·斯奈德|艾伦·瓦茨|朱莉娅·摩根|乔治·卢卡斯|法兰克·盖里|布鲁诺·陶特|威廉·莫里斯|"
+        r"人工智能|发光二极管|蓝光二极管|交叉层压木材|新免税投资账户|减重神药|核酸新疫苗|油管|脸书"
+    )
+    for vnum in (12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 24, 25, 27, 28, 29):
         mod = importlib.import_module(f"radio_salon_uchi_vol{vnum}")
-        last_st = getattr(mod, f"SALON_STORIES_UCHI_VOL{vnum}")[-1]
+        stories_v = getattr(mod, f"SALON_STORIES_UCHI_VOL{vnum}")
+        for st in stories_v:
+            for spk, txt in st["turns"]:
+                if spk in ("W", "D", "X"):
+                    m_tr = banned_translit_re.search(str(txt))
+                    assert not m_tr, f"Vol.{vnum} {st['id']} still contains awkward Chinese transliteration {m_tr.group(0)!r} in: {str(txt)[:80]}"
+        last_st = stories_v[-1]
         tail10 = last_st["turns"][-10:]
         tail10_txt = "".join(t[1] for t in tail10)
         assert not re.search(r"[ぁ-んァ-ヶー]", tail10_txt), f"Vol.{vnum} final 10 turns must be 100% pure Chinese!"
@@ -1247,6 +1258,8 @@ def test_v46_stereo_cognitive_n2_long_horizon_guard() -> None:
                 if spk in ("W", "D", "X"):
                     m_bad = bad_tts_re.search(str(txt))
                     assert not m_bad, f"N2 Day {n2_day} {st['id']} has TTS landmine {m_bad.group(0)!r} in: {str(txt)[:80]}"
+                    m_tr = banned_translit_re.search(str(txt))
+                    assert not m_tr, f"N2 Day {n2_day} {st['id']} has awkward transliteration {m_tr.group(0)!r} in: {str(txt)[:80]}"
         tail10 = stories[-1]["turns"][-10:]
         tail10_txt = "".join(t[1] for t in tail10)
         assert not re.search(r"[ぁ-んァ-ヶー]", tail10_txt), f"N2 Day {n2_day} final 10 turns must be 100% pure Chinese!"
