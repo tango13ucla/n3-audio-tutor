@@ -1,8 +1,8 @@
 {
   "version": "gpod_v3_qq_real_pace_no_intro",
-  "updated_at": "2026-11-28 04:09 PT",
+  "updated_at": "2026-11-29 04:10 PT",
   "hosts": "文涛 · 文道 · 子东",
-  "count": 23,
+  "count": 27,
   "episodes": [
     {
       "gid": "G-026",
@@ -464,6 +464,86 @@
       "sig": "440122b63f3a",
       "hosts": "文涛 · 文道 · 子东",
       "created_date": "2026-11-28"
+    },
+    {
+      "gid": "G-027",
+      "point": "〜にしては",
+      "point_keys": [
+        "〜にしては"
+      ],
+      "meaning": "就……的标准来看却意外",
+      "twin": "",
+      "hook": "就……的标准来看却意外",
+      "example_ja": "彼は日本に半年しかいなかったにしては、日本語がとても上手だ。",
+      "example_zh": "他在日本只待了半年，日语却出乎意料地好。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 104.0,
+      "duration_label": "1:44",
+      "audio_url": "./audio/grammar_pods/gpod_G-027.mp3?v=c147368a",
+      "sig": "c147368af740",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-11-29"
+    },
+    {
+      "gid": "G-054",
+      "point": "〜たとえ〜ても",
+      "point_keys": [
+        "〜たとえ〜ても"
+      ],
+      "meaning": "就算……也",
+      "twin": "",
+      "hook": "就算……也",
+      "example_ja": "たとえ雨が降っても、明日の試合は予定どおり行う。",
+      "example_zh": "哪怕明天下雨，比赛也要按原计划举行。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 99.4,
+      "duration_label": "1:39",
+      "audio_url": "./audio/grammar_pods/gpod_G-054.mp3?v=fe3f6b91",
+      "sig": "fe3f6b9107fd",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-11-29"
+    },
+    {
+      "gid": "G-055",
+      "point": "〜たとたん",
+      "point_keys": [
+        "〜たとたん"
+      ],
+      "meaning": "刚一……就",
+      "twin": "",
+      "hook": "刚一……就",
+      "example_ja": "窓を開けたとたん、冷たい風が勢いよく部屋に入ってきた。",
+      "example_zh": "刚一打开窗户，冷风就呼地一下灌进了屋里。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 98.7,
+      "duration_label": "1:39",
+      "audio_url": "./audio/grammar_pods/gpod_G-055.mp3?v=3c1ac703",
+      "sig": "3c1ac703b5ce",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-11-29"
+    },
+    {
+      "gid": "G-067",
+      "point": "〜ということだ",
+      "point_keys": [
+        "〜ということだ"
+      ],
+      "meaning": "听说",
+      "twin": "",
+      "hook": "听说",
+      "example_ja": "さっきのニュースによると、新しい駅ビルは来月オープンするということだ。",
+      "example_zh": "据刚才的新闻报道，新的车站大楼听说下个月就要开业了。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 99.9,
+      "duration_label": "1:40",
+      "audio_url": "./audio/grammar_pods/gpod_G-067.mp3?v=dfba9a81",
+      "sig": "dfba9a81f252",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-11-29"
     }
   ]
 }

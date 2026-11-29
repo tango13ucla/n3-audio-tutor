@@ -1,18 +1,18 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "phase": "n3_sprint",
   "track_label": "N3",
   "n2_day": 0,
   "radio_ver": "v47_qq_40m_real_pace_stereo_zmy",
   "display_date": "锵锵三人",
-  "days_left": 8,
-  "script_sig": "59caf3908b91a0",
-  "audio_url": "./audio/daily_radio.mp3?v=2026-11-28_59caf3",
-  "duration_sec": 2589.9,
+  "days_left": 7,
+  "script_sig": "e446452d58cdfa",
+  "audio_url": "./audio/daily_radio.mp3?v=2026-11-29_e44645",
+  "duration_sec": 2583.8,
   "duration_label": "43 分钟",
   "hosts": "文涛 · 文道 · 子东",
   "immersion_365": {
-    "day_of_365": 14,
+    "day_of_365": 15,
     "post_n3_day": 0,
     "ramp_days": 700,
     "phase": "n3_sprint",
@@ -22,104 +22,129 @@
   },
   "immersion_vocab": {
     "graduation_threshold": 8,
-    "locked_total": 35,
-    "learning_total": 68,
-    "today_new_count": 7,
+    "locked_total": 36,
+    "learning_total": 71,
+    "today_new_count": 9,
     "today_graduated": [
       {
-        "kana": "ルール",
-        "kanji": "ルール",
-        "zh": "规则",
-        "total": 8,
+        "kana": "げんだい",
+        "kanji": "現代",
+        "zh": "现代",
+        "total": 12,
+        "days_seen": 3
+      },
+      {
+        "kana": "ぶんか",
+        "kanji": "文化",
+        "zh": "文化",
+        "total": 9,
         "days_seen": 4
       }
     ],
     "today_spotlight": [
       {
-        "kana": "きゅうりょう",
-        "kanji": "給料",
-        "zh": "工资",
-        "hits_today": 2,
-        "total": 2,
-        "days_seen": 1,
-        "status": "learning"
-      },
-      {
-        "kana": "じゅんび",
-        "kanji": "準備",
-        "zh": "准备",
-        "hits_today": 2,
-        "total": 2,
-        "days_seen": 1,
-        "status": "learning"
-      },
-      {
-        "kana": "てってい",
-        "kanji": "徹底",
-        "zh": "彻底",
-        "hits_today": 2,
-        "total": 2,
-        "days_seen": 1,
-        "status": "learning"
-      },
-      {
-        "kana": "かんけい",
-        "kanji": "関係",
-        "zh": "关系",
-        "hits_today": 1,
-        "total": 5,
+        "kana": "げんだい",
+        "kanji": "現代",
+        "zh": "现代",
+        "hits_today": 8,
+        "total": 12,
         "days_seen": 3,
+        "status": "locked_ja"
+      },
+      {
+        "kana": "いみん",
+        "kanji": "移民",
+        "zh": "移民",
+        "hits_today": 2,
+        "total": 2,
+        "days_seen": 1,
         "status": "learning"
       },
       {
-        "kana": "さんぎょう",
-        "kanji": "産業",
-        "zh": "产业",
-        "hits_today": 1,
+        "kana": "かんきゃく",
+        "kanji": "観客",
+        "zh": "观众",
+        "hits_today": 2,
         "total": 2,
+        "days_seen": 1,
+        "status": "learning"
+      },
+      {
+        "kana": "じだい",
+        "kanji": "時代",
+        "zh": "时代",
+        "hits_today": 2,
+        "total": 2,
+        "days_seen": 1,
+        "status": "learning"
+      },
+      {
+        "kana": "びょうどう",
+        "kanji": "平等",
+        "zh": "平等",
+        "hits_today": 2,
+        "total": 2,
+        "days_seen": 1,
+        "status": "learning"
+      },
+      {
+        "kana": "しげん",
+        "kanji": "資源",
+        "zh": "资源",
+        "hits_today": 1,
+        "total": 3,
         "days_seen": 2,
         "status": "learning"
       },
       {
-        "kana": "はっけん",
-        "kanji": "発見",
-        "zh": "发现",
+        "kana": "とし",
+        "kanji": "都市",
+        "zh": "城市",
         "hits_today": 1,
-        "total": 6,
-        "days_seen": 4,
+        "total": 3,
+        "days_seen": 3,
         "status": "learning"
       },
       {
-        "kana": "データ",
-        "kanji": "データ",
-        "zh": "数据",
+        "kana": "ひょうじゅん",
+        "kanji": "標準",
+        "zh": "标准",
         "hits_today": 1,
-        "total": 5,
-        "days_seen": 4,
+        "total": 3,
+        "days_seen": 2,
+        "status": "learning"
+      },
+      {
+        "kana": "ぶたい",
+        "kanji": "舞台",
+        "zh": "舞台",
+        "hits_today": 1,
+        "total": 3,
+        "days_seen": 2,
         "status": "learning"
       }
     ],
     "rumination_words": [
       {
-        "kana": "きゅうりょう",
-        "kanji": "給料",
-        "zh": "工资",
+        "kana": "げんだい",
+        "kanji": "現代",
+        "zh": "现代",
+        "hits_today": 8,
+        "total": 12,
+        "reason": "今日聚焦"
+      },
+      {
+        "kana": "いみん",
+        "kanji": "移民",
+        "zh": "移民",
         "hits_today": 2,
         "total": 2,
         "reason": "今日聚焦"
       },
       {
-        "kana": "じゅんび",
-        "kanji": "準備",
-        "zh": "准备",
-        "hits_today": 2,
-        "total": 2,
-        "reason": "今日聚焦"
-      },
-      {
-        "kana": "てってい",
-        "kanji": "徹底",
-        "zh": "彻底",
+        "kana": "かんきゃく",
+        "kanji": "観客",
+        "zh": "观众",
         "hits_today": 2,
         "total": 2,
         "reason": "今日聚焦"
@@ -133,658 +158,631 @@
         "reason": "重点反刍"
       },
       {
-        "kana": "しょうちょう",
-        "kanji": "象徴",
-        "zh": "象征",
+        "kana": "はっけん",
+        "kanji": "発見",
+        "zh": "发现",
         "hits_today": 0,
-        "total": 5,
+        "total": 6,
         "reason": "重点反刍"
       },
       {
-        "kana": "じょうしき",
-        "kanji": "常識",
-        "zh": "常识",
+        "kana": "じしょ",
+        "kanji": "辞書",
+        "zh": "字典",
         "hits_today": 0,
-        "total": 1,
-        "reason": "重点反刍"
+        "total": 3,
+        "reason": "昨日反刍"
       }
     ],
-    "today_total_inline_hits": 23
+    "today_total_inline_hits": 38
   },
   "chapters": [
     {
       "idx": 0,
-      "title": "禅者初心",
+      "title": "湾区东瀛",
       "start": 0.0,
-      "img": "./img/ch_0.jpg?v=2026-11-28_59caf3_jp4"
+      "img": "./img/ch_0.jpg?v=2026-11-29_e44645_jp4"
     },
     {
       "idx": 1,
-      "title": "怪僧乙川",
-      "start": 457.2,
-      "img": "./img/ch_1.jpg?v=2026-11-28_59caf3_jp4"
+      "title": "利休待庵",
+      "start": 456.1,
+      "img": "./img/ch_1.jpg?v=2026-11-29_e44645_jp4"
     },
     {
       "idx": 2,
-      "title": "精神顾问",
-      "start": 842.7,
-      "img": "./img/ch_2.jpg?v=2026-11-28_59caf3_jp4"
+      "title": "茶禅一味",
+      "start": 844.1,
+      "img": "./img/ch_2.jpg?v=2026-11-29_e44645_jp4"
     },
     {
       "idx": 3,
-      "title": "巴水苔寺",
-      "start": 1269.1,
-      "img": "./img/ch_3.jpg?v=2026-11-28_59caf3_jp4"
+      "title": "旧金山太鼓",
+      "start": 1201.1,
+      "img": "./img/ch_3.jpg?v=2026-11-29_e44645_jp4"
     },
     {
       "idx": 4,
-      "title": "三宅燕三条",
-      "start": 1658.3,
-      "img": "./img/ch_4.jpg?v=2026-11-28_59caf3_jp4"
+      "title": "浅泽野口",
+      "start": 1591.4,
+      "img": "./img/ch_4.jpg?v=2026-11-29_e44645_jp4"
     },
     {
       "idx": 5,
       "title": "日本看世界",
-      "start": 2106.7,
-      "img": "./img/ch_5.jpg?v=2026-11-28_59caf3_jp4"
+      "start": 2005.3,
+      "img": "./img/ch_5.jpg?v=2026-11-29_e44645_jp4"
     }
   ],
   "segments": [
     {
       "chapter": 0,
-      "point_id": "N3-G34",
+      "point_id": "N3-G31",
       "point_ids": [
-        "N3-G34",
-        "N3-G60",
-        "N3-G39"
+        "N3-G31",
+        "N3-G63",
+        "N3-G90"
       ],
-      "title": "五十五岁乡下老和尚飞抵旧金山：铃木俊隆怎样靠一本《禅者的初心》改写硅谷审美",
-      "ja_focus": "実際に座禅をしてはじめて静けさの意味が分かった。初心こそ可能性の源であり、知識が増えるうちに大切な感覚を忘れやすい。",
+      "title": "谁说硅谷没有文化：从一八九四年金门公园日本茶园到全美仅存双日本城",
+      "ja_focus": "シリコンバレーにとって、日本文化は遠い異国ではない。戦時中の厳しい記憶にもかかわらず、百年の歴史が今も息づいている。日本茶園をはじめ、百年の歴史が今もこの街に根付いている。",
       "start": 0.0,
-      "end": 457.2
+      "end": 456.1
     },
     {
       "chapter": 1,
-      "point_id": "N3-G72",
+      "point_id": "N3-G64",
       "point_ids": [
-        "N3-G72",
-        "N3-G85",
-        "N3-G44"
+        "N3-G64",
+        "N3-G68",
+        "N3-G45"
       ],
-      "title": "永平寺调来的怪僧乙川弘文：他怎样把小院禅堂开在硅谷少年乔布斯家门口（上）",
-      "ja_focus": "時代が変わるとともに若者たちは心の軸を探していた。若き日のジョブズはよく禅堂へ通ったものだ。頭で理屈ばかり考えようとする癖を師匠は静かにほどいた。",
-      "start": 457.2,
-      "end": 842.7
+      "title": "茶圣千利休与两叠草庵待庵：他为何造一扇逼天下武士卸刀弯腰的矮门（上）",
+      "ja_focus": "わび茶は決して貧しさを誇るわけではない。豪華な茶会に対して、利休は静かな草庵を作った。狭い空間ながらも、揺るがぬ美しさを築いた。",
+      "start": 456.1,
+      "end": 844.1
     },
     {
       "chapter": 2,
-      "point_id": "N3-G38",
+      "point_id": "N3-G84",
       "point_ids": [
-        "N3-G38",
-        "N3-G57",
-        "N3-G83"
+        "N3-G84",
+        "N3-G33",
+        "N3-G71"
       ],
-      "title": "半夜闯门求剃度被泼冷水、领薪水的精神顾问与优胜美地证婚：硅谷最反常师徒情（下）",
-      "ja_focus": "激しい情熱を持つ彼が山寺で静かに暮らせるわけがない。現実から逃げるべきではないと師は諭し、たとえ俗世にいても修行はできると教えた。",
-      "start": 842.7,
-      "end": 1269.1
+      "title": "黄金茶室对决一枝牵牛花：千利休的生死美学与旧金山的百年茶烟（下）",
+      "ja_focus": "いくら権力を握っていても、人の美意識までは縛れない。静かに別れを選ぶしかなかった。茶人として誇りを守った。",
+      "start": 844.1,
+      "end": 1201.1
     },
     {
       "chapter": 3,
-      "point_id": "N3-G46",
+      "point_id": "N3-G28",
       "point_ids": [
-        "N3-G46",
-        "N3-G95",
-        "N3-G97"
+        "N3-G28",
+        "N3-G91",
+        "N3-G54"
       ],
-      "title": "川濑巴水的雪夜版画、京都俵屋与苔寺：为什么乔布斯搬进豪宅八年不买一张沙发（上）",
-      "ja_focus": "妥協した家具を置かずに八年も空の部屋で暮らした。川瀬巴水の雪の夜ほど静かな版画はないと信じ、気に入らない物は決して部屋に入れなかった。",
-      "start": 1269.1,
-      "end": 1658.3
+      "title": "北美太鼓之父田中诚一：一九六八年旧金山樱花节上敲醒全美的一声鼓（上）",
+      "ja_focus": "田中さんの情熱によって、北米の和太鼓文化が花開いた。サンフランシスコを中心に、二百五十以上の団体が広がった。基礎を積んだうえで、新しい音楽が生まれた。",
+      "start": 1201.1,
+      "end": 1591.4
     },
     {
       "chapter": 4,
-      "point_id": "N3-G49",
+      "point_id": "N3-G27",
       "point_ids": [
-        "N3-G49",
-        "N3-G36",
-        "N3-G81"
+        "N3-G27",
+        "N3-G130",
+        "N3-G128"
       ],
-      "title": "三宅一生的一百件黑高领衫与新潟燕三条町工厂：乔布斯把日本工匠搬进硅谷（下）",
-      "ja_focus": "社員に制服を提案したところ会場から大ブーイングが起きた。全社導入のかわりに自分だけの黒のセーターを百着作らせ、新潟の職人は金属を鏡のように磨ききった。",
-      "start": 1658.3,
-      "end": 2106.7
+      "title": "旧金山的铁丝云与岐阜的和纸灯：露丝·浅泽与野口勇的东方空间革命（下）",
+      "ja_focus": "彼女の針金彫刻は、まるで空中に浮かぶ雲のように軽やかだ。鉄の塊というより、光と影の器だ。美しさと同時に、日常への愛が宿っている。",
+      "start": 1591.4,
+      "end": 2005.3
     },
     {
       "chapter": 5,
-      "point_id": "N3-G65",
+      "point_id": "N3-G127",
       "point_ids": [
-        "N3-G65",
-        "N3-G67",
-        "N3-G76"
+        "N3-G127",
+        "N3-G117",
+        "N3-G73"
       ],
-      "title": "从日本看世界：人脑二十瓦功耗吊打兆瓦机房，脑科学与芯片前沿为何重拾禅意减法",
-      "ja_focus": "計算量が多いほど賢いとは限らない。人工知能の消費電力が急増する一方で、脳の省エネ構造に学ぶ研究が進んでいる。まず余計な刺激を減らすことだ。",
-      "start": 2106.7,
-      "end": 2589.9
+      "title": "从日本看世界：日本声学泰斗为何包揽全球音乐厅，现代工程为何重拾千年木构",
+      "ja_focus": "最新の計算だけでは、必ずしも最高の響きは生まれない。木組みは地震の力を逃がしやすい構造だ。地域によっては、木造の高層建築も現実になりつつある。",
+      "start": 2005.3,
+      "end": 2583.8
     }
   ],
   "review_items": [
     {
-      "id": "RVR-N3-G39",
-      "kind": "grammar",
-      "key": "〜うちに",
-      "point_id": "N3-G39",
-      "title": "〜うちに",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "趁着……",
+      "id": "RVW-いみん",
+      "kind": "vocab",
+      "key": "移民",
+      "point_id": "",
+      "title": "移民",
+      "kana": "いみん",
+      "trap_hl": [
+        "い"
+      ],
+      "trap_tag": "短音",
+      "zh": "移民",
       "chapter_idx": 0,
-      "chapter_title": "禅者初心",
-      "story_cue": "五十五岁乡下老和尚飞抵旧金山",
-      "speaker": "文道",
-      "context_line": "日语里形容「在前面这个状态持续推进的过程当中，不知不觉发生了某种变化」，用的正是 うちに： ちしきがふえるうちに、たいせつなちょっかんをわすれてしまう。",
-      "full_context": "正是铃木俊隆最担心的陷阱。人在积累知识和资历的过程里，往往不知不觉就滑向了僵化和傲慢。日语里形容「在前面这个状态持续推进的过程当中，不知不觉发生了某种变化」，用的正是 うちに： ちしきがふえるうちに、たいせつなちょっかんをわすれてしまう。记住它特别擅长表达「趁着还没变」或者「在不知不觉间发生」。",
-      "ja_example": "知識が増えるうちに、大切な直感を忘れてしまう。",
-      "nuance": "趁某状态还没发生变化前抓紧做某事，用「ない形／形容词＋うちに」。",
-      "twin": "冷めないうちに食べる：趁着还没变冷之前赶紧吃 · 对比 説明のとおりに作る：照着说明一模一样地做",
-      "mnemonic": "",
-      "clip_start": 347.3,
-      "clip_end": 369.3,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_0.jpg?v=2026-11-28_59caf3_jp4",
-      "story_ex_audio": "./audio/rv_ex_0.mp3?v=2026-11-28_orig1",
-      "ex_audio": "./audio/rv_ex_0.mp3?v=2026-11-28_orig1"
-    },
-    {
-      "id": "RVR-N3-G72",
-      "kind": "grammar",
-      "key": "〜とともに",
-      "point_id": "N3-G72",
-      "title": "〜とともに",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "随着、与……一同",
-      "chapter_idx": 1,
-      "chapter_title": "怪僧乙川",
-      "story_cue": "永平寺调来的怪僧乙川弘文",
+      "chapter_title": "湾区东瀛",
+      "story_cue": "谁说硅谷没有文化",
       "speaker": "子东",
-      "context_line": "表达「伴随着前面社会或时间的推进，后面的现象也同步演变」，日语里自带历史纵深感的书面句型正是 とともに： じだいがかわるとともに、わかものたちはこころのじくをさがしていた。",
-      "full_context": "表达「伴随着前面社会或时间的推进，后面的现象也同步演变」，日语里自带历史纵深感的书面句型正是 とともに： じだいがかわるとともに、わかものたちはこころのじくをさがしていた。注意它还能表示「和某人一同」，放在时代大背景里听着特别庄重。",
-      "ja_example": "時代が変わるとともに若者たちは心の軸を探していた。",
-      "nuance": "书面语中表示「随着A的发展变化，B也随之发生」，或「与某人共同」，用「〜とともに」。",
-      "twin": "普及とともに変わった：名词／动词原形＋とともに＝随着普及同步变化（较书面） · 对比 店へ行くかわりにネットで買う：用网购替代去实体店（替代交换）",
-      "mnemonic": "",
-      "clip_start": 586.1,
-      "clip_end": 607.9,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_1.jpg?v=2026-11-28_59caf3_jp4",
-      "story_ex_audio": "./audio/rv_ex_1.mp3?v=2026-11-28_59caf3_jp4",
-      "ex_audio": "./audio/rv_ex_1.mp3?v=2026-11-28_59caf3_jp4"
-    },
-    {
-      "id": "RVR-N3-G38",
-      "kind": "grammar",
-      "key": "〜わけがない",
-      "point_id": "N3-G38",
-      "title": "〜わけがない",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "绝不可能",
-      "chapter_idx": 2,
-      "chapter_title": "精神顾问",
-      "story_cue": "半夜闯门求剃度被泼冷水、领薪水的精神顾问与优胜美地证婚",
-      "speaker": "文涛",
-      "context_line": "「照他的性子，绝不可能干得了那事儿」，这种带着十足把握的强烈否定，日语最干脆的句型正是 わけがない： はげしいじょうねつをもつかれが、やまでらでしずかにくらせるわけがない。",
-      "full_context": "「照他的性子，绝不可能干得了那事儿」，这种带着十足把握的强烈否定，日语最干脆的句型正是 わけがない： はげしいじょうねつをもつかれが、やまでらでしずかにくらせるわけがない。记住 わけがない 是斩钉截铁说「绝无可能」，跟委婉的 わけではない 千万别混。",
-      "ja_example": "激しい情熱を持つ彼が、山寺で静かに暮らせるわけがない。",
-      "nuance": "凭铁证断定「绝不可能发生」用「〜わけがない」；委婉解释「并非完全如此」才用「〜わけではない」。",
-      "twin": "秘密を話すわけがない：100% 全面否定 ＝ 绝无可能泄密 · 对比 嫌いなわけではない：部分否定 ＝ 倒也不是讨厌",
-      "mnemonic": "",
-      "clip_start": 914.0,
-      "clip_end": 935.6,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_2.jpg?v=2026-11-28_59caf3_jp4",
-      "story_ex_audio": "./audio/rv_ex_2.mp3?v=2026-11-28_orig1",
-      "ex_audio": "./audio/rv_ex_2.mp3?v=2026-11-28_orig1"
-    },
-    {
-      "id": "RVW-じゅんび",
-      "kind": "vocab",
-      "key": "準備",
-      "point_id": "",
-      "title": "準備",
-      "kana": "じゅんび",
-      "trap_hl": [
-        "じゅ",
-        "び"
-      ],
-      "trap_tag": "短音+浊音",
-      "zh": "准备",
-      "chapter_idx": 2,
-      "chapter_title": "精神顾问",
-      "story_cue": "半夜闯门求剃度被泼冷水、领薪水的精神顾问与优胜美地证婚",
-      "speaker": "文道",
-      "context_line": "等他重新咬牙创立新公司、準備（じゅんび）从零打造新一代高端工作站电脑时，居然干了一件硅谷商业史上前无古人、后无来者的奇事。",
-      "full_context": "恰恰相反，最见人心的恰恰是在乔布斯人生跌到谷底的时候。一九八五年，三十岁的乔布斯在权力斗争里被自己亲手招来的职业经理人赶出了苹果，整整几个月陷入深重郁闷，甚至差点彻底离开科技圈。等他重新咬牙创立新公司、準備（じゅんび）从零打造新一代高端工作站电脑时，居然干了一件硅谷商业史上前无古人、后无来者的奇事。",
-      "ja_example": "準備（じゅんび）",
+      "context_line": "先抛一个连好多本地老移民（いみん）都不知道的硬数字吧。",
+      "full_context": "先抛一个连好多本地老移民（いみん）都不知道的硬数字吧。整个美国歴史（れきし）上本来有过几十处日裔聚居区，二战后绝大多数烟消云散，今天全美只剩下三座历史悠久的百年日本城。除了洛杉矶的小东京，另外整整两座，全长在湾区，一座在旧金山，另一座就在硅谷心脏圣何塞！",
+      "ja_example": "移民（いみん）",
       "nuance": "本期播客出现 2 次 · 累计 2 次",
       "twin": "",
-      "mnemonic": "“June(じゅん) Be(び)” 提前准备就绪，前浊短 じゅん 后浊 び → じゅんび",
-      "clip_start": 990.7,
-      "clip_end": 1010.7,
-      "demo_audio": "./audio/words/w_04f46f8ed7.mp3",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "yellow",
-      "streak": 0,
-      "img": "./img/ch_2.jpg?v=2026-11-28_59caf3_jp4"
-    },
-    {
-      "id": "RVR-N3-G46",
-      "kind": "grammar",
-      "key": "〜ずに",
-      "point_id": "N3-G46",
-      "title": "〜ずに",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "没做……就",
-      "chapter_idx": 3,
-      "chapter_title": "巴水苔寺",
-      "story_cue": "川濑巴水的雪夜版画、京都俵屋与苔寺",
-      "speaker": "文涛",
-      "context_line": "这种「不干前头那件事、保持着没干的状态直接干后头的事」，日语里比口语 ないで 更干脆、更带倔强劲儿的说法正是 ずに： だきょうしたかぐをおかずに、はちねんもからのへやでくらした。",
-      "full_context": "这种「不干前头那件事、保持着没干的状态直接干后头的事」，日语里比口语 ないで 更干脆、更带倔强劲儿的说法正是 ずに： だきょうしたかぐをおかずに、はちねんもからのへやでくらした。注意「做」这个动词变 ずに 要变成 せずに，考试里特别爱抓这个细节。",
-      "ja_example": "妥協した家具を置かずに八年も空の部屋で暮らした。",
-      "nuance": "没做前半句动作就直接做了后半句动作，用较书面精炼的「ない形去ない＋ずに」。",
-      "twin": "食べずに会社へ行く：ない形去ない＋ずに＝没吃早饭就去上班 · 对比 ✕ するずに → せずに：特例：する 的ずに形固定为「せずに」",
-      "mnemonic": "",
-      "clip_start": 1470.6,
-      "clip_end": 1491.4,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "green",
-      "streak": 3,
-      "img": "./img/ch_3.jpg?v=2026-11-28_59caf3_jp4",
-      "story_ex_audio": "./audio/rv_ex_4.mp3?v=2026-11-28_59caf3_jp4",
-      "ex_audio": "./audio/rv_ex_4.mp3?v=2026-11-28_59caf3_jp4"
-    },
-    {
-      "id": "RVR-N3-G49",
-      "kind": "grammar",
-      "key": "〜たところ",
-      "point_id": "N3-G49",
-      "title": "〜たところ",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "一试之下发现……",
-      "chapter_idx": 4,
-      "chapter_title": "三宅燕三条",
-      "story_cue": "三宅一生的一百件黑高领衫与新潟燕三条町工厂",
-      "speaker": "文涛",
-      "context_line": "这种「满怀期待去试着做了某件事，结果紧接着撞出一个完全意料之外的场面」，日语里自带戏剧转折的句型正是 たところ： しゃいんにせいふくをていあんしたところ、かいじょうからおおブーイングがおきた。",
-      "full_context": "这种「满怀期待去试着做了某件事，结果紧接着撞出一个完全意料之外的场面」，日语里自带戏剧转折的句型正是 たところ： しゃいんにせいふくをていあんしたところ、かいじょうからおおブーイングがおきた。动词过去式接上 ところ，后头十有八九跟着意外发现或翻车现场。",
-      "ja_example": "社員に制服を提案したところ、会場から大ブーイングが起きた。",
-      "nuance": "做了某尝试性动作后引出新发现或结果（多搭「〜てみた」），用「た形＋ところ」。",
-      "twin": "聞いてみたところ届いていた：た形＋ところ＝打听之后果然发现新结果 · 对比 電話したばかりだ：た形＋ばかり＝刚刚才打完电话（时间短）",
-      "mnemonic": "",
-      "clip_start": 1818.4,
-      "clip_end": 1840.2,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_4.jpg?v=2026-11-28_59caf3_jp4",
-      "story_ex_audio": "./audio/rv_ex_5.mp3?v=2026-11-28_orig1",
-      "ex_audio": "./audio/rv_ex_5.mp3?v=2026-11-28_orig1"
-    },
-    {
-      "id": "RVW-てってい",
-      "kind": "vocab",
-      "key": "徹底",
-      "point_id": "",
-      "title": "徹底",
-      "kana": "てってい",
-      "trap_hl": [
-        "っ"
-      ],
-      "trap_tag": "促音",
-      "zh": "彻底",
-      "chapter_idx": 4,
-      "chapter_title": "三宅燕三条",
-      "story_cue": "三宅一生的一百件黑高领衫与新潟燕三条町工厂",
-      "speaker": "文道",
-      "context_line": "既然全公司推行制服徹底（てってい）没戏，作为替代，乔布斯干脆问三宅一生：公司不肯穿，那你能不能干脆替我个人设计一套专属制服，省得我每天琢磨穿啥？",
-      "full_context": "换别人挨了满场倒彩，估计把样衣扔进垃圾桶就翻篇了。可乔布斯偏偏跟三宅一生处成了跨越太平洋的忘年交。既然全公司推行制服徹底（てってい）没戏，作为替代，乔布斯干脆问三宅一生：公司不肯穿，那你能不能干脆替我个人设计一套专属制服，省得我每天琢磨穿啥？",
-      "ja_example": "徹底（てってい）",
-      "nuance": "本期播客出现 2 次 · 累计 2 次",
-      "twin": "",
-      "mnemonic": "“Ted(てっ) Tay(てい)” 促音加长音一路干到底的彻底 → てってい",
-      "clip_start": 1838.5,
-      "clip_end": 1858.5,
-      "demo_audio": "./audio/words/w_e817394af7.mp3",
+      "mnemonic": "“E(い) Mean(みん)” 跨国迁徙的移民 → いみん",
+      "clip_start": 57.8,
+      "clip_end": 77.8,
+      "demo_audio": "./audio/rv_w_0.mp3?v=2026-11-29_e44645_jp4",
       "hook_audio": "",
       "is_new_n2": true,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_4.jpg?v=2026-11-28_59caf3_jp4"
+      "img": "./img/ch_0.jpg?v=2026-11-29_e44645_jp4",
+      "word_audio": "./audio/rv_w_0.mp3?v=2026-11-29_e44645_jp4"
     },
     {
-      "id": "RVR-N3-G65",
+      "id": "RVW-じだい",
+      "kind": "vocab",
+      "key": "時代",
+      "point_id": "",
+      "title": "時代",
+      "kana": "じだい",
+      "trap_hl": [
+        "だ"
+      ],
+      "trap_tag": "连浊",
+      "zh": "时代",
+      "chapter_idx": 0,
+      "chapter_title": "湾区东瀛",
+      "story_cue": "谁说硅谷没有文化",
+      "speaker": "文道",
+      "context_line": "你再听后半段，笑不出来，全是時代（じだい）的眼泪。",
+      "full_context": "你再听后半段，笑不出来，全是時代（じだい）的眼泪。一九四二年二战爆发，美军一纸强制令，把西海岸十二万日裔居民全部关进内陆拘留营。守了快五十年的萩原真家族一夜之间被赶出金门公园，老茶园被迫改名「东方茶园」，甚至连日本城做签语饼的日裔师傅也统统被押走。接盘烘烤机器并把幸运饼干一路卖遍全美中餐馆的，正好是旧金山的华裔商人。",
+      "ja_example": "時代（じだい）",
+      "nuance": "本期播客出现 2 次 · 累计 2 次",
+      "twin": "",
+      "mnemonic": "“Jedi(じだい)” 《星战》绝地武士词源正是日本时代剧 → じだい",
+      "clip_start": 187.3,
+      "clip_end": 207.3,
+      "demo_audio": "./audio/words/w_0d2ffa6d22.mp3",
+      "hook_audio": "",
+      "is_new_n2": false,
+      "status": "yellow",
+      "streak": 0,
+      "img": "./img/ch_0.jpg?v=2026-11-29_e44645_jp4"
+    },
+    {
+      "id": "RVR-N3-G63",
       "kind": "grammar",
-      "key": "〜とは限らない",
-      "point_id": "N3-G65",
-      "title": "〜とは限らない",
+      "key": "〜にもかかわらず",
+      "point_id": "N3-G63",
+      "title": "〜にもかかわらず",
       "kana": "",
       "trap_hl": [],
       "trap_tag": "",
-      "zh": "不一定都……",
-      "chapter_idx": 5,
-      "chapter_title": "日本看世界",
-      "story_cue": "从日本看世界",
-      "speaker": "文道",
-      "context_line": "日语里专门用来打破盲目绝对化迷思、表示「未必总是那样、不一定都如此」的严谨句型正是 とはかぎらない： けいさんりょうがおおいほど、かしこいとはかぎらない。",
-      "full_context": "一点不错。算力堆得越多、参数塞得越满，未必就真的越聪明、越高效。日语里专门用来打破盲目绝对化迷思、表示「未必总是那样、不一定都如此」的严谨句型正是 とはかぎらない： けいさんりょうがおおいほど、かしこいとはかぎらない。你看，学术辩论里这一句出口，立马把浮躁的吹嘘降温一半。",
-      "ja_example": "計算量が多いほど賢いとは限らない。",
-      "nuance": "打破刻板印象「未必全都如此、不一定就…」，常与「必ず・みんな・いつも」呼应，用「〜とは限らない」。",
-      "twin": "高いからおいしいとは限らない：必ず／いつも＋とは限らない＝未必就一定好吃 · 对比 おいしいにちがいない：必定好吃（强烈确信）",
+      "zh": "尽管……却依然",
+      "chapter_idx": 0,
+      "chapter_title": "湾区东瀛",
+      "story_cue": "谁说硅谷没有文化",
+      "speaker": "子东",
+      "context_line": "表示「尽管存在前面那么严峻的困难或事实，结果依然没有被阻挡」，日语里分量极重、自带逆转张力的书面句型正是 にもかかわらず： せんじちゅうのきびしいきおくにもかかわらず、ひゃくねんのれきしがいまもいきづいている。",
+      "full_context": "表示「尽管存在前面那么严峻的困难或事实，结果依然没有被阻挡」，日语里分量极重、自带逆转张力的书面句型正是 にもかかわらず： せんじちゅうのきびしいきおくにもかかわらず、ひゃくねんのれきしがいまもいきづいている。比口语的 のに 更庄重，新闻和文化纪录片里天天见。",
+      "ja_example": "戦時中の厳しい記憶にもかかわらず、百年の歴史が今も息づいている。",
+      "nuance": "比「のに」更正式郑重，表示不顾不利条件结果依然出人意料，用「〜にもかかわらず」。",
+      "twin": "台風にもかかわらず集まった：尽管台风逼近却依然来了大批客人（正式强逆接） · 对比 晴れたおかげで成功した：多亏天晴活动大获成功（正面因果）",
       "mnemonic": "",
-      "clip_start": 2260.5,
-      "clip_end": 2282.5,
+      "clip_start": 337.3,
+      "clip_end": 360.6,
       "demo_audio": "",
       "hook_audio": "",
       "is_new_n2": false,
       "status": "yellow",
-      "streak": 2,
-      "img": "./img/ch_5.jpg?v=2026-11-28_59caf3_jp4",
-      "story_ex_audio": "./audio/rv_ex_7.mp3?v=2026-11-28_59caf3_jp4",
-      "ex_audio": "./audio/rv_ex_7.mp3?v=2026-11-28_59caf3_jp4"
+      "streak": 1,
+      "img": "./img/ch_0.jpg?v=2026-11-29_e44645_jp4",
+      "story_ex_audio": "./audio/rv_ex_2.mp3?v=2026-11-29_e44645_jp4",
+      "ex_audio": "./audio/rv_ex_2.mp3?v=2026-11-29_e44645_jp4"
+    },
+    {
+      "id": "RVR-N3-G64",
+      "kind": "grammar",
+      "key": "〜わけではない",
+      "point_id": "N3-G64",
+      "title": "〜わけではない",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "并不是……",
+      "chapter_idx": 1,
+      "chapter_title": "利休待庵",
+      "story_cue": "茶圣千利休与两叠草庵待庵",
+      "speaker": "文道",
+      "context_line": "日语里用来澄清常见误会、委婉但清楚地说明「并不是说……、并非如此」的核心句型正是 わけではない： わびちゃはけっしてまずしさをほこるわけではない。",
+      "full_context": "恰恰相反！千利休提倡的侘茶，绝不是为了炫耀贫穷或者拿简陋装清高。日语里用来澄清常见误会、委婉但清楚地说明「并不是说……、并非如此」的核心句型正是 わけではない： わびちゃはけっしてまずしさをほこるわけではない。记住跟绝对否定的 わけがない 区分开，わけではない 专门负责精准排雷、打破片面误解。",
+      "ja_example": "わび茶は決して貧しさを誇るわけではない。",
+      "nuance": "委婉澄清「并不是说…只是另有原因」，常接「が、〜」，用「〜わけではない」。",
+      "twin": "嫌いなわけではない：倒也不是讨厌甜食（委婉澄清部分否定） · 对比 嫌いなわけがない：绝不可能讨厌（100%全面否定）",
+      "mnemonic": "",
+      "clip_start": 556.6,
+      "clip_end": 578.6,
+      "demo_audio": "",
+      "hook_audio": "",
+      "is_new_n2": false,
+      "status": "orange",
+      "streak": 0,
+      "img": "./img/ch_1.jpg?v=2026-11-29_e44645_jp4",
+      "story_ex_audio": "./audio/rv_ex_3.mp3?v=2026-11-29_e44645_jp4",
+      "ex_audio": "./audio/rv_ex_3.mp3?v=2026-11-29_e44645_jp4"
+    },
+    {
+      "id": "RVR-N3-G84",
+      "kind": "grammar",
+      "key": "〜いくら〜ても",
+      "point_id": "N3-G84",
+      "title": "〜いくら〜ても",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "无论怎么……也",
+      "chapter_idx": 2,
+      "chapter_title": "茶禅一味",
+      "story_cue": "黄金茶室对决一枝牵牛花",
+      "speaker": "文涛",
+      "context_line": "日语里表示「无论怎么……也、不管多么……都」的强烈让步句型，正是 いくら 配上 ても： いくらけんりょくをにぎっていても、ひとのびいしきまではしばれない。",
+      "full_context": "真是诛心！不管一个人握着多大的权力和财富，也没法强行命令别人按你的口味去感受美。日语里表示「无论怎么……也、不管多么……都」的强烈让步句型，正是 いくら 配上 ても： いくらけんりょくをにぎっていても、ひとのびいしきまではしばれない。前面一个 いくら 拉满程度，后面 ても 稳稳接住，力量感十足。",
+      "ja_example": "いくら権力を握っていても、人の美意識までは縛れない。",
+      "nuance": "句首出现「いくら（无论多少/怎么）」时，后面固定接「〜ても／でも」表徒劳或不受限。",
+      "twin": "いくら説明しても認めない：いくら＋て形＋も＝无论怎么解释他都不肯认错 · 对比 説明したのに認めない：单次既成事实：明明解释了却不认（不配いくら）",
+      "mnemonic": "",
+      "clip_start": 986.6,
+      "clip_end": 1008.6,
+      "demo_audio": "",
+      "hook_audio": "",
+      "is_new_n2": false,
+      "status": "red",
+      "streak": 0,
+      "img": "./img/ch_2.jpg?v=2026-11-29_e44645_jp4",
+      "story_ex_audio": "./audio/rv_ex_4.mp3?v=2026-11-29_e44645_jp4",
+      "ex_audio": "./audio/rv_ex_4.mp3?v=2026-11-29_e44645_jp4"
+    },
+    {
+      "id": "RVR-N3-G28",
+      "kind": "grammar",
+      "key": "〜による／によって",
+      "point_id": "N3-G28",
+      "title": "〜による／によって",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "由于、通过",
+      "chapter_idx": 3,
+      "chapter_title": "旧金山太鼓",
+      "story_cue": "北美太鼓之父田中诚一",
+      "speaker": "文道",
+      "context_line": "名词前面修饰时变成 による，比如 たいこによるえんそう。",
+      "full_context": "表示「正因为靠着某个人的努力、某种方式或原因，促成了后面的结果」，日语里最正统的书面连接正是 によって： たなかさんのじょうねつによって、ほくべいのわだいこぶんかがはなひらいた。名词前面修饰时变成 による，比如 たいこによるえんそう。",
+      "ja_example": "田中さんの情熱によって、北米の和太鼓文化が花開いた。",
+      "nuance": "名词＋によって ＝ 由于某客观原因／通过某手段；にとって ＝ 对某人而言。",
+      "twin": "大雨によって乱れた：由于暴雨导致时刻表大乱 · 对比 私にとって大切だ：站在某人立场评价",
+      "mnemonic": "",
+      "clip_start": 1357.7,
+      "clip_end": 1377.4,
+      "demo_audio": "",
+      "hook_audio": "",
+      "is_new_n2": false,
+      "status": "yellow",
+      "streak": 1,
+      "img": "./img/ch_3.jpg?v=2026-11-29_e44645_jp4",
+      "story_ex_audio": "./audio/rv_ex_5.mp3?v=2026-11-29_e44645_jp4",
+      "ex_audio": "./audio/rv_ex_5.mp3?v=2026-11-29_e44645_jp4"
+    },
+    {
+      "id": "RVR-N3-G128",
+      "kind": "grammar",
+      "key": "〜と同時に",
+      "point_id": "N3-G128",
+      "title": "〜と同時に",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "一……同时",
+      "chapter_idx": 4,
+      "chapter_title": "浅泽野口",
+      "story_cue": "旧金山的铁丝云与岐阜的和纸灯",
+      "speaker": "文涛",
+      "context_line": "「在具备前面这个特质的同时，也并存着后面另一层价值」，日语里并列两面意义最干练的句型正是 とどうじに： うつくしさとどうじに、にちじょうへのあいがやどっている。",
+      "full_context": "「在具备前面这个特质的同时，也并存着后面另一层价值」，日语里并列两面意义最干练的句型正是 とどうじに： うつくしさとどうじに、にちじょうへのあいがやどっている。记住它既能说时间上「与此同时」，也特别擅长表达「兼具两重内涵」。",
+      "ja_example": "美しさと同時に、日常への愛が宿っている。",
+      "nuance": "表示两个动作几乎在同一瞬间同步发生，或某事物兼有两种属性，用「〜と同時に（とどうじに）」。",
+      "twin": "ベルが鳴ると同時に置いた：动词原形／名词＋と同時に＝铃响那一瞬间同时放笔 · 对比 練習したおかげで合格した：多亏练习考上了（正面原因）",
+      "mnemonic": "",
+      "clip_start": 1924.7,
+      "clip_end": 1943.9,
+      "demo_audio": "",
+      "hook_audio": "",
+      "is_new_n2": false,
+      "status": "red",
+      "streak": 0,
+      "img": "./img/ch_4.jpg?v=2026-11-29_e44645_jp4",
+      "story_ex_audio": "./audio/rv_ex_6.mp3?v=2026-11-29_e44645_jp4",
+      "ex_audio": "./audio/rv_ex_6.mp3?v=2026-11-29_e44645_jp4"
+    },
+    {
+      "id": "RVR-N3-G73",
+      "kind": "grammar",
+      "key": "〜によっては",
+      "point_id": "N3-G73",
+      "title": "〜によっては",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "视……而异",
+      "chapter_idx": 5,
+      "chapter_title": "日本看世界",
+      "story_cue": "从日本看世界",
+      "speaker": "文涛",
+      "context_line": "「视不同的地区、条件或情况而各有差异」，日语里分析复杂世界最常用、绝不把话说死的句型正是 によっては： ちいきによっては、もくぞうのこうそうけんちくもげんじつになりつつある。",
+      "full_context": "「视不同的地区、条件或情况而各有差异」，日语里分析复杂世界最常用、绝不把话说死的句型正是 によっては： ちいきによっては、もくぞうのこうそうけんちくもげんじつになりつつある。注意它前面通常接「人、国、地域、場合」这类名词，一出口就是成熟客观看问题的架势。",
+      "ja_example": "地域によっては、木造の高層建築も現実になりつつある。",
+      "nuance": "表示「根据具体人、时间或场合的不同，某些情况下会出现某种结果」，用「名词＋によっては」。",
+      "twin": "場面によっては失礼だ：视场合不同有时会显得失礼（强调特殊例外） · 对比 言葉について調べる：围绕词汇展开调查",
+      "mnemonic": "",
+      "clip_start": 2412.3,
+      "clip_end": 2434.3,
+      "demo_audio": "",
+      "hook_audio": "",
+      "is_new_n2": false,
+      "status": "yellow",
+      "streak": 1,
+      "img": "./img/ch_5.jpg?v=2026-11-29_e44645_jp4",
+      "story_ex_audio": "./audio/rv_ex_7.mp3?v=2026-11-29_e44645_jp4",
+      "ex_audio": "./audio/rv_ex_7.mp3?v=2026-11-29_e44645_jp4"
     }
   ],
   "speaking_prompts": [
     {
-      "id": "SPK-N3-G72",
-      "point_id": "N3-G72",
-      "key": "〜とともに",
-      "title": "〜とともに",
-      "zh": "随着、与……一同",
-      "chapter_idx": 1,
-      "chapter_title": "怪僧乙川",
-      "story_cue": "永平寺调来的怪僧乙川弘文",
-      "prompt_short": "随技术一起变化",
-      "prompt_ja": "技術が進んで働き方が変わった",
-      "prompt_zh": "随着技术进步，工作方式变了",
+      "id": "SPK-N3-G63",
+      "point_id": "N3-G63",
+      "key": "〜にもかかわらず",
+      "title": "〜にもかかわらず",
+      "zh": "尽管……却依然",
+      "chapter_idx": 0,
+      "chapter_title": "湾区东瀛",
+      "story_cue": "谁说硅谷没有文化",
+      "prompt_short": "尽管大雨还是来了",
+      "prompt_ja": "大雨なのにみんな集まった",
+      "prompt_zh": "尽管下大雨大家还是来了",
       "target_stems": [
-        "とともに",
-        "と共に"
+        "にもかかわらず",
+        "にも関わらず",
+        "にも拘らず"
       ],
-      "model_ja": "技術の進歩とともに変わりました。",
-      "model_zh": "随着技术进步改变了。",
-      "coaching_tip": "名词／原形 ＋ とともに",
-      "clip_start": 586.1,
-      "clip_end": 607.9,
+      "model_ja": "大雨にもかかわらず集まりました。",
+      "model_zh": "尽管下大雨还是聚集起来了。",
+      "coaching_tip": "名词直接接「にもかかわらず」",
+      "clip_start": 337.3,
+      "clip_end": 360.6,
       "demo_audio": "",
       "is_new_n2": false,
-      "img": "./img/ch_1.jpg?v=2026-11-28_59caf3_jp4",
-      "model_audio": "./audio/spk_0.mp3?v=2026-11-28_59caf3_jp4",
-      "ask_audio": "./audio/spk_0_ask.mp3?v=2026-11-28_59caf3_jp4",
-      "ask_spoken": "想表达「随技术一起变化」，试着用「とともに」说一句日语。"
+      "img": "./img/ch_0.jpg?v=2026-11-29_e44645_jp4",
+      "model_audio": "./audio/spk_0.mp3?v=2026-11-29_e44645_jp4",
+      "ask_audio": "./audio/spk_0_ask.mp3?v=2026-11-29_e44645_jp4",
+      "ask_spoken": "想表达「尽管大雨还是来了」，试着用「にもかかわらず」说一句日语。"
     },
     {
-      "id": "SPK-N3-G38",
-      "point_id": "N3-G38",
-      "key": "〜わけがない",
-      "title": "〜わけがない",
-      "zh": "绝不可能",
-      "chapter_idx": 2,
-      "chapter_title": "精神顾问",
-      "story_cue": "半夜闯门求剃度被泼冷水、领薪水的精神顾问与优胜美地证婚",
-      "prompt_short": "绝不可能",
-      "prompt_ja": "「〜わけがない」で一言",
-      "prompt_zh": "用「〜わけがない」说个短句",
+      "id": "SPK-SLIP-20",
+      "point_id": "SLIP-20",
+      "key": "〜からこそ",
+      "title": "〜からこそ",
+      "zh": "正因为难才值得做",
+      "chapter_idx": 99,
+      "chapter_title": "昨日错点补练",
+      "story_cue": "把上次卡壳的句型亲口说顺",
+      "prompt_short": "正因为难才值得做",
+      "prompt_ja": "難しいからやりがいがある",
+      "prompt_zh": "正因为有难度才值得去做",
       "target_stems": [
-        "わけがない",
-        "わけがありません",
-        "わけがなかった",
-        "わけがありませんでした",
-        "わけがなく"
+        "からこそ"
       ],
-      "model_ja": "秘密を話すわけがない",
-      "model_zh": "绝不可能",
-      "coaching_tip": "顺口带出「〜わけがない」",
-      "clip_start": 914.0,
-      "clip_end": 935.6,
+      "model_ja": "難しいからこそ、やりがいがあります。",
+      "model_zh": "正因为难才更有成就感。",
+      "coaching_tip": "简体／名词だ ＋ からこそ（强调唯一原因）",
+      "clip_start": 0.0,
+      "clip_end": 12.0,
       "demo_audio": "",
       "is_new_n2": false,
-      "img": "./img/ch_2.jpg?v=2026-11-28_59caf3_jp4",
-      "model_audio": "./audio/spk_1.mp3?v=2026-11-28_59caf3_jp4",
-      "ask_audio": "./audio/spk_1_ask.mp3?v=2026-11-28_59caf3_jp4",
-      "ask_spoken": "想表达「绝不可能」，试着用「わけがない」说一句日语。"
+      "img": "",
+      "model_audio": "./audio/spk_1.mp3?v=2026-11-29_e44645_jp4",
+      "ask_audio": "./audio/spk_1_ask.mp3?v=2026-11-29_e44645_jp4",
+      "ask_spoken": "想表达「正因为难才值得做」，试着用「からこそ」说一句日语。"
     }
   ],
   "next_program": {
     "lead_in": "接着下来为您播出",
-    "show": "凤凰大视野",
-    "line": "接着下来为您播出，凤凰大视野。",
+    "show": "开卷八分钟",
+    "line": "接着下来为您播出，开卷八分钟。",
     "source": "calibrated_yunyang_zmy"
   },
-  "artwork_url": "./img/ch_0.jpg?v=2026-11-28_59caf3_jp4",
+  "artwork_url": "./img/ch_0.jpg?v=2026-11-29_e44645_jp4",
   "story_arts": [
     {
       "chapters": [
         0
       ],
-      "img": "./img/ch_0.jpg?v=2026-11-28_59caf3_jp4",
-      "title": "禅者初心",
-      "subtitle": "五十五岁乡下老和尚飞抵旧金山：铃木俊隆怎样靠一本《禅者的初心》改写硅谷审美"
+      "img": "./img/ch_0.jpg?v=2026-11-29_e44645_jp4",
+      "title": "湾区东瀛",
+      "subtitle": "谁说硅谷没有文化：从一八九四年金门公园日本茶园到全美仅存双日本城"
     },
     {
       "chapters": [
         1
       ],
-      "img": "./img/ch_1.jpg?v=2026-11-28_59caf3_jp4",
-      "title": "怪僧乙川",
-      "subtitle": "永平寺调来的怪僧乙川弘文：他怎样把小院禅堂开在硅谷少年乔布斯家门口（上）"
+      "img": "./img/ch_1.jpg?v=2026-11-29_e44645_jp4",
+      "title": "利休待庵",
+      "subtitle": "茶圣千利休与两叠草庵待庵：他为何造一扇逼天下武士卸刀弯腰的矮门（上）"
     },
     {
       "chapters": [
         2
       ],
-      "img": "./img/ch_2.jpg?v=2026-11-28_59caf3_jp4",
-      "title": "精神顾问",
-      "subtitle": "半夜闯门求剃度被泼冷水、领薪水的精神顾问与优胜美地证婚：硅谷最反常师徒情（下）"
+      "img": "./img/ch_2.jpg?v=2026-11-29_e44645_jp4",
+      "title": "茶禅一味",
+      "subtitle": "黄金茶室对决一枝牵牛花：千利休的生死美学与旧金山的百年茶烟（下）"
     },
     {
       "chapters": [
         3
       ],
-      "img": "./img/ch_3.jpg?v=2026-11-28_59caf3_jp4",
-      "title": "巴水苔寺",
-      "subtitle": "川濑巴水的雪夜版画、京都俵屋与苔寺：为什么乔布斯搬进豪宅八年不买一张沙发（上）"
+      "img": "./img/ch_3.jpg?v=2026-11-29_e44645_jp4",
+      "title": "旧金山太鼓",
+      "subtitle": "北美太鼓之父田中诚一：一九六八年旧金山樱花节上敲醒全美的一声鼓（上）"
     },
     {
       "chapters": [
         4
       ],
-      "img": "./img/ch_4.jpg?v=2026-11-28_59caf3_jp4",
-      "title": "三宅燕三条",
-      "subtitle": "三宅一生的一百件黑高领衫与新潟燕三条町工厂：乔布斯把日本工匠搬进硅谷（下）"
+      "img": "./img/ch_4.jpg?v=2026-11-29_e44645_jp4",
+      "title": "浅泽野口",
+      "subtitle": "旧金山的铁丝云与岐阜的和纸灯：露丝·浅泽与野口勇的东方空间革命（下）"
     },
     {
       "chapters": [
         5
       ],
-      "img": "./img/ch_5.jpg?v=2026-11-28_59caf3_jp4",
+      "img": "./img/ch_5.jpg?v=2026-11-29_e44645_jp4",
       "title": "日本看世界",
-      "subtitle": "从日本看世界：人脑二十瓦功耗吊打兆瓦机房，脑科学与芯片前沿为何重拾禅意减法"
+      "subtitle": "从日本看世界：日本声学泰斗为何包揽全球音乐厅，现代工程为何重拾千年木构"
     }
   ],
   "jp_video": {
-    "title_ja": "ジョブズを導いた日本の師匠たちと、引き算の美学",
-    "title_zh": "影响乔布斯的日本大师与跨越太平洋的减法美学",
-    "video_url": "./video/daily_jp_story.mp4?v=2026-11-28_59caf3_jp4",
-    "vtt_url": "./video/daily_jp_story.vtt?v=2026-11-28_59caf3_jp4",
-    "poster_url": "./img/ch_0.jpg?v=2026-11-28_59caf3_jp4",
-    "duration_sec": 132.85,
-    "duration_label": "02:13",
+    "title_ja": "太平洋を越えた日本文化と、千利休の引き算",
+    "title_zh": "跨越太平洋的日本文化：百年湾区、千利休茶道、太鼓与声学木构",
+    "video_url": "./video/daily_jp_story.mp4?v=2026-11-29_e44645_jp4",
+    "vtt_url": "./video/daily_jp_story.vtt?v=2026-11-29_e44645_jp4",
+    "poster_url": "./img/ch_0.jpg?v=2026-11-29_e44645_jp4",
+    "duration_sec": 135.54,
+    "duration_label": "02:16",
     "resolution": "1280x720",
     "audio_channels": 2,
     "cinema_ver": "v4_nhk_hd_cinema",
-    "storyboard_id": "uchi26_s2a_otogawa_zen_part1",
+    "storyboard_id": "uchi27_s2a_rikyu_tea_part1",
     "shot_count": 15,
-    "archival_clip_count": 10,
+    "archival_clip_count": 8,
     "archival_sources": [
       "1955 San Francisco Cinemascope Archive",
+      "1946 Kyoto Traditional Tatami & Architecture Archive",
+      "1897 Lumiere Kyoto Archival Film",
+      "Kyoto Classical Pavilion & Garden",
       "1963 San Francisco Pacific Coast Film",
-      "1984 Macintosh Introduction Archive",
-      "1990 Steve Jobs Presenting NeXT Archive",
-      "1984 Macintosh Insanely Great Archive",
-      "1997 Steve Jobs WWDC Fireside Chat Archive",
-      "1946 Kyoto Master Artisans Archive Film",
-      "2003 Apple iPod Silhouette Archival Film",
-      "7-Tesla 100-Micron Human Brain MRI",
-      "1987 Sony Walkman Meditating Monkey Archive"
+      "1946 Kyoto Fine Craft & Line Archive",
+      "1946 Japanese Washi Paper Craft Archive",
+      "Kyoto Mount Hiei Aerial Forest"
     ],
     "archival_youtube": [
       {
-        "vid": "VDerjbyqYMs",
-        "title": "NHK《Steve Jobs and Japan》纪录片（京都·禅·日本匠人）",
-        "source": "NHK 纪录片",
-        "start": 120,
-        "dur": "48:01"
+        "vid": "7KIuwGY7pTk",
+        "title": "旧金山金门公园百年日本茶园历史巡礼（1894 萩原真家族故事）",
+        "source": "旧金山历史影像档案",
+        "start": 10,
+        "dur": "09:40"
       },
       {
-        "vid": "MvMh_yFkx9U",
-        "title": "新潟燕三条「磨き屋シンジケート」镜面金属研磨实拍",
-        "source": "燕市官方实拍",
-        "start": 12,
-        "dur": "02:08"
+        "vid": "kOZC9X97-fQ",
+        "title": "MoMA 纪录片：旧金山日裔雕塑大师露丝·浅泽（铁丝云与公共艺术）",
+        "source": "MoMA 纽约现代艺术博物馆",
+        "start": 15,
+        "dur": "12:15"
       },
       {
-        "vid": "-Z9cFdhHKB4",
-        "title": "2001 乔布斯日本访谈历史原声影像",
-        "source": "2001 访谈档案",
-        "start": 35,
-        "dur": "11:59"
+        "vid": "7icHjkZwDXc",
+        "title": "世界顶级音乐厅声学大师丰田泰久专访（迪士尼音乐厅与易北爱乐）",
+        "source": "路易威登基金会访谈",
+        "start": 5,
+        "dur": "05:30"
       }
     ],
     "stamps": [
-      "1963 · 太平洋と禅の初心",
-      "福井 · 曹洞宗大本山 永平寺",
-      "1984 · 初代マッキントッシュ",
-      "1990 · NeXT社 発表会",
-      "1984 · 引き算の設計思想",
-      "1925 · 川瀬巴水「芝増上寺」",
-      "京都 · 西芳寺（苔寺）",
-      "1997 · 黒のタートルネック",
-      "1946 · 日本の手仕事と職人",
-      "2003 · 世界を変えた音楽体験",
-      "脳科学 · 20ワットの人間の脳",
-      "次世代 · ニューロモルフィック研究",
-      "1987 · 静けさと集中",
-      "京都 龍安寺 · 引き算の象徴"
+      "1955 · サンフランシスコの記憶",
+      "1918 · シリコンバレー 箱根園",
+      "十六世紀 · 茶聖 千利休",
+      "1946 · 畳と茶室の静寂",
+      "侘び茶 · 炉と鉄釜の静けさ",
+      "1897 · 京都の原風景と一期一会",
+      "茶禅一味 · 受け継がれる茶の湯",
+      "1963 · サンフランシスコと太平洋",
+      "和太鼓 · 北米へ響く鼓動",
+      "1946 · 線と空間の手仕事",
+      "1951 · 岐阜和紙と光の彫刻",
+      "建築音響 · 世界の音楽ホール",
+      "木組み · 地震を逃がす木造建築",
+      "海を越えて響き合う日本文化"
     ],
     "target_words": [
-      {
-        "word": "世代",
-        "kana": "せだい",
-        "zh": "世代",
-        "source": "播客",
-        "hits": 2,
-        "first_sec": 9.12,
-        "times": [
-          9.12,
-          106.97
-        ]
-      },
-      {
-        "word": "象徴",
-        "kana": "しょうちょう",
-        "zh": "象征",
-        "source": "重点反刍",
-        "hits": 2,
-        "first_sec": 37.29,
-        "times": [
-          37.29,
-          123.23
-        ]
-      },
-      {
-        "word": "設計",
-        "kana": "せっけい",
-        "zh": "设计",
-        "source": "播客",
-        "hits": 2,
-        "first_sec": 46.69,
-        "times": [
-          46.69,
-          89.95
-        ]
-      },
       {
         "word": "世界",
         "kana": "せかい",
         "zh": "世界",
         "source": "播客",
-        "hits": 2,
-        "first_sec": 89.95,
+        "hits": 3,
+        "first_sec": 89.1,
         "times": [
-          89.95,
-          106.97
+          89.1,
+          97.76,
+          107.06
         ]
       },
       {
-        "word": "科学",
-        "kana": "かがく",
-        "zh": "科学",
+        "word": "わけ",
+        "kana": "わけ",
+        "zh": "理由、原因；道理 · 迟到的原因",
+        "source": "记词",
+        "hits": 2,
+        "first_sec": 19.4,
+        "times": [
+          19.4,
+          44.96
+        ]
+      },
+      {
+        "word": "文化",
+        "kana": "ぶんか",
+        "zh": "文化",
         "source": "播客",
         "hits": 2,
-        "first_sec": 96.74,
+        "first_sec": 19.4,
         "times": [
-          96.74,
-          114.96
+          19.4,
+          125.42
         ]
       },
       {
-        "word": "構造",
-        "kana": "こうぞう",
-        "zh": "结构",
+        "word": "現代",
+        "kana": "げんだい",
+        "zh": "现代",
+        "source": "今日聚焦",
+        "hits": 2,
+        "first_sec": 97.76,
+        "times": [
+          97.76,
+          107.06
+        ]
+      },
+      {
+        "word": "建築",
+        "kana": "けんちく",
+        "zh": "建筑",
         "source": "播客",
         "hits": 2,
-        "first_sec": 106.97,
+        "first_sec": 97.76,
         "times": [
-          106.97,
-          123.23
-        ]
-      },
-      {
-        "word": "印象",
-        "kana": "いんしょう",
-        "zh": "印象",
-        "source": "反刍",
-        "hits": 1,
-        "first_sec": 9.12,
-        "times": [
-          9.12
+          97.76,
+          115.54
         ]
       },
       {
@@ -793,9 +791,9 @@
         "zh": "牢牢地、踏实认真地 · 牢牢抓紧",
         "source": "记词",
         "hits": 1,
-        "first_sec": 28.58,
+        "first_sec": 1.05,
         "times": [
-          28.58
+          1.05
         ]
       },
       {
@@ -804,42 +802,64 @@
         "zh": "记忆",
         "source": "重点反刍",
         "hits": 1,
-        "first_sec": 37.29,
+        "first_sec": 11.12,
         "times": [
-          37.29
+          11.12
         ]
       },
       {
-        "word": "会社",
-        "kana": "かいしゃ",
-        "zh": "公司",
+        "word": "歴史",
+        "kana": "れきし",
+        "zh": "历史",
         "source": "播客",
         "hits": 1,
-        "first_sec": 37.29,
+        "first_sec": 11.12,
         "times": [
-          37.29
+          11.12
         ]
       },
       {
-        "word": "わけ",
-        "kana": "わけ",
-        "zh": "理由、原因；道理 · 迟到的原因",
+        "word": "はっきり",
+        "kana": "はっきり",
+        "zh": "清清楚楚、明确果断 · 明确说出来",
         "source": "记词",
         "hits": 1,
-        "first_sec": 46.69,
+        "first_sec": 28.2,
         "times": [
-          46.69
+          28.2
         ]
       },
       {
-        "word": "だんだん",
-        "kana": "だんだん",
-        "zh": "渐渐",
+        "word": "代表",
+        "kana": "だいひょう",
+        "zh": "代表 · 选为代表",
         "source": "记词",
         "hits": 1,
-        "first_sec": 46.69,
+        "first_sec": 28.2,
         "times": [
-          46.69
+          28.2
+        ]
+      },
+      {
+        "word": "すっきり",
+        "kana": "すっきり",
+        "zh": "神清气爽、利落舒畅 · 心情清爽",
+        "source": "记词",
+        "hits": 1,
+        "first_sec": 44.96,
+        "times": [
+          44.96
+        ]
+      },
+      {
+        "word": "囲む",
+        "kana": "かこむ",
+        "zh": "围住、围绕 · 围坐餐桌",
+        "source": "记词",
+        "hits": 1,
+        "first_sec": 61.32,
+        "times": [
+          61.32
         ]
       }
     ],
@@ -847,183 +867,176 @@
     "cues": [
       {
         "s": 1.05,
-        "e": 8.76,
+        "e": 10.76,
         "v": "M",
         "ch": 0,
-        "ja": "一九五九年、曹洞宗の僧侶である鈴木俊隆さんは五十五歳でサンフランシスコへ渡りました。",
-        "zh": "1959年，五十五岁的曹洞宗僧人铃木俊隆远渡重洋来到旧金山。",
-        "hits": []
-      },
-      {
-        "s": 9.12,
-        "e": 19.05,
-        "v": "F",
-        "ch": 0,
-        "ja": "毎朝の坐禅から生まれた『禅マインド・ビギナーズ・マインド』は、シリコンバレーの若い世代に強い印象を残したのですね。",
-        "zh": "从每日清晨坐禅诞生的《禅者的初心》，给硅谷年轻一代留下了极深印象。",
-        "hits": [
-          "印象",
-          "世代"
-        ]
-      },
-      {
-        "s": 19.79,
-        "e": 28.22,
-        "v": "M",
-        "ch": 1,
-        "ja": "その後、永平寺で修行を積んだ乙川弘文さんが来米し、若き日のジョブズの近くで静かな禅堂を開きました。",
-        "zh": "此后在永平寺苦修的乙川弘文赴美，在年轻乔布斯家附近建起一座静谧禅堂。",
-        "hits": []
-      },
-      {
-        "s": 28.58,
-        "e": 36.55,
-        "v": "F",
-        "ch": 1,
-        "ja": "出家を望んだ十九歳のジョブズに対し、師匠は俗世のものづくりこそ修行だとしっかり諭したそうです。",
-        "zh": "面对十九岁执意出家的乔布斯，禅师清晰点拨他：在俗世造出好东西本身就是修行。",
+        "ja": "一八九四年、造園家の萩原真さんはサンフランシスコの公園に日本茶園を築き、半世紀もしっかり守り続けました。",
+        "zh": "1894年，园艺师萩原真在旧金山金门公园建起日本茶园，并整整扎实守护了半个世纪。",
         "hits": [
           "しっかり"
         ]
       },
       {
-        "s": 37.29,
-        "e": 46.33,
-        "v": "M",
-        "ch": 2,
-        "ja": "後に新会社の精神顧問となり、ヨセミテでの結婚式も導いた姿は、珍しい師弟の象徴として記憶されています。",
-        "zh": "后来担任新公司精神顾问并在优胜美地证婚，这段罕见师徒情成为时代象征与记忆。",
+        "s": 11.12,
+        "e": 19.04,
+        "v": "F",
+        "ch": 0,
+        "ja": "戦時中の厳しい記憶にもかかわらず、日本茶園をはじめ百年の歴史が今も息づいているのですね。",
+        "zh": "尽管历经战时严酷记忆，以日本茶园为代表的百年历史至今仍在湾区鲜活呼吸。",
         "hits": [
           "記憶",
-          "象徴",
-          "会社"
+          "歴史"
         ]
       },
       {
-        "s": 46.69,
-        "e": 53.71,
-        "v": "F",
-        "ch": 2,
-        "ja": "余計な飾りを削り落とす感覚が、だんだん彼の製品設計の核になっていったわけですね。",
-        "zh": "削去多余装饰的直觉，就这样渐渐长成了他产品设计最深处的内核。",
+        "s": 19.4,
+        "e": 27.46,
+        "v": "M",
+        "ch": 0,
+        "ja": "シリコンバレーのサラトガにも一九一八年築の箱根園があり、日本文化は決して遠い異国ではないわけです。",
+        "zh": "连硅谷萨拉托加山谷也藏着1918年建成的箱根园，日本文化在这里绝非遥远异国。",
         "hits": [
           "わけ",
-          "だんだん",
-          "設計"
+          "文化"
         ]
       },
       {
-        "s": 54.45,
-        "e": 62.53,
-        "v": "M",
-        "ch": 3,
-        "ja": "視覚の面で彼を魅了したのが、新版画を代表する川瀬巴水の雪夜と京都・西芳寺の静かな庭でした。",
-        "zh": "在视觉审美上彻底打动他的，是新版画代表大师川濑巴水的雪夜与京都西芳寺苔庭。",
+        "s": 28.2,
+        "e": 36.27,
+        "v": "F",
+        "ch": 1,
+        "ja": "その精神の源流をたどると、十六世紀にわび茶を代表した千利休の姿がはっきり浮かび上がります。",
+        "zh": "顺着这份精神源流回溯，十六世纪代表侘茶巅峰的千利休便清晰浮现眼前。",
         "hits": [
+          "はっきり",
           "代表"
         ]
       },
       {
-        "s": 62.89,
-        "e": 71.24,
-        "v": "F",
-        "ch": 3,
-        "ja": "妥協した家具を置かず、八年も空の部屋で暮らした逸話は、美意識の厳しいルールをはっきり物語りますね。",
-        "zh": "宁可八年不买将就的家具也守着空屋，这桩轶事清清楚楚道出他严苛的审美准则。",
-        "hits": [
-          "はっきり",
-          "ルール",
-          "妥協"
-        ]
-      },
-      {
-        "s": 71.98,
-        "e": 79.44,
+        "s": 36.63,
+        "e": 44.6,
         "v": "M",
-        "ch": 4,
-        "ja": "さらにソニーの盛田昭夫さんとの縁から、三宅一生さんに自分だけの黒のセーターを百着作ってもらいました。",
-        "zh": "借着拜访索尼盛田昭夫的机缘，他又请三宅一生专为自己定制了一百件黑色高领衫。",
+        "ch": 1,
+        "ja": "豪華な茶会に対して、利休はわずか二畳の待庵に低い躙口を設け、武士にも刀を外させたそうです。",
+        "zh": "面对奢华斗茶之风，千利休在区区两叠草庵待庵设下低矮躙口，令武士也必须卸刀弯腰。",
         "hits": []
       },
       {
-        "s": 79.8,
-        "e": 89.59,
+        "s": 44.96,
+        "e": 52.47,
+        "v": "F",
+        "ch": 1,
+        "ja": "わび茶は貧しさを誇るわけではなく、余計な飾りをすっきり削ぎ落とした静けさを求めたのですね。",
+        "zh": "侘茶绝非炫耀贫穷，而是利落削去多余装饰后，在方寸间寻找深沉静谧。",
+        "hits": [
+          "わけ",
+          "すっきり"
+        ]
+      },
+      {
+        "s": 53.21,
+        "e": 60.96,
+        "v": "M",
+        "ch": 2,
+        "ja": "一輪の朝顔で豊臣秀吉を驚かせた逸話は、いくら権力を握っても美意識は縛れないと物語ります。",
+        "zh": "剪尽满园只留一朵牵牛花的逸事，道出再大权势也束缚不住独立的审美观。",
+        "hits": []
+      },
+      {
+        "s": 61.32,
+        "e": 70.15,
+        "v": "F",
+        "ch": 2,
+        "ja": "炉を囲む一期一会の茶道は今もサンフランシスコの裏千家や渓谷の茶室として静かに受け継がれています。",
+        "zh": "围炉共饮的一期一会茶道，至今仍在旧金山里千家与马林山谷茶室中静静延续。",
+        "hits": [
+          "囲む"
+        ]
+      },
+      {
+        "s": 70.89,
+        "e": 79.89,
+        "v": "M",
+        "ch": 3,
+        "ja": "一方、一九六八年のサンフランシスコ桜祭りで、田中誠一さんは借りた大太鼓で街に響きを渡らせました。",
+        "zh": "另一边，1968年旧金山樱花节上，田中诚一借来一面旧鼓，让和太鼓声响彻街头。",
+        "hits": []
+      },
+      {
+        "s": 80.25,
+        "e": 88.36,
+        "v": "F",
+        "ch": 3,
+        "ja": "武道の基礎を積んだうえでジャズともぴったり交わり、北米に二百五十以上の太鼓団体が広がったのですね。",
+        "zh": "打牢武道基本功后又与爵士严丝合缝地交融，硬是在北美燃起两百五十余支太鼓乐团。",
+        "hits": [
+          "ぴったり"
+        ]
+      },
+      {
+        "s": 89.1,
+        "e": 97.4,
+        "v": "M",
+        "ch": 4,
+        "ja": "造形の世界では、日系彫刻家のルース・アサワさんが針金を編み、まるで雲のように軽い彫刻を生み出しました。",
+        "zh": "在造型艺术界，日裔雕塑家露丝·浅泽用手工编织铁丝，造出宛若流云般轻盈的作品。",
+        "hits": [
+          "世界"
+        ]
+      },
+      {
+        "s": 97.76,
+        "e": 106.32,
         "v": "F",
         "ch": 4,
-        "ja": "初代携帯音楽プレーヤーの裏面も、新潟・燕三条の町工場の職人が鏡のようにすっきり磨ききったのですね。",
-        "zh": "连初代随身听的不锈钢背壳，也是新潟燕三条町工厂匠人亲手抛光得如镜面般通透。",
+        "ja": "イサム・ノグチさんも岐阜の和紙提灯を光の彫刻へと変え、世界の現代建築を柔らかく照らしました。",
+        "zh": "野口勇也将岐阜传统和纸提灯化作光之雕塑，温柔点亮了全世界的现代建筑。",
         "hits": [
-          "すっきり",
-          "工場",
+          "現代",
+          "建築",
+          "世界"
+        ]
+      },
+      {
+        "s": 107.06,
+        "e": 115.18,
+        "v": "M",
+        "ch": 5,
+        "ja": "現代の科学では、豊田泰久さんが模型の研究を重ね、世界の音楽ホールに最高の響きを宿しました。",
+        "zh": "放眼当代工程科学，丰田泰久靠实体模型反复研究，为全球顶级音乐厅赋予绝妙余韵。",
+        "hits": [
+          "現代",
+          "研究",
+          "世界",
+          "科学",
           "音楽"
         ]
       },
       {
-        "s": 89.95,
-        "e": 96.0,
-        "v": "M",
-        "ch": 4,
-        "ja": "日本の手仕事とシリコンバレーの設計が出会い、世界市場の常識を書き換えたのです。",
-        "zh": "日本百年手艺与硅谷设计相遇，联手改写了全球科技市场的审美常识。",
-        "hits": [
-          "常識",
-          "市場",
-          "設計",
-          "世界"
-        ]
-      },
-      {
-        "s": 96.74,
-        "e": 106.61,
+        "s": 115.54,
+        "e": 125.06,
         "v": "F",
         "ch": 5,
-        "ja": "最後に現代の科学へ目を向けると、人工知能の電力が急増する一方、人間の脳はわずか二十ワットで動いています。",
-        "zh": "最后把目光投向当代科学：人工智能耗电狂飙之际，人脑却仅靠二十瓦功率运转。",
+        "ja": "釘を使わず木を組む日本の木組みは地震の力を逃がしやすい構造として、脱炭素の高層建築でも注目されます。",
+        "zh": "不用铁钉以木咬合的日本木构榫卯极易化解地震冲击，正作为抗震结构备受全球低碳高楼瞩目。",
         "hits": [
-          "現代",
-          "科学"
-        ]
-      },
-      {
-        "s": 106.97,
-        "e": 114.6,
-        "v": "M",
-        "ch": 5,
-        "ja": "必要な時だけ働く脳の構造に学ぶ次世代チップの研究が、日本と世界の研究機関で進んでいます。",
-        "zh": "向人脑「仅在必要时工作」的省电结构偷师的新一代类脑芯片，正成为全球研究焦点。",
-        "hits": [
-          "研究",
           "構造",
-          "世代",
-          "世界"
+          "組む",
+          "建築",
+          "地震"
         ]
       },
       {
-        "s": 114.96,
-        "e": 122.87,
-        "v": "F",
-        "ch": 5,
-        "ja": "通知の刺激が減るほど集中力が戻るという脳科学の知見も、禅の引き算とぴたり重なりますね。",
-        "zh": "弹窗刺激越少、专注力越容易回来的脑科学发现，也与禅意减法不谋而合。",
-        "hits": [
-          "減る",
-          "科学"
-        ]
-      },
-      {
-        "s": 123.23,
-        "e": 131.0,
+        "s": 125.42,
+        "e": 133.69,
         "v": "M",
         "ch": 5,
-        "ja": "古い禅堂の静けさも最新半導体の構造も、余計なものを減らす勇気こそが本質を守る象徴です。",
-        "zh": "无论古朴禅堂的清静还是前沿芯片结构，敢于减去多余杂音的勇气，正是守护本质的象征。",
+        "ja": "古い茶室の静けさも最先端の音響と木造技術も、海を越えて響き合う日本文化の奥深さの象徴です。",
+        "zh": "从古朴茶室到尖端声学与木构高楼，跨海共鸣的正是日本文化深厚底蕴的鲜活象征。",
         "hits": [
           "象徴",
-          "構造",
-          "守る",
-          "半導体",
-          "本質",
-          "勇気"
+          "文化",
+          "技術"
         ]
       }
     ]

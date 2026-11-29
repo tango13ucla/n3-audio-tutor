@@ -137,7 +137,15 @@
       "uchi26_s3a_hasui_kyoto_part1",
       "uchi26_s3b_miyake_craft_part2",
       "uchi26_s4_world_attention_neuro"
+    ],
+    "2026-11-29": [
+      "uchi27_s1_news_fallback",
+      "uchi27_s2a_rikyu_tea_part1",
+      "uchi27_s2b_rikyu_hideyoshi_part2",
+      "uchi27_s3a_taiko_sf_part1",
+      "uchi27_s3b_asawa_noguchi_part2",
+      "uchi27_s4_world_acoustics_timber"
     ]
   },
-  "last_date": "2026-11-28"
+  "last_date": "2026-11-29"
 }
