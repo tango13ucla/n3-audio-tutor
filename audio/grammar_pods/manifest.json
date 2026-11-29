@@ -1,8 +1,8 @@
 {
   "version": "gpod_v3_qq_real_pace_no_intro",
-  "updated_at": "2026-11-29 04:10 PT",
+  "updated_at": "2026-11-29 15:01 PT",
   "hosts": "文涛 · 文道 · 子东",
-  "count": 27,
+  "count": 31,
   "episodes": [
     {
       "gid": "G-026",
@@ -542,6 +542,86 @@
       "duration_label": "1:40",
       "audio_url": "./audio/grammar_pods/gpod_G-067.mp3?v=dfba9a81",
       "sig": "dfba9a81f252",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-11-29"
+    },
+    {
+      "gid": "G-070",
+      "point": "〜とともに",
+      "point_keys": [
+        "〜とともに"
+      ],
+      "meaning": "随着、与……一起",
+      "twin": "",
+      "hook": "随着、与……一起",
+      "example_ja": "インターネットの普及とともに、人々の買い物の仕方も大きく変わった。",
+      "example_zh": "随着互联网的普及，人们的购物方式也发生了很大变化。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 103.6,
+      "duration_label": "1:44",
+      "audio_url": "./audio/grammar_pods/gpod_G-070.mp3?v=a0298e05",
+      "sig": "a0298e058620",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-11-29"
+    },
+    {
+      "gid": "G-075",
+      "point": "〜にしても",
+      "point_keys": [
+        "〜にしても"
+      ],
+      "meaning": "即使按……标准也",
+      "twin": "",
+      "hook": "即使按……标准也",
+      "example_ja": "冗談にしても、そんなひどい言い方は許せない。",
+      "example_zh": "就算说是开玩笑，那样过分的说法我也无法原谅。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 99.4,
+      "duration_label": "1:39",
+      "audio_url": "./audio/grammar_pods/gpod_G-075.mp3?v=02bbe9e2",
+      "sig": "02bbe9e2ede8",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-11-29"
+    },
+    {
+      "gid": "G-094",
+      "point": "〜ほど〜ない",
+      "point_keys": [
+        "〜ほど〜ない"
+      ],
+      "meaning": "没有……那么",
+      "twin": "",
+      "hook": "没有……那么",
+      "example_ja": "今年の冬は、去年の冬ほど寒くない。",
+      "example_zh": "今年冬天没有去年冬天那么冷。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 94.6,
+      "duration_label": "1:35",
+      "audio_url": "./audio/grammar_pods/gpod_G-094.mp3?v=ea09673e",
+      "sig": "ea09673ef317",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-11-29"
+    },
+    {
+      "gid": "G-103",
+      "point": "〜わけではない",
+      "point_keys": [
+        "〜わけではない"
+      ],
+      "meaning": "并不是",
+      "twin": "",
+      "hook": "并不是",
+      "example_ja": "甘いものが嫌いなわけではないが、ダイエット中なので控えている。",
+      "example_zh": "倒也不是讨厌甜食，只是因为正在减肥所以克制着。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 99.5,
+      "duration_label": "1:39",
+      "audio_url": "./audio/grammar_pods/gpod_G-103.mp3?v=77ad9a8c",
+      "sig": "77ad9a8c8b1f",
       "hosts": "文涛 · 文道 · 子东",
       "created_date": "2026-11-29"
     }

@@ -294,22 +294,23 @@
       "ルール": 1
     },
     "2026-11-29": {
-      "いみん": 2,
-      "いんしょう": 2,
-      "かんきゃく": 2,
-      "げんだい": 8,
+      "いんしょう": 3,
+      "げんだい": 7,
       "こうぞう": 1,
       "しげん": 1,
+      "しじょう": 1,
       "じだい": 2,
-      "せっけい": 1,
+      "すうじ": 1,
+      "せっけい": 2,
       "でんとう": 4,
       "とし": 1,
       "ひょうじゅん": 1,
-      "びょうどう": 2,
       "ぶたい": 1,
-      "ぶんか": 4,
+      "ぶんか": 6,
       "れきし": 4,
-      "スマホ": 1,
+      "コスト": 2,
+      "システム": 2,
+      "スマホ": 2,
       "ルール": 1
     }
   },
@@ -583,7 +584,7 @@
         "现代"
       ],
       "tier": "n3_core",
-      "exposures": 12,
+      "exposures": 11,
       "days_seen": 3,
       "status": "locked_ja",
       "first_date": "2026-11-22",
@@ -648,12 +649,12 @@
         "市场"
       ],
       "tier": "n3_core",
-      "exposures": 6,
-      "days_seen": 2,
+      "exposures": 7,
+      "days_seen": 3,
       "status": "learning",
       "first_date": "2026-11-22",
       "graduated_date": "",
-      "last_date": "2026-11-24"
+      "last_date": "2026-11-29"
     },
     "しゃいん": {
       "kanji": "社員",
@@ -739,7 +740,7 @@
         "设计"
       ],
       "tier": "n3_core",
-      "exposures": 15,
+      "exposures": 16,
       "days_seen": 8,
       "status": "locked_ja",
       "first_date": "2026-11-22",
@@ -775,8 +776,8 @@
     "とし": {
       "kanji": "都市",
       "zh": [
-        "都市",
-        "城市"
+        "城市",
+        "都市"
       ],
       "tier": "n3_core",
       "exposures": 3,
@@ -844,7 +845,7 @@
         "文化"
       ],
       "tier": "n3_core",
-      "exposures": 9,
+      "exposures": 11,
       "days_seen": 4,
       "status": "locked_ja",
       "first_date": "2026-11-22",
@@ -948,7 +949,7 @@
         "手机"
       ],
       "tier": "n3_core",
-      "exposures": 17,
+      "exposures": 18,
       "days_seen": 6,
       "status": "locked_ja",
       "first_date": "2026-11-22",
@@ -1039,7 +1040,7 @@
         "印象"
       ],
       "tier": "n3_core",
-      "exposures": 5,
+      "exposures": 6,
       "days_seen": 4,
       "status": "locked_ja",
       "first_date": "2026-11-23",
@@ -1297,9 +1298,9 @@
     "さいばん": {
       "kanji": "裁判",
       "zh": [
-        "裁判",
+        "审判",
         "法庭",
-        "审判"
+        "裁判"
       ],
       "tier": "n3_core",
       "exposures": 4,
@@ -1383,12 +1384,12 @@
         "成本"
       ],
       "tier": "n3_core",
-      "exposures": 3,
-      "days_seen": 2,
+      "exposures": 5,
+      "days_seen": 3,
       "status": "learning",
       "first_date": "2026-11-24",
       "graduated_date": "",
-      "last_date": "2026-11-27"
+      "last_date": "2026-11-29"
     },
     "データ": {
       "kanji": "データ",
@@ -1406,8 +1407,8 @@
     "ルール": {
       "kanji": "ルール",
       "zh": [
-        "规则",
-        "规矩"
+        "规矩",
+        "规则"
       ],
       "tier": "n3_core",
       "exposures": 9,
@@ -1629,8 +1630,8 @@
     "きゅうりょう": {
       "kanji": "給料",
       "zh": [
-        "薪水",
-        "工资"
+        "工资",
+        "薪水"
       ],
       "tier": "n3_core",
       "exposures": 2,
@@ -1666,32 +1667,6 @@
       "graduated_date": "",
       "last_date": "2026-11-28"
     },
-    "いみん": {
-      "kanji": "移民",
-      "zh": [
-        "移民"
-      ],
-      "tier": "n2_core",
-      "exposures": 2,
-      "days_seen": 1,
-      "status": "learning",
-      "first_date": "2026-11-29",
-      "graduated_date": "",
-      "last_date": "2026-11-29"
-    },
-    "かんきゃく": {
-      "kanji": "観客",
-      "zh": [
-        "观众"
-      ],
-      "tier": "n3_core",
-      "exposures": 2,
-      "days_seen": 1,
-      "status": "learning",
-      "first_date": "2026-11-29",
-      "graduated_date": "",
-      "last_date": "2026-11-29"
-    },
     "じだい": {
       "kanji": "時代",
       "zh": [
@@ -1705,10 +1680,23 @@
       "graduated_date": "",
       "last_date": "2026-11-29"
     },
-    "びょうどう": {
-      "kanji": "平等",
+    "すうじ": {
+      "kanji": "数字",
       "zh": [
-        "平等"
+        "数字"
+      ],
+      "tier": "n3_core",
+      "exposures": 1,
+      "days_seen": 1,
+      "status": "learning",
+      "first_date": "2026-11-29",
+      "graduated_date": "",
+      "last_date": "2026-11-29"
+    },
+    "システム": {
+      "kanji": "システム",
+      "zh": [
+        "系统"
       ],
       "tier": "n3_core",
       "exposures": 2,
