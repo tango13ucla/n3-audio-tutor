@@ -2269,3 +2269,11 @@
 {"id": "RV:RVR-N3-G38", "point": "〜わけがない", "choice": "听后复盘:过", "correct": "true", "ask_again": "false", "ts": "2026-11-28T20:54:16.000Z"}
 {"id": "RV:RVW-じゅんび", "point": "準備", "choice": "听后复盘:过", "correct": "true", "ask_again": "false", "ts": "2026-11-28T20:54:20.000Z"}
 {"id": "RV:RVR-N3-G46", "point": "〜ずに", "choice": "听后复盘:再过", "correct": "false", "ask_again": "false", "ts": "2026-11-28T20:54:30.000Z"}
+{"id": "VAR12-21", "point": "〜とともに", "choice": "かわりに", "correct": "false", "ask_again": "false", "ts": "2026-11-29T00:05:25.000Z"}
+{"id": "HES:VAR8-01", "point": "〜うちに", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-11-29T00:05:56.000Z"}
+{"id": "VAR8-01", "point": "〜うちに", "choice": "うちに", "correct": "true", "ask_again": "false", "ts": "2026-11-29T00:05:56.000Z"}
+{"id": "N3-L33", "point": "N3L-387", "choice": "不确定", "correct": "false", "ask_again": "false", "ts": "2026-11-29T00:06:03.000Z"}
+{"id": "VAR11-25", "point": "〜とともに", "choice": "重ねたとともに", "correct": "false", "ask_again": "false", "ts": "2026-11-29T00:06:23.000Z"}
+{"id": "N3-L33", "point": "N3L-387", "choice": "不确定", "correct": "false", "ask_again": "false", "ts": "2026-11-29T00:06:37.000Z"}
+{"id": "HES:VAR11-26", "point": "〜とともに", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-11-29T00:06:53.000Z"}
+{"id": "VAR11-26", "point": "〜とともに", "choice": "とともに", "correct": "true", "ask_again": "false", "ts": "2026-11-29T00:06:53.000Z"}

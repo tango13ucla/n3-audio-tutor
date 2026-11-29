@@ -1,7 +1,7 @@
 {
   "schema": "n3-grok-cloud-brief/1",
   "study_date": "2026-11-28",
-  "updated_at": "2026-11-28 16:00 PT",
+  "updated_at": "2026-11-28 19:19 PT",
   "days_left": 8,
   "grok_cloud_ingest_url": "https://ntfy.sh/n3grok_9c71e4b2a85f13d06e24ab891f03",
   "grammar": {
@@ -53,8 +53,7 @@
       "〜にしては",
       "〜ずに",
       "〜わけではない",
-      "授受敬语升级",
-      "〜うちに"
+      "授受敬语升级"
     ],
     "yellow_1": [
       "〜しかない",
@@ -80,6 +79,7 @@
       "ところだった",
       "尊敬語特殊動詞组",
       "決して〜ない",
+      "〜うちに",
       "〜たところ",
       "〜ようとする",
       "〜うえに",
@@ -212,6 +212,11 @@
       "count": 4
     },
     {
+      "point": "〜とともに",
+      "wrong_choice": "かわりに",
+      "count": 4
+    },
+    {
       "point": "〜しだい",
       "wrong_choice": "決めるしだい",
       "count": 3
@@ -249,11 +254,6 @@
     {
       "point": "K-005",
       "wrong_choice": "うかがって",
-      "count": 2
-    },
-    {
-      "point": "K-006",
-      "wrong_choice": "いただいた",
       "count": 2
     }
   ],
