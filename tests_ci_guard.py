@@ -2490,7 +2490,64 @@ def test_v106_zero_waste_learning_audit_guard() -> None:
                     if sk >= 1 and okd == yday_tag and (not ngd or ngd < yday_tag) and pk not in hes_set and pt.get("id") not in hes_set:
                         bounced.append((pt.get("subject"), pt.get("id"), pk, sk))
                 assert not bounced, f"Zero-waste violation: cleanly-passed-yesterday resting items bounced back into {pd_s} deck: {bounced}"
-    print("[PASS 37/37] v106 Zero-Waste Learning Audit (3-day promotion, anti-downgrade shield, zero clean-pass bounceback & N2 parity) verified!")
+    print("[PASS 37/38] v106 Zero-Waste Learning Audit (3-day promotion, anti-downgrade shield, zero clean-pass bounceback & N2 parity) verified!")
+
+
+def test_v107_daily_progress_researcher_and_postbuild_guard() -> None:
+    """Gate 38: Autonomous Daily Progress Researcher — self-heal unit test, GA- audit respect, zero-dash dossier & post-build workflow enforcement."""
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
+    assert m_sw and int(m_sw.group(1)) >= 107, "build_html.py must set SW_CACHE_NAME >= n3-studio-tutor-v107"
+    for tok in ("openDailyResearchSheet", "daily_research", "Self-test 47 (v107)"):
+        assert tok in bh_txt, f"build_html.py missing v107 daily research token: {tok}"
+
+    import daily_progress_researcher as dpr
+    # 1. Self-heal catches a genuinely trapped 0/3 item with 3 distinct clean post-audit days, while honoring GA- 盘点:看懂 cap!
+    fake_state = {
+        "grammar_points": [
+            {"id": "G-T1", "name": "〜测试卡死", "status": "red", "streak": 0, "last_ng_date": "20261120"},
+            {"id": "G-T2", "name": "〜测试盘点看懂", "status": "yellow", "streak": 2, "last_ok_date": "20261125"},
+        ],
+        "henkei_points": [],
+        "listening_points": [],
+        "vocab_tracked": [],
+    }
+    fake_outcomes = {
+        "〜测试卡死": {
+            "20261125": {"ok": 1, "ng": 0, "hes": 0},
+            "20261127": {"ok": 1, "ng": 0, "hes": 0},
+            "20261128": {"ok": 1, "ng": 0, "hes": 0},
+        },
+        "〜测试盘点看懂": {
+            "20261116": {"ok": 1, "ng": 0, "hes": 0},
+            "20261118": {"ok": 1, "ng": 0, "hes": 0},
+            "20261125": {"ok": 1, "ng": 0, "hes": 0},
+            "20261126": {"ok": 0, "ng": 0, "hes": 0, "ga_cap2": 1},
+        },
+    }
+    reps = dpr._self_heal_stuck_items(fake_state, fake_outcomes, dry_run=False)
+    assert len(reps) == 1 and reps[0]["key"] == "〜测试卡死" and fake_state["grammar_points"][0]["status"] == "green", f"Unexpected self-heal result: {reps}, {fake_state}"
+    assert fake_state["grammar_points"][1]["status"] == "yellow" and fake_state["grammar_points"][1]["streak"] == 2, "GA- 盘点:看懂 cap was wrongly overridden!"
+
+    # 2. Verify daily_study_research.json & .md exist, are GREEN, zero-dash, zero-PII
+    res_json_p = BASE_DIR / "daily_study_research.json"
+    res_md_p = BASE_DIR / "daily_study_research.md"
+    assert res_json_p.exists() and res_md_p.exists(), "daily_study_research.json/.md missing"
+    rj_txt = res_json_p.read_text(encoding="utf-8")
+    rm_txt = res_md_p.read_text(encoding="utf-8")
+    assert "—" not in rj_txt and "—" not in rm_txt, "Em-dash leaked into daily_study_research outputs"
+    rj = json.loads(rj_txt)
+    assert rj.get("health_verdict") == "GREEN", f"daily_study_research health_verdict is not GREEN: {rj.get('health_verdict')}"
+
+    # 3. Verify ALL 3 GitHub Actions workflows enforce post-deck strict audit + tests_ci_guard AFTER build_html.py!
+    for wf_name in ("daily-n3-brain.yml", "morning-refresh-alarm.yml", "night-owl-relay.yml"):
+        wf_txt = (BASE_DIR / ".github" / "workflows" / wf_name).read_text(encoding="utf-8")
+        assert "daily_progress_researcher.py --mode post-deck --strict" in wf_txt, f"{wf_name} missing post-deck strict gate!"
+        assert "python build_html.py\n" in wf_txt, f"{wf_name} missing build_html.py!"
+        assert re.search(r"python build_html\.py\s+python daily_progress_researcher\.py --mode post-deck --strict\s+python tests_ci_guard\.py", wf_txt), (
+            f"{wf_name} does not run post-deck strict gate + tests_ci_guard immediately after build_html.py!"
+        )
+    print("[PASS 38/38] v107 Autonomous Daily Progress Researcher, self-heal guard, Kawase Hasui研判 sheet & 3-workflow post-build CI lock verified!")
 
 
 def main() -> int:
@@ -2531,7 +2588,8 @@ def main() -> int:
     test_v104_kawase_hasui_voice_studio_and_bilingual_asr_guard()
     test_v105_teach_card_promotion_reset_guard_and_grammar_rotation()
     test_v106_zero_waste_learning_audit_guard()
-    print("[ALL PASS] tests_ci_guard.py 37/37 gates green!")
+    test_v107_daily_progress_researcher_and_postbuild_guard()
+    print("[ALL PASS] tests_ci_guard.py 38/38 gates green!")
     return 0
 
 

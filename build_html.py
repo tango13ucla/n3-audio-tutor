@@ -47,6 +47,8 @@ from grammar_audit_cards import GA_CANONICAL_EXAMPLES, build_grammar_audit_spec
 
 MEMORY_PREFS = tutor_prefs.load_prefs()
 MEMORY_FOCUS = tutor_prefs.focus_set(MEMORY_PREFS)
+RESEARCH_DIRECTIVES = MEMORY_PREFS.get("research_directives") if isinstance(MEMORY_PREFS.get("research_directives"), dict) else {}
+RESEARCH_BOOST_SET = set(RESEARCH_DIRECTIVES.get("boost_points") or [])
 DECK_CAP = tutor_prefs.deck_cap(MEMORY_PREFS)
 TODAY_LOAD, TODAY_LOAD_WHY = tutor_prefs.today_load(MEMORY_PREFS)
 
@@ -964,6 +966,7 @@ def _spaced_wave_key(p: dict, allow_miss_top: bool = True):
     is_miss = _is_active_miss(p)
     is_hesitant = (pk in _hesitant_points) or (qid in _hesitant_points)
     in_focus = 1 if (qid in MEMORY_FOCUS or pk in MEMORY_FOCUS) else 0
+    in_research_boost = 1 if (qid in RESEARCH_BOOST_SET or pk in RESEARCH_BOOST_SET) else 0
     in_radio_today = 1 if (qid in _radio_today_pids or pk in _radio_today_keys) else 0
     g_obj = g_state_map.get(pk) or {}
     ga_verdict = str(g_obj.get("audit_verdict") or "")
@@ -971,27 +974,28 @@ def _spaced_wave_key(p: dict, allow_miss_top: bool = True):
     # graduate it out of Tier-0 emergency pinning so expanding spacing lets fresh unseen grammar rotate in!
     ga_unconquered = (ga_verdict in ("blank", "weak", "confuse")) and (streak == 0 or not _is_clean_since_miss(pk))
     dsl_bonus = _dsl_rotation_bonus(dsl)
+    res_bonus = 0.18 if in_research_boost else 0.0
     if st == "green":
         return (5, -dsl, -p["exam_weight"], qid)
     if ga_verdict in ("blank", "weak") and ga_unconquered and allow_miss_top:
         # Unconquered Spectrum 1 (陌生, 0/3): P0 priority, rotated by staleness so stale/unseen blind spots lead!
-        return (0, -(p["roi_score"] + 0.65 + dsl_bonus + (0.20 if in_radio_today else 0.0)), -p["exam_weight"], qid)
+        return (0, -(p["roi_score"] + 0.65 + dsl_bonus + res_bonus + (0.20 if in_radio_today else 0.0)), -p["exam_weight"], qid)
     if (is_miss or (ga_verdict == "confuse" and ga_unconquered)) and allow_miss_top:
         # Unconquered Spectrum 2 (易混) or active red/orange miss: contrast quiz battle rotated by staleness!
-        return (0, -(p["roi_score"] + (0.35 if (ga_verdict == "confuse" and ga_unconquered) else 0.0) + dsl_bonus + (0.20 if in_radio_today else 0.0)), -p["exam_weight"], qid)
+        return (0, -(p["roi_score"] + (0.35 if (ga_verdict == "confuse" and ga_unconquered) else 0.0) + dsl_bonus + res_bonus + (0.20 if in_radio_today else 0.0)), -p["exam_weight"], qid)
     if in_radio_today and (dsl >= 2 or streak == 0):
         # Today's 40-min podcast just warmed up this non-green point -> immediate listen-then-quiz synergy!
         return (1, -1, -p["exam_weight"], -p["roi_score"], qid)
     if ga_verdict == "passive" and dsl >= 2:
         # Spectrum 3 (看懂): streak=2, single clean quiz verification turns True Green!
-        return (1, 0, -dsl, -p["exam_weight"], -p["roi_score"], qid)
+        return (1, 0, -dsl, -in_research_boost, -p["exam_weight"], -p["roi_score"], qid)
     if dsl >= 999:
         # Tier 1: Brand-new unseen syllabus point — rollout systematically by exam ROI!
-        return (1, 1 - in_focus, -p["exam_weight"], -p["roi_score"], qid)
+        return (1, 1 - in_focus, -in_research_boost, -p["exam_weight"], -p["roi_score"], qid)
     min_gap = _expanding_min_gap(streak, is_hesitant)
     if dsl >= min_gap and not is_miss:
         # Tier 2: Spaced-repetition due (expanding 1d -> 2d -> 3-4d confirmation gap; hesitant points resurface slightly sooner)
-        return (2, -dsl, streak, -p["exam_weight"], -in_focus, qid)
+        return (2, -in_research_boost, -dsl, streak, -p["exam_weight"], -in_focus, qid)
     if is_miss:
         # Tier 3: Overflow active misses beyond per-subject miss cap (prefer staler misses first)
         return (3, -(p["roi_score"] + dsl_bonus), -p["exam_weight"], qid)
@@ -2517,6 +2521,65 @@ if os.path.exists(_sleep_mf_path):
     except Exception:
         pass
 
+daily_research_payload = {}
+_dr_path = os.path.join(BASE_DIR, "daily_study_research.json")
+if os.path.exists(_dr_path):
+    try:
+        _dr_raw = json.loads(open(_dr_path, encoding="utf-8").read())
+        if isinstance(_dr_raw, dict):
+            daily_research_payload = {
+                "plan_date": plan_date_str,
+                "generated_at_pt": str(_dr_raw.get("generated_at_pt") or ""),
+                "health_verdict": str(_dr_raw.get("health_verdict") or "GREEN"),
+                "headline": str(_dr_raw.get("headline") or ""),
+                "findings": list(_dr_raw.get("findings") or [])[:3],
+                "today_focus": str(_dr_raw.get("today_focus") or ""),
+                "yesterday": _dr_raw.get("yesterday") or {},
+                "bottlenecks": list(_dr_raw.get("bottlenecks") or [])[:3],
+                "daily_ledger": list(_dr_raw.get("daily_ledger") or [])[-7:],
+                "auto_repairs_count": len(_dr_raw.get("auto_repairs") or []),
+            }
+    except Exception:
+        daily_research_payload = {}
+
+_dr_subj_counts = {}
+_dr_g_fresh = 0
+_dr_g_total = 0
+_dr_bounced = 0
+_dr_yday_ymd = ""
+try:
+    import datetime as _dt_dr
+    _dr_yday_ymd = (_dt_dr.date.fromisoformat(plan_date_str) - _dt_dr.timedelta(days=1)).strftime("%Y%m%d")
+except Exception:
+    _dr_yday_ymd = ""
+for _pt in ordered_points:
+    _sj = str(_pt.get("subject") or "")
+    _dr_subj_counts[_sj] = _dr_subj_counts.get(_sj, 0) + 1
+    _pk = str(_pt.get("point_key") or "")
+    _pid = str(_pt.get("id") or "")
+    _dsl = _days_since_last(_pid)
+    if _sj == "语法":
+        _dr_g_total += 1
+        if _dsl >= 2:
+            _dr_g_fresh += 1
+    _sk = resolve_point_streak(_pk)
+    _st_o = g_state_map.get(_pk) or h_state_map.get(_pk) or l_state_map.get(_pk) or v_state_map.get(_pk) or {}
+    _okd = str(_st_o.get("last_ok_date") or "").replace("-", "")[:8]
+    _ngd = str(_st_o.get("last_ng_date") or "").replace("-", "")[:8]
+    if _days_to_exam > 4 and active_phase == "n3_sprint" and _sk >= 1 and _okd == _dr_yday_ymd and (not _ngd or _ngd < _dr_yday_ymd) and _pk not in _hesitant_points and _pid not in _hesitant_points:
+        _dr_bounced += 1
+daily_research_payload["deck_audit"] = {
+    "total_points": len(ordered_points),
+    "subject_counts": _dr_subj_counts,
+    "grammar_count": _dr_g_total,
+    "grammar_fresh_count": _dr_g_fresh,
+    "bounced_clean_count": _dr_bounced,
+}
+if _dr_bounced > 0:
+    daily_research_payload["health_verdict"] = "CRITICAL"
+else:
+    daily_research_payload.setdefault("health_verdict", "GREEN")
+
 payload = json.dumps({
     "plan_date": plan_date_str,
     "phase": active_phase,
@@ -2543,6 +2606,7 @@ payload = json.dumps({
     "tutor_mission": tutor_mission_payload,
     "micro_reading": micro_reading_payload,
     "leech_words": leech_words_payload,
+    "daily_research": daily_research_payload,
     "grammar_audit": {
         "active_from": "2026-11-23",
         "daily_target": ga_daily_target,
@@ -7095,6 +7159,9 @@ html = r"""<!DOCTYPE html>
   .dash-zen-focus {
     flex: 1;
     min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     background: transparent;
     border: none;
     padding: 4px 0;
@@ -7109,6 +7176,7 @@ html = r"""<!DOCTYPE html>
     cursor: pointer;
     touch-action: manipulation;
   }
+  .dash-zen-focus span.dz-txt { overflow: hidden; text-overflow: ellipsis; }
   .dash-zen-focus b { color: var(--sumi); font-weight: 500; }
   .dash-tool-trigger {
     display: inline-flex;
@@ -7136,6 +7204,7 @@ html = r"""<!DOCTYPE html>
     flex-shrink: 0;
   }
   .dash-tool-dot.warn { background: var(--ochre); }
+  .dash-tool-dot.crit { background: var(--bengara); }
   .dash-tool-chev { opacity: 0.55; flex-shrink: 0; }
   .dash-tool-list {
     display: flex;
@@ -7183,6 +7252,118 @@ html = r"""<!DOCTYPE html>
     white-space: nowrap;
   }
   .dash-tool-row.is-done .dash-tool-go { color: var(--moss); }
+
+  /* Daily Study Research Sheet (v107 Kawase Hasui Zen — hairline divisions, zero nested boxes) */
+  .dr-meta {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin: -6px 0 14px;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dr-status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    font-size: 13px;
+    color: var(--moss);
+    line-height: 1.45;
+  }
+  .dr-status-row.is-crit { color: var(--bengara); }
+  .dr-headline {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--sumi);
+    line-height: 1.55;
+    margin: 16px 0 14px;
+  }
+  .dr-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 16px;
+  }
+  .dr-kpi-lbl { font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.03em; }
+  .dr-kpi-val {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--sumi);
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .dr-kpi-val.is-moss { color: var(--moss); }
+  .dr-sec-lbl {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    margin: 14px 0 8px;
+  }
+  .dr-findings {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dr-findings li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.62;
+  }
+  .dr-findings li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 9px;
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: var(--sumi);
+    opacity: 0.42;
+  }
+  .dr-focus {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.62;
+    margin: 0 0 8px;
+  }
+  .dr-deck-line {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    margin: 0 0 14px;
+  }
+  .dr-ledger {
+    border-top: 1px solid var(--hairline);
+    margin-bottom: 18px;
+  }
+  .dr-ledger-row {
+    display: grid;
+    grid-template-columns: 54px 1fr 56px 54px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .dr-ledger-row.is-head {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    padding: 7px 0;
+  }
+  .dr-ledger-grad { color: var(--moss); text-align: right; font-weight: 500; }
+  .dr-ledger-vc { color: var(--ink-3); text-align: right; }
 
   .pillar-list {
     display: grid;
@@ -27785,6 +27966,85 @@ function renderMockStage() {
 
 const DASH_SHORT_LABELS = { grammar: "语法", henkei: "活用", listening: "听力", vocab: "词汇" };
 
+function openDailyResearchSheet() {
+  const mc = document.getElementById("modal-content");
+  if (!mc) return;
+  const dr = (DATA && DATA.daily_research) || {};
+  const audit = dr.deck_audit || {};
+  const y = dr.yesterday || {};
+  const isCrit = String(dr.health_verdict || "GREEN") !== "GREEN";
+  const dLeft = DATA.days_to_exam != null ? Number(DATA.days_to_exam) : 7;
+  const track = DATA.track_label || (DATA.phase === "n2_climb" ? "N2" : (DATA.phase === "n1_sprint" ? "N1" : "N3"));
+
+  let totWip2 = 0;
+  ["grammar", "henkei", "listening", "vocab"].forEach(k => {
+    const items = (DATA.mastery && DATA.mastery[k] && DATA.mastery[k].items) || [];
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].tier === "wip" && Number(items[i].streak || 0) >= 2) totWip2 += 1;
+    }
+  });
+
+  const sc = audit.subject_counts || {};
+  const bouncedN = Number(audit.bounced_clean_count || 0);
+  const gFresh = audit.grammar_fresh_count != null ? audit.grammar_fresh_count : 0;
+  const gCnt = audit.grammar_count != null ? audit.grammar_count : 0;
+  const statusText = isCrit
+    ? `检测到 ${bouncedN} 道休眠题误返，已触发拦截`
+    : `进度正常 · 昨日过关 ${bouncedN} 题误返 · 语法 ${gFresh}/${gCnt} 新点`;
+
+  const findings = Array.isArray(dr.findings) && dr.findings.length
+    ? dr.findings
+    : ["今日题库已按最新作答完成全科轮换与间隔校准。"];
+  const ledger = Array.isArray(dr.daily_ledger) ? dr.daily_ledger.slice(-5).reverse() : [];
+  const deckLine = `今日配置：语法 ${sc["语法"] || 0} · 听力 ${sc["听力"] || 0} · 活用 ${sc["活用"] || 0} · 词汇 ${sc["词汇"] || 0} · 记词 ${DATA.vocab_daily_count || 24}`;
+  const quizDone = !!(typeof computeDaily120Metrics === "function" && computeDaily120Metrics().quizDone);
+
+  mc.innerHTML = `
+    <h3 class="modal-h">每日学习研判</h3>
+    <div class="dr-meta">${escapeHtml(dr.plan_date || DATA.plan_date || "")} · 距 ${escapeHtml(track)} 考剩 ${dLeft} 天</div>
+    <div class="dr-status-row${isCrit ? " is-crit" : ""}">
+      <span class="dash-tool-dot${isCrit ? " crit" : ""}" aria-hidden="true"></span>
+      <span>${escapeHtml(statusText)}</span>
+    </div>
+    <div class="dr-headline">${escapeHtml(dr.headline || "每日进度已更新，按间隔稳步推进。")}</div>
+    <div class="dr-kpis">
+      <div>
+        <div class="dr-kpi-lbl">昨日作答</div>
+        <div class="dr-kpi-val">${Number(y.quiz_total || 0)} 次 · ${Number(y.quiz_acc || 0)}%</div>
+      </div>
+      <div>
+        <div class="dr-kpi-lbl">昨日毕业</div>
+        <div class="dr-kpi-val is-moss">+${Number(y.graduated || 0)} 真绿</div>
+      </div>
+      <div>
+        <div class="dr-kpi-lbl">临门 2/3</div>
+        <div class="dr-kpi-val">${totWip2} 项</div>
+      </div>
+    </div>
+    <div class="dr-sec-lbl">进度研究发现</div>
+    <ul class="dr-findings">${findings.map(f => `<li>${escapeHtml(f)}</li>`).join("")}</ul>
+    <div class="dr-sec-lbl">今日学习策略</div>
+    <p class="dr-focus">${escapeHtml(dr.today_focus || "优先攻克近 7 天错题与 2/3 到期收割题，严守隔日不误返。")}</p>
+    <div class="dr-deck-line">${escapeHtml(deckLine)}</div>
+    ${ledger.length ? `
+      <div class="dr-sec-lbl">近 ${ledger.length} 日实录</div>
+      <div class="dr-ledger">
+        <div class="dr-ledger-row is-head"><span>日期</span><span>做题与正确率</span><span style="text-align:right">记词</span><span style="text-align:right">毕业</span></div>
+        ${ledger.map(r => `
+          <div class="dr-ledger-row">
+            <span>${escapeHtml(String(r.date || "").slice(5).replace("-", "/"))}</span>
+            <span>${Number(r.quiz_total || 0)} 题 · ${Number(r.quiz_acc || 0)}%</span>
+            <span class="dr-ledger-vc">${Number(r.vocab_total || 0)} 词</span>
+            <span class="dr-ledger-grad">+${Number(r.graduated || 0)}</span>
+          </div>
+        `).join("")}
+      </div>
+    ` : ""}
+    ${quizDone ? "" : `<div class="dock-row"><button type="button" class="sumi-btn" style="flex:1;" onclick="closeModal();switchMode('tutor')">开始今日 ${(DATA.points || []).length} 题</button></div>`}
+  `;
+  showAppModal();
+}
+
 function openDashToolsSheet() {
   const mc = document.getElementById("modal-content");
   if (!mc) return;
@@ -27792,6 +28052,18 @@ function openDashToolsSheet() {
   const todayBest = hist[DATA.plan_date];
   const mockN = Math.min(15, (DATA.points || []).length);
   const rows = [];
+
+  // 0. Daily Study Progress Research Dossier
+  const dr0 = (DATA && DATA.daily_research) || {};
+  const drAudit0 = dr0.deck_audit || {};
+  const drOk0 = String(dr0.health_verdict || "GREEN") === "GREEN";
+  rows.push(`<button type="button" class="dash-tool-row${drOk0 ? " is-done" : ""}" id="dash-research-row" onclick="openDailyResearchSheet()">
+    <div class="dash-tool-main">
+      <div class="dash-tool-title">每日学习研判 · ${escapeHtml(String(DATA.plan_date || "").slice(5).replace("-", "/"))}</div>
+      <div class="dash-tool-sub">${escapeHtml(dr0.headline || `零误返 · 语法 ${drAudit0.grammar_fresh_count || 0}/${drAudit0.grammar_count || 0} 新点`)}</div>
+    </div>
+    <span class="dash-tool-go">查看 ›</span>
+  </button>`);
 
   // 1. Timed Mock Sprint 15
   rows.push(todayBest
@@ -27940,26 +28212,29 @@ function renderDashboard(forceRefresh) {
   const ga = dm.ga;
   const roiEl = document.getElementById("dash-roi-focus");
   if (roiEl) {
-    const best = pillarMeta.slice().sort((a, b) => (b.roi - a.roi) || (b.wip2 - a.wip2))[0];
     const totalWip2 = pillarMeta.reduce((s, x) => s + x.wip2, 0);
     const dLeft = DATA.days_to_exam != null ? Number(DATA.days_to_exam) : 14;
     const isN1 = DATA.phase === "n1_sprint";
     const isN2 = DATA.phase === "n2_climb" || isN1;
     const isExamDay = DATA.phase === "exam_day" || dLeft === 0;
+    const drHealthCrit = DATA.daily_research && String(DATA.daily_research.health_verdict || "GREEN") !== "GREEN";
+    const wipStr = totalWip2 > 0 ? ` · 临门 ${totalWip2}` : "";
     const examLead = isExamDay
-      ? "<b>今日开考</b> · 轻装上阵"
+      ? "<b>今日开考</b> · 轻装上阵 ›"
       : (isN1
-        ? `距 N1 剩 <b>${dLeft} 天</b>${totalWip2 > 0 ? ` · 临门 ${totalWip2} 项` : ""}`
+        ? `距 N1 <b>${dLeft} 天</b>${wipStr} · 研判 ›`
         : (isN2
-          ? `距 N2 剩 <b>${dLeft} 天</b>${totalWip2 > 0 ? ` · 临门 ${totalWip2} 项` : ""}`
-          : `距考 <b>${dLeft} 天</b>${totalWip2 > 0 ? ` · 临门 ${totalWip2} 项` : ""}`));
+          ? `距 N2 <b>${dLeft} 天</b>${wipStr} · 研判 ›`
+          : `距考 <b>${dLeft} 天</b>${wipStr} · 研判 ›`));
     const hasPendingTool = (ga && ga.remaining > 0) || ((isN2) && !getLocalN3RealScore());
-    const focusClick = (best && totalWip2 > 0 && !isExamDay) ? `jumpToRoiPillar('${best.k}')` : "openDashToolsSheet()";
     roiEl.innerHTML = `
       <div class="dash-zen-head">
-        <button type="button" class="dash-zen-focus" onclick="${focusClick}">${examLead}</button>
+        <button type="button" class="dash-zen-focus" id="dash-research-btn" onclick="openDailyResearchSheet()" aria-label="打开每日学习研判">
+          <span class="dash-tool-dot${drHealthCrit ? " crit" : ""}" aria-hidden="true"></span>
+          <span class="dz-txt">${examLead}</span>
+        </button>
         <button type="button" class="dash-tool-trigger" id="dash-tools-btn" onclick="openDashToolsSheet()" aria-label="打开专项练习">
-          <span class="dash-tool-dot${hasPendingTool ? " warn" : ""}" aria-hidden="true"></span>
+          ${hasPendingTool ? '<span class="dash-tool-dot warn" aria-hidden="true"></span>' : ''}
           <span>专项练习</span>
           <svg class="dash-tool-chev" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.4L6 7.9L9.5 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -33877,11 +34152,32 @@ const vb46 = sb.curateVocabBatch(24);
 if (!Array.isArray(vb46) || vb46.length < 12) {
   throw new Error('Self-test 46 failed: curateVocabBatch returned too few cards: ' + (vb46 ? vb46.length : 0));
 }
+
+// Self-test 47 (v107): Daily Study Progress Research — DATA.daily_research embedded, zero em-dashes,
+// single-row #dash-research-btn present, and openDailyResearchSheet() renders cleanly!
+const dr47 = vm.runInNewContext('DATA.daily_research', sb);
+if (!dr47 || !dr47.deck_audit || dr47.deck_audit.bounced_clean_count !== 0) {
+  throw new Error('Self-test 47 failed: DATA.daily_research missing or bounced_clean_count != 0: ' + JSON.stringify(dr47));
+}
+if (/[—]/.test(JSON.stringify(dr47))) {
+  throw new Error('Self-test 47 failed: em-dash found in DATA.daily_research');
+}
+sb.renderDashboard(true);
+const roi47 = (els['dash-roi-focus'] && els['dash-roi-focus'].innerHTML) || '';
+if (!roi47.includes('dash-research-btn') || !roi47.includes('openDailyResearchSheet')) {
+  throw new Error('Self-test 47 failed: #dash-research-btn missing from .dash-zen-head');
+}
+sb.openDailyResearchSheet();
+const drModal47 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
+if (!drModal47.includes('每日学习研判') || !drModal47.includes('进度研究发现') || drModal47.includes('—')) {
+  throw new Error('Self-test 47 failed: openDailyResearchSheet rendered invalid content');
+}
+sb.closeModal();
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v106"
+SW_CACHE_NAME = "n3-studio-tutor-v107"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()

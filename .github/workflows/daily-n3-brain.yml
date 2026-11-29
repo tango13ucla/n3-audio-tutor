@@ -28,6 +28,7 @@ on:
       - 'build_html.py'
       - 'vocab_cards.py'
       - 'run_brain_algorithm.py'
+      - 'daily_progress_researcher.py'
       - 'sync_cloud_store.py'
       - 'tests_ci_guard.py'
       - 'audio/qq_real_*.wav'
@@ -346,6 +347,7 @@ jobs:
         if: steps.brain_step.outputs.action_mode != 'noop'
         env:
           ACTION_MODE: ${{ steps.brain_step.outputs.action_mode }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -353,7 +355,7 @@ jobs:
           cp -a audio "$STAGE_DIR/"
           [ -d video ] && cp -a video "$STAGE_DIR/" || true
           [ -d img ] && cp -a img "$STAGE_DIR/" || true
-          for f in n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json night_summary.json lookup_weakness_ledger.md qq_corpus_knowledge.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json; do
+          for f in n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json night_summary.json daily_study_research.json daily_study_research.md lookup_weakness_ledger.md qq_corpus_knowledge.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json; do
             [ -f "$f" ] && cp -a "$f" "$STAGE_DIR/" || true
           done
           for attempt in 1 2 3; do
@@ -366,12 +368,17 @@ jobs:
               [ -f "$sf" ] && cp -a "$sf" ./ || true
             done
             if [ "$ACTION_MODE" = "full" ] || [ "$ACTION_MODE" = "quiz_only" ] || [ "$ACTION_MODE" = "radio_only" ]; then
+              python daily_progress_researcher.py --mode pre-deck
               python build_html.py
+              python daily_progress_researcher.py --mode post-deck --strict
+              python tests_ci_guard.py
             fi
             git add n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json index.html sw.js audio/
             [ -d video ] && git add -A video/ || true
             [ -d img ] && git add -A img/ || true
             [ -f night_summary.json ] && git add night_summary.json || true
+            [ -f daily_study_research.json ] && git add daily_study_research.json || true
+            [ -f daily_study_research.md ] && git add daily_study_research.md || true
             [ -f lookup_weakness_ledger.md ] && git add lookup_weakness_ledger.md || true
             [ -f qq_corpus_knowledge.json ] && git add qq_corpus_knowledge.json || true
             if git diff --cached --quiet; then
@@ -475,7 +482,7 @@ jobs:
           cp -a audio "$STAGE_DIR/"
           [ -d video ] && cp -a video "$STAGE_DIR/" || true
           [ -d img ] && cp -a img "$STAGE_DIR/" || true
-          for f in n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json night_summary.json lookup_weakness_ledger.md qq_corpus_knowledge.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json; do
+          for f in n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json night_summary.json daily_study_research.json daily_study_research.md lookup_weakness_ledger.md qq_corpus_knowledge.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json; do
             [ -f "$f" ] && cp -a "$f" "$STAGE_DIR/" || true
           done
           for attempt in 1 2 3; do
@@ -487,11 +494,16 @@ jobs:
             for sf in "$STAGE_DIR"/*.json "$STAGE_DIR"/*.jsonl "$STAGE_DIR"/*.md; do
               [ -f "$sf" ] && cp -a "$sf" ./ || true
             done
+            python daily_progress_researcher.py --mode pre-deck
             python build_html.py
+            python daily_progress_researcher.py --mode post-deck --strict
+            python tests_ci_guard.py
             git add n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json index.html sw.js audio/
             [ -d video ] && git add -A video/ || true
             [ -d img ] && git add -A img/ || true
             [ -f night_summary.json ] && git add night_summary.json || true
+            [ -f daily_study_research.json ] && git add daily_study_research.json || true
+            [ -f daily_study_research.md ] && git add daily_study_research.md || true
             [ -f lookup_weakness_ledger.md ] && git add lookup_weakness_ledger.md || true
             [ -f qq_corpus_knowledge.json ] && git add qq_corpus_knowledge.json || true
             if git diff --cached --quiet; then

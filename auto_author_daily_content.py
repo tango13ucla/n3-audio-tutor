@@ -342,6 +342,11 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
         f"events={len(day_events)}, missed_quiz={len(missed_today)}, "
         f"missed_vocab={len(missed_vocab_today)}, leeches={len(_leeches.get('vocab', []))}, lookups={len(looked_up_today)}, confusions={len(top_conf)}, radio_fb={len(fb_hist)}"
     )
+    try:
+        import daily_progress_researcher as _dpr
+        _dpr.run_research(mode="pre-deck", strict=False)
+    except Exception as _re:
+        print(f"[night-summary] daily_progress_researcher warning: {_re}")
     return 0
 
 
@@ -411,10 +416,12 @@ def _author_trio_chapter(
         "输出 JSON：{\"short_tab\": \"四字标签\", \"title\": \"章节标题\", \"ja_focus\": \"日文原句(此处可写汉字假名供屏幕显示)\", "
         "\"turns\": [[\"W\", \"...\"], [\"X\", \"...\"], [\"D\", \"...\"], ...]}"
     )
+    _res_note = str((tutor_prefs.load_prefs().get("research_directives") or {}).get("radio_note") or "").strip()
     usr_p = json.dumps(
         {
             "theme": theme_desc,
             "must_weave_targets": target_items,
+            "daily_research_note": _res_note,
             "n2_episode_pedagogy": n2_pedagogy or {},
             "immersion_vocab_ledger": vocab_brief,
             "recent_listener_feedback": recent_fb,
