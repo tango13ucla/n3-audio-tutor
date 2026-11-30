@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-11-29",
-  "generated_at_pt": "2026-11-29 15:01 PT",
+  "generated_at_pt": "2026-11-29 23:22 PT",
   "phase": "n3_sprint",
   "track_label": "N3",
   "exam_date": "2026-12-06",
@@ -63,8 +63,8 @@
     "vocab": {
       "label": "词汇",
       "total": 133,
-      "green": 65,
-      "wip": 36,
+      "green": 64,
+      "wip": 37,
       "wip2": 9,
       "todo": 32,
       "gray": 0,
@@ -212,7 +212,7 @@
       }
     ],
     "radio_note": "明日顺口带出「敬语与授受方向」核心辨析（ご存じだ、伺う）",
-    "updated_at_pt": "2026-11-29T15:01-0800"
+    "updated_at_pt": "2026-11-29T23:22-0800"
   },
   "daily_ledger": [
     {
