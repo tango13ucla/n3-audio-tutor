@@ -2592,3 +2592,4 @@
 {"id": "N3-G29", "point": "授受敬语升级", "choice": "くださった", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:22:33.000Z"}
 {"id": "HES:N3-G154", "point": "〜た結果", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:23:14.000Z"}
 {"id": "N3-G154", "point": "〜た結果", "choice": "た結果", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:23:14.000Z"}
+{"id": "N3-G17", "point": "〜どころか", "choice": "にしては", "correct": "false", "ask_again": "false", "ts": "2026-11-30T07:25:21.000Z"}
