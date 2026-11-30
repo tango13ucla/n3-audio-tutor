@@ -2593,3 +2593,14 @@
 {"id": "HES:N3-G154", "point": "〜た結果", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:23:14.000Z"}
 {"id": "N3-G154", "point": "〜た結果", "choice": "た結果", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:23:14.000Z"}
 {"id": "N3-G17", "point": "〜どころか", "choice": "にしては", "correct": "false", "ask_again": "false", "ts": "2026-11-30T07:25:21.000Z"}
+{"id": "VAR9-24", "point": "貯める", "choice": "ためた", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:25:37.000Z"}
+{"id": "HES:VAR9-23", "point": "めったに", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:25:54.000Z"}
+{"id": "VAR9-23", "point": "めったに", "choice": "めったに", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:25:54.000Z"}
+{"id": "HES:VAR9-04", "point": "〜どころか", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:26:34.000Z"}
+{"id": "VAR9-04", "point": "〜どころか", "choice": "どころか", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:26:34.000Z"}
+{"id": "N3-G109", "point": "〜ておく", "choice": "しまおう", "correct": "false", "ask_again": "false", "ts": "2026-11-30T07:29:21.000Z"}
+{"id": "HES:N3-G148", "point": "〜ないことはない", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:30:13.000Z"}
+{"id": "N3-G148", "point": "〜ないことはない", "choice": "ないこともない", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:30:13.000Z"}
+{"id": "HES:N3-G115", "point": "〜までに", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:30:28.000Z"}
+{"id": "N3-G115", "point": "〜までに", "choice": "までに", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:30:28.000Z"}
+{"id": "N3-G109", "point": "〜ておく", "choice": "おこう", "correct": "true", "ask_again": "false", "ts": "2026-11-30T07:30:31.000Z"}
