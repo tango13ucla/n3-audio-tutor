@@ -2563,6 +2563,32 @@ def test_v107_daily_progress_researcher_and_postbuild_guard() -> None:
     print("[PASS 38/38] v107 Autonomous Daily Progress Researcher, self-heal guard, Kawase Hasui研判 sheet & 3-workflow post-build CI lock verified!")
 
 
+def test_v109_record_and_compare_shadowing_guard() -> None:
+    """Gate 39: 随身听 · 语音收尾 shadowing via on-device record-and-compare (never cloud-transcript gated),
+    mic-first tone ordering, episode-order queue & honest gloss placement."""
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
+    assert m_sw and int(m_sw.group(1)) >= 109, "build_html.py must set SW_CACHE_NAME >= n3-studio-tutor-v109"
+    for tok in (
+        "const RV_REC = (() =>",
+        "function openRadioVoiceRecord(",
+        "function handleRadioVoiceRecording(",
+        "function playRadioVoiceSelfTake(",
+        "rec.onaudiostart = fireReady",
+        "core.sort((a, b) => rvvTimelineSec(a) - rvvTimelineSec(b))",
+        "voice-tag-gloss",
+        "rvv-level-fill",
+        "Self-test 48 (v109)",
+    ):
+        assert tok in bh_txt, f"build_html.py missing v109 record-and-compare token: {tok}"
+    m_run = re.search(r"function runRadioVoiceCurrentStep\(runTok\)\s*\{[\s\S]*?\n\}", bh_txt)
+    assert m_run and 'openRadioVoiceRecord(entry, exUrl' in m_run.group(0), "Grammar shadowing regressed to cloud-transcript gating!"
+    assert "<b>顺口跟读日语</b>" not in bh_txt and "<b>直接说一句日语</b>" not in bh_txt, "Orphan instruction chip regressed into the say-to-do hint row!"
+    m_mic = re.search(r"function openRadioVoiceMic\(entry, runTok\)\s*\{[\s\S]*?\n\}", bh_txt)
+    assert m_mic and "onReady:" in m_mic.group(0), "openRadioVoiceMic must play the prompt tone only once the mic is live (onReady)"
+    print("[PASS 39/39] v109 record-and-compare shadowing, mic-first tone, episode-order queue & honest gloss verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -2602,7 +2628,8 @@ def main() -> int:
     test_v105_teach_card_promotion_reset_guard_and_grammar_rotation()
     test_v106_zero_waste_learning_audit_guard()
     test_v107_daily_progress_researcher_and_postbuild_guard()
-    print("[ALL PASS] tests_ci_guard.py 38/38 gates green!")
+    test_v109_record_and_compare_shadowing_guard()
+    print("[ALL PASS] tests_ci_guard.py 39/39 gates green!")
     return 0
 
 

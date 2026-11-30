@@ -8753,6 +8753,51 @@ html = r"""<!DOCTYPE html>
     line-height: 1.5;
     text-wrap: pretty;
   }
+  /* v109 跟读录音对照: grammar gloss rides beside the seal tag (never posing as the sentence translation) */
+  .voice-tag-line {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px 9px;
+    margin-bottom: 0;
+  }
+  .voice-tag-line .voice-conj-tag { margin-bottom: 0; }
+  .voice-tag-gloss {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+  /* Hairline mic level: breathes with his real voice so he SEES the mic is hearing him */
+  .rvv-level {
+    position: relative;
+    width: 132px;
+    height: 2px;
+    margin: 20px auto 10px;
+    border-radius: 1px;
+    background: var(--hairline-strong);
+    overflow: hidden;
+  }
+  .rvv-level span {
+    position: absolute;
+    inset: 0;
+    background: var(--moss);
+    transform-origin: 50% 50%;
+    transform: scaleX(0.04);
+    transition: transform 90ms linear;
+  }
+  .rvv-level.is-replay span {
+    transform-origin: 0 50%;
+    background: var(--ink-3);
+    transition: transform 160ms linear;
+  }
+  .rvv-level.is-wait span { transform: scaleX(0); }
+  .vc-voice-hint .voice-kw-chip + .voice-kw-chip::before {
+    content: "·";
+    color: var(--ink-3);
+    opacity: 0.55;
+    margin-right: 7px;
+  }
   .vc-btn.voice-exhale {
     flex: 1.32;
     background: var(--moss-soft);
@@ -8785,6 +8830,8 @@ html = r"""<!DOCTYPE html>
     .voice-rule-line { margin-top: 6px; font-size: 13px; line-height: 1.48; }
     .voice-model-ja { font-size: 17.5px; margin-top: 4px; line-height: 1.42; }
     .voice-model-zh { font-size: 12.5px; margin-top: 3px; }
+    .rvv-level { margin: 13px auto 9px; }
+    .voice-tag-gloss { font-size: 12px; }
   }
 
   /* Position #3 Zen Sub-Bar ("记词 · 语法盘点" — auto-retires once 156/156 complete) */
@@ -17000,6 +17047,20 @@ const JA_ASR = (() => {
       commitCaptured();
     }, maxCapMs);
 
+    // v109: fire onReady only once the mic is truly capturing, so the prompt tone never precedes a deaf mic
+    let readyFired = false;
+    let readyTimer = null;
+    const fireReady = () => {
+      if (readyFired || !active || committed || rec !== myRec) return;
+      readyFired = true;
+      if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
+      try { handlers.onReady(); } catch (e) {}
+    };
+    if (handlers && typeof handlers.onReady === "function") {
+      rec.onaudiostart = fireReady;
+      readyTimer = setTimeout(fireReady, 1400);
+    }
+
     try {
       rec.start();
       return true;
@@ -25083,7 +25144,281 @@ function renderQuizVoiceStage(box) {
   `;
 }
 
+// ---------- C0. v109 RECORD-AND-COMPARE SHADOWING ENGINE (\"跟读录音对照\") ----------
+// Shadowing never depends on the cloud speech recognizer again: the phone mic records locally,
+// a tiny on-device voice-activity detector hears when he starts and stops, then plays his own
+// take straight back. Zero swallowed first syllables, zero Bluetooth cut-offs, zero misheard tails.
+const RV_REC = (() => {
+  let stream = null;
+  let recorder = null;
+  let chunks = [];
+  let srcNode = null;
+  let analyser = null;
+  let pollTimer = null;
+  let finishRef = null;
+  let session = 0;
+
+  function supported() {
+    return typeof navigator !== "undefined" && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) &&
+      typeof window !== "undefined" && !!(window.AudioContext || window.webkitAudioContext);
+  }
+
+  function getCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!vcVoiceAudioCtx) vcVoiceAudioCtx = new AC();
+    if (vcVoiceAudioCtx.state === "suspended") vcVoiceAudioCtx.resume().catch(() => {});
+    return vcVoiceAudioCtx;
+  }
+
+  function release() {
+    session += 1;
+    finishRef = null;
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    try {
+      if (recorder && recorder.state !== "inactive") {
+        recorder.ondataavailable = null;
+        recorder.onstop = null;
+        recorder.stop();
+      }
+    } catch (e) {}
+    recorder = null;
+    try { if (srcNode) srcNode.disconnect(); } catch (e) {}
+    srcNode = null;
+    analyser = null;
+    if (stream) {
+      try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    }
+    stream = null;
+    chunks = [];
+  }
+
+  function isActive() {
+    return !!finishRef;
+  }
+
+  function finishNow() {
+    if (typeof finishRef === "function") {
+      finishRef("manual");
+      return true;
+    }
+    return false;
+  }
+
+  // opts: { expectMs, tailMs, onReady(), onLevel(0..1), onDone({ voicedMs, totalMs, started, reason, blobUrl }), onError(code) }
+  function capture(opts) {
+    release();
+    const my = ++session;
+    const o = opts || {};
+    const expectMs = Math.max(900, Number(o.expectMs || 2600));
+    const maxMs = Math.min(16000, Math.max(5200, expectMs * 2.1 + 2600));
+    const noStartMs = 6500;
+    const tailMs = Number(o.tailMs || (expectMs > 1800 ? 1150 : 850));
+    let gumPromise = null;
+    try {
+      gumPromise = navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
+      });
+    } catch (e) {
+      gumPromise = Promise.reject(e);
+    }
+    gumPromise.then(st => {
+      if (my !== session) {
+        try { st.getTracks().forEach(t => t.stop()); } catch (e) {}
+        return;
+      }
+      stream = st;
+      const ctx = getCtx();
+      srcNode = ctx.createMediaStreamSource(st);
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 1024;
+      srcNode.connect(analyser);
+      const buf = new Float32Array(analyser.fftSize);
+      if (typeof MediaRecorder !== "undefined") {
+        try {
+          const mimeList = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
+          const mt = mimeList.find(m => typeof MediaRecorder.isTypeSupported === "function" && MediaRecorder.isTypeSupported(m));
+          recorder = mt ? new MediaRecorder(st, { mimeType: mt }) : new MediaRecorder(st);
+          chunks = [];
+          recorder.ondataavailable = (ev) => { if (ev && ev.data && ev.data.size) chunks.push(ev.data); };
+          recorder.start(250);
+        } catch (e) {
+          recorder = null;
+        }
+      }
+      const t0 = Date.now();
+      let readyAt = 0;
+      const floorSamples = [];
+      let floor = -1;
+      let thr = 0.014;
+      let voicedMs = 0;
+      let speechRun = 0;
+      let silenceRun = 0;
+      let started = false;
+      let finished = false;
+      const STEP = 50;
+
+      const finish = (reason) => {
+        if (finished || my !== session) return;
+        finished = true;
+        finishRef = null;
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        const result = { voicedMs, totalMs: Date.now() - (readyAt || t0), started, reason, blobUrl: "" };
+        let wrapped = false;
+        const wrapUp = () => {
+          if (wrapped) return;
+          wrapped = true;
+          if (my !== session) return;
+          if (chunks.length) {
+            try {
+              result.blobUrl = URL.createObjectURL(new Blob(chunks, { type: (recorder && recorder.mimeType) || "audio/webm" }));
+            } catch (e) {}
+          }
+          // Release the mic BEFORE playback so Android leaves call-audio mode and his take plays at full media volume
+          release();
+          if (o.onDone) o.onDone(result);
+        };
+        if (recorder && recorder.state !== "inactive") {
+          recorder.onstop = wrapUp;
+          try { recorder.stop(); } catch (e) { wrapUp(); }
+          setTimeout(wrapUp, 900);
+        } else {
+          wrapUp();
+        }
+      };
+      finishRef = finish;
+
+      // The ready tone only plays once the mic is already live, so the first syllable is never lost
+      setTimeout(() => {
+        if (my !== session || finished) return;
+        readyAt = Date.now();
+        if (o.onReady) o.onReady();
+      }, 160);
+
+      pollTimer = setInterval(() => {
+        if (my !== session || finished || !analyser) return;
+        analyser.getFloatTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+        const rms = Math.sqrt(sum / buf.length);
+        const now = Date.now();
+        if (!readyAt) { floorSamples.push(rms); return; }
+        const sinceReady = now - readyAt;
+        if (sinceReady < 340) {
+          // ready-tone guard window: calibrate the room, never count the tone as speech
+          floorSamples.push(rms);
+          if (o.onLevel) o.onLevel(0);
+          return;
+        }
+        if (floor < 0) {
+          const sorted = floorSamples.slice().sort((a, b) => a - b);
+          const q = sorted.length ? sorted[Math.floor(sorted.length * 0.25)] : 0.004;
+          floor = Math.min(0.05, Math.max(0.0015, q));
+          thr = Math.max(0.012, floor * 3.2);
+        }
+        if (o.onLevel) o.onLevel(Math.max(0, Math.min(1, (rms - floor) / (thr * 5))));
+        if (rms > thr) {
+          speechRun += STEP;
+          silenceRun = 0;
+          if (!started && speechRun >= 150) {
+            started = true;
+            voicedMs += speechRun;
+          } else if (started) {
+            voicedMs += STEP;
+          }
+        } else {
+          speechRun = 0;
+          silenceRun += STEP;
+        }
+        if (started && silenceRun >= tailMs && voicedMs >= 250) { finish("tail"); return; }
+        if (!started && sinceReady >= noStartMs) { finish("nostart"); return; }
+        if (sinceReady >= maxMs) finish("cap");
+      }, STEP);
+    }).catch(err => {
+      if (my !== session) return;
+      release();
+      if (o.onError) o.onError(String((err && err.name) || "error"));
+    });
+  }
+
+  return { supported, capture, release, finishNow, isActive };
+})();
+
+function rvvEstimateSpeechMs(text) {
+  const n = String(text || "").replace(/[^\u3040-\u30ff\u4e00-\u9faf]/g, "").length;
+  return Math.max(900, n * 175);
+}
+
+// Real voiced length of the model clip he just heard (falls back to a kana-count estimate)
+function rvvModelMsFor(url, text) {
+  try {
+    const src = String(wordPlayer.src || "");
+    const resolved = url ? (audioBlobMap.has(url) ? String(audioBlobMap.get(url)) : "") : "";
+    const path = url ? String(url).replace(/^\.\//, "").split("?")[0] : "";
+    const sameClip = !!url && ((resolved && src === resolved) || (path && src.includes(path)));
+    const d = Number(wordPlayer.duration);
+    if (sameClip && isFinite(d) && d > 0.3 && d < 30) return Math.round(d * 1000 * 0.86);
+  } catch (e) {}
+  return rvvEstimateSpeechMs(text);
+}
+
+function rvvSetLevel(lv, replay) {
+  const fill = document.getElementById("rvv-level-fill");
+  if (!fill) return;
+  const v = Math.max(0, Math.min(1, Number(lv) || 0));
+  fill.style.transform = `scaleX(${(replay ? v : (0.04 + v * 0.96)).toFixed(3)})`;
+}
+
+function playRadioVoiceSelfTake(blobUrl, estMs, runTok, onDone) {
+  if (!blobUrl || rvvToken !== runTok) {
+    if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }
+    if (rvvToken === runTok && onDone) onDone();
+    return;
+  }
+  let settled = false;
+  let prog = null;
+  const t0 = Date.now();
+  const total = Math.max(800, Number(estMs) || 2500);
+  const fin = () => {
+    if (settled) return;
+    settled = true;
+    if (prog) { clearInterval(prog); prog = null; }
+    clearTimeout(safety);
+    wordPlayer.onended = null;
+    wordPlayer.onerror = null;
+    setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 400);
+    if (rvvToken === runTok && onDone) onDone();
+  };
+  const safety = setTimeout(fin, Math.min(20000, total + 6000));
+  prog = setInterval(() => {
+    if (rvvToken !== runTok) {
+      clearInterval(prog);
+      prog = null;
+      return;
+    }
+    const d = Number(wordPlayer.duration);
+    const frac = (isFinite(d) && d > 0) ? (wordPlayer.currentTime / d) : ((Date.now() - t0) / total);
+    rvvSetLevel(frac, true);
+  }, 120);
+  try {
+    wordPlayer.onended = fin;
+    wordPlayer.onerror = fin;
+    wordPlayer.src = blobUrl;
+    wordPlayer.playbackRate = 1.0;
+    const pr = wordPlayer.play();
+    if (pr && typeof pr.catch === "function") pr.catch(fin);
+  } catch (e) {
+    fin();
+  }
+}
+
 // ---------- C. POST-PODCAST VOICE WRAP-UP & SPOKEN SENTENCE BUILDER ("随身听 · 语音收尾") ----------
+function rvvTimelineSec(x) {
+  const it = (x && (x.item || x.prompt)) || x || {};
+  if (typeof it.clip_start === "number") return it.clip_start;
+  if (typeof it.sec === "number") return it.sec;
+  return 1e9;
+}
+
 function buildRadioVoiceQueue() {
   const items = getRadioReviewItems();
   const st = ensureRadioReviewState(false);
@@ -25106,11 +25441,12 @@ function buildRadioVoiceQueue() {
     items.filter(x => x && x.kind === "vocab").slice(0, 2).forEach(x => addUnique(x, "vocab"));
     items.filter(x => x && x.kind === "grammar").slice(0, 2).forEach(x => addUnique(x, "grammar"));
   }
-  // Part 2: Spoken Sentence-Building prompts ("听中文口头造短句", N3 & N2!)
-  const prompts = getRadioSpeakingPrompts();
-  prompts.forEach(sp => {
-    if (sp && sp.id) core.push({ id: sp.id, stepType: "speak", prompt: sp });
-  });
+  // v109: replay Part 1 in the SAME order he heard it in the episode (never vocab-first jumbled order)
+  core.sort((a, b) => rvvTimelineSec(a) - rvvTimelineSec(b));
+  // Part 2: Spoken Sentence-Building prompts ("听中文口头造短句", N3 & N2!), also in episode order
+  const prompts = getRadioSpeakingPrompts().filter(sp => sp && sp.id).slice();
+  prompts.sort((a, b) => rvvTimelineSec(a) - rvvTimelineSec(b));
+  prompts.forEach(sp => core.push({ id: sp.id, stepType: "speak", prompt: sp }));
   return core;
 }
 
@@ -25121,6 +25457,7 @@ function stopRadioVoiceCoach(keepMode) {
     rvvTimer = null;
   }
   if (JA_ASR.isActive("rv_voice")) JA_ASR.stop();
+  RV_REC.release();
   try {
     wordPlayer.onended = null;
     wordPlayer.onerror = null;
@@ -25148,6 +25485,7 @@ function openRadioVoiceWrapUp(ev) {
   stopRadioReviewAudio();
   ensureRadioReviewState(false);
   radioReviewOpen = true;
+  if (typeof setRadioImmersiveChrome === "function") setRadioImmersiveChrome(true);
   const pStage = document.getElementById("radio-player-stage");
   const rStage = document.getElementById("radio-review-stage");
   if (pStage) pStage.classList.add("hidden");
@@ -25291,6 +25629,125 @@ function openRadioVoiceShadow(entry, modelUrl, modelJa, runTok) {
   }, 340);
 }
 
+// v109 跟读录音对照: shadowing judged by his OWN recorded voice (complete vs partial), never by a cloud transcript
+function openRadioVoiceRecord(entry, modelUrl, modelJa, runTok, opts) {
+  if (rvvToken !== runTok || !rvvState.running || rvMode !== "voice") return;
+  const o = opts || {};
+  const isGrammarFirst = o.mode === "grammar";
+  if (rvvState.audioOnly || rvvState.recDenied || !RV_REC.supported()) {
+    if (isGrammarFirst) { openRadioVoiceMic(entry, runTok); return; }
+    if (o.mode === "grammar_retry") { rvvTimer = setTimeout(() => advanceRadioVoiceNext(runTok), 600); return; }
+    openRadioVoiceShadow(entry, modelUrl, modelJa, runTok);
+    return;
+  }
+  const expectMs = rvvModelMsFor(modelUrl, modelJa);
+  rvvState.phase = "recording";
+  rvvState.recLive = false;
+  rvvState.revealed = entry.stepType !== "grammar" ? true : rvvState.revealed;
+  rvvState.verdictTone = "";
+  rvvState.heardText = "";
+  rvvState.statusText = "麦克风准备中";
+  renderRadioReviewStage();
+  RV_REC.capture({
+    expectMs,
+    tailMs: entry.stepType === "vocab" ? 850 : 1150,
+    onReady: () => {
+      if (rvvToken !== runTok || !rvvState.running) return;
+      rvvState.recLive = true;
+      rvvState.statusText = "轮到你，跟读一遍";
+      renderRadioReviewStage();
+      playZenVoiceChime("listen");
+    },
+    onLevel: (lv) => {
+      if (rvvToken !== runTok) return;
+      rvvSetLevel(lv, false);
+    },
+    onDone: (r) => {
+      if (rvvToken !== runTok || !rvvState.running) {
+        if (r && r.blobUrl) { try { URL.revokeObjectURL(r.blobUrl); } catch (e) {} }
+        return;
+      }
+      handleRadioVoiceRecording(entry, r, expectMs, modelUrl, modelJa, runTok, o);
+    },
+    onError: (code) => {
+      if (rvvToken !== runTok || !rvvState.running) return;
+      rvvState.recDenied = true;
+      if (code === "NotAllowedError" || code === "SecurityError") rvvState.audioOnly = true;
+      if (isGrammarFirst) openRadioVoiceMic(entry, runTok);
+      else rvvTimer = setTimeout(() => advanceRadioVoiceNext(runTok), 600);
+    }
+  });
+}
+
+function handleRadioVoiceRecording(entry, r, expectMs, modelUrl, modelJa, runTok, opts) {
+  if (rvvToken !== runTok || rvMode !== "voice") return;
+  const o = opts || {};
+  const voiced = Number((r && r.voicedMs) || 0);
+  const heardNothing = !(r && r.started) || voiced < 280;
+  const ratio = voiced / Math.max(700, Number(expectMs) || 2400);
+  const complete = !heardNothing && ratio >= 0.5;
+  const blobUrl = (r && r.blobUrl) || "";
+  const takeMs = Number((r && r.totalMs) || 0);
+
+  if (heardNothing) {
+    rvvState.silentStreak = (rvvState.silentStreak || 0) + 1;
+    if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }
+    if (rvvState.silentStreak >= 2) {
+      if (o.mode === "grammar") commitRadioVoiceStepOutcome(entry, false, "语音收尾:跟读回炉");
+      pauseRadioVoiceRun("连续两次没听到声音，已暂停");
+      playGenericCoachCue("auto_pause", () => rvvToken, ++rvvToken, null);
+      return;
+    }
+  } else {
+    rvvState.silentStreak = 0;
+  }
+  // Only the first take of a grammar card writes the learning outcome (retries & post-coaching shadows never double-count)
+  if (o.mode === "grammar") {
+    commitRadioVoiceStepOutcome(entry, complete, complete ? "语音收尾:跟读完整" : "语音收尾:跟读回炉");
+  }
+  rvvState.phase = "feedback";
+  rvvState.recLive = false;
+  rvvState.revealed = true;
+  rvvState.lastOk = complete;
+  rvvState.verdictTone = complete ? "ok" : "ng";
+  rvvState.statusText = complete ? "读完整了，听听你的" : (heardNothing ? "没听到声音" : "只读了一部分，听听你的");
+  rvvState.heardText = "";
+  rvvState.replaying = !!blobUrl && !heardNothing;
+  renderRadioReviewStage();
+
+  const goNext = () => {
+    if (rvvToken !== runTok) return;
+    rvvState.replaying = false;
+    rvvTimer = setTimeout(() => advanceRadioVoiceNext(runTok), 650);
+  };
+  if (heardNothing) {
+    playZenVoiceChime("coach");
+    goNext();
+    return;
+  }
+  if (complete) {
+    playZenVoiceChime("ok");
+    playRadioVoiceSelfTake(blobUrl, takeMs, runTok, goNext);
+    return;
+  }
+  playZenVoiceChime("coach");
+  const canRetry = o.mode === "grammar" && !!modelUrl;
+  playRadioVoiceSelfTake(blobUrl, takeMs, runTok, () => {
+    if (rvvToken !== runTok) return;
+    rvvState.replaying = false;
+    if (!canRetry) { goNext(); return; }
+    rvvState.phase = "asking";
+    rvvState.verdictTone = "";
+    rvvState.statusText = "再听一遍原句";
+    renderRadioReviewStage();
+    playGenericCoachCue("rv_spk_miss", () => rvvToken, runTok, () => {
+      playGenericVoiceUrl(modelUrl, modelJa, "ja-JP", () => rvvToken, runTok, () => {
+        openRadioVoiceRecord(entry, modelUrl, modelJa, runTok, { mode: "grammar_retry" });
+      }, 1.0);
+    });
+  });
+}
+
 function handleRadioVoiceResponse(entry, alts, isBlank, runTok) {
   if (rvvToken !== runTok || rvMode !== "voice") return;
   if (entry.stepType === "vocab") {
@@ -25320,7 +25777,7 @@ function handleRadioVoiceResponse(entry, alts, isBlank, runTok) {
       const cueKey = isBlank ? "blank" : (res.subkind && VC_COACH_FALLBACK_TEXT[res.subkind] ? res.subkind : "miss");
       playGenericCoachCue(cueKey, () => rvvToken, runTok, () => {
         playGenericVoiceUrl(revUrl || modelUrl, it.mnemonic_card || it.mnemonic || (it.kana || it.title), revUrl ? "zh-CN" : "ja-JP", () => rvvToken, runTok, () => {
-          playGenericCoachCue("shadow_ask", () => rvvToken, runTok, () => openRadioVoiceShadow(entry, modelUrl, it.kana || it.title, runTok));
+          playGenericCoachCue("shadow_ask", () => rvvToken, runTok, () => openRadioVoiceRecord(entry, modelUrl, it.kana || it.title, runTok, { mode: "shadow" }));
         }, 1.0);
       });
     }
@@ -25388,7 +25845,7 @@ function handleRadioVoiceResponse(entry, alts, isBlank, runTok) {
           rvvTimer = setTimeout(() => advanceRadioVoiceNext(runTok), 1000);
           return;
         }
-        playGenericCoachCue("shadow_ask", () => rvvToken, runTok, () => openRadioVoiceShadow(entry, modelUrl, p.model_ja || "", runTok));
+        playGenericCoachCue("shadow_ask", () => rvvToken, runTok, () => openRadioVoiceRecord(entry, modelUrl, p.model_ja || "", runTok, { mode: "shadow" }));
       }, 1.0);
     });
   }
@@ -25409,13 +25866,14 @@ function openRadioVoiceMic(entry, runTok) {
     return;
   }
   rvvState.phase = "listening";
-  rvvState.statusText = entry.stepType === "speak"
+  const liveStatus = entry.stepType === "speak"
     ? "请用日语说一句短话"
     : (entry.stepType === "grammar" ? "请顺口跟读这句日语" : "请用日语回答");
+  // v109: open the mic FIRST, then tone + prompt only once it is truly live (never tone-before-deaf-mic)
+  rvvState.statusText = "麦克风准备中";
   rvvState.heardText = "";
   renderRadioReviewStage();
 
-  playZenVoiceChime("listen");
   rvvTimer = setTimeout(() => {
     if (rvvToken !== runTok || !rvvState.running) return;
     const started = JA_ASR.start("rv_voice", {
@@ -25423,7 +25881,14 @@ function openRadioVoiceMic(entry, runTok) {
       sentenceMode: isSentence,
       skipStopVocab: true,
       silenceMs: entry.stepType === "speak" ? 1450 : (isSentence ? 1200 : 950),
-      maxCapMs: entry.stepType === "speak" ? 10000 : (isSentence ? 8000 : 6500),
+      maxCapMs: entry.stepType === "speak" ? 11500 : (isSentence ? 9500 : 7500),
+      onReady: () => {
+        if (rvvToken !== runTok || !rvvState.running) return;
+        rvvState.statusText = liveStatus;
+        const stEl = document.getElementById("rvv-voice-status");
+        if (stEl) stEl.textContent = liveStatus;
+        playZenVoiceChime("listen");
+      },
       canEarlySettle: (alts) => {
         if (JA_ASR.detectVoiceCommand(alts, entry.item ? entry.item.kana : "")) return true;
         if (entry.stepType === "vocab" && entry.item) {
@@ -25481,7 +25946,7 @@ function openRadioVoiceMic(entry, runTok) {
       rvvState.audioOnly = true;
       openRadioVoiceMic(entry, runTok);
     }
-  }, 340);
+  }, 120);
 }
 
 function runRadioVoiceCurrentStep(runTok) {
@@ -25497,7 +25962,9 @@ function runRadioVoiceCurrentStep(runTok) {
   rvvState.heardText = "";
   rvvState.verdictTone = "";
   rvvState.lastTip = "";
-  rvvState.statusText = entry.stepType === "speak" ? "口头造短句 · 听场景…" : "正在提问…";
+  rvvState.statusText = entry.stepType === "speak" ? "口头造短句 · 听场景" : (entry.stepType === "grammar" ? "先听原句" : "正在提问");
+  rvvState.replaying = false;
+  rvvState.recLive = false;
   renderRadioReviewStage();
 
   const beginAsk = () => {
@@ -25512,7 +25979,8 @@ function runRadioVoiceCurrentStep(runTok) {
       const it = entry.item;
       const exUrl = it.ex_audio || it.demo_audio || "";
       playGenericCoachCue("rv_grammar_ask", () => rvvToken, runTok, () => {
-        playGenericVoiceUrl(exUrl, it.ja_example || it.title, "ja-JP", () => rvvToken, runTok, () => openRadioVoiceMic(entry, runTok), 1.0);
+        // v109: grammar shadowing = record-and-compare (his own voice played back), never cloud-transcript gated
+        playGenericVoiceUrl(exUrl, it.ja_example || it.title, "ja-JP", () => rvvToken, runTok, () => openRadioVoiceRecord(entry, exUrl, it.ja_example || it.title, runTok, { mode: "grammar" }), 1.0);
       });
     } else {
       const p = entry.prompt;
@@ -25570,6 +26038,10 @@ function onRadioVoiceOrbTap(ev) {
     startRadioVoiceRun();
     return;
   }
+  if (RV_REC.isActive()) {
+    RV_REC.finishNow();
+    return;
+  }
   if (JA_ASR.isActive("rv_voice")) {
     JA_ASR.finishNow();
     return;
@@ -25579,23 +26051,32 @@ function onRadioVoiceOrbTap(ev) {
 
 function radioVoiceSkipOrNext(ev) {
   if (ev && ev.stopPropagation) ev.stopPropagation();
+  // While he is reading, the right button means "读完了": settle his take right now
+  if (rvvState.phase === "recording" && RV_REC.isActive()) {
+    RV_REC.finishNow();
+    return;
+  }
   if (JA_ASR.isActive("rv_voice")) JA_ASR.stop();
+  RV_REC.release();
   if (rvvTimer) { clearTimeout(rvvTimer); rvvTimer = null; }
+  try { wordPlayer.onended = null; wordPlayer.onerror = null; wordPlayer.pause(); } catch (e) {}
   const runTok = ++rvvToken;
   rvvState.running = true;
   rvvState.everStarted = true;
   rvvState.silentStreak = 0;
-  if (rvvState.phase === "feedback" || rvvState.phase === "shadow") {
+  rvvState.replaying = false;
+  const entry = rvvState.queue[rvvState.idx];
+  if (rvvState.phase === "feedback" || rvvState.phase === "shadow" || rvvState.phase === "recording" || (entry && entry.stepType === "grammar")) {
     advanceRadioVoiceNext(runTok);
-  } else {
-    const entry = rvvState.queue[rvvState.idx];
-    if (entry) handleRadioVoiceResponse(entry, [], true, runTok);
+  } else if (entry) {
+    handleRadioVoiceResponse(entry, [], true, runTok);
   }
 }
 
 function radioVoiceRepeatCurrent(ev) {
   if (ev && ev.stopPropagation) ev.stopPropagation();
   if (JA_ASR.isActive("rv_voice")) JA_ASR.stop();
+  RV_REC.release();
   if (rvvTimer) { clearTimeout(rvvTimer); rvvTimer = null; }
   const runTok = ++rvvToken;
   rvvState.running = true;
@@ -25612,9 +26093,10 @@ function renderRadioVoiceStage(host) {
     renderRadioReviewStage();
     return;
   }
+  const recMode = st.phase === "recording" || !!st.replaying;
   let orbCls = "vc-voice-orb";
   let orbSvg = voiceSharedOrbSVG("idle");
-  if (st.phase === "listening" || st.phase === "shadow") {
+  if (st.phase === "listening" || st.phase === "shadow" || (st.phase === "recording" && st.recLive)) {
     orbCls += " is-listening";
     orbSvg = voiceSharedOrbSVG("listening");
   } else if (st.phase === "asking") {
@@ -25625,6 +26107,11 @@ function renderRadioVoiceStage(host) {
     orbSvg = voiceSharedOrbSVG(st.verdictTone === "ok" ? "ok" : "feedback");
   }
   const statusCls = "vc-voice-status" + (st.verdictTone === "ok" ? " ok" : (st.verdictTone === "ng" ? " ng" : (st.running ? " live" : "")));
+  // v109: one hairline that breathes with his live voice, then sweeps while his own take plays back
+  const levelHTML = st.replaying
+    ? `<div class="rvv-level is-replay" aria-hidden="true"><span id="rvv-level-fill" style="transform:scaleX(0)"></span></div>`
+    : `<div class="rvv-level${st.recLive ? "" : " is-wait"}" aria-hidden="true"><span id="rvv-level-fill"></span></div>`;
+  const heardHTML = (tone) => `<div class="vc-voice-heard ${tone || ""}" id="rvv-voice-heard">${escapeHtml(st.heardText || "")}</div>`;
 
   let centerHTML = "";
   let rightMeta = "";
@@ -25636,26 +26123,30 @@ function renderRadioVoiceStage(host) {
         <div class="vc-voice-cue-kanji" lang="ja">${escapeHtml(it.title)}</div>
         ${it.kana ? `<div class="vc-voice-cue-zh sub">${escapeHtml(it.kana)}</div>` : ""}
         <div class="voice-rule-line">${escapeHtml(it.mnemonic_card || it.mnemonic || it.zh_card || it.zh || "")}</div>
-        ${st.heardText ? `<div class="vc-voice-heard ${st.verdictTone}" id="rvv-voice-heard">${escapeHtml(st.heardText)}</div>` : ""}
+        ${recMode ? levelHTML : (st.heardText ? heardHTML(st.verdictTone) : "")}
       `;
     } else {
       const hasK = /[\u4e00-\u9faf\u3400-\u4dbf]/.test(it.title || "");
       centerHTML = `
         ${hasK ? `<div class="vc-voice-cue-kanji" lang="ja">${escapeHtml(it.title)}</div>` : ""}
         <div class="vc-voice-cue-zh${hasK ? " sub" : ""}">${escapeHtml(it.zh_card || it.zh || "")}</div>
-        <div class="vc-voice-heard" id="rvv-voice-heard">${escapeHtml(st.heardText || "")}</div>
+        ${heardHTML("")}
         ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>もういちど</b>重问</span><span class="voice-kw-chip"><b>わからない</b>听讲</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>` : ""}
       `;
     }
   } else if (entry.stepType === "grammar") {
     const it = entry.item;
     rightMeta = it.is_pin ? "随手记" : "节目句型";
+    const gloss = it.zh_card || it.zh || "";
+    // Legacy recognizer fallback only (mic recorder unavailable): show the spoken commands as clear say-to-do pairs
+    const legacyHints = !st.audioOnly && !st.revealed && st.phase === "listening"
+      ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>わからない</b>跳过</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>`
+      : "";
     centerHTML = `
-      <span class="voice-conj-tag">${escapeHtml(it.title)}</span>
+      <div class="voice-tag-line"><span class="voice-conj-tag">${escapeHtml(it.title)}</span>${gloss ? `<span class="voice-tag-gloss">${escapeHtml(gloss)}</span>` : ""}</div>
       <div class="voice-model-ja" lang="ja">${escapeHtml(it.ja_example || it.title)}</div>
-      <div class="voice-model-zh">${escapeHtml(it.zh_card || it.zh || "")}</div>
-      <div class="vc-voice-heard ${st.verdictTone}" id="rvv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-      ${!st.audioOnly && !st.revealed ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>顺口跟读日语</b></span><span class="voice-kw-chip"><b>わからない</b>跳过</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>` : ""}
+      ${recMode ? levelHTML : heardHTML(st.verdictTone)}
+      ${legacyHints}
     `;
   } else {
     const p = entry.prompt;
@@ -25666,21 +26157,24 @@ function renderRadioVoiceStage(host) {
         <div class="voice-model-ja" lang="ja">${escapeHtml(p.model_ja || "")}</div>
         <div class="voice-model-zh">${escapeHtml(p.model_zh || p.prompt_short || "")}</div>
         ${p.coaching_tip ? `<div class="voice-rule-line">${escapeHtml(p.coaching_tip)}</div>` : ""}
-        ${st.heardText ? `<div class="vc-voice-heard ${st.verdictTone}" id="rvv-voice-heard">${escapeHtml(st.heardText)}</div>` : ""}
+        ${recMode ? levelHTML : (st.heardText ? heardHTML(st.verdictTone) : "")}
       `;
     } else {
       centerHTML = `
         <span class="voice-conj-tag">用「${escapeHtml(p.title || "")}」造句</span>
         <div class="vc-voice-cue-zh">${escapeHtml(p.prompt_short || p.prompt_zh || "")}</div>
-        <div class="vc-voice-heard" id="rvv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>直接说一句日语</b></span><span class="voice-kw-chip"><b>わからない</b>听示范</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>` : ""}
+        ${heardHTML("")}
+        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>わからない</b>听示范</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>` : ""}
       `;
     }
   }
 
   let dockHTML = "";
   if (st.running) {
-    const rightLbl = (st.phase === "feedback" || st.phase === "shadow") ? "下一个" : "听示范";
+    let rightLbl = "听示范";
+    if (st.phase === "recording") rightLbl = "读完了";
+    else if (st.phase === "feedback" || st.phase === "shadow") rightLbl = "下一个";
+    else if (entry.stepType === "grammar") rightLbl = "跳过";
     dockHTML = `
       <button type="button" class="vc-btn mid" id="rvv-pause-btn" onclick="pauseRadioVoiceRun('已暂停', event)">暂停</button>
       <button type="button" class="vc-btn voice-exhale" id="rvv-skip-btn" onclick="radioVoiceSkipOrNext(event)">${rightLbl}</button>
@@ -34173,11 +34667,53 @@ if (!drModal47.includes('每日学习研判') || !drModal47.includes('进度研�
   throw new Error('Self-test 47 failed: openDailyResearchSheet rendered invalid content');
 }
 sb.closeModal();
+
+// Self-test 48 (v109): 随身听 · 语音收尾 record-and-compare shadowing, episode-order queue & honest gloss placement
+const r48 = vm.runInNewContext(`(() => {
+  openRadioVoiceWrapUp();
+  const q = rvvState.queue;
+  const secs = q.filter(x => x.stepType !== 'speak').map(x => rvvTimelineSec(x));
+  const spk = q.filter(x => x.stepType === 'speak').map(x => rvvTimelineSec(x));
+  const gi = q.findIndex(x => x.stepType === 'grammar');
+  const out = { secs, spk, gi, hasRec: typeof RV_REC === 'object' && typeof RV_REC.capture === 'function' && typeof RV_REC.finishNow === 'function' };
+  if (gi >= 0) {
+    const host = { innerHTML: '' };
+    rvvState.idx = gi; rvvState.running = true; rvvState.phase = 'recording'; rvvState.recLive = true; rvvState.replaying = false;
+    renderRadioVoiceStage(host); out.rec = host.innerHTML;
+    rvvState.phase = 'feedback'; rvvState.verdictTone = 'ok'; rvvState.replaying = true;
+    renderRadioVoiceStage(host); out.rep = host.innerHTML;
+    rvvState.phase = 'asking'; rvvState.verdictTone = ''; rvvState.replaying = false; rvvState.recLive = false;
+    renderRadioVoiceStage(host); out.ask = host.innerHTML;
+  }
+  stopRadioVoiceCoach(false);
+  rvvState.running = false; rvvState.phase = 'idle';
+  return out;
+})()`, sb);
+if (!r48.hasRec) {
+  throw new Error('Self-test 48 failed: RV_REC record-and-compare engine missing');
+}
+for (let i = 1; i < r48.secs.length; i++) {
+  if (r48.secs[i] < r48.secs[i - 1]) throw new Error('Self-test 48 failed: voice wrap-up Part 1 not in episode order: ' + JSON.stringify(r48.secs));
+}
+for (let i = 1; i < r48.spk.length; i++) {
+  if (r48.spk[i] < r48.spk[i - 1]) throw new Error('Self-test 48 failed: speaking prompts not in episode order: ' + JSON.stringify(r48.spk));
+}
+if (r48.gi >= 0) {
+  if (!r48.rec.includes('rvv-level-fill') || !r48.rec.includes('读完了') || r48.rec.includes('顺口跟读日语')) {
+    throw new Error('Self-test 48 failed: recording state must show live level line + 读完了 and no orphan 顺口跟读日语 chip');
+  }
+  if (!r48.rep.includes('rvv-level is-replay') || !r48.rep.includes('下一个')) {
+    throw new Error('Self-test 48 failed: replay state must sweep the level line and offer 下一个');
+  }
+  if (!r48.ask.includes('voice-tag-gloss') || r48.ask.includes('class="voice-model-zh"')) {
+    throw new Error('Self-test 48 failed: grammar meaning must sit beside the tag, never under the sentence as a fake translation');
+  }
+}
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v107"
+SW_CACHE_NAME = "n3-studio-tutor-v109"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()
