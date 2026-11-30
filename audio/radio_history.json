@@ -146,7 +146,15 @@
       "uchi27_s3a_taiko_sf_part1",
       "uchi27_s3b_asawa_noguchi_part2",
       "uchi27_s4_world_acoustics_timber"
+    ],
+    "2026-11-30": [
+      "uchi28_s1_news_fallback",
+      "uchi28_s2a_snyder_northbeach_part1",
+      "uchi28_s2b_hanshan_yosemite_part2",
+      "uchi28_s3a_watts_tassajara_part1",
+      "uchi28_s3b_bluebottle_kissaten_part2",
+      "uchi28_s4_world_forest_bathing"
     ]
   },
-  "last_date": "2026-11-29"
+  "last_date": "2026-11-30"
 }

@@ -1,33 +1,33 @@
 {
   "schema": "n3-daily-study-research/1",
-  "plan_date": "2026-11-29",
-  "generated_at_pt": "2026-11-30 02:02 PT",
+  "plan_date": "2026-11-30",
+  "generated_at_pt": "2026-11-30 04:11 PT",
   "phase": "n3_sprint",
   "track_label": "N3",
   "exam_date": "2026-12-06",
-  "days_to_exam": 7,
+  "days_to_exam": 6,
   "health_verdict": "GREEN",
   "synthesized_by": "deterministic-analyst",
-  "headline": "距 N3 剩 7 天，昨日稳住 71% 正确率，今日扩大新点覆盖",
+  "headline": "距 N3 剩 6 天，昨日稳住 54% 正确率，今日扩大新点覆盖",
   "findings": [
-    "近 7 天做题最高频卡点在「敬语与授受方向」（如 ご存じだ、伺う、くださる），今天优先安排异句辨析巩固。",
-    "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 貯める、仲直り、囲む），昨日共记下 28 次犹豫，正逼近反应自动化。",
-    "每日自检已自动追回 1 项被误压的真实连胜进度，确保每一道做对的题都如实算数。"
+    "近 7 天做题最高频卡点在「限定与否定呼应」（如 〜ばかりか、〜きる／〜きれない、〜だけでなく），今天优先安排异句辨析巩固。",
+    "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 慰める、前もって、自慢），昨日共记下 18 次犹豫，正逼近反应自动化。",
+    "全科共有 47 项停在 2/3 临门一脚（おっしゃる、〜ば〜のに、〜わけにはいかない 等已到期），今天干脆答对一次即可永久变真绿。"
   ],
   "today_focus": "今日 60 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换久未见的新考点与 2/3 到期收割题；24 张记词同步压低隔日重复并补充全新高频词。",
-  "radio_note": "明日顺口带出「敬语与授受方向」核心辨析（ご存じだ、伺う）",
+  "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜ばかりか、〜きる／〜きれない）",
   "yesterday": {
-    "date": "2026-11-28",
-    "quiz_total": 85,
-    "quiz_ok": 60,
-    "quiz_acc": 71,
-    "vocab_total": 30,
-    "vocab_ok": 23,
-    "hes_count": 28,
+    "date": "2026-11-29",
+    "quiz_total": 100,
+    "quiz_ok": 54,
+    "quiz_acc": 54,
+    "vocab_total": 40,
+    "vocab_ok": 24,
+    "hes_count": 18,
     "lookup_count": 0,
-    "spk_count": 0,
-    "rv_count": 9,
-    "graduated": 10
+    "spk_count": 19,
+    "rv_count": 2,
+    "graduated": 8
   },
   "pillars": {
     "grammar": {
@@ -38,7 +38,7 @@
       "wip2": 21,
       "todo": 29,
       "gray": 0,
-      "graduated_yesterday": 4
+      "graduated_yesterday": 3
     },
     "henkei": {
       "label": "活用",
@@ -68,33 +68,23 @@
       "wip2": 6,
       "todo": 25,
       "gray": 0,
-      "graduated_yesterday": 6
+      "graduated_yesterday": 5
     }
   },
   "bottlenecks": [
     {
       "family": "汉字读音与长短促音",
-      "signal_score": 164,
+      "signal_score": 209,
       "examples": [
-        "貯める",
-        "仲直り",
-        "囲む",
-        "前もって"
-      ]
-    },
-    {
-      "family": "敬语与授受方向",
-      "signal_score": 62,
-      "examples": [
-        "ご存じだ",
-        "伺う",
-        "くださる",
-        "お休みになる"
+        "慰める",
+        "前もって",
+        "自慢",
+        "象徴"
       ]
     },
     {
       "family": "限定与否定呼应",
-      "signal_score": 55,
+      "signal_score": 74,
       "examples": [
         "〜ばかりか",
         "〜きる／〜きれない",
@@ -103,13 +93,23 @@
       ]
     },
     {
-      "family": "时间与瞬间",
-      "signal_score": 49,
+      "family": "纯假名与拟态副词",
+      "signal_score": 71,
       "examples": [
-        "〜しだい",
-        "〜たとたん",
-        "〜あいだ（に）",
-        "ところだった"
+        "わけ",
+        "ぎっしり",
+        "はっきり",
+        "うろうろ"
+      ]
+    },
+    {
+      "family": "敬语与授受方向",
+      "signal_score": 60,
+      "examples": [
+        "ご存じだ",
+        "伺う",
+        "くださる",
+        "いらっしゃる"
       ]
     }
   ],
@@ -125,77 +125,65 @@
       "key": "〜ば〜のに",
       "name": "〜ば〜のに",
       "section": "grammar_points",
-      "days_since": 15,
+      "days_since": 16,
       "hesitant": true
     },
     {
       "key": "〜わけにはいかない",
       "name": "〜わけにはいかない",
       "section": "grammar_points",
-      "days_since": 15,
+      "days_since": 16,
       "hesitant": true
     },
     {
       "key": "T-021",
       "name": "上がる ↔ 上げる",
       "section": "henkei_points",
-      "days_since": 4,
+      "days_since": 5,
       "hesitant": true
     },
     {
       "key": "V-033",
       "name": "一段动词 受身形（词干＋られる）",
       "section": "henkei_points",
-      "days_since": 4,
+      "days_since": 5,
       "hesitant": true
     },
     {
       "key": "V-085",
       "name": "一段／五段「る」结尾判别（見る一段 vs 帰る五段）",
       "section": "henkei_points",
-      "days_since": 4,
+      "days_since": 5,
       "hesitant": true
     }
   ],
-  "auto_repairs": [
-    {
-      "section": "listening_points",
-      "key": "N3L-145",
-      "old_status": "gray",
-      "old_streak": 0,
-      "new_status": "yellow",
-      "new_streak": 1,
-      "clean_days": [
-        "20261129"
-      ]
-    }
-  ],
+  "auto_repairs": [],
   "steering_directives": {
-    "plan_date": "2026-11-29",
+    "plan_date": "2026-11-30",
     "priority_families": [
       "汉字读音与长短促音",
-      "敬语与授受方向",
-      "限定与否定呼应"
+      "限定与否定呼应",
+      "纯假名与拟态副词"
     ],
     "boost_points": [
+      "〜たとたん",
+      "〜ばかりか",
+      "〜にちがいない",
+      "〜させてもらう",
+      "〜あいだ（に）",
       "T-034",
+      "K-008",
       "K-014",
       "K-006",
-      "N3L-021",
-      "N3L-005",
-      "〜とともに",
-      "N3L-039",
-      "N3L-066",
-      "N3L-284",
-      "〜しだい"
+      "A-042"
     ],
     "vocab_spotlight": [
-      "貯める",
-      "仲直り",
-      "囲む",
+      "わけ",
+      "慰める",
       "めったに",
       "前もって",
-      "暖簾"
+      "ぎっしり",
+      "象徴"
     ],
     "top_confusions": [
       {
@@ -223,23 +211,10 @@
         "count": 5
       }
     ],
-    "radio_note": "明日顺口带出「敬语与授受方向」核心辨析（ご存じだ、伺う）",
-    "updated_at_pt": "2026-11-30T02:02-0800"
+    "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜ばかりか、〜きる／〜きれない）",
+    "updated_at_pt": "2026-11-30T04:11-0800"
   },
   "daily_ledger": [
-    {
-      "date": "2026-11-22",
-      "quiz_total": 101,
-      "quiz_ok": 71,
-      "quiz_acc": 70,
-      "vocab_total": 43,
-      "vocab_ok": 24,
-      "hes_count": 1,
-      "lookup_count": 1,
-      "spk_count": 0,
-      "rv_count": 0,
-      "graduated": 19
-    },
     {
       "date": "2026-11-23",
       "quiz_total": 81,
@@ -317,11 +292,24 @@
       "spk_count": 0,
       "rv_count": 9,
       "graduated": 10
+    },
+    {
+      "date": "2026-11-29",
+      "quiz_total": 100,
+      "quiz_ok": 54,
+      "quiz_acc": 54,
+      "vocab_total": 40,
+      "vocab_ok": 24,
+      "hes_count": 18,
+      "lookup_count": 0,
+      "spk_count": 19,
+      "rv_count": 2,
+      "graduated": 8
     }
   ],
   "today_deck_audit": {
     "verified": true,
-    "plan_date": "2026-11-29",
+    "plan_date": "2026-11-30",
     "total_points": 60,
     "subject_counts": {
       "语法": 34,
@@ -329,11 +317,11 @@
       "词汇": 4,
       "听力": 12
     },
-    "overlap_vs_yesterday": 12,
-    "fresh_total_pct": 80,
+    "overlap_vs_yesterday": 14,
+    "fresh_total_pct": 77,
     "grammar_count": 34,
-    "grammar_fresh_count": 32,
-    "grammar_fresh_pct": 94,
+    "grammar_fresh_count": 29,
+    "grammar_fresh_pct": 85,
     "bounced_clean_count": 0,
     "bounced_clean": [],
     "health_verdict": "GREEN",

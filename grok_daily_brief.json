@@ -1,8 +1,8 @@
 {
   "schema": "n3-grok-cloud-brief/1",
-  "study_date": "2026-11-29",
-  "updated_at": "2026-11-30 02:02 PT",
-  "days_left": 7,
+  "study_date": "2026-11-30",
+  "updated_at": "2026-11-30 04:05 PT",
+  "days_left": 6,
   "grok_cloud_ingest_url": "https://ntfy.sh/n3grok_9c71e4b2a85f13d06e24ab891f03",
   "grammar": {
     "red": [
@@ -343,6 +343,7 @@
       "N3L-066 「今日にでも。」",
       "N3L-085 「〜ことにした」",
       "N3L-094 〜っけ",
+      "N3L-145 〜たところ",
       "N3L-167 〜おかげで",
       "N3L-168 〜てもいいかな",
       "N3L-191 ご覧ください",
