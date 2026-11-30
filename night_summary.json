@@ -1,38 +1,50 @@
 {
-  "closed_study_day": "2026-11-28",
-  "summarized_at_pt": "2026-11-29T04:05:32-08:00",
-  "day_events_count": 152,
+  "closed_study_day": "2026-11-29",
+  "summarized_at_pt": "2026-11-30T02:02:03-08:00",
+  "day_events_count": 179,
   "missed_or_unsure_points": [
-    "〜とともに",
-    "〜うちに",
-    "〜ずに",
-    "N3L-387",
-    "〜ごとに",
-    "〜たとえ〜ても",
-    "〜ということだ",
-    "K-022",
-    "少しも〜ない",
-    "K-023",
-    "N3L-169",
-    "N3L-188",
-    "〜たところ",
-    "〜ような気がする",
-    "〜いちいち",
-    "K-017",
-    "〜と同時に",
-    "N3L-172",
-    "ぴったり",
-    "〜くらい／ぐらい",
-    "〜ために（原因）"
-  ],
-  "missed_vocab_words": [
-    "ぎっしり",
+    "囲む",
+    "備える",
     "記憶",
     "発見",
-    "うろうろ",
-    "自慢",
+    "ぎっしり",
+    "N3L-172",
+    "N3L-188",
+    "N3L-169",
+    "〜にしても",
+    "〜かけだ",
+    "〜いくら〜ても",
+    "〜てばかりいる",
+    "〜ていく／〜てくる",
+    "〜からこそ",
+    "T-032",
+    "V-086",
+    "K-009",
+    "N3L-212",
+    "K-016",
+    "N3L-119",
+    "N3L-391",
+    "〜みたいだ",
+    "N3L-281",
+    "N3L-282",
+    "〜あまり（に）",
+    "N3L-190",
+    "T-001",
+    "〜めったに〜ない",
+    "K-012",
+    "〜どころか"
+  ],
+  "missed_vocab_words": [
     "囲む",
-    "納得"
+    "備える",
+    "記憶",
+    "発見",
+    "ぎっしり",
+    "いらいら",
+    "うなずく",
+    "ぐっと",
+    "さっと",
+    "ざっと"
   ],
   "top_confusion_pairs": [
     {
@@ -40,6 +52,12 @@
       "wrong_choice": "存じており",
       "count": 6,
       "last_date": "20261127"
+    },
+    {
+      "point": "T-001",
+      "wrong_choice": "開けて",
+      "count": 5,
+      "last_date": "20261129"
     },
     {
       "point": "〜たとえ〜ても",
@@ -78,10 +96,10 @@
       "last_date": "20261124"
     },
     {
-      "point": "T-001",
-      "wrong_choice": "開けて",
-      "count": 4,
-      "last_date": "20261124"
+      "point": "〜てばかりいる",
+      "wrong_choice": "たばかりで",
+      "count": 3,
+      "last_date": "20261129"
     },
     {
       "point": "少しも〜ない",
@@ -144,16 +162,10 @@
       "last_date": "20261117"
     },
     {
-      "point": "K-017",
-      "wrong_choice": "ご存じありません",
+      "point": "〜からこそ",
+      "wrong_choice": "ばかりに",
       "count": 2,
-      "last_date": "20261128"
-    },
-    {
-      "point": "〜ごとに",
-      "wrong_choice": "までに",
-      "count": 2,
-      "last_date": "20261128"
+      "last_date": "20261129"
     }
   ],
   "leech_words": [
@@ -167,9 +179,9 @@
     {
       "word": "こっそり",
       "wrong": 17,
-      "seen": 35,
-      "err_pct": 49,
-      "status": "yellow"
+      "seen": 36,
+      "err_pct": 47,
+      "status": "green"
     },
     {
       "word": "ぼんやり",
@@ -181,9 +193,9 @@
     {
       "word": "ぼろぼろ",
       "wrong": 12,
-      "seen": 28,
-      "err_pct": 43,
-      "status": "yellow"
+      "seen": 29,
+      "err_pct": 41,
+      "status": "green"
     },
     {
       "word": "象徴",
@@ -207,28 +219,49 @@
       "status": "yellow"
     },
     {
+      "word": "囲む",
+      "wrong": 11,
+      "seen": 26,
+      "err_pct": 42,
+      "status": "red"
+    },
+    {
+      "word": "ぎっしり",
+      "wrong": 10,
+      "seen": 18,
+      "err_pct": 56,
+      "status": "red"
+    },
+    {
       "word": "そっくり",
       "wrong": 10,
       "seen": 24,
       "err_pct": 42,
       "status": "green"
-    },
-    {
-      "word": "ついてない",
-      "wrong": 10,
-      "seen": 24,
-      "err_pct": 42,
-      "status": "green"
-    },
-    {
-      "word": "はっきり",
-      "wrong": 10,
-      "seen": 26,
-      "err_pct": 38,
-      "status": "yellow"
     }
   ],
   "leech_points": [
+    {
+      "id": "N3L-169",
+      "point": "〜ていただけないでしょうか",
+      "lapses": 5,
+      "d": 10.0,
+      "status": "red"
+    },
+    {
+      "id": "N3L-190",
+      "point": "お渡しできます",
+      "lapses": 5,
+      "d": 10.0,
+      "status": "red"
+    },
+    {
+      "id": "N3L-281",
+      "point": "相談への返答",
+      "lapses": 5,
+      "d": 10.0,
+      "status": "red"
+    },
     {
       "id": "G-054",
       "point": "〜たとえ〜ても",
@@ -357,5 +390,5 @@
     }
   ],
   "recent_radio_feedback": [],
-  "ever_seen_cards_count": 538
+  "ever_seen_cards_count": 571
 }
