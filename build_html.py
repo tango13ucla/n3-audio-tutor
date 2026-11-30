@@ -16507,29 +16507,46 @@ const JA_ASR = (() => {
     const maxN = Math.min(3, list.length || 3);
 
     const stripZhFillers = s => s
-      .replace(/^(?:嗯|呃|额|啊|哦|えっと|えーと|あの|那个|就是|应该是|可能是|我选|我想选|答えは|こたえは)+/, "")
-      .replace(/(?:です|だ|かな|ね|よ|ですね|だと思います|吧|啊|呀|呢|哦|啦|号|项|个|选项)+$/, "");
+      .replace(/^(?:嗯|呃|额|啊|哦|えっと|えーと|あの|那个|这个|就是|好像是|应该是|可能是|我选|我想选|答案是|答えは|こたえは)+/, "")
+      .replace(/(?:です|だ|かな|ね|よ|ですね|だと思います|吧|啊|呀|呢|哦|啦|咯|号|项|个|选项)+$/, "");
 
-    for (let i = 0; i < alts.length; i++) {
-      const raw = alts[i];
-      const norm = raw.replace(/[\s。、？！.,!?「」『』：:]+/g, "").toLowerCase();
-      if (!norm) continue;
+    const prepped = alts.map(raw => {
+      const norm = raw
+        .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+        .replace(/[\s。、？！.,!?「」『』：:\-_]+/g, "")
+        .toLowerCase();
       const h = toHira(norm);
       const k = resolveKana(norm);
-      const st = stripZhFillers(norm);
-      const sh = stripZhFillers(h);
+      return { raw, norm, h, k, st: stripZhFillers(norm), sh: stripZhFillers(h) };
+    }).filter(x => x.norm);
 
-      // 1. Explicit Chinese + Japanese prefixed/ordinal patterns (zero \b bug!)
-      if (/(?:选项|选个|选的?是?|选|第|答案是?|应该是?|要)(?:1|１|一|壹|a|诶|衣|医|依)|(?:1|１|一|a)(?:号|项|个|选项|番|ばん|番目|ばんめ|つ)|(?:いちばん|一番|ひとつ|一つ|さいしょ|最初|一鸡班|一起帮)/.test(norm) || /(?:いちばん|ひとつ|さいしょ|いちばんめ)/.test(h) || /(?:いちばん|ひとつ|さいしょ)/.test(k)) {
+    // Pass 1A: High-confidence explicit ordinal / 01-03 / L-M-R across ALL N-best alts
+    for (let i = 0; i < prepped.length; i++) {
+      const { raw, norm, h, k, st } = prepped[i];
+      if (
+        /(?:选项|选个|选了|选的?是?|选|第|零|0|答案是?|好像是?|应该是?|要)(?:0?1|一|壹|a|诶|衣|医|依)|(?:0?1|一|a)(?:号|项|个|选项|番|ばん|番目|ばんめ|つ)|(?:いちばん|一番|ひとつ|一つ|さいしょ|最初|一鸡班|一起帮)/.test(norm) ||
+        /(?:いちばん|ひとつ|さいしょ|いちばんめ)/.test(h) ||
+        /(?:いちばん|ひとつ|さいしょ)/.test(k) ||
+        /^01$/.test(st)
+      ) {
         if (maxN >= 1) return { idx: 0, heard: raw };
       }
-      if (/(?:选项|选个|选的?是?|选|第|答案是?|应该是?|要)(?:2|２|二|两|俩|贰|b|逼|儿|而|耳|尔)|(?:2|２|二|两|b)(?:号|项|个|选项|番|ばん|番目|ばんめ|つ)|(?:にばん|二番|ふたつ|二つ|まんなか|真ん中|尼班|你班)/.test(norm) || /(?:にばん|ふたつ|まんなか|にばんめ)/.test(h) || /(?:にばん|ふたつ|まんなか)/.test(k)) {
+      if (
+        /(?:选项|选个|选了|选的?是?|选|第|零|0|答案是?|好像是?|应该是?|要)(?:0?2|二|两|俩|贰|b|逼|儿|而|耳|尔)|(?:选项|选)(?:啊|额|饿|恶|鹅|阿)$|(?:0?2|二|两|b)(?:号|项|个|选项|番|ばん|番目|ばんめ|つ)|(?:にばん|二番|ふたつ|二つ|まんなか|真ん中|尼班|你班)/.test(norm) ||
+        /(?:にばん|ふたつ|まんなか|にばんめ)/.test(h) ||
+        /(?:にばん|ふたつ|まんなか)/.test(k) ||
+        /^02$/.test(st)
+      ) {
         if (maxN >= 2) return { idx: 1, heard: raw };
       }
-      if (/(?:选项|选个|选的?是?|选|第|答案是?|应该是?|要)(?:3|３|三|叁|c|西|山|散|伞)|(?:3|３|三|c)(?:号|项|个|选项|番|ばん|番目|ばんめ|つ)|(?:さんばん|三番|みっつ|三つ|さいご|最後|三班)/.test(norm) || /(?:さんばん|みっつ|さいご|さんばんめ)/.test(h) || /(?:さんばん|みっつ|さいご)/.test(k)) {
+      if (
+        /(?:选项|选个|选了|选的?是?|选|第|零|0|答案是?|好像是?|应该是?|要)(?:0?3|三|叁|c|西|山|散|伞|删|善|商|上|算|酸|参)|(?:0?3|三|c)(?:号|项|个|选项|番|ばん|番目|ばんめ|つ)|(?:さんばん|三番|みっつ|三つ|さいご|最後|三班)/.test(norm) ||
+        /(?:さんばん|みっつ|さいご|さんばんめ)/.test(h) ||
+        /(?:さんばん|みっつ|さいご)/.test(k) ||
+        /^03$/.test(st)
+      ) {
         if (maxN >= 3) return { idx: 2, heard: raw };
       }
-      // Left / Middle / Right natural spoken cues matching horizontal harikomi plate layout!
       if (maxN === 2) {
         if (/^(?:左|左边|左侧|左面|ひだり|左のほう)$/.test(st) || /左边|左侧|ひだり/.test(norm)) return { idx: 0, heard: raw };
         if (/^(?:右|右边|右侧|右面|みぎ|右のほう)$/.test(st) || /右边|右侧|みぎ/.test(norm)) return { idx: 1, heard: raw };
@@ -16538,19 +16555,36 @@ const JA_ASR = (() => {
         if (/^(?:中|中间|当中|まんなか)$/.test(st) || /中间|まんなか/.test(norm)) return { idx: 1, heard: raw };
         if (/^(?:右|右边|右侧|右面|みぎ)$/.test(st) || /右边|右侧|みぎ/.test(norm)) return { idx: 2, heard: raw };
       }
+    }
 
-      // 2. Standalone / short spoken number or ASR homophone (both ZH & JP!)
-      if (["1", "１", "一", "壹", "衣", "医", "移", "依", "a", "诶", "one", "first", "いち", "いっち", "位置", "市", "いー", "イー"].includes(st) || ["いち", "いっち", "いちばん"].includes(sh) || ["いち", "いちばん"].includes(k)) {
+    // Pass 1B: Anchored short clipped-prefix & Mandarin/Sichuanese phonetic ordinal across ALL N-best alts
+    for (let i = 0; i < prepped.length; i++) {
+      const { raw, st } = prepped[i];
+      if (/^(?:(?:选项|选|项|像|想|向|相|象|现象|想象|先|全|玄|宣)(?:0?1|一|壹|a|诶|衣|医|依|以|已|意|艺|亿|伊|仪|宜|疑)|悬疑|轩逸|玄衣|血衣|学医)$/.test(st)) {
         if (maxN >= 1) return { idx: 0, heard: raw };
       }
-      if (["2", "２", "二", "两", "俩", "贰", "儿", "而", "耳", "尔", "b", "逼", "two", "second", "に", "ニ", "荷", "煮", "似", "あー", "アー"].includes(st) || ["に", "にばん"].includes(sh) || ["に", "にばん"].includes(k)) {
+      if (/^(?:(?:选项|选|项|像|想|向|相|象|现象|想象|先|全|玄|宣)(?:0?2|二|两|俩|贰|b|逼|儿|而|耳|尔)|雪儿)$/.test(st)) {
         if (maxN >= 2) return { idx: 1, heard: raw };
       }
-      if (["3", "３", "三", "叁", "山", "散", "伞", "删", "c", "西", "three", "third", "さん", "サン", "参", "酸", "産"].includes(st) || ["さん", "さんばん"].includes(sh) || ["さん", "さんばん"].includes(k)) {
+      if (/^(?:(?:选项|选|项|像|想|向|相|象|现象|想象|先|全|玄|宣)(?:0?3|三|叁|c|西|山|散|伞|删|善|商|上|算|酸|参|森|生)|香山|向善|像山|想上|雪山)$/.test(st)) {
         if (maxN >= 3) return { idx: 2, heard: raw };
       }
     }
-    // 3. Fallback: if he repeated a distinctive Japanese option phrase directly
+
+    // Pass 2: Standalone short spoken number or ASR homophone (both ZH & JP) across ALL N-best alts
+    for (let i = 0; i < prepped.length; i++) {
+      const { raw, k, st, sh } = prepped[i];
+      if (["1", "一", "壹", "衣", "医", "移", "依", "以", "已", "意", "艺", "亿", "a", "诶", "one", "first", "いち", "いっち", "位置", "市", "いー", "イー"].includes(st) || ["いち", "いっち", "いちばん"].includes(sh) || ["いち", "いちばん"].includes(k)) {
+        if (maxN >= 1) return { idx: 0, heard: raw };
+      }
+      if (["2", "二", "两", "俩", "贰", "儿", "而", "耳", "尔", "b", "逼", "two", "second", "に", "ニ", "荷", "煮", "似", "あー", "アー"].includes(st) || ["に", "にばん"].includes(sh) || ["に", "にばん"].includes(k)) {
+        if (maxN >= 2) return { idx: 1, heard: raw };
+      }
+      if (["3", "三", "叁", "山", "散", "伞", "删", "善", "商", "上", "算", "酸", "参", "森", "c", "西", "three", "third", "tree", "さん", "サン", "酸", "産"].includes(st) || ["さん", "さんばん"].includes(sh) || ["さん", "さんばん"].includes(k)) {
+        if (maxN >= 3) return { idx: 2, heard: raw };
+      }
+    }
+    // Pass 3: Fallback if he repeated a distinctive Japanese option phrase directly
     if (list.length >= 2) {
       let bestIdx = -1;
       let bestScore = 0;
@@ -16868,15 +16902,17 @@ const JA_ASR = (() => {
     const isSentenceMode = !!(handlers && handlers.sentenceMode);
     const silenceMs = (handlers && handlers.silenceMs) || (isSentenceMode ? 2100 : 1200);
     const maxCapMs = (handlers && handlers.maxCapMs) || (isSentenceMode ? 12500 : 7500);
-    const earlySettleMs = (handlers && handlers.earlySettleMs) || 320;
+    const earlySettleMs = (handlers && handlers.earlySettleMs) || 260;
     const reqLang = String((handlers && handlers.lang) || "ja-JP");
+    const isAndroid = (typeof navigator !== "undefined") && /Android/i.test(navigator.userAgent || "");
     try {
       rec = new SR();
       rec.lang = reqLang;
       rec.interimResults = true;
-      rec.maxAlternatives = 5;
-      // Continuous capture prevents Android Chrome from chopping you off when pausing 0.6s mid-sentence!
-      rec.continuous = true;
+      rec.maxAlternatives = 10;
+      // v110: Android Chrome single-utterance mode captures short 1-3 syllable choices/words much more reliably with full maxAlternatives;
+      // long sentences & desktop keep continuous=true so mid-sentence pauses never chop speech.
+      rec.continuous = isSentenceMode || !isAndroid;
     } catch (e) {
       if (handlers && handlers.onError) handlers.onError("语音识别初始化失败，请稍后重试。", "init");
       return false;
@@ -16887,9 +16923,13 @@ const JA_ASR = (() => {
     activeTag = String(tag || "");
     let committed = false;
     let latestAlts = [];
+    let carriedPrefix = "";
     const startedAt = Date.now();
-    let restartedOnce = false;
+    let rearmCount = 0;
+    const maxRearms = (!isSentenceMode && isAndroid) ? 3 : 1;
+    const rearmWindowMs = (!isSentenceMode && isAndroid) ? Math.max(2400, maxCapMs - 1400) : 2200;
     let rearmTimer = null;
+    const SHORT_ZH_PREFIX_RE = /^(?:嗯|呃|额|啊|哦|那个|这个|就是|我选|答案|答案是|选项|选|选个|选的|选了|第|零|0)+$/;
 
     function clearRearm() {
       if (rearmTimer) {
@@ -16899,7 +16939,7 @@ const JA_ASR = (() => {
     }
 
     function trySilentRearm() {
-      restartedOnce = true;
+      rearmCount += 1;
       clearRearm();
       rearmTimer = setTimeout(() => {
         if (!active || committed || rec !== myRec) return;
@@ -16914,7 +16954,7 @@ const JA_ASR = (() => {
       const doneCb = handlers && handlers.onFinal;
       const emptyCb = handlers && handlers.onEmpty;
       const endCb = handlers && handlers.onEnd;
-      const captured = latestAlts.slice();
+      const captured = latestAlts.length ? latestAlts.slice() : (carriedPrefix ? [carriedPrefix] : []);
       stop();
       if (captured.length && doneCb) {
         doneCb(captured);
@@ -16964,22 +17004,28 @@ const JA_ASR = (() => {
         const v = String(s || "").trim();
         if (v && !combined.includes(v)) combined.push(v);
       };
+      const pushWithCarry = (s) => {
+        const v = String(s || "").trim();
+        if (!v) return;
+        if (carriedPrefix && !v.startsWith(carriedPrefix)) pushUnique(carriedPrefix + v);
+        pushUnique(v);
+      };
       if (interimAlts.length) {
         interimAlts.forEach(t => {
-          if (prefixFinal && t.startsWith(prefixFinal)) pushUnique(t);
-          else pushUnique(prefixFinal + t);
-          pushUnique(t);
+          if (prefixFinal && t.startsWith(prefixFinal)) pushWithCarry(t);
+          else pushWithCarry(prefixFinal + t);
+          pushWithCarry(t);
         });
       }
       if (lastFinalAlts.length) {
         const headWithoutLast = finalPieces.slice(0, -1).join("");
         lastFinalAlts.forEach(t => {
-          if (headWithoutLast && t.startsWith(headWithoutLast)) pushUnique(t);
-          else pushUnique(headWithoutLast + t);
-          pushUnique(t);
+          if (headWithoutLast && t.startsWith(headWithoutLast)) pushWithCarry(t);
+          else pushWithCarry(headWithoutLast + t);
+          pushWithCarry(t);
         });
       }
-      if (prefixFinal) pushUnique(prefixFinal);
+      if (prefixFinal) pushWithCarry(prefixFinal);
       if (!combined.length) return;
       latestAlts = combined;
       if (handlers && handlers.onInterim) {
@@ -16987,7 +17033,10 @@ const JA_ASR = (() => {
       }
       // Early snap-settle when user clearly spoke a valid command or choice keyword
       let waitMs = silenceMs;
-      if (handlers && typeof handlers.canEarlySettle === "function") {
+      const isPrefixOnly = reqLang.startsWith("zh") && combined.every(t => SHORT_ZH_PREFIX_RE.test(t.replace(/[\s，。！？,.!?]+/g, "")));
+      if (isPrefixOnly) {
+        waitMs = Math.max(waitMs, 1700);
+      } else if (handlers && typeof handlers.canEarlySettle === "function") {
         try {
           if (handlers.canEarlySettle(combined)) waitMs = Math.min(waitMs, earlySettleMs);
         } catch (e) {}
@@ -17001,13 +17050,20 @@ const JA_ASR = (() => {
     rec.onerror = (ev) => {
       if (!active || committed || rec !== myRec) return;
       const code = String((ev && ev.error) || "");
-      // If we already captured real speech before a minor timeout/no-speech event, commit it cleanly!
+      // If we already captured real speech before a minor timeout/no-speech event, commit or carry prefix cleanly!
       if (latestAlts.length && (code === "no-speech" || code === "aborted")) {
+        const isPref = reqLang.startsWith("zh") && latestAlts.every(t => SHORT_ZH_PREFIX_RE.test(t.replace(/[\s，。！？,.!?]+/g, "")));
+        if (isPref && rearmCount < maxRearms && (Date.now() - startedAt) < rearmWindowMs) {
+          carriedPrefix = latestAlts[0];
+          latestAlts = [];
+          trySilentRearm();
+          return;
+        }
         commitCaptured();
         return;
       }
-      // On premature Android Chrome no-speech right after opening the mic, silently re-arm once
-      if (code === "no-speech" && !latestAlts.length && !restartedOnce && (Date.now() - startedAt) < 2200) {
+      // On premature Android Chrome no-speech while user is still thinking, silently re-arm
+      if (code === "no-speech" && !latestAlts.length && rearmCount < maxRearms && (Date.now() - startedAt) < rearmWindowMs) {
         trySilentRearm();
         return;
       }
@@ -17036,7 +17092,18 @@ const JA_ASR = (() => {
 
     rec.onend = () => {
       if (!active || committed || rec !== myRec) return;
-      if (!latestAlts.length && !restartedOnce && (Date.now() - startedAt) < 2200) {
+      if (latestAlts.length) {
+        const isPref = reqLang.startsWith("zh") && latestAlts.every(t => SHORT_ZH_PREFIX_RE.test(t.replace(/[\s，。！？,.!?]+/g, "")));
+        if (isPref && rearmCount < maxRearms && (Date.now() - startedAt) < rearmWindowMs) {
+          carriedPrefix = latestAlts[0];
+          latestAlts = [];
+          trySilentRearm();
+          return;
+        }
+        commitCaptured();
+        return;
+      }
+      if (!latestAlts.length && rearmCount < maxRearms && (Date.now() - startedAt) < rearmWindowMs) {
         trySilentRearm();
         return;
       }
@@ -22693,7 +22760,7 @@ function playZenVoiceChime(kind) {
     } else if (kind === "coach") {
       playTone(349.23, 0, 0.16, 0.075);
     } else {
-      playTone(587.33, 0, 0.18, 0.085);
+      playTone(587.33, 0, 0.11, 0.065);
     }
   } catch (e) {}
 }
@@ -24110,12 +24177,11 @@ function openQuizVoiceListeningMic(runTok) {
   }
 
   qvState.phase = "listening";
-  qvState.statusText = "请直接说「选一」「选二」或「选三」";
+  qvState.statusText = "麦克风准备中";
   qvState.heardText = "";
   qvState.verdictTone = "";
   renderTutor();
 
-  playZenVoiceChime("listen");
   qvTimer = setTimeout(() => {
     if (qvToken !== runTok || !qvState.running) return;
     const started = JA_ASR.start("quiz_listen", {
@@ -24123,7 +24189,13 @@ function openQuizVoiceListeningMic(runTok) {
       sentenceMode: false,
       skipStopVocab: true,
       silenceMs: 950,
-      maxCapMs: 7000,
+      maxCapMs: 8500,
+      onReady: () => {
+        if (qvToken !== runTok || !qvState.running) return;
+        qvState.statusText = "请直接说「选一」「选二」或「选三」";
+        renderTutor();
+        playZenVoiceChime("listen");
+      },
       canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, "") || JA_ASR.parseListeningChoice(alts, currentChoices)),
       onInterim: (txt, alts) => {
         if (qvToken !== runTok) return;
@@ -24209,7 +24281,7 @@ function openQuizVoiceListeningMic(runTok) {
       qvState.audioOnly = true;
       openQuizVoiceListeningMic(runTok);
     }
-  }, 340);
+  }, 90);
 }
 
 function askCurrentQuizVoiceListen(runTok, rateVal) {
@@ -24276,10 +24348,9 @@ function openConjShadowMic(drill, runTok) {
     return;
   }
   qvState.phase = "shadow";
-  qvState.statusText = `跟读一遍「${drill.target_kana}」`;
+  qvState.statusText = "麦克风准备中";
   qvState.heardText = "";
   renderTutor();
-  playZenVoiceChime("listen");
   qvTimer = setTimeout(() => {
     if (qvToken !== runTok || !qvState.running) return;
     JA_ASR.start("quiz_conj", {
@@ -24288,6 +24359,12 @@ function openConjShadowMic(drill, runTok) {
       skipStopVocab: true,
       silenceMs: 950,
       maxCapMs: 5500,
+      onReady: () => {
+        if (qvToken !== runTok || !qvState.running) return;
+        qvState.statusText = `跟读一遍「${drill.target_kana}」`;
+        renderTutor();
+        playZenVoiceChime("listen");
+      },
       canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, drill.target_kana) || JA_ASR.analyzeConjugation(alts, drill).ok),
       onInterim: (txt) => {
         if (qvToken !== runTok) return;
@@ -24317,7 +24394,7 @@ function openConjShadowMic(drill, runTok) {
         qvTimer = setTimeout(() => advanceQuizVoiceConjNext(runTok), 450);
       }
     });
-  }, 340);
+  }, 90);
 }
 
 function handleQuizVoiceConjOutcome(drill, res, isBlank, runTok) {
@@ -24416,9 +24493,8 @@ function askCurrentQuizVoiceConj(runTok) {
       return;
     }
     qvState.phase = "listening";
-    qvState.statusText = "请直接用日语说出变形";
+    qvState.statusText = "麦克风准备中";
     renderTutor();
-    playZenVoiceChime("listen");
     qvTimer = setTimeout(() => {
       if (qvToken !== runTok || !qvState.running) return;
       const started = JA_ASR.start("quiz_conj", {
@@ -24426,7 +24502,13 @@ function askCurrentQuizVoiceConj(runTok) {
         sentenceMode: false,
         skipStopVocab: true,
         silenceMs: 950,
-        maxCapMs: 6500,
+        maxCapMs: 7000,
+        onReady: () => {
+          if (qvToken !== runTok || !qvState.running) return;
+          qvState.statusText = "请直接用日语说出变形";
+          renderTutor();
+          playZenVoiceChime("listen");
+        },
         canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, drill.target_kana) || JA_ASR.analyzeConjugation(alts, drill).ok),
         onInterim: (txt) => {
           if (qvToken !== runTok) return;
@@ -24479,7 +24561,7 @@ function askCurrentQuizVoiceConj(runTok) {
         qvState.audioOnly = true;
         askCurrentQuizVoiceConj(runTok);
       }
-    }, 340);
+    }, 90);
   }, 1.0);
 }
 
@@ -24636,9 +24718,8 @@ function askCurrentQuizVoiceSlip(runTok) {
       return;
     }
     qvState.phase = "listening";
-    qvState.statusText = "请立刻直接说日语";
+    qvState.statusText = "麦克风准备中";
     renderTutor();
-    playZenVoiceChime("listen");
     qvTimer = setTimeout(() => {
       if (qvToken !== runTok || !qvState.running) return;
       const started = JA_ASR.start("quiz_slip", {
@@ -24646,7 +24727,13 @@ function askCurrentQuizVoiceSlip(runTok) {
         sentenceMode: false,
         skipStopVocab: true,
         silenceMs: 950,
-        maxCapMs: 5500,
+        maxCapMs: 6000,
+        onReady: () => {
+          if (qvToken !== runTok || !qvState.running) return;
+          qvState.statusText = "请立刻直接说日语";
+          renderTutor();
+          playZenVoiceChime("listen");
+        },
         canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, drill.target_kana) || analyzeFossilSlip(alts, drill).ok),
         onInterim: (txt) => {
           if (qvToken !== runTok) return;
@@ -24679,7 +24766,7 @@ function askCurrentQuizVoiceSlip(runTok) {
         qvState.audioOnly = true;
         askCurrentQuizVoiceSlip(runTok);
       }
-    }, 340);
+    }, 90);
   }, 1.0);
 }
 
@@ -24739,8 +24826,9 @@ function pickQuizVoiceMpSide(side, ev) {
 
 function openQuizVoiceMpMic(pair, runTok, isRetry) {
   if (qvToken !== runTok || !qvState.running || quizVoiceMode !== "mp" || qvState.revealed) return;
+  const liveMpStatus = isRetry ? "没听清，直接说「选一」或「选二」" : "请直接说「选一」或「选二」";
   qvState.phase = "listening";
-  qvState.statusText = isRetry ? "没听清，直接说「选一」或「选二」" : "请直接说「选一」或「选二」";
+  qvState.statusText = "麦克风准备中";
   if (!isRetry) qvState.heardText = "";
   qvState.verdictTone = "";
   renderTutor();
@@ -24749,7 +24837,6 @@ function openQuizVoiceMpMic(pair, runTok, isRetry) {
     renderTutor();
     return;
   }
-  playZenVoiceChime("listen");
   const mpChoices = [pair.a.ja, pair.b.ja];
   qvTimer = setTimeout(() => {
     if (qvToken !== runTok || !qvState.running || qvState.revealed) return;
@@ -24758,7 +24845,13 @@ function openQuizVoiceMpMic(pair, runTok, isRetry) {
       sentenceMode: false,
       skipStopVocab: true,
       silenceMs: 950,
-      maxCapMs: 6500,
+      maxCapMs: 8000,
+      onReady: () => {
+        if (qvToken !== runTok || !qvState.running || qvState.revealed) return;
+        qvState.statusText = liveMpStatus;
+        renderTutor();
+        playZenVoiceChime("listen");
+      },
       canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, "") || JA_ASR.parseListeningChoice(alts, mpChoices)),
       onInterim: (txt, alts) => {
         if (qvToken !== runTok) return;
@@ -24812,7 +24905,7 @@ function openQuizVoiceMpMic(pair, runTok, isRetry) {
         }
       }
     });
-  }, 340);
+  }, 90);
 }
 
 function askCurrentQuizVoiceMp(runTok) {
@@ -34709,11 +34802,35 @@ if (r48.gi >= 0) {
     throw new Error('Self-test 48 failed: grammar meaning must sit beside the tag, never under the sentence as a fake translation');
   }
 }
+
+// Self-test 49 (v110): Short-utterance choice ASR resilience (01-03, clipped prefix, Mandarin/Sichuanese homophones, N-best) + mic-first onReady
+const v110ShortCases = [
+  [['01'], 0], [['零一'], 0], [['项一'], 0], [['悬疑'], 0], [['选以'], 0],
+  [['02'], 1], [['零二'], 1], [['项二'], 1], [['选项啊'], 1], [['选额'], 1],
+  [['03'], 2], [['零三'], 2], [['项三'], 2], [['像三'], 2], [['香山'], 2],
+  [['向善'], 2], [['现象三'], 2], [['选项善'], 2], [['选上'], 2], [['选算'], 2],
+  [['嗯啥', '想一下', '选项3'], 2], [['选啥', '零二'], 1]
+];
+for (const [alts, wantIdx] of v110ShortCases) {
+  const got = asr29.parseListeningChoice(alts, v104Choices);
+  if (!got || got.idx !== wantIdx) {
+    throw new Error('Self-test 49 failed: parseListeningChoice(' + JSON.stringify(alts) + ') expected ' + wantIdx + ', got ' + JSON.stringify(got));
+  }
+}
+if (!html.includes('rec.maxAlternatives = 10') || !html.includes('carriedPrefix')) {
+  throw new Error('Self-test 49 failed: JA_ASR missing 10-alt N-best or prefix carry');
+}
+for (const fnName of ['openQuizVoiceListeningMic', 'openQuizVoiceMpMic', 'openConjShadowMic', 'askCurrentQuizVoiceConj', 'askCurrentQuizVoiceSlip']) {
+  const mFn = html.match(new RegExp('function ' + fnName + '[\\s\\S]{0,2400}'));
+  if (!mFn || !mFn[0].includes('onReady:')) {
+    throw new Error('Self-test 49 failed: ' + fnName + ' missing mic-first onReady chime gating');
+  }
+}
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v109"
+SW_CACHE_NAME = "n3-studio-tutor-v110"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()
