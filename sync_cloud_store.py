@@ -337,6 +337,10 @@ def merge_day_bucket(dst: dict, src: dict) -> dict:
     rv_ts = max(rv_a[2], rv_b[2])
     if rv_done or rv_idx > 0:
         out["radioReview"] = [rv_done, rv_idx, rv_ts]
+    # Sticky "today's episode fully heard" stamp (survives a same-day episode re-render with a new length)
+    rd_done = max(int(dst.get("radioDone") or 0), int(src.get("radioDone") or 0))
+    if rd_done > 0:
+        out["radioDone"] = rd_done
     return out
 
 
@@ -474,6 +478,8 @@ def unpack_compact_ntfy(pkt: dict) -> dict | None:
             int(gp[2] or 0),
             int(gp[3] if len(gp) >= 4 and gp[3] else (pkt.get("u") or 0)),
         ]
+    if int(pkt.get("rd") or 0) > 0:
+        day["radioDone"] = int(pkt.get("rd") or 0)
     if isinstance(pkt.get("rv"), list) and len(pkt["rv"]) >= 2:
         rv = pkt["rv"]
         day["radioReview"] = [
@@ -589,6 +595,8 @@ def pack_compact_ntfy(state: dict, plan_date: str, baked_epoch: int = 0) -> dict
     }
     if day.get("radioSig"):
         pkt["rsig"] = str(day["radioSig"])[:8]
+    if int(day.get("radioDone") or 0) > 0:
+        pkt["rd"] = int(day["radioDone"])
     if isinstance(day.get("cursor"), list):
         pkt["c"] = day["cursor"]
     if isinstance(day.get("speeds"), list):

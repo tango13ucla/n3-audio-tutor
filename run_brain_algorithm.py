@@ -1286,17 +1286,36 @@ def main():
     with open(STATE_PATH, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
 
+    # Same-day episode lock: once he has started (or finished) today's episode, never swap it mid-day for a
+    # re-rendered cut with different content/length (that made a fully-heard night look "unfinished").
+    radio_locked = False
+    if os.environ.get("FORCE_RADIO_REGEN", "").strip() != "1":
+        try:
+            with open(os.path.join(BASE_DIR, "audio", "daily_radio_meta.json"), encoding="utf-8") as f:
+                _cur_meta = json.load(f)
+            with open(os.path.join(BASE_DIR, "cloud_state_snapshot.json"), encoding="utf-8") as f:
+                _snap_day = (json.load(f).get("dates") or {}).get(study_date_s) or {}
+            _heard = int(_snap_day.get("radioMaxSec") or 0) > 90 or int(_snap_day.get("radioDone") or 0) > 0
+            radio_locked = (str(_cur_meta.get("date") or "") == study_date_s) and _heard \
+                and os.path.exists(os.path.join(BASE_DIR, "audio", "daily_radio.mp3"))
+        except Exception:
+            radio_locked = False
+    if radio_locked:
+        print(f"[radio-lock] {study_date_s} episode already in progress/finished; keeping it unchanged.")
+
     if quiz_only:
         subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_neural_audio.py")], check=True)
     elif radio_only:
-        subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_daily_radio.py")], check=True)
+        if not radio_locked:
+            subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_daily_radio.py")], check=True)
         if os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], check=False)
         if os.path.exists(os.path.join(BASE_DIR, "sleep_soundscape.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "sleep_soundscape.py"), "--pull-relay"], check=False)
     elif not sync_only:
         subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_neural_audio.py")], check=True)
-        subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_daily_radio.py")], check=True)
+        if not radio_locked:
+            subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_daily_radio.py")], check=True)
         if os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], check=False)
         if os.path.exists(os.path.join(BASE_DIR, "sleep_soundscape.py")):

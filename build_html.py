@@ -11381,6 +11381,7 @@ function createFreshAdaptiveState() {
     hotFamilyDueStep: 0,
     hesitantKeys: {},
     radioMaxSec: 0,
+    radioDone: 0,
     radioPos: [0, 0],
     radioSig: RADIO_SIG,
     flashProg: [0, 0, 0, 0],
@@ -11508,6 +11509,7 @@ function loadAdaptiveState() {
     const sd = cs.seeded_day || {};
     if (typeof sd.resetAt === "number" && sd.resetAt > base.resetAt) base.resetAt = Math.floor(sd.resetAt);
     if (typeof sd.radioMaxSec === "number" && sd.radioMaxSec > base.radioMaxSec) base.radioMaxSec = Math.floor(sd.radioMaxSec);
+    if (typeof sd.radioDone === "number" && sd.radioDone > (base.radioDone || 0)) base.radioDone = Math.floor(sd.radioDone);
     if (Array.isArray(sd.radioPos) && sd.radioPos.length === 2 && (sd.radioPos[1] || 0) > (base.radioPos[1] || 0)) {
       base.radioPos = [clampRadioSec(sd.radioPos[0]), Math.floor(sd.radioPos[1] || 0)];
     }
@@ -11651,6 +11653,9 @@ function loadAdaptiveState() {
         if (typeof saved.radioMaxSec === "number" && saved.radioMaxSec > base.radioMaxSec) {
           base.radioMaxSec = Math.floor(saved.radioMaxSec);
         }
+        if (typeof saved.radioDone === "number" && saved.radioDone > (base.radioDone || 0)) {
+          base.radioDone = Math.floor(saved.radioDone);
+        }
         if (Array.isArray(saved.radioPos) && saved.radioPos.length === 2) {
           const sSec = clampRadioSec(saved.radioPos[0]);
           const sTs = Math.floor(saved.radioPos[1] || 0);
@@ -11741,7 +11746,7 @@ function loadAdaptiveState() {
       base.radioPos = [clampRadioSec(bestLocalRadioPos), Math.max(2, base.radioPos[1] || 0)];
     }
     // Safety fallback: if mid-episode (heard >10s, not finished) but radioPos somehow read <=2s, recover near radioMaxSec
-    if ((base.radioPos[0] || 0) <= 2 && base.radioMaxSec > 10 && base.radioMaxSec < radioDurCap - 20) {
+    if ((base.radioPos[0] || 0) <= 2 && !((base.radioDone || 0) > 0) && base.radioMaxSec > 10 && base.radioMaxSec < radioDurCap - 20) {
       base.radioPos = [clampRadioSec(Math.max(0, base.radioMaxSec - 3)), Math.max(2, base.radioPos[1] || 0)];
     }
   } catch (e) {}
@@ -12222,6 +12227,7 @@ function buildCompactPacket() {
   if (RADIO_SIG && Array.isArray(A.radioPos) && (A.radioPos[1] || 0) > 0) {
     pkt.rsig = A.radioSig || RADIO_SIG;
   }
+  if ((A.radioDone || 0) > 0) pkt.rd = Math.floor(A.radioDone);
   let size = byteLen(JSON.stringify(pkt));
   // answers not yet confirmed by the relay go first (oldest first), never dropped
   const sentKeys = [];
@@ -12322,6 +12328,7 @@ function packetFingerprint(pkt) {
     m: Math.floor((pkt.m || 0) / 30),
     rp: pkt.rp || [0, 0],
     rsig: pkt.rsig || "",
+    rd: pkt.rd ? 1 : 0,
     fp: Array.isArray(pkt.fp) ? [Math.floor(pkt.fp[0] || 0), Math.floor(pkt.fp[1] || 0), Math.floor(pkt.fp[2] || 0)] : [],
     gp: Array.isArray(pkt.gp) ? [Math.floor(pkt.gp[0] || 0), Math.floor(pkt.gp[1] || 0), Math.floor(pkt.gp[2] || 0)] : [],
     rv: Array.isArray(pkt.rv) ? [Math.floor(pkt.rv[0] || 0), Math.floor(pkt.rv[1] || 0)] : [],
@@ -12408,6 +12415,11 @@ function mergeIncomingPacketData(pkt) {
     const mIn = Math.floor(pkt.m || 0);
     if (mIn > (A.radioMaxSec || 0)) {
       A.radioMaxSec = mIn;
+      changed = true;
+    }
+    const rdIn = Math.floor(pkt.rd || 0);
+    if (rdIn > 0 && !((A.radioDone || 0) > 0)) {
+      A.radioDone = rdIn;
       changed = true;
     }
 
@@ -12887,7 +12899,8 @@ function computeDaily120Metrics() {
   const listenedSec = Math.min(radioDur, Math.max(0, A.radioMaxSec || 0));
   const listenedMins = Math.min(targetMins, Math.floor(listenedSec / 60));
   const radioAudioRatio = Math.min(1.0, listenedSec / (radioDur * 0.92));
-  const radioAudioDone = radioAudioRatio >= 0.98;
+  // Sticky: once today's episode was heard to the end, a same-day re-render (new length) never un-finishes it
+  const radioAudioDone = radioAudioRatio >= 0.98 || (A.radioDone || 0) > 0;
   const rvItemsList = (DATA.radio && Array.isArray(DATA.radio.review_items)) ? DATA.radio.review_items : [];
   const rvTotal = rvItemsList.length;
   const rvSt = (A.radioReview && A.radioReview.sig === RADIO_SIG && A.radioReview.date === DATA.plan_date) ? A.radioReview : null;
@@ -14266,7 +14279,7 @@ function ensureRadioReady() {
     const hasState = Array.isArray(A.radioPos) && A.radioPos.length === 2 && (A.radioPos[1] || 0) > 0;
     let savedPos = hasState ? (A.radioPos[0] || 0) : localPos;
     if (savedPos <= 2 && localPos > 2) savedPos = localPos;
-    if (savedPos <= 2 && (A.radioMaxSec || 0) > 10 && (A.radioMaxSec || 0) < dur - 25) {
+    if (savedPos <= 2 && !((A.radioDone || 0) > 0) && (A.radioMaxSec || 0) > 10 && (A.radioMaxSec || 0) < dur - 25) {
       savedPos = Math.max(0, (A.radioMaxSec || 0) - 3);
     }
     savedPos = Math.max(0, Math.min(Math.max(0, dur - 8), Math.floor(savedPos || 0)));
@@ -14740,6 +14753,13 @@ function updateRadioLiveDisplay(t) {
     if (t > (A.radioMaxSec || 0)) {
       const prevMin = Math.floor((A.radioMaxSec || 0) / 60);
       A.radioMaxSec = Math.floor(t);
+      if (!((A.radioDone || 0) > 0)) {
+        const doneDur = Math.max(600, DATA.radio.duration_sec || 2100);
+        if (A.radioMaxSec >= doneDur * 0.92 * 0.98) {
+          A.radioDone = nowUnixSec();
+          scheduleCloudPush(400);
+        }
+      }
       if (Math.floor(A.radioMaxSec / 60) !== prevMin) {
         if (!radioPlayer.paused && pendingRadioSeekSec === null) {
           A.radioPos = [Math.floor(t), nowUnixSec()];
@@ -15031,7 +15051,8 @@ radioPlayer.addEventListener("ended", () => {
   setMediaSessionPlaybackState("paused");
   updateMediaSessionPosition(true);
   const dur = Math.ceil(radioPlayer.duration || DATA.radio.duration_sec || 2100);
-  A.radioMaxSec = dur;
+  A.radioMaxSec = Math.max(A.radioMaxSec || 0, dur);
+  if (!((A.radioDone || 0) > 0)) A.radioDone = nowUnixSec();
   A.radioPos = [0, nowUnixSec()];
   A.radioSig = RADIO_SIG;
   writeLocalRadioPos(0);
@@ -32674,6 +32695,20 @@ const pktRv = sb.buildCompactPacket();
 if (!Array.isArray(pktRv.rv) || pktRv.rv[0] !== 1 || Buffer.byteLength(JSON.stringify(pktRv), 'utf8') > 3750) {
   throw new Error('Self-test 8 failed: compact sync packet missing rv completion bit or oversized');
 }
+// 8.8 Same-day episode re-render (longer new cut) must NEVER un-finish an episode already heard to the end
+const rdSaved = vm.runInNewContext('[A.radioMaxSec, A.radioDone || 0]', sb);
+vm.runInNewContext('A.radioMaxSec = Math.floor((DATA.radio.duration_sec || 3000) * 0.8); A.radioDone = 0;', sb);
+const mSwapOpen = sb.computeDaily120Metrics();
+if (mSwapOpen.radioAudioDone) {
+  throw new Error('Self-test 8.8 failed: 80% heard without finish stamp must stay open');
+}
+vm.runInNewContext('A.radioDone = Math.floor(Date.now()/1000);', sb);
+const mSwapDone = sb.computeDaily120Metrics();
+const pktRd = sb.buildCompactPacket();
+if (!mSwapDone.radioAudioDone || !mSwapDone.radioDone || !(pktRd.rd > 0)) {
+  throw new Error('Self-test 8.8 failed: finish stamp must keep Enso #2 sealed after same-day re-render and sync pkt.rd: ' + JSON.stringify(mSwapDone));
+}
+vm.runInNewContext(`A.radioMaxSec = ${rdSaved[0]}; A.radioDone = ${rdSaved[1]};`, sb);
 // Self-test 9: 2-Step Shadowing-First Speaking Cards (Real Studio Audio + Homophone & Conjugation-Tolerant ASR)
 const spPrompts = sb.getRadioSpeakingPrompts();
 if (!Array.isArray(spPrompts) || spPrompts.length < 2) {
