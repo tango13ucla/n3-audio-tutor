@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1795992983,
+  "updatedAt": 1795998467,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -5048,14 +5048,16 @@
     },
     "2026-11-29": {
       "resetAt": 0,
-      "radioMaxSec": 2029,
+      "radioMaxSec": 2584,
       "radioPos": [
-        2029,
-        1795992983
+        0,
+        1795997460
       ],
       "radioSig": "e446452d",
       "greenAt": {},
-      "retestAt": {},
+      "retestAt": {
+        "N3-V35": 1795998096
+      },
       "learning": {},
       "sched": {
         "N3-G63": [
@@ -5092,8 +5094,26 @@
           0,
           0,
           1795992946548
+        ],
+        "N3-V35": [
+          2,
+          0,
+          0,
+          0,
+          1795998096766
         ]
-      }
+      },
+      "flashProg": [
+        5,
+        24,
+        0,
+        1795998451
+      ],
+      "radioReview": [
+        1,
+        8,
+        1795998057
+      ]
     },
     "2026-12-06": {
       "resetAt": 0,
@@ -5160,8 +5180,8 @@
       1794895640
     ],
     "備える": [
-      "wip1:20261115",
-      1794764902
+      "todo:20261129",
+      1795998438
     ],
     "沈む": [
       "wip1:20261115",
@@ -5441,7 +5461,7 @@
     ],
     "ゆっくり": [
       "done",
-      1794784909
+      1795998083
     ],
     "だ": [
       "done",
@@ -6012,12 +6032,12 @@
       1795936184
     ],
     "囲む": [
-      "todo:20261128",
-      1795940367
+      "todo:20261129",
+      1795998265
     ],
     "囲む（かこむ）": [
-      "todo:20261128",
-      1795940358
+      "todo:20261129",
+      1795998096
     ],
     "V-033": [
       "wip2:20261125",
@@ -6288,8 +6308,8 @@
       1795503016
     ],
     "ぎっしり": [
-      "todo:20261128",
-      1795940254
+      "todo:20261129",
+      1795998387
     ],
     "ばらばら": [
       "wip1:20261122",
@@ -6524,8 +6544,8 @@
       1795503294
     ],
     "自慢": [
-      "todo:20261128",
-      1795940362
+      "wip1:20261129",
+      1795998422
     ],
     "〜てばかりいる": [
       "todo:20261124",
@@ -6952,8 +6972,8 @@
       1795723878
     ],
     "発見": [
-      "todo:20261128",
-      1795940343
+      "todo:20261129",
+      1795998467
     ],
     "うろうろ": [
       "todo:20261128",
@@ -7132,8 +7152,8 @@
       1795940238
     ],
     "記憶": [
-      "todo:20261128",
-      1795940267
+      "todo:20261129",
+      1795998451
     ],
     "常識": [
       "wip1:20261128",
@@ -8314,294 +8334,6 @@
     }
   },
   "records": [
-    {
-      "id": "SPK:W-発表",
-      "point": "発表",
-      "choice": "试读:很接近，再核对一拍「はっぴょう」",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:29:19.000Z"
-    },
-    {
-      "id": "VC-記憶",
-      "point": "記憶",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:29:50.000Z"
-    },
-    {
-      "id": "SPK:W-記憶",
-      "point": "記憶",
-      "choice": "试读:准确",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:29:50.000Z"
-    },
-    {
-      "id": "VC-象徴",
-      "point": "象徴",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:30:02.000Z"
-    },
-    {
-      "id": "SPK:W-象徴",
-      "point": "象徴",
-      "choice": "试读:和「しょうちょう」有点偏，听示范跟读",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:30:02.000Z"
-    },
-    {
-      "id": "VC-印象",
-      "point": "印象",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:30:33.000Z"
-    },
-    {
-      "id": "SPK:W-印象",
-      "point": "印象",
-      "choice": "试读:准确",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:30:33.000Z"
-    },
-    {
-      "id": "VC-常識",
-      "point": "常識",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:30:47.000Z"
-    },
-    {
-      "id": "SPK:W-常識",
-      "point": "常識",
-      "choice": "试读:很接近，再核对一拍「じょうしき」",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:30:47.000Z"
-    },
-    {
-      "id": "VC-発表",
-      "point": "発表",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:31:21.000Z"
-    },
-    {
-      "id": "SPK:W-発表",
-      "point": "発表",
-      "choice": "试读:准确",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:31:21.000Z"
-    },
-    {
-      "id": "VC-めったに",
-      "point": "めったに",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:31:38.000Z"
-    },
-    {
-      "id": "SPK:W-めったに",
-      "point": "めったに",
-      "choice": "试读:先听一遍口诀与读音",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:31:38.000Z"
-    },
-    {
-      "id": "VC-象徴",
-      "point": "象徴",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:31:59.000Z"
-    },
-    {
-      "id": "SPK:W-象徴",
-      "point": "象徴",
-      "choice": "试读:和「しょうちょう」有点偏，听示范跟读",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:31:59.000Z"
-    },
-    {
-      "id": "VC-うろうろ",
-      "point": "うろうろ",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:32:33.000Z"
-    },
-    {
-      "id": "SPK:W-うろうろ",
-      "point": "うろうろ",
-      "choice": "试读:和「うろうろ」有点偏，听示范跟读一遍",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:32:33.000Z"
-    },
-    {
-      "id": "VC-常識",
-      "point": "常識",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:33:04.000Z"
-    },
-    {
-      "id": "SPK:W-常識",
-      "point": "常識",
-      "choice": "试读:准确",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:33:04.000Z"
-    },
-    {
-      "id": "VC-実施",
-      "point": "実施",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:33:19.000Z"
-    },
-    {
-      "id": "SPK:W-実施",
-      "point": "実施",
-      "choice": "试读:和「じっし」有点偏，听示范跟读一遍",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:33:19.000Z"
-    },
-    {
-      "id": "VC-めったに",
-      "point": "めったに",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:33:51.000Z"
-    },
-    {
-      "id": "SPK:W-めったに",
-      "point": "めったに",
-      "choice": "试读:准确",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:33:51.000Z"
-    },
-    {
-      "id": "VC-象徴",
-      "point": "象徴",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:34:05.000Z"
-    },
-    {
-      "id": "SPK:W-象徴",
-      "point": "象徴",
-      "choice": "试读:和「しょうちょう」有点偏，听示范跟读",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T03:34:05.000Z"
-    },
-    {
-      "id": "N3-L33",
-      "point": "N3L-387",
-      "choice": "おかげさまで、無事に終わりました。",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:10:05.000Z"
-    },
-    {
-      "id": "N3-H19",
-      "point": "K-008",
-      "choice": "ご存じです",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:10:25.000Z"
-    },
-    {
-      "id": "VC-うろうろ",
-      "point": "うろうろ",
-      "choice": "记词:太熟",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:11:11.000Z"
-    },
-    {
-      "id": "Q-20261114-005",
-      "point": "N3L-199",
-      "choice": "うん、引き継ぎをしておけば大丈夫だよ。",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:12:19.000Z"
-    },
-    {
-      "id": "HES:VAR11-11",
-      "point": "〜きり",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:12:45.000Z"
-    },
-    {
-      "id": "VAR11-11",
-      "point": "〜きり",
-      "choice": "読んだきり",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:12:45.000Z"
-    },
-    {
-      "id": "HES:VAR11-49",
-      "point": "〜しかない",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:13:40.000Z"
-    },
-    {
-      "id": "VAR11-49",
-      "point": "〜しかない",
-      "choice": "使うしかない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:13:40.000Z"
-    },
-    {
-      "id": "HES:N3-H45",
-      "point": "K-025",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:14:01.000Z"
-    },
-    {
-      "id": "N3-H45",
-      "point": "K-025",
-      "choice": "お着きになり",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:14:01.000Z"
-    },
-    {
-      "id": "VAR8-01",
-      "point": "〜うちに",
-      "choice": "にしては",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-11-28T05:14:22.000Z"
-    },
     {
       "id": "VAR11-20",
       "point": "〜だけしか〜ない",
@@ -10713,6 +10445,294 @@
       "correct": "true",
       "ask_again": "false",
       "ts": "2026-11-29T08:19:39.000Z"
+    },
+    {
+      "id": "RV:移民",
+      "point": "移民",
+      "choice": "语音收尾:回炉",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:15:20.000Z"
+    },
+    {
+      "id": "SPK:RV-RVW-じだい",
+      "point": "時代",
+      "choice": "语音收尾:读准",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:15:41.000Z"
+    },
+    {
+      "id": "RV:N3-G63",
+      "point": "〜にもかかわらず",
+      "choice": "语音收尾:回炉",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:16:09.000Z"
+    },
+    {
+      "id": "SPK:RV-RVR-N3-G64",
+      "point": "〜わけではない",
+      "choice": "语音收尾:句型顺口",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:16:42.000Z"
+    },
+    {
+      "id": "SPK:SPK-N3-G63",
+      "point": "〜にもかかわらず",
+      "choice": "造句:自然达标",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:17:05.000Z"
+    },
+    {
+      "id": "SPK:SPK-SLIP-20",
+      "point": "〜からこそ",
+      "choice": "造句:自然达标",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:17:31.000Z"
+    },
+    {
+      "id": "VC-ゆっくり",
+      "point": "ゆっくり",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:21:23.000Z"
+    },
+    {
+      "id": "SPK:W-ゆっくり",
+      "point": "ゆっくり",
+      "choice": "试读:准确",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:21:23.000Z"
+    },
+    {
+      "id": "VC-囲む",
+      "point": "囲む",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:21:36.000Z"
+    },
+    {
+      "id": "SPK:W-囲む",
+      "point": "囲む",
+      "choice": "试读:和「かこむ」有点偏，听示范跟读一遍",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:21:36.000Z"
+    },
+    {
+      "id": "VC-備える",
+      "point": "備える",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:22:10.000Z"
+    },
+    {
+      "id": "SPK:W-備える",
+      "point": "備える",
+      "choice": "试读:很接近，再核对一拍「そなえる」",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:22:10.000Z"
+    },
+    {
+      "id": "VC-記憶",
+      "point": "記憶",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:22:45.000Z"
+    },
+    {
+      "id": "SPK:W-記憶",
+      "point": "記憶",
+      "choice": "试读:先听一遍口诀与读音",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:22:45.000Z"
+    },
+    {
+      "id": "VC-発見",
+      "point": "発見",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:23:30.000Z"
+    },
+    {
+      "id": "SPK:W-発見",
+      "point": "発見",
+      "choice": "试读:先听一遍口诀与读音",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:23:30.000Z"
+    },
+    {
+      "id": "VC-ぎっしり",
+      "point": "ぎっしり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:23:55.000Z"
+    },
+    {
+      "id": "SPK:W-ぎっしり",
+      "point": "ぎっしり",
+      "choice": "试读:很接近，再核对一拍「ぎっしり」",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:23:55.000Z"
+    },
+    {
+      "id": "VC-囲む",
+      "point": "囲む",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:24:25.000Z"
+    },
+    {
+      "id": "SPK:W-囲む",
+      "point": "囲む",
+      "choice": "试读:准确",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:24:25.000Z"
+    },
+    {
+      "id": "VC-備える",
+      "point": "備える",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:24:57.000Z"
+    },
+    {
+      "id": "SPK:W-備える",
+      "point": "備える",
+      "choice": "试读:和「そなえる」有点偏，听示范跟读一遍",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:24:57.000Z"
+    },
+    {
+      "id": "VC-記憶",
+      "point": "記憶",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:25:28.000Z"
+    },
+    {
+      "id": "SPK:W-記憶",
+      "point": "記憶",
+      "choice": "试读:和「きおく」有点偏，听示范跟读一遍",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:25:28.000Z"
+    },
+    {
+      "id": "VC-発見",
+      "point": "発見",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:25:54.000Z"
+    },
+    {
+      "id": "SPK:W-発見",
+      "point": "発見",
+      "choice": "试读:和「はっけん」有点偏，听示范跟读一遍",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:25:54.000Z"
+    },
+    {
+      "id": "VC-ぎっしり",
+      "point": "ぎっしり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:26:27.000Z"
+    },
+    {
+      "id": "SPK:W-ぎっしり",
+      "point": "ぎっしり",
+      "choice": "试读:很接近，再核对一拍「ぎっしり」",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:26:27.000Z"
+    },
+    {
+      "id": "VC-自慢",
+      "point": "自慢",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:27:02.000Z"
+    },
+    {
+      "id": "SPK:W-自慢",
+      "point": "自慢",
+      "choice": "试读:准确",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:27:02.000Z"
+    },
+    {
+      "id": "VC-備える",
+      "point": "備える",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:27:18.000Z"
+    },
+    {
+      "id": "SPK:W-備える",
+      "point": "備える",
+      "choice": "试读:准确",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:27:18.000Z"
+    },
+    {
+      "id": "VC-記憶",
+      "point": "記憶",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:27:31.000Z"
+    },
+    {
+      "id": "SPK:W-記憶",
+      "point": "記憶",
+      "choice": "试读:准确",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:27:31.000Z"
+    },
+    {
+      "id": "VC-発見",
+      "point": "発見",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:27:47.000Z"
+    },
+    {
+      "id": "SPK:W-発見",
+      "point": "発見",
+      "choice": "试读:先听一遍口诀与读音",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-11-30T00:27:47.000Z"
     }
   ]
 }
