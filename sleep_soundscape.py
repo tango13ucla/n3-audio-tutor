@@ -26,6 +26,7 @@ import json
 import math
 import os
 import re
+import time
 import subprocess
 import sys
 import tempfile
@@ -550,22 +551,32 @@ def pull_latest_from_relay(topic: str = DEFAULT_SLEEP_RELAY_TOPIC, force_date: s
                 print(f"[sleep-pull] SHA mismatch for {date_str}, skipping.", flush=True)
                 continue
             packet = json.loads(raw.decode("utf-8"))
-            att_url = str(packet.get("voice_attachment_url") or "")
-            if not att_url:
+            att_urls = [str(u) for u in (packet.get("voice_attachment_urls") or []) if u]
+            if not att_urls and packet.get("voice_attachment_url"):
+                att_urls = [str(packet.get("voice_attachment_url"))]
+            if not att_urls:
                 continue
             with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
                 tmp_voice = tf.name
             try:
-                vreq = urllib.request.Request(att_url, headers={"User-Agent": "N3SleepPuller/1.0"})
-                with urllib.request.urlopen(vreq, timeout=90.0) as vresp:
-                    vbytes = vresp.read()
+                # ntfy free tier caps attachments near 2 MB: the studio splits the stem into byte parts
+                vbytes = b""
+                for att_url in att_urls:
+                    vreq = urllib.request.Request(att_url, headers={"User-Agent": "N3SleepPuller/1.0"})
+                    with urllib.request.urlopen(vreq, timeout=90.0) as vresp:
+                        vbytes += vresp.read()
+                want_sha = str(packet.get("voice_relay_sha12") or "")
+                if want_sha and hashlib.sha256(vbytes).hexdigest()[:12] != want_sha:
+                    print(f"[sleep-pull] Voice parts SHA mismatch for {date_str}, skipping.", flush=True)
+                    continue
                 if len(vbytes) < 100_000:
                     print(f"[sleep-pull] Voice attachment too small ({len(vbytes)}B), skipping.", flush=True)
                     continue
                 open(tmp_voice, "wb").write(vbytes)
                 out_mp3 = os.path.join(SLEEP_DIR, f"sleep_{date_str}.mp3")
                 ep_meta = master_bedtime_episode(tmp_voice, packet, out_mp3)
-                ep_meta.pop("voice_attachment_url", None)
+                for _k in ("voice_attachment_url", "voice_attachment_urls", "voice_relay_sha12", "voice_relay_bytes"):
+                    ep_meta.pop(_k, None)
                 save_episode_to_manifest(ep_meta)
                 existing_by_date[date_str] = ep_meta
                 ingested.append(date_str)
@@ -577,6 +588,40 @@ def pull_latest_from_relay(topic: str = DEFAULT_SLEEP_RELAY_TOPIC, force_date: s
     return ingested
 
 
+def pending_relay_dates(topic: str = DEFAULT_SLEEP_RELAY_TOPIC, max_age_s: int = 3 * 3600) -> list[str]:
+    """Cheap check: complete studio stories on the relay (attachment still fresh) that are not yet in the library."""
+    mf = load_manifest()
+    have = {str(e.get("date") or "") for e in (mf.get("episodes") or [])
+            if "fallback" not in str(e.get("voice_engine") or "")}
+    try:
+        req = urllib.request.Request(f"https://ntfy.sh/{topic}/json?poll=1&since=all", headers={"User-Agent": "N3SleepPuller/1.0"})
+        with urllib.request.urlopen(req, timeout=15.0) as resp:
+            lines = resp.read().decode("utf-8", errors="replace").splitlines()
+    except Exception as e:
+        print(f"[sleep-check] Relay poll skipped: {e}", flush=True)
+        return []
+    now_s = time.time()
+    buckets: dict[str, dict] = {}
+    for line in lines:
+        try:
+            ev = json.loads(line)
+            if ev.get("event") != "message":
+                continue
+            obj = json.loads(ev.get("message") or "")
+            if obj.get("v") != 1 or obj.get("kind") != "sleep_story":
+                continue
+            b = buckets.setdefault(f"{obj.get('date')}_{obj.get('uid')}",
+                                   {"date": str(obj.get("date") or ""), "n": int(obj.get("n", 0)), "ts": 0, "parts": set()})
+            b["ts"] = max(b["ts"], int(ev.get("time") or 0))
+            b["parts"].add(int(obj.get("i", -1)))
+        except Exception:
+            continue
+    out = sorted({b["date"] for b in buckets.values()
+                  if b["date"] and b["n"] > 0 and len(b["parts"]) == b["n"]
+                  and b["date"] not in have and now_s - b["ts"] < max_age_s})
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Kyoto Bedtime Soundscape Mastering & Relay Sync")
     parser.add_argument("--pull-relay", action="store_true", help="Pull any new studio bedtime stories from ntfy relay and master them")
@@ -584,7 +629,14 @@ def main() -> int:
     parser.add_argument("--meta-json", default="", help="Metadata JSON paired with --master-voice")
     parser.add_argument("--bitrate", default="80k", help="Output stereo MP3 bitrate (default 80k)")
     parser.add_argument("--force-date", default="", help="Optional YYYY-MM-DD to force re-pull")
+    parser.add_argument("--check-relay", action="store_true", help="Exit 0 if a new studio story is waiting on the relay, else exit 3")
     args = parser.parse_args()
+
+    if args.check_relay:
+        topic = (os.environ.get("SLEEP_RELAY_NTFY_TOPIC") or DEFAULT_SLEEP_RELAY_TOPIC).strip()
+        pend = pending_relay_dates(topic=topic)
+        print(f"[sleep-check] Pending relay stories: {pend}", flush=True)
+        return 0 if pend else 3
 
     if args.master_voice and args.meta_json:
         meta = json.loads(open(args.meta_json, encoding="utf-8").read())

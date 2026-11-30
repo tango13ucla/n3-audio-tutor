@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-11-29",
-  "generated_at_pt": "2026-11-29 23:22 PT",
+  "generated_at_pt": "2026-11-30 00:24 PT",
   "phase": "n3_sprint",
   "track_label": "N3",
   "exam_date": "2026-12-06",
@@ -33,10 +33,10 @@
     "grammar": {
       "label": "语法",
       "total": 156,
-      "green": 57,
-      "wip": 58,
-      "wip2": 24,
-      "todo": 41,
+      "green": 60,
+      "wip": 67,
+      "wip2": 21,
+      "todo": 29,
       "gray": 0,
       "graduated_yesterday": 4
     },
@@ -44,29 +44,29 @@
       "label": "活用",
       "total": 250,
       "green": 18,
-      "wip": 26,
-      "wip2": 15,
-      "todo": 5,
-      "gray": 201,
+      "wip": 29,
+      "wip2": 14,
+      "todo": 6,
+      "gray": 197,
       "graduated_yesterday": 0
     },
     "listening": {
       "label": "听力",
       "total": 403,
       "green": 29,
-      "wip": 25,
+      "wip": 28,
       "wip2": 6,
-      "todo": 5,
-      "gray": 344,
+      "todo": 9,
+      "gray": 337,
       "graduated_yesterday": 0
     },
     "vocab": {
       "label": "词汇",
       "total": 133,
-      "green": 64,
-      "wip": 37,
-      "wip2": 9,
-      "todo": 32,
+      "green": 68,
+      "wip": 40,
+      "wip2": 6,
+      "todo": 25,
       "gray": 0,
       "graduated_yesterday": 6
     }
@@ -74,22 +74,12 @@
   "bottlenecks": [
     {
       "family": "汉字读音与长短促音",
-      "signal_score": 168,
+      "signal_score": 164,
       "examples": [
         "貯める",
         "仲直り",
         "囲む",
         "前もって"
-      ]
-    },
-    {
-      "family": "纯假名与拟态副词",
-      "signal_score": 92,
-      "examples": [
-        "こっそり",
-        "ぼろぼろ",
-        "すっかり",
-        "ぎっしり"
       ]
     },
     {
@@ -110,6 +100,16 @@
         "〜きる／〜きれない",
         "〜だけでなく",
         "〜てばかりいる"
+      ]
+    },
+    {
+      "family": "时间与瞬间",
+      "signal_score": 49,
+      "examples": [
+        "〜しだい",
+        "〜たとたん",
+        "〜あいだ（に）",
+        "ところだった"
       ]
     }
   ],
@@ -157,13 +157,25 @@
       "hesitant": true
     }
   ],
-  "auto_repairs": [],
+  "auto_repairs": [
+    {
+      "section": "listening_points",
+      "key": "N3L-145",
+      "old_status": "gray",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261129"
+      ]
+    }
+  ],
   "steering_directives": {
     "plan_date": "2026-11-29",
     "priority_families": [
       "汉字读音与长短促音",
-      "纯假名与拟态副词",
-      "敬语与授受方向"
+      "敬语与授受方向",
+      "限定与否定呼应"
     ],
     "boost_points": [
       "T-034",
@@ -178,12 +190,12 @@
       "〜しだい"
     ],
     "vocab_spotlight": [
-      "こっそり",
       "貯める",
       "仲直り",
       "囲む",
-      "ぼろぼろ",
-      "めったに"
+      "めったに",
+      "前もって",
+      "暖簾"
     ],
     "top_confusions": [
       {
@@ -191,6 +203,12 @@
         "key": "K-008",
         "wrong_choice": "存じており",
         "count": 6
+      },
+      {
+        "point": "開く（あく） ↔ 開ける",
+        "key": "T-001",
+        "wrong_choice": "開けて",
+        "count": 5
       },
       {
         "point": "〜たとえ〜ても",
@@ -203,16 +221,10 @@
         "key": "はっきり",
         "wrong_choice": "ぼんやり",
         "count": 5
-      },
-      {
-        "point": "〜とともに",
-        "key": "〜とともに",
-        "wrong_choice": "かわりに",
-        "count": 4
       }
     ],
     "radio_note": "明日顺口带出「敬语与授受方向」核心辨析（ご存じだ、伺う）",
-    "updated_at_pt": "2026-11-29T23:22-0800"
+    "updated_at_pt": "2026-11-30T00:24-0800"
   },
   "daily_ledger": [
     {

@@ -341,6 +341,14 @@ jobs:
               pip install --quiet -U edge-tts certifi pykakasi
               python generate_neural_audio.py
             fi
+            # A new 3-night bedtime story may land on the relay any time of day: ingest it within its 3 h window
+            if python sleep_soundscape.py --check-relay; then
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq --no-install-recommends ffmpeg
+              pip install --quiet -U numpy scipy edge-tts certifi pykakasi
+              python sleep_soundscape.py --pull-relay
+              touch "$RUNNER_TEMP/sleep_story_new"
+            fi
           fi
 
       - name: Commit & Push Updated State
@@ -367,7 +375,7 @@ jobs:
             for sf in "$STAGE_DIR"/*.json "$STAGE_DIR"/*.jsonl "$STAGE_DIR"/*.md; do
               [ -f "$sf" ] && cp -a "$sf" ./ || true
             done
-            if [ "$ACTION_MODE" = "full" ] || [ "$ACTION_MODE" = "quiz_only" ] || [ "$ACTION_MODE" = "radio_only" ]; then
+            if [ "$ACTION_MODE" = "full" ] || [ "$ACTION_MODE" = "quiz_only" ] || [ "$ACTION_MODE" = "radio_only" ] || [ -f "$RUNNER_TEMP/sleep_story_new" ]; then
               python daily_progress_researcher.py --mode pre-deck
               python build_html.py
               python daily_progress_researcher.py --mode post-deck --strict

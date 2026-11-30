@@ -15850,9 +15850,14 @@ function updateSleepLiveVeil(t) {
   const jaEl = document.getElementById("sleep-veil-ja");
   const zhEl = document.getElementById("sleep-veil-zh");
   if (promptEl) promptEl.classList.toggle("hidden", sleepVeilOpen);
+  const isZhGuide = !!(scene && scene.kind === "zh");
   if (jaEl) {
     jaEl.classList.toggle("hidden", !sleepVeilOpen);
-    if (sleepVeilOpen && scene) {
+    if (sleepVeilOpen && scene && isZhGuide) {
+      // Mandarin guide passage: show the spoken gist itself (first two calm sentences), nothing else
+      const zs = String(scene.hint_zh || "").split("。").filter(Boolean);
+      jaEl.textContent = zs.length > 2 ? (zs.slice(0, 2).join("。") + "。") : String(scene.hint_zh || "");
+    } else if (sleepVeilOpen && scene) {
       // Show only the first 1-2 short gentle clauses so the screen stays spacious & calm
       const rawJa = String(scene.text_ja || "");
       const sents = rawJa.split("。").filter(Boolean);
@@ -15861,7 +15866,7 @@ function updateSleepLiveVeil(t) {
   }
   if (zhEl) {
     zhEl.classList.toggle("hidden", !sleepVeilOpen);
-    if (sleepVeilOpen && scene) zhEl.textContent = scene.hint_zh || "";
+    if (sleepVeilOpen && scene) zhEl.textContent = isZhGuide ? "" : (scene.hint_zh || "");
   }
 }
 
@@ -15925,7 +15930,7 @@ function renderSleepStage() {
   const mins = Math.max(1, Math.round((ep.duration_sec || 1200) / 60));
   const dateLbl = formatSleepDateBadge(ep.date);
   const ovEl = document.getElementById("sleep-overline");
-  if (ovEl) ovEl.textContent = `${dateLbl || "今夜"} · ${ambCn} · 约 ${mins} 分`;
+  if (ovEl) ovEl.textContent = `${dateLbl || "今夜"} · ${ep.night_label || ambCn} · 约 ${mins} 分`;
   const stEl = document.getElementById("sleep-status-pill");
   if (stEl) {
     const done = isSleepDone(ep.date);
@@ -16133,7 +16138,7 @@ function openSleepLibrarySheet() {
     return `
       <button type="button" class="gpod-sheet-row${act ? " active" : ""}" onclick="closeModal();selectSleepEpisode(${idx}, true, false);">
         <span class="gpod-sr-left">
-          <span class="gpod-sr-pt" lang="ja"><span class="sleep-dot${done ? " done" : ""}"></span><span>${escapeHtml(ep.title_ja || "")}</span><span class="sleep-date-tag">${escapeHtml(dateLbl)}</span></span>
+          <span class="gpod-sr-pt" lang="ja"><span class="sleep-dot${done ? " done" : ""}"></span><span>${escapeHtml(ep.title_ja || "")}</span><span class="sleep-date-tag">${escapeHtml(dateLbl + (Number(ep.night) > 0 ? ` · 第${Number(ep.night)}晚` : ""))}</span></span>
           <span class="gpod-sr-sub">${escapeHtml([ep.title_zh, ep.subtitle_zh].filter(Boolean).join(" · "))}</span>
         </span>
         <span class="gpod-sr-right">${rightMeta}</span>
