@@ -1,8 +1,8 @@
 {
   "version": "gpod_v3_qq_real_pace_no_intro",
-  "updated_at": "2026-11-30 04:10 PT",
+  "updated_at": "2026-12-01 04:10 PT",
   "hosts": "文涛 · 文道 · 子东",
-  "count": 35,
+  "count": 39,
   "episodes": [
     {
       "gid": "G-026",
@@ -426,6 +426,46 @@
       "created_date": "2026-11-28"
     },
     {
+      "gid": "G-009",
+      "point": "〜ぶりに",
+      "point_keys": [
+        "〜ぶりに"
+      ],
+      "meaning": "时隔……",
+      "twin": "",
+      "hook": "时隔……",
+      "example_ja": "昨日の同窓会で、十年ぶりに高校時代の親友に会った。",
+      "example_zh": "在昨天的同学会上，时隔十年见到了高中时代的挚友。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 98.1,
+      "duration_label": "1:38",
+      "audio_url": "./audio/grammar_pods/gpod_G-009.mp3?v=c3ff708e",
+      "sig": "c3ff708ed12a",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-01"
+    },
+    {
+      "gid": "G-012",
+      "point": "〜うえで",
+      "point_keys": [
+        "〜うえで"
+      ],
+      "meaning": "……之后再;辞书形＋うえで 表示「在……方面」,这一用法待验",
+      "twin": "",
+      "hook": "……之后再;辞书形＋うえで 表示「在……方面」,这一用法待验",
+      "example_ja": "契約書の内容をよく確認したうえで、サインをしてください。",
+      "example_zh": "请仔细确认合同书的内容之后再签字。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 114.1,
+      "duration_label": "1:54",
+      "audio_url": "./audio/grammar_pods/gpod_G-012.mp3?v=077229cd",
+      "sig": "077229cd4ed8",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-01"
+    },
+    {
       "gid": "G-020",
       "point": "〜ごとに",
       "point_keys": [
@@ -484,6 +524,26 @@
       "sig": "c147368af740",
       "hosts": "文涛 · 文道 · 子东",
       "created_date": "2026-11-29"
+    },
+    {
+      "gid": "G-030",
+      "point": "〜ばかり",
+      "point_keys": [
+        "〜ばかり"
+      ],
+      "meaning": "光是、净是",
+      "twin": "",
+      "hook": "光是、净是",
+      "example_ja": "息子は宿題もせずに、毎日ゲームばかりしている。",
+      "example_zh": "儿子连作业都不做，每天光顾着打游戏。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 98.2,
+      "duration_label": "1:38",
+      "audio_url": "./audio/grammar_pods/gpod_G-030.mp3?v=161c8145",
+      "sig": "161c81452202",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-01"
     },
     {
       "gid": "G-054",
@@ -624,6 +684,26 @@
       "sig": "77ad9a8c8b1f",
       "hosts": "文涛 · 文道 · 子东",
       "created_date": "2026-11-29"
+    },
+    {
+      "gid": "G-120",
+      "point": "〜うちに",
+      "point_keys": [
+        "〜うちに"
+      ],
+      "meaning": "趁着……",
+      "twin": "",
+      "hook": "趁着……",
+      "example_ja": "料理が冷めないうちに、どうぞ温かいうちに召し上がってください。",
+      "example_zh": "趁着菜还没凉，请趁热享用吧。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 96.5,
+      "duration_label": "1:37",
+      "audio_url": "./audio/grammar_pods/gpod_G-120.mp3?v=2bb082b9",
+      "sig": "2bb082b9a2bc",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-01"
     },
     {
       "gid": "G-129",

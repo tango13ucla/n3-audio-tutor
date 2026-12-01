@@ -154,7 +154,15 @@
       "uchi28_s3a_watts_tassajara_part1",
       "uchi28_s3b_bluebottle_kissaten_part2",
       "uchi28_s4_world_forest_bathing"
+    ],
+    "2026-12-01": [
+      "uchi29_s1_news_fallback",
+      "uchi29_s2a_kurosawa_lucas_part1",
+      "uchi29_s2b_kagemusha_rescue_part2",
+      "uchi29_s3a_levis_kojima_part1",
+      "uchi29_s3b_nagasawa_sonoma_part2",
+      "uchi29_s4_world_craft_capsule"
     ]
   },
-  "last_date": "2026-11-30"
+  "last_date": "2026-12-01"
 }
