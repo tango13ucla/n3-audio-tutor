@@ -2838,6 +2838,7 @@ html = r"""<!DOCTYPE html>
     inset: 0;
     pointer-events: none;
     z-index: 115;
+    contain: strict;
     opacity: var(--grain-op);
     mix-blend-mode: var(--grain-blend);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.14 0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23w)'/%3E%3C/svg%3E");
@@ -4332,8 +4333,9 @@ html = r"""<!DOCTYPE html>
     border-radius: 2px;
     object-fit: cover;
     object-position: center;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .radio-art-img.is-swapping { opacity: 0.14; }
 
   /* Quiet Borderless Story Reel on Episode Review Completion */
   .rv-triptych {
@@ -4452,7 +4454,35 @@ html = r"""<!DOCTYPE html>
   @media (max-height: 700px) {
     .radio-dock { gap: 8px; padding-top: 6px; }
   }
-  .scrub-wrap { width: 100%; }
+  .scrub-wrap { width: 100%; position: relative; }
+  .scrub-bubble {
+    position: absolute;
+    left: var(--bx, 50%);
+    bottom: calc(100% + 6px);
+    transform: translate3d(-50%, 5px, 0) scale(0.94);
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--sheet-top);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: inset 0 1px 0 var(--card-rim), 0 8px 22px rgba(15, 28, 46, 0.14);
+    color: var(--sumi);
+    font-size: 11.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    max-width: 86%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 24;
+    transition: opacity 0.12s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .scrub-bubble.show {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
   .zen-range {
     -webkit-appearance: none;
     appearance: none;
@@ -8058,28 +8088,38 @@ html = r"""<!DOCTYPE html>
     touch-action: none;
     cursor: pointer;
     will-change: transform, opacity;
+    animation: vcCardLiftIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes vcCardLiftIn {
+    from { opacity: 0.45; transform: translate3d(0, 7px, 0) scale(0.988); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
   .vc-card.dragging {
     transition: none !important;
+    animation: none !important;
     cursor: grabbing;
   }
   .vc-card.settling {
-    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    animation: none !important;
+    transition: transform 0.3s cubic-bezier(0.34, 1.38, 0.64, 1), opacity 0.22s ease;
   }
   .vc-card.fly-right {
+    animation: none !important;
     transform: translate3d(122%, 10px, 0) rotate(8deg) !important;
     opacity: 0 !important;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
   }
   .vc-card.fly-left {
+    animation: none !important;
     transform: translate3d(-122%, 10px, 0) rotate(-8deg) !important;
     opacity: 0 !important;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
   }
   .vc-card.fly-up {
+    animation: none !important;
     transform: translate3d(0, -118%, 0) scale(0.96) !important;
     opacity: 0 !important;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
   }
 
   .vc-stamp {
@@ -8093,6 +8133,7 @@ html = r"""<!DOCTYPE html>
     opacity: 0;
     pointer-events: none;
     background: var(--washi);
+    will-change: transform, opacity;
   }
   .vc-stamp.right {
     left: 4px;
@@ -8532,8 +8573,8 @@ html = r"""<!DOCTYPE html>
     gap: 0;
   }
   @keyframes zenOrbListen {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 var(--moss-soft); }
-    50% { transform: scale(1.03); box-shadow: 0 0 0 10px transparent; }
+    0% { transform: scale(1); opacity: 0.62; }
+    100% { transform: scale(1.44); opacity: 0; }
   }
   @keyframes zenOrbSpeak {
     0%, 100% { transform: scale(1); opacity: 0.88; }
@@ -8552,9 +8593,21 @@ html = r"""<!DOCTYPE html>
     align-items: center;
     justify-content: center;
     margin-bottom: 11px;
+    position: relative;
+    isolation: isolate;
     transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, transform 0.22s ease;
     cursor: pointer;
     touch-action: manipulation;
+  }
+  .vc-voice-orb::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
   }
   .vc-voice-orb svg { width: 19px; height: 19px; }
   .vc-voice-orb.is-speaking {
@@ -8569,7 +8622,10 @@ html = r"""<!DOCTYPE html>
     background: var(--moss-soft);
     color: var(--moss);
     box-shadow: none;
-    animation: zenOrbListen 1.55s ease-in-out infinite;
+  }
+  .vc-voice-orb.is-listening::before {
+    will-change: transform, opacity;
+    animation: zenOrbListen 1.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
   .vc-voice-orb.is-ok {
     border-color: var(--moss-border);
@@ -10654,23 +10710,38 @@ html = r"""<!DOCTYPE html>
     letter-spacing: 0.04em;
   }
 
-  /* 5. Unified 5px Museum Harikomi Print Mats + Living Andon Lantern Halo on ALL Visual Frames */
+  /* 5. Unified 5px Museum Harikomi Print Mats + 0-Repaint GPU Living Andon Lantern Halo on ALL Visual Frames */
   @keyframes hasuiLanternGlow {
-    0%, 100% { box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.24), 0 12px 32px var(--lantern-glow), var(--print-shadow); }
-    50% { box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.44), 0 14px 40px var(--lantern-glow), var(--print-shadow); }
+    0%, 100% { opacity: 0.48; transform: scale(0.994); }
+    50% { opacity: 0.92; transform: scale(1.012); }
   }
   .radio-art-card {
     padding: 5px;
     border-radius: 3px;
+    overflow: visible;
+    isolation: isolate;
     box-shadow: inset 0 1px 0 var(--card-rim), var(--print-shadow);
-    transition: opacity 0.2s ease, box-shadow 0.5s var(--ease-baren);
+    transition: opacity 0.2s ease;
+  }
+  .radio-art-card::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 5px;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.36), 0 14px 38px var(--lantern-glow);
+    opacity: 0;
+    transform: scale(0.994);
+    transition: opacity 0.45s var(--ease-baren);
   }
   .radio-art-card::after {
     inset: 5px;
     border-radius: 1.5px;
     border: 1px solid rgba(21, 33, 48, 0.14);
   }
-  .radio-art-card.is-playing {
+  .radio-art-card.is-playing::before {
+    will-change: transform, opacity;
     animation: hasuiLanternGlow 4.2s ease-in-out infinite;
   }
   .radio-art-img { border-radius: 1.5px; }
@@ -10724,6 +10795,22 @@ html = r"""<!DOCTYPE html>
   .zb-sub-bar {
     height: 1.75px;
     border-radius: 1px;
+  }
+
+  /* 7. Fluid Radio Channel Slides, Ledger Smooth Expand & Reduced-Motion Guard */
+  @keyframes radioSlideR { from { opacity: 0.45; transform: translate3d(12px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  @keyframes radioSlideL { from { opacity: 0.45; transform: translate3d(-12px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  .radio-stage-slide-r { animation: radioSlideR 0.19s var(--ease-baren); }
+  .radio-stage-slide-l { animation: radioSlideL 0.19s var(--ease-baren); }
+  @keyframes liExtraIn { from { opacity: 0; transform: translate3d(0, -4px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  .li-extra:not(:empty) { animation: liExtraIn 0.19s var(--ease-baren); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 </style>
 </head>
@@ -10780,7 +10867,7 @@ html = r"""<!DOCTYPE html>
             <div class="radio-chap" id="radio-chap-lbl">逐客茶</div>
             <h2 class="radio-topic" id="radio-live-title">日本文化夜话</h2>
             <div class="radio-art-card" id="radio-art-card" style="display:none;" onclick="openStoryArtModal()">
-              <img class="radio-art-img" id="radio-art-img" src="" alt="" />
+              <img class="radio-art-img" id="radio-art-img" src="" decoding="async" alt="" />
             </div>
             <p class="radio-ja" id="radio-live-ja" lang="ja"></p>
           </div>
@@ -10802,6 +10889,7 @@ html = r"""<!DOCTYPE html>
           <div class="chapter-strip" id="radio-chap-pills"></div>
 
           <div class="scrub-wrap">
+            <span class="scrub-bubble" id="radio-scrub-bubble" aria-hidden="true">00:00</span>
             <input type="range" class="zen-range" id="radio-seek" min="0" max="2100" value="0" step="1" oninput="onRadioScrubPreview(this.value)" onchange="onRadioScrubCommit(this.value)" />
             <div class="time-pair">
               <span id="radio-cur-time">00:00</span>
@@ -10850,6 +10938,7 @@ html = r"""<!DOCTYPE html>
           <div class="chapter-strip" id="gpod-ep-pills"></div>
 
           <div class="scrub-wrap">
+            <span class="scrub-bubble" id="gpod-scrub-bubble" aria-hidden="true">00:00</span>
             <input type="range" class="zen-range" id="gpod-seek" min="0" max="160" value="0" step="1" oninput="onGpodScrubPreview(this.value)" onchange="onGpodScrubCommit(this.value)" />
             <div class="time-pair">
               <span id="gpod-cur-time">00:00</span>
@@ -10895,6 +10984,7 @@ html = r"""<!DOCTYPE html>
           <div class="chapter-strip" id="sleep-act-pills"></div>
 
           <div class="scrub-wrap">
+            <span class="scrub-bubble" id="sleep-scrub-bubble" aria-hidden="true">00:00</span>
             <input type="range" class="zen-range" id="sleep-seek" min="0" max="1200" value="0" step="1" oninput="onSleepScrubPreview(this.value)" onchange="onSleepScrubCommit(this.value)" />
             <div class="time-pair">
               <span id="sleep-cur-time">00:00</span>
@@ -11568,7 +11658,15 @@ function showAppModal() {
   const mm = document.getElementById("app-modal");
   const mc = document.getElementById("modal-content");
   if (!mm || !mc || !mc.addEventListener) return;
-  let dragging = false, sy = 0, dy = 0, st = 0, rafId = 0;
+  const hasScrolledInner = (target) => {
+    let el = target;
+    while (el && el !== mc) {
+      if ((el.scrollHeight || 0) > (el.clientHeight || 0) + 2 && (el.scrollTop || 0) > 2) return true;
+      el = el.parentElement;
+    }
+    return (mc.scrollTop || 0) > 2;
+  };
+  let dragging = false, sy = 0, sx = 0, dy = 0, st = 0, rafId = 0, touchArmed = false;
   const applyDragFrame = () => {
     rafId = 0;
     if (!dragging) return;
@@ -11580,20 +11678,27 @@ function showAppModal() {
   mc.addEventListener("touchstart", e => {
     if (!mm.classList.contains("open") || !e.touches || e.touches.length !== 1) return;
     if (window.innerWidth > 859 && window.innerHeight > 520) return;
-    if ((mc.scrollTop || 0) > 2) return;
+    if (hasScrolledInner(e.target)) return;
     const tag = (e.target && e.target.tagName || "").toLowerCase();
     if (tag === "input" || tag === "textarea") return;
     sy = fpY(e.touches[0]);
+    sx = fpX(e.touches[0]);
     dy = 0;
     st = performance.now();
     dragging = false;
+    touchArmed = true;
   }, { passive: true });
   mc.addEventListener("touchmove", e => {
-    if (!mm.classList.contains("open") || !e.touches || e.touches.length !== 1) return;
+    if (!touchArmed || !mm.classList.contains("open") || !e.touches || e.touches.length !== 1) return;
     if (window.innerWidth > 859 && window.innerHeight > 520) return;
     const curDy = fpY(e.touches[0]) - sy;
+    const curDx = fpX(e.touches[0]) - sx;
     if (!dragging) {
-      if ((mc.scrollTop || 0) > 2 || curDy < 10) return;
+      if (Math.abs(curDy) < 8 && Math.abs(curDx) < 8) return;
+      if (hasScrolledInner(e.target) || curDy < 10 || curDy <= Math.abs(curDx) * 1.15) {
+        touchArmed = false;
+        return;
+      }
       dragging = true;
       mc.classList.add("sheet-dragging");
       mm.classList.add("sheet-dragging");
@@ -11605,6 +11710,7 @@ function showAppModal() {
     }
   }, { passive: false });
   const endSheetDrag = () => {
+    touchArmed = false;
     if (!dragging) return;
     dragging = false;
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
@@ -14577,31 +14683,72 @@ function formatMMSS(sec) {
   return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
 }
 
-function paintRadioSeekProgress(t) {
+function updateScrubBubble(bubbleId, curVal, dur, label) {
+  const b = document.getElementById(bubbleId);
+  if (!b) return;
+  const d = Math.max(1, dur || 1);
+  const pct = Math.max(10, Math.min(90, ((curVal || 0) / d) * 100));
+  if (b.style && typeof b.style.setProperty === "function") {
+    b.style.setProperty("--bx", pct.toFixed(1) + "%");
+  }
+  const timeStr = formatMMSS(curVal || 0);
+  b.textContent = label ? `${timeStr} · ${label}` : timeStr;
+  b.classList.add("show");
+}
+
+function hideScrubBubble(bubbleId) {
+  const b = document.getElementById(bubbleId);
+  if (b) b.classList.remove("show");
+}
+
+let lastRadioPillTxt = "";
+let lastRadioStatusTxt = "";
+let lastRadioCtaTxt = "";
+
+function paintRadioSeekProgress(t, isScrubbing) {
   const seekEl = document.getElementById("radio-seek");
-  const pillEl = document.getElementById("radio-date-pill");
-  const statusEl = document.getElementById("radio-status-pill");
-  const ctaTxtEl = document.getElementById("radio-review-cta-txt");
   const dur = Math.max(1, (radioPlayer.duration && isFinite(radioPlayer.duration)) ? radioPlayer.duration : (DATA.radio.duration_sec || 2100));
-  const rm = computeDaily120Metrics();
-  if (pillEl) {
-    const hostsLabel = DATA.radio.hosts || "文涛 · 文道 · 子东";
-    pillEl.textContent = `锵锵三人行 · ${hostsLabel}`;
-  }
-  if (statusEl) {
-    statusEl.textContent = rm.radioDone
-      ? "已圆满 ✓"
-      : (rm.radioAudioDone && !rm.radioReviewDone ? "待复盘" : "");
-  }
-  if (ctaTxtEl && rm.radioAudioDone && !rm.radioReviewDone) {
-    const curRatio = (t || 0) / dur;
-    ctaTxtEl.textContent = (curRatio >= 0.96 || radioPlayer.ended)
-      ? "本集已播完 · 3 分钟收尾复盘"
-      : "今日已听完 · 随时可做收尾复盘";
+  const radioDur = Math.max(600, DATA.radio.duration_sec || 2100);
+  const listenedSec = Math.min(radioDur, Math.max(0, A.radioMaxSec || 0));
+  const radioAudioDone = (listenedSec / (radioDur * 0.92)) >= 0.98 || (A.radioDone || 0) > 0;
+  if (!isScrubbing) {
+    const rvItemsList = (DATA.radio && Array.isArray(DATA.radio.review_items)) ? DATA.radio.review_items : [];
+    const rvSt = (A.radioReview && A.radioReview.sig === RADIO_SIG && A.radioReview.date === DATA.plan_date) ? A.radioReview : null;
+    const radioReviewDone = rvItemsList.length === 0 || !!(rvSt && rvSt.done);
+    const radioDone = radioAudioDone && radioReviewDone;
+    const pillEl = document.getElementById("radio-date-pill");
+    if (pillEl) {
+      const nextPill = `锵锵三人行 · ${DATA.radio.hosts || "文涛 · 文道 · 子东"}`;
+      if (nextPill !== lastRadioPillTxt || pillEl.textContent !== nextPill) {
+        lastRadioPillTxt = nextPill;
+        pillEl.textContent = nextPill;
+      }
+    }
+    const statusEl = document.getElementById("radio-status-pill");
+    if (statusEl) {
+      const nextStatus = radioDone
+        ? "已圆满 ✓"
+        : (radioAudioDone && !radioReviewDone ? "待复盘" : "");
+      if (nextStatus !== lastRadioStatusTxt || statusEl.textContent !== nextStatus) {
+        lastRadioStatusTxt = nextStatus;
+        statusEl.textContent = nextStatus;
+      }
+    }
+    const ctaTxtEl = document.getElementById("radio-review-cta-txt");
+    if (ctaTxtEl && radioAudioDone && !radioReviewDone) {
+      const curRatio = (t || 0) / dur;
+      const nextCta = (curRatio >= 0.96 || radioPlayer.ended)
+        ? "本集已播完 · 3 分钟收尾复盘"
+        : "今日已听完 · 随时可做收尾复盘";
+      if (nextCta !== lastRadioCtaTxt || ctaTxtEl.textContent !== nextCta) {
+        lastRadioCtaTxt = nextCta;
+        ctaTxtEl.textContent = nextCta;
+      }
+    }
   }
   if (seekEl) {
     const curPct = Math.max(0, Math.min(100, ((t || 0) / dur) * 100));
-    const maxPct = rm.radioAudioDone ? 100 : Math.max(curPct, Math.min(100, ((A.radioMaxSec || 0) / dur) * 100));
+    const maxPct = radioAudioDone ? 100 : Math.max(curPct, Math.min(100, ((A.radioMaxSec || 0) / dur) * 100));
     seekEl.style.backgroundImage = `linear-gradient(to right, var(--moss) 0%, var(--moss) ${curPct.toFixed(1)}%, var(--moss-border) ${curPct.toFixed(1)}%, var(--moss-border) ${maxPct.toFixed(1)}%, var(--track) ${maxPct.toFixed(1)}%, var(--track) 100%)`;
   }
 }
@@ -14711,6 +14858,7 @@ function getCurrentRadioArtworkUrl() {
   return (DATA.radio && DATA.radio.artwork_url) || "./icon-512.png";
 }
 
+let curRadioArtSrc = "";
 function updateRadioArtwork(chapObj) {
   const artCard = document.getElementById("radio-art-card");
   const artImg = document.getElementById("radio-art-img");
@@ -14720,9 +14868,27 @@ function updateRadioArtwork(chapObj) {
     artCard.style.display = "none";
     return;
   }
-  if (artImg.getAttribute("src") !== imgSrc) {
-    artImg.src = imgSrc;
-    artImg.alt = (chapObj && chapObj.title) || "";
+  const altTxt = (chapObj && chapObj.title) || "";
+  if (curRadioArtSrc !== imgSrc) {
+    const hadPrev = !!curRadioArtSrc;
+    curRadioArtSrc = imgSrc;
+    artImg.alt = altTxt;
+    if (!hadPrev || typeof Image !== "function" || typeof requestAnimationFrame !== "function") {
+      artImg.src = imgSrc;
+    } else {
+      const pre = new Image();
+      pre.src = imgSrc;
+      const swap = () => {
+        if (curRadioArtSrc !== imgSrc) return;
+        artImg.classList.add("is-swapping");
+        requestAnimationFrame(() => {
+          artImg.src = imgSrc;
+          requestAnimationFrame(() => artImg.classList.remove("is-swapping"));
+        });
+      };
+      if (typeof pre.decode === "function") pre.decode().then(swap).catch(swap);
+      else { pre.onload = swap; pre.onerror = swap; }
+    }
   }
   artCard.style.display = "flex";
 }
@@ -14741,7 +14907,7 @@ function renderReviewStoryGalleryHTML() {
     <div class="rv-triptych">
       ${storyArts.slice(0, 6).map((art, idx) => `
         <button type="button" class="rv-triptych-item" onclick="openStoryArtModal(${idx})" aria-label="${escapeHtml(art.title)}">
-          <img src="${escapeHtml(art.img)}" alt="${escapeHtml(art.title)}" class="rv-triptych-img" />
+          <img src="${escapeHtml(art.img)}" alt="${escapeHtml(art.title)}" class="rv-triptych-img" decoding="async" loading="lazy" />
           ${art.video_url ? `<span class="rv-triptych-play" aria-hidden="true">▶</span>` : ""}
           <span class="rv-triptych-cap">${escapeHtml(art.title)}</span>
         </button>
@@ -14975,6 +15141,17 @@ let radioScrubActive = false;
 let radioScrubRaf = 0;
 let radioScrubVal = 0;
 
+function getRadioChapterLabelAt(sec) {
+  const chaps = (DATA.radio && DATA.radio.chapters) || [];
+  let lbl = "";
+  for (let i = 0; i < chaps.length; i++) {
+    if ((sec || 0) >= (chaps[i].start || 0) - 0.5) {
+      lbl = String(chaps[i].title || "").replace(/^[①②③④⑤⑥]\s*/, "");
+    }
+  }
+  return lbl;
+}
+
 function onRadioScrubPreview(val) {
   const nextT = parseFloat(val) || 0;
   radioScrubActive = true;
@@ -14985,7 +15162,9 @@ function onRadioScrubPreview(val) {
     radioScrubRaf = 0;
     const curTimeEl = document.getElementById("radio-cur-time");
     if (curTimeEl) curTimeEl.textContent = formatMMSS(radioScrubVal);
-    paintRadioSeekProgress(radioScrubVal);
+    paintRadioSeekProgress(radioScrubVal, true);
+    const dur = Math.max(1, (radioPlayer.duration && isFinite(radioPlayer.duration)) ? radioPlayer.duration : (DATA.radio.duration_sec || 2100));
+    updateScrubBubble("radio-scrub-bubble", radioScrubVal, dur, getRadioChapterLabelAt(radioScrubVal));
   };
   if (!radioScrubRaf && typeof requestAnimationFrame === "function") radioScrubRaf = requestAnimationFrame(paintPreview);
   else if (typeof requestAnimationFrame !== "function") paintPreview();
@@ -14999,6 +15178,7 @@ function onRadioScrubCommit(val) {
   }
   const seekEl = document.getElementById("radio-seek");
   if (seekEl) seekEl.classList.remove("is-scrubbing");
+  hideScrubBubble("radio-scrub-bubble");
   ensureRadioReady();
   const nextT = parseFloat(val) || 0;
   applyRadioSeek(nextT);
@@ -15066,7 +15246,9 @@ function renderRadioChapters(activeChapIdx) {
   const syncStripLayout = () => {
     const activeBtn = strip.querySelector ? strip.querySelector(".chap-link.active") : null;
     if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
-      try { activeBtn.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" }); } catch (e) {}
+      try {
+        activeBtn.scrollIntoView({ behavior: (activeMode === "radio" && radioInitialized) ? "smooth" : "auto", inline: "center", block: "nearest" });
+      } catch (e) {}
     }
     updateChapterStripFade(strip);
   };
@@ -15651,7 +15833,9 @@ function syncGpodPlayUI(optimisticPlaying) {
   const btn = document.getElementById("gpod-play-btn");
   if (btn) btn.textContent = playing ? "暂停" : "连播";
   const tabBtn = document.getElementById("tab-radio");
-  const anyPlaying = playing || (typeof radioPlayer !== "undefined" && !radioPlayer.paused);
+  const anyPlaying = playing
+    || (typeof radioPlayer !== "undefined" && !radioPlayer.paused)
+    || (typeof sleepPlayer !== "undefined" && !sleepPlayer.paused);
   if (tabBtn) tabBtn.classList.toggle("is-playing", anyPlaying);
   const bTabBtn = document.getElementById("btab-radio");
   if (bTabBtn) bTabBtn.classList.toggle("is-playing", anyPlaying);
@@ -15780,16 +15964,36 @@ function seekGpodBy(delta) {
   seekGpodTo((gpodPlayer.currentTime || 0) + delta);
 }
 
+let gpodScrubRaf = 0;
+let gpodScrubVal = 0;
+
 function onGpodScrubPreview(val) {
   gpodScrubActive = true;
-  const t = parseFloat(val) || 0;
-  const curEl = document.getElementById("gpod-cur-time");
-  if (curEl) curEl.textContent = formatMMSS(t);
-  paintGpodSeek(t);
+  gpodScrubVal = parseFloat(val) || 0;
+  const seekEl = document.getElementById("gpod-seek");
+  if (seekEl) seekEl.classList.add("is-scrubbing");
+  const paintPrev = () => {
+    gpodScrubRaf = 0;
+    const ep = getCurrentGpodEpisode();
+    const dur = Math.max(1, (gpodPlayer.duration && isFinite(gpodPlayer.duration)) ? gpodPlayer.duration : ((ep && ep.duration_sec) || 150));
+    const curEl = document.getElementById("gpod-cur-time");
+    if (curEl) curEl.textContent = formatMMSS(gpodScrubVal);
+    paintGpodSeek(gpodScrubVal, dur);
+    updateScrubBubble("gpod-scrub-bubble", gpodScrubVal, dur, ep && ep.point ? ep.point : "");
+  };
+  if (!gpodScrubRaf && typeof requestAnimationFrame === "function") gpodScrubRaf = requestAnimationFrame(paintPrev);
+  else if (typeof requestAnimationFrame !== "function") paintPrev();
 }
 
 function onGpodScrubCommit(val) {
   gpodScrubActive = false;
+  if (gpodScrubRaf && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(gpodScrubRaf);
+    gpodScrubRaf = 0;
+  }
+  const seekEl = document.getElementById("gpod-seek");
+  if (seekEl) seekEl.classList.remove("is-scrubbing");
+  hideScrubBubble("gpod-scrub-bubble");
   seekGpodTo(parseFloat(val) || 0);
 }
 
@@ -15812,10 +16016,15 @@ function onGpodRightAction() {
   openGpodQueueSheet();
 }
 
+const RADIO_CH_ORDER = ["daily", "gpod", "sleep"];
 function switchRadioChannel(ch, opts) {
   if (ch !== "daily" && ch !== "gpod" && ch !== "sleep") return;
   if (ch === "gpod" && !GPOD_LIST.length) return;
   if (ch === "sleep" && (typeof SLEEP_LIST === "undefined" || !SLEEP_LIST.length)) return;
+  const prevCh = radioChannel;
+  const dirCls = (prevCh !== ch)
+    ? (RADIO_CH_ORDER.indexOf(ch) > RADIO_CH_ORDER.indexOf(prevCh) ? "radio-stage-slide-r" : "radio-stage-slide-l")
+    : "";
   radioChannel = ch;
   if (radioReviewOpen) {
     radioReviewOpen = false;
@@ -15826,9 +16035,14 @@ function switchRadioChannel(ch, opts) {
   const pStage = document.getElementById("radio-player-stage");
   const gStage = document.getElementById("radio-gpod-stage");
   const sStage = document.getElementById("radio-sleep-stage");
+  [pStage, gStage, sStage].forEach(el => {
+    if (el) el.classList.remove("radio-stage-slide-r", "radio-stage-slide-l");
+  });
   if (pStage) pStage.classList.toggle("hidden", ch !== "daily");
   if (gStage) gStage.classList.toggle("hidden", ch !== "gpod");
   if (sStage) sStage.classList.toggle("hidden", ch !== "sleep");
+  const activeStage = ch === "daily" ? pStage : (ch === "gpod" ? gStage : sStage);
+  if (activeStage && dirCls) activeStage.classList.add(dirCls);
   renderRadioSubnav();
   if (ch === "gpod") {
     gpodInlineMode = false;
@@ -16232,8 +16446,10 @@ function paintSleepSeek(curT, durOpt) {
   if (seek) {
     seek.max = Math.ceil(dur);
     if (!sleepScrubActive) seek.value = Math.floor(clamped);
-    if (seek.style && typeof seek.style.setProperty === "function") {
-      seek.style.setProperty("--p", ((clamped / dur) * 100).toFixed(1) + "%");
+    const pct = Math.max(0, Math.min(100, (clamped / dur) * 100));
+    if (seek.style) {
+      if (typeof seek.style.setProperty === "function") seek.style.setProperty("--p", pct.toFixed(1) + "%");
+      seek.style.backgroundImage = `linear-gradient(to right, var(--moss) 0%, var(--moss) ${pct.toFixed(1)}%, var(--track) ${pct.toFixed(1)}%, var(--track) 100%)`;
     }
   }
   const curEl = document.getElementById("sleep-cur-time");
@@ -16456,17 +16672,66 @@ function jumpSleepAct(actNum) {
   if (sleepPlayer.paused) toggleSleepPlay(true);
 }
 
+let sleepScrubRaf = 0;
+let sleepScrubVal = 0;
+
+function getSleepActLabelAt(ep, sec) {
+  if (!ep || !Array.isArray(ep.acts) || !ep.acts.length) return "";
+  let lbl = "";
+  for (let i = 0; i < ep.acts.length; i++) {
+    const n = Number(ep.acts[i].act) || (i + 1);
+    const st = typeof getSleepActStartSec === "function" ? getSleepActStartSec(ep, n) : 0;
+    if ((sec || 0) >= st - 0.5) lbl = ep.acts[i].name_zh || ep.acts[i].name_ja || "";
+  }
+  return lbl;
+}
+
 function onSleepScrubPreview(val) {
   sleepScrubActive = true;
-  const t = parseFloat(val) || 0;
-  paintSleepSeek(t);
-  updateSleepLiveVeil(t);
+  sleepScrubVal = parseFloat(val) || 0;
+  const seek = document.getElementById("sleep-seek");
+  if (seek) seek.classList.add("is-scrubbing");
+  const paintPrev = () => {
+    sleepScrubRaf = 0;
+    const ep = getCurrentSleepEpisode();
+    const dur = Math.max(1, (ep && sleepLoadedDate === ep.date && sleepPlayer.duration && isFinite(sleepPlayer.duration)) ? sleepPlayer.duration : ((ep && ep.duration_sec) || 1200));
+    paintSleepSeek(sleepScrubVal, dur);
+    updateSleepLiveVeil(sleepScrubVal);
+    updateScrubBubble("sleep-scrub-bubble", sleepScrubVal, dur, getSleepActLabelAt(ep, sleepScrubVal));
+  };
+  if (!sleepScrubRaf && typeof requestAnimationFrame === "function") sleepScrubRaf = requestAnimationFrame(paintPrev);
+  else if (typeof requestAnimationFrame !== "function") paintPrev();
 }
 
 function onSleepScrubCommit(val) {
   sleepScrubActive = false;
+  if (sleepScrubRaf && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(sleepScrubRaf);
+    sleepScrubRaf = 0;
+  }
+  const seek = document.getElementById("sleep-seek");
+  if (seek) seek.classList.remove("is-scrubbing");
+  hideScrubBubble("sleep-scrub-bubble");
   seekSleepTo(parseFloat(val) || 0);
 }
+
+(function bindScrubSafetyCleanup() {
+  [
+    ["radio-seek", "radio-scrub-bubble", () => { radioScrubActive = false; }],
+    ["gpod-seek", "gpod-scrub-bubble", () => { gpodScrubActive = false; }],
+    ["sleep-seek", "sleep-scrub-bubble", () => { sleepScrubActive = false; }]
+  ].forEach(([sid, bid, resetFn]) => {
+    const el = document.getElementById(sid);
+    if (!el || typeof el.addEventListener !== "function") return;
+    const clean = () => {
+      el.classList.remove("is-scrubbing");
+      hideScrubBubble(bid);
+      resetFn();
+    };
+    el.addEventListener("pointerup", clean, { passive: true });
+    el.addEventListener("pointercancel", clean, { passive: true });
+  });
+})();
 
 function openSleepLibrarySheet() {
   if (!SLEEP_LIST.length) return;
@@ -19580,10 +19845,12 @@ function bindRadioReviewCardGestures(cardEl) {
     if (!tracking || !hasDragged) return;
     cardEl.style.transform = `translate3d(${lastDx.toFixed(1)}px, ${(lastDy * 0.42).toFixed(1)}px, 0) rotate(${(lastDx * 0.036).toFixed(2)}deg)`;
     if (lastDx > 18) {
-      if (stR) stR.style.opacity = String(Math.min(1, (lastDx - 16) / 50));
+      const p = Math.min(1, (lastDx - 16) / 50);
+      if (stR) { stR.style.opacity = String(p); stR.style.transform = `scale(${(0.86 + p * 0.16).toFixed(3)})`; }
       if (stL) stL.style.opacity = "0";
     } else if (lastDx < -18) {
-      if (stL) stL.style.opacity = String(Math.min(1, (-lastDx - 16) / 50));
+      const p = Math.min(1, (-lastDx - 16) / 50);
+      if (stL) { stL.style.opacity = String(p); stL.style.transform = `scale(${(0.86 + p * 0.16).toFixed(3)})`; }
       if (stR) stR.style.opacity = "0";
     } else {
       if (stR) stR.style.opacity = "0";
@@ -21316,6 +21583,14 @@ document.addEventListener("keydown", e => {
     if (e.key === "Escape") e.target.blur();
     return;
   }
+  const jfs = document.getElementById("jpv-fs-overlay");
+  if (jfs && jfs.classList.contains("open")) {
+    if (e.key === "Escape" && typeof closeJpVideoLandscape === "function") {
+      e.preventDefault();
+      closeJpVideoLandscape();
+    }
+    return;
+  }
   if (document.getElementById("app-modal").classList.contains("open")) {
     if (e.key === "Escape") closeModal();
     return;
@@ -21356,6 +21631,18 @@ document.addEventListener("keydown", e => {
         e.preventDefault();
         if (rvMode !== "done") handleRadioReviewRelearn();
       }
+      return;
+    }
+    if (radioChannel === "sleep") {
+      if (e.key === " ") { e.preventDefault(); toggleSleepPlay(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); seekSleepBy(-15); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); seekSleepBy(15); }
+      return;
+    }
+    if (radioChannel === "gpod") {
+      if (e.key === " ") { e.preventDefault(); toggleGpodPlay(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); seekGpodBy(-15); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); seekGpodBy(15); }
       return;
     }
     if (e.key === " ") { e.preventDefault(); toggleRadioPlay(); }
@@ -22724,15 +23011,18 @@ function bindVocabCardGestures(cardEl) {
     if (!tracking || !hasDragged) return;
     cardEl.style.transform = `translate3d(${lastDx.toFixed(1)}px, ${(lastDy * 0.42).toFixed(1)}px, 0) rotate(${(lastDx * 0.036).toFixed(2)}deg)`;
     if (!vcPendingLeft && lastDy < -26 && Math.abs(lastDy) > Math.abs(lastDx) * 1.25) {
-      if (stU) stU.style.opacity = String(Math.min(1, (-lastDy - 22) / 48));
+      const p = Math.min(1, (-lastDy - 22) / 48);
+      if (stU) { stU.style.opacity = String(p); stU.style.transform = `translateX(-50%) scale(${(0.86 + p * 0.16).toFixed(3)})`; }
       if (stR) stR.style.opacity = "0";
       if (stL) stL.style.opacity = "0";
     } else if (lastDx > 18) {
-      if (stR) stR.style.opacity = String(Math.min(1, (lastDx - 16) / 50));
+      const p = Math.min(1, (lastDx - 16) / 50);
+      if (stR) { stR.style.opacity = String(p); stR.style.transform = `scale(${(0.86 + p * 0.16).toFixed(3)})`; }
       if (stL) stL.style.opacity = "0";
       if (stU) stU.style.opacity = "0";
     } else if (lastDx < -18) {
-      if (stL) stL.style.opacity = String(Math.min(1, (-lastDx - 16) / 50));
+      const p = Math.min(1, (-lastDx - 16) / 50);
+      if (stL) { stL.style.opacity = String(p); stL.style.transform = `scale(${(0.86 + p * 0.16).toFixed(3)})`; }
       if (stR) stR.style.opacity = "0";
       if (stU) stU.style.opacity = "0";
     } else {
@@ -29790,6 +30080,18 @@ window.addEventListener("beforeunload", () => {
         const strip = document.getElementById("radio-chap-pills");
         if (strip && !strip.innerHTML) renderRadioChapters(0);
       }
+      if (typeof Image === "function" && DATA && DATA.radio) {
+        const artSeen = new Set();
+        const srcs = [];
+        (DATA.radio.chapters || []).forEach(c => { if (c && c.img) srcs.push(c.img); });
+        (DATA.radio.story_arts || []).forEach(s => { if (s && s.img) srcs.push(s.img); });
+        srcs.forEach(src => {
+          if (artSeen.has(src)) return;
+          artSeen.add(src);
+          const im = new Image();
+          im.src = src;
+        });
+      }
     } catch (e) {}
   };
   if (typeof requestIdleCallback === "function") {
@@ -35213,11 +35515,44 @@ for (const fnName of ['openQuizVoiceListeningMic', 'openQuizVoiceMpMic', 'openCo
     throw new Error('Self-test 49 failed: ' + fnName + ' missing mic-first onReady chime gating');
   }
 }
+
+// Self-test 50 (v115): Native interaction & 120Hz fluidity regression guard
+if (!html.includes('id="radio-scrub-bubble"') || !html.includes('id="gpod-scrub-bubble"') || !html.includes('id="sleep-scrub-bubble"')) {
+  throw new Error('Self-test 50 failed: floating woodblock scrub preview bubbles missing');
+}
+if (!html.includes('hasScrolledInner') || !html.includes('prefers-reduced-motion: reduce')) {
+  throw new Error('Self-test 50 failed: nested-scroll sheet guard or reduced-motion guard missing');
+}
+if (!html.includes('.radio-art-card.is-playing::before') || !html.includes('.vc-voice-orb.is-listening::before')) {
+  throw new Error('Self-test 50 failed: 0-repaint GPU composited halo layers missing');
+}
+vm.runInNewContext(`(() => {
+  const origRaf = requestAnimationFrame;
+  requestAnimationFrame = cb => { cb(); return 0; };
+  try {
+    paintSleepSeek(300, 1200);
+    const bg = (document.getElementById("sleep-seek") && document.getElementById("sleep-seek").style.backgroundImage) || "";
+    if (!bg.includes("linear-gradient") || !bg.includes("25.0%")) {
+      throw new Error("Self-test 50 failed: sleep-seek missing moss-ink linear-gradient fill, got: " + bg);
+    }
+    onRadioScrubPreview(600);
+    const bEl = document.getElementById("radio-scrub-bubble");
+    if (!bEl || !bEl.classList.contains("show")) {
+      throw new Error("Self-test 50 failed: radio-scrub-bubble did not show on scrub preview");
+    }
+    onRadioScrubCommit(600);
+    if (bEl.classList.contains("show")) {
+      throw new Error("Self-test 50 failed: radio-scrub-bubble did not hide on scrub commit");
+    }
+  } finally {
+    requestAnimationFrame = origRaf;
+  }
+})()`, sb);
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v114"
+SW_CACHE_NAME = "n3-studio-tutor-v115"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()
