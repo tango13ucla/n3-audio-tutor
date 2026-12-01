@@ -1,7 +1,7 @@
 # Cloud Lookup & Weakness Telemetry Ledger
 
-- Updated: `2026-11-30 23:45 PT`
-- Study Date: `2026-11-30`
+- Updated: `2026-12-01 02:02 PT`
+- Closed Study Day: `2026-11-30`
 - Total Looked-Up Words/Phrases: `23`
 
 | Word / Phrase | Lookups | Last Seen | Contexts |
