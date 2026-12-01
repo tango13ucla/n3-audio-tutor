@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 23:13 PT",
+  "updated_at": "2026-11-30 23:42 PT",
   "exam_date": "2026-12-06",
   "days_left": 6,
   "target_score": "120+ / 180",
@@ -23480,7 +23480,7 @@
     "ga_total_audited": 156
   },
   "study_date": "2026-11-30",
-  "_baked_epoch": 1796109222,
+  "_baked_epoch": 1796110966,
   "word_lookups": {
     "おく": {
       "count": 1,
