@@ -2586,7 +2586,30 @@ def test_v109_record_and_compare_shadowing_guard() -> None:
     assert "<b>顺口跟读日语</b>" not in bh_txt and "<b>直接说一句日语</b>" not in bh_txt, "Orphan instruction chip regressed into the say-to-do hint row!"
     m_mic = re.search(r"function openRadioVoiceMic\(entry, runTok\)\s*\{[\s\S]*?\n\}", bh_txt)
     assert m_mic and "onReady:" in m_mic.group(0), "openRadioVoiceMic must play the prompt tone only once the mic is live (onReady)"
-    print("[PASS 39/39] v109 record-and-compare shadowing, mic-first tone, episode-order queue & honest gloss verified!")
+    print("[PASS 39/40] v109 record-and-compare shadowing, mic-first tone, episode-order queue & honest gloss verified!")
+
+
+def test_v111_restraint_music_policy_guard() -> None:
+    """Gate 40: Guard restrained 锵锵 music cadence (zero mid-episode bumpers every day; theme only on Sundays from 2026-12-01+)."""
+    import datetime
+    import generate_daily_radio as gdr
+
+    # 2026-12-01 (Tue) .. 2026-12-05 (Sat) & 2026-12-07 (Mon): voice-only (zero theme, zero ad bumpers)
+    for d in (
+        datetime.date(2026, 12, 1),
+        datetime.date(2026, 12, 2),
+        datetime.date(2026, 12, 3),
+        datetime.date(2026, 12, 4),
+        datetime.date(2026, 12, 5),
+        datetime.date(2026, 12, 7),
+    ):
+        assert not gdr.should_play_qq_theme_music(d), f"{d} (weekday) must NOT play 锵锵 theme music!"
+        assert not gdr.should_play_qq_ad_bumpers(d), f"{d} must NOT play mid-episode ad bumpers!"
+    # 2026-12-06 (Sun) & 2026-12-13 (Sun): Sunday weekly special plays theme once, still ZERO mid-episode ad bumpers!
+    for sun in (datetime.date(2026, 12, 6), datetime.date(2026, 12, 13)):
+        assert gdr.should_play_qq_theme_music(sun), f"{sun} (Sunday) should play weekly theme music!"
+        assert not gdr.should_play_qq_ad_bumpers(sun), f"{sun} must NOT play mid-episode ad bumpers!"
+    print("[PASS 40/40] v111 restrained 锵锵 music cadence (zero mid-episode bumpers, Sunday-only theme from 2026-12-01+) verified!")
 
 
 def main() -> int:
@@ -2629,7 +2652,8 @@ def main() -> int:
     test_v106_zero_waste_learning_audit_guard()
     test_v107_daily_progress_researcher_and_postbuild_guard()
     test_v109_record_and_compare_shadowing_guard()
-    print("[ALL PASS] tests_ci_guard.py 39/39 gates green!")
+    test_v111_restraint_music_policy_guard()
+    print("[ALL PASS] tests_ci_guard.py 40/40 gates green!")
     return 0
 
 

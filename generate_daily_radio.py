@@ -2482,6 +2482,20 @@ def turns_to_expanded_events(turns: list[tuple[str, object]]) -> list[tuple[str,
     return expanded
 
 
+def should_play_qq_theme_music(play_date: datetime.date) -> bool:
+    """2026-11-29 (Yangfan): Do NOT play 锵锵 music every episode ("不是每次都要放那个音乐的...太多了").
+    Starting 2026-12-01, daily Japanese radio plays opening/closing theme ONLY on Sundays (once/week);
+    Mon–Sat start straight on Wen Tao's voice and finish with a quiet breath."""
+    if play_date < datetime.date(2026, 12, 1):
+        return True
+    return play_date.weekday() == 6
+
+
+def should_play_qq_ad_bumpers(play_date: datetime.date) -> bool:
+    """Starting 2026-12-01, NEVER interrupt daily radio with mid-episode 锵锵 ad-break music bumpers."""
+    return play_date < datetime.date(2026, 12, 1)
+
+
 async def main():
     dry_test = "--dry-test" in sys.argv
     os.makedirs(AUDIO_DIR, exist_ok=True)
@@ -3209,6 +3223,13 @@ async def main():
         except Exception as _ce:
             print(f"[warn] exam clinic banter skipped: {_ce}")
 
+    use_theme_music = should_play_qq_theme_music(study_dt)
+    use_ad_bumpers = should_play_qq_ad_bumpers(study_dt)
+    music_mode = "full_tv" if use_ad_bumpers else ("sunday_theme_only" if use_theme_music else "voice_only")
+    if not use_ad_bumpers:
+        ad1_out_turns, ad1_in_turns = [], []
+        ad2_out_turns, ad2_in_turns = [], []
+
     opening_evs = turns_to_expanded_events(opening_turns) if opening_turns else []
     ad1_out_evs = turns_to_expanded_events(ad1_out_turns) if ad1_out_turns else []
     ad1_in_evs = turns_to_expanded_events(ad1_in_turns) if ad1_in_turns else []
@@ -3218,7 +3239,7 @@ async def main():
 
     use_v42_ending = today_str >= "2026-11-25"
     use_v45_broadcast = today_str >= "2026-11-27"
-    next_program = pick_phoenix_next_program(study_dt) if use_v42_ending else None
+    next_program = pick_phoenix_next_program(study_dt) if (use_v42_ending and use_theme_music) else None
     real_ann_wav_abs = (
         os.path.join(BASE_DIR, next_program["real_wav"])
         if (next_program and next_program.get("real_wav"))
@@ -3250,6 +3271,7 @@ async def main():
     sig_obj = {
         "ver": radio_ver_tag,
         "engine": engine_tag,
+        "music_mode": music_mode,
         "imm_day": imm_profile["day_of_365"],
         "opening": opening_evs,
         "ad1": [ad1_out_evs, ad1_in_evs],
@@ -3508,18 +3530,21 @@ async def main():
                         )
                     pending_latch = 0.0
 
-        # 1) 00:00.0 — Authentic 《锵锵三人行》 Opening Theme -> Let closing guitar chord ring out cleanly, then Wen Tao enters!
-        intro_dur_sec = len(pcm_intro) / float(SR)
-        if use_v45_broadcast:
-            entry_sec = max(6.8, intro_dur_sec - 0.18)
-            intro_env = make_intro_duck_envelope(len(pcm_intro), duck_start_sec=max(6.5, intro_dur_sec - 0.42))
-            mixer.place_at(0.0, pcm_intro, gain=intro_env, pan=0.0)
-            mixer.advance(entry_sec + 0.22)
+        # 1) 00:00.0 — Opening: Sunday weekly special plays 《锵锵三人行》 Opening Theme; Mon-Sat start cleanly on Wen Tao's voice!
+        if use_theme_music:
+            intro_dur_sec = len(pcm_intro) / float(SR)
+            if use_v45_broadcast:
+                entry_sec = max(6.8, intro_dur_sec - 0.18)
+                intro_env = make_intro_duck_envelope(len(pcm_intro), duck_start_sec=max(6.5, intro_dur_sec - 0.42))
+                mixer.place_at(0.0, pcm_intro, gain=intro_env, pan=0.0)
+                mixer.advance(entry_sec + 0.22)
+            else:
+                entry_sec = max(6.8, intro_dur_sec - 0.85)
+                intro_env = make_intro_duck_envelope(len(pcm_intro), duck_start_sec=entry_sec - 0.15)
+                mixer.place_at(0.0, pcm_intro, gain=intro_env, pan=0.0)
+                mixer.advance(entry_sec)
         else:
-            entry_sec = max(6.8, intro_dur_sec - 0.85)
-            intro_env = make_intro_duck_envelope(len(pcm_intro), duck_start_sec=entry_sec - 0.15)
-            mixer.place_at(0.0, pcm_intro, gain=intro_env, pan=0.0)
-            mixer.advance(entry_sec)
+            mixer.advance(0.45)
 
         chapter_starts: dict[int, float] = {0: 0.0}
         raw_seg_bounds: list[tuple[int, float, float]] = []
@@ -3664,39 +3689,45 @@ async def main():
                             ]).astype(np.float32)
                         elif p_lead is not None:
                             pcm_announcer = p_lead
-                outro_timing_info = mix_authentic_qq_ending(
-                    mixer=mixer,
-                    pcm_outro=pcm_outro,
-                    pcm_announcer=pcm_announcer,
-                    ch_start_sec=seg_start,
-                    last_ja_end_sec=last_ja_end,
-                    talk_end_sec=mixer.sec,
-                    ann_gain=ann_gain_use,
-                )
+                if use_theme_music:
+                    outro_timing_info = mix_authentic_qq_ending(
+                        mixer=mixer,
+                        pcm_outro=pcm_outro,
+                        pcm_announcer=pcm_announcer,
+                        ch_start_sec=seg_start,
+                        last_ja_end_sec=last_ja_end,
+                        talk_end_sec=mixer.sec,
+                        ann_gain=ann_gain_use,
+                    )
+                else:
+                    mixer.advance(1.5)
             elif is_last_story and not closing_turns and len(b["raw_turns"]) >= 2:
                 _append_turns_tracked(ch_idx, b["raw_turns"][:-1], base_t_idx=0, is_last_ch=True)
                 mixer.advance(0.18)
                 w_start_sec = mixer.sec
                 _append_turns_tracked(ch_idx, [b["raw_turns"][-1]], base_t_idx=len(b["raw_turns"]) - 1, is_last_ch=True)
                 w_end_sec = mixer.sec
-                w_dur = max(0.8, w_end_sec - w_start_sec)
-                vo_overlap = min(2.0, w_dur * 0.45)
-                outro_start = max(w_start_sec, w_end_sec - vo_overlap)
-                outro_env = make_outro_swell_envelope(len(pcm_outro), voice_over_sec=(w_end_sec - outro_start))
-                outro_end = mixer.place_at(outro_start, pcm_outro, gain=outro_env)
-                mixer.cursor = int(round(outro_end * SR))
+                if use_theme_music:
+                    w_dur = max(0.8, w_end_sec - w_start_sec)
+                    vo_overlap = min(2.0, w_dur * 0.45)
+                    outro_start = max(w_start_sec, w_end_sec - vo_overlap)
+                    outro_env = make_outro_swell_envelope(len(pcm_outro), voice_over_sec=(w_end_sec - outro_start))
+                    outro_end = mixer.place_at(outro_start, pcm_outro, gain=outro_env)
+                    mixer.cursor = int(round(outro_end * SR))
+                else:
+                    mixer.advance(1.5)
             else:
                 _append_turns_tracked(ch_idx, b["raw_turns"], base_t_idx=0, is_last_ch=False)
 
-            # End-of-Story Transitions (ZERO "叮叮" stings between ordinary chapters — ONLY at the 2 "广告之后见" breaks!)
-            if ch_idx == ad1_after:
+            # End-of-Story Transitions (Starting 2026-12-01: ZERO mid-episode ad-break music bumpers!)
+            if use_ad_bumpers and ch_idx == ad1_after:
                 mixer.advance(0.26)
                 if ad1_out_evs:
                     _append_events(ad1_out_evs)
                     mixer.advance(0.18)
                 bumper_end = mixer.place_at(mixer.sec, pcm_bumper, gain=0.95)
                 mixer.cursor = int(round((bumper_end + 0.24) * SR))
-            elif ch_idx == ad2_after:
+            elif use_ad_bumpers and ch_idx == ad2_after:
                 mixer.advance(0.26)
                 if ad2_out_evs:
                     _append_events(ad2_out_evs)
@@ -3704,8 +3735,8 @@ async def main():
                 bumper_end = mixer.place_at(mixer.sec, pcm_bumper, gain=0.95)
                 mixer.cursor = int(round((bumper_end + 0.24) * SR))
             elif ch_idx < total_stories - 1:
-                # Direct natural conversational continuation — ZERO chime/sting!
-                mixer.advance(0.32)
+                # Direct natural conversational continuation — ZERO bumper/chime/sting!
+                mixer.advance(0.55 if ch_idx in (ad1_after, ad2_after) else 0.32)
             elif closing_turns and not use_v42_ending:
                 mixer.advance(0.35)
                 pre_close_evs = turns_to_expanded_events(closing_turns[:-1]) if len(closing_turns) >= 2 else []
@@ -3716,12 +3747,15 @@ async def main():
                 w_start_sec = mixer.sec
                 _append_events(final_w_evs)
                 w_end_sec = mixer.sec
-                w_dur = max(0.8, w_end_sec - w_start_sec)
-                vo_overlap = min(2.0, w_dur * 0.55)
-                outro_start = max(w_start_sec, w_end_sec - vo_overlap)
-                outro_env = make_outro_swell_envelope(len(pcm_outro), voice_over_sec=(w_end_sec - outro_start))
-                outro_end = mixer.place_at(outro_start, pcm_outro, gain=outro_env)
-                mixer.cursor = int(round(outro_end * SR))
+                if use_theme_music:
+                    w_dur = max(0.8, w_end_sec - w_start_sec)
+                    vo_overlap = min(2.0, w_dur * 0.55)
+                    outro_start = max(w_start_sec, w_end_sec - vo_overlap)
+                    outro_env = make_outro_swell_envelope(len(pcm_outro), voice_over_sec=(w_end_sec - outro_start))
+                    outro_end = mixer.place_at(outro_start, pcm_outro, gain=outro_env)
+                    mixer.cursor = int(round(outro_end * SR))
+                else:
+                    mixer.advance(1.5)
 
             seg_end = round(mixer.sec, 1)
             raw_seg_bounds.append((ch_idx, seg_start, seg_end))
@@ -3925,6 +3959,7 @@ async def main():
             "track_label": _phase_info.get("track_label", "N3"),
             "n2_day": int(_phase_info.get("n2_day", 0)),
             "radio_ver": radio_ver_tag,
+            "music_mode": music_mode,
             "display_date": "锵锵三人",
             "days_left": days_left,
             "script_sig": script_sig,
