@@ -2782,3 +2782,7 @@
 {"id": "VAR8-01", "point": "〜うちに", "choice": "うちに", "correct": "true", "ask_again": "false", "ts": "2026-12-01T22:34:55.000Z"}
 {"id": "VAR11-25", "point": "〜とともに", "choice": "重ねるにとって", "correct": "false", "ask_again": "false", "ts": "2026-12-01T22:35:05.000Z"}
 {"id": "N3-G61", "point": "〜ごとに", "choice": "うちに", "correct": "false", "ask_again": "false", "ts": "2026-12-01T22:35:13.000Z"}
+{"id": "N3-G72", "point": "〜とともに", "choice": "とともに", "correct": "true", "ask_again": "false", "ts": "2026-12-01T23:09:11.000Z"}
+{"id": "N3-G61", "point": "〜ごとに", "choice": "ごとに", "correct": "true", "ask_again": "false", "ts": "2026-12-01T23:09:16.000Z"}
+{"id": "VAR11-24", "point": "〜ということだ", "choice": "ということだ", "correct": "true", "ask_again": "false", "ts": "2026-12-01T23:09:22.000Z"}
+{"id": "VAR4-G22", "point": "〜てたまらない", "choice": "ことはない", "correct": "false", "ask_again": "false", "ts": "2026-12-01T23:09:43.000Z"}
