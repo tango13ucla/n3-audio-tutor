@@ -1,7 +1,7 @@
 {
   "schema": "n3-grok-cloud-brief/1",
   "study_date": "2026-12-01",
-  "updated_at": "2026-12-01 09:25 PT",
+  "updated_at": "2026-12-01 15:07 PT",
   "days_left": 5,
   "grok_cloud_ingest_url": "https://ntfy.sh/n3grok_9c71e4b2a85f13d06e24ab891f03",
   "grammar": {
@@ -23,7 +23,6 @@
       "〜までに",
       "〜みたいだ",
       "〜ような気がする",
-      "〜うちに",
       "〜どころか",
       "〜めったに〜ない",
       "少しも〜ない",
@@ -68,6 +67,7 @@
       "授受敬语升级",
       "決して〜ない",
       "謙譲語特殊動詞组",
+      "〜うちに",
       "〜ずにはいられない",
       "〜たところ",
       "〜た結果",
@@ -186,6 +186,11 @@
       "count": 6
     },
     {
+      "point": "〜とともに",
+      "wrong_choice": "かわりに",
+      "count": 6
+    },
+    {
       "point": "T-001",
       "wrong_choice": "開けて",
       "count": 5
@@ -193,11 +198,6 @@
     {
       "point": "〜たとえ〜ても",
       "wrong_choice": "さえ",
-      "count": 5
-    },
-    {
-      "point": "〜とともに",
-      "wrong_choice": "かわりに",
       "count": 5
     },
     {
@@ -213,6 +213,11 @@
     {
       "point": "T-034",
       "wrong_choice": "届って",
+      "count": 4
+    },
+    {
+      "point": "〜ごとに",
+      "wrong_choice": "までに",
       "count": 4
     },
     {
@@ -238,11 +243,6 @@
     {
       "point": "〜おきに",
       "wrong_choice": "うちに",
-      "count": 3
-    },
-    {
-      "point": "〜ごとに",
-      "wrong_choice": "までに",
       "count": 3
     },
     {

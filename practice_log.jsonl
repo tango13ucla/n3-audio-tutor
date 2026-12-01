@@ -2779,3 +2779,6 @@
 {"id": "N3-G109", "point": "〜ておく", "choice": "おこう", "correct": "true", "ask_again": "false", "ts": "2026-12-01T06:46:18.000Z"}
 {"id": "N3-G115", "point": "〜までに", "choice": "まで", "correct": "false", "ask_again": "false", "ts": "2026-12-01T06:46:25.000Z"}
 {"id": "N3-G115", "point": "〜までに", "choice": "までに", "correct": "true", "ask_again": "false", "ts": "2026-12-01T06:46:29.000Z"}
+{"id": "VAR8-01", "point": "〜うちに", "choice": "うちに", "correct": "true", "ask_again": "false", "ts": "2026-12-01T22:34:55.000Z"}
+{"id": "VAR11-25", "point": "〜とともに", "choice": "重ねるにとって", "correct": "false", "ask_again": "false", "ts": "2026-12-01T22:35:05.000Z"}
+{"id": "N3-G61", "point": "〜ごとに", "choice": "うちに", "correct": "false", "ask_again": "false", "ts": "2026-12-01T22:35:13.000Z"}
