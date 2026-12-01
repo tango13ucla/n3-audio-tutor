@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796142730,
+  "updatedAt": 1796145705,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -5973,16 +5973,31 @@
     },
     "2026-12-01": {
       "resetAt": 0,
-      "radioMaxSec": 0,
+      "radioMaxSec": 1048,
       "radioPos": [
-        0,
-        0
+        1048,
+        1796145705
       ],
-      "radioSig": "",
+      "radioSig": "1ee4c6e0",
       "greenAt": {},
       "retestAt": {},
       "learning": {},
-      "sched": {}
+      "sched": {
+        "N3-G147": [
+          0,
+          1,
+          0,
+          0,
+          1796144653303
+        ],
+        "N3-G86": [
+          0,
+          1,
+          0,
+          0,
+          1796144979225
+        ]
+      }
     },
     "2026-12-06": {
       "resetAt": 0,
