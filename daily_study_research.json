@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-11-30",
-  "generated_at_pt": "2026-11-30 04:11 PT",
+  "generated_at_pt": "2026-11-30 23:44 PT",
   "phase": "n3_sprint",
   "track_label": "N3",
   "exam_date": "2026-12-06",
@@ -18,12 +18,12 @@
   "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜ばかりか、〜きる／〜きれない）",
   "yesterday": {
     "date": "2026-11-29",
-    "quiz_total": 100,
-    "quiz_ok": 54,
-    "quiz_acc": 54,
+    "quiz_total": 107,
+    "quiz_ok": 60,
+    "quiz_acc": 56,
     "vocab_total": 40,
     "vocab_ok": 24,
-    "hes_count": 18,
+    "hes_count": 22,
     "lookup_count": 0,
     "spk_count": 19,
     "rv_count": 2,
@@ -33,10 +33,10 @@
     "grammar": {
       "label": "语法",
       "total": 156,
-      "green": 60,
-      "wip": 67,
-      "wip2": 21,
-      "todo": 29,
+      "green": 62,
+      "wip": 70,
+      "wip2": 15,
+      "todo": 24,
       "gray": 0,
       "graduated_yesterday": 3
     },
@@ -44,29 +44,29 @@
       "label": "活用",
       "total": 250,
       "green": 18,
-      "wip": 29,
+      "wip": 35,
       "wip2": 14,
       "todo": 6,
-      "gray": 197,
+      "gray": 191,
       "graduated_yesterday": 0
     },
     "listening": {
       "label": "听力",
       "total": 403,
       "green": 29,
-      "wip": 29,
-      "wip2": 6,
-      "todo": 9,
-      "gray": 336,
+      "wip": 28,
+      "wip2": 9,
+      "todo": 11,
+      "gray": 335,
       "graduated_yesterday": 0
     },
     "vocab": {
       "label": "词汇",
       "total": 133,
-      "green": 68,
-      "wip": 40,
-      "wip2": 6,
-      "todo": 25,
+      "green": 73,
+      "wip": 43,
+      "wip2": 3,
+      "todo": 17,
       "gray": 0,
       "graduated_yesterday": 5
     }
@@ -74,17 +74,17 @@
   "bottlenecks": [
     {
       "family": "汉字读音与长短促音",
-      "signal_score": 209,
+      "signal_score": 177,
       "examples": [
-        "慰める",
         "前もって",
         "自慢",
-        "象徴"
+        "象徴",
+        "納得"
       ]
     },
     {
       "family": "限定与否定呼应",
-      "signal_score": 74,
+      "signal_score": 78,
       "examples": [
         "〜ばかりか",
         "〜きる／〜きれない",
@@ -94,12 +94,12 @@
     },
     {
       "family": "纯假名与拟态副词",
-      "signal_score": 71,
+      "signal_score": 66,
       "examples": [
         "わけ",
         "ぎっしり",
-        "はっきり",
-        "うろうろ"
+        "うろうろ",
+        "ぴったり"
       ]
     },
     {
@@ -179,11 +179,11 @@
     ],
     "vocab_spotlight": [
       "わけ",
-      "慰める",
-      "めったに",
       "前もって",
-      "ぎっしり",
-      "象徴"
+      "象徴",
+      "仲直り",
+      "現象",
+      "実施"
     ],
     "top_confusions": [
       {
@@ -193,26 +193,26 @@
         "count": 6
       },
       {
+        "point": "少しも〜ない",
+        "key": "少しも〜ない",
+        "wrong_choice": "下げなかった",
+        "count": 5
+      },
+      {
+        "point": "〜とともに",
+        "key": "〜とともに",
+        "wrong_choice": "かわりに",
+        "count": 5
+      },
+      {
         "point": "開く（あく） ↔ 開ける",
         "key": "T-001",
         "wrong_choice": "開けて",
         "count": 5
-      },
-      {
-        "point": "〜たとえ〜ても",
-        "key": "〜たとえ〜ても",
-        "wrong_choice": "さえ",
-        "count": 5
-      },
-      {
-        "point": "はっきり",
-        "key": "はっきり",
-        "wrong_choice": "ぼんやり",
-        "count": 5
       }
     ],
     "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜ばかりか、〜きる／〜きれない）",
-    "updated_at_pt": "2026-11-30T04:11-0800"
+    "updated_at_pt": "2026-11-30T23:44-0800"
   },
   "daily_ledger": [
     {
@@ -239,7 +239,7 @@
       "lookup_count": 1,
       "spk_count": 0,
       "rv_count": 8,
-      "graduated": 21
+      "graduated": 19
     },
     {
       "date": "2026-11-25",
@@ -265,7 +265,7 @@
       "lookup_count": 0,
       "spk_count": 2,
       "rv_count": 8,
-      "graduated": 24
+      "graduated": 23
     },
     {
       "date": "2026-11-27",
@@ -295,12 +295,12 @@
     },
     {
       "date": "2026-11-29",
-      "quiz_total": 100,
-      "quiz_ok": 54,
-      "quiz_acc": 54,
+      "quiz_total": 107,
+      "quiz_ok": 60,
+      "quiz_acc": 56,
       "vocab_total": 40,
       "vocab_ok": 24,
-      "hes_count": 18,
+      "hes_count": 22,
       "lookup_count": 0,
       "spk_count": 19,
       "rv_count": 2,
@@ -317,11 +317,11 @@
       "词汇": 4,
       "听力": 12
     },
-    "overlap_vs_yesterday": 14,
-    "fresh_total_pct": 77,
+    "overlap_vs_yesterday": 19,
+    "fresh_total_pct": 68,
     "grammar_count": 34,
-    "grammar_fresh_count": 29,
-    "grammar_fresh_pct": 85,
+    "grammar_fresh_count": 26,
+    "grammar_fresh_pct": 76,
     "bounced_clean_count": 0,
     "bounced_clean": [],
     "health_verdict": "GREEN",

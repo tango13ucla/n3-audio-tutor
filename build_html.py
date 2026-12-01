@@ -16032,7 +16032,14 @@ function saveSleepProgressMap() {
 function getSleepRec(dateKey) {
   if (!dateKey) return { pos: 0, done: false };
   const r = SLEEP_PROG[dateKey];
-  return (r && typeof r === "object") ? r : { pos: 0, done: false };
+  if (!r || typeof r !== "object") return { pos: 0, done: false };
+  const ep = SLEEP_LIST.find(e => e.date === dateKey);
+  if (ep && ep.audio_sha) {
+    if ((r.sha && r.sha !== ep.audio_sha) || (!r.sha && String(ep.audio_url || "").indexOf("_v2") >= 0)) {
+      return { pos: 0, done: false };
+    }
+  }
+  return r;
 }
 
 function isSleepDone(dateKey) {
@@ -16342,7 +16349,7 @@ function selectSleepEpisode(idx, autoPlay, fromStart) {
   const ep = getCurrentSleepEpisode();
   if (!ep) return;
   if (fromStart) {
-    SLEEP_PROG[ep.date] = { pos: 0, done: isSleepDone(ep.date), ts: nowUnixSec() };
+    SLEEP_PROG[ep.date] = { pos: 0, done: isSleepDone(ep.date), sha: ep.audio_sha || "", ts: nowUnixSec() };
     saveSleepProgressMap();
     sleepPendingSeekSec = 0;
   }
@@ -16429,7 +16436,7 @@ function seekSleepTo(sec) {
   }
   paintSleepSeek(nextT, dur);
   updateSleepLiveVeil(nextT);
-  SLEEP_PROG[ep.date] = { pos: Math.floor(nextT), done: isSleepDone(ep.date), ts: nowUnixSec() };
+  SLEEP_PROG[ep.date] = { pos: Math.floor(nextT), done: isSleepDone(ep.date), sha: ep.audio_sha || "", ts: nowUnixSec() };
   saveSleepProgressMap();
   if (activeAudioChannel === "sleep") updateSleepMediaSessionPosition();
 }
@@ -16524,7 +16531,7 @@ sleepPlayer.addEventListener("timeupdate", () => {
   if (Math.abs(t - sleepLastSavedTick) >= 5) {
     sleepLastSavedTick = t;
     const wasDone = isSleepDone(ep.date) || (t / dur >= 0.88);
-    SLEEP_PROG[ep.date] = { pos: Math.floor(t), done: wasDone, ts: nowUnixSec() };
+    SLEEP_PROG[ep.date] = { pos: Math.floor(t), done: wasDone, sha: ep.audio_sha || "", ts: nowUnixSec() };
     saveSleepProgressMap();
   }
 });
@@ -16545,7 +16552,7 @@ sleepPlayer.addEventListener("pause", () => {
   if (ep && sleepLoadedDate === ep.date) {
     const t = Math.floor(sleepPlayer.currentTime || 0);
     if (t > 2) {
-      SLEEP_PROG[ep.date] = { pos: t, done: isSleepDone(ep.date), ts: nowUnixSec() };
+      SLEEP_PROG[ep.date] = { pos: t, done: isSleepDone(ep.date), sha: ep.audio_sha || "", ts: nowUnixSec() };
       saveSleepProgressMap();
     }
   }
@@ -16561,7 +16568,7 @@ sleepPlayer.addEventListener("ended", () => {
   const ep = getCurrentSleepEpisode();
   if (ep) {
     // Gently mark listened & reset to start; NEVER auto-play the next story so sleep stays undisturbed!
-    SLEEP_PROG[ep.date] = { pos: 0, done: true, ts: nowUnixSec() };
+    SLEEP_PROG[ep.date] = { pos: 0, done: true, sha: ep.audio_sha || "", ts: nowUnixSec() };
     saveSleepProgressMap();
     renderSleepStage();
     renderRadioSubnav();

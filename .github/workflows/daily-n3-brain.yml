@@ -341,12 +341,12 @@ jobs:
               pip install --quiet -U edge-tts certifi pykakasi
               python generate_neural_audio.py
             fi
-            # A new 3-night bedtime story may land on the relay any time of day: ingest it within its 3 h window
-            if python sleep_soundscape.py --check-relay; then
+            # Ensure today's beat-by-beat everyday bedtime story exists (self-healing if morning skipped)
+            if python -c 'import datetime,json,os,sys; from zoneinfo import ZoneInfo; d=datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat(); eps=(json.load(open("audio/sleep/manifest.json")) if os.path.exists("audio/sleep/manifest.json") else {}).get("episodes") or []; ok=any(str(e.get("date",""))[:10]==d and str(e.get("voice_engine","")).startswith("edge-silk/") for e in eps); sys.exit(1 if ok else 0)'; then
               sudo apt-get update -qq
               sudo apt-get install -y -qq --no-install-recommends ffmpeg
               pip install --quiet -U numpy scipy edge-tts certifi pykakasi
-              python sleep_soundscape.py --pull-relay
+              python sleep_story_builder.py --ensure-today
               touch "$RUNNER_TEMP/sleep_story_new"
             fi
           fi
