@@ -2647,111 +2647,140 @@ html = r"""<!DOCTYPE html>
 <link rel="apple-touch-icon" href="./icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" /></noscript>
 <title>__TRACK_LABEL__</title>
 <style>
   :root {
-    /* Kawase Hasui Shin-Hanga (川瀬巴水 新版画): 雪晴浅葱空 · 越前奉書雪紙 · 藍墨 · 青磁苔 · 行灯琥珀 · 巴水朱印 */
+    /* Kawase Hasui Shin-Hanga Core (川瀬巴水 新版画 · 从表面到底芯): 雪晴浅葱空 · 越前奉書雪紙 · 藍墨 · 常盤苔 · 行灯琥珀 · 芝朱印 */
     --washi: #F5F1E8;
-    --sheet: #FBF8F2;
+    --sheet: #FBF8F1;
     --sheet-top: #FEFDF9;
+    --slip-bg: rgba(254, 252, 247, 0.76);
     --sumi: #152130;
     --ink-2: #3A495B;
-    --ink-3: #717F8F;
-    --hairline: rgba(21, 36, 56, 0.10);
-    --hairline-strong: rgba(21, 36, 56, 0.20);
-    --track: #D8D3C8;
+    --ink-3: #6C7B8C;
+    --hairline: rgba(21, 36, 56, 0.11);
+    --hairline-strong: rgba(21, 36, 56, 0.22);
+    --track: #D7D2C6;
     --moss: #265D53;
     --moss-solid: #24685C;
     --moss-soft: rgba(38, 93, 83, 0.095);
-    --moss-border: rgba(38, 93, 83, 0.30);
-    --ochre: #BA742E;
-    --ochre-soft: rgba(186, 116, 46, 0.11);
+    --moss-border: rgba(38, 93, 83, 0.34);
+    --ochre: #A56120;
+    --ochre-soft: rgba(165, 97, 32, 0.11);
     --bengara: #B8382C;
-    --bengara-soft: rgba(184, 56, 44, 0.10);
+    --bengara-soft: rgba(184, 56, 44, 0.095);
+    --bengara-border: rgba(184, 56, 44, 0.34);
     --seal: #B8382C;
     --tap-bg: #E7E2D6;
     --hover-bg: #FCF9F4;
     --soft-bg: rgba(24, 42, 66, 0.048);
+    --lantern-glow: rgba(214, 142, 64, 0.24);
     /* Hasui Prussian-Indigo Woodblock Stamp Primary Surface (藍染木版) */
-    --cta-bg: #1B2D44;
-    --cta-top: #233A57;
+    --cta-bg: #1A2D45;
+    --cta-top: #233B59;
     --cta-fg: #F7F3EA;
-    --cta-border: rgba(21, 36, 56, 0.18);
-    --cta-rim: rgba(255, 251, 242, 0.17);
-    --cta-shadow: 0 3px 12px rgba(18, 32, 52, 0.18);
+    --cta-border: rgba(21, 36, 56, 0.20);
+    --cta-rim: rgba(255, 251, 242, 0.18);
+    --cta-shadow: 0 3px 12px rgba(18, 32, 52, 0.18), 0 1px 2px rgba(18, 32, 52, 0.12);
     --cta-hover: #253E5C;
-    /* True Two-Thirds Hasui Yukibare Sky-to-Snow Bokashi (雪晴ぼかし: matches theme-color #D5E0EC 0% -> zero status-bar seam!) */
+    /* True Two-Thirds Hasui Yukibare Sky-to-Snow Bokashi + water reflection foot (matches theme-color #D5E0EC 0%) */
     --bokashi:
-      radial-gradient(66% 36% at 88% 96%, rgba(206, 138, 56, 0.088) 0%, transparent 72%),
-      linear-gradient(180deg, #D5E0EC 0%, #E4EBF1 14%, #F1EFE9 30%, #F5F1E8 56%, #F1EBE0 100%);
-    --card-rim: rgba(255, 254, 250, 0.78);
-    --sheet-shadow: 0 12px 34px rgba(15, 28, 46, 0.13), inset 0 1px 0 rgba(255, 254, 250, 0.80);
-    --print-shadow: 0 9px 24px rgba(16, 28, 44, 0.14), 0 1px 3px rgba(16, 28, 44, 0.08);
-    --grain-op: 0.068;
+      radial-gradient(66% 34% at 88% 96%, rgba(206, 138, 56, 0.09) 0%, transparent 72%),
+      linear-gradient(180deg, #D5E0EC 0%, #E3EAF1 13%, #F0EEE8 28%, #F5F1E8 58%, #EFE9DD 91%, #E8E2D6 100%);
+    --card-rim: rgba(255, 254, 250, 0.82);
+    --sheet-shadow: 0 14px 36px rgba(15, 28, 46, 0.14), inset 0 1px 0 rgba(255, 254, 250, 0.84);
+    --print-shadow: 0 10px 26px rgba(16, 28, 44, 0.14), 0 1px 3px rgba(16, 28, 44, 0.08);
+    --grain-op: 0.072;
     --grain-blend: multiply;
-    /* Unified Pan-CJK Kyoto Zen Retreat Typography (一砚墨 · Noto Sans JP + SC 300/400/500) */
+    --ease-baren: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Dual-Voice Woodblock Print Typography (雕版明朝 × 素净黑体) */
     --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
     --sans-jp: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --serif: "Hiragino Mincho ProN", "Songti SC", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif SC", "Noto Serif CJK JP", Georgia, serif;
+    --serif-jp: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
     /* Living Kyoto Blackboard (Hasui Stone-Paper Day / Deep Indigo Slate Night) */
     --kb-surface: #ECE7DC;
-    --kb-border: rgba(21, 36, 56, 0.10);
-    --kb-divider: rgba(21, 36, 56, 0.10);
+    --kb-border: rgba(21, 36, 56, 0.11);
+    --kb-divider: rgba(21, 36, 56, 0.11);
     --kb-ink: #152130;
     --kb-ink-2: #3A495B;
-    --kb-ink-3: #717F8F;
+    --kb-ink-3: #6C7B8C;
     --kb-red: #B8382C;
     --kb-moss: #265D53;
-    --kb-ochre: #AA6726;
+    --kb-ochre: #A56120;
+  }
+
+  /* Hasui Diurnal Light I: Asa Morning Mist (晨雾浅葱 · 05:00-10:59) */
+  :root[data-hasui-light="asa"] {
+    --bokashi:
+      radial-gradient(76% 24% at 24% 18%, rgba(255, 254, 248, 0.36) 0%, transparent 72%),
+      radial-gradient(60% 32% at 86% 96%, rgba(182, 148, 92, 0.07) 0%, transparent 72%),
+      linear-gradient(180deg, #CFDDE7 0%, #DFEAEF 14%, #EEF0EC 30%, #F4F1E9 60%, #ECE9E0 92%, #E4E2D8 100%);
+  }
+
+  /* Hasui Diurnal Light III: Tasogare Twilight Apricot (黄昏牛堀 · 16:30-19:29) */
+  :root[data-hasui-light="tasogare"] {
+    --bokashi:
+      radial-gradient(92% 28% at 50% 24%, rgba(220, 134, 76, 0.16) 0%, transparent 74%),
+      radial-gradient(64% 36% at 86% 95%, rgba(218, 132, 62, 0.13) 0%, transparent 70%),
+      linear-gradient(180deg, #C6D2E2 0%, #DADBE0 15%, #EFE6DB 32%, #F5EFE4 62%, #EEE5D6 92%, #E6DCCB 100%);
   }
 
   @media (prefers-color-scheme: dark) {
-    :root {
-      /* Kawase Hasui Twilight Night (巴水暮藍 · ベロリン藍 · 雪白奉書 · 行灯暖光 · 朱印) */
+    :root,
+    :root[data-hasui-light="asa"],
+    :root[data-hasui-light="yukibare"],
+    :root[data-hasui-light="tasogare"] {
+      /* Kawase Hasui Twilight Snow Night (巴水暮藍 · 馬込の月 · ベロリン藍 · 行灯暖光 · 芝朱印) */
       --washi: #0B121D;
       --sheet: #131F2F;
       --sheet-top: #18273B;
+      --slip-bg: rgba(20, 33, 50, 0.78);
       --sumi: #F1ECE2;
-      --ink-2: #B7C2D0;
-      --ink-3: #7C8CA0;
-      --hairline: rgba(188, 208, 234, 0.11);
-      --hairline-strong: rgba(188, 208, 234, 0.22);
-      --track: #1F2E43;
-      --moss: #68B29A;
+      --ink-2: #BCC6D4;
+      --ink-3: #8394A9;
+      --hairline: rgba(188, 208, 234, 0.12);
+      --hairline-strong: rgba(188, 208, 234, 0.24);
+      --track: #203046;
+      --moss: #6BB69D;
       --moss-solid: #3C8973;
-      --moss-soft: rgba(104, 178, 154, 0.14);
-      --moss-border: rgba(104, 178, 154, 0.36);
-      --ochre: #E4A452;
-      --ochre-soft: rgba(228, 164, 82, 0.14);
+      --moss-soft: rgba(107, 182, 157, 0.14);
+      --moss-border: rgba(107, 182, 157, 0.38);
+      --ochre: #E6A856;
+      --ochre-soft: rgba(230, 168, 86, 0.14);
       --bengara: #E26554;
       --bengara-soft: rgba(226, 101, 84, 0.15);
+      --bengara-border: rgba(226, 101, 84, 0.38);
       --seal: #E26554;
       --tap-bg: #1B293C;
       --hover-bg: #182536;
-      --soft-bg: rgba(188, 208, 234, 0.06);
-      --cta-bg: #1B2D44;
-      --cta-top: #243B58;
-      --cta-fg: #F5F0E6;
-      --cta-border: rgba(198, 218, 242, 0.24);
-      --cta-rim: rgba(214, 232, 252, 0.18);
-      --cta-shadow: 0 4px 16px rgba(3, 8, 16, 0.44);
-      --cta-hover: #294362;
-      /* True Hasui Berorin-ai Twilight Sky (matches dark theme-color #142945 0% -> zero status-bar seam + warm Andon lantern!) */
+      --soft-bg: rgba(188, 208, 234, 0.065);
+      --lantern-glow: rgba(236, 158, 68, 0.26);
+      --cta-bg: #223B59;
+      --cta-top: #2B496D;
+      --cta-fg: #F6F1E7;
+      --cta-border: rgba(204, 224, 248, 0.28);
+      --cta-rim: rgba(224, 238, 255, 0.22);
+      --cta-shadow: 0 5px 18px rgba(3, 8, 16, 0.48), 0 1px 2px rgba(3, 8, 16, 0.36);
+      --cta-hover: #305178;
+      /* True Hasui Berorin-ai Moonlit Twilight Sky (matches dark theme-color #142945 0% + warm Andon lantern!) */
       --bokashi:
-        radial-gradient(60% 38% at 86% 94%, rgba(232, 156, 68, 0.14) 0%, transparent 70%),
-        linear-gradient(180deg, #142945 0%, #102036 18%, #0D1726 38%, #0B121D 68%, #090F19 100%);
-      --card-rim: rgba(202, 222, 246, 0.11);
-      --sheet-shadow: 0 18px 46px rgba(3, 8, 16, 0.58), inset 0 1px 0 rgba(202, 222, 246, 0.12);
-      --print-shadow: 0 14px 34px rgba(3, 8, 16, 0.52), 0 1px 3px rgba(3, 8, 16, 0.35);
-      --grain-op: 0.068;
+        radial-gradient(64% 26% at 20% 4%, rgba(164, 198, 236, 0.09) 0%, transparent 72%),
+        radial-gradient(58% 36% at 86% 94%, rgba(236, 158, 68, 0.17) 0%, transparent 68%),
+        linear-gradient(180deg, #142945 0%, #0F2036 18%, #0C1726 40%, #0B121D 70%, #080E17 100%);
+      --card-rim: rgba(204, 224, 248, 0.12);
+      --sheet-shadow: 0 18px 46px rgba(3, 8, 16, 0.60), inset 0 1px 0 rgba(204, 224, 248, 0.13);
+      --print-shadow: 0 14px 36px rgba(3, 8, 16, 0.56), 0 1px 3px rgba(3, 8, 16, 0.36);
+      --grain-op: 0.070;
       --grain-blend: soft-light;
       --kb-surface: #111C2B;
-      --kb-border: rgba(188, 208, 234, 0.12);
-      --kb-divider: rgba(188, 208, 234, 0.13);
+      --kb-border: rgba(188, 208, 234, 0.13);
+      --kb-divider: rgba(188, 208, 234, 0.14);
       --kb-ink: #F2EDE4;
       --kb-ink-2: #C2CBD6;
-      --kb-ink-3: #8392A5;
+      --kb-ink-3: #8394A9;
       --kb-red: #EA887A;
       --kb-moss: #7BC4AA;
       --kb-ochre: #E6B268;
@@ -10433,6 +10462,269 @@ html = r"""<!DOCTYPE html>
     outline: none;
   }
   .n3-cal-input:focus { border-color: var(--sumi); }
+
+  /* ======== KAWASE HASUI SURFACE-TO-CORE SHIN-HANGA ARCHITECTURE (v113 · 从表面到底芯) ======== */
+  /* 1. Authentic Carved Square Rakkan Artist Seal (落款朱印 · ceremonial completion only) */
+  .hasui-rakkan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--seal);
+    border-radius: 2px;
+    color: var(--seal);
+    font-family: var(--serif);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1;
+    flex-shrink: 0;
+    transform: rotate(-2.5deg);
+    box-shadow: inset 0 0 0 1px rgba(184, 56, 44, 0.14);
+  }
+  .hasui-rakkan.sm { width: 18px; height: 18px; font-size: 10px; border-width: 1.25px; }
+
+  /* 2. Center-Weighted Woodblock Keyblock Hairlines (墨線ぼかし) & Unified Desktop+Mobile Vermilion Rakkan Seal */
+  .zen-header,
+  .zen-horizon {
+    border-bottom: none;
+    position: relative;
+  }
+  .zen-header::after,
+  .zen-horizon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--hairline) 7%, var(--hairline) 93%, transparent 100%);
+    pointer-events: none;
+  }
+  .nav-link.active::after {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: -9px;
+    width: 14px;
+    height: 2.5px;
+    background: var(--seal);
+    border-radius: 1.5px;
+  }
+  @media (max-width: 859px), (max-height: 520px) {
+    .thumb-nav { border-top: none; }
+    .thumb-nav::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--hairline) 7%, var(--hairline) 93%, transparent 100%);
+      pointer-events: none;
+    }
+    .thumb-ink-bar {
+      height: 2.5px;
+      border-radius: 1.5px;
+    }
+  }
+
+  /* 3. Woodblock Editorial Mincho Voice (雕版明朝 · contemplative focal prompts, titles, headwords & exhibition numerals) */
+  .point-heading,
+  .quiz-ja,
+  .result-ja,
+  .example-line,
+  .gpod-point,
+  .sleep-title-ja,
+  .jpv-title-ja,
+  .vc-chunk,
+  .vc-voice-cue-kanji,
+  .rv-spk-model,
+  .ga-head,
+  .mock-stem,
+  .mock-score-num {
+    font-family: var(--serif-jp);
+    word-break: auto-phrase;
+  }
+  .radio-topic,
+  .story-modal-title,
+  .rv-spk-prompt,
+  .vc-voice-cue-zh:not(.sub),
+  .kb-title,
+  .dr-headline,
+  .modal-h,
+  .gpod-sheet-title,
+  .rfb-title,
+  .zb-title,
+  .zb-stat-big,
+  .zb-kpi-v,
+  .zb-pacer-num,
+  .zb-locked-title,
+  .ga-stat-num {
+    font-family: var(--serif);
+    word-break: auto-phrase;
+  }
+  .quiz-ja { line-height: 1.76; letter-spacing: 0.025em; }
+  .radio-topic { letter-spacing: 0.03em; line-height: 1.48; }
+  .zb-title { letter-spacing: 0.035em; line-height: 1.42; }
+  .sleep-title-ja { letter-spacing: 0.07em; }
+
+  /* 4. Carved Cherry-Wood Materiality (木版雕印: 6px Tanzaku Choice Slips, 7px Stamp Buttons, 11px Folio Sheets) */
+  .zen-choice,
+  .listen-num-btn,
+  .mock-opt,
+  .mr-opt-btn {
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border-left: 2.5px solid transparent;
+    transition: border-color 0.2s var(--ease-baren), background 0.2s var(--ease-baren), transform 0.12s ease;
+  }
+  .zen-choice:active,
+  .listen-num-btn:active,
+  .mock-opt:active { border-left-color: var(--sumi); }
+  .mr-opt-btn.is-right { border-left-color: var(--moss); }
+  .mr-opt-btn.is-wrong { border-left-color: var(--bengara); }
+  @media (max-height: 700px) {
+    .zen-choice,
+    .choice-list.stack-4 .zen-choice { border-radius: 6px; }
+  }
+  .sumi-btn,
+  .ghost-btn,
+  .dock-replay-btn,
+  .play-toggle-btn,
+  .step-time-btn,
+  .radio-spd-pill,
+  .vc-btn,
+  .zb-btn-primary,
+  .zb-btn-ghost,
+  .jpv-primary-cta,
+  .kb-play-btn,
+  .rfb-submit,
+  .mock-btn,
+  .sync-btn,
+  .zb-pass-in,
+  .n3-cal-input {
+    border-radius: 7px;
+    transition: background 0.22s var(--ease-baren), border-color 0.22s var(--ease-baren), color 0.22s var(--ease-baren), opacity 0.16s ease, transform 0.12s ease;
+  }
+  .play-toggle-btn,
+  .rfb-submit,
+  .mock-btn.primary {
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
+  }
+  .ghost-btn,
+  .dock-replay-btn,
+  .zb-btn-ghost,
+  .step-time-btn,
+  .radio-spd-pill {
+    background: transparent;
+  }
+  .inline-lex,
+  .teach-gpod-strip,
+  .sync-box,
+  .kb-slate,
+  .recall-veil-overlay,
+  .rfb-feel-row {
+    border-radius: 8px;
+  }
+  .radio-mini-bar {
+    border-radius: 7px;
+    background: var(--slip-bg);
+    border-color: var(--hairline-strong);
+    border-left: 2.5px solid var(--ochre);
+  }
+  .modal-card { border-radius: 11px; }
+  @media (max-width: 859px), (max-height: 520px) {
+    .modal-card { border-radius: 11px; }
+    .modal-card::before { width: 32px; height: 3px; }
+  }
+  .zb-toast,
+  .jpv-frame-fs,
+  .jpv-fs-pill,
+  .jpv-fs-seek-toast,
+  .rv-cinema-pill,
+  .rfb-chip,
+  .ret432-step,
+  .kb-vc-btn {
+    border-radius: 6px;
+  }
+  .zb-toast {
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
+    letter-spacing: 0.04em;
+  }
+
+  /* 5. Unified 5px Museum Harikomi Print Mats + Living Andon Lantern Halo on ALL Visual Frames */
+  @keyframes hasuiLanternGlow {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.24), 0 12px 32px var(--lantern-glow), var(--print-shadow); }
+    50% { box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.44), 0 14px 40px var(--lantern-glow), var(--print-shadow); }
+  }
+  .radio-art-card {
+    padding: 5px;
+    border-radius: 3px;
+    box-shadow: inset 0 1px 0 var(--card-rim), var(--print-shadow);
+    transition: opacity 0.2s ease, box-shadow 0.5s var(--ease-baren);
+  }
+  .radio-art-card::after {
+    inset: 5px;
+    border-radius: 1.5px;
+    border: 1px solid rgba(21, 33, 48, 0.14);
+  }
+  .radio-art-card.is-playing {
+    animation: hasuiLanternGlow 4.2s ease-in-out infinite;
+  }
+  .radio-art-img { border-radius: 1.5px; }
+  .jpv-frame,
+  .rv-cinema,
+  .story-modal-img-wrap {
+    padding: 5px;
+    border-radius: 3px;
+    background: var(--sheet-top);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: inset 0 1px 0 var(--card-rim), var(--print-shadow);
+  }
+  .jpv-video,
+  .rv-cinema-video,
+  .rv-cinema-poster,
+  .story-modal-img,
+  .story-modal-video {
+    border-radius: 1.5px;
+  }
+  .rv-triptych-item {
+    padding: 3px;
+    border-radius: 2.5px;
+    background: var(--sheet-top);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: 0 3px 10px rgba(15, 28, 46, 0.12);
+  }
+  .rv-triptych-img { border-radius: 1px; }
+
+  /* 6. Sacred One-Drop-of-Vermilion Discipline in Voice Studio + Moon at Magome Orbs */
+  .voice-kw-chip b,
+  .voice-num-kw,
+  .mp-choice-num,
+  .voice-conj-tag {
+    color: var(--ochre);
+  }
+  .vc-voice-orb,
+  .listen-medallion,
+  .mock-listen-orb {
+    box-shadow: inset 0 1px 0 var(--card-rim), 0 0 0 6px var(--soft-bg);
+    transition: border-color 0.24s var(--ease-baren), background 0.24s var(--ease-baren), color 0.24s var(--ease-baren), transform 0.16s ease;
+  }
+  .radio-subtab.active::after,
+  .vc-subtab.active::after,
+  .kb-cat-tab.on::after {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 14px;
+    border-radius: 1px;
+  }
+  .zb-sub-bar {
+    height: 1.75px;
+    border-radius: 1px;
+  }
 </style>
 </head>
 <body>
@@ -10942,6 +11234,51 @@ const TRUE_GREEN_EPOCH = Number(DATA.true_green_epoch || 1794761500);
 const BAKED_EPOCH = Number(DATA.baked_epoch || 0);
 const MIN_REAL_TS = 1700000000;
 const VOCAB_BATCH_SIZE = Number(DATA.vocab_daily_count || 24);
+
+/* Kawase Hasui Living Diurnal Atmosphere (晨雾 asa · 雪晴 yukibare · 黄昏 tasogare + 0px status bar theme-color sync) */
+const HASUI_SKY_HEX = { asa: "#CFDDE7", yukibare: "#D5E0EC", tasogare: "#C6D2E2" };
+function applyHasuiLight(override) {
+  if (typeof document === "undefined" || !document.documentElement) return "yukibare";
+  let phase = override || "";
+  if (!phase && typeof location !== "undefined" && location.search) {
+    try {
+      const qp = new URLSearchParams(location.search).get("light");
+      if (qp && HASUI_SKY_HEX[qp]) phase = qp;
+    } catch (e) {}
+  }
+  if (!phase) {
+    const hr = new Date().getHours();
+    if (hr >= 5 && hr < 11) phase = "asa";
+    else if (hr >= 16 && hr < 20) phase = "tasogare";
+    else phase = "yukibare";
+  }
+  if (document.documentElement.dataset) document.documentElement.dataset.hasuiLight = phase;
+  if (typeof document.querySelector === "function") {
+    const isDark = typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const sky = isDark ? "#142945" : (HASUI_SKY_HEX[phase] || "#D5E0EC");
+    const metaLight = document.querySelector('meta[name="theme-color"][media="(prefers-color-scheme: light)"]');
+    if (metaLight && HASUI_SKY_HEX[phase]) metaLight.setAttribute("content", HASUI_SKY_HEX[phase]);
+    if (document.head && typeof document.createElement === "function") {
+      let liveMeta = document.getElementById("hasui-theme-color");
+      if (!liveMeta) {
+        liveMeta = document.createElement("meta");
+        liveMeta.id = "hasui-theme-color";
+        liveMeta.name = "theme-color";
+        document.head.appendChild(liveMeta);
+      }
+      liveMeta.setAttribute("content", sky);
+    }
+  }
+  return phase;
+}
+applyHasuiLight();
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) applyHasuiLight(); });
+  try {
+    const _hmql = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    if (_hmql && typeof _hmql.addEventListener === "function") _hmql.addEventListener("change", () => applyHasuiLight());
+  } catch (e) {}
+}
 
 let jpvLandscapeOpen = false;
 function tryLockPortrait() {
@@ -14937,6 +15274,8 @@ function syncRadioUI(optimisticPlaying) {
   if (tabBtn) tabBtn.classList.toggle("is-playing", anyPlaying);
   const bTabBtn = document.getElementById("btab-radio");
   if (bTabBtn) bTabBtn.classList.toggle("is-playing", anyPlaying);
+  const artCard = document.getElementById("radio-art-card");
+  if (artCard) artCard.classList.toggle("is-playing", playing);
   syncRadioMiniBar();
 }
 
@@ -20256,7 +20595,7 @@ function renderTutor() {
     box.innerHTML = `
       <div class="meta-bar"><span class="overline ok">${m.allThreeDone ? "今日日语三修圆满 · 稳过 120 分" : `今日 ${m.totalCards} 道题已全部过关`}</span></div>
       <div class="focal-space">
-        <h2 class="point-heading">${m.allThreeDone ? "今日三样皆已圆满" : `${m.totalCards} 道题已全部过关`}</h2>
+        <h2 class="point-heading" style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>${m.allThreeDone ? "今日三样皆已圆满" : `${m.totalCards} 道题已全部过关`}</span><span class="hasui-rakkan sm" aria-hidden="true">${m.allThreeDone ? "圆" : "完"}</span></h2>
         <p class="logic-line">${m.allThreeDone
           ? `做题、三人随身听与记词皆已收笔，预计总分稳锁在 ${m.projScore} 分。安心休息，考场稳过 120 分。`
           : `做题部分已拿满，当前预计 ${m.projScore} 分。${!m.radioDone ? "顺手听完今日随身听，" : ""}去第 3 栏收完今晚任务，就能把圆印全部点亮。`}</p>
@@ -33215,12 +33554,12 @@ if (!pzProgHtml18.includes('zb-pz-prog-track') || !pzProgHtml18.includes('已完
 }
 sb.closeModal();
 
-// Self-test 19: Whole-App Kyoto Zen Retreat Typography & Stone Surface Guard (zero mixed serif, zero mobile 1234, zero cramped 2x2)
-if (html.includes('display=optional') || html.includes('Shippori') || html.includes('Noto+Serif') || html.includes('--serif-jp')) {
-  throw new Error('Self-test 19 failed: legacy mixed serif or display=optional regressed!');
+// Self-test 19: Kawase Hasui Surface-to-Core Shin-Hanga Typography & Architecture Guard (pan-CJK Mincho+Sans, diurnal light, zero Shippori/display=optional/grid-2x2)
+if (html.includes('display=optional') || html.includes('Shippori')) {
+  throw new Error('Self-test 19 failed: legacy Shippori or display=optional regressed!');
 }
-if (!html.includes('Noto+Sans+JP:wght@300;400;500;600') || !html.includes('Noto+Sans+SC:wght@300;400;500;600') || !html.includes('--sans-jp') || !html.includes('--cta-bg')) {
-  throw new Error('Self-test 19 failed: unified Pan-CJK Kyoto Zen typography (300/400/500/600) or Kyoto stone --cta-bg token missing!');
+if (!html.includes('Noto+Sans+JP:wght@300;400;500;600') || !html.includes('Noto+Sans+SC:wght@300;400;500;600') || !html.includes('Noto+Serif+JP:wght@300;400;500') || !html.includes('Noto+Serif+SC:wght@300;400;500') || !html.includes('--sans-jp') || !html.includes('--serif-jp') || !html.includes('--cta-bg') || !html.includes('applyHasuiLight') || !html.includes('data-hasui-light="tasogare"') || !html.includes('.hasui-rakkan')) {
+  throw new Error('Self-test 19 failed: Kawase Hasui Surface-to-Core pan-CJK Mincho+Sans typography, diurnal light engine, or Rakkan token missing!');
 }
 if (html.includes('grid-2x2')) {
   throw new Error('Self-test 19 failed: cramped 2x2 choice grid regressed!');
@@ -34871,7 +35210,7 @@ for (const fnName of ['openQuizVoiceListeningMic', 'openQuizVoiceMpMic', 'openCo
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v110"
+SW_CACHE_NAME = "n3-studio-tutor-v114"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()
