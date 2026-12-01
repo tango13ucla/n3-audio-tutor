@@ -1,4 +1,4 @@
-const CACHE_NAME = "n3-studio-tutor-v115";
+const CACHE_NAME = "n3-studio-tutor-v116";
 const IMMUTABLE_CACHE = "zen-immutable-v1";
 const BUILD_STAMP = "2026-12-01_1ee4c6e0227b34_a2cc9d04_349618_08f6a087";
 const CORE_SHELL = [
@@ -6,7 +6,9 @@ const CORE_SHELL = [
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./icon-monochrome-192.png",
+  "./icon-monochrome-512.png"
 ];
 
 self.addEventListener("install", event => {
