@@ -2483,6 +2483,7 @@ if isinstance(radio_meta, dict) and isinstance(radio_meta.get("jp_video"), dict)
                     ("千利休", "uchi27_s2a_rikyu_tea_part1"),
                     ("咸臨丸", "uchi28_s2a_snyder_northbeach_part1"),
                     ("黒澤明", "uchi29_s2a_kurosawa_lucas_part1"),
+                    ("桑港寺", "uchi30_s2a_chado_shachu_part1"),
                     ("青函トンネル", "uchi12_s2a_seikan_part1"),
                     ("桂離宮", "uchi24_s2a_renaissance_ukiyoe_part1"),
                     ("平成元年", "uchi13_s2a_heisei_1989_part1"),

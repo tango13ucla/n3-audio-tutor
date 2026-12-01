@@ -309,6 +309,55 @@ EXTRA_CURATED_VISUAL_TOPICS: dict[str, dict[str, list[str]]] = {
             "Traditional Japanese craftsmanship",
         ],
     },
+    # ---- Vol.30 (Contemporary SF/Bay Area Japanese Insider Guide: Sokoji & SFZC / Chado Shachu / Tanahashi & Hida Tool / Nippon Kobo & AI Salon / Soko Hardware & Mikoshi / Keiko & Third Place) ----
+    "uchi30_s1_news_fallback": {
+        "ja_wiki": ["坐禅", "曹洞宗", "永平寺"],
+        "wm_queries": [
+            "San Francisco Zen Center Buddha Hall",
+            "Green Gulch Farm Zen Center Marin",
+            "Japantown San Francisco Peace Plaza",
+        ],
+    },
+    "uchi30_s2a_chado_shachu_part1": {
+        "ja_wiki": ["茶道", "裏千家", "表千家"],
+        "wm_queries": [
+            "Japanese tea ceremony matcha",
+            "Chashitsu tatami tearoom",
+            "Ro and Kama Japanese tea",
+        ],
+    },
+    "uchi30_s2b_shodo_daiku_part2": {
+        "ja_wiki": ["書道", "鉋", "能楽"],
+        "wm_queries": [
+            "Japanese calligraphy shodo brush",
+            "Japanese woodworking kumiko joinery",
+            "Japanese Noh theatre kyudo",
+        ],
+    },
+    "uchi30_s3a_contemporary_circles_part1": {
+        "ja_wiki": ["実験工房", "アジア美術館", "室内楽"],
+        "wm_queries": [
+            "Asian Art Museum San Francisco",
+            "Japantown San Francisco",
+            "Japanese classical concert chamber",
+        ],
+    },
+    "uchi30_s3b_craft_mikoshi_part2": {
+        "ja_wiki": ["神輿", "日本酒", "ジャズ喫茶"],
+        "wm_queries": [
+            "San Francisco Cherry Blossom Festival Japantown",
+            "Japanese sake barrels komodaru",
+            "Vinyl turntable jazz kissa",
+        ],
+    },
+    "uchi30_s4_world_keiko_thirdplace": {
+        "ja_wiki": ["稽古", "身体性認知", "サード・プレイス"],
+        "wm_queries": [
+            "Human brain neurons neuroscience",
+            "Japanese tea room craft community",
+            "Zen meditation garden Kyoto",
+        ],
+    },
 }
 
 
@@ -1959,6 +2008,103 @@ EXTRA_CURATED_JP_VIDEO_SCRIPTS: dict[str, dict[str, Any]] = {
                 "v": "M",
                 "ja": "春から秋にかけて自分の足で街を歩き、すっきり目を凝らして確かめるに限る。日常の風景は必ず変わります。",
                 "zh": "从春至秋迈开双脚亲身行走街巷，定睛细看脚下这片土地，熟悉日常定会焕发崭新光彩。",
+            },
+        ],
+    },
+    # ---- Vol.30: 当代旧金山与湾区日本文化实战地图（桑港寺与禅农场 + 茶道社中 + 棚桥一晃禅书与飞驒木工 + Nippon Kobo与AI沙龙 + 百年老店与扛酒樽神轿 + 稽古与第三空间）----
+    "uchi30_s2a_chado_shachu_part1": {
+        "title_ja": "桑港寺、茶道社中、そして現代ベイエリアに息づく日本文化",
+        "title_zh": "桑港寺、茶道社中与当代湾区：推开旧金山日本文化门内世界的实战地图",
+        "lines": [
+            {
+                "ch": 0,
+                "v": "M",
+                "ja": "サンフランシスコの日本町では、有名な本屋だけでなく、長い歴史を刻む小さな道場にも生きた伝統がしっかり息づいています。",
+                "zh": "在旧金山日本城，不止有知名书店，沉淀深厚历史的小道场里同样扎实跳动着鲜活传统。",
+            },
+            {
+                "ch": 0,
+                "v": "F",
+                "ja": "桑港寺の門を叩けば初心者ばかりか地元の常連も共に座り、前もって礼儀を調べておくと安心して輪に溶け込めます。",
+                "zh": "按响桑港寺的门铃，不仅有新人，还有本地常客一同静坐；提前了解基本礼仪便能安心融入。",
+            },
+            {
+                "ch": 0,
+                "v": "M",
+                "ja": "北湾マリン郡の禅農場では日曜の坐禅と作務の農作業が開かれ、食卓を囲むうちに人との縁がだんだん深まります。",
+                "zh": "北湾 Marin 山谷的禅修农场每周日开放坐禅与共同农作，围坐共食之间人与人的缘分渐渐深厚。",
+            },
+            {
+                "ch": 1,
+                "v": "F",
+                "ja": "茶道の世界では、ノースビーチの裏千家と日本町の表千家観松庵が今も毎週本格的な社中のお稽古を続けています。",
+                "zh": "在茶道世界里，北滩的里千家与日本城的表千家观松庵至今每周仍在坚持正统的社中日常习茶。",
+            },
+            {
+                "ch": 1,
+                "v": "M",
+                "ja": "京都の掛け軸が掛かる茶室ではルールを外れて適当に振る舞うわけにはいかず、正座で足がしびれるくらい湯の音に集中します。",
+                "zh": "挂着京都禅轴的茶室不容逾越礼法半点敷衍，人们专注倾听松风沸水，竟至跪坐脚麻亦浑然不觉。",
+            },
+            {
+                "ch": 1,
+                "v": "F",
+                "ja": "秋の茶会までに基本の所作を身につけようと通ううち、道具の名前も生きた日本語のまま記憶へしっかり刻まれます。",
+                "zh": "定下在秋日茶会前掌握基本所作的小目标，日复一日习练，器物与礼语便扎实刻进鲜活记忆。",
+            },
+            {
+                "ch": 2,
+                "v": "M",
+                "ja": "東湾では九十三歳の禅書家、棚橋一晃氏が今も一筆の円相を教え、墨を磨る静けさの中で強い印象を残します。",
+                "zh": "在东湾，九十三岁禅书大师棚桥一晃至今亲授一笔圆相，研墨屏息间的定力令人印象深刻。",
+            },
+            {
+                "ch": 2,
+                "v": "F",
+                "ja": "バークレーの飛騨道具店では鉋や木組みの工夫を学ぶ講座が開かれ、道具が美しいうえに職人の教えも丁寧で心がすっきり整います。",
+                "zh": "Berkeley 的飞驒木工店常设刨木与榫卯巧思课程，工具精致加上匠人倾囊相授，令人心神澄明舒畅。",
+            },
+            {
+                "ch": 2,
+                "v": "M",
+                "ja": "さらに市内には能楽と狂言の劇場や小笠原流の弓道場も並び、日本を代表する古典芸道が日常のすぐ隣に生きています。",
+                "zh": "市区里还藏着能乐狂言剧场与小笠原流弓道馆，代表日本精髓的古典艺道就近在日常生活身旁。",
+            },
+            {
+                "ch": 3,
+                "v": "F",
+                "ja": "現代の芸術圏では藤井春香氏と堤大介氏らが関わる日本工房が室内楽と清酒を結び、アジア美術館でも交流がどんどん広がります。",
+                "zh": "当代艺术圈里，藤井春香与堤大介参与的 Nippon Kobo 跨界室内乐与清酒，亚洲艺术馆亦交流日盛。",
+            },
+            {
+                "ch": 3,
+                "v": "M",
+                "ja": "シリコンバレーでは日本語の人工知能勉強会も活発で、日程が決まりしだい現場へ足を運べば新しい出会いが待っています。",
+                "zh": "硅谷还活跃着全日语 AI 研习会，一旦日程公布便动身赴约，现场定会收获意想不到的新缘分。",
+            },
+            {
+                "ch": 4,
+                "v": "F",
+                "ja": "百年続く金物店や浅吉の暖簾をくぐり、古箪笥の倉庫や研ぎ教室の包丁店を巡ると、まるで小さな美術館を歩くようです。",
+                "zh": "掀开百年五金老铺与浅吉的门帘，漫步古董箪笥库房与磨刀工坊，宛如走进可亲手触摸的私人美术馆。",
+            },
+            {
+                "ch": 4,
+                "v": "M",
+                "ja": "そして毎年四月の桜祭りでは、最初は少し失敗してもかまわないからと樽神輿を担ぎ、すっかり街の仲間へ変わります。",
+                "zh": "而每年四月樱花节，放下包袱扛起沉甸甸的酒樽神轿，便在号子与汗水里彻底化作街坊自己人。",
+            },
+            {
+                "ch": 5,
+                "v": "F",
+                "ja": "現代の脳科学の研究でも日本の稽古と型が注目され、人とのつながりが減る孤独の危機に対する豊かな社会構造として再評価されています。",
+                "zh": "当代脑科学研究亦重新审视日本的稽古与型，将其视作化解现代联结减少与孤独危机的珍贵社会结构。",
+            },
+            {
+                "ch": 5,
+                "v": "M",
+                "ja": "特別な才能は別にいりません。週に一度だけ常連として扉を開ければ、異国の街にも確かな第三の居場所が生まれます。",
+                "zh": "这一切并不需要特别的天赋；每周一次推门成为常客，异乡之城便会为你长出安稳的第三空间。",
             },
         ],
     },

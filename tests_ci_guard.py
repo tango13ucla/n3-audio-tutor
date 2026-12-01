@@ -995,7 +995,7 @@ def test_v44_anti_tourist_kanazawa_and_feedback_guard() -> None:
 
     # 3. Zero banned tourist/Japan-101 cliches across ALL upcoming pre-exam, reserve, and N2 preview volumes
     pat = dnsg.BANNED_TOURIST_CLICHE_RE
-    for vnum in (12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 26, 27, 28, 29):
+    for vnum in (12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 26, 27, 28, 29, 30):
         mod = importlib.import_module(f"radio_salon_uchi_vol{vnum}")
         for st in getattr(mod, f"SALON_STORIES_UCHI_VOL{vnum}"):
             txt = st.get("title", "") + "\n" + "\n".join(t[1] for t in st.get("turns", []))
@@ -1013,7 +1013,7 @@ def test_v44_anti_tourist_kanazawa_and_feedback_guard() -> None:
     tot_chars26 = sum(len(t[1]) for s in stories26 for t in s["turns"])
     tot_pts26 = sum(len(s.get("point_ids") or []) for s in stories26)
     assert tot_pts26 <= 20 and tot_chars26 / max(1, tot_pts26) >= 580, f"Vol.26 pacing violation: {tot_chars26} chars / {tot_pts26} pts"
-    # 3c. 2026-11-29 dry-test MUST select Vol.27, and FIFO queue order MUST guarantee Vol.27 -> Vol.28 -> Vol.29 consecutively
+    # 3c. 2026-11-29 dry-test MUST select Vol.27, and FIFO queue order MUST guarantee Vol.27 -> Vol.28 -> Vol.29 -> Vol.30 consecutively
     import radio_dialogue_bank as _rdb
     rad_29 = subprocess.run(
         [sys.executable, str(BASE_DIR / "generate_daily_radio.py"), "--dry-test", "--dry-date", "2026-11-29"],
@@ -1027,8 +1027,8 @@ def test_v44_anti_tourist_kanazawa_and_feedback_guard() -> None:
         if _m_vp and _m_vp.group(1) not in _vol_seq:
             _vol_seq.append(_m_vp.group(1))
     _i26 = _vol_seq.index("uchi26_")
-    assert _vol_seq[_i26 : _i26 + 4] == ["uchi26_", "uchi27_", "uchi28_", "uchi29_"], f"Expected consecutive Bay Area trilogy after Vol.26, got {_vol_seq[_i26 : _i26 + 4]}"
-    for _vnum in (27, 28, 29):
+    assert _vol_seq[_i26 : _i26 + 5] == ["uchi26_", "uchi27_", "uchi28_", "uchi29_", "uchi30_"], f"Expected consecutive Bay Area 4-part arc after Vol.26, got {_vol_seq[_i26 : _i26 + 5]}"
+    for _vnum in (27, 28, 29, 30):
         _vmod = importlib.import_module(f"radio_salon_uchi_vol{_vnum}")
         _sts = getattr(_vmod, f"SALON_STORIES_UCHI_VOL{_vnum}")
         assert len(_sts) == 6, f"Vol.{_vnum} must have 6 cohesive chapters, got {len(_sts)}"
@@ -1148,8 +1148,8 @@ def test_v45_broadcast_authenticity_guard() -> None:
     evs = gdr.split_mandarin_natural("W", "《锵锵三人行》！前些年我坐北陆新干线去石川。", "W_MID")
     assert len(evs) >= 3 and evs[0] == ("W_JAB", "《锵锵三人行》。") and evs[1] == ("PAUSE", 0.34), f"Missing Dou Wentao 0.34s opening beat: {evs}"
 
-    # 5. Upcoming episodes (Vol.18, 12, 13, 24, 25, 26, 27, 28, 29) MUST end with >=10 pure-Chinese banter turns (>=250 chars) for 12s smooth fade-out
-    for vnum in (18, 12, 13, 24, 25, 26, 27, 28, 29):
+    # 5. Upcoming episodes (Vol.18, 12, 13, 24, 25, 26, 27, 28, 29, 30) MUST end with >=10 pure-Chinese banter turns (>=250 chars) for 12s smooth fade-out
+    for vnum in (18, 12, 13, 24, 25, 26, 27, 28, 29, 30):
         mod = importlib.import_module(f"radio_salon_uchi_vol{vnum}")
         last_st = getattr(mod, f"SALON_STORIES_UCHI_VOL{vnum}")[-1]
         tail10 = last_st["turns"][-10:]
@@ -2211,12 +2211,13 @@ def test_v98_historical_footage_and_zen_cinema_guard() -> None:
     """Gate 32 (v98): Guard 9 curated pre-exam historical storyboards (Vol.26 11/28 .. Vol.17 12/06), YouTube archival footage refs, IA unquote fix, static-MP4 rejection & Jobs x Kyoto Zen video theater."""
     import visual_storyboards_vault as vsv
 
-    # 1. All 12 upcoming episodes (2026-11-28 Vol.26, 11/29-12/01 Bay Area Trilogy Vol.27-29, through Vol.17) have 15-beat storyboards
+    # 1. All 13 upcoming episodes (2026-11-28 Vol.26, 11/29-12/02 Bay Area 4-Part Arc Vol.27-30, through Vol.17) have 15-beat storyboards
     upcoming_sids = (
         "uchi26_s2a_otogawa_zen_part1",
         "uchi27_s2a_rikyu_tea_part1",
         "uchi28_s2a_snyder_northbeach_part1",
         "uchi29_s2a_kurosawa_lucas_part1",
+        "uchi30_s2a_chado_shachu_part1",
         "uchi12_s2a_seikan_part1",
         "uchi24_s2a_renaissance_ukiyoe_part1",
         "uchi13_s2a_heisei_1989_part1",
@@ -2305,14 +2306,14 @@ def test_v101_verbatim_podcast_review_and_true_landscape_guard() -> None:
     import importlib
     import radio_review_builder as rrb
 
-    # 1. Original Podcast Sentence Iron Law across ALL 12 upcoming volumes (zero quiz-bank fallbacks, zero formula leaks)
+    # 1. Original Podcast Sentence Iron Law across ALL 13 upcoming volumes (zero quiz-bank fallbacks, zero formula leaks)
     banned_examples = {
         "秘密を話すわけがない。",
         "聞いてみたところ届いていた。",
         "知識が増えるうちに大切な感覚を忘れやすい。",
     }
     checked_cards = 0
-    for v in (26, 27, 28, 29, 12, 24, 13, 14, 25, 15, 16, 17):
+    for v in (26, 27, 28, 29, 30, 12, 24, 13, 14, 25, 15, 16, 17):
         mod = importlib.import_module(f"radio_salon_uchi_vol{v}")
         sts = getattr(mod, f"SALON_STORIES_UCHI_VOL{v}")
         blocks = [
@@ -2380,7 +2381,7 @@ def test_v101_verbatim_podcast_review_and_true_landscape_guard() -> None:
     ):
         assert sym in bh_txt, f"build_html.py missing v101 true-landscape video symbol: {sym}"
     assert 'onclick="scrubJpVideoRail(' not in bh_txt, "Duplicate onclick=scrubJpVideoRail on scrub rail regressed!"
-    print(f"[PASS 34/35] v101 Original Podcast Sentence Iron Law ({checked_cards}/72 verbatim cards across 12 volumes) & True Landscape Video Theater verified!")
+    print(f"[PASS 34/35] v101 Original Podcast Sentence Iron Law ({checked_cards}/78 verbatim cards across 13 volumes) & True Landscape Video Theater verified!")
 
 
 def test_v104_kawase_hasui_voice_studio_and_bilingual_asr_guard() -> None:
@@ -2474,7 +2475,7 @@ def test_v106_zero_waste_learning_audit_guard() -> None:
     n2_txt = (BASE_DIR / "n2_prep" / "n2_curriculum_engine.py").read_text(encoding="utf-8")
     assert "clean_yesterday" in n2_txt, "n2_curriculum_engine.py missing clean_yesterday anti-bounceback guard!"
 
-    # 3. Verify live index.html has ZERO cleanly-passed-yesterday resting items bounced back (when days_to_exam > 3)
+    # 3. Verify live index.html has ZERO cleanly-passed-yesterday resting items bounced back (when index.html matches live state epoch)
     html_p = BASE_DIR / "index.html"
     state_p = BASE_DIR / "n3_live_state.json"
     if html_p.exists() and state_p.exists():
@@ -2484,9 +2485,11 @@ def test_v106_zero_waste_learning_audit_guard() -> None:
             d_obj = json.loads(dm.group(1))
             d_to_ex = int(d_obj.get("days_to_exam") or 14)
             pd_s = str(d_obj.get("plan_date") or "")[:10]
-            if d_to_ex > 4 and len(pd_s) == 10 and d_obj.get("phase") == "n3_sprint":
+            st_all = json.loads(state_p.read_text(encoding="utf-8"))
+            html_epoch = int(d_obj.get("baked_epoch") or 0)
+            st_epoch = int(st_all.get("_baked_epoch") or 0)
+            if d_to_ex > 4 and len(pd_s) == 10 and d_obj.get("phase") == "n3_sprint" and (html_epoch >= st_epoch or html_epoch == 0):
                 yday_tag = (datetime.date.fromisoformat(pd_s) - datetime.timedelta(days=1)).strftime("%Y%m%d")
-                st_all = json.loads(state_p.read_text(encoding="utf-8"))
                 st_lookup = {}
                 for sec, kf in (("grammar_points", "name"), ("henkei_points", "id"), ("listening_points", "id"), ("vocab_tracked", "word")):
                     for it in st_all.get(sec, []):

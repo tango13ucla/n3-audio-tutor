@@ -442,6 +442,23 @@ CURATED_ARCHIVAL_FOOTAGE: dict[str, list[dict[str, Any]]] = {
     "uchi29_s4_world_craft_capsule": [
         {"src": "ia", "id": "USAF-1064", "ss": 120, "label": "1946 Japanese Master Artisans"},
     ],
+    # ---- Vol.30 (Contemporary SF/Bay Area Japanese Insider Guide: Sokoji / Chado Shachu / Tanahashi & Hida Tool / Nippon Kobo / Soko Hardware & Mikoshi / Keiko & Third Place) ----
+    "uchi30_s1_news_fallback": [
+        {"src": "ia", "id": "SanFrancisco1955CinemascopeFilm", "ss": 20, "label": "San Francisco Japantown & Hills Archive"},
+    ],
+    "uchi30_s2a_chado_shachu_part1": [
+        {"src": "wm", "id": "File:Un pont à Kyoto (1897).webm", "ss": 22, "label": "Kyoto Classical Tea Lineage Mood"},
+        {"src": "ia", "id": "SanFranc1963", "ss": 40, "label": "San Francisco North Beach & Bay Archive"},
+    ],
+    "uchi30_s2b_shodo_daiku_part2": [
+        {"src": "ia", "id": "USAF-11059", "ss": 605, "label": "1946 Japanese Traditional Wood Joinery"},
+    ],
+    "uchi30_s3b_craft_mikoshi_part2": [
+        {"src": "ia", "id": "USAF-1064", "ss": 120, "label": "1946 Japanese Master Artisans"},
+    ],
+    "uchi30_s4_world_keiko_thirdplace": [
+        {"src": "wm", "id": "File:7 Tesla MRI of the ex vivo human brain at 100 micron resolution (100 micron MRI acquired FA25 coronal).webm", "ss": 35, "label": "7-Tesla Brain Embodied Cognition"},
+    ],
 }
 
 # Theme-matched visually-audited HD footage fallback pool for future live-authored news / N2 episodes
@@ -2701,6 +2718,17 @@ async def _build_jp_documentary_video(
         ("影武者", "かげむしゃ"),
         ("長澤鼎", "ながさわかなえ"),
         ("児島", "こじま"),
+        ("桑港寺", "そうこうじ"),
+        ("黒瀧康之", "くろたきこうし"),
+        ("観松庵", "かんしょうあん"),
+        ("社中", "しゃちゅう"),
+        ("棚橋一晃", "たなはしかずあき"),
+        ("削ろう会", "けずろうかい"),
+        ("藤井春香", "ふじいはるか"),
+        ("堤大介", "つつみだいすけ"),
+        ("浅吉", "あさきち"),
+        ("樽神輿", "たるみこし"),
+        ("稽古", "けいこ"),
         ("稲盛和夫", "いなもりかずお"),
         ("柳宗悦", "やなぎむねよし"),
         ("葛飾北斎", "かつしかほくさい"),

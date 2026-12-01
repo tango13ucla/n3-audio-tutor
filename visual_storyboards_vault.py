@@ -926,6 +926,158 @@ CURATED_BEAT_STORYBOARDS: dict[str, list[dict[str, Any]]] = {
         },
     ],
     # =========================================================================
+    # Vol.30 (2026-12-02): Bay Area × Japan Part 4 (Contemporary Insider Practical Finale)
+    #   Sokoji & Green Gulch Zazen · Urasenke & Omotesenke Kansoan Chado Shachu ·
+    #   Kazuaki Tanahashi Shodo, Hida Tool Joinery, Theatre of Yugen Noh & Kyudo ·
+    #   Nippon Kobo, Bay Area Japanese AI Salon & Asian Art Museum/BAMPFA ·
+    #   Soko Hardware, Asakichi, Eastern Classics, Bernal Cutlery & Soko Taru Mikoshi ·
+    #   World From Japan: Japanese Keiko & Kata in Embodied Cognition Neuroscience & Third Place
+    # =========================================================================
+    "uchi30_s2a_chado_shachu_part1": [
+        # Line 0 (ch 0): SF Japantown beyond tourist surface
+        {
+            "kind": "wm_image",
+            "id": "File:Japantown Peace Plaza at sunset.jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "サンフランシスコ日本町 · 観光の壁を越えて",
+            "label": "San Francisco Japantown Peace Plaza at Sunset",
+        },
+        # Line 1 (ch 0): San Francisco Zen Center Buddha Hall (Page St) & Sokoji lineage
+        {
+            "kind": "wm_image",
+            "id": "File:San Francisco Zen Center Buddha Hall.jpg",
+            "grade": "editorial",
+            "motion": "pan_right",
+            "stamp": "桑港寺と禅センター · 開かれた静坐の扉",
+            "label": "San Francisco Zen Center Buddha Hall",
+        },
+        # Line 2 (ch 0): Green Gulch Farm Zen Center Marin County (Samu & Sunday Zazen)
+        {
+            "kind": "wm_image",
+            "id": "File:Green Gulch Farm zendo (or, Green Dragon Temple).jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "マリン郡 · 禅農場の作務と朝の一服",
+            "label": "Green Gulch Farm Zendo Marin California",
+        },
+        # Line 3 (ch 1): Chado Urasenke & Omotesenke Kansoan Shachu
+        {
+            "kind": "wm_image",
+            "id": "File:Japan tea ceremony 1165.jpg",
+            "grade": "editorial",
+            "motion": "pan_left",
+            "stamp": "裏千家・表千家観松庵 · 社中のお稽古",
+            "label": "Traditional Japanese Chado Tea Ceremony",
+        },
+        # Line 4 (ch 1): Classical Kyoto tea lineage spirit
+        {
+            "kind": "wm_video",
+            "id": "File:Un pont à Kyoto (1897).webm",
+            "ss": 22,
+            "grade": "warm_archive",
+            "stamp": "京都から北灘へ · 静かな一椀の所作",
+            "label": "1897 Kyoto Classical Bridge & Heritage",
+            "fallback_img": "File:Ro and Kama.jpg",
+        },
+        # Line 5 (ch 1): San Francisco North Beach neighborhood context (Powell St Urasenke)
+        {
+            "kind": "ia_video",
+            "id": "SanFranc1963",
+            "ss": 40,
+            "grade": "warm_archive",
+            "stamp": "ノースビーチ · 街角に息づく本格茶室",
+            "label": "1963 San Francisco North Beach & Bay Archive",
+            "fallback_img": "File:Ro and Kama.jpg",
+        },
+        # Line 6 (ch 2): Shodo brush calligraphy & Kazuaki Tanahashi Enso lineage
+        {
+            "kind": "wm_image",
+            "id": "File:Japanese-Calligraphy-art.jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "東湾の禅書 · 棚橋一晃と一筆の呼吸",
+            "label": "Japanese Shodo Brush Calligraphy",
+        },
+        # Line 7 (ch 2): Berkeley Hida Tool & Japanese traditional wooden joinery
+        {
+            "kind": "ia_video",
+            "id": "USAF-11059",
+            "ss": 605,
+            "grade": "warm_archive",
+            "stamp": "バークレー飛騨道具店 · 鉋と木組みの技",
+            "label": "1946 Japanese Traditional Wood Joinery Archive",
+            "fallback_img": "File:Kumiko-Zaiku of traditional crafting in the guest room of production around 1921.jpg",
+        },
+        # Line 8 (ch 2): Theatre of Yugen Noh & Redwood Kyudojo
+        {
+            "kind": "wm_image",
+            "id": "File:Kyudo or the way of archery.jpg",
+            "grade": "editorial",
+            "motion": "pan_right",
+            "stamp": "能楽と弓道 · ベイエリアに生きる古典芸道",
+            "label": "Traditional Japanese Kyudo Archery Practice",
+        },
+        # Line 9 (ch 3): Contemporary Bay Area circles — Asian Art Museum SF & Nippon Kobo
+        {
+            "kind": "wm_image",
+            "id": "File:Asian Art Museum - San Francisco - Joy of Museums.jpg",
+            "grade": "editorial",
+            "motion": "push_in",
+            "stamp": "現代の日本サロン · 音楽と美術が交わる夜",
+            "label": "Asian Art Museum San Francisco",
+        },
+        # Line 10 (ch 3): San Francisco Bay cosmopolitan energy (JTPA / AI meetups / BAMPFA)
+        {
+            "kind": "ia_video",
+            "id": "SanFrancisco1955CinemascopeFilm",
+            "ss": 20,
+            "grade": "warm_archive",
+            "stamp": "現代ベイエリア · 技術と文化が響く現場",
+            "label": "1955 San Francisco Bay Panorama Archive",
+            "fallback_img": "File:Japantown, San Francisco (41749686852).jpg",
+        },
+        # Line 11 (ch 4): Non-touristy craft spaces — Soko Hardware, Asakichi, Eastern Classics, Bernal Cutlery
+        {
+            "kind": "ia_video",
+            "id": "USAF-1064",
+            "ss": 120,
+            "grade": "warm_archive",
+            "stamp": "百年金物店と浅吉 · 器の魂に触れる空間",
+            "label": "1946 Japanese Master Artisans Archive",
+            "fallback_img": "File:Technics SL-1200MK5 Direct Drive Turntable System with Ortofon cartridge (2017-01-21 22.33.27 piqsels.com en).jpg",
+        },
+        # Line 12 (ch 4): SF Cherry Blossom Festival & Soko Taru Mikoshi Ren
+        {
+            "kind": "wm_image",
+            "id": "File:Cherry Blossom Festival, Japantown in San Francisco (7103958189).jpg",
+            "grade": "editorial",
+            "motion": "pan_left",
+            "stamp": "四月の桜祭り · 樽神輿を担いで輪の中へ",
+            "label": "Northern California Cherry Blossom Festival San Francisco Japantown",
+        },
+        # Line 13 (ch 5): Embodied Cognition neuroscience — how Keiko & Kata calm the brain
+        {
+            "kind": "wm_video",
+            "id": "File:7 Tesla MRI of the ex vivo human brain at 100 micron resolution (100 micron MRI acquired FA25 coronal).webm",
+            "ss": 35,
+            "grade": "editorial",
+            "stamp": "身体性認知科学 · 稽古と型が脳を静める",
+            "label": "7-Tesla High-Resolution Human Brain MRI",
+            "fallback_img": "File:A Star of Neurons, Uma Estrela de Neurónios.jpg",
+        },
+        # Line 14 (ch 5): Third Place community — Lake Merritt volunteers & belonging
+        {
+            "kind": "ia_video",
+            "id": "SanFrancisco1955CinemascopeFilm",
+            "ss": 95,
+            "grade": "warm_archive",
+            "stamp": "第三の居場所 · 常連として街に根を下ろす",
+            "label": "San Francisco Bay Community Horizon",
+            "fallback_img": "File:Volunteers at work on a Japanese Black Pine bonsai at the GSBF-CN, September 12, 2008.jpg",
+        },
+    ],
+    # =========================================================================
     # Vol.12 (2026-11-30): Ice Age Generation · 1988 Seikan Undersea Tunnel ·
     #                      Kazuo Inamori & JAL Turnaround · Lunar Rover Tech
     # =========================================================================
@@ -1206,6 +1358,29 @@ CURATED_YOUTUBE_ARCHIVES: dict[str, list[dict[str, Any]]] = {
             "dur": "10:15",
         },
     ],
+    "uchi30_s2a_chado_shachu_part1": [
+        {
+            "vid": "sbsd4X_l-mo",
+            "title": "走进旧金山北滩里千家茶室：掌门 Christy Bartlett 亲谈正统茶道与社中精神",
+            "source": "Samovar Life · 旧金山里千家实拍",
+            "start": 5,
+            "dur": "06:15",
+        },
+        {
+            "vid": "eLlft4FVmDI",
+            "title": "探访旧金山北湾 Marin Green Gulch Farm 禅修农场：坐禅、作务与有机农耕日常",
+            "source": "Agricultural Institute of Marin",
+            "start": 0,
+            "dur": "04:50",
+        },
+        {
+            "vid": "vTBJqgPrkoI",
+            "title": "旧金山日本城樱花节压轴实录：Soko Taru Mikoshi Ren 酒樽神轿巡游入伙现场",
+            "source": "旧金山日本城实拍档案",
+            "start": 15,
+            "dur": "05:30",
+        },
+    ],
     "uchi12_s2a_seikan_part1": [
         {
             "vid": "GXrEUWjY5qc",
@@ -1379,6 +1554,14 @@ CURATED_CHAPTER_POSTERS: dict[str, dict[int, str]] = {
         3: "File:Kojima Jeans Street 2021-08 ac (5).jpg",
         4: "File:Bedrock Vineyard in Sonoma Valley California.jpg",
         5: "File:Vintage Bell & Howell Focus-Matic 671 XL Super 8 Zoom Movie Camera, Made In Japan, Circa 1973 (27938881080).jpg",
+    },
+    "uchi30_s2a_chado_shachu_part1": {
+        0: "File:San Francisco Zen Center Buddha Hall.jpg",
+        1: "File:Japan tea ceremony 1165.jpg",
+        2: "File:Japanese-Calligraphy-art.jpg",
+        3: "File:Asian Art Museum - San Francisco - Joy of Museums.jpg",
+        4: "File:Cherry Blossom Festival, Japantown in San Francisco (7103958189).jpg",
+        5: "File:A Star of Neurons, Uma Estrela de Neurónios.jpg",
     },
     "uchi12_s2a_seikan_part1": {
         0: "File:Shibuya Crossing at night.jpg",

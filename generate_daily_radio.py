@@ -188,6 +188,16 @@ MANDARIN_SPECIAL_SPLITS = {
     "渡边庄三郎": "渡边\u200c庄三郎",
     "小林研业": "小林\u200c研业",
     "燕三条": "燕\u200c三条",
+    "黑泷康之": "黑泷\u200c康之",
+    "小原宗幸": "小原\u200c宗幸",
+    "棚桥一晃": "棚桥\u200c一晃",
+    "小田宏行": "小田\u200c宏行",
+    "田中由纪子": "田中\u200c由纪子",
+    "今井诚": "今井\u200c诚",
+    "土井百合子": "土井\u200c百合子",
+    "藤井春香": "藤井\u200c春香",
+    "堤大介": "堤\u200c大介",
+    "森岛由纪": "森岛\u200c由纪",
 }
 
 # Spoken-only Mandarin polyphone fixes (applied strictly inside TTS input, NEVER mutating displayed subtitles/transcripts)
