@@ -162,7 +162,16 @@
       "uchi29_s3a_levis_kojima_part1",
       "uchi29_s3b_nagasawa_sonoma_part2",
       "uchi29_s4_world_craft_capsule"
+    ],
+    "2026-12-02": [
+      "live_nhk_news_2026-12-02",
+      "uchi30_s1_news_fallback",
+      "uchi30_s2a_chado_shachu_part1",
+      "uchi30_s2b_shodo_daiku_part2",
+      "uchi30_s3a_contemporary_circles_part1",
+      "uchi30_s3b_craft_mikoshi_part2",
+      "uchi30_s4_world_keiko_thirdplace"
     ]
   },
-  "last_date": "2026-12-01"
+  "last_date": "2026-12-02"
 }

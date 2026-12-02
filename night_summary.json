@@ -1,7 +1,7 @@
 {
   "closed_study_day": "2026-12-01",
-  "summarized_at_pt": "2026-12-02T02:02:37-08:00",
-  "day_events_count": 114,
+  "summarized_at_pt": "2026-12-02T10:20:28-08:00",
+  "day_events_count": 171,
   "missed_or_unsure_points": [
     "〜とともに",
     "〜ごとに",
@@ -30,9 +30,16 @@
     "〜ばかりか",
     "〜きる／〜きれない",
     "N3L-368",
-    "〜やすい／〜にくい"
+    "〜やすい／〜にくい",
+    "V-069",
+    "〜ほど〜ない"
   ],
-  "missed_vocab_words": [],
+  "missed_vocab_words": [
+    "さっと",
+    "象徴",
+    "省く",
+    "諦める"
+  ],
   "top_confusion_pairs": [
     {
       "point": "T-034",
@@ -113,6 +120,12 @@
       "last_date": "20261130"
     },
     {
+      "point": "〜ほど〜ない",
+      "wrong_choice": "より",
+      "count": 3,
+      "last_date": "20261201"
+    },
+    {
       "point": "〜からこそ",
       "wrong_choice": "ばかりに",
       "count": 3,
@@ -147,12 +160,6 @@
       "wrong_choice": "だところだ",
       "count": 3,
       "last_date": "20261126"
-    },
-    {
-      "point": "〜だけしか〜ない",
-      "wrong_choice": "だけでも",
-      "count": 3,
-      "last_date": "20261126"
     }
   ],
   "leech_words": [
@@ -178,6 +185,13 @@
       "status": "green"
     },
     {
+      "word": "象徴",
+      "wrong": 13,
+      "seen": 19,
+      "err_pct": 68,
+      "status": "red"
+    },
+    {
       "word": "ぼろぼろ",
       "wrong": 12,
       "seen": 29,
@@ -185,18 +199,11 @@
       "status": "green"
     },
     {
-      "word": "象徴",
-      "wrong": 11,
-      "seen": 16,
-      "err_pct": 69,
-      "status": "yellow"
-    },
-    {
       "word": "沈む",
       "wrong": 11,
-      "seen": 18,
-      "err_pct": 61,
-      "status": "red"
+      "seen": 19,
+      "err_pct": 58,
+      "status": "yellow"
     },
     {
       "word": "余る",
@@ -228,6 +235,13 @@
     }
   ],
   "leech_points": [
+    {
+      "id": "N3L-009",
+      "point": "〜ちゃう",
+      "lapses": 9,
+      "d": 10.0,
+      "status": "red"
+    },
     {
       "id": "G-011",
       "point": "〜あまり（に）",
@@ -275,13 +289,6 @@
       "point": "〜ごとに",
       "lapses": 5,
       "d": 9.41,
-      "status": "red"
-    },
-    {
-      "id": "N3L-009",
-      "point": "〜ちゃう",
-      "lapses": 5,
-      "d": 9.35,
       "status": "red"
     },
     {
@@ -419,5 +426,5 @@
     }
   ],
   "recent_radio_feedback": [],
-  "ever_seen_cards_count": 612
+  "ever_seen_cards_count": 621
 }
