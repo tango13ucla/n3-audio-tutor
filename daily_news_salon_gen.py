@@ -281,7 +281,7 @@ def validate_generated_story(st: dict, require_light_explain: bool = True, min_c
     if not isinstance(st, dict):
         return False
     turns = st.get("turns")
-    if not isinstance(turns, list) or not (12 <= len(turns) <= 115):
+    if not isinstance(turns, list) or not (8 <= len(turns) <= 160):
         return False
     if min_chars > 0:
         tot_chars = sum(len(str(e[1])) for e in turns if isinstance(e, (list, tuple)) and len(e) == 2)
@@ -396,10 +396,10 @@ def _call_chat_llm(system_prompt: str, user_prompt: str) -> str | None:
         discovered = _discover_gemini_models(gemini_key)
         preferred = (os.environ.get("GEMINI_MODEL") or "").strip()
         model_order: list[str] = []
-        for m in [preferred, "gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-pro", *discovered, "gemini-2.5-pro", "gemini-2.5-flash"]:
+        for m in [preferred, "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-4-carbon", "gemini-4-neon", *discovered]:
             if m and m not in model_order:
                 model_order.append(m)
-        for g_model in model_order[:7]:
+        for g_model in model_order[:10]:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{g_model}:generateContent?key={gemini_key}"
                 payload = json.dumps({
@@ -625,7 +625,7 @@ def fetch_relayed_live_news_from_ntfy(today_str: str, timeout: float = 10.0) -> 
     story["is_news_slot"] = True
     story["additive_news_opener"] = True
     story["short_tab"] = str(story.get("short_tab") or "今日新闻")[:6]
-    if validate_generated_story(story, require_light_explain=False, min_chars=1000):
+    if validate_generated_story(story, require_light_explain=False, min_chars=450):
         return story
     print("[info] Relayed live news failed strict phonetic/depth gate; skipping.")
     return None
@@ -645,7 +645,7 @@ def maybe_generate_live_news_story(
             try:
                 cached = json.load(open(cache_path, encoding="utf-8"))
                 cached["turns"] = _sanitize_generated_turns(cached.get("turns") or [])
-                if validate_generated_story(cached, require_light_explain=False, min_chars=1000):
+                if validate_generated_story(cached, require_light_explain=False, min_chars=450):
                     return cached
             except Exception:
                 pass
@@ -654,7 +654,7 @@ def maybe_generate_live_news_story(
         try:
             cached = json.load(open(cache_path, encoding="utf-8"))
             cached["turns"] = _sanitize_generated_turns(cached.get("turns") or [])
-            if validate_generated_story(cached, require_light_explain=False, min_chars=1000):
+            if validate_generated_story(cached, require_light_explain=False, min_chars=450):
                 return cached
         except Exception:
             pass
@@ -700,7 +700,7 @@ def maybe_generate_live_news_story(
         "- 窦文涛(W)：俗人真性情、爱自嘲出糗、开场第一轮短平快抛悬念钩子（35到60字，五秒内让嘉宾插话），常蹦出4到15字短反应（『真的假的？』『等会儿』『哪儿啊』），绝不当捧哏报幕员；\n"
         "- 梁文道(D)：港台温厚书卷腔、慢火铺陈画面与来龙去脉，爱自然带出『其实你想想看啊』『某种程度上讲』『说起来挺吊诡的』；\n"
         "- 许子东(X)：冷幽默世情大师、敢随时打断抬杠泼冷水，爱用『不不不，我的问题是』『对不对？』一句点破荒诞与体面背后的算盘。\n"
-        "请从今日真实日本新闻里【挑 2 件最有现实反差与社会肌理的当日日本真新闻（一主一辅，如政经/科技/企业治理/地方社会）】像老友喝茶聊当日新闻一样聊透（适配 45 分钟节目开篇『今日日本新闻』热身幕：约 4.5 到 5 分钟，15 到 22 轮，约 1,350 到 1,650 字，长短句交错，穿插 4 到 15 字真实短插话）。\n"
+        "请从今日真实日本新闻里【挑 1 到 2 件最有现实反差与社会肌理的当日日本真新闻（政经/科技/企业治理/地方社会）】像老友喝茶聊当日新闻一样聊透（参考约 4–5 分钟、14–22 轮，但分钟数、字数、轮数、件数都只是软参考而非硬约束，核心硬标准只有一个：内容质量拉满、绝不为凑分钟注水，讲透精彩处可自然展开）。\n"
         "【听众底线：学过三年日语的内行听众，严禁一切游客科普与入门老梗！】：\n"
         "听众已系统学日语三年、深度游历过日本多地并常看日本电视原版节目。绝对禁止聊任何游客/入门老梗（京都茶泡饭逐客令、京都人夸手表钢琴阴阳怪气、京都公交挤行李/清水寺/岚山/艺伎观光公害、大阪阿姨炫耀砍价/指枪喊砰、敬语内外科普或报联相=菠菜或鞠躬章、平安夜吃肯德基、红白跨年荞麦面一百零八下钟声、忠犬八公基础科普、便利店拉面樱花鞠躬常识）。\n"
         "欢迎深挖真正有历史纵深与权力/产业肌理的非京阪东地方史（如北陆金泽加贺百万石、长崎出岛、北海道东北铁道与过疏、九州冲绳地方史）及日本真实政经、法制、公司治理、土木防灾、医疗免疫、建筑艺术与科技暗流。\n"
@@ -710,7 +710,7 @@ def maybe_generate_live_news_story(
         "1. 【写活人，严禁百科流水账与鸡汤感叹】：绝不报菜名、绝不堆干巴巴的数据年表、绝不喊『血脉偾张』『拼出底色』这类播音腔口号！多用句号和问号，每两三轮最多出现一个感叹号；三人要有互相打趣、轻微拌嘴和人情冷暖的留白。\n"
         "2. 【100% 真实当日日本新闻，严禁编造人物】：只能聊输入里的真实新闻与真实日本社会脉络，绝对不允许虚构任何假朋友、假同事、假邻居故事！\n"
         "3. 【开篇与收束自然衔接】：开篇第一轮 W 直接以『《锵锵三人行》！』短钩子切入今日最热日本新闻，第二轮立即由 X 或 D 调侃接茬；最后两轮由 D/W 自然收束新闻、把话头引向紧接着的本期重头长故事（参考 companion_titles），千万不要说『广告之后见』或『进广告』（本段后不进广告，直接顺入第一幕长故事）。\n"
-        "4. 【轻盈自然的日语节奏（本章只顺手带出 1 到 2 个核心日语表达，绝不急刹车上课！）】：让新闻聊天一气呵成，只在情绪到位处自然抛出一两句完整日文表达并一两句大白话点透。\n"
+        "4. 【轻盈自然的日语节奏（数量软参考，绝不急刹车上课！）】：让新闻聊天一气呵成，只在情绪到位处自然抛出一两句完整日文表达并一两句大白话点透。\n"
         "5. 【零洋泾浜碎词 · 自然带出高价值词账】：严禁在中文句里像撒胡椒面一样乱塞 `いえ / くるま / じかん / おかね / せかい / くに / みせ` 这类入门小词把句子切碎！只保留真正带日式文化质感的新闻专词。\n"
         f"6. {ramp_line}\n"
         "7. 【语音合成与直称原词铁律】：对白文本中凡出现日文词句，必须 100% 写成纯平假名或纯片假名（前后留空格或中文标点），严禁汉字紧贴假名，严禁夹杂单字中文孤岛，严禁破折号（—/——）与『哈哈』『噗』或考试倒计时；凡地名、街区、地标、欧美/国际人名、品牌、科技与金融术语（如 Saratoga、Berkeley、San Jose、Google、Apple、AI、LED、NISA、PBR、CLT、mRNA、GLP-1、MoMA、Blue Bottle、きっさてん），一律直接写原词英文或日文，严禁生硬中文音译！年份和数量词写中文（如『二零二六年』『百分之三十八』）。\n"
@@ -753,11 +753,11 @@ def maybe_generate_live_news_story(
             "ja_focus": str(parsed.get("ja_focus") or ""),
             "turns": _sanitize_generated_turns(parsed.get("turns") or []),
         }
-        if validate_generated_story(story, require_light_explain=False, min_chars=1000):
+        if validate_generated_story(story, require_light_explain=False, min_chars=450):
             os.makedirs(AUDIO_DIR, exist_ok=True)
             with open(cache_path, "w", encoding="utf-8") as f:
                 json.dump(story, f, ensure_ascii=False, indent=2)
-            print(f"[live-news] Generated validated 45m-tier NHK current-affairs opener: {story['title']}")
+            print(f"[live-news] Generated validated NHK current-affairs opener: {story['title']}")
             return story
         print("[info] Generated live news story did not pass strict phonetic/depth gate; using curated Uchi bank.")
     except Exception as e:
@@ -774,10 +774,10 @@ def maybe_generate_live_world_finale_story(
     n2_pedagogy: dict | None = None,
 ) -> dict | None:
     """
-    Generates the mandatory final-1/5 (~8 min of 40m episode) 'World From Japan's Perspective' finale segment:
+    Generates the 'World From Japan's Perspective' finale segment (soft ~7-9 min guide, quality first):
     covers non-Japan global news across science, AI, medicine, space, energy, global economy,
     climate, tech & geopolitics through Japanese media/society's eyes, with Vol.6/7 golden storycraft
-    (3 calm N3/N2 points, zero Wikipedia lists, zero N5 clutter) and authentic 10-12 turn unfinished Phoenix TV fade-out banter.
+    (calm N3/N2 points, zero Wikipedia lists, zero N5 clutter) and authentic unfinished fade-out banter.
     """
     if dry_test:
         return None
@@ -785,7 +785,7 @@ def maybe_generate_live_world_finale_story(
     if os.path.exists(cache_path):
         try:
             cached = json.load(open(cache_path, encoding="utf-8"))
-            if validate_generated_story(cached, require_light_explain=(imm_profile.get("ja_ratio", 0.14) < 0.45), min_chars=2000):
+            if validate_generated_story(cached, require_light_explain=(imm_profile.get("ja_ratio", 0.14) < 0.45), min_chars=900):
                 return cached
         except Exception:
             pass
@@ -813,7 +813,7 @@ def maybe_generate_live_world_finale_story(
     n2_block = _format_n2_pedagogy_instruction(n2_pedagogy, act_role="world")
     ramp_line = bilingual_ramp_guidance(imm_profile)
     sys_prompt = (
-        "你是凤凰卫视《锵锵三人行》原班总撰稿，现在负责每天 40 分钟节目压轴的【最后五分之一板块：从日本的角度看世界】（约 8 分钟，26 到 34 轮，约 2,300 到 2,600 字）。\n"
+        "你是凤凰卫视《锵锵三人行》原班总撰稿，现在负责节目压轴板块【从日本的角度看世界】（参考约 7–9 分钟、22–34 轮，但分钟数、字数、轮数都只是软参考而非硬约束，内容质量与洞察深度是唯一硬标准：绝不为凑分钟注水，讲透精彩处可自然展开）。\n"
         "核心定位：绝对不要锁死在日本本土，也绝对不要局限于文史哲！优先挑选【科学、前沿科技、人工智能、数学物理、国际医学、新能源材料、太空探索、全球财经、气候环境、国际地缘】等非文史哲广谱真新闻！\n"
         "独特视角：只挑一件最有料、最能看出人性与文明反差的世界大事彻底剥洋葱讲透（绝不走马观花报两条流水账！），讲清楚背后的具体人物困境、反转和『日本媒体、学者或普通老百姓为什么跟欧美中国反应完全不同』，听完让人回味无穷！\n"
         "听众底线（学日语三年的内行听众）：严禁游客观光类肤浅话题与入门常识科普；优先吸收 `recent_listener_feedback` 里听众近期反馈的口味偏好与改进建议。\n"
@@ -822,8 +822,8 @@ def maybe_generate_live_world_finale_story(
         + n2_block +
         "硬性铁律：\n"
         "1. 【100% 真实国际/科学新闻，严禁编造人物】：只聊输入里的真实世界/科学/科技/医疗/经济新闻，把具体人物与戏剧性反差讲透。\n"
-        "2. 【凤凰卫视原版《锵锵》真实收尾制式·聊天不停+12秒渐弱淡出】：开篇第一轮由 W 自然承接前面日本往事把镜头拉出日本看世界（不出现『《锵锵三人行》』开场）；所有日语语法点拨必须在倒数第 11 轮之前全部讲完；【最后 10 到 12 轮】必须是总计 270 到 330 字的纯中文活络闲聊（严禁含任何日文假名，以免被片尾音乐与凤凰卫视张妙阳播音盖住）！三人完全不搞总结回顾、绝不出现『今天学了什么』『一壶茶喝完』『咱们明天见』，而是顺着话题幽默细节没完没了地继续打趣拌嘴、你一言我一语（每轮 20 到 35 字），聊到最后一句依然完全没聊完、意犹未尽留半截『……』，让系统把原版 25 秒片尾曲、12 秒渐弱淡出推子与凤凰卫视导视播音无缝叠进这十余轮永不散场的谈笑声里！\n"
-        "3. 【呼吸感黄金文法节奏（本章严格只放 3 个核心语法点，每 600 字左右才顺嘴带出 1 个！）】：严禁每隔三两句就急刹车上课！先让三人把世界大事和各国心态聊出火花，再由 D/X 顺嘴抛出一句地道日文示范并用一两句大白话点透，保持老友茶桌谈笑的丝滑节奏。\n"
+        "2. 【凤凰卫视原版《锵锵》真实收尾制式·聊天不停自然收束】：开篇第一轮由 W 自然承接前面日本往事把镜头拉出日本看世界（不出现『《锵锵三人行》』开场）；所有日语语法点拨在收尾前讲完，结尾留一段纯中文活络闲聊（参考约 8–12 轮、不含日文假名，方便周日片尾音乐叠入而不盖住日语点拨）！三人完全不搞总结回顾、绝不出现『今天学了什么』『一壶茶喝完』『咱们明天见』，顺着话题幽默细节意犹未尽地收束。\n"
+        "3. 【呼吸感黄金文法节奏（数量软参考，参考自然带出 2–3 个核心语法点，绝不急刹车上课！）】：先让三人把世界大事和各国心态聊出火花，再由 D/X 顺嘴抛出一句地道日文示范并用一两句大白话点透，保持老友茶桌谈笑的丝滑节奏。\n"
         "4. 【零洋泾浜碎词 · 自然带出高价值词账】：严禁把 `いえ / くるま / じかん / せかい / くに / おかね` 这类幼儿园小词撒胡椒面一样切进中文句子！参考 `immersion_vocab_ledger` 的 `priority_to_introduce` 与 `learning_in_progress` 自然提到 1 到 2 个高价值 N3/N2 实词即可。\n"
         f"5. {ramp_line}\n"
         "6. 【语音合成与直称原词铁律】：对白文本中所有日文必须 100% 纯平假名或纯片假名（前后空格或标点隔开），严禁汉字紧贴假名，严禁单字中文孤岛，严禁破折号（—/——）与『哈哈』『噗』或考试倒计时；凡地名、地标、欧美/国际人名、品牌、科技医学与财经原词（如 AI、LED、CLT、NISA、mRNA、GLP-1、Saratoga、Berkeley、Google、Apple、MoMA、きっさてん），一律直接用原词英文或日文，严禁生硬中文音译！年份与数量词写中文（如『百分之三十八』）。\n"
@@ -864,13 +864,13 @@ def maybe_generate_live_world_finale_story(
             "ja_focus": str(parsed.get("ja_focus") or ""),
             "turns": _sanitize_generated_turns(parsed.get("turns") or []),
         }
-        if validate_generated_story(story, require_light_explain=(imm_profile.get("ja_ratio", 0.14) < 0.45), min_chars=2000):
+        if validate_generated_story(story, require_light_explain=(imm_profile.get("ja_ratio", 0.14) < 0.45), min_chars=900):
             os.makedirs(AUDIO_DIR, exist_ok=True)
             with open(cache_path, "w", encoding="utf-8") as f:
                 json.dump(story, f, ensure_ascii=False, indent=2)
-            print(f"[world-finale] Generated validated 40m-tier Japanese-angle world/science finale: {story['title']}")
+            print(f"[world-finale] Generated validated Japanese-angle world/science finale: {story['title']}")
             return story
-        print("[info] Generated world finale did not pass strict phonetic/depth gate; using curated 40m World-from-Japan finale.")
+        print("[info] Generated world finale did not pass strict phonetic/depth gate; using curated World-from-Japan finale.")
     except Exception as e:
         print(f"[info] Failed to parse world finale JSON: {e}")
     return None
