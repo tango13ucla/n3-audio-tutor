@@ -1078,16 +1078,20 @@ try:
         for _av in _json_ce.load(open(_auto_v_path, encoding="utf-8")):
             _cid = str(_av.get("id") or "")
             if _cid and _cid not in CARDS_75:
-                _qt = []
-                if _av.get("q_before"):
-                    _qt.append(("JF", str(_av["q_before"])))
-                if _av.get("q_after"):
-                    if _qt:
-                        _qt.append(("PAUSE", 0.32))
-                    _qt.append(("JF", str(_av["q_after"])))
-                if not _qt:
-                    _qt = [("JF", str(_av.get("full_ja") or ""))]
-                CARDS_75[_cid] = {
+                _raw_qt = _av.get("q_turns")
+                if isinstance(_raw_qt, list) and _raw_qt:
+                    _qt = [tuple(x) for x in _raw_qt if isinstance(x, (list, tuple)) and len(x) == 2]
+                else:
+                    _qt = []
+                    if _av.get("q_before"):
+                        _qt.append(("JF", str(_av["q_before"])))
+                    if _av.get("q_after"):
+                        if _qt:
+                            _qt.append(("PAUSE", 0.32))
+                        _qt.append(("JF", str(_av["q_after"])))
+                    if not _qt:
+                        _qt = [("JF", str(_av.get("full_ja") or ""))]
+                _entry_ce = {
                     "q_turns": _qt,
                     "full_ja": str(_av.get("full_ja") or ""),
                     "zh_meaning": str(_av.get("zh_meaning") or ""),
@@ -1097,6 +1101,10 @@ try:
                         ("T", str(_av.get("exp_zh") or "")),
                     ],
                 }
+                if str(_av.get("subject") or "") in ("聴解", "听力") and isinstance(_av.get("choices"), list):
+                    _entry_ce["choices"] = [str(x) for x in _av["choices"]]
+                    _entry_ce["is_listening"] = True
+                CARDS_75[_cid] = _entry_ce
 except Exception:
     pass
 

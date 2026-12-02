@@ -17,12 +17,17 @@ Two-Stage Midnight/Pre-Dawn Cloud Orchestrator (auto_author_daily_content.py):
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime
+import gzip
+import hashlib
 import json
+import os
 import pathlib
 import re
 import subprocess
 import sys
+import urllib.request
 from zoneinfo import ZoneInfo
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent
@@ -44,13 +49,17 @@ import tutor_prefs
 
 PT_TZ = ZoneInfo("America/Los_Angeles")
 MIN_REAL_TS = 1_700_000_000
+SAFETY_RUNWAY = 2
+DEFAULT_VARIANT_RELAY_TOPIC = "n3vars_8e41c92a7b3d50f19a4c6e20"
 
 LOG_PATH = BASE_DIR / "practice_log.jsonl"
 SNAP_PATH = BASE_DIR / "cloud_state_snapshot.json"
 PREFS_PATH = BASE_DIR / "tutor_prefs.json"
 NIGHT_SUMMARY_PATH = BASE_DIR / "night_summary.json"
+CLOUD_SYNC_CFG_PATH = BASE_DIR / "cloud_sync_config.json"
 AUTO_SALON_JSON = BASE_DIR / "audio" / "auto_generated_salon.json"
 AUTO_VARIANTS_JSON = BASE_DIR / "audio" / "auto_generated_variants.json"
+AUTO_N2_VARIANTS_JSON = BASE_DIR / "audio" / "auto_generated_n2_variants.json"
 
 
 def collect_study_history(cutoff_study_day: str | None = None) -> tuple[
@@ -350,20 +359,187 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
     return 0
 
 
+_LISTEN_OPT_RE = re.compile(r"^(?:いち|に|さん)[。、\s]+")
+_LISTEN_ORDINAL_BAN_RE = re.compile(r"第[一二三123][项句个]|选项[一二三123]|[123]番")
+_KANJI_KANA_GLUE_RE = re.compile(r"[\u4e00-\u9fff][\u3040-\u30ff]+|[\u3040-\u30ff]+[\u4e00-\u9fff]")
+_BAD_EXP_OPENER_RE = re.compile(r"^(?:考(?!虑)|这句是说|这道题考|本题考查)")
+
+
+def _load_variant_relay_ntfy_topic() -> str:
+    env_t = (os.environ.get("VARIANT_FACTORY_NTFY_TOPIC") or "").strip()
+    if env_t:
+        return env_t
+    if CLOUD_SYNC_CFG_PATH.exists():
+        try:
+            cfg = json.loads(CLOUD_SYNC_CFG_PATH.read_text(encoding="utf-8"))
+            t = str(cfg.get("variant_relay_ntfy_topic") or "").strip()
+            if t:
+                return t
+        except Exception:
+            pass
+    return DEFAULT_VARIANT_RELAY_TOPIC
+
+
+def decode_ntfy_variant_batches(messages: list[str], min_date: str = "") -> list[dict]:
+    """Reassemble SHA-256 verified gzip+b64 variant batches published by private Variant Runway Factory."""
+    buckets: dict[str, dict] = {}
+    order: list[str] = []
+    for raw_msg in messages or []:
+        s = str(raw_msg or "").strip()
+        if not s.startswith("{"):
+            continue
+        try:
+            obj = json.loads(s)
+        except Exception:
+            continue
+        if isinstance(obj, dict) and obj.get("event") == "message" and isinstance(obj.get("message"), str):
+            try:
+                obj = json.loads(obj["message"])
+            except Exception:
+                continue
+        if not isinstance(obj, dict) or obj.get("v") != 1:
+            continue
+        d_str = str(obj.get("date") or "")[:10]
+        if min_date and d_str < min_date:
+            continue
+        uid = str(obj.get("uid") or "").strip()
+        sha = str(obj.get("sha") or "").strip()
+        idx = int(obj.get("i", -1))
+        total = int(obj.get("n", 0))
+        chunk = str(obj.get("d") or "")
+        if not uid or not sha or total <= 0 or not (0 <= idx < total):
+            continue
+        if uid not in buckets:
+            buckets[uid] = {"n": total, "sha": sha, "date": d_str, "parts": {}}
+            order.append(uid)
+        buckets[uid]["parts"][idx] = chunk
+
+    batches: list[dict] = []
+    for uid in order:
+        b = buckets[uid]
+        if len(b["parts"]) != b["n"]:
+            continue
+        try:
+            b64 = "".join(b["parts"][i] for i in range(b["n"]))
+            raw = gzip.decompress(base64.b64decode(b64.encode("ascii")))
+            if hashlib.sha256(raw).hexdigest()[:12] != b["sha"]:
+                continue
+            data = json.loads(raw.decode("utf-8"))
+            if isinstance(data, dict) and data.get("schema") == "variant_runway_v1":
+                batches.append(data)
+        except Exception:
+            continue
+    return batches
+
+
+def pull_relayed_variants_from_ntfy(study_today: str, lookback_days: int = 7, timeout: float = 10.0) -> tuple[list[dict], list[dict]]:
+    """Pull validated N3 (including Listening) + N2 variants from private Variant Runway Factory relay."""
+    topic = _load_variant_relay_ntfy_topic()
+    if not topic:
+        return [], []
+    min_date = (datetime.date.fromisoformat(str(study_today)[:10]) - datetime.timedelta(days=lookback_days)).isoformat()
+    url = f"https://ntfy.sh/{topic}/json?poll=1&since=all"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "N3VariantRelay/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            lines = resp.read().decode("utf-8", errors="replace").splitlines()
+    except Exception as e:
+        print(f"[info] variant relay ntfy poll skipped: {e}")
+        return [], []
+    n3_items: list[dict] = []
+    n2_items: list[dict] = []
+    for batch in decode_ntfy_variant_batches(lines, min_date=min_date):
+        n3_items.extend([x for x in (batch.get("n3_variants") or []) if isinstance(x, dict)])
+        n2_items.extend([x for x in (batch.get("n2_variants") or []) if isinstance(x, dict)])
+    return n3_items, n2_items
+
+
 def _validate_auto_variant(card: dict, base_id: str, existing_ids: set[str]) -> bool:
+    if not isinstance(card, dict):
+        return False
     cid = str(card.get("id") or "").strip()
     if not cid or cid in existing_ids:
+        return False
+    blob = json.dumps(card, ensure_ascii=False)
+    if "—" in blob or contains_pii(blob):
         return False
     choices = card.get("choices")
     ans = str(card.get("answer") or "").strip()
     prompt = str(card.get("prompt") or "").strip()
     full_ja = str(card.get("full_ja") or "").strip()
-    if not isinstance(choices, list) or len(choices) < 2 or ans not in choices:
+    is_lis = bool(card.get("is_listening") or str(card.get("subject") or "") in ("聴解", "听力"))
+    if not isinstance(choices, list) or len(set(choices)) != len(choices) or ans not in choices:
         return False
-    if not prompt or not full_ja or contains_pii(json.dumps(card, ensure_ascii=False)):
+    if is_lis:
+        if len(choices) != 3:
+            return False
+        q_turns = card.get("q_turns")
+        if not isinstance(q_turns, list) or len(q_turns) < 6:
+            return False
+        opt_cnt = 0
+        stem_cnt = 0
+        for entry in q_turns:
+            if not isinstance(entry, (list, tuple)) or len(entry) != 2:
+                return False
+            spk, val = str(entry[0]).strip(), entry[1]
+            if spk == "PAUSE":
+                continue
+            if spk not in ("JF", "JM"):
+                return False
+            vs = str(val or "").strip()
+            if _LISTEN_OPT_RE.match(vs):
+                opt_cnt += 1
+            elif opt_cnt == 0 and vs:
+                stem_cnt += 1
+        if stem_cnt < 1 or opt_cnt != 3:
+            return False
+    else:
+        if len(choices) != 4:
+            return False
+    if not prompt or not full_ja:
         return False
+    notes = card.get("option_notes")
+    if isinstance(notes, dict) and notes:
+        if set(notes.keys()) != set(choices):
+            return False
+        for v in notes.values():
+            vs = str(v or "").strip()
+            if len(vs) < 6 or (is_lis and _LISTEN_ORDINAL_BAN_RE.search(vs)):
+                return False
     exp_zh = str(card.get("exp_zh") or "").strip()
-    if not exp_zh or re.search(r"[\u4e00-\u9fff][\u3040-\u30ff]+|[\u3040-\u30ff]+[\u4e00-\u9fff]", exp_zh):
+    if len(exp_zh) < 12 or _KANJI_KANA_GLUE_RE.search(exp_zh) or _BAD_EXP_OPENER_RE.search(exp_zh):
+        return False
+    if is_lis and _LISTEN_ORDINAL_BAN_RE.search(exp_zh):
+        return False
+    return True
+
+
+def _validate_auto_n2_variant(card: dict, existing_ids: set[str], valid_n2_gids: set[str] | None = None) -> bool:
+    if not isinstance(card, dict):
+        return False
+    cid = str(card.get("id") or "").strip()
+    v_of = str(card.get("variant_of") or card.get("gid") or "").strip()
+    if not cid or cid in existing_ids or not cid.startswith(("N2G-", "VARA-N2-")):
+        return False
+    if not v_of.startswith("N2G-") or (valid_n2_gids is not None and v_of not in valid_n2_gids):
+        return False
+    blob = json.dumps(card, ensure_ascii=False)
+    if "—" in blob or contains_pii(blob):
+        return False
+    choices = card.get("choices")
+    ans = str(card.get("answer") or "").strip()
+    if not isinstance(choices, list) or len(choices) != 4 or len(set(choices)) != 4 or ans not in choices:
+        return False
+    prompt = str(card.get("prompt") or "").strip()
+    full_ja = str(card.get("full_ja") or "").strip()
+    zh_m = str(card.get("zh_meaning") or "").strip()
+    why_l = str(card.get("why_line") or "").strip()
+    if not prompt or not full_ja or not zh_m or len(why_l) < 6:
+        return False
+    notes = card.get("option_notes")
+    if not isinstance(notes, dict) or set(notes.keys()) != set(choices):
+        return False
+    if any(len(str(v or "").strip()) < 6 for v in notes.values()):
         return False
     return True
 
@@ -877,46 +1053,148 @@ def run_morning_prepare() -> int:
         AUTO_SALON_JSON.write_text(json.dumps(existing_auto, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"[morning-prepare] Auto-authored {added_chapters} validated Uchi/World chapters into {AUTO_SALON_JSON.name}")
 
-    # 2. Check unseen quiz variants for active points
+    # 2. Permanent Proactive Variant Runway Replenishment (>= 2 unseen cards across N3 Listening/Text & N2!)
+    # Priority A: Pull pre-authored Gemini variants from private Variant Runway Factory ntfy relay (zero extra secrets in public repo)
     by_base: dict[str, list[str]] = {}
     existing_card_ids: set[str] = set()
+    existing_ja_sigs: set[str] = set()
+
+    def _norm_sig(s: str) -> str:
+        return re.sub(r"[\s　。、，,.！？!?「」『』（）()]+", "", str(s or ""))
+
     for vc in VARIANT_CARDS:
         vid = str(vc.get("id") or "")
         existing_card_ids.add(vid)
         by_base.setdefault(str(vc.get("variant_of") or ""), []).append(vid)
+        for _fld in ("prompt", "full_ja"):
+            _sv = _norm_sig(vc.get(_fld) or "")
+            if _sv:
+                existing_ja_sigs.add(_sv)
 
     prim_map: dict[str, dict] = {}
     if isinstance(TUTOR_ITEMS, dict):
         for k, v in TUTOR_ITEMS.items():
             existing_card_ids.add(k)
-            prim_map[k] = {"id": k, "subject": v.get("subject", "文法"), "point_key": v.get("point_key", k), "prompt": v.get("prompt_display", ""), "choices": v.get("choices", []), "answer": v.get("answer", "")}
+            prim_map[k] = {
+                "id": k,
+                "subject": v.get("subject", "文法"),
+                "point_key": v.get("point_key", k),
+                "prompt": v.get("prompt_display", ""),
+                "full_ja": v.get("full_ja", ""),
+                "choices": v.get("choices", []),
+                "answer": v.get("answer", ""),
+            }
+            for _fld in ("prompt_display", "full_ja"):
+                _sv = _norm_sig(v.get(_fld) or "")
+                if _sv:
+                    existing_ja_sigs.add(_sv)
     for ep in EXTRA_PRIMARY_CARDS:
         eid = str(ep.get("id") or "")
         existing_card_ids.add(eid)
         prim_map[eid] = ep
+        for _fld in ("prompt", "full_ja"):
+            _sv = _norm_sig(ep.get(_fld) or "")
+            if _sv:
+                existing_ja_sigs.add(_sv)
 
-    exhausted_bases = []
+    auto_vars: list[dict] = []
+    if AUTO_VARIANTS_JSON.exists():
+        try:
+            auto_vars = json.loads(AUTO_VARIANTS_JSON.read_text(encoding="utf-8"))
+        except Exception:
+            auto_vars = []
+    for _av in auto_vars:
+        if isinstance(_av, dict) and _av.get("id"):
+            existing_card_ids.add(str(_av["id"]))
+            by_base.setdefault(str(_av.get("variant_of") or ""), []).append(str(_av["id"]))
+
+    # Load existing N2 card IDs & valid N2 grammar IDs for N2 relay validation
+    existing_n2_ids: set[str] = set()
+    valid_n2_gids: set[str] = set()
+    existing_n2_sigs: set[str] = set()
+    try:
+        from n2_prep.n2_curriculum_engine import build_n2_question_bank
+        for _np in build_n2_question_bank():
+            valid_n2_gids.add(str(_np["id"]))
+            for _nc in [_np["primary"]] + list(_np.get("variants") or []):
+                existing_n2_ids.add(str(_nc["id"]))
+                for _fld in ("prompt", "full_ja"):
+                    _sv = _norm_sig(_nc.get(_fld) or "")
+                    if _sv:
+                        existing_n2_sigs.add(_sv)
+    except Exception:
+        pass
+
+    auto_n2_vars: list[dict] = []
+    if AUTO_N2_VARIANTS_JSON.exists():
+        try:
+            auto_n2_vars = json.loads(AUTO_N2_VARIANTS_JSON.read_text(encoding="utf-8"))
+        except Exception:
+            auto_n2_vars = []
+    for _nv in auto_n2_vars:
+        if isinstance(_nv, dict) and _nv.get("id"):
+            existing_n2_ids.add(str(_nv["id"]))
+
+    relayed_n3, relayed_n2 = pull_relayed_variants_from_ntfy(study_today)
+    pulled_n3 = 0
+    for it in relayed_n3:
+        v_of = str(it.get("variant_of") or "").strip()
+        if v_of not in prim_map:
+            continue
+        psig = _norm_sig(it.get("prompt") or "")
+        fsig = _norm_sig(it.get("full_ja") or "")
+        if (psig and psig in existing_ja_sigs) or (fsig and fsig in existing_ja_sigs):
+            continue
+        if _validate_auto_variant(it, v_of, existing_card_ids):
+            auto_vars.append(it)
+            existing_card_ids.add(str(it["id"]))
+            by_base.setdefault(v_of, []).append(str(it["id"]))
+            if psig:
+                existing_ja_sigs.add(psig)
+            if fsig:
+                existing_ja_sigs.add(fsig)
+            pulled_n3 += 1
+    if pulled_n3 > 0:
+        AUTO_VARIANTS_JSON.parent.mkdir(parents=True, exist_ok=True)
+        AUTO_VARIANTS_JSON.write_text(json.dumps(auto_vars, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"[morning-prepare] Pulled +{pulled_n3} validated N3 (incl. Listening) variants from private cloud relay into {AUTO_VARIANTS_JSON.name}")
+
+    pulled_n2 = 0
+    for it in relayed_n2:
+        psig = _norm_sig(it.get("prompt") or "")
+        fsig = _norm_sig(it.get("full_ja") or "")
+        if (psig and psig in existing_n2_sigs) or (fsig and fsig in existing_n2_sigs):
+            continue
+        if _validate_auto_n2_variant(it, existing_n2_ids, valid_n2_gids=valid_n2_gids or None):
+            auto_n2_vars.append(it)
+            existing_n2_ids.add(str(it["id"]))
+            if psig:
+                existing_n2_sigs.add(psig)
+            if fsig:
+                existing_n2_sigs.add(fsig)
+            pulled_n2 += 1
+    if pulled_n2 > 0:
+        AUTO_N2_VARIANTS_JSON.parent.mkdir(parents=True, exist_ok=True)
+        AUTO_N2_VARIANTS_JSON.write_text(json.dumps(auto_n2_vars, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"[morning-prepare] Pulled +{pulled_n2} validated N2 variants from private cloud relay into {AUTO_N2_VARIANTS_JSON.name}")
+
+    # Priority B: Direct local LLM fallback (only if API key is present in this env and active points still < SAFETY_RUNWAY)
+    low_runway_bases = []
     for bid, pinfo in prim_map.items():
-        if pinfo.get("subject") == "聴解":
+        if str(pinfo.get("subject") or "") in ("聴解", "听力"):
             continue
         all_cids = [bid] + by_base.get(bid, [])
-        if not [c for c in all_cids if c not in ever_seen]:
-            exhausted_bases.append(pinfo)
+        if len([c for c in all_cids if c not in ever_seen]) < SAFETY_RUNWAY:
+            low_runway_bases.append(pinfo)
 
-    if exhausted_bases:
-        print(f"[morning-prepare] Found {len(exhausted_bases)} non-listening points with 0 unseen cards; attempting LLM variant generation...")
-        auto_vars = []
-        if AUTO_VARIANTS_JSON.exists():
-            try:
-                auto_vars = json.loads(AUTO_VARIANTS_JSON.read_text(encoding="utf-8"))
-            except Exception:
-                auto_vars = []
-        batch = exhausted_bases[:12]
+    if low_runway_bases:
+        print(f"[morning-prepare] Local fallback check: {len(low_runway_bases)} non-listening bases below runway {SAFETY_RUNWAY}; attempting direct LLM if key configured...")
+        batch = low_runway_bases[:12]
         sys_v = (
             "你是 JLPT N3 命题专家。请为给定的每个考点编写 1 道全新日文例句真题标准四选一变式题（严禁与原句雷同）。\n"
             "要求：\n"
             "1. prompt 用（　　）挖空，choices 含 4 个自然且互斥的选项（严禁近义双正解），answer 必须在 choices 内，full_ja 为填入正确答案后的完整日文句，option_notes 必须为全部 4 个选项逐一给出简洁人话中文解释（绝不可漏写，严禁破折号）。\n"
-            "2. 例句场景自然鲜活，兼顾真实成人视野（东京职场与报联相/敬语、科技产品、医学健康、美术馆与建筑、荞麦面与居酒屋、篮球与体能、制造与财经），并在干扰项里刻意打磨『形态接续、纯假名副词/拟态词微差、使役与授受视角』等最容易凭大意猜错的细节，绝不出低幼送分题。\n"
+            "2. 例句场景自然鲜活，兼顾真实成人视野（东京职场与敬语、科技产品、医学健康、美术馆与建筑、荞麦面与居酒屋、篮球与体能、制造与财经），并在干扰项里刻意打磨『形态接续、纯假名副词/拟态词微差、使役与授受视角』等最容易凭大意猜错的细节，绝不出低幼送分题。\n"
             "3. q_before 与 q_after 为挖空前后的纯日文朗读片段（若考汉字读音则只给 q_before 不泄露目标词读音）。\n"
             "4. exp_zh 为一段干脆利落的中文语音讲解：绝不重复朗读原日文句，也绝不用「这句是说……」复述整句翻译；"
             "第一句直接说人话切入本题核心逻辑与干扰项辨析（严禁机械开头「考语法」「考词汇」），"
@@ -944,15 +1222,20 @@ def run_morning_prepare() -> int:
             try:
                 items = (json.loads(raw_v).get("items") or [])
                 added_v = 0
-                for idx_v, it in enumerate(items):
+                seq_v = 1
+                for it in items:
                     v_of = str(it.get("variant_of") or "").strip()
                     if v_of not in prim_map:
                         continue
-                    cid = f"VARA-{study_today.replace('-', '')}-{idx_v + 1:02d}"
+                    cid = f"VARA-{study_today.replace('-', '')}-{seq_v:02d}"
+                    while cid in existing_card_ids:
+                        seq_v += 1
+                        cid = f"VARA-{study_today.replace('-', '')}-{seq_v:02d}"
                     it["id"] = cid
                     if _validate_auto_variant(it, v_of, existing_card_ids):
                         auto_vars.append(it)
                         existing_card_ids.add(cid)
+                        seq_v += 1
                         added_v += 1
                 if added_v > 0:
                     AUTO_VARIANTS_JSON.parent.mkdir(parents=True, exist_ok=True)

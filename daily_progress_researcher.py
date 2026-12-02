@@ -805,8 +805,116 @@ def _audit_live_html(state: dict, by_day: dict[str, list[dict]]) -> dict:
     }
 
 
+def _audit_variant_runway(state: dict, plan_date: str) -> dict:
+    """Proactive safety-runway telemetry: flag any active N3 Listening/Henkei or upcoming 21d N2 point with <2 unseen cards."""
+    try:
+        from adaptive_bank import EXTRA_PRIMARY_CARDS, VARIANT_CARDS
+        from auto_author_daily_content import collect_study_history
+        from n2_prep.n2_curriculum_engine import build_n2_question_bank, get_phase_info
+        from tutor_data import TUTOR_ITEMS
+    except Exception as e:
+        return {"verified": False, "error": str(e)}
+
+    _, ever_seen, _, _, _ = collect_study_history(cutoff_study_day=None)
+    phase_info = get_phase_info(plan_date)
+    n2_day = int(phase_info.get("n2_day") or 0)
+    n2_max_day = max(25, n2_day + 21) if n2_day >= 1 else 25
+
+    def _infer_b(cid: str, subj: str, pk: str) -> str:
+        s = str(subj or "")
+        if "聴" in s or "听" in s:
+            return "listening"
+        if "活" in s or "変" in s:
+            return "henkei"
+        if "語" in s or "词" in s:
+            return "vocab"
+        if "文" in s or "语" in s:
+            return "grammar"
+        if str(pk).startswith("N3L-") or str(cid).startswith(("Q-", "N3-L", "L-")):
+            return "listening"
+        if str(cid).startswith(("H-", "HQ-", "N3-H")) or re.match(r"^[VKTIA]-\d+", str(pk)):
+            return "henkei"
+        if str(cid).startswith(("V-", "N3-V")):
+            return "vocab"
+        return "grammar"
+
+    st_by_b: dict[str, dict[str, tuple[str, int]]] = {"grammar": {}, "henkei": {}, "listening": {}, "vocab": {}}
+    for mod, b in (("grammar_points", "grammar"), ("henkei_points", "henkei"), ("listening_points", "listening"), ("vocab_tracked", "vocab")):
+        for it in state.get(mod) or []:
+            stt = str(it.get("status") or "yellow")
+            stk = int(it.get("streak") or 0)
+            for fld in ("id", "name", "word"):
+                v = str(it.get(fld) or "").strip()
+                if v:
+                    st_by_b[b][v] = (stt, stk)
+
+    groups: dict[tuple[str, str], dict] = {}
+    base_to_g: dict[str, tuple[str, str]] = {}
+    for tid, tv in (TUTOR_ITEMS.items() if isinstance(TUTOR_ITEMS, dict) else []):
+        pk = str(tv.get("point_key") or tid)
+        b = _infer_b(tid, str(tv.get("subject") or ""), pk)
+        gk = (b, pk)
+        g = groups.setdefault(gk, {"base_ids": [], "cards": set()})
+        g["base_ids"].append(tid)
+        g["cards"].add(tid)
+        base_to_g[tid] = gk
+    for ep in EXTRA_PRIMARY_CARDS:
+        eid = str(ep.get("id") or "")
+        pk = str(ep.get("point_key") or eid)
+        b = _infer_b(eid, str(ep.get("subject") or ""), pk)
+        gk = (b, pk)
+        g = groups.setdefault(gk, {"base_ids": [], "cards": set()})
+        g["base_ids"].append(eid)
+        g["cards"].add(eid)
+        base_to_g[eid] = gk
+    for vc in VARIANT_CARDS:
+        gk = base_to_g.get(str(vc.get("variant_of") or ""))
+        if gk and gk in groups:
+            groups[gk]["cards"].add(str(vc.get("id") or ""))
+
+    n3_exhausted_0 = 0
+    n3_listen_under2 = 0
+    n3_henkei_low_under2 = 0
+    for (b, pk), g in groups.items():
+        bmap = st_by_b[b]
+        stt, stk = bmap.get(pk) or next((bmap[bid] for bid in g["base_ids"] if bid in bmap), ("yellow", 0))
+        if stt == "green":
+            continue
+        unseen_cnt = len([c for c in g["cards"] if c not in ever_seen])
+        if unseen_cnt == 0:
+            n3_exhausted_0 += 1
+        if b == "listening" and unseen_cnt < 2:
+            n3_listen_under2 += 1
+        if b == "henkei" and stk <= 1 and unseen_cnt < 2:
+            n3_henkei_low_under2 += 1
+
+    n2_upcoming_under2 = 0
+    for pt in build_n2_question_bank():
+        if int(pt.get("day") or 999) > n2_max_day:
+            continue
+        gid = str(pt["id"])
+        stt, _ = st_by_b["grammar"].get(gid) or st_by_b["grammar"].get(str(pt.get("point_key") or "")) or ("yellow", 0)
+        if stt == "green":
+            continue
+        cids = [str(pt["primary"]["id"])] + [str(v["id"]) for v in (pt.get("variants") or [])]
+        if len([c for c in cids if c not in ever_seen]) < 2:
+            n2_upcoming_under2 += 1
+
+    return {
+        "verified": True,
+        "safety_runway_target": 2,
+        "n3_exhausted_0_unseen": n3_exhausted_0,
+        "n3_listening_under2": n3_listen_under2,
+        "n3_henkei_low_streak_under2": n3_henkei_low_under2,
+        "n2_upcoming_window_max_day": n2_max_day,
+        "n2_upcoming_under2": n2_upcoming_under2,
+        "status": "GREEN" if (n3_exhausted_0 == 0 and n3_listen_under2 == 0 and n2_upcoming_under2 == 0) else "REFILL_QUEUED",
+    }
+
+
 def _render_markdown(doc: dict) -> str:
     audit = doc.get("today_deck_audit") or {}
+    runway = doc.get("variant_runway") or {}
     yday = doc.get("yesterday") or {}
     pillars = doc.get("pillars") or {}
     lines = [
@@ -837,6 +945,10 @@ def _render_markdown(doc: dict) -> str:
         sc = audit.get("subject_counts") or {}
         lines.append(
             f"- 今日 60 题实盘校验：语法 `{sc.get('语法', 0)}` · 听力 `{sc.get('听力', 0)}` · 活用 `{sc.get('活用', 0)}` · 词汇 `{sc.get('词汇', 0)}`（新/久未见占比 `{audit.get('fresh_total_pct', 0)}%`，昨日过关误返 `{audit.get('bounced_clean_count', 0)}` 题，未做原句重复 `{audit.get('untouched_verbatim_repeat_count', 0)}` 题，听力原录音重复 `{audit.get('untouched_listening_repeat_count', 0)}` 题）"
+        )
+    if runway.get("verified"):
+        lines.append(
+            f"- 题库安全跑道自检（≥2 题未见过底线）：状态 `{runway.get('status', 'GREEN')}` · N3 全科 0 余量 `{runway.get('n3_exhausted_0_unseen', 0)}` 项 · N3 听力 <2 余量 `{runway.get('n3_listening_under2', 0)}` 项 · N3 低连胜活用 <2 余量 `{runway.get('n3_henkei_low_streak_under2', 0)}` 项 · N2 未来窗口（≤Day {runway.get('n2_upcoming_window_max_day', 25)}）<2 余量 `{runway.get('n2_upcoming_under2', 0)}` 项"
         )
     lines.extend([
         "",
@@ -913,6 +1025,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
     directives["updated_at_pt"] = now_pt.strftime("%Y-%m-%dT%H:%M%z")
 
     audit = _audit_live_html(state, by_day) if (mode == "post-deck" or HTML_PATH.exists()) else {"verified": False, "health_verdict": "GREEN", "bounced_clean_count": 0}
+    runway = _audit_variant_runway(state, plan_date)
     verdict = audit.get("health_verdict", "GREEN") if audit.get("verified") else "GREEN"
 
     doc = {
@@ -937,6 +1050,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         "steering_directives": directives,
         "daily_ledger": ledger,
         "today_deck_audit": audit,
+        "variant_runway": runway,
     }
 
     json_txt = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"

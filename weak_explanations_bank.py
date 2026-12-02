@@ -602,5 +602,12 @@ try:
 except ImportError:
     pass
 
+try:
+    from weak_expansion_wave15 import WAVE15_CARDS_AUDIO
+    NEW_CARDS_AUDIO.update(WAVE15_CARDS_AUDIO)
+except ImportError:
+    pass
+
+
 
 

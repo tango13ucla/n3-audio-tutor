@@ -16,6 +16,7 @@ Single source of truth for:
 from __future__ import annotations
 
 import datetime
+import json
 import os
 import re
 import sys
@@ -39,6 +40,10 @@ from n2_radio_vol2_3 import (
     SALON_STORIES_N2_VOL2,
     SALON_STORIES_N2_VOL3,
 )
+try:
+    from n2_variant_bank import N2_CURATED_VARIANTS_BY_ID
+except Exception:
+    N2_CURATED_VARIANTS_BY_ID = {}
 from n2_vocab_architecture import (
     N2_COMPOUND_VERB_FAMILIES,
     N2_FALSE_FRIENDS_AND_TRAPS,
@@ -714,11 +719,49 @@ _N2_EXPLICIT_BLANK_SPANS: dict[str, tuple[str, bool]] = {
 }
 
 
+def _load_auto_n2_variants_by_gid() -> dict[str, list[dict[str, Any]]]:
+    """Load nightly Gemini-authored N2 grammar variants from audio/auto_generated_n2_variants.json."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    p = os.path.join(_ROOT_DIR, "audio", "auto_generated_n2_variants.json")
+    if not os.path.exists(p):
+        return out
+    try:
+        rows = json.loads(open(p, encoding="utf-8").read())
+        if not isinstance(rows, list):
+            return out
+        for it in rows:
+            if not isinstance(it, dict):
+                continue
+            gid = str(it.get("variant_of") or it.get("gid") or "").strip()
+            cid = str(it.get("id") or "").strip()
+            choices = it.get("choices") or []
+            ans = str(it.get("answer") or "").strip()
+            if not gid or not cid or not isinstance(choices, list) or len(choices) != 4 or ans not in choices:
+                continue
+            out.setdefault(gid, []).append({
+                "id": cid,
+                "prompt": str(it.get("prompt") or ""),
+                "choices": [str(x) for x in choices],
+                "answer": ans,
+                "full_ja": str(it.get("full_ja") or ""),
+                "zh_meaning": str(it.get("zh_meaning") or ""),
+                "why_line": str(it.get("why_line") or ""),
+                "form_line": str(it.get("form_line") or it.get("core_rule") or ""),
+                "option_notes": dict(it.get("option_notes") or {}),
+            })
+    except Exception:
+        return {}
+    return out
+
+
 def build_n2_question_bank() -> list[dict[str, Any]]:
     """
     Build complete 190-point JLPT N2 Teach-First 4-Choice Question Bank.
+    Merges CURATED_N2_CARDS + N2_CURATED_VARIANTS_BY_ID (Days 1..25 launch-month >=3 scenarios each)
+    + audio/auto_generated_n2_variants.json (nightly cloud runway factory).
     Returns list of structured point records directly compatible with `build_html.py`'s DATA.points schema.
     """
+    auto_n2_by_gid = _load_auto_n2_variants_by_gid()
     bank: list[dict[str, Any]] = []
     for g in N2_GRAMMAR_SYLLABUS:
         gid = g["id"]
@@ -733,7 +776,7 @@ def build_n2_question_bank() -> list[dict[str, Any]]:
         curated = CURATED_N2_CARDS.get(gid)
         if curated:
             prim_raw = curated[0]
-            vars_raw = curated[1:]
+            vars_raw = list(curated[1:])
         else:
             explicit_span = _N2_EXPLICIT_BLANK_SPANS.get(gid)
             if explicit_span and explicit_span[0] in ex_ja:
@@ -785,6 +828,14 @@ def build_n2_question_bank() -> list[dict[str, Any]]:
                 "option_notes": opt_notes,
             }
             vars_raw = []
+
+        # Append curated Days 1..25 launch-month variants + nightly auto-authored N2 variants (deduped by ID)
+        seen_vids = {str(prim_raw["id"])} | {str(v["id"]) for v in vars_raw}
+        for extra_v in list(N2_CURATED_VARIANTS_BY_ID.get(gid) or []) + list(auto_n2_by_gid.get(gid) or []):
+            ev_id = str(extra_v.get("id") or "").strip()
+            if ev_id and ev_id not in seen_vids:
+                vars_raw.append(extra_v)
+                seen_vids.add(ev_id)
 
         # Teach card (Zero-to-120 "先教后练"!)
         teach_left_ja = f"{pt.split('/')[0].strip()}"

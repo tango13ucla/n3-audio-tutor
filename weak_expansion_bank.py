@@ -898,5 +898,16 @@ try:
 except ImportError:
     pass
 
+try:
+    from weak_expansion_wave15 import (
+        WAVE15_EXTRA_WORDS,
+        WAVE15_VARIANT_CARDS,
+    )
+    NEW_VARIANT_CARDS.extend(WAVE15_VARIANT_CARDS)
+    NEW_EXTRA_WORDS.update(WAVE15_EXTRA_WORDS)
+except ImportError:
+    pass
+
+
 
 

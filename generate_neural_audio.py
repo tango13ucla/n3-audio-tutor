@@ -624,7 +624,7 @@ async def main():
         _study_d_na = os.environ.get("FORCE_STUDY_DATE", "").strip() or (_now_pt_na - datetime.timedelta(hours=4)).date().isoformat()
         _ph_na = get_phase_info(_study_d_na)
         if _ph_na.get("phase") in ("n2_climb", "n1_sprint"):
-            _n2_win = int(_ph_na.get("n2_day") or 1) + 7
+            _n2_win = int(_ph_na.get("n2_day") or 1) + 10
             for _np in build_n2_question_bank():
                 if int(_np.get("day") or 999) <= _n2_win:
                     for _nc in ([_np["primary"]] + list(_np.get("variants") or [])):
@@ -665,7 +665,7 @@ async def main():
 
     _all_synth_cards = dict(CARDS_75)
     for _nid, _nmeta in card_meta_lookup.items():
-        if str(_nid).startswith(("N2G-", "N2V-")) and _nid not in _all_synth_cards:
+        if str(_nid).startswith(("N2G-", "N2V-", "VARA-N2-")) and _nid not in _all_synth_cards:
             _prompt_ja = str(_nmeta.get("prompt_display") or "").strip()
             _full_ja = str(_nmeta.get("full_ja") or "").strip()
             _why = _clean_n2_spoken_zh(str(_nmeta.get("why_line") or ""))

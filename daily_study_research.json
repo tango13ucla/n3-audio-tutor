@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-01",
-  "generated_at_pt": "2026-12-01 23:30 PT",
+  "generated_at_pt": "2026-12-02 00:10 PT",
   "phase": "n3_sprint",
   "track_label": "N3",
   "exam_date": "2026-12-06",
@@ -34,9 +34,9 @@
       "label": "语法",
       "total": 156,
       "green": 64,
-      "wip": 72,
-      "wip2": 13,
-      "todo": 20,
+      "wip": 64,
+      "wip2": 12,
+      "todo": 28,
       "gray": 0,
       "graduated_yesterday": 5
     },
@@ -44,9 +44,9 @@
       "label": "活用",
       "total": 250,
       "green": 19,
-      "wip": 38,
-      "wip2": 13,
-      "todo": 2,
+      "wip": 37,
+      "wip2": 15,
+      "todo": 3,
       "gray": 191,
       "graduated_yesterday": 0
     },
@@ -54,9 +54,9 @@
       "label": "听力",
       "total": 403,
       "green": 29,
-      "wip": 32,
-      "wip2": 9,
-      "todo": 7,
+      "wip": 30,
+      "wip2": 10,
+      "todo": 9,
       "gray": 335,
       "graduated_yesterday": 0
     },
@@ -122,20 +122,6 @@
       "hesitant": true
     },
     {
-      "key": "〜ば〜のに",
-      "name": "〜ば〜のに",
-      "section": "grammar_points",
-      "days_since": 17,
-      "hesitant": true
-    },
-    {
-      "key": "〜わけにはいかない",
-      "name": "〜わけにはいかない",
-      "section": "grammar_points",
-      "days_since": 17,
-      "hesitant": true
-    },
-    {
       "key": "T-021",
       "name": "上がる ↔ 上げる",
       "section": "henkei_points",
@@ -155,6 +141,20 @@
       "section": "henkei_points",
       "days_since": 6,
       "hesitant": true
+    },
+    {
+      "key": "K-025",
+      "name": "お＋ます词干＋になる（尊敬）",
+      "section": "henkei_points",
+      "days_since": 3,
+      "hesitant": true
+    },
+    {
+      "key": "K-035",
+      "name": "れる／られる尊敬与受身／可能的辨析",
+      "section": "henkei_points",
+      "days_since": 3,
+      "hesitant": true
     }
   ],
   "auto_repairs": [],
@@ -173,9 +173,9 @@
       "〜てばかりいる",
       "〜きる／〜きれない",
       "N3L-009",
-      "N3L-012",
       "N3L-368",
-      "K-001"
+      "K-001",
+      "〜わけにはいかない"
     ],
     "vocab_spotlight": [
       "象徴",
@@ -186,6 +186,12 @@
       "現象"
     ],
     "top_confusions": [
+      {
+        "point": "届く ↔ 届ける",
+        "key": "T-034",
+        "wrong_choice": "届って",
+        "count": 6
+      },
       {
         "point": "〜とともに",
         "key": "〜とともに",
@@ -203,16 +209,10 @@
         "key": "〜てたまらない",
         "wrong_choice": "かまわない",
         "count": 5
-      },
-      {
-        "point": "届く ↔ 届ける",
-        "key": "T-034",
-        "wrong_choice": "届って",
-        "count": 5
       }
     ],
     "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だけでなく、〜てばかりいる）",
-    "updated_at_pt": "2026-12-01T23:30-0800"
+    "updated_at_pt": "2026-12-02T00:10-0800"
   },
   "daily_ledger": [
     {
@@ -329,5 +329,15 @@
     "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",
     "issues": []
+  },
+  "variant_runway": {
+    "verified": true,
+    "safety_runway_target": 2,
+    "n3_exhausted_0_unseen": 0,
+    "n3_listening_under2": 0,
+    "n3_henkei_low_streak_under2": 0,
+    "n2_upcoming_window_max_day": 25,
+    "n2_upcoming_under2": 0,
+    "status": "GREEN"
   }
 }

@@ -292,6 +292,19 @@ try:
     LISTENING_OPT_NOTES.update(WAVE14_LISTENING_OPT_NOTES)
 except Exception:
     pass
+try:
+    from weak_expansion_wave15 import WAVE15_LISTENING_OPT_NOTES
+    LISTENING_OPT_NOTES.update(WAVE15_LISTENING_OPT_NOTES)
+except Exception:
+    pass
+try:
+    _auto_vl_path = os.path.join(BASE_DIR, "audio", "auto_generated_variants.json")
+    if os.path.exists(_auto_vl_path):
+        for _avl in json.load(open(_auto_vl_path, encoding="utf-8")):
+            if str(_avl.get("subject") or "") in ("聴解", "听力") and _avl.get("id") and isinstance(_avl.get("option_notes"), dict):
+                LISTENING_OPT_NOTES[str(_avl["id"])] = dict(_avl["option_notes"])
+except Exception:
+    pass
 
 
 def build_opt_notes(
@@ -34546,10 +34559,16 @@ if (hasListening30) {
     throw new Error('Self-test 30 failed: Listening Voice stage broken or violates 上看下点');
   }
   const lPid30 = vm.runInNewContext('curPointId', sb);
-  const lAns30 = vm.runInNewContext('activeQuizObj.answer', sb);
-  vm.runInNewContext('qvToken += 1; qvState.running = true; qvState.replayMode = false;', sb);
-  const lTok30 = vm.runInNewContext('qvToken', sb);
-  sb.finishQuizVoiceListeningTurn(lAns30, false, 'いちばん', lTok30);
+  const lReq30 = vm.runInNewContext(`Math.max(1, (A.pts[${JSON.stringify(lPid30)}] && A.pts[${JSON.stringify(lPid30)}].reqPasses) || 1)`, sb);
+  for (let passI30 = 0; passI30 < lReq30; passI30++) {
+    const lAns30 = vm.runInNewContext('activeQuizObj.answer', sb);
+    vm.runInNewContext('qvToken += 1; qvState.running = true; qvState.replayMode = false;', sb);
+    const lTok30 = vm.runInNewContext('qvToken', sb);
+    sb.finishQuizVoiceListeningTurn(lAns30, false, 'いちばん', lTok30);
+    if (passI30 + 1 < lReq30) {
+      vm.runInNewContext(`setupCurrentTurn(${JSON.stringify(lPid30)});`, sb);
+    }
+  }
   const lStatus30 = vm.runInNewContext(`A.pts[${JSON.stringify(lPid30)}].status`, sb);
   if (lStatus30 !== 'green') {
     throw new Error('Self-test 30 failed: Listening Voice correct answer did not sync green to main quiz ledger');

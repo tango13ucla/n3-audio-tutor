@@ -688,12 +688,13 @@ def test_full_bank_4choice_and_immersion_mnemonics() -> None:
     import weak_expansion_wave12
     import weak_expansion_wave13
     import weak_expansion_wave14
+    import weak_expansion_wave15
 
     mods = [
         tutor_data, weak_expansion_bank, weak_expansion_wave2, weak_expansion_wave3,
         weak_expansion_wave4, weak_expansion_wave5, weak_expansion_wave6, weak_expansion_wave7,
         weak_expansion_wave8, weak_expansion_wave9, weak_expansion_wave10, wave11_precision_variants,
-        weak_expansion_wave12, weak_expansion_wave13, weak_expansion_wave14,
+        weak_expansion_wave12, weak_expansion_wave13, weak_expansion_wave14, weak_expansion_wave15,
     ]
     seen_ids: set[str] = set()
     holdouts: list[str] = []
@@ -746,12 +747,13 @@ def test_full_bank_100pct_option_notes() -> None:
     import weak_expansion_wave12
     import weak_expansion_wave13
     import weak_expansion_wave14
+    import weak_expansion_wave15
 
     mods = [
         weak_expansion_bank, weak_expansion_wave2, weak_expansion_wave3, weak_expansion_wave4,
         weak_expansion_wave5, weak_expansion_wave6, weak_expansion_wave7, weak_expansion_wave8,
         weak_expansion_wave9, weak_expansion_wave10, wave11_precision_variants, weak_expansion_wave12,
-        weak_expansion_wave13, weak_expansion_wave14,
+        weak_expansion_wave13, weak_expansion_wave14, weak_expansion_wave15,
     ]
     l_notes: dict[str, dict[str, str]] = {}
     for mod in mods:
@@ -2663,6 +2665,7 @@ def test_v117_wave14_anti_verbatim_repeat_and_listening_freshness() -> None:
     )
 
 
+<<<<<<< HEAD
 def test_v118_choice_dependent_no_recall_veil_guard() -> None:
     """Gate 42: ★ sentence-ordering & choice-dependent cards must never be hidden behind 2/3 recall veil."""
     import re
@@ -2693,6 +2696,121 @@ def test_v118_choice_dependent_no_recall_veil_guard() -> None:
         assert "★" in pr and re.search(r"＿\s*＿\s*★\s*＿", pr), f"Malformed ★ star-order prompt in {c.get('id')}: {pr}"
 
     print(f"[PASS 42/42] v118 choice-dependent no-recall-veil & ★ star-order typography guard ({len(star_cards)} ★ cards) verified!")
+=======
+def test_v118_proactive_2card_safety_runway_guard() -> None:
+    """Gate 42: Guard permanent 4-layer zero-verbatim-repeat system (Wave-15 + N2 >=3-card Launch Month + Relay Decoder + Runway Audit)."""
+    import base64
+    import gzip
+    import hashlib
+    import json
+    import re
+    import auto_author_daily_content as aadc
+    import daily_progress_researcher as dpr
+    from n2_prep.n2_curriculum_engine import build_n2_question_bank
+    from n2_prep.n2_variant_bank import N2_CURATED_VARIANTS_BY_ID
+    import weak_expansion_wave15 as w15
+
+    # 1. Wave-15 proactive N3 Listening (39) + Henkei (22) + Grammar (10) = 71 studio cards
+    assert len(w15.WAVE15_VARIANT_CARDS) == 71, f"Expected 71 Wave-15 cards, got {len(w15.WAVE15_VARIANT_CARDS)}"
+    assert len(w15.WAVE15_LISTENING_OPT_NOTES) == 39, f"Expected 39 Wave-15 listening cards, got {len(w15.WAVE15_LISTENING_OPT_NOTES)}"
+    manifest = json.loads((BASE_DIR / "audio" / "audio_manifest.json").read_text(encoding="utf-8"))
+    glue_re = re.compile(r"[\u4e00-\u9fff][\u3040-\u30ff]|[\u3040-\u30ff][\u4e00-\u9fff]")
+    for c in w15.WAVE15_VARIANT_CARDS:
+        cid = c["id"]
+        meta = manifest.get(f"meta:{cid}") or {}
+        assert meta.get("q_audio") and meta.get("exp_audio"), f"Wave-15 card missing MP3 audio: {cid}"
+        if c["subject"] == "聴解":
+            assert meta.get("listen_parts"), f"Wave-15 listening card missing listen_parts: {cid}"
+        aud = w15.WAVE15_CARDS_AUDIO.get(cid) or {}
+        t_txt = " ".join(v for s, v in (aud.get("exp_turns") or []) if s == "T")
+        assert "—" not in t_txt and not glue_re.search(t_txt), f"Wave-15 card bad T audio: {cid}"
+
+    # 2. N2 Launch Month Bank: ALL 50 Days 1..25 points have >= 3 distinct 4-choice scenarios with 0 dashes & complete notes
+    assert sum(len(v) for v in N2_CURATED_VARIANTS_BY_ID.values()) >= 90, "Expected >=90 curated N2 launch-month variants"
+    n2_bank = build_n2_question_bank()
+    d25 = [p for p in n2_bank if int(p.get("day") or 999) <= 25]
+    assert len(d25) == 50, f"Expected 50 N2 Days 1..25 points, got {len(d25)}"
+    for p in d25:
+        cards = [p["primary"]] + list(p.get("variants") or [])
+        assert len(cards) >= 3, f"N2 Day<=25 point {p['id']} has <3 scenarios ({len(cards)})"
+        prompts_p = set()
+        for c in cards:
+            assert len(c["choices"]) == 4 and len(set(c["choices"])) == 4 and c["answer"] in c["choices"], f"Bad choices in {c['id']}"
+            assert set((c.get("opt_notes") or {}).keys()) == set(c["choices"]), f"Notes mismatch in {c['id']}"
+            assert c["prompt"] not in prompts_p, f"Duplicate prompt in {p['id']}: {c['id']}"
+            prompts_p.add(c["prompt"])
+            assert "—" not in json.dumps(c, ensure_ascii=False), f"Em-dash found in {c['id']}"
+
+    # 3. Private Cloud Variant Runway Factory relay topic + decoder + blind-ear listening & N2 validators
+    cfg = json.loads((BASE_DIR / "cloud_sync_config.json").read_text(encoding="utf-8"))
+    assert str(cfg.get("variant_relay_ntfy_topic") or "").startswith("n3vars_"), "Missing variant_relay_ntfy_topic in cloud_sync_config.json"
+
+    sample_lis = {
+        "id": "VARA-L-TEST-01",
+        "variant_of": "N3-L02",
+        "subject": "聴解",
+        "is_listening": True,
+        "point_key": "N3-L02",
+        "prompt": "会議の開始時刻を確認している。",
+        "choices": ["はい、もうすぐ始まります。", "いいえ、昨日は休みでした。", "じゃあ、また来週お願いします。"],
+        "answer": "はい、もうすぐ始まります。",
+        "full_ja": "会議、そろそろですか。はい、もうすぐ始まります。",
+        "zh_meaning": "会议快开始了吗？是的，马上开始。",
+        "q_turns": [
+            ["JF", "会議、そろそろでしょうか。"],
+            ["PAUSE", 0.55],
+            ["JM", "いち。はい、もうすぐ始まります。"],
+            ["PAUSE", 0.42],
+            ["JM", "に。いいえ、昨日は休みでした。"],
+            ["PAUSE", 0.42],
+            ["JM", "さん。じゃあ、また来週お願いします。"],
+        ],
+        "option_notes": {
+            "はい、もうすぐ始まります。": "直接接住快到了吗的确认，自然回应马上开始。",
+            "いいえ、昨日は休みでした。": "时间线错位，问的是现在的会议而非昨天。",
+            "じゃあ、また来週お願いします。": "直接道别散场，不符合即将开会的语境。",
+        },
+        "exp_zh": "女生用 そろそろ 询问是不是快开始，所以接 もうすぐ はじまります，另外两项都不搭。",
+    }
+    assert aadc._validate_auto_variant(sample_lis, "N3-L02", set()), "Relay validator must accept valid blind-ear listening card"
+    assert not aadc._validate_auto_variant(dict(sample_lis, exp_zh="所以选第一项，最符合。"), "N3-L02", set()), "Relay validator must reject fixed ordinal in listening exp_zh"
+
+    sample_n2 = {
+        "id": "N2G-051-AUTO-20261228-01",
+        "variant_of": "N2G-051",
+        "prompt": "新システムの導入（　　）、全社研修を行う。",
+        "choices": ["に先立って", "を契機に", "に応じて", "をめぐって"],
+        "answer": "に先立って",
+        "full_ja": "新システムの導入に先立って、全社研修を行う。",
+        "zh_meaning": "在引入新系统之前开展全公司培训。",
+        "why_line": "重大事件启动之前先行做准备，选「に先立って」。",
+        "form_line": "N＋に先立って＝在某事之前先行。",
+        "option_notes": {
+            "に先立って": "准确表在正式导入前先办培训。",
+            "を契機に": "表以此为契机之后发生变化，顺序相反。",
+            "に応じて": "表根据情况调整，不表事前准备。",
+            "をめぐって": "表围绕争议展开讨论，语境不合。",
+        },
+    }
+    assert aadc._validate_auto_n2_variant(sample_n2, set(), {"N2G-051"}), "Relay validator must accept valid N2 card"
+    raw_b = json.dumps({"schema": "variant_runway_v1", "date": "2026-12-02", "n3_variants": [sample_lis], "n2_variants": [sample_n2]}, ensure_ascii=False).encode("utf-8")
+    sha12 = hashlib.sha256(raw_b).hexdigest()[:12]
+    b64 = base64.b64encode(gzip.compress(raw_b)).decode("ascii")
+    msg = json.dumps({"v": 1, "date": "2026-12-02", "uid": sha12[:8], "sha": sha12, "i": 0, "n": 1, "d": b64})
+    dec = aadc.decode_ntfy_variant_batches([msg], min_date="2026-12-01")
+    assert len(dec) == 1 and len(dec[0]["n3_variants"]) == 1 and len(dec[0]["n2_variants"]) == 1, "ntfy variant relay decode roundtrip failed"
+
+    # 4. Daily progress researcher proactive runway audit
+    state = json.loads((BASE_DIR / "n3_live_state.json").read_text(encoding="utf-8"))
+    runway = dpr._audit_variant_runway(state, str(state.get("study_date") or "2026-12-01")[:10])
+    assert runway.get("verified"), f"Variant runway audit failed: {runway}"
+    assert runway.get("n3_exhausted_0_unseen", 99) <= 18, f"Massive variant exhaustion regression: {runway}"
+    print(
+        f"[PASS 42/42] v118 permanent 4-layer anti-repeat system (Wave-15 71 cards, N2 Days 1-25 50/50 >=3 scenarios, "
+        f"ntfy relay decoder, runway: 0-unseen={runway['n3_exhausted_0_unseen']}, listen<2={runway['n3_listening_under2']}, "
+        f"n2<2={runway['n2_upcoming_under2']}) verified!"
+    )
+>>>>>>> 2384587 (feat(v118): permanent 4-layer zero-verbatim-repeat system (Wave-15 +71 studio cards -> 878, N2 Days 1-25 50/50 >=3 scenarios, ntfy variant relay receiver, Gate 42))
 
 
 def main() -> int:
@@ -2737,7 +2855,11 @@ def main() -> int:
     test_v109_record_and_compare_shadowing_guard()
     test_v111_restraint_music_policy_guard()
     test_v117_wave14_anti_verbatim_repeat_and_listening_freshness()
+<<<<<<< HEAD
     test_v118_choice_dependent_no_recall_veil_guard()
+=======
+    test_v118_proactive_2card_safety_runway_guard()
+>>>>>>> 2384587 (feat(v118): permanent 4-layer zero-verbatim-repeat system (Wave-15 +71 studio cards -> 878, N2 Days 1-25 50/50 >=3 scenarios, ntfy variant relay receiver, Gate 42))
     print("[ALL PASS] tests_ci_guard.py 42/42 gates green!")
     return 0
 

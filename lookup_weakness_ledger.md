@@ -1,8 +1,8 @@
 # Cloud Lookup & Weakness Telemetry Ledger
 
-- Updated: `2026-12-01 23:31 PT`
+- Updated: `2026-12-02 00:09 PT`
 - Study Date: `2026-12-01`
-- Total Looked-Up Words/Phrases: `23`
+- Total Looked-Up Words/Phrases: `24`
 
 | Word / Phrase | Lookups | Last Seen | Contexts |
 | :--- | :---: | :--- | :--- |
@@ -29,3 +29,4 @@
 | `面倒` | 1 | `2026-11-26 06:35` | VAR5-07 |
 | `だった` | 1 | `2026-11-28 03:07` | VAR8-09 |
 | `なかった` | 1 | `2026-11-28 03:07` | VAR8-09 |
+| `し` | 1 | `2026-12-02 07:46` | VAR14-L04 |
