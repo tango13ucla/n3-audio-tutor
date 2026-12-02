@@ -1253,11 +1253,22 @@ def select_n2_daily_quiz_deck(
             _add(p)
             added += 1
 
-    # 6. Spillover from unlocked N2 or bridge if still under cap
-    for p in unlocked + n3_bridge_candidates:
+    # 6. Spillover from unlocked N2 first, then round-robin balanced bridge (活用/词汇/听力) so one pillar never floods the deck
+    for p in unlocked:
         if len(chosen) >= cap:
             break
         _add(p)
+    if len(chosen) < cap:
+        _spill_queues = [
+            [p for p in n3_bridge_candidates if p.get("subject") == _s and p["id"] not in chosen_ids]
+            for _s in ("活用", "词汇", "听力")
+        ]
+        while len(chosen) < cap and any(_spill_queues):
+            for _q in _spill_queues:
+                if len(chosen) >= cap:
+                    break
+                if _q:
+                    _add(_q.pop(0))
 
     return chosen[:cap]
 

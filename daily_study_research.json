@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-01",
-  "generated_at_pt": "2026-12-01 09:18 PT",
+  "generated_at_pt": "2026-12-01 23:30 PT",
   "phase": "n3_sprint",
   "track_label": "N3",
   "exam_date": "2026-12-06",
@@ -33,20 +33,20 @@
     "grammar": {
       "label": "语法",
       "total": 156,
-      "green": 62,
-      "wip": 70,
-      "wip2": 15,
-      "todo": 24,
+      "green": 64,
+      "wip": 72,
+      "wip2": 13,
+      "todo": 20,
       "gray": 0,
       "graduated_yesterday": 5
     },
     "henkei": {
       "label": "活用",
       "total": 250,
-      "green": 18,
-      "wip": 35,
-      "wip2": 14,
-      "todo": 6,
+      "green": 19,
+      "wip": 38,
+      "wip2": 13,
+      "todo": 2,
       "gray": 191,
       "graduated_yesterday": 0
     },
@@ -54,9 +54,9 @@
       "label": "听力",
       "total": 403,
       "green": 29,
-      "wip": 28,
+      "wip": 32,
       "wip2": 9,
-      "todo": 11,
+      "todo": 7,
       "gray": 335,
       "graduated_yesterday": 0
     },
@@ -171,11 +171,11 @@
       "〜ような気がする",
       "T-034",
       "〜てばかりいる",
-      "K-014",
       "〜きる／〜きれない",
       "N3L-009",
       "N3L-012",
-      "N3L-368"
+      "N3L-368",
+      "K-001"
     ],
     "vocab_spotlight": [
       "象徴",
@@ -187,32 +187,32 @@
     ],
     "top_confusions": [
       {
+        "point": "〜とともに",
+        "key": "〜とともに",
+        "wrong_choice": "かわりに",
+        "count": 6
+      },
+      {
         "point": "ご存じだ",
         "key": "K-008",
         "wrong_choice": "存じており",
         "count": 6
       },
       {
-        "point": "少しも〜ない",
-        "key": "少しも〜ない",
-        "wrong_choice": "下げなかった",
+        "point": "〜てたまらない",
+        "key": "〜てたまらない",
+        "wrong_choice": "かまわない",
         "count": 5
       },
       {
-        "point": "〜とともに",
-        "key": "〜とともに",
-        "wrong_choice": "かわりに",
-        "count": 5
-      },
-      {
-        "point": "開く（あく） ↔ 開ける",
-        "key": "T-001",
-        "wrong_choice": "開けて",
+        "point": "届く ↔ 届ける",
+        "key": "T-034",
+        "wrong_choice": "届って",
         "count": 5
       }
     ],
     "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だけでなく、〜てばかりいる）",
-    "updated_at_pt": "2026-12-01T09:18-0800"
+    "updated_at_pt": "2026-12-01T23:30-0800"
   },
   "daily_ledger": [
     {
@@ -324,6 +324,9 @@
     "grammar_fresh_pct": 79,
     "bounced_clean_count": 0,
     "bounced_clean": [],
+    "untouched_verbatim_repeat_count": 0,
+    "untouched_listening_repeat_count": 0,
+    "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",
     "issues": []
   }

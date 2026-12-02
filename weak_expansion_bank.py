@@ -884,4 +884,19 @@ try:
 except ImportError:
     pass
 
+try:
+    from weak_expansion_wave14 import (
+        WAVE14_EXTRA_WORDS,
+        WAVE14_POINT_META,
+        WAVE14_PRIMARY_CARDS,
+        WAVE14_VARIANT_CARDS,
+    )
+    NEW_POINT_META.update(WAVE14_POINT_META)
+    NEW_PRIMARY_CARDS.extend(WAVE14_PRIMARY_CARDS)
+    NEW_VARIANT_CARDS.extend(WAVE14_VARIANT_CARDS)
+    NEW_EXTRA_WORDS.update(WAVE14_EXTRA_WORDS)
+except ImportError:
+    pass
+
+
 

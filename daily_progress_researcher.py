@@ -704,25 +704,42 @@ def _audit_live_html(state: dict, by_day: dict[str, list[dict]]) -> dict:
                 st_lookup[it[kf]] = it
     hes_set = set((state.get("hesitant_points") or {}).keys())
 
-    # Keys answered in quiz on yday from practice_log (exclude lookups/radio/vocab swipes)
+    # Keys answered in quiz on yday AND exact card IDs ever answered before plan_date
     yday_touched: set[str] = set()
-    for ev in by_day.get(yday_date, []):
-        cid = str(ev.get("id") or "").strip()
-        if cid.startswith(NON_QUIZ_PREFIXES):
-            continue
-        pt = str(ev.get("point") or "").strip()
-        if pt:
-            yday_touched.add(pt)
-        if cid:
-            yday_touched.add(cid)
+    ever_seen_qids: set[str] = set()
+    today_answered_pids: set[str] = set()
+    for sday_k, evs in by_day.items():
+        for ev in evs:
+            cid = str(ev.get("id") or "").strip()
+            if cid.startswith(NON_QUIZ_PREFIXES):
+                continue
+            pt = str(ev.get("point") or "").strip()
+            if sday_k == yday_date:
+                if pt:
+                    yday_touched.add(pt)
+                if cid:
+                    yday_touched.add(cid)
+            if sday_k and plan_date and sday_k < plan_date and cid:
+                ever_seen_qids.add(cid)
+            if sday_k == plan_date:
+                if cid:
+                    today_answered_pids.add(cid)
+                if pt:
+                    today_answered_pids.add(pt)
 
     by_subj = Counter()
     overlap_by_subj = Counter()
     bounced_clean = []
+    untouched_verbatim_repeats = []
+    untouched_listening_repeats = []
+    unpicked_fresh_variants = []
     for pt in points:
         subj = str(pt.get("subject") or "其他")
         pk = str(pt.get("point_key") or "")
         pid = str(pt.get("id") or "")
+        prim = pt.get("primary") or {}
+        prim_id = str(prim.get("id") or pid)
+        vars_list = pt.get("variants") or []
         by_subj[subj] += 1
         if pk in yday_touched or pid in yday_touched:
             overlap_by_subj[subj] += 1
@@ -732,6 +749,15 @@ def _audit_live_html(state: dict, by_day: dict[str, list[dict]]) -> dict:
         ngd = _norm_ymd(so.get("last_ng_date") or "")
         if days_to_exam > 4 and phase == "n3_sprint" and sk >= 1 and okd == yday_ymd and (not ngd or ngd < yday_ymd) and pk not in hes_set and pid not in hes_set:
             bounced_clean.append({"subject": subj, "id": pid, "point_key": pk, "streak": sk})
+        # Check verbatim question-ID repeat on untouched points (the exact bug that causes hearing the same listening audio verbatim!)
+        is_touched_today = (pid in today_answered_pids) or (prim_id in today_answered_pids) or (pk in today_answered_pids)
+        if not is_touched_today and prim_id in ever_seen_qids:
+            untouched_verbatim_repeats.append({"subject": subj, "id": pid, "primary_id": prim_id})
+            if subj == "听力":
+                untouched_listening_repeats.append({"id": pid, "primary_id": prim_id})
+            unseen_alt = [v.get("id") for v in vars_list if v.get("id") and str(v.get("id")) not in ever_seen_qids]
+            if unseen_alt:
+                unpicked_fresh_variants.append({"id": pid, "primary_id": prim_id, "unseen_alt": unseen_alt})
 
     total_pts = len(points)
     total_overlap = sum(overlap_by_subj.values())
@@ -749,6 +775,12 @@ def _audit_live_html(state: dict, by_day: dict[str, list[dict]]) -> dict:
     if days_to_exam > 4 and g_cnt >= 10 and g_fresh_pct < 55:
         verdict = "CRITICAL"
         issues.append(f"今日语法新/久未见比例仅 {g_fresh_pct}%，低于 55% 底线")
+    if unpicked_fresh_variants:
+        verdict = "CRITICAL"
+        issues.append(f"发现 {len(unpicked_fresh_variants)} 道未做题存在全新变式却仍出旧原句")
+    if phase == "n3_sprint" and days_to_exam >= 1 and len(untouched_listening_repeats) > 2:
+        verdict = "CRITICAL"
+        issues.append(f"今日未做听力题有 {len(untouched_listening_repeats)} 题原录音重复，题库变式告急")
     if total_pts == 0:
         verdict = "CRITICAL"
         issues.append("今日题目数为 0")
@@ -765,6 +797,9 @@ def _audit_live_html(state: dict, by_day: dict[str, list[dict]]) -> dict:
         "grammar_fresh_pct": g_fresh_pct,
         "bounced_clean_count": len(bounced_clean),
         "bounced_clean": bounced_clean,
+        "untouched_verbatim_repeat_count": len(untouched_verbatim_repeats),
+        "untouched_listening_repeat_count": len(untouched_listening_repeats),
+        "unpicked_fresh_variant_count": len(unpicked_fresh_variants),
         "health_verdict": verdict,
         "issues": issues,
     }
@@ -801,7 +836,7 @@ def _render_markdown(doc: dict) -> str:
     if audit.get("verified"):
         sc = audit.get("subject_counts") or {}
         lines.append(
-            f"- 今日 60 题实盘校验：语法 `{sc.get('语法', 0)}` · 听力 `{sc.get('听力', 0)}` · 活用 `{sc.get('活用', 0)}` · 词汇 `{sc.get('词汇', 0)}`（新/久未见占比 `{audit.get('fresh_total_pct', 0)}%`，昨日过关误返 `{audit.get('bounced_clean_count', 0)}` 题）"
+            f"- 今日 60 题实盘校验：语法 `{sc.get('语法', 0)}` · 听力 `{sc.get('听力', 0)}` · 活用 `{sc.get('活用', 0)}` · 词汇 `{sc.get('词汇', 0)}`（新/久未见占比 `{audit.get('fresh_total_pct', 0)}%`，昨日过关误返 `{audit.get('bounced_clean_count', 0)}` 题，未做原句重复 `{audit.get('untouched_verbatim_repeat_count', 0)}` 题，听力原录音重复 `{audit.get('untouched_listening_repeat_count', 0)}` 题）"
         )
     lines.extend([
         "",

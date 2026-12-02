@@ -687,12 +687,13 @@ def test_full_bank_4choice_and_immersion_mnemonics() -> None:
     import weak_expansion_wave10
     import weak_expansion_wave12
     import weak_expansion_wave13
+    import weak_expansion_wave14
 
     mods = [
         tutor_data, weak_expansion_bank, weak_expansion_wave2, weak_expansion_wave3,
         weak_expansion_wave4, weak_expansion_wave5, weak_expansion_wave6, weak_expansion_wave7,
         weak_expansion_wave8, weak_expansion_wave9, weak_expansion_wave10, wave11_precision_variants,
-        weak_expansion_wave12, weak_expansion_wave13,
+        weak_expansion_wave12, weak_expansion_wave13, weak_expansion_wave14,
     ]
     seen_ids: set[str] = set()
     holdouts: list[str] = []
@@ -744,12 +745,13 @@ def test_full_bank_100pct_option_notes() -> None:
     import weak_expansion_wave10
     import weak_expansion_wave12
     import weak_expansion_wave13
+    import weak_expansion_wave14
 
     mods = [
         weak_expansion_bank, weak_expansion_wave2, weak_expansion_wave3, weak_expansion_wave4,
         weak_expansion_wave5, weak_expansion_wave6, weak_expansion_wave7, weak_expansion_wave8,
         weak_expansion_wave9, weak_expansion_wave10, wave11_precision_variants, weak_expansion_wave12,
-        weak_expansion_wave13,
+        weak_expansion_wave13, weak_expansion_wave14,
     ]
     l_notes: dict[str, dict[str, str]] = {}
     for mod in mods:
@@ -2612,7 +2614,53 @@ def test_v111_restraint_music_policy_guard() -> None:
     for sun in (datetime.date(2026, 12, 6), datetime.date(2026, 12, 13)):
         assert gdr.should_play_qq_theme_music(sun), f"{sun} (Sunday) should play weekly theme music!"
         assert not gdr.should_play_qq_ad_bumpers(sun), f"{sun} must NOT play mid-episode ad bumpers!"
-    print("[PASS 40/40] v111 restrained 锵锵 music cadence (zero mid-episode bumpers, Sunday-only theme from 2026-12-01+) verified!")
+    print("[PASS 40/41] v111 restrained 锵锵 music cadence (zero mid-episode bumpers, Sunday-only theme from 2026-12-01+) verified!")
+
+
+def test_v117_wave14_anti_verbatim_repeat_and_listening_freshness() -> None:
+    """Gate 41: Guard Wave-14 (+180 cards) blind-ear listening freshness, zero kanji-kana glue & zero unpicked variants."""
+    import json
+    import re
+    import daily_progress_researcher as dpr
+    import weak_expansion_wave14 as w14
+
+    all_w14 = w14.WAVE14_PRIMARY_CARDS + w14.WAVE14_VARIANT_CARDS
+    assert len(all_w14) == 180, f"Expected 180 Wave-14 cards, got {len(all_w14)}"
+    assert len(w14.WAVE14_PRIMARY_CARDS) == 12, "Expected 12 brand-new Core-165 listening primary cards"
+    assert len(w14.WAVE14_LISTENING_OPT_NOTES) == 58, "Expected 58 blind-ear listening cards in Wave-14"
+
+    manifest = json.loads((BASE_DIR / "audio" / "audio_manifest.json").read_text(encoding="utf-8"))
+    glue_re = re.compile(r"[\u4e00-\u9fff][\u3040-\u30ff]|[\u3040-\u30ff][\u4e00-\u9fff]")
+    missing_audio = []
+    missing_lp = []
+    bad_exp = []
+    for c in all_w14:
+        cid = c["id"]
+        meta = manifest.get(f"meta:{cid}") or {}
+        if not meta.get("q_audio") or not meta.get("exp_audio"):
+            missing_audio.append(cid)
+        if c["subject"] == "聴解" and not meta.get("listen_parts"):
+            missing_lp.append(cid)
+        aud = w14.WAVE14_CARDS_AUDIO.get(cid) or {}
+        t_txt = " ".join(v for s, v in (aud.get("exp_turns") or []) if s == "T")
+        if "—" in t_txt or glue_re.search(t_txt):
+            bad_exp.append(cid)
+    assert not missing_audio, f"Wave-14 cards missing synthesized MP3 audio in manifest: {missing_audio[:10]}"
+    assert not missing_lp, f"Wave-14 listening cards missing dynamic shuffle listen_parts: {missing_lp[:10]}"
+    assert not bad_exp, f"Wave-14 cards have em-dash or kanji-kana glue in T audio: {bad_exp[:10]}"
+
+    # Audit live index.html via daily_progress_researcher to confirm 0 unpicked fresh variants & 0 listening verbatim repeats
+    state = json.loads((BASE_DIR / "n3_live_state.json").read_text(encoding="utf-8"))
+    by_day, _ = dpr._parse_practice_log()
+    audit = dpr._audit_live_html(state, by_day)
+    assert audit.get("verified"), "index.html live audit failed"
+    assert audit.get("unpicked_fresh_variant_count", 0) == 0, f"Unpicked fresh variants left unused: {audit}"
+    assert audit.get("untouched_listening_repeat_count", 0) <= 2, f"Too many verbatim listening repeats: {audit}"
+    print(
+        f"[PASS 41/41] v117 Wave-14 (+180 studio cards, 58 blind-ear listening w/ listen_parts, "
+        f"untouched_verbatim={audit.get('untouched_verbatim_repeat_count', 0)}, "
+        f"untouched_listening_rep={audit.get('untouched_listening_repeat_count', 0)}) verified!"
+    )
 
 
 def main() -> int:
@@ -2656,11 +2704,13 @@ def main() -> int:
     test_v107_daily_progress_researcher_and_postbuild_guard()
     test_v109_record_and_compare_shadowing_guard()
     test_v111_restraint_music_policy_guard()
-    print("[ALL PASS] tests_ci_guard.py 40/40 gates green!")
+    test_v117_wave14_anti_verbatim_repeat_and_listening_freshness()
+    print("[ALL PASS] tests_ci_guard.py 41/41 gates green!")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 

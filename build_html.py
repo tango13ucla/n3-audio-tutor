@@ -287,6 +287,11 @@ try:
     LISTENING_OPT_NOTES.update(WAVE9_LISTENING_OPT_NOTES)
 except Exception:
     pass
+try:
+    from weak_expansion_wave14 import WAVE14_LISTENING_OPT_NOTES
+    LISTENING_OPT_NOTES.update(WAVE14_LISTENING_OPT_NOTES)
+except Exception:
+    pass
 
 
 def build_opt_notes(
@@ -35552,7 +35557,7 @@ vm.runInNewContext(`(() => {
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v116"
+SW_CACHE_NAME = "n3-studio-tutor-v117"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()

@@ -2722,7 +2722,38 @@
     "なまる": "./audio/words/w_b5506c5ed4.mp3",
     "野外": "./audio/words/w_eaf3fc6744.mp3",
     "ご遠慮ください": "./audio/words/w_16a478b64c.mp3",
-    "発話表現・目上へのお礼": "./audio/words/w_9fb03adc77.mp3"
+    "発話表現・目上へのお礼": "./audio/words/w_9fb03adc77.mp3",
+    "見積書": "./audio/words/w_e2bb782a11.mp3",
+    "荷造り": "./audio/words/w_0b05548ad3.mp3",
+    "通院": "./audio/words/w_5bc25d67c1.mp3",
+    "早退": "./audio/words/w_d1e62c5f0e.mp3",
+    "換気扇": "./audio/words/w_459bfff149.mp3",
+    "取り皿": "./audio/words/w_ebc2eb7ac9.mp3",
+    "裾上げ": "./audio/words/w_fa110e0539.mp3",
+    "領収書": "./audio/words/w_ab6bf86253.mp3",
+    "閲覧室": "./audio/words/w_37b8c9ba9b.mp3",
+    "待合室": "./audio/words/w_754e4426e9.mp3",
+    "燃えるゴミ": "./audio/words/w_38b0e60467.mp3",
+    "完走": "./audio/words/w_ff5a537baf.mp3",
+    "軽やか": "./audio/words/w_0e3a244a1f.mp3",
+    "恐縮": "./audio/words/w_c5c3f593ae.mp3",
+    "風通し": "./audio/words/w_19a0850ec9.mp3",
+    "錆びる": "./audio/words/w_0d94430c56.mp3",
+    "焦げる": "./audio/words/w_d5c47e5d94.mp3",
+    "蛇口": "./audio/words/w_39844945a2.mp3",
+    "びくとも": "./audio/words/w_4e96453150.mp3",
+    "澄む": "./audio/words/w_c86544284d.mp3",
+    "絶版本": "./audio/words/w_b5cabac02b.mp3",
+    "粘り強い": "./audio/words/w_ff6a6f50c1.mp3",
+    "平謝り": "./audio/words/w_5ef6452b92.mp3",
+    "少子高齢化": "./audio/words/w_ff3fbc95ab.mp3",
+    "駐輪場": "./audio/words/w_4805f91655.mp3",
+    "懐中電灯": "./audio/words/w_7f105f6663.mp3",
+    "偏る": "./audio/words/w_32b285faf3.mp3",
+    "見頃": "./audio/words/w_5398b50e93.mp3",
+    "伸び悩む": "./audio/words/w_7ea668451f.mp3",
+    "赤レンガ倉庫": "./audio/words/w_17f1eab0cf.mp3",
+    "隙間": "./audio/words/w_807705a3c3.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -9227,6 +9258,238 @@
   "N3-L54_opt0.mp3": "5f48ebb1dc09",
   "N3-L54_opt1.mp3": "f1492a6ef543",
   "N3-L54_opt2.mp3": "b8edcf3dfee7",
+  "VAR14-L01_stem.mp3": "3ccdbf0b0397",
+  "VAR14-L01_opt0.mp3": "6e3fa8bce3b1",
+  "VAR14-L01_opt1.mp3": "54124ed8528d",
+  "VAR14-L01_opt2.mp3": "3564aeab3ad8",
+  "VAR14-L02_stem.mp3": "ab78376c576e",
+  "VAR14-L02_opt0.mp3": "072aab254b7d",
+  "VAR14-L02_opt1.mp3": "85852266e2a3",
+  "VAR14-L02_opt2.mp3": "836186b2d805",
+  "VAR14-L03_stem.mp3": "6ecaa20fbe84",
+  "VAR14-L03_opt0.mp3": "75618433cd2c",
+  "VAR14-L03_opt1.mp3": "90a849284f76",
+  "VAR14-L03_opt2.mp3": "73d12f42e149",
+  "VAR14-L04_stem.mp3": "515f46fc452d",
+  "VAR14-L04_opt0.mp3": "6aa406dfd471",
+  "VAR14-L04_opt1.mp3": "4c382f8cfcf0",
+  "VAR14-L04_opt2.mp3": "6db79ce4c879",
+  "VAR14-L05_stem.mp3": "9c9ac5d58b92",
+  "VAR14-L05_opt0.mp3": "220ba292ed18",
+  "VAR14-L05_opt1.mp3": "98004bb9ee7a",
+  "VAR14-L05_opt2.mp3": "4a23576f9eef",
+  "VAR14-L06_stem.mp3": "26483125ab87",
+  "VAR14-L06_opt0.mp3": "2c6b99d49fe7",
+  "VAR14-L06_opt1.mp3": "0d77f9bb4699",
+  "VAR14-L06_opt2.mp3": "a41be2ed98be",
+  "VAR14-L07_stem.mp3": "9509d86b820c",
+  "VAR14-L07_opt0.mp3": "ed3edd85ca2d",
+  "VAR14-L07_opt1.mp3": "5dc99d9bea95",
+  "VAR14-L07_opt2.mp3": "48b9149a7018",
+  "VAR14-L08_stem.mp3": "fe5f13010910",
+  "VAR14-L08_opt0.mp3": "c50a0df6dd76",
+  "VAR14-L08_opt1.mp3": "d92384539a48",
+  "VAR14-L08_opt2.mp3": "7d6dd58b75cb",
+  "VAR14-L09_stem.mp3": "0172ca104c76",
+  "VAR14-L09_opt0.mp3": "a6276ca98a71",
+  "VAR14-L09_opt1.mp3": "8c090ddb3911",
+  "VAR14-L09_opt2.mp3": "5a914add999a",
+  "VAR14-L10_stem.mp3": "9ad9798a5cba",
+  "VAR14-L10_opt0.mp3": "20b4538c0d8c",
+  "VAR14-L10_opt1.mp3": "a192b8867215",
+  "VAR14-L10_opt2.mp3": "dba6ef3e2c60",
+  "VAR14-L11_stem.mp3": "4ee6aa278d97",
+  "VAR14-L11_opt0.mp3": "d9a1d0cb0a85",
+  "VAR14-L11_opt1.mp3": "cac91eba5c2b",
+  "VAR14-L11_opt2.mp3": "0e3c8ac5e32f",
+  "VAR14-L12_stem.mp3": "5672cc72d6bb",
+  "VAR14-L12_opt0.mp3": "553450fe629a",
+  "VAR14-L12_opt1.mp3": "7ab5445c4ccb",
+  "VAR14-L12_opt2.mp3": "02aeecdf0a69",
+  "VAR14-L13_stem.mp3": "2dd0e143b81d",
+  "VAR14-L13_opt0.mp3": "2507de75cf2b",
+  "VAR14-L13_opt1.mp3": "e65ec2b8c9a1",
+  "VAR14-L13_opt2.mp3": "37fe3f372b97",
+  "VAR14-L14_stem.mp3": "ff093ca2f879",
+  "VAR14-L14_opt0.mp3": "e4dd5303964a",
+  "VAR14-L14_opt1.mp3": "1bb6c2b52cd9",
+  "VAR14-L14_opt2.mp3": "15df9cc51c53",
+  "VAR14-L15_stem.mp3": "a8148f58e181",
+  "VAR14-L15_opt0.mp3": "5853fcb0b705",
+  "VAR14-L15_opt1.mp3": "e0b5009f69d4",
+  "VAR14-L15_opt2.mp3": "5efa5dad9731",
+  "VAR14-L16_stem.mp3": "4d8af3540fc9",
+  "VAR14-L16_opt0.mp3": "ba4c0cc525fe",
+  "VAR14-L16_opt1.mp3": "fe3b87bf8541",
+  "VAR14-L16_opt2.mp3": "9b9f077773f3",
+  "VAR14-L17_stem.mp3": "0fe6bac6706a",
+  "VAR14-L17_opt0.mp3": "aa28cc9e7601",
+  "VAR14-L17_opt1.mp3": "cb39ec7c2afa",
+  "VAR14-L17_opt2.mp3": "edce6bd512ea",
+  "VAR14-L18_stem.mp3": "d8b43cb7027d",
+  "VAR14-L18_opt0.mp3": "d0859622a74d",
+  "VAR14-L18_opt1.mp3": "0598d84dcd72",
+  "VAR14-L18_opt2.mp3": "c086d9b9b983",
+  "VAR14-L19_stem.mp3": "2bbc2f41251d",
+  "VAR14-L19_opt0.mp3": "a91a02ac15aa",
+  "VAR14-L19_opt1.mp3": "6de185700d1e",
+  "VAR14-L19_opt2.mp3": "bcce1c866f53",
+  "VAR14-L20_stem.mp3": "ce906aebddb0",
+  "VAR14-L20_opt0.mp3": "d79ac164bb79",
+  "VAR14-L20_opt1.mp3": "a6b7f104d25c",
+  "VAR14-L20_opt2.mp3": "7f8b11ec839e",
+  "VAR14-L21_stem.mp3": "049a4306a5ef",
+  "VAR14-L21_opt0.mp3": "9d2c25584705",
+  "VAR14-L21_opt1.mp3": "90e5eaa7507e",
+  "VAR14-L21_opt2.mp3": "0059e6fc8d19",
+  "VAR14-L22_stem.mp3": "80bcac8f5141",
+  "VAR14-L22_opt0.mp3": "2632363fa427",
+  "VAR14-L22_opt1.mp3": "81a2d180364b",
+  "VAR14-L22_opt2.mp3": "96d1ee04c9c4",
+  "VAR14-L23_stem.mp3": "34f80a5fbdd2",
+  "VAR14-L23_opt0.mp3": "0822210514b6",
+  "VAR14-L23_opt1.mp3": "63c7f2126802",
+  "VAR14-L23_opt2.mp3": "a14701b4b094",
+  "VAR14-L24_stem.mp3": "cc6b8df2eff3",
+  "VAR14-L24_opt0.mp3": "e9a4fe9dbe96",
+  "VAR14-L24_opt1.mp3": "17fb9dd2ca35",
+  "VAR14-L24_opt2.mp3": "972799960a43",
+  "VAR14-L25_stem.mp3": "605afa7abd9e",
+  "VAR14-L25_opt0.mp3": "70626feafe39",
+  "VAR14-L25_opt1.mp3": "026b654c20f0",
+  "VAR14-L25_opt2.mp3": "69147b702718",
+  "VAR14-L26_stem.mp3": "a94783c65978",
+  "VAR14-L26_opt0.mp3": "ace1e18b0651",
+  "VAR14-L26_opt1.mp3": "0218b60ce4fb",
+  "VAR14-L26_opt2.mp3": "857155a14f08",
+  "VAR14-L27_stem.mp3": "6eb1dd698a90",
+  "VAR14-L27_opt0.mp3": "0e72d87d1ff5",
+  "VAR14-L27_opt1.mp3": "75e63ce9c832",
+  "VAR14-L27_opt2.mp3": "3c32f1435b55",
+  "VAR14-L28_stem.mp3": "af43d5d1f783",
+  "VAR14-L28_opt0.mp3": "72f04380d71c",
+  "VAR14-L28_opt1.mp3": "f82f63e89891",
+  "VAR14-L28_opt2.mp3": "63e369ba4c5c",
+  "VAR14-L29_stem.mp3": "69102eed2e39",
+  "VAR14-L29_opt0.mp3": "632086d5e3a5",
+  "VAR14-L29_opt1.mp3": "2612cb000c61",
+  "VAR14-L29_opt2.mp3": "c726c6a3ee96",
+  "VAR14-L30_stem.mp3": "69d1bf47173a",
+  "VAR14-L30_opt0.mp3": "fd1e5b73746b",
+  "VAR14-L30_opt1.mp3": "abdec86dd191",
+  "VAR14-L30_opt2.mp3": "19f3bd30aab8",
+  "VAR14-L31_stem.mp3": "a74cfacccec4",
+  "VAR14-L31_opt0.mp3": "154ccf81cc53",
+  "VAR14-L31_opt1.mp3": "e7a727e1f592",
+  "VAR14-L31_opt2.mp3": "07589affd566",
+  "VAR14-L32_stem.mp3": "ebfd74cf5cb2",
+  "VAR14-L32_opt0.mp3": "01fc40df8b0b",
+  "VAR14-L32_opt1.mp3": "dcb0cc8eca7d",
+  "VAR14-L32_opt2.mp3": "8d5ba34a5511",
+  "VAR14-L33_stem.mp3": "a819d149ff65",
+  "VAR14-L33_opt0.mp3": "cdde01ded1b8",
+  "VAR14-L33_opt1.mp3": "5aef0bfc719b",
+  "VAR14-L33_opt2.mp3": "1a2ca5820791",
+  "VAR14-L34_stem.mp3": "26ab95239d3f",
+  "VAR14-L34_opt0.mp3": "e2a141b5d004",
+  "VAR14-L34_opt1.mp3": "1ef0599b60fb",
+  "VAR14-L34_opt2.mp3": "906b4eccd202",
+  "VAR14-L35_stem.mp3": "cd471bcf74e6",
+  "VAR14-L35_opt0.mp3": "f5495a1f91b7",
+  "VAR14-L35_opt1.mp3": "fddd04835419",
+  "VAR14-L35_opt2.mp3": "1187f03ca037",
+  "VAR14-L36_stem.mp3": "8d8c013063f7",
+  "VAR14-L36_opt0.mp3": "25e1783c5127",
+  "VAR14-L36_opt1.mp3": "efc1f805293d",
+  "VAR14-L36_opt2.mp3": "763ae6e8235d",
+  "VAR14-L37_stem.mp3": "ec9966200130",
+  "VAR14-L37_opt0.mp3": "c0aae348a0d0",
+  "VAR14-L37_opt1.mp3": "8ab12796863c",
+  "VAR14-L37_opt2.mp3": "bbd8da2c3ad7",
+  "VAR14-L38_stem.mp3": "41c016d9cb4a",
+  "VAR14-L38_opt0.mp3": "5f4839db7f6f",
+  "VAR14-L38_opt1.mp3": "cb6684925aef",
+  "VAR14-L38_opt2.mp3": "bfa16ae4cdc8",
+  "VAR14-L39_stem.mp3": "a9025a882ef0",
+  "VAR14-L39_opt0.mp3": "0cbd47564a10",
+  "VAR14-L39_opt1.mp3": "c70f1476fb35",
+  "VAR14-L39_opt2.mp3": "bf874d1933a4",
+  "VAR14-L40_stem.mp3": "ff8bea2c5960",
+  "VAR14-L40_opt0.mp3": "e31df369a66f",
+  "VAR14-L40_opt1.mp3": "f58106d9add4",
+  "VAR14-L40_opt2.mp3": "67549e21082a",
+  "VAR14-L41_stem.mp3": "63e793789123",
+  "VAR14-L41_opt0.mp3": "fef3261e5388",
+  "VAR14-L41_opt1.mp3": "675593b5520b",
+  "VAR14-L41_opt2.mp3": "b467b46c057d",
+  "VAR14-L42_stem.mp3": "a6f290fefa63",
+  "VAR14-L42_opt0.mp3": "8f254504ff10",
+  "VAR14-L42_opt1.mp3": "90542d428e37",
+  "VAR14-L42_opt2.mp3": "4ba6596f8bac",
+  "VAR14-L43_stem.mp3": "8309d03650a4",
+  "VAR14-L43_opt0.mp3": "4910e38e09d9",
+  "VAR14-L43_opt1.mp3": "976bb335c632",
+  "VAR14-L43_opt2.mp3": "4290ff6f0907",
+  "VAR14-L44_stem.mp3": "942462abf66d",
+  "VAR14-L44_opt0.mp3": "e0dd80a1ad1d",
+  "VAR14-L44_opt1.mp3": "5f0326572954",
+  "VAR14-L44_opt2.mp3": "1756cbc0b0b0",
+  "VAR14-L45_stem.mp3": "8f61ea1b8c32",
+  "VAR14-L45_opt0.mp3": "a6caac6c498e",
+  "VAR14-L45_opt1.mp3": "a1deb88747bf",
+  "VAR14-L45_opt2.mp3": "292323cf6eb9",
+  "VAR14-L46_stem.mp3": "60ed3b7dc063",
+  "VAR14-L46_opt0.mp3": "93188d809c18",
+  "VAR14-L46_opt1.mp3": "61c9d51edfae",
+  "VAR14-L46_opt2.mp3": "cd7f397924ae",
+  "N3-L55_stem.mp3": "7776087f9862",
+  "N3-L55_opt0.mp3": "7a6c870e635f",
+  "N3-L55_opt1.mp3": "b8ae1b332fb5",
+  "N3-L55_opt2.mp3": "7511ef86c831",
+  "N3-L56_stem.mp3": "69349748cd2c",
+  "N3-L56_opt0.mp3": "bdf9db397248",
+  "N3-L56_opt1.mp3": "f11cecc0ff67",
+  "N3-L56_opt2.mp3": "bc6e249bb1a9",
+  "N3-L57_stem.mp3": "cb6b7365871a",
+  "N3-L57_opt0.mp3": "50588e72db97",
+  "N3-L57_opt1.mp3": "abcd799d85ad",
+  "N3-L57_opt2.mp3": "516869c048d7",
+  "N3-L58_stem.mp3": "74ff9b3e6a05",
+  "N3-L58_opt0.mp3": "ed7a50d58fbf",
+  "N3-L58_opt1.mp3": "1b5e667a9f3a",
+  "N3-L58_opt2.mp3": "6290af6639e7",
+  "N3-L59_stem.mp3": "7db321dc97fa",
+  "N3-L59_opt0.mp3": "720efa0e9f49",
+  "N3-L59_opt1.mp3": "e9da4a1a802d",
+  "N3-L59_opt2.mp3": "a964a5de90e2",
+  "N3-L60_stem.mp3": "f35860d0b84c",
+  "N3-L60_opt0.mp3": "92e60771bccc",
+  "N3-L60_opt1.mp3": "0f24701f520c",
+  "N3-L60_opt2.mp3": "e49efedb30a6",
+  "N3-L61_stem.mp3": "93d3a3b00f14",
+  "N3-L61_opt0.mp3": "7b09eebf32ae",
+  "N3-L61_opt1.mp3": "5eafa395f4f5",
+  "N3-L61_opt2.mp3": "aa5cccb0af1d",
+  "N3-L62_stem.mp3": "ac8f89a072e5",
+  "N3-L62_opt0.mp3": "10220ee1b6fd",
+  "N3-L62_opt1.mp3": "0be980adf6e2",
+  "N3-L62_opt2.mp3": "17705b3cb5b5",
+  "N3-L63_stem.mp3": "77ba508a29da",
+  "N3-L63_opt0.mp3": "7bd50f13a943",
+  "N3-L63_opt1.mp3": "fbe6f710bf8c",
+  "N3-L63_opt2.mp3": "66833f70e4d7",
+  "N3-L64_stem.mp3": "2a0da16ca382",
+  "N3-L64_opt0.mp3": "0d7903af6524",
+  "N3-L64_opt1.mp3": "7c76ac2bf429",
+  "N3-L64_opt2.mp3": "1c0dc1a24491",
+  "N3-L65_stem.mp3": "06d44b6250e8",
+  "N3-L65_opt0.mp3": "97184f2564a8",
+  "N3-L65_opt1.mp3": "7d7f9a554da1",
+  "N3-L65_opt2.mp3": "b2109e61f61c",
+  "N3-L66_stem.mp3": "c5b5cb88fcc2",
+  "N3-L66_opt0.mp3": "d9cfd4b46d33",
+  "N3-L66_opt1.mp3": "62543a5461b3",
+  "N3-L66_opt2.mp3": "9969a1d81673",
   "G-20261114-01_q.mp3": "aec3cb11fd34",
   "G-20261114-01_exp.mp3": "f89474e0c1f3",
   "meta:G-20261114-01": {
@@ -14417,6 +14680,2020 @@
     "q_audio": "./audio/VAR13-10_q.mp3?v=38892106",
     "exp_audio": "./audio/VAR13-10_exp.mp3?v=addfdac6",
     "spoken_text": "尽管下着大雨，户外音乐会还是按原计划举行了。 完整语序：いる → にもかかわらず → 野外の（★）→ 音楽会は。 「降っている＋にもかかわらず」转折收前半句，后半句主语「野外の＋音楽会は」自然相连。"
+  },
+  "VAR14-L01_q.mp3": "6cc933f5ad1b",
+  "VAR14-L01_exp.mp3": "fa5e6d736cc5",
+  "meta:VAR14-L01": {
+    "q_audio": "./audio/VAR14-L01_q.mp3?v=6cc933f5",
+    "exp_audio": "./audio/VAR14-L01_exp.mp3?v=fa5e6d73",
+    "spoken_text": "女：「课长，因为要去医院复诊，今天下午能准许我早退吗？」 正确回应：「好的，上午的部分做完就没问题。」 「早退させていただけないでしょうか」是请求准许早退，合理批准回应是附条件放行。 听到「〜させていただけないでしょうか」就是礼貌请求准许自己做某事，应答要回应是否批准。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L01_stem.mp3?v=3ccdbf0b",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "ええ、午前中の分が終われば大丈夫ですよ。": "./audio/VAR14-L01_opt0.mp3?v=6e3fa8bc",
+        "いえ、今日は私が病院へ行く予定です。": "./audio/VAR14-L01_opt1.mp3?v=54124ed8",
+        "はい、午後からもぜひ残業してください。": "./audio/VAR14-L01_opt2.mp3?v=3564aeab"
+      }
+    }
+  },
+  "VAR14-L02_q.mp3": "99cf6c72a367",
+  "VAR14-L02_exp.mp3": "a6014c34254d",
+  "meta:VAR14-L02": {
+    "q_audio": "./audio/VAR14-L02_q.mp3?v=99cf6c72",
+    "exp_audio": "./audio/VAR14-L02_exp.mp3?v=a6014c34",
+    "spoken_text": "女：「车站旁边的公寓不是看起来挺好的吗，最后怎么样了？」 男：「房租比想的贵。算了一圈，决定在现在这间再继续住一年。」 锁定拍板标记「〜ことにした」前的动作「今の部屋にもう一年住み続ける」。 「〜ことにした」表示本人最终拍板做出的决定，前面纠结的备选项全部作废。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L02_stem.mp3?v=ab78376c",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "駅の近くのマンションに引っ越す": "./audio/VAR14-L02_opt0.mp3?v=072aab25",
+        "今の部屋にもう一年住み続ける": "./audio/VAR14-L02_opt1.mp3?v=85852266",
+        "来月すぐに一軒家を買う": "./audio/VAR14-L02_opt2.mp3?v=836186b2"
+      }
+    }
+  },
+  "VAR14-L03_q.mp3": "668eac49bbf6",
+  "VAR14-L03_exp.mp3": "dff0a63656c2",
+  "meta:VAR14-L03": {
+    "q_audio": "./audio/VAR14-L03_q.mp3?v=668eac49",
+    "exp_audio": "./audio/VAR14-L03_exp.mp3?v=dff0a636",
+    "spoken_text": "男：「咦，刚才按门铃你没听见吗？」 女：「不好意思！我在厨房开着抽油烟机做咖喱呢，完全没听见。」 还原「作ってて＝作っていて」，马上听懂她当时正在厨房做咖喱。 口语缩音「作ってて」就是「作っていて（当时正在做）」，解释没听见门铃的原因。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L03_stem.mp3?v=6ecaa20f",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "ずっとパソコンで映画を見ていた": "./audio/VAR14-L03_opt0.mp3?v=75618433",
+        "キッチンで料理を作っていた": "./audio/VAR14-L03_opt1.mp3?v=90a84928",
+        "近所の公園を散歩していた": "./audio/VAR14-L03_opt2.mp3?v=73d12f42"
+      }
+    }
+  },
+  "VAR14-L04_q.mp3": "eaa9de372847",
+  "VAR14-L04_exp.mp3": "5421661538af",
+  "meta:VAR14-L04": {
+    "q_audio": "./audio/VAR14-L04_q.mp3?v=eaa9de37",
+    "exp_audio": "./audio/VAR14-L04_exp.mp3?v=54216615",
+    "spoken_text": "女：「明天出差挺早的吧，行李收好了吗？」 男：「还没呢。明早肯定忙不过来，我打算趁今晚一口气全收拾完。」 听懂「済ませちゃおう＝干脆一口气办完」，锁定时间点「今夜のうちに」。 「済ませちゃおう」是「済ませてしまおう」的口语缩音，表示干脆趁早一口气做完。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L04_stem.mp3?v=515f46fc",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "今日の夜のうちに準備を終わらせる": "./audio/VAR14-L04_opt0.mp3?v=6aa406df",
+        "明日の朝にゆっくり荷物を詰める": "./audio/VAR14-L04_opt1.mp3?v=4c382f8c",
+        "出張の荷物は持って行かない": "./audio/VAR14-L04_opt2.mp3?v=6db79ce4"
+      }
+    }
+  },
+  "VAR14-L05_q.mp3": "b659f2b100d5",
+  "VAR14-L05_exp.mp3": "2aaa4f24ddda",
+  "meta:VAR14-L05": {
+    "q_audio": "./audio/VAR14-L05_q.mp3?v=b659f2b1",
+    "exp_audio": "./audio/VAR14-L05_exp.mp3?v=2aaa4f24",
+    "spoken_text": "男：「咦，今天雨下这么大你怎么没带伞？」 女：「可不是嘛，一不留神落在刚才坐的电车里了，在车站淋着雨跑过来的。」 听懂「忘れちゃって＝不小心忘掉了」，抓住地点「電車の中に」。 「忘れちゃって」即「忘れてしまって」，带有懊恼遗憾地说明没带伞的原因。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L05_stem.mp3?v=9c9ac5d5",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "電車の中で傘を置き忘れた": "./audio/VAR14-L05_opt0.mp3?v=220ba292",
+        "店の前で傘が壊れてしまった": "./audio/VAR14-L05_opt1.mp3?v=98004bb9",
+        "友達に傘を貸したまま返してもらっていない": "./audio/VAR14-L05_opt2.mp3?v=4a23576f"
+      }
+    }
+  },
+  "VAR14-L06_q.mp3": "e4cf0a23f545",
+  "VAR14-L06_exp.mp3": "5d2f89e56535",
+  "meta:VAR14-L06": {
+    "q_audio": "./audio/VAR14-L06_q.mp3?v=e4cf0a23",
+    "exp_audio": "./audio/VAR14-L06_exp.mp3?v=5d2f89e5",
+    "spoken_text": "女：「不好意思，今天设计讲座的会场在几楼来着？」 男：「抱歉，我也是头一次来这栋楼，完全不知道。去一楼前台问更快。」 识别口语否定「わかんない＝わからない」，自然转向建议行动「受付で聞く」。 「わかんない」是「わからない」的ら行拨音便否定，听到就知道对方根本不知道。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L06_stem.mp3?v=26483125",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "受付の人に部屋の場所を聞く": "./audio/VAR14-L06_opt0.mp3?v=2c6b99d4",
+        "男の人に会場まで案内してもらう": "./audio/VAR14-L06_opt1.mp3?v=0d77f9bb",
+        "自分で三階の会議室へすぐ行く": "./audio/VAR14-L06_opt2.mp3?v=a41be2ed"
+      }
+    }
+  },
+  "VAR14-L07_q.mp3": "eb9bfd9ec907",
+  "VAR14-L07_exp.mp3": "d3911776b34a",
+  "meta:VAR14-L07": {
+    "q_audio": "./audio/VAR14-L07_q.mp3?v=eb9bfd9e",
+    "exp_audio": "./audio/VAR14-L07_exp.mp3?v=d3911776",
+    "spoken_text": "男：「咦，美咲呢？还在房间写作业吗？」 女：「不是，作业早写完了，刚才起一直在院子里跟小狗波奇玩呢。」 还原浊音缩约「遊んでる＝遊んでいる」，抓住地点「庭」与正在进行的动作。 浊音口语「遊んでる」就是「遊んでいる（正在玩）」，注意不要和过去式混淆。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L07_stem.mp3?v=9509d86b",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "庭で犬と遊んでいる": "./audio/VAR14-L07_opt0.mp3?v=ed3edd85",
+        "部屋で友達と電話している": "./audio/VAR14-L07_opt1.mp3?v=5dc99d9b",
+        "スーパーへ買い物に出かけている": "./audio/VAR14-L07_opt2.mp3?v=48b9149a"
+      }
+    }
+  },
+  "VAR14-L08_q.mp3": "676c3c6a8c7b",
+  "VAR14-L08_exp.mp3": "0360a660a252",
+  "meta:VAR14-L08": {
+    "q_audio": "./audio/VAR14-L08_q.mp3?v=676c3c6a",
+    "exp_audio": "./audio/VAR14-L08_exp.mp3?v=0360a660",
+    "spoken_text": "女：「周日的镰仓，午饭时间好像哪家都很挤哦。」 男：「那我在上去程电车前，先在网上把荞麦面馆订好吧。」 听懂「〜しとく＝〜しておく（提前办好）」，时间在「行きの電車に乗る前」。 口语「予約しとく」即「予約しておく（提前预约好）」，核心含义是提前做准备。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L08_stem.mp3?v=fe5f1301",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "出発する前にレストランを予約しておく": "./audio/VAR14-L08_opt0.mp3?v=c50a0df6",
+        "現地に着いてからお店を探す": "./audio/VAR14-L08_opt1.mp3?v=d9238453",
+        "昼ご飯は食べずに美術館へ行く": "./audio/VAR14-L08_opt2.mp3?v=7d6dd58b"
+      }
+    }
+  },
+  "VAR14-L09_q.mp3": "372db2a9d515",
+  "VAR14-L09_exp.mp3": "1a32310ca67f",
+  "meta:VAR14-L09": {
+    "q_audio": "./audio/VAR14-L09_q.mp3?v=372db2a9",
+    "exp_audio": "./audio/VAR14-L09_exp.mp3?v=1a32310c",
+    "spoken_text": "男：「啊，这信封邮票不够。我去对面邮局买个邮票就回来。」 女：「好的，我在这儿等你，路上小心。」 「Vてくる」在日常离席时表示「去办完事马上回到原地」。 「買ってくる」包含去买并且马上回到原地的往返含义，女生也配合说「在这里等你」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L09_stem.mp3?v=0172ca10",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "郵便局へ切手を買いに行って戻ってくる": "./audio/VAR14-L09_opt0.mp3?v=a6276ca9",
+        "郵便局からそのまま家へ帰る": "./audio/VAR14-L09_opt1.mp3?v=8c090ddb",
+        "女の人に切手を買ってきてもらう": "./audio/VAR14-L09_opt2.mp3?v=5a914add"
+      }
+    }
+  },
+  "VAR14-L10_q.mp3": "acf6e4955b14",
+  "VAR14-L10_exp.mp3": "726539dc5aa5",
+  "meta:VAR14-L10": {
+    "q_audio": "./audio/VAR14-L10_q.mp3?v=acf6e495",
+    "exp_audio": "./audio/VAR14-L10_exp.mp3?v=726539dc",
+    "spoken_text": "女：「刚才在京都站站台，我偶遇了大学研讨班的前辈！」 男：「真的吗？毕业都十年了，竟然能在旅途中偶遇，太神奇了！」 抓住感叹语气「会えるなんてすごいね」，判断情绪为惊讶赞叹。 句中「〜なんて」搭配「すごい／信じられない」表达强烈意外与惊叹。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L10_stem.mp3?v=9ad9798a",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "十年ぶりの再会にとても驚いている": "./audio/VAR14-L10_opt0.mp3?v=20b4538c",
+        "同じ電車に乗れて退屈している": "./audio/VAR14-L10_opt1.mp3?v=a192b886",
+        "相手が誰なのか最後まで思い出せなかった": "./audio/VAR14-L10_opt2.mp3?v=dba6ef3e"
+      }
+    }
+  },
+  "VAR14-L11_q.mp3": "7aad3a19ba00",
+  "VAR14-L11_exp.mp3": "e2c6679f981c",
+  "meta:VAR14-L11": {
+    "q_audio": "./audio/VAR14-L11_q.mp3?v=7aad3a19",
+    "exp_audio": "./audio/VAR14-L11_exp.mp3?v=e2c6679f",
+    "spoken_text": "女：「西装干洗好会通知您，您预计什么时候来取？」 男：「我明早想穿，来得及的话今天傍晚就来取。」 听懂时间词后接「〜にでも」即委婉提出最早可行的时间点。 「今日の夕方にでも。」省略了后面的「取りに来ます」，表示「如果方便最早今天傍晚就能来取」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L11_stem.mp3?v=4ee6aa27",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "早ければ今日の夕方にも取りに来たい": "./audio/VAR14-L11_opt0.mp3?v=d9a1d0cb",
+        "来週まで受け取りを延ばしたい": "./audio/VAR14-L11_opt1.mp3?v=cac91eba",
+        "クリーニングはキャンセルしたい": "./audio/VAR14-L11_opt2.mp3?v=0e3c8ac5"
+      }
+    }
+  },
+  "VAR14-L12_q.mp3": "e10ed13a9fe0",
+  "VAR14-L12_exp.mp3": "0b2fa56371e5",
+  "meta:VAR14-L12": {
+    "q_audio": "./audio/VAR14-L12_q.mp3?v=e10ed13a",
+    "exp_audio": "./audio/VAR14-L12_exp.mp3?v=0b2fa563",
+    "spoken_text": "女：「听说车站前那家老字号咖啡馆因为老板年纪大了，这个月底就要关门了。」 正确回应：「真的吗？一直想去一次呢，真可惜。」 听到「今月末で閉めちゃうんだって」，下个月去已来不及，表达惋惜最自然。 听到传闻「〜んだって」传达关店等遗憾消息，自然回应是先表惊讶再表惋惜。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L12_stem.mp3?v=5672cc72",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "えっ、本当？一度行ってみたかったのに残念だな。": "./audio/VAR14-L12_opt0.mp3?v=553450fe",
+        "そうか、じゃあ来月ゆっくり食べに行こうよ。": "./audio/VAR14-L12_opt1.mp3?v=7ab5445c",
+        "うん、昨日ちょうど私が閉店させたんだよ。": "./audio/VAR14-L12_opt2.mp3?v=02aeecdf"
+      }
+    }
+  },
+  "VAR14-L13_q.mp3": "0842b3711b7c",
+  "VAR14-L13_exp.mp3": "838b234e47fa",
+  "meta:VAR14-L13": {
+    "q_audio": "./audio/VAR14-L13_q.mp3?v=0842b371",
+    "exp_audio": "./audio/VAR14-L13_exp.mp3?v=838b234e",
+    "spoken_text": "女：「牙医的定期检查是周二上午对吧？」 男：「啊，刚才来电话改预约了。不是周二，改成周三上午了。」 「Aじゃなくて、Bになった」结构中，答案永远在「じゃなくて」后面。 听到「火曜日じゃなくて」立刻划掉周二，盯死后面新确定的「水曜日の午前中」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L13_stem.mp3?v=2dd0e143",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "火曜日の午前中": "./audio/VAR14-L13_opt0.mp3?v=2507de75",
+        "水曜日の午前中": "./audio/VAR14-L13_opt1.mp3?v=e65ec2b8",
+        "水曜日の午後": "./audio/VAR14-L13_opt2.mp3?v=37fe3f37"
+      }
+    }
+  },
+  "VAR14-L14_q.mp3": "44ca4200bbc1",
+  "VAR14-L14_exp.mp3": "3f6fed8024c5",
+  "meta:VAR14-L14": {
+    "q_audio": "./audio/VAR14-L14_q.mp3?v=44ca4200",
+    "exp_audio": "./audio/VAR14-L14_exp.mp3?v=3f6fed80",
+    "spoken_text": "场景：向写过推荐信的老师报喜并致谢，怎么说？ 正确：「托您的福，我考上了心仪的大学。」 向尊长报喜道谢首选「おかげさまで」，绝不能居高临下或否认对方帮助。 向曾经帮助过自己的师长报喜致谢，黄金开场白就是「おかげさまで（托您的福）」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L14_stem.mp3?v=ff093ca2",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "おかげさまで、希望の大学に合格できました。": "./audio/VAR14-L14_opt0.mp3?v=e4dd5303",
+        "すみませんが、次はもっと頑張ってください。": "./audio/VAR14-L14_opt1.mp3?v=1bb6c2b5",
+        "いえいえ、先生の指導は関係ありませんでした。": "./audio/VAR14-L14_opt2.mp3?v=15df9cc5"
+      }
+    }
+  },
+  "VAR14-L15_q.mp3": "95a575999d1a",
+  "VAR14-L15_exp.mp3": "8064924d1bd5",
+  "meta:VAR14-L15": {
+    "q_audio": "./audio/VAR14-L15_q.mp3?v=95a57599",
+    "exp_audio": "./audio/VAR14-L15_exp.mp3?v=8064924d",
+    "spoken_text": "场景：与客户开会迟到了十分钟，见到对方怎么说？ 正确：「让您久等了，实在非常抱歉。」 商务迟到核心套话是「お待たせして申し訳ございません」。 和客户或长辈约会迟到，第一时间说「大変お待たせしてしまい、申し訳ございません（让您久等万分抱歉）」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L15_stem.mp3?v=a8148f58",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "大変お待たせしてしまい、申し訳ございません。": "./audio/VAR14-L15_opt0.mp3?v=5853fcb0",
+        "約束の時間より早く着いてしまい、すみません。": "./audio/VAR14-L15_opt1.mp3?v=e0b5009f",
+        "待っていてくれて当たり前だと思います。": "./audio/VAR14-L15_opt2.mp3?v=5efa5dad"
+      }
+    }
+  },
+  "VAR14-L16_q.mp3": "b1fd016ffc16",
+  "VAR14-L16_exp.mp3": "dded79fc8b6b",
+  "meta:VAR14-L16": {
+    "q_audio": "./audio/VAR14-L16_q.mp3?v=b1fd016f",
+    "exp_audio": "./audio/VAR14-L16_exp.mp3?v=dded79fc",
+    "spoken_text": "场景：想请部长确认自己做好的报价单，怎么说？ 正确：「部长，您有空时能劳烦过目一下这份报价单吗？」 「見る」对上司的尊敬请求是「ご覧いただけますか」，避开「あげる」和命令口吻。 请上司审阅文件要用「ご覧いただけますか（能劳烦您过目吗）」，绝不能对上司用「〜てあげる」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L16_stem.mp3?v=4d8af354",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "部長、お時間のある時にこちらの見積書をご覧いただけますか。": "./audio/VAR14-L16_opt0.mp3?v=ba4c0cc5",
+        "部長、この見積書を今すぐ見せてあげましょうか。": "./audio/VAR14-L16_opt1.mp3?v=fe3b87bf",
+        "部長、この見積書は部長が急いで作ってください。": "./audio/VAR14-L16_opt2.mp3?v=9b9f0777"
+      }
+    }
+  },
+  "VAR14-L17_q.mp3": "15b064f3d99e",
+  "VAR14-L17_exp.mp3": "3ba2d87a85ba",
+  "meta:VAR14-L17": {
+    "q_audio": "./audio/VAR14-L17_q.mp3?v=15b064f3",
+    "exp_audio": "./audio/VAR14-L17_exp.mp3?v=3ba2d87a",
+    "spoken_text": "场景：在服装店里想试穿看中的夹克，怎么问店员？ 正确：「不好意思，这件夹克我可以试穿一下吗？」 征求店员许可固定用「Vてもよろしいでしょうか（我可以…吗）」。 在店里征求许可一律用「〜てもよろしいでしょうか／〜てもいいですか」，绝不用「〜てあげる」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L17_stem.mp3?v=0fe6bac6",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "すみません、こちらのジャケット、試着してみてもよろしいでしょうか。": "./audio/VAR14-L17_opt0.mp3?v=aa28cc9e",
+        "すみません、このジャケットを着てあげてもいいですか。": "./audio/VAR14-L17_opt1.mp3?v=cb39ec7c",
+        "すみません、今すぐジャケットを脱いでください。": "./audio/VAR14-L17_opt2.mp3?v=edce6bd5"
+      }
+    }
+  },
+  "VAR14-L18_q.mp3": "08c243c1725c",
+  "VAR14-L18_exp.mp3": "ceb75fb92dcd",
+  "meta:VAR14-L18": {
+    "q_audio": "./audio/VAR14-L18_q.mp3?v=08c243c1",
+    "exp_audio": "./audio/VAR14-L18_exp.mp3?v=ceb75fb9",
+    "spoken_text": "男：「哇，这道拿手菜好吃得像餐厅里的菜一样！」 正确回应：「哪里哪里，不敢当，还在练习呢。」 听到夸奖立刻找谦虚回应「いえいえ、とんでもないです」。 别人夸赞手艺或能力时，日语固定先谦虚摆手「いえいえ、とんでもないです／まだまだです」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L18_stem.mp3?v=d8b43cb7",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "いえいえ、とんでもないです。まだまだ勉強中ですよ。": "./audio/VAR14-L18_opt0.mp3?v=d0859622",
+        "ええ、私の料理はプロよりずっと美味しいですから。": "./audio/VAR14-L18_opt1.mp3?v=0598d84d",
+        "すみません、二度と同じ失敗はしません。": "./audio/VAR14-L18_opt2.mp3?v=c086d9b9"
+      }
+    }
+  },
+  "VAR14-L19_q.mp3": "f8724aa932f1",
+  "VAR14-L19_exp.mp3": "50d02ab503ce",
+  "meta:VAR14-L19": {
+    "q_audio": "./audio/VAR14-L19_q.mp3?v=f8724aa9",
+    "exp_audio": "./audio/VAR14-L19_exp.mp3?v=50d02ab5",
+    "spoken_text": "女：「喂，改天关于搬家的事，能听我聊一聊出出主意吗？」 正确回应：「好啊，如果不嫌弃我的话随时听你说。」 抓住惯用语「相談に乗る（出主意）」，对应热心应允「僕でよければいつでも聞くよ」。 朋友请求「相談に乗ってもらえる？（能听我商量吗）」，痛快又谦虚的答应是「僕でよければいつでも聞くよ」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L19_stem.mp3?v=2bbc2f41",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "うん、僕でよければいつでも聞くよ。": "./audio/VAR14-L19_opt0.mp3?v=a91a02ac",
+        "ううん、相談する人はいないほうがいいよ。": "./audio/VAR14-L19_opt1.mp3?v=6de18570",
+        "あ、その話はもう去年終わったんだよ。": "./audio/VAR14-L19_opt2.mp3?v=bcce1c86"
+      }
+    }
+  },
+  "VAR14-L20_q.mp3": "f4a318d20119",
+  "VAR14-L20_exp.mp3": "93b0d77cdb9e",
+  "meta:VAR14-L20": {
+    "q_audio": "./audio/VAR14-L20_q.mp3?v=f4a318d2",
+    "exp_audio": "./audio/VAR14-L20_exp.mp3?v=93b0d77c",
+    "spoken_text": "男：「早晚明显凉快下来了呢。」 正确回应：「是啊，红叶看样子也快开始了呢。」 顺应「涼しくなってきましたね」的入秋感叹，回应红叶将至最契合。 对方感叹季节或天气变化「〜てきましたね」，顺着共鸣并自然联想当季景象「〜そうですね」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L20_stem.mp3?v=ce906aeb",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "ええ、そろそろ紅葉が始まりそうですね。": "./audio/VAR14-L20_opt0.mp3?v=d79ac164",
+        "いいえ、もうすぐ真夏になりますからね。": "./audio/VAR14-L20_opt1.mp3?v=a6b7f104",
+        "ええ、エアコンを壊さなければよかったですね。": "./audio/VAR14-L20_opt2.mp3?v=7f8b11ec"
+      }
+    }
+  },
+  "VAR14-L21_q.mp3": "1ae4279ec514",
+  "VAR14-L21_exp.mp3": "0e4b61aaf921",
+  "meta:VAR14-L21": {
+    "q_audio": "./audio/VAR14-L21_q.mp3?v=1ae4279e",
+    "exp_audio": "./audio/VAR14-L21_exp.mp3?v=0e4b61aa",
+    "spoken_text": "女：「不好意思，能给我拿两个分餐小盘吗？」 正确回应：「好的明白了，马上给您拿来。」 听懂「取り皿（分餐小盘）＋お願いできますか」，匹配店员标准承接「かしこまりました」。 在餐厅听到客人点单或要餐具「〜お願いできますか」，店员标准应承是「はい、かしこまりました。すぐお持ちいたします」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L21_stem.mp3?v=049a4306",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "はい、かしこまりました。すぐお持ちいたします。": "./audio/VAR14-L21_opt0.mp3?v=9d2c2558",
+        "はい、こちらこそまたぜひお越しください。": "./audio/VAR14-L21_opt1.mp3?v=90e5eaa7",
+        "いいえ、お会計はまだ済んでおりませんよ。": "./audio/VAR14-L21_opt2.mp3?v=0059e6fc"
+      }
+    }
+  },
+  "VAR14-L22_q.mp3": "f5c0da875deb",
+  "VAR14-L22_exp.mp3": "3a45a3eaa4f3",
+  "meta:VAR14-L22": {
+    "q_audio": "./audio/VAR14-L22_q.mp3?v=f5c0da87",
+    "exp_audio": "./audio/VAR14-L22_exp.mp3?v=3a45a3ea",
+    "spoken_text": "男：「这周五营业部办欢送会，佐藤你也来吗？」 女：「啊，周五家里有点事……难得你叫我真不好意思。」 识别「ちょっと＋理由＋て…（省略）＋ごめんね」就是明确不去。 「ちょっと〜があって…」加句尾省略，就是日语里最典型的委婉拒绝。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L22_stem.mp3?v=80bcac8f",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "今週の金曜日は都合が悪くて参加できない": "./audio/VAR14-L22_opt0.mp3?v=2632363f",
+        "今週の金曜日の送別会に必ず参加する": "./audio/VAR14-L22_opt1.mp3?v=81a2d180",
+        "金曜日の夜なら遅れて参加できる": "./audio/VAR14-L22_opt2.mp3?v=96d1ee04"
+      }
+    }
+  },
+  "VAR14-L23_q.mp3": "28daf42dfc6a",
+  "VAR14-L23_exp.mp3": "88d3160bcf51",
+  "meta:VAR14-L23": {
+    "q_audio": "./audio/VAR14-L23_q.mp3?v=28daf42d",
+    "exp_audio": "./audio/VAR14-L23_exp.mp3?v=88d3160b",
+    "spoken_text": "男：「不好意思，这张收据能不能麻烦帮我分成两张开呢？」 女：「好的明白了，请问每张各开多少钱？」 别被「いただけない」里的「ない」误导成拒绝，它是最高级别礼貌请求。 「〜ていただけないでしょうか」虽然带否定词「ない」，实质是极礼貌的「能不能请您帮我做…」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L23_stem.mp3?v=34f80a5f",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "領収書を分けて発行してほしいと頼んでいる": "./audio/VAR14-L23_opt0.mp3?v=08222105",
+        "領収書はいらないと断っている": "./audio/VAR14-L23_opt1.mp3?v=63c7f212",
+        "領収書の金額が間違っていると怒っている": "./audio/VAR14-L23_opt2.mp3?v=a14701b4"
+      }
+    }
+  },
+  "VAR14-L24_q.mp3": "e6febde17475",
+  "VAR14-L24_exp.mp3": "967070867b20",
+  "meta:VAR14-L24": {
+    "q_audio": "./audio/VAR14-L24_q.mp3?v=e6febde1",
+    "exp_audio": "./audio/VAR14-L24_exp.mp3?v=96707086",
+    "spoken_text": "女：「喂，我想订今晚七点两个人的位子，有空吗？」 男：「很抱歉，今晚吧台和餐桌都客满了，明晚的话可以安排。」 女：「这样啊，那我跟同伴商量一下再改天打过来。」 抓住「満席でして…」后的收尾句「別の日にかけ直します」。 「〜たいんですが」常引出诉求后的转折，重点听后半段店员的满座答复和女生最终决定。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L24_stem.mp3?v=cc6b8df2",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "別の日の予約を検討する": "./audio/VAR14-L24_opt0.mp3?v=e9a4fe9d",
+        "今夜七時から席を予約できた": "./audio/VAR14-L24_opt1.mp3?v=17fb9dd2",
+        "カウンター席で今夜すぐ食べる": "./audio/VAR14-L24_opt2.mp3?v=97279996"
+      }
+    }
+  },
+  "VAR14-L25_q.mp3": "996226cdee0c",
+  "VAR14-L25_exp.mp3": "a96c7e8f9feb",
+  "meta:VAR14-L25": {
+    "q_audio": "./audio/VAR14-L25_q.mp3?v=996226cd",
+    "exp_audio": "./audio/VAR14-L25_exp.mp3?v=a96c7e8f",
+    "spoken_text": "男：「敬告各位读者，图书馆阅览室内请勿使用手机通话。需要打电话请移步电梯前大厅。」 把「ご遠慮ください」瞬间翻译成「严禁」，锁定禁止区域是阅览室内。 公共广播「〜はご遠慮ください」等于明确禁止，不要字面误解成「不用客气」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L25_stem.mp3?v=605afa7a",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "図書館の閲覧室内では通話をしてはいけない": "./audio/VAR14-L25_opt0.mp3?v=70626fea",
+        "閲覧室で小声なら電話をしてもいい": "./audio/VAR14-L25_opt1.mp3?v=026b654c",
+        "エレベーターの前では携帯電話の電源を切る": "./audio/VAR14-L25_opt2.mp3?v=69147b70"
+      }
+    }
+  },
+  "VAR14-L26_q.mp3": "a6e5732ed581",
+  "VAR14-L26_exp.mp3": "29438a821448",
+  "meta:VAR14-L26": {
+    "q_audio": "./audio/VAR14-L26_q.mp3?v=a6e5732e",
+    "exp_audio": "./audio/VAR14-L26_exp.mp3?v=29438a82",
+    "spoken_text": "女：「田中先生，挂号已经办好了，请您拿着诊疗卡到二楼候诊室去。」 男：「好的，明白了，谢谢。」 听准尊敬口语「いらしてください＝请前往」，锁定目的地「二階の待合室」。 「いらしてください」是「来てください／行ってください」的口语尊敬语，表示请您前往某处。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L26_stem.mp3?v=a94783c6",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "二階の待合室へ移動する": "./audio/VAR14-L26_opt0.mp3?v=ace1e18b",
+        "一度外へ出て薬局へ行く": "./audio/VAR14-L26_opt1.mp3?v=0218b60c",
+        "このまま一階で名前を呼ばれるのを待つ": "./audio/VAR14-L26_opt2.mp3?v=857155a1"
+      }
+    }
+  },
+  "VAR14-L27_q.mp3": "6bf1389174e0",
+  "VAR14-L27_exp.mp3": "66e59ff3e62a",
+  "meta:VAR14-L27": {
+    "q_audio": "./audio/VAR14-L27_q.mp3?v=6bf13891",
+    "exp_audio": "./audio/VAR14-L27_exp.mp3?v=66e59ff3",
+    "spoken_text": "女：「这双皮鞋修鞋跟大概要三天，能交给您是在下周一中午以后。」 男：「明白了，那我周一下午再来取。」 听懂谦让表达「お渡しできる（能交货给您）」，锁定时间「来週の月曜日のお昼以降」。 「お渡しできる」是店员说「能够交付给您」，听清后面紧跟的可取件时间。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L27_stem.mp3?v=6eb1dd69",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "来週の月曜日の昼以降に靴を受け取る": "./audio/VAR14-L27_opt0.mp3?v=0e72d87d",
+        "今日の夕方すぐに靴を持ち帰る": "./audio/VAR14-L27_opt1.mp3?v=75e63ce9",
+        "修理をやめて新しい靴を買う": "./audio/VAR14-L27_opt2.mp3?v=3c32f143"
+      }
+    }
+  },
+  "VAR14-L28_q.mp3": "7d388c909eb6",
+  "VAR14-L28_exp.mp3": "c2fb53e88e44",
+  "meta:VAR14-L28": {
+    "q_audio": "./audio/VAR14-L28_q.mp3?v=7d388c90",
+    "exp_audio": "./audio/VAR14-L28_exp.mp3?v=c2fb53e8",
+    "spoken_text": "女：「那么接下来，请大家看前面大屏幕上显示的地图。我为大家介绍前往新美术馆的路线。」 听懂「ご覧ください＝请看」，锁定观看对象是前面屏幕上的地图。 「ご覧ください」是「見てください」的尊敬语，引导听众看屏幕或资料。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L28_stem.mp3?v=af43d5d1",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "画面に表示された地図を見ながら話を聞く": "./audio/VAR14-L28_opt0.mp3?v=72f04380",
+        "手元の地図に自分で道を描き込む": "./audio/VAR14-L28_opt1.mp3?v=f82f63e8",
+        "パソコンの電源を切って席を立つ": "./audio/VAR14-L28_opt2.mp3?v=63e369ba"
+      }
+    }
+  },
+  "VAR14-L29_q.mp3": "41da967a77e6",
+  "VAR14-L29_exp.mp3": "ff688d8af259",
+  "meta:VAR14-L29": {
+    "q_audio": "./audio/VAR14-L29_q.mp3?v=41da967a",
+    "exp_audio": "./audio/VAR14-L29_exp.mp3?v=ff688d8a",
+    "spoken_text": "女：「这次展览会的招待会上，我有幸能拜见到从学生时代就敬仰的建筑大师了。」 男：「太棒了吧！那肯定会紧张呢。」 还原谦让可能形「お目にかかれる＝能有幸见到」，对应期待直接见面。 「お目にかかる」是「会う」的谦让语，「お目にかかれる」意为「有幸能够拜见到」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L29_stem.mp3?v=69102eed",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "ずっと憧れていた建築家に直接会う予定がある": "./audio/VAR14-L29_opt0.mp3?v=632086d5",
+        "有名な建築家に電話で断られた": "./audio/VAR14-L29_opt1.mp3?v=2612cb00",
+        "自分の設計した建物を自慢している": "./audio/VAR14-L29_opt2.mp3?v=c726c6a3"
+      }
+    }
+  },
+  "VAR14-L30_q.mp3": "87bf147a8f61",
+  "VAR14-L30_exp.mp3": "fa229eccff8e",
+  "meta:VAR14-L30": {
+    "q_audio": "./audio/VAR14-L30_q.mp3?v=87bf147a",
+    "exp_audio": "./audio/VAR14-L30_exp.mp3?v=fa229ecc",
+    "spoken_text": "男：「从这里骑自行车去新图书馆大概要多久？」 女：「也没坡道，骑车的话只要十分钟就足够到了。」 牢记「〜分もあれば＝最多只要…分钟就够了」，避免反听成「需要以上」。 「数量＋もあれば」表示「只要有这个时间就绰绰有余」，绝不是「超过这个时间」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L30_stem.mp3?v=69d1bf47",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "自転車なら十分くらいで十分着く": "./audio/VAR14-L30_opt0.mp3?v=fd1e5b73",
+        "自転車でも三十分以上はかかる": "./audio/VAR14-L30_opt1.mp3?v=abdec86d",
+        "駅まではバスしか行く方法がない": "./audio/VAR14-L30_opt2.mp3?v=19f3bd30"
+      }
+    }
+  },
+  "VAR14-L31_q.mp3": "cf4c2040e1b5",
+  "VAR14-L31_exp.mp3": "7084297e79ed",
+  "meta:VAR14-L31": {
+    "q_audio": "./audio/VAR14-L31_q.mp3?v=cf4c2040",
+    "exp_audio": "./audio/VAR14-L31_exp.mp3?v=7084297e",
+    "spoken_text": "女：「明天的徒步是九点在公交站集合对吧？」 男：「嗯，不过售票处可能会挤，我们提前二十分钟集合吧。」 女：「收到，那我按那个时间去。」 「早めに」是往前减时间，九点减二十分钟等于八点四十分。 听到「二十分ほど早めに」就要用原时间九点做减法，9:00 减 20 分钟等于 8:40。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L31_stem.mp3?v=a74cfacc",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "八時四十分": "./audio/VAR14-L31_opt0.mp3?v=154ccf81",
+        "九時ちょうど": "./audio/VAR14-L31_opt1.mp3?v=e7a727e1",
+        "九時二十分": "./audio/VAR14-L31_opt2.mp3?v=07589aff"
+      }
+    }
+  },
+  "VAR14-L32_q.mp3": "1fa8311ab4c6",
+  "VAR14-L32_exp.mp3": "f11728c0e6e6",
+  "meta:VAR14-L32": {
+    "q_audio": "./audio/VAR14-L32_q.mp3?v=1fa8311a",
+    "exp_audio": "./audio/VAR14-L32_exp.mp3?v=f11728c0",
+    "spoken_text": "男：「体检结果在做检查的周四下午就能听到了吗？」 女：「不行，验血分析需要一晚，次日周五上午起可以为您说明。」 区分「前日（前一天）」与「翌日（第二天）」，锁定「金曜日の午前中」。 听准「翌日（よくじつ＝次日）」：周四做检查需要分析一晚，次日即周五上午。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L32_stem.mp3?v=ebfd74cf",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "水曜日の午後": "./audio/VAR14-L32_opt0.mp3?v=01fc40df",
+        "木曜日の午後": "./audio/VAR14-L32_opt1.mp3?v=dcb0cc8e",
+        "金曜日の午前": "./audio/VAR14-L32_opt2.mp3?v=8d5ba34a"
+      }
+    }
+  },
+  "VAR14-L33_q.mp3": "ff168c8ae789",
+  "VAR14-L33_exp.mp3": "82123d7ea1ae",
+  "meta:VAR14-L33": {
+    "q_audio": "./audio/VAR14-L33_q.mp3?v=ff168c8a",
+    "exp_audio": "./audio/VAR14-L33_exp.mp3?v=82123d7e",
+    "spoken_text": "女：「喂，上个月跟你借的那本历史小说，书名来着叫什么？我想自己再买一本。」 男：「啊，是《龙马行》呀，特好看吧？」 听到句尾「〜っけ」就立刻反应出说话人在回想确认旧记忆。 句尾「〜だったっけ」专门用于努力回想以前知道、但一时想不起来的细节并向对方确认。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L33_stem.mp3?v=a819d149",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "以前借りた本のタイトルを思い出そうとしている": "./audio/VAR14-L33_opt0.mp3?v=cdde01de",
+        "新しい本を友達に勧めている": "./audio/VAR14-L33_opt1.mp3?v=5aef0bfc",
+        "本をなくしたことを謝っている": "./audio/VAR14-L33_opt2.mp3?v=1a2ca582"
+      }
+    }
+  },
+  "VAR14-L34_q.mp3": "71b68b0c8692",
+  "VAR14-L34_exp.mp3": "1138cfa98677",
+  "meta:VAR14-L34": {
+    "q_audio": "./audio/VAR14-L34_q.mp3?v=71b68b0c",
+    "exp_audio": "./audio/VAR14-L34_exp.mp3?v=1138cfa9",
+    "spoken_text": "男：「难得您来一趟，我现在去泡咖啡拿点心。」 女：「不不，千万别客气张罗。我只是来送份文件，马上就告辞。」 记死定型寒暄「おかまいなく＝请别费心招待我」。 「どうぞおかまいなく」意思是「请千万别为我忙活招待」，后面常接「すぐ失礼します（马上告辞）」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L34_stem.mp3?v=26ab9523",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "お菓子や飲み物を用意しなくていいと遠慮している": "./audio/VAR14-L34_opt0.mp3?v=e2a141b5",
+        "コーヒーではなく緑茶を出してほしいと頼んでいる": "./audio/VAR14-L34_opt1.mp3?v=1ef0599b",
+        "今すぐお菓子を食べたいと言っている": "./audio/VAR14-L34_opt2.mp3?v=906b4ecc"
+      }
+    }
+  },
+  "VAR14-L35_q.mp3": "380353fd573b",
+  "VAR14-L35_exp.mp3": "6aa7f59a9d28",
+  "meta:VAR14-L35": {
+    "q_audio": "./audio/VAR14-L35_q.mp3?v=380353fd",
+    "exp_audio": "./audio/VAR14-L35_exp.mp3?v=6aa7f59a",
+    "spoken_text": "男：「昨天的浮世绘展怎么样？不太好看吗？」 女：「不是那样，作品棒极了，只是闭馆时间太早，后半部分没能慢慢看。」 用「そうじゃなくて」推翻「不好看」的猜测，抓住真正遗憾「闭馆太早没看完」。 听到「そうじゃなくて」立刻否掉对方猜测，真正想表达的重点一定在后半句。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L35_stem.mp3?v=cd471bcf",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "時間がなくて全部を見切れなかったことが心残りだ": "./audio/VAR14-L35_opt0.mp3?v=f5495a1f",
+        "展示の内容がつまらなくて途中で帰った": "./audio/VAR14-L35_opt1.mp3?v=fddd0483",
+        "入場料が高すぎて中に入らなかった": "./audio/VAR14-L35_opt2.mp3?v=1187f03c"
+      }
+    }
+  },
+  "VAR14-L36_q.mp3": "ec9981b8f7e9",
+  "VAR14-L36_exp.mp3": "18e2c6fa4975",
+  "meta:VAR14-L36": {
+    "q_audio": "./audio/VAR14-L36_q.mp3?v=ec9981b8",
+    "exp_audio": "./audio/VAR14-L36_exp.mp3?v=18e2c6fa",
+    "spoken_text": "男：「喂，这台自动售票机怎么买新干线指定席？」 女：「抱歉，我平时都用手机订，机器操作完全不懂。去问检票口站员最稳妥。」 抓取口语否定「わかんない」加后续建议「駅員さんに聞く」。 听到「わかんない」立刻反应出「わからない（不知道）」，顺着听下一步给出的替代建议。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L36_stem.mp3?v=8d8c0130",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "駅の改札の係員に切符の買い方を尋ねる": "./audio/VAR14-L36_opt0.mp3?v=25e1783c",
+        "友達に切符を買ってもらう": "./audio/VAR14-L36_opt1.mp3?v=efc1f805",
+        "今日は新幹線に乗るのをあきらめる": "./audio/VAR14-L36_opt2.mp3?v=763ae6e8"
+      }
+    }
+  },
+  "VAR14-L37_q.mp3": "58dba1f2dd1a",
+  "VAR14-L37_exp.mp3": "9988cf1090f2",
+  "meta:VAR14-L37": {
+    "q_audio": "./audio/VAR14-L37_q.mp3?v=58dba1f2",
+    "exp_audio": "./audio/VAR14-L37_exp.mp3?v=9988cf10",
+    "spoken_text": "女：「啊糟了！钱包落在车里了。我去停车场拿一下就回来。」 男：「嗯，我先不点菜等你，慢点走。」 抓住「取ってくる（去拿再回来）」的往返方向感。 「取ってくる」与「行ってきて」双双表明去停车场拿完东西马上回到餐桌。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L37_stem.mp3?v=ec996620",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "車に忘れた財布を取りに行って席へ戻る": "./audio/VAR14-L37_opt0.mp3?v=c0aae348",
+        "そのまま駐車場から家に帰る": "./audio/VAR14-L37_opt1.mp3?v=8ab12796",
+        "友達の財布を借りて注文する": "./audio/VAR14-L37_opt2.mp3?v=bbd8da2c"
+      }
+    }
+  },
+  "VAR14-L38_q.mp3": "6c6a85b8c65e",
+  "VAR14-L38_exp.mp3": "23904107772f",
+  "meta:VAR14-L38": {
+    "q_audio": "./audio/VAR14-L38_q.mp3?v=6c6a85b8",
+    "exp_audio": "./audio/VAR14-L38_exp.mp3?v=23904107",
+    "spoken_text": "男：「太棒了！今天市民马拉松我头一次参加，压根没想到竟然能跑完全程！」 女：「真厉害！每天早起练没白费呢。」 听到「〜なんて思わなかった」加欢呼，立刻判定为出乎意料的喜悦惊叹。 「〜できるなんて思わなかった」表示「压根没想到自己竟然能做到」，充满惊喜与成就感。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L38_stem.mp3?v=41c016d9",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "初参加なのに完走できたことにとても驚いている": "./audio/VAR14-L38_opt0.mp3?v=5f4839db",
+        "途中で走れなくなって落ち込んでいる": "./audio/VAR14-L38_opt1.mp3?v=cb668492",
+        "もう二度と大会に出たくないと怒っている": "./audio/VAR14-L38_opt2.mp3?v=bfa16ae4"
+      }
+    }
+  },
+  "VAR14-L39_q.mp3": "8388880e0f47",
+  "VAR14-L39_exp.mp3": "d5e9cf9b2d55",
+  "meta:VAR14-L39": {
+    "q_audio": "./audio/VAR14-L39_q.mp3?v=8388880e",
+    "exp_audio": "./audio/VAR14-L39_exp.mp3?v=d5e9cf9b",
+    "spoken_text": "场景：在咖啡馆想给电脑充电，问店员能否用插座，怎么说？ 正确：「不好意思，这个位子的插座可以用吗？」 向店员征求使用权一律套「Vてもよろしいでしょうか」。 在咖啡馆问店员能否用插座，固定使用许可句型「〜を使ってもよろしいでしょうか」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L39_stem.mp3?v=a9025a88",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "すみません、こちらの席、コンセントを使ってもよろしいでしょうか。": "./audio/VAR14-L39_opt0.mp3?v=0cbd4756",
+        "すみません、コンセントを使ってあげてもいいですか。": "./audio/VAR14-L39_opt1.mp3?v=c70f1476",
+        "すみません、この席には絶対に座らないでください。": "./audio/VAR14-L39_opt2.mp3?v=bf874d19"
+      }
+    }
+  },
+  "VAR14-L40_q.mp3": "ef1e9adb1419",
+  "VAR14-L40_exp.mp3": "51fcc32d19b0",
+  "meta:VAR14-L40": {
+    "q_audio": "./audio/VAR14-L40_q.mp3?v=ef1e9adb",
+    "exp_audio": "./audio/VAR14-L40_exp.mp3?v=51fcc32d",
+    "spoken_text": "女：「前辈，下次要考的资格证学习方法，能给我点建议吗？」 正确回应：「好啊，只要我能帮上忙的尽管问。」 记牢地道应允句「私で力になれることなら（如果我能出一份力的话）」。 后辈虚心请教「アドバイスをいただけませんか」，前辈暖心答应常用「私で力になれることなら（只要我能帮上忙）」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L40_stem.mp3?v=ff8bea2c",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "ええ、私で力になれることなら何でも言ってください。": "./audio/VAR14-L40_opt0.mp3?v=e31df369",
+        "いいえ、自分で全部決めないでくださいね。": "./audio/VAR14-L40_opt1.mp3?v=f58106d9",
+        "あ、私もその資格は先週捨てましたよ。": "./audio/VAR14-L40_opt2.mp3?v=67549e21"
+      }
+    }
+  },
+  "VAR14-L41_q.mp3": "9b2cc3e9ff00",
+  "VAR14-L41_exp.mp3": "afe044ce630a",
+  "meta:VAR14-L41": {
+    "q_audio": "./audio/VAR14-L41_q.mp3?v=9b2cc3e9",
+    "exp_audio": "./audio/VAR14-L41_exp.mp3?v=afe044ce",
+    "spoken_text": "男：「哇，一到傍晚风突然变凉了呢。」 正确回应：「真是啊，今天穿了大衣来真明智。」 共鸣天气转凉的即时应答，找「穿大衣真对」这一同向呼应。 对方感叹傍晚风变凉了，顺着附和「本当ですね」并补一句和保暖相关的共鸣最贴切。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L41_stem.mp3?v=63e79378",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "本当ですね、今日はコートを着てきて正解でしたね。": "./audio/VAR14-L41_opt0.mp3?v=fef3261e",
+        "いいえ、昨日よりずっと暑くて困りますね。": "./audio/VAR14-L41_opt1.mp3?v=675593b5",
+        "ええ、冷房を一番強くしておきましょうね。": "./audio/VAR14-L41_opt2.mp3?v=b467b46c"
+      }
+    }
+  },
+  "VAR14-L42_q.mp3": "d073af855092",
+  "VAR14-L42_exp.mp3": "2524fbb3dfd0",
+  "meta:VAR14-L42": {
+    "q_audio": "./audio/VAR14-L42_q.mp3?v=d073af85",
+    "exp_audio": "./audio/VAR14-L42_exp.mp3?v=2524fbb3",
+    "spoken_text": "女：「不好意思，我的航班延误了，退房时间能麻烦帮我延后一小时左右吗？」 男：「好的明白了，我这就为您确认，请稍等。」 抓住核心请求「チェックアウトを一時間延ばす」加礼貌句尾「いただけないでしょうか」。 「延ばしていただけないでしょうか」即「能不能请您帮我延长」，不要把「ない」误听成拒绝。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L42_stem.mp3?v=a6f290fe",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "チェックアウトの時間を一時間延ばしてほしいと頼んでいる": "./audio/VAR14-L42_opt0.mp3?v=8f254504",
+        "今すぐ部屋を片付けないでほしいと頼んでいる": "./audio/VAR14-L42_opt1.mp3?v=90542d42",
+        "ホテルの宿泊をもう一泊増やしたいと頼んでいる": "./audio/VAR14-L42_opt2.mp3?v=4ba6596f"
+      }
+    }
+  },
+  "VAR14-L43_q.mp3": "2ba2af919e22",
+  "VAR14-L43_exp.mp3": "81f055f8e664",
+  "meta:VAR14-L43": {
+    "q_audio": "./audio/VAR14-L43_q.mp3?v=2ba2af91",
+    "exp_audio": "./audio/VAR14-L43_exp.mp3?v=81f055f8",
+    "spoken_text": "男：「改裤脚对吧。现在稍微有点忙，能交给您大概在一小时后的四点左右，可以吗？」 女：「没关系，这段时间我喝杯茶再回来拿。」 抓「お渡しできる（能交给您）」后面的时间「一時間後」与「また戻ってきます」。 听准「お渡しできるのは一時間後（一小时后能交付）」和女生的回应「喝杯茶再回来取」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L43_stem.mp3?v=8309d036",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "一時間後にまた店へ戻って受け取る": "./audio/VAR14-L43_opt0.mp3?v=4910e38e",
+        "家まで配達してもらう手続きをする": "./audio/VAR14-L43_opt1.mp3?v=976bb335",
+        "今この場で別のズボンに交換する": "./audio/VAR14-L43_opt2.mp3?v=4290ff6f"
+      }
+    }
+  },
+  "VAR14-L44_q.mp3": "8197a1cab303",
+  "VAR14-L44_exp.mp3": "4c477cf157a8",
+  "meta:VAR14-L44": {
+    "q_audio": "./audio/VAR14-L44_q.mp3?v=8197a1ca",
+    "exp_audio": "./audio/VAR14-L44_exp.mp3?v=4c477cf1",
+    "spoken_text": "男：「昨天的书展怎么样？」 女：「棒极了！我第一次有幸拜见到一直粉的小说家老师，还聊了几句呢。」 把「お目にかかれて」瞬间还原为「有幸见到了」，情绪是满心欢喜。 「お目にかかれて」是「会えて」的谦让可能形，意为「有幸见到了尊敬的人」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L44_stem.mp3?v=942462ab",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "ずっと会いたかった作家に初めて会えて嬉しかった": "./audio/VAR14-L44_opt0.mp3?v=e0dd80a1",
+        "作家のサイン会に間に合わなかった": "./audio/VAR14-L44_opt1.mp3?v=5f032657",
+        "作家の新刊を買い忘れてしまった": "./audio/VAR14-L44_opt2.mp3?v=1756cbc0"
+      }
+    }
+  },
+  "VAR14-L45_q.mp3": "15e3fa77e556",
+  "VAR14-L45_exp.mp3": "49f7c9250fb0",
+  "meta:VAR14-L45": {
+    "q_audio": "./audio/VAR14-L45_q.mp3?v=15e3fa77",
+    "exp_audio": "./audio/VAR14-L45_exp.mp3?v=49f7c925",
+    "spoken_text": "女：「去市政厅办地址变更手续挺费时间的吗？」 男：「工作日上午人少，只要三十分钟就足够全办完啦。」 牢记「数量＋もあれば＝只要…就完全够」，与「以上」正好相反。 听到「三十分もあれば終わる」就是「顶多三十分钟足够办完」，切忌反听成「至少三十分钟以上」。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L45_stem.mp3?v=8f61ea1b",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "三十分くらいあれば十分に終わる": "./audio/VAR14-L45_opt0.mp3?v=a6caac6c",
+        "最低でも三十分以上はかかってしまう": "./audio/VAR14-L45_opt1.mp3?v=a1deb887",
+        "今日はもう手続きの受付が終わっている": "./audio/VAR14-L45_opt2.mp3?v=292323cf"
+      }
+    }
+  },
+  "VAR14-L46_q.mp3": "47142ed8126e",
+  "VAR14-L46_exp.mp3": "85637066cf53",
+  "meta:VAR14-L46": {
+    "q_audio": "./audio/VAR14-L46_q.mp3?v=47142ed8",
+    "exp_audio": "./audio/VAR14-L46_exp.mp3?v=85637066",
+    "spoken_text": "女：「快六点了，不嫌弃的话吃点便饭再走吧。」 男：「不不，千万别费心张罗。我待会儿还得跑一趟别处。」 把「おかまいなく」牢牢锁死在「客气推辞别忙活招待」这一义项。 对方留吃饭时说「いえいえ、どうぞおかまいなく」，就是客气婉拒对方费心张罗。",
+    "listen_parts": {
+      "stem": "./audio/VAR14-L46_stem.mp3?v=60ed3b7d",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "わざわざ夕食を用意しなくていいと遠慮している": "./audio/VAR14-L46_opt0.mp3?v=93188d80",
+        "今夜はぜひごちそうになりたいと頼んでいる": "./audio/VAR14-L46_opt1.mp3?v=61c9d51e",
+        "お茶だけは必ず出してほしいと言っている": "./audio/VAR14-L46_opt2.mp3?v=cd7f3979"
+      }
+    }
+  },
+  "N3-L55_q.mp3": "e16472f62b92",
+  "N3-L55_exp.mp3": "425269bab70a",
+  "meta:N3-L55": {
+    "q_audio": "./audio/N3-L55_q.mp3?v=e16472f6",
+    "exp_audio": "./audio/N3-L55_exp.mp3?v=425269ba",
+    "spoken_text": "女：「明天企划会的资料已经发到邮箱啦。」 男：「谢谢！我趁今晚好好先读一遍。」 还原浊音缩约「読んどく＝読んでおく（提前读好）」。 「〜んでおく」在口语里缩音成「〜んどく」（読んどく＝提前读好，頼んどく＝提前拜托好）。",
+    "listen_parts": {
+      "stem": "./audio/N3-L55_stem.mp3?v=7776087f",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "会議の前に配布資料を読んでおく": "./audio/N3-L55_opt0.mp3?v=7a6c870e",
+        "会議の途中で資料を片付ける": "./audio/N3-L55_opt1.mp3?v=b8ae1b33",
+        "資料は読まずに会議へ参加する": "./audio/N3-L55_opt2.mp3?v=7511ef86"
+      }
+    }
+  },
+  "N3-L56_q.mp3": "133348f8d222",
+  "N3-L56_exp.mp3": "29bb1e33afa5",
+  "meta:N3-L56": {
+    "q_audio": "./audio/N3-L56_q.mp3?v=133348f8",
+    "exp_audio": "./audio/N3-L56_exp.mp3?v=29bb1e33",
+    "spoken_text": "男：「昨天借你的推理小说开始看了吗？」 女：「嗯，太想知道后面怎么演了，昨晚一口气全看完啦！」 识别浊音缩约「読んじゃった＝読んでしまった（全读完了）」。 拨音浊音动词接「てしまう」缩音成「〜んじゃう／〜んじゃった」（読んじゃった＝一口气全读完了）。",
+    "listen_parts": {
+      "stem": "./audio/N3-L56_stem.mp3?v=69349748",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "面白すぎて一晩で小説を読み終えてしまった": "./audio/N3-L56_opt0.mp3?v=bdf9db39",
+        "難しすぎて途中で読むのをやめた": "./audio/N3-L56_opt1.mp3?v=f11cecc0",
+        "まだ一ページも読んでいない": "./audio/N3-L56_opt2.mp3?v=bc6e249b"
+      }
+    }
+  },
+  "N3-L57_q.mp3": "767adbe5c3f0",
+  "N3-L57_exp.mp3": "b0506337579c",
+  "meta:N3-L57": {
+    "q_audio": "./audio/N3-L57_q.mp3?v=767adbe5",
+    "exp_audio": "./audio/N3-L57_exp.mp3?v=b0506337",
+    "spoken_text": "女：「哎，你在图书馆借的书上拿铅笔画线呢。要还的书不能乱写画吧？」 男：「啊糟了！当成自己买的书了，我马上擦掉。」 还原禁止缩音「書いちゃいけない＝書いてはいけない」。 口语「〜ちゃいけない／〜じゃいけない」即「〜てはいけない／〜ではいけない（不可以…）」。",
+    "listen_parts": {
+      "stem": "./audio/N3-L57_stem.mp3?v=cb6b7365",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "図書館の本には直接書き込んではいけない": "./audio/N3-L57_opt0.mp3?v=50588e72",
+        "鉛筆なら本に書き込んでもいい": "./audio/N3-L57_opt1.mp3?v=abcd799d",
+        "図書館の本は家に持ち帰ってはいけない": "./audio/N3-L57_opt2.mp3?v=516869c0"
+      }
+    }
+  },
+  "N3-L58_q.mp3": "5315112fd66f",
+  "N3-L58_exp.mp3": "a0ccb1486acd",
+  "meta:N3-L58": {
+    "q_audio": "./audio/N3-L58_q.mp3?v=5315112f",
+    "exp_audio": "./audio/N3-L58_exp.mp3?v=a0ccb148",
+    "spoken_text": "女：「啊，要出门啦？顺手把玄关的可燃垃圾拿出去扔了吧？」 男：「嗯好呀，我带走。」 还原双重「てって＝ていって（顺路做完再去）」。 口语「〜てって」等于「〜ていって」，出门时嘱托对方顺手办完再走。",
+    "listen_parts": {
+      "stem": "./audio/N3-L58_stem.mp3?v=74ff9b3e",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "出かけるついでにゴミを外へ出して行く": "./audio/N3-L58_opt0.mp3?v=ed7a50d5",
+        "家に戻ってからゴミを分別する": "./audio/N3-L58_opt1.mp3?v=1b5e667a",
+        "女の人がゴミを出しに行く": "./audio/N3-L58_opt2.mp3?v=6290af66"
+      }
+    }
+  },
+  "N3-L59_q.mp3": "40c3caa646f0",
+  "N3-L59_exp.mp3": "ecf0e9fb5731",
+  "meta:N3-L59": {
+    "q_audio": "./audio/N3-L59_q.mp3?v=40c3caa6",
+    "exp_audio": "./audio/N3-L59_exp.mp3?v=ecf0e9fb",
+    "spoken_text": "男：「咦，今天不坐电车吗？」 女：「嗯，突然雨下大了，所以决定打车去车站。」 瞬间还原「〜たんで＝〜たので」，秒抓原因。 口语「〜んで」是「〜ので（因为…所以…）」的缩音，听力原因题核心提示词。",
+    "listen_parts": {
+      "stem": "./audio/N3-L59_stem.mp3?v=7db321dc",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "雨が強くなってきたのでタクシーで帰る": "./audio/N3-L59_opt0.mp3?v=720efa0e",
+        "雨がやんだので駅まで歩いて帰る": "./audio/N3-L59_opt1.mp3?v=e9da4a1a",
+        "電車が止まったので会社に泊まる": "./audio/N3-L59_opt2.mp3?v=a964a5de"
+      }
+    }
+  },
+  "N3-L60_q.mp3": "789f110ce437",
+  "N3-L60_exp.mp3": "41a4396be6a0",
+  "meta:N3-L60": {
+    "q_audio": "./audio/N3-L60_q.mp3?v=789f110c",
+    "exp_audio": "./audio/N3-L60_exp.mp3?v=41a4396b",
+    "spoken_text": "女：「啊，刚才部长发消息来，说堵车下午开会要晚到十五分钟左右。」 男：「明白，那我们先发资料吧。」 听懂句尾「〜って＝对方说…」，锁定主语是部长迟到。 句尾单留「〜って」就是「〜と言っていた（对方说…）」，牢牢锁定发消息的主体是谁。",
+    "listen_parts": {
+      "stem": "./audio/N3-L60_stem.mp3?v=f35860d0",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "部長は午後の会議に少し遅れて来るそうだ": "./audio/N3-L60_opt0.mp3?v=92e60771",
+        "部長は午後の会議を完全に中止にした": "./audio/N3-L60_opt1.mp3?v=0f24701f",
+        "女の人が午後の会議に遅刻する": "./audio/N3-L60_opt2.mp3?v=e49efedb"
+      }
+    }
+  },
+  "N3-L61_q.mp3": "2915ade91429",
+  "N3-L61_exp.mp3": "316ba8d1deac",
+  "meta:N3-L61": {
+    "q_audio": "./audio/N3-L61_q.mp3?v=2915ade9",
+    "exp_audio": "./audio/N3-L61_exp.mp3?v=316ba8d1",
+    "spoken_text": "女：「喂，都七点半了！都说了再不快起要迟到啦！」 男：「嗯，就再睡五分钟……」 听到句尾「〜ってば」立刻识别出「都说几遍了」的焦急催促语气。 句尾「〜ってば」是「と言っているでしょう（我都说了嘛）」的缩音，表达焦急催促或嗔怪。",
+    "listen_parts": {
+      "stem": "./audio/N3-L61_stem.mp3?v=93d3a3b0",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "もう何度も注意したのに相手に聞いてほしくて困っている": "./audio/N3-L61_opt0.mp3?v=7b09eebf",
+        "相手が早く起きてくれたので喜んでいる": "./audio/N3-L61_opt1.mp3?v=5eafa395",
+        "明日は休みなのでゆっくり寝ていいと言っている": "./audio/N3-L61_opt2.mp3?v=aa5cccb0"
+      }
+    }
+  },
+  "N3-L62_q.mp3": "4d75a47be5be",
+  "N3-L62_exp.mp3": "1b3116ed238f",
+  "meta:N3-L62": {
+    "q_audio": "./audio/N3-L62_q.mp3?v=4d75a47b",
+    "exp_audio": "./audio/N3-L62_exp.mp3?v=1b3116ed",
+    "spoken_text": "男：「喂，你现在在哪儿？到车站了吗？」 女：「抱歉，我这会儿正要出门！大概再过二十分钟到。」 还原「出るとこ＝出るところ（正要出门）」，抓准动作还没开始的时间点。 口语「〜とこ」即「〜ところ」，前接原形「出るとこ」表正要动身，接た形「着いたとこ」表刚到。",
+    "listen_parts": {
+      "stem": "./audio/N3-L62_stem.mp3?v=ac8f89a0",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "ちょうど今家を出ようとしている": "./audio/N3-L62_opt0.mp3?v=10220ee1",
+        "もう待ち合わせ場所に着いて待っている": "./audio/N3-L62_opt1.mp3?v=0be980ad",
+        "体調が悪くて今日は出かけられない": "./audio/N3-L62_opt2.mp3?v=17705b3c"
+      }
+    }
+  },
+  "N3-L63_q.mp3": "ec83bdf51133",
+  "N3-L63_exp.mp3": "dd8931b5b502",
+  "meta:N3-L63": {
+    "q_audio": "./audio/N3-L63_q.mp3?v=ec83bdf5",
+    "exp_audio": "./audio/N3-L63_exp.mp3?v=dd8931b5",
+    "spoken_text": "女：「啊，路上好堵啊。照这样下去两点集合可能要迟到十分钟。」 男：「真是呢，保险起见先给大家发个消息吧。」 听到句尾截断的「〜かも」，马上补全成「〜かもしれない（也许会）」。 口语常把「〜かもしれない」直接砍掉后半截只留「〜かも」，表达不太确定的推测。",
+    "listen_parts": {
+      "stem": "./audio/N3-L63_stem.mp3?v=77ba508a",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "渋滞のせいで集合に少し遅れるかもしれない": "./audio/N3-L63_opt0.mp3?v=7bd50f13",
+        "絶対に時間どおりに到着できると断言している": "./audio/N3-L63_opt1.mp3?v=fbe6f710",
+        "バスを降りて歩いて向かうことにした": "./audio/N3-L63_opt2.mp3?v=66833f70"
+      }
+    }
+  },
+  "N3-L64_q.mp3": "b4e3e4c2c012",
+  "N3-L64_exp.mp3": "11be948b0aaa",
+  "meta:N3-L64": {
+    "q_audio": "./audio/N3-L64_q.mp3?v=b4e3e4c2",
+    "exp_audio": "./audio/N3-L64_exp.mp3?v=11be948b",
+    "spoken_text": "男：「最近早上起来总觉得解不了乏。」 女：「每晚刷手机刷到一点多的话，那肯定睡眠不足呀，早点睡吧。」 区分句中「見てちゃ（＝見ていては，要是老这么看）」与句尾「見ちゃう」。 口语句中「〜てちゃ／〜じゃ」等于「〜ていては／〜では」，后面紧跟负面结果或忠告。",
+    "listen_parts": {
+      "stem": "./audio/N3-L64_stem.mp3?v=2a0da16c",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "夜遅くまでスマホを見続けるのは体によくない": "./audio/N3-L64_opt0.mp3?v=0d7903af",
+        "寝る前にスマホを見るとよく眠れる": "./audio/N3-L64_opt1.mp3?v=7c76ac2b",
+        "朝早く起きるためにスマホを買った": "./audio/N3-L64_opt2.mp3?v=1c0dc1a2"
+      }
+    }
+  },
+  "N3-L65_q.mp3": "1775ed3d6a31",
+  "N3-L65_exp.mp3": "51d81843bcc8",
+  "meta:N3-L65": {
+    "q_audio": "./audio/N3-L65_q.mp3?v=1775ed3d",
+    "exp_audio": "./audio/N3-L65_exp.mp3?v=51d81843",
+    "spoken_text": "男：「下周去北海道出差，只带件薄夹克够吗？」 女：「听说已经下雪了，把厚毛衣也带上不是更好吗？」 牢记「〜ほうがいいんじゃない？」是正话反问式的肯定建议。 升调句尾「〜んじゃない？（＝のではないか）」虽含「ない」，实则是温和的肯定推测或建议。",
+    "listen_parts": {
+      "stem": "./audio/N3-L65_stem.mp3?v=06d44b62",
+      "nums": [
+        "./audio/num_JM_1.mp3",
+        "./audio/num_JM_2.mp3",
+        "./audio/num_JM_3.mp3"
+      ],
+      "opts": {
+        "厚手のセーターを持って行ったほうがいいと勧めている": "./audio/N3-L65_opt0.mp3?v=97184f25",
+        "北海道は暖かいのでセーターは不要だと言っている": "./audio/N3-L65_opt1.mp3?v=7d7f9a55",
+        "旅行そのものをやめたほうがいいと言っている": "./audio/N3-L65_opt2.mp3?v=b2109e61"
+      }
+    }
+  },
+  "N3-L66_q.mp3": "dfd2c382355b",
+  "N3-L66_exp.mp3": "07e72e232c7d",
+  "meta:N3-L66": {
+    "q_audio": "./audio/N3-L66_q.mp3?v=dfd2c382",
+    "exp_audio": "./audio/N3-L66_exp.mp3?v=07e72e23",
+    "spoken_text": "女：「昨天狠心把头发剪短了，会不会有点怪？」 男：「完全不怪呀！这不是特别适合你嘛！很清爽挺好看的。」 动词「似合ってる」后接「じゃない？」绝非否定，而是「这不是挺搭的嘛」的赞美。 听辨「じゃない」看接续和语调：动词后接「似合ってるじゃない？」是赞叹肯定「挺合适的嘛！」。",
+    "listen_parts": {
+      "stem": "./audio/N3-L66_stem.mp3?v=c5b5cb88",
+      "nums": [
+        "./audio/num_JF_1.mp3",
+        "./audio/num_JF_2.mp3",
+        "./audio/num_JF_3.mp3"
+      ],
+      "opts": {
+        "新しい髪型がよく似合っていると褒めている": "./audio/N3-L66_opt0.mp3?v=d9cfd4b4",
+        "新しい髪型はあまり似合わないと批判している": "./audio/N3-L66_opt1.mp3?v=62543a54",
+        "髪を切ったことにまったく気づいていない": "./audio/N3-L66_opt2.mp3?v=9969a1d8"
+      }
+    }
+  },
+  "VAR14-H01_q.mp3": "058b6b7a8532",
+  "VAR14-H01_exp.mp3": "b278e12e2bf5",
+  "meta:VAR14-H01": {
+    "q_audio": "./audio/VAR14-H01_q.mp3?v=058b6b7a",
+    "exp_audio": "./audio/VAR14-H01_exp.mp3?v=b278e12e",
+    "spoken_text": "社长现在正和海外来的客人在会客室里。 主语是社长、表示「在会客室」，对内表达尊敬固定用「いらっしゃいます」。 「いる」的尊敬语是「いらっしゃる」，主语为社长等尊长时绝不能错用谦让语「おる」。"
+  },
+  "VAR14-H02_q.mp3": "982e5985ecad",
+  "VAR14-H02_exp.mp3": "b43b478d5e34",
+  "meta:VAR14-H02": {
+    "q_audio": "./audio/VAR14-H02_q.mp3?v=982e5985",
+    "exp_audio": "./audio/VAR14-H02_exp.mp3?v=b43b478d",
+    "spoken_text": "通风不太好，我们把会议室的窗户稍微打开点吧。 看见「窓を」立刻锁定他动词「開ける」，「窓が」才用自动词「開く」。 前面是宾语「窓を」，人主动把窗户打开必须用他动词「開ける（開けましょう）」。"
+  },
+  "VAR14-H03_q.mp3": "191b56c570e3",
+  "VAR14-H03_exp.mp3": "f608597ac8aa",
+  "meta:VAR14-H03": {
+    "q_audio": "./audio/VAR14-H03_q.mp3?v=191b56c5",
+    "exp_audio": "./audio/VAR14-H03_exp.mp3?v=f608597a",
+    "spoken_text": "刚才承蒙您端出的抹茶，我喝得非常香醇美味。 主语是说话人自己享用茶水，压低自己用谦让语「いただきました」。 自己享用长辈或主人款待的茶点，用「食べる・飲む」的谦让语「いただく」。"
+  },
+  "VAR14-H04_q.mp3": "656feaee5b65",
+  "VAR14-H04_exp.mp3": "3e1b182facd5",
+  "meta:VAR14-H04": {
+    "q_audio": "./audio/VAR14-H04_q.mp3?v=656feaee",
+    "exp_audio": "./audio/VAR14-H04_exp.mp3?v=3e1b182f",
+    "spoken_text": "前几天的演讲会上，教授说道「打牢基础才是最重要的」。 主语是「教授」，动作是「说」，直接选尊敬语「おっしゃいました」。 主语是教授，表达「教授说…」必须用「言う」的尊敬语「おっしゃる」。"
+  },
+  "VAR14-H05_q.mp3": "ad19098d73cb",
+  "VAR14-H05_exp.mp3": "f49e6ef89f1e",
+  "meta:VAR14-H05": {
+    "q_audio": "./audio/VAR14-H05_q.mp3?v=ad19098d",
+    "exp_audio": "./audio/VAR14-H05_exp.mp3?v=f49e6ef8",
+    "spoken_text": "老师，您已经知道车站前面新开的那家美术馆了吗？ 询问尊长是否知道，唯一标准尊敬形式是「ご存じですか」。 问尊长「您知道吗」，固定用尊敬语「ご存じですか」；「存じる／存じ上げる」是自己知道的谦让语。"
+  },
+  "VAR14-H06_q.mp3": "59d9d49507d3",
+  "VAR14-H06_exp.mp3": "0917d4f9ec0e",
+  "meta:VAR14-H06": {
+    "q_audio": "./audio/VAR14-H06_q.mp3?v=59d9d495",
+    "exp_audio": "./audio/VAR14-H06_exp.mp3?v=0917d4f9",
+    "spoken_text": "关于下周洽谈的事，我想向您请教几个问题。 自己向对方「请教、打听」，固定搭配「お話を伺いたい」。 「伺う」既可表谦让的「拜访」，也可表谦让的「请教、听取（聞く）」。"
+  },
+  "VAR14-H07_q.mp3": "064e5bdece49",
+  "VAR14-H07_exp.mp3": "0243ac2aae0b",
+  "meta:VAR14-H07": {
+    "q_audio": "./audio/VAR14-H07_q.mp3?v=064e5bde",
+    "exp_audio": "./audio/VAR14-H07_exp.mp3?v=0243ac2a",
+    "spoken_text": "搬家干活时，一不小心把花瓶失手摔坏了。 前面宾语是「花瓶を」且主语失手「落として」，必须配他动词「壊して」。 前面是「花瓶を落として」，人不小心把花瓶摔坏，宾语用「を」必须接他动词「壊して」。"
+  },
+  "VAR14-H08_q.mp3": "18af4576e6d1",
+  "VAR14-H08_exp.mp3": "f0b96a712a59",
+  "meta:VAR14-H08": {
+    "q_audio": "./audio/VAR14-H08_q.mp3?v=18af4576",
+    "exp_audio": "./audio/VAR14-H08_exp.mp3?v=f0b96a71",
+    "spoken_text": "为了今晚的派对，冰箱里已经提前放好了许多冷饮。 前面带明确目的「パーティーのために」＋「飲み物が」，锁定人为备妥状态「入れてあります」。 「他动词て形＋ある」表示为了某个目的「有人特意提前准备好的结果状态」，主语用「が」。"
+  },
+  "VAR14-H09_q.mp3": "d3995cffba34",
+  "VAR14-H09_exp.mp3": "68bef017f5c6",
+  "meta:VAR14-H09": {
+    "q_audio": "./audio/VAR14-H09_q.mp3?v=d3995cff",
+    "exp_audio": "./audio/VAR14-H09_exp.mp3?v=68bef017",
+    "spoken_text": "车站前新开的面包店总是排着长队，看起来挺不错的。 由「排队」亲眼推知样态，「いい」接样态「そうだ」必须变成「よさそうだ」。 形容词「いい」接样态「そうだ（看上去不错）」是绝对特殊变化，必须插「さ」变成「よさそうだ」。"
+  },
+  "VAR14-H10_q.mp3": "0f3442469258",
+  "VAR14-H10_exp.mp3": "c11251fa1bb7",
+  "meta:VAR14-H10": {
+    "q_audio": "./audio/VAR14-H10_q.mp3?v=0f344246",
+    "exp_audio": "./audio/VAR14-H10_exp.mp3?v=c11251fa",
+    "spoken_text": "每天早上坚持练三十分钟后，总算连难写的汉字也能记住了。 一段动词可能形必须严格保留「ら」，去「る」加「られる」得「覚えられる」。 一段动词「覚える」变可能形去「る」加「られる」，标准规范形式是「覚えられる」（禁用ら抜き词「覚えれる」）。"
+  },
+  "VAR14-H11_q.mp3": "84494b11acd9",
+  "VAR14-H11_exp.mp3": "d73f890d63c5",
+  "meta:VAR14-H11": {
+    "q_audio": "./audio/VAR14-H11_q.mp3?v=84494b11",
+    "exp_audio": "./audio/VAR14-H11_exp.mp3?v=d73f890d",
+    "spoken_text": "放在桌上的重要便条，被保洁人员一不小心给扔掉了。 前面出现被动实施者「掃除の人に」，一段动词「捨てる」去「る」加「られる」变成「捨てられて」。 一段动词「捨てる」的受身形是去「る」加「られる」→「捨てられる」，搭配动作发出者「掃除の人に」。"
+  },
+  "VAR14-H12_q.mp3": "87d2c2d03743",
+  "VAR14-H12_exp.mp3": "9b6d764b6108",
+  "meta:VAR14-H12": {
+    "q_audio": "./audio/VAR14-H12_q.mp3?v=87d2c2d0",
+    "exp_audio": "./audio/VAR14-H12_exp.mp3?v=9b6d764b",
+    "spoken_text": "让新员工自己去思考解决方案，是现在团队的方针。 一段动词使役口诀：去「る」加「させる」，「考える → 考えさせる」。 一段动词「考える」变使役形去「る」加「させる」→「考えさせる」，切勿漏掉「さ」。"
+  },
+  "VAR14-H13_q.mp3": "39037f94f518",
+  "VAR14-H13_exp.mp3": "825ff3a2e7c3",
+  "meta:VAR14-H13": {
+    "q_audio": "./audio/VAR14-H13_q.mp3?v=39037f94",
+    "exp_audio": "./audio/VAR14-H13_exp.mp3?v=825ff3a2",
+    "spoken_text": "因为突发系统故障，周五晚上被迫工作到很晚，累瘫了。 五段动词使役受身缩约规则：あ段＋される，「働く → 働かされる」。 五段动词「働く」变使役受身形：词尾「く→か＋される」→「働かされる（被迫干活）」。"
+  },
+  "VAR14-H14_q.mp3": "08301e27d2f8",
+  "VAR14-H14_exp.mp3": "294a9a342dc3",
+  "meta:VAR14-H14": {
+    "q_audio": "./audio/VAR14-H14_q.mp3?v=08301e27",
+    "exp_audio": "./audio/VAR14-H14_exp.mp3?v=294a9a34",
+    "spoken_text": "在留学面试上，被要求用日语当场回答意料之外的问题，慌得不行。 铁律：五段能缩「される」，一段死守全称「させられる（答えさせられる）」。 一段动词「答える」变使役受身绝对不能缩音，必须是完整的「去る＋させられる → 答えさせられる」。"
+  },
+  "VAR14-H15_q.mp3": "fbcd0c20169b",
+  "VAR14-H15_exp.mp3": "ee763c2e5374",
+  "meta:VAR14-H15": {
+    "q_audio": "./audio/VAR14-H15_q.mp3?v=fbcd0c20",
+    "exp_audio": "./audio/VAR14-H15_exp.mp3?v=ee763c2e",
+    "spoken_text": "正打算快步跑向车站的那一瞬间，鞋跟突然断了。 牢记「走る・帰る・切る・知る」都是五段动词，意向形为「お段＋う → 走ろう」。 「走る」虽然「る」结尾却是五段动词，意向形按「る→ろう」变成「走ろう」，绝不能按一段变「走りよう」。"
+  },
+  "VAR14-H16_q.mp3": "6cddbdfcf934",
+  "VAR14-H16_exp.mp3": "b29607d7915a",
+  "meta:VAR14-H16": {
+    "q_audio": "./audio/VAR14-H16_q.mp3?v=6cddbdfc",
+    "exp_audio": "./audio/VAR14-H16_exp.mp3?v=b29607d7",
+    "spoken_text": "这部老电影连结局我都全知道了，换一部别的看吧。 「知る」属于「る」结尾五段陷阱词，て形必带小促音「知って」。 「知る（しる）」是「る」结尾的五段动词，て形走促音便「知って」，绝不是一段的「知て」。"
+  },
+  "VAR14-H17_q.mp3": "9f5ad3f62cb9",
+  "VAR14-H17_exp.mp3": "4bde3e69508c",
+  "meta:VAR14-H17": {
+    "q_audio": "./audio/VAR14-H17_q.mp3?v=9f5ad3f6",
+    "exp_audio": "./audio/VAR14-H17_exp.mp3?v=4bde3e69",
+    "spoken_text": "客人，请问您结账打算用现金还是刷卡呢？ 店员问客人「〜にする（选择哪项）」，尊敬语固定说「どちらになさいますか」。 「する」的尊敬语是特殊动词「なさる」，ます形变音为「なさいます」（非「なさります」）。"
+  },
+  "VAR14-H18_q.mp3": "aeaf39c8fd95",
+  "VAR14-H18_exp.mp3": "08c65db8cae1",
+  "meta:VAR14-H18": {
+    "q_audio": "./audio/VAR14-H18_q.mp3?v=aeaf39c8",
+    "exp_audio": "./audio/VAR14-H18_exp.mp3?v=08c65db8",
+    "spoken_text": "刚到东京还不适应的第一年，上司总是热心地听我商量出主意。 看助词定敬语：「上司が」做主语主动帮我选「くださいました」；「上司に」才选「いただきました」。 主语是尊长「上司が」主动为我提供帮助，必须用「くれる」的尊敬语「くださる」。"
+  },
+  "VAR14-H19_q.mp3": "a0151f2e164c",
+  "VAR14-H19_exp.mp3": "0b83178a6bce",
+  "meta:VAR14-H19": {
+    "q_audio": "./audio/VAR14-H19_q.mp3?v=a0151f2e",
+    "exp_audio": "./audio/VAR14-H19_exp.mp3?v=0b83178a",
+    "spoken_text": "您长途旅行一定累了，今晚请在房间里好好休息吧。 请尊长或客人好好休息、睡觉，用尊敬语「お休みになる」的て形「お休みになってください」。 对长辈或客人请对方休息、就寝，用「お休みになる」→「お休みになってください」。"
+  },
+  "VAR14-H20_q.mp3": "ff2fbea38c61",
+  "VAR14-H20_exp.mp3": "5cfe5f08dfe6",
+  "meta:VAR14-H20": {
+    "q_audio": "./audio/VAR14-H20_q.mp3?v=ff2fbea3",
+    "exp_audio": "./audio/VAR14-H20_exp.mp3?v=5cfe5f08",
+    "spoken_text": "为了让后排座位也能听清楚，请把麦克风音量再调大一点。 看到「音量を」加「ください」祈使，直接选他动词「上げて」。 前面是宾语「音量を」，人动手把音量调高用他动词「上げる（上げて）」。"
+  },
+  "VAR14-H21_q.mp3": "db27cbf64fd1",
+  "VAR14-H21_exp.mp3": "efd1661779cc",
+  "meta:VAR14-H21": {
+    "q_audio": "./audio/VAR14-H21_q.mp3?v=db27cbf6",
+    "exp_audio": "./audio/VAR14-H21_exp.mp3?v=efd16617",
+    "spoken_text": "遗落的雨伞，我刚才已经送到前台工作人员那里去了。 人主动送交物件且后接「おきました」，必须用他动词「届けて」。 把捡到的东西主动送交失物招领处或前台，必须用他动词「届ける（届けておく）」。"
+  },
+  "VAR14-H22_q.mp3": "994526f0367a",
+  "VAR14-H22_exp.mp3": "56cad7897ff7",
+  "meta:VAR14-H22": {
+    "q_audio": "./audio/VAR14-H22_q.mp3?v=994526f0",
+    "exp_audio": "./audio/VAR14-H22_exp.mp3?v=56cad789",
+    "spoken_text": "今天天气很冷，请您务必穿上暖和的大衣再出门。 牢记穿衣尊敬语「お召しになる」≠ 吃喝尊敬语「召し上がる」。 「着る（穿）」的尊敬语是「お召しになる」，绝对不是「お着りになる」也不是吃喝的「召し上がる」。"
+  },
+  "VAR14-H23_q.mp3": "d95845224073",
+  "VAR14-H23_exp.mp3": "8c3ca5843c2d",
+  "meta:VAR14-H23": {
+    "q_audio": "./audio/VAR14-H23_q.mp3?v=d9584522",
+    "exp_audio": "./audio/VAR14-H23_exp.mp3?v=8c3ca584",
+    "spoken_text": "我是这次从大阪分公司调任到总公司的铃木。 后文出现「鈴木と申します」表明在自我介绍，必须用谦让语「まいりました」。 自我介绍时说自己从分公司调任过来，压低自己用「来る」的谦让语「まいる → まいりました」。"
+  },
+  "VAR14-H24_q.mp3": "18d83a788d37",
+  "VAR14-H24_exp.mp3": "faf102e39877",
+  "meta:VAR14-H24": {
+    "q_audio": "./audio/VAR14-H24_q.mp3?v=18d83a78",
+    "exp_audio": "./audio/VAR14-H24_exp.mp3?v=faf102e3",
+    "spoken_text": "承蒙一贯惠顾本公司服务，全体员工深表感谢。 主语是己方「社員一同」，辅助动词「ている」一律压低为「ております」。 代表本公司全体员工向客户致谢，「〜ている」的谦让丁重语固定用「〜ております」。"
+  },
+  "VAR14-H25_q.mp3": "389d36bf6275",
+  "VAR14-H25_exp.mp3": "4823b47372e4",
+  "meta:VAR14-H25": {
+    "q_audio": "./audio/VAR14-H25_q.mp3?v=389d36bf",
+    "exp_audio": "./audio/VAR14-H25_exp.mp3?v=4823b473",
+    "spoken_text": "明天说明会的会场地图，稍后由我通过邮件发送给您。 看到「私から＋お送り」，后接谦让语「いたします」毫无疑问。 自己为对方发邮件寄资料，谦让句型「お＋连用形＋いたします（お送りいたします）」。"
+  },
+  "VAR14-H26_q.mp3": "e1250ee1ebaa",
+  "VAR14-H26_exp.mp3": "7b06f66882bc",
+  "meta:VAR14-H26": {
+    "q_audio": "./audio/VAR14-H26_q.mp3?v=e1250ee1",
+    "exp_audio": "./audio/VAR14-H26_exp.mp3?v=7b06f668",
+    "spoken_text": "山田部长的大名，我以前在公司里就经常听闻。 说自己知晓某位尊敬的人物，选谦让语「存じ上げております」。 自己早就听说、认识某位尊长，用「知る」的高级谦让语「存じ上げる → 存じ上げております」。"
+  },
+  "VAR14-H27_q.mp3": "00a589d2d433",
+  "VAR14-H27_exp.mp3": "15e7083d8272",
+  "meta:VAR14-H27": {
+    "q_audio": "./audio/VAR14-H27_q.mp3?v=00a589d2",
+    "exp_audio": "./audio/VAR14-H27_exp.mp3?v=15e7083d",
+    "spoken_text": "前几天的展览会上，能初次有幸拜见到老师，我深感荣幸。 自己有幸拜见尊长，固定用谦让可能形「お目にかかれて」。 「会う」的谦让语是「お目にかかる」，变成可能形「お目にかかれる」意为「有幸能拜见到」。"
+  },
+  "VAR14-H28_q.mp3": "ea0aff61ca2a",
+  "VAR14-H28_exp.mp3": "28af420722df",
+  "meta:VAR14-H28": {
+    "q_audio": "./audio/VAR14-H28_q.mp3?v=ea0aff61",
+    "exp_audio": "./audio/VAR14-H28_exp.mp3?v=28af4207",
+    "spoken_text": "在您百忙之中，还承蒙您专程到车站来接我，实在过意不去。 主语是说话人自己感到「恐縮です」，前面承接「〜ていただき」最严丝合缝。 承蒙对方专程来接自己感到不好意思，「〜ていただき恐縮です」是最高频商务致谢搭配。"
+  },
+  "VAR14-H29_q.mp3": "a9fa3e81db43",
+  "VAR14-H29_exp.mp3": "44aa283bc9eb",
+  "meta:VAR14-H29": {
+    "q_audio": "./audio/VAR14-H29_q.mp3?v=a9fa3e81",
+    "exp_audio": "./audio/VAR14-H29_exp.mp3?v=44aa283b",
+    "spoken_text": "在关照过我们的教授退休之际，研讨班全体学生一起敬赠了纪念品。 己方送给尊长（「ゼミ生一同 → 教授に」），唯一正解「差し上げました」。 晚辈/学生集体向尊长教授赠礼，必须用「あげる」的谦让语「差し上げる」。"
+  },
+  "VAR14-H30_q.mp3": "0db6d74a68d5",
+  "VAR14-H30_exp.mp3": "9c020ea5a6b8",
+  "meta:VAR14-H30": {
+    "q_audio": "./audio/VAR14-H30_q.mp3?v=0db6d74a",
+    "exp_audio": "./audio/VAR14-H30_exp.mp3?v=9c020ea5",
+    "spoken_text": "行李好重呀。您不介意的话，我帮您拿到大堂吧？ 看到「私が…しましょうか」秒锁定谦让框架「お＋连用形＋する → お持ちしましょうか」。 「私が＋お〜する」是主动替尊长效劳的谦让句型，「持つ → お持ちします」。"
+  },
+  "VAR14-H31_q.mp3": "dc3e1e226f0e",
+  "VAR14-H31_exp.mp3": "013e1c227799",
+  "meta:VAR14-H31": {
+    "q_audio": "./audio/VAR14-H31_q.mp3?v=dc3e1e22",
+    "exp_audio": "./audio/VAR14-H31_exp.mp3?v=013e1c22",
+    "spoken_text": "据说著名的料理研究家老师下个月要出版新食谱书了。 サ 变动词尊敬变形固定为「〜される」，「出版する → 出版される」。 「する」动词加「れる／られる」作轻量尊敬语时，变成「される（出版される＝先生即将出版）」。"
+  },
+  "VAR14-H32_q.mp3": "154bcb105427",
+  "VAR14-H32_exp.mp3": "76e758234934",
+  "meta:VAR14-H32": {
+    "q_audio": "./audio/VAR14-H32_q.mp3?v=154bcb10",
+    "exp_audio": "./audio/VAR14-H32_exp.mp3?v=76e75823",
+    "spoken_text": "雨也彻底停了，户外音乐会差不多该开始了。 看到「〜が」＋自然开场，直接锁死自动词「始まる」。 主语是「コンサートが」，音乐会自己拉开序幕必须用自动词「始まる」。"
+  },
+  "VAR14-H33_q.mp3": "6130a3865767",
+  "VAR14-H33_exp.mp3": "6200e0276145",
+  "meta:VAR14-H33": {
+    "q_audio": "./audio/VAR14-H33_q.mp3?v=6130a386",
+    "exp_audio": "./audio/VAR14-H33_exp.mp3?v=6200e027",
+    "spoken_text": "重新审视生活习惯、改变饮食菜单之后，身体状态明显变好了。 看助词「メニューを」辨自他：「を」配他动词「変えて」，「が」配自动词「変わって」。 前面是宾语「メニューを」，自己主动调整食谱必须用他动词「変える（変えてから）」。"
+  },
+  "VAR14-H34_q.mp3": "6460d89ce36a",
+  "VAR14-H34_exp.mp3": "b61dc403f5a5",
+  "meta:VAR14-H34": {
+    "q_audio": "./audio/VAR14-H34_q.mp3?v=6460d89c",
+    "exp_audio": "./audio/VAR14-H34_exp.mp3?v=b61dc403",
+    "spoken_text": "因为粗心把珍贵的茶碗打碎了，一个劲儿地向妈妈道歉。 看到「茶碗を」＋自己粗心赔罪，锁定他动词「割って」。 前面有「茶碗を」且是自己粗心打碎，必须选他动词「割る → 割って」。"
+  },
+  "VAR14-H35_q.mp3": "7cd2a8249370",
+  "VAR14-H35_exp.mp3": "dd61f6963dde",
+  "meta:VAR14-H35": {
+    "q_audio": "./audio/VAR14-H35_q.mp3?v=7cd2a824",
+    "exp_audio": "./audio/VAR14-H35_exp.mp3?v=dd61f696",
+    "spoken_text": "周末的志愿活动，社区居民竟然聚集了足足五十人。 人群自己聚过来配助词「が」，锁定自动词「集まった」。 主语是「地域の人たちが」，大家自发聚集过来用自动词「集まる → 集まった」。"
+  },
+  "VAR14-H36_q.mp3": "b94ae3aceae2",
+  "VAR14-H36_exp.mp3": "6ebb1f45b13b",
+  "meta:VAR14-H36": {
+    "q_audio": "./audio/VAR14-H36_q.mp3?v=b94ae3ac",
+    "exp_audio": "./audio/VAR14-H36_exp.mp3?v=6ebb1f45",
+    "spoken_text": "跑了好几家旧书店，终于找到了那本一直在找的绝版书。 抓助词「絶版本を」：带「を」选他动词「見つけた」，带「が」才选自动词「見つかった」。 前面是宾语「絶版本を」且主语费劲跑了好多家书店，人主动找到必须用他动词「見つける → 見つけた」。"
+  },
+  "VAR14-H37_q.mp3": "b876f3e94f7a",
+  "VAR14-H37_exp.mp3": "157d3dd9fa4a",
+  "meta:VAR14-H37": {
+    "q_audio": "./audio/VAR14-H37_q.mp3?v=b876f3e9",
+    "exp_audio": "./audio/VAR14-H37_exp.mp3?v=157d3dd9",
+    "spoken_text": "全体成员商量之后，决定下次旅行目的地定在金泽。 看到「〜ことを」直接锁死他动词「決めた」；「〜が」才配自动词「決まった」。 前面有「〜ことを」和「全員で話し合って」，大家主动商议敲定必须用他动词「決める → 決めた」。"
+  },
+  "VAR14-H38_q.mp3": "d3676d749ca2",
+  "VAR14-H38_exp.mp3": "5d7aaeeed582",
+  "meta:VAR14-H38": {
+    "q_audio": "./audio/VAR14-H38_q.mp3?v=d3676d74",
+    "exp_audio": "./audio/VAR14-H38_exp.mp3?v=5d7aaeee",
+    "spoken_text": "提交之前，再把报告里的错别字和漏字仔细修改一遍吧。 「を＋〜ておこう」双重锁定他动词「直して」。 前面是「誤字や脱字を」且后接「おこう」，自己动手修改错别字必须用他动词「直す → 直して」。"
+  },
+  "VAR14-H39_q.mp3": "38fd8781c746",
+  "VAR14-H39_exp.mp3": "b9f6aff6d4cc",
+  "meta:VAR14-H39": {
+    "q_audio": "./audio/VAR14-H39_q.mp3?v=38fd8781",
+    "exp_audio": "./audio/VAR14-H39_exp.mp3?v=b9f6aff6",
+    "spoken_text": "这款地图软件字大、路线也清晰，看起来非常舒服省眼。 铁律：「やすい／にくい」前必用「ます形词干」，「見る → 見やすい」。 「やすい／にくい」前面一律接动词「ます形词干（去掉ます）」，「見る→見ます→見＋やすい」。"
+  },
+  "VAR14-H40_q.mp3": "4ea912f3df44",
+  "VAR14-H40_exp.mp3": "0d953c03a319",
+  "meta:VAR14-H40": {
+    "q_audio": "./audio/VAR14-H40_q.mp3?v=4ea912f3",
+    "exp_audio": "./audio/VAR14-H40_exp.mp3?v=0d953c03",
+    "spoken_text": "因为锁生锈了，仓库的铁门纹丝不动根本打不开。 「扉が＋打不开」铁律：直接用自动词「開かない」，绝不乱加「れる／られる」。 主语是「扉が（铁门）」，门自己打不开直接用自动词否定「開かない（あかない）」，绝不要乱变成「開かれない」。"
+  },
+  "VAR14-H41_q.mp3": "d81251a6383d",
+  "VAR14-H41_exp.mp3": "a59928b0d606",
+  "meta:VAR14-H41": {
+    "q_audio": "./audio/VAR14-H41_q.mp3?v=d81251a6",
+    "exp_audio": "./audio/VAR14-H41_exp.mp3?v=a59928b0",
+    "spoken_text": "既然您盛情提议，那我就恭敬不如从命，领受您的好意了。 自己领受对方好意（「好意を＋自己决定」），锁死谦让语「いただく」。 自己怀着感激收下对方的好意或提议，用「もらう」的谦让语「いただく」。"
+  },
+  "VAR14-H42_q.mp3": "ed55f4b1cede",
+  "VAR14-H42_exp.mp3": "2356b0573694",
+  "meta:VAR14-H42": {
+    "q_audio": "./audio/VAR14-H42_q.mp3?v=ed55f4b1",
+    "exp_audio": "./audio/VAR14-H42_exp.mp3?v=2356b057",
+    "spoken_text": "夫人在今天的茶会上穿着一袭淡蓝色的漂亮和服。 主语是夫人、宾语是和服，穿衣的尊敬语牢牢锁死「お召しになっています」。 尊敬语说长辈或夫人穿着和服，固定用「着物をお召しになっています」。"
+  },
+  "VAR14-H43_q.mp3": "ffd3776741dc",
+  "VAR14-H43_exp.mp3": "94cd924c77e5",
+  "meta:VAR14-H43": {
+    "q_audio": "./audio/VAR14-H43_q.mp3?v=ffd37767",
+    "exp_audio": "./audio/VAR14-H43_exp.mp3?v=94cd924c",
+    "spoken_text": "刮起大风把招牌吹倒了，店门口的玻璃碎了一地。 看助词「ガラスが」＋自然外力碎裂，锁定自动词「割れて」。 主语是「ガラスが（玻璃）」，没有人为故意去砸，自然碎裂必须用自动词「割れる → 割れて」。"
+  },
+  "VAR14-H44_q.mp3": "3c558a1a8352",
+  "VAR14-H44_exp.mp3": "75b901a2098e",
+  "meta:VAR14-H44": {
+    "q_audio": "./audio/VAR14-H44_q.mp3?v=3c558a1a",
+    "exp_audio": "./audio/VAR14-H44_exp.mp3?v=75b901a2",
+    "spoken_text": "为了制作毕业纪念册，正在向所有人收集回忆照片。 抓宾语助词「写真を」，主动搜集一律用他动词「集めて」。 前面是宾语「写真を」，主动向大家征集照片必须用他动词「集める → 集めている」。"
+  },
+  "VAR14-H45_q.mp3": "df67fa15d90b",
+  "VAR14-H45_exp.mp3": "1227641e8490",
+  "meta:VAR14-H45": {
+    "q_audio": "./audio/VAR14-H45_q.mp3?v=df67fa15",
+    "exp_audio": "./audio/VAR14-H45_exp.mp3?v=1227641e",
+    "spoken_text": "这款新平底锅表面很光滑，做菜不容易糊锅，所以很受欢迎。 「やすい／にくい」前死守「ます词干」，一段动词去「る」直接接「にくい」。 「にくい（不容易…）」前接动词ます词干，「焦げる（烧焦）→ 焦げます → 焦げにくい」。"
+  },
+  "VAR14-H46_q.mp3": "be8e2b400d49",
+  "VAR14-H46_exp.mp3": "ee8d5bae6804",
+  "meta:VAR14-H46": {
+    "q_audio": "./audio/VAR14-H46_q.mp3?v=be8e2b40",
+    "exp_audio": "./audio/VAR14-H46_exp.mp3?v=ee8d5bae",
+    "spoken_text": "大概是天太冷水管道冻住了，今早拧开水龙头也不出水。 物作主语（「水が／ふたが」）表自然出不来、打不开，直接用自动词否定「出ない／開かない」。 主语是「水が（水）」，拧开龙头水自己流不出来用自动词否定「出ない」，同理于「瓶が開かない」。"
+  },
+  "VAR14-G01_q.mp3": "612a9aaea090",
+  "VAR14-G01_exp.mp3": "bd4ddbdaedc0",
+  "meta:VAR14-G01": {
+    "q_audio": "./audio/VAR14-G01_q.mp3?v=612a9aae",
+    "exp_audio": "./audio/VAR14-G01_exp.mp3?v=bd4ddbda",
+    "spoken_text": "我现在刚好把新企划书的最终检查做完。 看到「今ちょうど＋終えた」，立刻配「ところ」表动作刚刚结束的瞬间。 「ちょうど＋Vた形＋ところだ」强调动作刚刚完成没几秒，是最鲜活的时间切点。"
+  },
+  "VAR14-G02_q.mp3": "7f478c965d5d",
+  "VAR14-G02_exp.mp3": "792b2363b61f",
+  "meta:VAR14-G02": {
+    "q_audio": "./audio/VAR14-G02_q.mp3?v=7f478c96",
+    "exp_audio": "./audio/VAR14-G02_exp.mp3?v=792b2363",
+    "spoken_text": "我觉得正因为经历过无数次失败，才有了现在这样坚韧的自己。 强调「正因为A，才成就了B」，选强烈正面因果「からこそ」。 「〜からこそ」强烈强调「正因为经历了前面这件事，才造就了后面正面或深刻的结果」。"
+  },
+  "VAR14-G03_q.mp3": "6a79730762b9",
+  "VAR14-G03_exp.mp3": "56da156e208a",
+  "meta:VAR14-G03": {
+    "q_audio": "./audio/VAR14-G03_q.mp3?v=6a797307",
+    "exp_audio": "./audio/VAR14-G03_exp.mp3?v=56da156e",
+    "spoken_text": "随着越来越靠近山顶，周围的空气变得清凉澄澈起来。 前有渐进动作「近づく」，后有渐变结果「澄んできた」，配同步变化「にしたがって」。 「V原形＋にしたがって」表示随着前项持续推进，后项也同步发生线性变化。"
+  },
+  "VAR14-G04_q.mp3": "946c0ae9df92",
+  "VAR14-G04_exp.mp3": "e0ee46047ca8",
+  "meta:VAR14-G04": {
+    "q_audio": "./audio/VAR14-G04_q.mp3?v=946c0ae9",
+    "exp_audio": "./audio/VAR14-G04_exp.mp3?v=e0ee4604",
+    "spoken_text": "一看到那条老街的照片，心里就满是怀念，禁不住总想再去造访。 情感喷涌按捺不住，锁定「ない干＋ずにはいられない」。 「Vない干＋ずにはいられない」表示内心冲动根本按捺不住，禁不住非做不可。"
+  },
+  "VAR14-G05_q.mp3": "462e336a8905",
+  "VAR14-G05_exp.mp3": "0a0f1b0c48b9",
+  "meta:VAR14-G05": {
+    "q_audio": "./audio/VAR14-G05_q.mp3?v=462e336a",
+    "exp_audio": "./audio/VAR14-G05_exp.mp3?v=0a0f1b0c",
+    "spoken_text": "只要有健康的身体，不管什么新挑战都能放手去尝试。 看到后面的「あれば」加「什么都能成」，直接呼应前面的「さえ」。 「Nさえ＋仮定ば」固定呼应，表示「只要具备这唯一底线条件，其他都不成问题」。"
+  },
+  "VAR14-G06_q.mp3": "41f2f73d6f47",
+  "VAR14-G06_exp.mp3": "461ed86ccbe3",
+  "meta:VAR14-G06": {
+    "q_audio": "./audio/VAR14-G06_q.mp3?v=41f2f73d",
+    "exp_audio": "./audio/VAR14-G06_exp.mp3?v=461ed86c",
+    "spoken_text": "部长叮嘱我，寄出合同前再把金额核对一遍。 看见「〜から…言われた」转述指示，直接选「原形＋ように」。 间接转述上司、医生或老师的叮嘱要求，固定用「V原形／ない形＋ように言う（言われた）」。"
+  },
+  "VAR14-G07_q.mp3": "0011d7d5fabe",
+  "VAR14-G07_exp.mp3": "846b9e280112",
+  "meta:VAR14-G07": {
+    "q_audio": "./audio/VAR14-G07_q.mp3?v=0011d7d5",
+    "exp_audio": "./audio/VAR14-G07_exp.mp3?v=846b9e28",
+    "spoken_text": "这一带一到冬天就天天下雪，怪不得屋顶修得角度这么陡。 前有充分依据「〜のだから」，后接「难怪如此」的逻辑归纳「わけだ」。 「〜わけだ」表示顺理成章、恍然大悟的逻辑结论「怪不得屋顶修得那么陡」。"
+  },
+  "VAR14-G08_q.mp3": "83d1de691c65",
+  "VAR14-G08_exp.mp3": "22a3e8a01708",
+  "meta:VAR14-G08": {
+    "q_audio": "./audio/VAR14-G08_q.mp3?v=83d1de69",
+    "exp_audio": "./audio/VAR14-G08_exp.mp3?v=22a3e8a0",
+    "spoken_text": "随着少子老龄化加剧，日本地方人口今后大概也会持续减少下去。 抓时间词「これからも（今后）」，指向未来一律用「〜ていく」。 时间箭头从「現在（これからも）」指向未来继续演变，必须用「〜ていく」，不能用「〜てくる」。"
+  },
+  "VAR14-G09_q.mp3": "4039961c3c7a",
+  "VAR14-G09_exp.mp3": "10e49a31b270",
+  "meta:VAR14-G09": {
+    "q_audio": "./audio/VAR14-G09_q.mp3?v=4039961c",
+    "exp_audio": "./audio/VAR14-G09_exp.mp3?v=10e49a31",
+    "spoken_text": "传统工艺的器皿越是长久使用，就越顺手、越有韵味。 记牢铁公式「Vば ＋ V原形 ＋ ほど」，空里填原形「使う」。 「越…越…」固定对称公式：「Vば形 ＋ 同一动词原形 ＋ ほど（使えば使うほど）」。"
+  },
+  "VAR14-G10_q.mp3": "55cfd5868284",
+  "VAR14-G10_exp.mp3": "2dfb0c9502a2",
+  "meta:VAR14-G10": {
+    "q_audio": "./audio/VAR14-G10_q.mp3?v=55cfd586",
+    "exp_audio": "./audio/VAR14-G10_exp.mp3?v=2dfb0c95",
+    "spoken_text": "新办公室的地址一经正式敲定，我们就会立刻通知各位合作客户。 「しだい」前铁律只接「ます词干（決まりしだい）」，其余三形全错。 「〜しだい（一…就立刻…）」前面必须接动词「ます形词干（去掉ます）」，「決まる → 決まりしだい」。"
+  },
+  "VAR14-G11_q.mp3": "3146de5a2642",
+  "VAR14-G11_exp.mp3": "015a39d3e97e",
+  "meta:VAR14-G11": {
+    "q_audio": "./audio/VAR14-G11_q.mp3?v=3146de5a",
+    "exp_audio": "./audio/VAR14-G11_exp.mp3?v=015a39d3",
+    "spoken_text": "工作突然扎堆，周末别说去旅行了，连好好睡一觉的时间都没有。 前项根本没实现、后项更惨，选强烈否定递进「どころか」。 「Aどころか、B」表示「别说A了，实际情况离A差得远着呢，连B都做不到」。"
+  },
+  "VAR14-G12_q.mp3": "222ac7229a16",
+  "VAR14-G12_exp.mp3": "ff9ad36cd936",
+  "meta:VAR14-G12": {
+    "q_audio": "./audio/VAR14-G12_q.mp3?v=222ac722",
+    "exp_audio": "./audio/VAR14-G12_exp.mp3?v=ff9ad36c",
+    "spoken_text": "这块老表做工结实，用了二十年几乎从没出过故障。 句尾否定「故障しない」配频率极低副词「めったに」。 「めったに〜ない」呼应句尾否定，表示「极少、几乎从不发生」。"
+  },
+  "VAR14-G13_q.mp3": "5cab968fff73",
+  "VAR14-G13_exp.mp3": "a260102c54a5",
+  "meta:VAR14-G13": {
+    "q_audio": "./audio/VAR14-G13_q.mp3?v=5cab968f",
+    "exp_audio": "./audio/VAR14-G13_exp.mp3?v=a260102c",
+    "spoken_text": "一个人住又忙的话，难免缺蔬菜，营养均衡动不动就容易失衡。 「がちだ」接续铁律：动词「ます词干＋がちだ（偏りがちだ）」。 「〜がちだ（动不动就容易出现某种负面倾向）」前面接动词ます词干或名词，「偏る → 偏りがちだ」。"
+  },
+  "VAR14-G14_q.mp3": "76b51f395ecd",
+  "VAR14-G14_exp.mp3": "1d3cb017d5f2",
+  "meta:VAR14-G14": {
+    "q_audio": "./audio/VAR14-G14_q.mp3?v=76b51f39",
+    "exp_audio": "./audio/VAR14-G14_exp.mp3?v=1d3cb017",
+    "spoken_text": "长途飞行一直坐着没动，腰疼得简直受不了。 い形容词接「たまらない」必须去「い」加「くて」→「痛くてたまらない」。 「〜てたまらない（…得受不了）」前接い形容词「くて形」或动词/な形「て形」，「痛い → 痛くてたまらない」。"
+  },
+  "VAR14-G15_q.mp3": "ee7a2c93a471",
+  "VAR14-G15_exp.mp3": "44fa277448db",
+  "meta:VAR14-G15": {
+    "q_audio": "./audio/VAR14-G15_q.mp3?v=ee7a2c93",
+    "exp_audio": "./audio/VAR14-G15_exp.mp3?v=44fa2774",
+    "spoken_text": "笼罩在晨雾里的湖面，简直就像一面镜子般静静映照着天空。 看到后面「鏡のように」，一秒配前导比喻副词「まるで」。 「まるで〜のように／〜みたいだ」固定比喻呼应，意为「简直就像…一样」。"
+  },
+  "VAR14-G16_q.mp3": "1a4a42190fff",
+  "VAR14-G16_exp.mp3": "374314b9cbe7",
+  "meta:VAR14-G16": {
+    "q_audio": "./audio/VAR14-G16_q.mp3?v=1a4a4219",
+    "exp_audio": "./audio/VAR14-G16_exp.mp3?v=374314b9",
+    "spoken_text": "突然打来电话，我把看了一半的小说往书架上一放就起身离开了。 「かけ（做到一半）」前面只认「ます形词干」，「読む → 読みかけ」。 「Vます词干＋かけの＋N」表示「才做到一半、还没弄完的…」（読みかけの小説＝看了一半的小说）。"
+  },
+  "VAR14-G17_q.mp3": "c292c5f9e7c0",
+  "VAR14-G17_exp.mp3": "8e279fb38655",
+  "meta:VAR14-G17": {
+    "q_audio": "./audio/VAR14-G17_q.mp3?v=c292c5f9",
+    "exp_audio": "./audio/VAR14-G17_exp.mp3?v=8e279fb3",
+    "spoken_text": "对于每天骑自行车通勤的我来说，车站附近增设了停放处真是太帮大忙了。 前是立场主体「私」、后是主观评价「ありがたい」，铁定用「にとって」。 「人・立場＋にとって」表示「站在某人的立场角度来看（真是太感激/太重要了）」。"
+  },
+  "VAR14-G18_q.mp3": "a2d961ad86bc",
+  "VAR14-G18_exp.mp3": "b5cb71d70878",
+  "meta:VAR14-G18": {
+    "q_audio": "./audio/VAR14-G18_q.mp3?v=a2d961ad",
+    "exp_audio": "./audio/VAR14-G18_exp.mp3?v=b5cb71d7",
+    "spoken_text": "既然电脑里的数据全丢了，也就只好从头再做一遍了。 前有既成困境「全部消えてしまった以上」，后接无奈唯一出路「しかない」。 「V原形＋しかない」表示陷入绝境别无选择，只好硬着头皮这么办。"
+  },
+  "VAR14-G19_q.mp3": "c9b491061c23",
+  "VAR14-G19_exp.mp3": "5294a115267e",
+  "meta:VAR14-G19": {
+    "q_audio": "./audio/VAR14-G19_q.mp3?v=c9b49106",
+    "exp_audio": "./audio/VAR14-G19_exp.mp3?v=5294a115",
+    "spoken_text": "出发前要是好好确认过天气预报就好了，那样就不会淋到这么大的雨了。 看到句尾反事实懊悔「〜たのに」，前句用假定「ば」呼应「要是当初…就好了」。 「Vば形…たのに」表示与过去事实相反的懊悔「要是当初早点看天气预报就好了」。"
+  },
+  "VAR14-G20_q.mp3": "c8b54ef0d2b4",
+  "VAR14-G20_exp.mp3": "85cd2f16e854",
+  "meta:VAR14-G20": {
+    "q_audio": "./audio/VAR14-G20_q.mp3?v=c8b54ef0",
+    "exp_audio": "./audio/VAR14-G20_exp.mp3?v=85cd2f16",
+    "spoken_text": "整整一周都没练琴，正式上台怎么可能一下子就完美弹出来呢。 前有逆接铺垫「休んでいたのに」，后接常识断定不可能「わけがない」。 「〜わけがない」基于常识强烈断定「绝不可能、哪有那种道理」。"
+  },
+  "VAR14-G21_q.mp3": "479635632fc2",
+  "VAR14-G21_exp.mp3": "f6d174d913e9",
+  "meta:VAR14-G21": {
+    "q_audio": "./audio/VAR14-G21_q.mp3?v=47963563",
+    "exp_audio": "./audio/VAR14-G21_exp.mp3?v=f6d174d9",
+    "spoken_text": "趁着记忆还新鲜，赶紧把今天会上定下来的内容整理成笔记吧。 「趁热打铁、趁还没忘」永远选「うちに」，不选「あいだに」。 「〜うちに」核心是「趁着某种好状态还没消失、变质之前赶紧行动」，形容词「新しい」后不能接「あいだに」。"
+  },
+  "VAR14-G22_q.mp3": "407fdd9ab31e",
+  "VAR14-G22_exp.mp3": "ea9322cf6e64",
+  "meta:VAR14-G22": {
+    "q_audio": "./audio/VAR14-G22_q.mp3?v=407fdd9a",
+    "exp_audio": "./audio/VAR14-G22_exp.mp3?v=ea9322cf",
+    "spoken_text": "我一个人刚想把重行李拎起来，结果一不小心把腰扭了。 「正试图做某动作的瞬间发生意外」，锁定意向形「ようとしたら」。 「V意向形＋とする」表示正准备尝试做某个动作的瞬间，「持ち上げる → 持ち上げようとしたら」。"
+  },
+  "VAR14-G23_q.mp3": "9fe521645903",
+  "VAR14-G23_exp.mp3": "1d31b5249c72",
+  "meta:VAR14-G23": {
+    "q_audio": "./audio/VAR14-G23_q.mp3?v=9fe52164",
+    "exp_audio": "./audio/VAR14-G23_exp.mp3?v=1d31b524",
+    "spoken_text": "那家老字号旅馆虽然是栋老建筑，却角角落落都打理得一尘不染。 前有「老建筑」后有正面夸赞「洁净」，名词直连书面让步「ながらも」。 「N／い形／な形词干／Vます干＋ながらも」表书面克制的转折「虽然是老建筑，却打理得一尘不染」。"
+  },
+  "VAR14-G24_q.mp3": "83dfe0d191af",
+  "VAR14-G24_exp.mp3": "cc225b2fd00b",
+  "meta:VAR14-G24": {
+    "q_audio": "./audio/VAR14-G24_q.mp3?v=83dfe0d1",
+    "exp_audio": "./audio/VAR14-G24_exp.mp3?v=cc225b2f",
+    "spoken_text": "一眼地图都没看，光凭直觉乱走，果然迷路了。 表示「没做A就B」，动词ない形去掉「ない」直接加「ずに（見ずに）」。 「Vない干＋ずに」意为「没有做A就做了B」，一段动词「見る → 見ない → 見ずに」。"
+  },
+  "VAR14-G25_q.mp3": "36e69b5136f1",
+  "VAR14-G25_exp.mp3": "3f52d40b6b61",
+  "meta:VAR14-G25": {
+    "q_audio": "./audio/VAR14-G25_q.mp3?v=36e69b51",
+    "exp_audio": "./audio/VAR14-G25_exp.mp3?v=3f52d40b",
+    "spoken_text": "要不是同事出声提醒我，我差一点就把重要文件忘在店里直接回家了。 前有「要不是…」，后接险些酿错的庆幸句尾「V原形＋ところだった」。 「V原形＋ところだった」表示「差一点就险些发生坏事，幸好没发生」。"
+  },
+  "VAR14-G26_q.mp3": "e9df6367334c",
+  "VAR14-G26_exp.mp3": "528af817c6e2",
+  "meta:VAR14-G26": {
+    "q_audio": "./audio/VAR14-G26_q.mp3?v=e9df6367",
+    "exp_audio": "./audio/VAR14-G26_exp.mp3?v=528af817",
+    "spoken_text": "狠下心试了一下新学习法，结果发现比想象中容易记住得多。 「試してみた／聞いてみた／調べた」后接意外发现，首选「たところ」。 「Vた＋ところ」表示「实际试着做了一下，结果意外发现…」。"
+  },
+  "VAR14-G27_q.mp3": "cbbfce6aae4e",
+  "VAR14-G27_exp.mp3": "5c645ea1dbae",
+  "meta:VAR14-G27": {
+    "q_audio": "./audio/VAR14-G27_q.mp3?v=cbbfce6a",
+    "exp_audio": "./audio/VAR14-G27_exp.mp3?v=5c645ea1",
+    "spoken_text": "在慎重对比了房租、通勤时间等多项条件之后，我才定下了现在这间房。 先慎重完成前置步骤「比較した」，再做重要决定，必选「うえで」。 「Vた＋うえで」表示「充分做好慎重的前置准备A之后，再做出正式决定B」。"
+  },
+  "VAR14-G28_q.mp3": "bd3db1bb9f6a",
+  "VAR14-G28_exp.mp3": "d4027a4c9e96",
+  "meta:VAR14-G28": {
+    "q_audio": "./audio/VAR14-G28_q.mp3?v=bd3db1bb",
+    "exp_audio": "./audio/VAR14-G28_exp.mp3?v=d4027a4c",
+    "spoken_text": "最近忙得没法自己做饭，净在吃便利店便当。 肯定句尾「食べている」排除「しか／だけしか」，表达「净吃同一种」用「ばかり」。 「Nばかり」表示「净是吃这一种、清一色全是」，常带一点无奈或自嘲语气。"
+  },
+  "VAR14-G29_q.mp3": "2cd36dfa172b",
+  "VAR14-G29_exp.mp3": "66d57e7fd538",
+  "meta:VAR14-G29": {
+    "q_audio": "./audio/VAR14-G29_q.mp3?v=2cd36dfa",
+    "exp_audio": "./audio/VAR14-G29_exp.mp3?v=66d57e7f",
+    "spoken_text": "着装没有要求，您直接穿便装过来也没关系。 前有「服装は自由」，顺理成章给予宽松许可「てもかまいません」。 「〜てもかまわない／かまいません」意为「即使那样也完全没关系、可以放宽允许」。"
+  },
+  "VAR14-G30_q.mp3": "a708e3e6e45b",
+  "VAR14-G30_exp.mp3": "b8c0930bf5e9",
+  "meta:VAR14-G30": {
+    "q_audio": "./audio/VAR14-G30_q.mp3?v=a708e3e6",
+    "exp_audio": "./audio/VAR14-G30_exp.mp3?v=b8c0930b",
+    "spoken_text": "我最想由衷感谢的，正是忙碌时期一直支持着我的团队伙伴们。 郑重把正面焦点锁死在「チームのみんなに」，用强烈强调助词「こそ」。 「N（に）＋こそ」把聚光灯死死打在前项上，表示「正是要向大家致以由衷感谢」。"
+  },
+  "VAR14-G31_q.mp3": "c820503ed9a7",
+  "VAR14-G31_exp.mp3": "87a40dbf186c",
+  "meta:VAR14-G31": {
+    "q_audio": "./audio/VAR14-G31_q.mp3?v=c820503e",
+    "exp_audio": "./audio/VAR14-G31_exp.mp3?v=87a40dbf",
+    "spoken_text": "这个资格证有有效期，每三年需要办理一次更新手续。 数量周期「每满三年一次」用「三年ごとに」，注意「たびに」不接数字。 每满固定周期重复一次（每三年更新一次，即第3、6、9年）用「〜ごとに」；「三年おきに」是中间空三年、每四年一次。"
+  },
+  "VAR14-G32_q.mp3": "344cde3a2139",
+  "VAR14-G32_exp.mp3": "9b4eaaa8263e",
+  "meta:VAR14-G32": {
+    "q_audio": "./audio/VAR14-G32_q.mp3?v=344cde3a",
+    "exp_audio": "./audio/VAR14-G32_exp.mp3?v=9b4eaaa8",
+    "spoken_text": "这个用了很多年的皮包虽然天天背，却一点儿也没有磨损。 句尾否定「傷んでいない」配全面否定副词「少しも」。 「少しも〜ない」与句尾否定呼应，表示「一点儿也没受损（全面否定）」。"
+  },
+  "VAR14-G33_q.mp3": "8d763d28c818",
+  "VAR14-G33_exp.mp3": "f2c9e7f4723e",
+  "meta:VAR14-G33": {
+    "q_audio": "./audio/VAR14-G33_q.mp3?v=8d763d28",
+    "exp_audio": "./audio/VAR14-G33_exp.mp3?v=f2c9e7f4",
+    "spoken_text": "尽管寒意堪比隆冬，一大早仍有大批跑者在起点排起了队。 前面是恶劣条件「厳しい寒さ」，后面却大批到场，选强烈书面逆接「にもかかわらず」。 「N＋にもかかわらず」表书面庄重的强烈逆接「尽管严寒刺骨，依然大清早排满跑者」。"
+  },
+  "VAR14-G34_q.mp3": "072198221d65",
+  "VAR14-G34_exp.mp3": "766237f1ce42",
+  "meta:VAR14-G34": {
+    "q_audio": "./audio/VAR14-G34_q.mp3?v=07219822",
+    "exp_audio": "./audio/VAR14-G34_exp.mp3?v=766237f1",
+    "spoken_text": "我绝不是反对他的提案，只是想在预算方面再多斟酌一下。 看到「〜が、…だけ（并非否定全部，只是局部想再看）」秒选部分否定「わけではない」。 「〜わけではないが、…」用于委婉部分否定「倒并不是反对他的提案，只是预算还要再斟酌」。"
+  },
+  "VAR14-G35_q.mp3": "ca358826e0c5",
+  "VAR14-G35_exp.mp3": "e17704106236",
+  "meta:VAR14-G35": {
+    "q_audio": "./audio/VAR14-G35_q.mp3?v=ca358826",
+    "exp_audio": "./audio/VAR14-G35_exp.mp3?v=e1770410",
+    "spoken_text": "伴随着数字技术的进步，我们的工作与学习方式也发生了巨大变化。 「动作性名词（進歩）＋とともに＋同步变化」，经典 N3 高频句型。 「N＋とともに」表示「伴随着某项发展变化，另一项也同步演变」。"
+  },
+  "VAR14-G36_q.mp3": "cc14faa2e6f4",
+  "VAR14-G36_exp.mp3": "7d5acf5c30f3",
+  "meta:VAR14-G36": {
+    "q_audio": "./audio/VAR14-G36_q.mp3?v=cc14faa2",
+    "exp_audio": "./audio/VAR14-G36_exp.mp3?v=7d5acf5c",
+    "spoken_text": "即便是同一个地区，根据季节不同，能看到的鸟类与风景也截然不同。 看见「同じ〜でも…まったく異なる」，直接配「によっては（视情况不同）」。 「N＋によっては」表示「视具体季节/场合不同，情况会截然不同」，常与「異なる／違う／ことがある」呼应。"
+  },
+  "VAR14-G37_q.mp3": "2998c8241b23",
+  "VAR14-G37_exp.mp3": "e9867a87bc07",
+  "meta:VAR14-G37": {
+    "q_audio": "./audio/VAR14-G37_q.mp3?v=2998c824",
+    "exp_audio": "./audio/VAR14-G37_exp.mp3?v=e9867a87",
+    "spoken_text": "据当地人说，从那座山顶的展望台在晴天能看见富士山。 句尾有传闻「そうだ」，前面消息来源锁定「によると／によれば」。 「消息来源＋によると／によれば…そうだ」固定传闻呼应，意为「据当地人说…」。"
+  },
+  "VAR14-G38_q.mp3": "1de92853321f",
+  "VAR14-G38_exp.mp3": "d3193b1ba5ba",
+  "meta:VAR14-G38": {
+    "q_audio": "./audio/VAR14-G38_q.mp3?v=1de92853",
+    "exp_audio": "./audio/VAR14-G38_exp.mp3?v=d3193b1b",
+    "spoken_text": "据通知邮件称，下个月的演讲会在线上也可以收看。 开头有「案内メールによると」，句尾稳接书面传闻「ということだ」。 「〜によると…ということだ」表示郑重转述从通知、新闻或邮件得知的消息「据说／通知称…」。"
+  },
+  "VAR14-G39_q.mp3": "8388d7dea512",
+  "VAR14-G39_exp.mp3": "707bc18d37ad",
+  "meta:VAR14-G39": {
+    "q_audio": "./audio/VAR14-G39_q.mp3?v=8388d7de",
+    "exp_audio": "./audio/VAR14-G39_exp.mp3?v=707bc18d",
+    "spoken_text": "那家餐厅刚搬来时去过一次，打那以后就一直没再去过了。 看到「一度行った…ずっと〜ていない」，立刻锁定「Vた＋きり」。 「Vた＋きり、…ない」表示「自从那最后一次之后，就再也没去过」。"
+  },
+  "VAR14-G40_q.mp3": "51f0ecb215aa",
+  "VAR14-G40_exp.mp3": "22e5b3ae6690",
+  "meta:VAR14-G40": {
+    "q_audio": "./audio/VAR14-G40_q.mp3?v=51f0ecb2",
+    "exp_audio": "./audio/VAR14-G40_exp.mp3?v=22e5b3ae",
+    "spoken_text": "纵然再花时间，我也要坚持做到自己满意的设计绝不放弃。 看到「〜ても」表纵然如何也不放弃，前导呼应副词锁定「たとえ」。 「たとえ〜ても」固定呼应，表示极端假设让步「纵然再花时间，也要坚持做到满意」。"
+  },
+  "VAR14-G41_q.mp3": "0a0a146d99df",
+  "VAR14-G41_exp.mp3": "e5b73487f370",
+  "meta:VAR14-G41": {
+    "q_audio": "./audio/VAR14-G41_q.mp3?v=0a0a146d",
+    "exp_audio": "./audio/VAR14-G41_exp.mp3?v=e5b73487",
+    "spoken_text": "无论买多贵的跑鞋，要是不每天跑，体力也练不出来。 「无论程度多高＋ても」呼应，选「いくら（／どんなに）」。 「いくら〜ても」呼应让步条件，表示「无论花多少钱买多贵的跑鞋，不跑都没用」。"
+  },
+  "VAR14-G42_q.mp3": "b13aff785d4b",
+  "VAR14-G42_exp.mp3": "5b1183b25ff0",
+  "meta:VAR14-G42": {
+    "q_audio": "./audio/VAR14-G42_q.mp3?v=b13aff78",
+    "exp_audio": "./audio/VAR14-G42_exp.mp3?v=5b1183b2",
+    "spoken_text": "学生时代就算没钱，也常常和朋友在平价定食店里聊到深夜。 看到「学生時代は／子どものころは＋Vた」，句尾稳选怀旧「ものだ」。 「昔／学生時代は…Vた＋ものだ」专门用来充满怀念地追忆过去常常做的事。"
+  },
+  "VAR14-G43_q.mp3": "05ccbd361f69",
+  "VAR14-G43_exp.mp3": "05f7beddcc6d",
+  "meta:VAR14-G43": {
+    "q_audio": "./audio/VAR14-G43_q.mp3?v=05ccbd36",
+    "exp_audio": "./audio/VAR14-G43_exp.mp3?v=05f7bedd",
+    "spoken_text": "匆忙交上去的报告，事后翻看才发现满篇错别字，羞死人了。 看见满是负面瑕疵「誤字＋恥ずかしかった」，直接锁死「だらけ」。 「N＋だらけ」专用于满眼都是令人不快或丢脸的东西（泥だらけ／誤字だらけ／傷だらけ）。"
+  },
+  "VAR14-G44_q.mp3": "aa0d6511c292",
+  "VAR14-G44_exp.mp3": "50a447266fae",
+  "meta:VAR14-G44": {
+    "q_audio": "./audio/VAR14-G44_q.mp3?v=aa0d6511",
+    "exp_audio": "./audio/VAR14-G44_exp.mp3?v=50a44726",
+    "spoken_text": "就算说是头一次尝试，能打磨得这么精细也真够厉害的。 退一步承认前情、后接中肯或惊叹评价，用让步「にしても」。 「〜にしても」表示「退一步讲，就算考虑到初次尝试这一点，能做到如此精细也着实了不起」。"
+  },
+  "VAR14-G45_q.mp3": "ee5cf9643549",
+  "VAR14-G45_exp.mp3": "12660aa3db1d",
+  "meta:VAR14-G45": {
+    "q_audio": "./audio/VAR14-G45_q.mp3?v=ee5cf964",
+    "exp_audio": "./audio/VAR14-G45_exp.mp3?v=12660aa3",
+    "spoken_text": "虽说会弹钢琴，其实也就只记得小时候学过的几首简单曲子而已。 前说「会做某事」、后接「くらいしか（其实也就一点点）」，铁定选「といっても」。 「〜といっても」表示「虽说如此，但实际上程度并没有听起来那么厉害」，先扬后抑纠偏预期。"
+  },
+  "VAR14-G46_q.mp3": "4711ad6718bf",
+  "VAR14-G46_exp.mp3": "03b6fb203aaa",
+  "meta:VAR14-G46": {
+    "q_audio": "./audio/VAR14-G46_q.mp3?v=4711ad67",
+    "exp_audio": "./audio/VAR14-G46_exp.mp3?v=03b6fb20",
+    "spoken_text": "这座老港城一到周末，便以历史悠久的红砖仓库为中心聚满大批游客。 锁定核心辐射地标「赤レンガ倉庫＋を中心に＋にぎわう」。 「Nを中心に」表示「以某核心地标或人群为中心向四周辐射展开」。"
+  },
+  "VAR14-G47_q.mp3": "26e4e2b6540f",
+  "VAR14-G47_exp.mp3": "d3c03dea53fa",
+  "meta:VAR14-G47": {
+    "q_audio": "./audio/VAR14-G47_q.mp3?v=26e4e2b6",
+    "exp_audio": "./audio/VAR14-G47_exp.mp3?v=d3c03dea",
+    "spoken_text": "不管多棘手的状况都不慌不忙笑着应对，真不愧是她的风格，太帅了。 看见「いかにも＋人称＋素敵だ（夸赞本色）」，锁死「らしく（て）」。 「いかにも＋人＋らしい（らしくて）」褒义称赞「真不愧是她的本色风范、太有她的风格了」。"
+  },
+  "VAR14-G48_q.mp3": "572d3964b14d",
+  "VAR14-G48_exp.mp3": "d5cd826898a1",
+  "meta:VAR14-G48": {
+    "q_audio": "./audio/VAR14-G48_q.mp3?v=572d3964",
+    "exp_audio": "./audio/VAR14-G48_exp.mp3?v=d5cd8268",
+    "spoken_text": "走出车站检票口的那一瞬间，一阵冷风吹来，隐约觉得秋意一下子浓了。 主观细腻直觉「隐约觉得好像…」，选「ような気がする」。 「〜ような気がする」表达细腻、直觉性的「隐约有种感觉，好像…」。"
+  },
+  "VAR14-G49_q.mp3": "6d34a92910b6",
+  "VAR14-G49_exp.mp3": "c0aca54748fe",
+  "meta:VAR14-G49": {
+    "q_audio": "./audio/VAR14-G49_q.mp3?v=6d34a929",
+    "exp_audio": "./audio/VAR14-G49_exp.mp3?v=c0aca547",
+    "spoken_text": "我这性格，每次旅行要是不把随身物品逐样写进清单确认，心里就不踏实。 形容「事无巨细、每一件都逐一核对」，用副词「いちいち」。 「いちいち」修饰动词，表示「一件不落、事无巨细样样都逐一…」。"
+  },
+  "VAR14-G50_q.mp3": "cdab885acfce",
+  "VAR14-G50_exp.mp3": "186e9cc8c227",
+  "meta:VAR14-G50": {
+    "q_audio": "./audio/VAR14-G50_q.mp3?v=cdab885a",
+    "exp_audio": "./audio/VAR14-G50_exp.mp3?v=186e9cc8",
+    "spoken_text": "今天从早起就没吃东西，饿得简直吃什么都会觉得香。 前面是夸张例证「吃啥都觉得香」、后面是真实状态「饿」，中间用表程度之高的「くらい」。 「〜くらい／ぐらい」接在夸张描述后，表示程度高到「简直到了…的地步」。"
+  },
+  "VAR14-G51_q.mp3": "2c3dfacd7dca",
+  "VAR14-G51_exp.mp3": "6521301ddce4",
+  "meta:VAR14-G51": {
+    "q_audio": "./audio/VAR14-G51_q.mp3?v=2c3dfacd",
+    "exp_audio": "./audio/VAR14-G51_exp.mp3?v=6521301d",
+    "spoken_text": "请把说明书从头到尾仔细读完之后，再打开新家电的电源。 时间先后铁律：「原形＋前に」，「た形＋あとで（読んだあとで）」。 「〜たあとで（做完A之后再B）」前面必须接动词「た形」，五段「読む」拨音便为「読んだあとで」。"
+  },
+  "VAR14-G52_q.mp3": "58da2b9a5f00",
+  "VAR14-G52_exp.mp3": "c74762f99ea5",
+  "meta:VAR14-G52": {
+    "q_audio": "./audio/VAR14-G52_q.mp3?v=58da2b9a",
+    "exp_audio": "./audio/VAR14-G52_exp.mp3?v=c74762f9",
+    "spoken_text": "由于猛烈的雷雨持续了很长时间，河流水位急剧上升。 前有过去客观事件「続いた」、后有客观后果「上昇した」，选书面原因「ために」。 「Vた＋ために」接客观自然或社会事件，表示「正因为这个原因，引发了后面的客观结果」。"
+  },
+  "VAR14-G53_q.mp3": "b6f0a63a8b07",
+  "VAR14-G53_exp.mp3": "9baa244d69ac",
+  "meta:VAR14-G53": {
+    "q_audio": "./audio/VAR14-G53_q.mp3?v=b6f0a63a",
+    "exp_audio": "./audio/VAR14-G53_exp.mp3?v=9baa244d",
+    "spoken_text": "查了一下热门限定票，剩下的座位仅仅只剩最后一排的两张了。 看到句尾否定「残っていなかった」＋强调少得可怜，锁死「だけしか」。 「だけしか〜ない」双重叠加限定，强烈突出「仅仅只剩这么可怜的两张」。"
+  },
+  "VAR14-G54_q.mp3": "033102a2d04d",
+  "VAR14-G54_exp.mp3": "06853ac66860",
+  "meta:VAR14-G54": {
+    "q_audio": "./audio/VAR14-G54_q.mp3?v=033102a2",
+    "exp_audio": "./audio/VAR14-G54_exp.mp3?v=06853ac6",
+    "spoken_text": "预报说下周台风逼近，趁现在先把应急饮用水和手电筒准备好吧。 看见「今のうちに＋準備して」表提前防患未然，直选「おこう」。 「〜ておく（おこう）」专门表示为了即将到来的事「提前做好准备」。"
+  },
+  "VAR14-G55_q.mp3": "b4098a3e9fcb",
+  "VAR14-G55_exp.mp3": "c2feb732a4d8",
+  "meta:VAR14-G55": {
+    "q_audio": "./audio/VAR14-G55_q.mp3?v=b4098a3e",
+    "exp_audio": "./audio/VAR14-G55_exp.mp3?v=c2feb732",
+    "spoken_text": "直到昨天还紧张得要命，真等正式上场结束一看，其实根本算不上啥大事。 口语搭配「大したことなんかなかった（压根不算啥）」，选「なんか」。 「〜なんか〜ない」口语轻松带过或轻视否定「根本算不上什么大不了的事」。"
+  },
+  "VAR14-G56_q.mp3": "a67e32e8bf11",
+  "VAR14-G56_exp.mp3": "e4b7d09b8458",
+  "meta:VAR14-G56": {
+    "q_audio": "./audio/VAR14-G56_q.mp3?v=a67e32e8",
+    "exp_audio": "./audio/VAR14-G56_exp.mp3?v=e4b7d09b",
+    "spoken_text": "我很喜欢像京都小巷深处静谧茶室那样、能让人心一下子静下来的空间。 看被修饰词词性：后面落脚名词「空間」选「のような」，修饰动词才选「のように」。 举出典型例子修饰后面的名词「空間」，必须用「N＋のような＋N」（修饰动词才用「のように」）。"
+  },
+  "VAR14-G57_q.mp3": "dc6b01b34f00",
+  "VAR14-G57_exp.mp3": "6f331f4becc9",
+  "meta:VAR14-G57": {
+    "q_audio": "./audio/VAR14-G57_q.mp3?v=dc6b01b3",
+    "exp_audio": "./audio/VAR14-G57_exp.mp3?v=6f331f4b",
+    "spoken_text": "酒店入住必须在晚上十点之前办完，我们赶紧过去吧。 瞬间动词「済ませる／出す／着く」配死线铁定用「までに」，绝不漏掉「に」。 「〜までに」表示「必须在某截止时刻之前办完瞬间动作（済ませる）」；「〜まで」只配持续状态。"
+  },
+  "VAR14-G58_q.mp3": "204cf61dee2a",
+  "VAR14-G58_exp.mp3": "4582da3b3422",
+  "meta:VAR14-G58": {
+    "q_audio": "./audio/VAR14-G58_q.mp3?v=204cf61d",
+    "exp_audio": "./audio/VAR14-G58_exp.mp3?v=4582da3b",
+    "spoken_text": "隔壁房间的灯已经关了，山田好像已经睡着了哦。 看见灯灭亲眼推测且口语语气「よ」，选「Vた＋みたいだ」。 口语里根据眼前线索直观推测「好像已经睡了」，动词た形直接接「みたいだ」。"
+  },
+  "VAR14-G59_q.mp3": "bc0101ba4550",
+  "VAR14-G59_exp.mp3": "4af3c5bb307b",
+  "meta:VAR14-G59": {
+    "q_audio": "./audio/VAR14-G59_q.mp3?v=bc0101ba",
+    "exp_audio": "./audio/VAR14-G59_exp.mp3?v=4af3c5bb",
+    "spoken_text": "楼梯在低处也装了扶手，设计得连小孩子都很方便走上去。 记死接续：「Vます词干＋やすい／にくい（上りやすい）」。 「やすい／にくい」前一律用动词ます形词干，「上る（のぼる）→ 上ります → 上りやすい」。"
+  },
+  "VAR14-G60_q.mp3": "85cac8bb0c50",
+  "VAR14-G60_exp.mp3": "9bdf6524079b",
+  "meta:VAR14-G60": {
+    "q_audio": "./audio/VAR14-G60_q.mp3?v=85cac8bb",
+    "exp_audio": "./audio/VAR14-G60_exp.mp3?v=9bdf6524",
+    "spoken_text": "下周的学术会议，海外也有许多著名学者预定莅临。 主语是「研究者の方々（尊长来宾）」，唯一尊敬动词选「いらっしゃる」。 主语是尊称对象「著名な研究者の方々」，表达「前来出席」必须用「来る」的尊敬语「いらっしゃる」。"
+  },
+  "VAR14-G61_q.mp3": "212569a94af2",
+  "VAR14-G61_exp.mp3": "c0672f3830da",
+  "meta:VAR14-G61": {
+    "q_audio": "./audio/VAR14-G61_q.mp3?v=212569a9",
+    "exp_audio": "./audio/VAR14-G61_exp.mp3?v=c0672f38",
+    "spoken_text": "前几天承蒙提出的宝贵意见，我们研发团队全体成员都仔细拜读了。 主语是己方团队＋句尾「いたしました」，选谦让语「拝見」。 己方团队仔细拜读对方的宝贵意见，用「見る」的谦让语「拝見する → 拝見いたしました」。"
+  },
+  "VAR14-G62_q.mp3": "c20de4f04710",
+  "VAR14-G62_exp.mp3": "b3f540050792",
+  "meta:VAR14-G62": {
+    "q_audio": "./audio/VAR14-G62_q.mp3?v=c20de4f0",
+    "exp_audio": "./audio/VAR14-G62_exp.mp3?v=b3f54005",
+    "spoken_text": "因为家里突然有急事，明天上午能准许我请半天假吗？ 请对方批准自己干某事必加使役「〜させていただけますか（取らせて）」，切忌漏掉使役。 委婉请求上级准许自己请假或做某事，黄金职场句型「V使役て形＋もらう／いただく（取らせていただけますか）」。"
+  },
+  "VAR14-G63_q.mp3": "843733b03b33",
+  "VAR14-G63_exp.mp3": "5d54b01de63f",
+  "meta:VAR14-G63": {
+    "q_audio": "./audio/VAR14-G63_q.mp3?v=843733b0",
+    "exp_audio": "./audio/VAR14-G63_exp.mp3?v=5d54b01d",
+    "spoken_text": "这种药药效很强，不要一天吃好几次，务必每隔六小时服用一次。 强调中间隔开固定间隔再重复，数量词后接「おきに」。 「数量＋おきに」强调中间必须严格留出固定间隔（每隔六小时服一次药）。"
+  },
+  "VAR14-G64_q.mp3": "e4cf1553b811",
+  "VAR14-G64_exp.mp3": "04a7781a9ae3",
+  "meta:VAR14-G64": {
+    "q_audio": "./audio/VAR14-G64_q.mp3?v=e4cf1553",
+    "exp_audio": "./audio/VAR14-G64_exp.mp3?v=04a7781a",
+    "spoken_text": "不能光因为餐厅价钱贵，就觉得一定合自己口味。 看到句尾部分否定「とは限らない」，直接配唯一搭档「必ずしも」。 「必ずしも〜とは限らない／〜わけではない」固定部分否定呼应「未必一定就合口味」。"
+  },
+  "VAR14-G65_q.mp3": "455fd1e09a9d",
+  "VAR14-G65_exp.mp3": "64a5b571758a",
+  "meta:VAR14-G65": {
+    "q_audio": "./audio/VAR14-G65_q.mp3?v=455fd1e0",
+    "exp_audio": "./audio/VAR14-G65_exp.mp3?v=64a5b571",
+    "spoken_text": "她作为职业翻译家活跃于业内的同时，还在给当地的孩子们朗读绘本。 一人同时兼顾两项事业或动作，动词原形后直接接「と同時に」。 「〜と同時に」既可表两件事瞬间同步发生，也可表一个人「同时兼顾两种身份或活动」。"
+  },
+  "VAR14-G66_q.mp3": "4cb38c6a6639",
+  "VAR14-G66_exp.mp3": "a818c40fb14f",
+  "meta:VAR14-G66": {
+    "q_audio": "./audio/VAR14-G66_q.mp3?v=4cb38c6a",
+    "exp_audio": "./audio/VAR14-G66_exp.mp3?v=a818c40f",
+    "spoken_text": "那家茶室与其说是咖啡馆，倒不如说更像一间沉静的小型私人图书馆。 前项说法略显普通、后项给出更贴切定位，必选「というより」。 「Aというより、B」意为「与其说是A，倒不如说更像是B」，用后项更精准地重新定性。"
+  },
+  "VAR14-G67_q.mp3": "cdbce6848fcc",
+  "VAR14-G67_exp.mp3": "3ae3c4852894",
+  "meta:VAR14-G67": {
+    "q_audio": "./audio/VAR14-G67_q.mp3?v=cdbce684",
+    "exp_audio": "./audio/VAR14-G67_exp.mp3?v=3ae3c485",
+    "spoken_text": "从三月下旬到四月初这段时间，河岸两旁的樱花道将迎来最佳观赏期。 看见「时间A＋から＋时间B」，顺手接「にかけて」表示连续跨度。 「AからBにかけて」表示从起点A一直绵延到终点B的大致连续时段或地理区域。"
+  },
+  "VAR14-G68_q.mp3": "950f9e7a7046",
+  "VAR14-G68_exp.mp3": "4faff84158ff",
+  "meta:VAR14-G68": {
+    "q_audio": "./audio/VAR14-G68_q.mp3?v=950f9e7a",
+    "exp_audio": "./audio/VAR14-G68_exp.mp3?v=4faff841",
+    "spoken_text": "偏偏只因为一不小心忘了定闹钟，竟然错过了重要的首班列车。 「一个小失误＋酿成遗憾恶果」，牢牢锁死「ばかりに」。 「〜ばかりに」表示强烈懊悔「偏偏就只因为这一个小疏忽，竟酿成了后面的惨痛后果」。"
+  },
+  "VAR14-G69_q.mp3": "c80f8d7058cf",
+  "VAR14-G69_exp.mp3": "528826e3ef43",
+  "meta:VAR14-G69": {
+    "q_audio": "./audio/VAR14-G69_q.mp3?v=c80f8d70",
+    "exp_audio": "./audio/VAR14-G69_exp.mp3?v=528826e3",
+    "spoken_text": "因为初次登台实在太过紧张，原本背得滚瓜烂熟的台词一瞬间从脑子里飞走了。 情绪过头（「緊張／喜び／怒り」）导致失控后果，用「た形＋あまり」。 「Vた／Nの＋あまり」表示某种情绪或状态过度到了极点，以致失控引发意想不到的结果。"
+  },
+  "VAR14-G70_q.mp3": "e33308e85bb0",
+  "VAR14-G70_exp.mp3": "9a0d7dead285",
+  "meta:VAR14-G70": {
+    "q_audio": "./audio/VAR14-G70_q.mp3?v=e33308e8",
+    "exp_audio": "./audio/VAR14-G70_exp.mp3?v=9a0d7dea",
+    "spoken_text": "自己明明一次也没守过截止日期，却偏偏严厉指责后辈晚交。 吐槽别人言行双标、带明显不满和讽刺，直选「くせに」。 「〜くせに」带着强烈鄙夷和不满吐槽「明明自己如何如何，却偏偏还好意思…」。"
+  },
+  "VAR14-G71_q.mp3": "bf97690b0d7f",
+  "VAR14-G71_exp.mp3": "59779b7fdb20",
+  "meta:VAR14-G71": {
+    "q_audio": "./audio/VAR14-G71_q.mp3?v=bf97690b",
+    "exp_audio": "./audio/VAR14-G71_exp.mp3?v=59779b7f",
+    "spoken_text": "下午去银行转账的时候，顺便到旁边的邮局把包裹寄了吧。 「办主事A时顺手捎带办B」，唯一顺路句型「ついでに」。 「V原形／Vた／Nの＋ついでに」表示借着办主事A的机会，顺路把次要事B一并办了。"
+  },
+  "VAR14-G72_q.mp3": "eb60a0f6b2a9",
+  "VAR14-G72_exp.mp3": "9cbf17ff3e70",
+  "meta:VAR14-G72": {
+    "q_audio": "./audio/VAR14-G72_q.mp3?v=eb60a0f6",
+    "exp_audio": "./audio/VAR14-G72_exp.mp3?v=9cbf17ff",
+    "spoken_text": "好不容易来泡温泉旅行，他却在房间里净回工作邮件，完全不肯歇一歇。 区分双胞胎：「Vて＋ばかりいる（净干这事带埋怨）」≠「Vた＋ばかりだ（刚刚做完）」。 「Vて＋ばかりいる」带责备语气，吐槽「净干这一件事、老是只顾着回工作邮件」。"
+  },
+  "VAR14-G73_q.mp3": "c2e08ef8481f",
+  "VAR14-G73_exp.mp3": "d1e0239ca3cc",
+  "meta:VAR14-G73": {
+    "q_audio": "./audio/VAR14-G73_q.mp3?v=c2e08ef8",
+    "exp_audio": "./audio/VAR14-G73_exp.mp3?v=d1e0239c",
+    "spoken_text": "参考专家意见分析了三个月数据，结果终于查明了销量停滞的真正原因。 长期调查、实验或讨论后得出明确结论，用客观因果「た結果」。 「Vた＋結果」客观严谨地交代经过一段长期努力、调查或实验后最终得出的结论。"
+  },
+  "VAR14-V01_q.mp3": "bf5592a356ff",
+  "VAR14-V01_exp.mp3": "982b6c3bc696",
+  "meta:VAR14-V01": {
+    "q_audio": "./audio/VAR14-V01_q.mp3?v=bf5592a3",
+    "exp_audio": "./audio/VAR14-V01_exp.mp3?v=982b6c3b",
+    "spoken_text": "正在一点一点地积攒去欧洲旅行的费用。 动词「貯める」带假名尾巴必走训读「ためる → ためて」，音读「ちょ」只用于「貯金」。 单汉字带假名尾巴的动词「貯める」一律走和语训读「ためる → ためて」；双汉字合成词「貯金」才念音读「ちょきん」。"
+  },
+  "VAR14-V02_q.mp3": "ef1cfe3d105e",
+  "VAR14-V02_exp.mp3": "147859ab1c8a",
+  "meta:VAR14-V02": {
+    "q_audio": "./audio/VAR14-V02_q.mp3?v=ef1cfe3d",
+    "exp_audio": "./audio/VAR14-V02_exp.mp3?v=147859ab",
+    "spoken_text": "没量尺寸就买的书架，居然严丝合缝地正好塞进墙缝里，真让人吃惊。 形容尺寸刚好严丝合缝必选「ぴったり」，卡线勉强才用「ぎりぎり」。 「ぴったり」专门形容尺寸、时间或品味严丝合缝、不多不少刚刚好。"
+  },
+  "VAR14-V03_q.mp3": "dacfd8fd6206",
+  "VAR14-V03_exp.mp3": "d14f883e43b4",
+  "meta:VAR14-V03": {
+    "q_audio": "./audio/VAR14-V03_q.mp3?v=dacfd8fd",
+    "exp_audio": "./audio/VAR14-V03_exp.mp3?v=d14f883e",
+    "spoken_text": "公园的广场被高大的樱花树环绕着。 区分「囲む＝かこむ（环绕）」与「包む＝つつむ（包裹）」，受身读「かこまれて」。 动词「囲む（围绕、围坐）」训读为「かこむ」，被动形为「かこまれる → かこまれて」。"
   },
   "VAR11-01_q.mp3": "165bf277f917",
   "VAR11-01_exp.mp3": "8654c23ce5ae",
