@@ -657,8 +657,14 @@ def _deterministic_coach_synthesis(fact_sheet: dict) -> dict:
     if repairs:
         findings[-1] = f"每日自检已自动追回 {len(repairs)} 项被误压的真实连胜进度，确保每一道做对的题都如实算数。"
 
+    _qcap = 60
+    try:
+        import tutor_prefs as _tp
+        _qcap = int(_tp.deck_cap(day=str(fact_sheet.get("plan_date") or "")[:10] or None))
+    except Exception:
+        pass
     today_focus = (
-        f"今日 60 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换久未见的新考点与 2/3 到期收割题；"
+        f"今日 {_qcap} 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换久未见的新考点与 2/3 到期收割题；"
         f"24 张记词同步压低隔日重复并补充全新高频词。"
     )
     radio_top = quiz_bns[0] if quiz_bns else (bns[0] if bns else None)
@@ -944,7 +950,7 @@ def _render_markdown(doc: dict) -> str:
     if audit.get("verified"):
         sc = audit.get("subject_counts") or {}
         lines.append(
-            f"- 今日 60 题实盘校验：语法 `{sc.get('语法', 0)}` · 听力 `{sc.get('听力', 0)}` · 活用 `{sc.get('活用', 0)}` · 词汇 `{sc.get('词汇', 0)}`（新/久未见占比 `{audit.get('fresh_total_pct', 0)}%`，昨日过关误返 `{audit.get('bounced_clean_count', 0)}` 题，未做原句重复 `{audit.get('untouched_verbatim_repeat_count', 0)}` 题，听力原录音重复 `{audit.get('untouched_listening_repeat_count', 0)}` 题）"
+            f"- 今日 {audit.get('total_points', 60)} 题实盘校验：语法 `{sc.get('语法', 0)}` · 听力 `{sc.get('听力', 0)}` · 活用 `{sc.get('活用', 0)}` · 词汇 `{sc.get('词汇', 0)}`（新/久未见占比 `{audit.get('fresh_total_pct', 0)}%`，昨日过关误返 `{audit.get('bounced_clean_count', 0)}` 题，未做原句重复 `{audit.get('untouched_verbatim_repeat_count', 0)}` 题，听力原录音重复 `{audit.get('untouched_listening_repeat_count', 0)}` 题）"
         )
     if runway.get("verified"):
         lines.append(

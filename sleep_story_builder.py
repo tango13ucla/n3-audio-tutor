@@ -35,9 +35,6 @@ import wave
 from typing import Any
 from zoneinfo import ZoneInfo
 
-import edge_tts
-import numpy as np
-
 import sleep_soundscape as ss
 
 PT_TZ = ZoneInfo("America/Los_Angeles")
@@ -454,6 +451,7 @@ EVERYDAY_STORIES: list[dict[str, Any]] = [
 
 
 async def _synth_mp3(text: str, voice: str, rate: str, pitch: str, out_mp3: str) -> None:
+    import edge_tts
     for attempt in range(4):
         try:
             await edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch).save(out_mp3)
@@ -465,8 +463,9 @@ async def _synth_mp3(text: str, voice: str, rate: str, pitch: str, out_mp3: str)
             await asyncio.sleep(1.5 * (attempt + 1))
 
 
-def _load_silk_pcm(mp3_path: str, sr: int = 24000, target_rms: float = 0.088) -> np.ndarray:
+def _load_silk_pcm(mp3_path: str, sr: int = 24000, target_rms: float = 0.088) -> Any:
     """Decode neural MP3 through warm bedtime silk EQ so voices sound soft, never sharp."""
+    import numpy as np
     af = (
         "highpass=f=85,"
         "equalizer=f=220:t=q:w=1.0:g=2.6,"
@@ -492,14 +491,107 @@ def _load_silk_pcm(mp3_path: str, sr: int = 24000, target_rms: float = 0.088) ->
     return arr
 
 
+def plan_sleep_timeline(
+    blocks: list[dict[str, Any]],
+    mode: str,
+    intro_lead_s: float = 11.0,
+    base_outro_s: float = 90.0,
+    target_min_sec: float = 965.0,
+    max_extra_gap: float = 4.8,
+) -> tuple[list[dict[str, Any]], float, float]:
+    """
+    Pure-Python deterministic bedtime timeline planner.
+    Guarantees every story x night (Nights 1, 2, and pure-Japanese Night 3, including 22-beat stories)
+    naturally lands >= target_min_sec (>= 16.0 min, safely above the 900s CI sanctuary floor):
+      1. Computes natural duration after Pass 1 + Pass 2 drift.
+      2. If even max_extra_gap cannot reach target_min_sec, inserts an ultra-soft 0.78x whisper-drift
+         replay of Acts 1-3 right before Act 4 (reusing existing voice audio, zero extra TTS).
+      3. Gently tunes calm piano breathing pauses (<= max_extra_gap).
+      4. Smoothly extends the Kyoto felt-piano & rain outro tail if still below target_min_sec.
+    Returns (laid_out_blocks, total_sec, outro_tail_sec).
+    """
+    work = [dict(b) for b in blocks]
+
+    def _layout(seq: list[dict[str, Any]], extra_gap: float = 0.0) -> float:
+        t_ = intro_lead_s
+        for bi_, blk_ in enumerate(seq):
+            d_ = float(blk_["dur_sec"])
+            blk_["start_sec"] = round(t_, 2)
+            blk_["end_sec"] = round(t_ + d_, 2)
+            if bi_ == len(seq) - 1:
+                t_ += d_
+            else:
+                g_ = float(blk_["gap_after"]) + (extra_gap if blk_["kind"] != "zh" else 0.0)
+                t_ += d_ + g_
+        return t_
+
+    outro_tail_s = float(base_outro_s)
+    cur_t = _layout(work, 0.0)
+    non_zh = max(1, sum(1 for b_ in work[:-1] if b_["kind"] != "zh"))
+    max_with_gap = cur_t + non_zh * max_extra_gap + outro_tail_s
+
+    # If a shorter 22-beat story or pure-Japanese Night 3 falls short even with gentle breathing gaps,
+    # add an ultra-soft 0.78x pure-Japanese whisper drift of Acts 1-3 right before Act 4 lullaby.
+    if max_with_gap < target_min_sec:
+        act4_pos = next((i for i, b in enumerate(work) if int(b["act"]) >= 4), len(work))
+        whisper_blocks: list[dict[str, Any]] = []
+        for b in work[:act4_pos]:
+            if b["kind"] == "ja":
+                wb = {
+                    "kind": "ja_repeat",
+                    "idx": b["idx"],
+                    "act": b["act"],
+                    "text_ja": b["text_ja"],
+                    "hint_zh": b["hint_zh"],
+                    "dur_sec": b["dur_sec"],
+                    "gap_after": 4.4 if mode == "pure" else 3.8,
+                }
+                if "arr" in b and b["arr"] is not None:
+                    wb["arr"] = (b["arr"] * 0.78).astype(b["arr"].dtype)
+                whisper_blocks.append(wb)
+        if whisper_blocks:
+            work = work[:act4_pos] + whisper_blocks + work[act4_pos:]
+            cur_t = _layout(work, 0.0)
+
+    if cur_t + outro_tail_s < target_min_sec:
+        non_zh = max(1, sum(1 for b_ in work[:-1] if b_["kind"] != "zh"))
+        extra = min(max_extra_gap, max(0.0, (target_min_sec + 15.0 - (cur_t + outro_tail_s)) / float(non_zh)))
+        cur_t = _layout(work, extra)
+
+    if cur_t + outro_tail_s < target_min_sec:
+        outro_tail_s = round(max(outro_tail_s, target_min_sec + 10.0 - cur_t), 1)
+
+    total_sec = round(cur_t + outro_tail_s, 2)
+    return work, total_sec, outro_tail_s
+
+
+def validate_sleep_episode(ep_meta: dict[str, Any], mp3_path: str) -> list[str]:
+    """Self-validates a mastered bedtime story against Gate 33 invariants before committing to manifest."""
+    errs: list[str] = []
+    if not os.path.exists(mp3_path) or os.path.getsize(mp3_path) <= 2_000_000:
+        errs.append(f"MP3 missing or too small: {mp3_path}")
+    dur = float(ep_meta.get("duration_sec") or 0.0)
+    if dur < 900.0:
+        errs.append(f"duration_sec {dur:.1f}s < 900.0s")
+    for field in ("title_zh", "subtitle_zh"):
+        if "—" in str(ep_meta.get(field) or ""):
+            errs.append(f"em-dash found in {field}")
+    for sc in (ep_meta.get("timeline") or []):
+        if "—" in str(sc.get("hint_zh") or ""):
+            errs.append("em-dash found in timeline hint_zh")
+            break
+    return errs
+
+
 async def build_story_episode(target_date: str, version_suffix: str = "") -> dict[str, Any]:
+    import numpy as np
     cyc = cycle_info(target_date)
     story = EVERYDAY_STORIES[int(cyc["story_no"]) % len(EVERYDAY_STORIES)]
     mode = cyc["mode"]
     sr = 24000
 
     intro_lead_s = 11.0
-    outro_tail_s = 72.0
+    outro_tail_s = 90.0
 
     blocks: list[dict[str, Any]] = []
     with tempfile.TemporaryDirectory(prefix="sleep_beat_") as tmp:
@@ -519,6 +611,7 @@ async def build_story_episode(target_date: str, version_suffix: str = "") -> dic
                     "text_ja": "",
                     "hint_zh": cue_zh,
                     "arr": zarr,
+                    "dur_sec": zarr.size / float(sr),
                     "gap_after": 0.95,
                 })
 
@@ -554,6 +647,7 @@ async def build_story_episode(target_date: str, version_suffix: str = "") -> dic
                 "text_ja": full_ja,
                 "hint_zh": cue_zh,
                 "arr": ja1_arr,
+                "dur_sec": ja1_arr.size / float(sr),
                 "gap_after": gap_after_1,
             })
 
@@ -569,6 +663,7 @@ async def build_story_episode(target_date: str, version_suffix: str = "") -> dic
                     "text_ja": full_ja,
                     "hint_zh": cue_zh,
                     "arr": ja2_arr,
+                    "dur_sec": ja2_arr.size / float(sr),
                     "gap_after": 4.2,
                 })
 
@@ -589,6 +684,7 @@ async def build_story_episode(target_date: str, version_suffix: str = "") -> dic
                 "text_ja": "",
                 "hint_zh": drift_bridge_zh,
                 "arr": barr,
+                "dur_sec": barr.size / float(sr),
                 "gap_after": 2.4,
             }]
             for b in blocks[:act4_pos]:
@@ -601,6 +697,7 @@ async def build_story_episode(target_date: str, version_suffix: str = "") -> dic
                         "text_ja": b["text_ja"],
                         "hint_zh": b["hint_zh"],
                         "arr": (b["arr"] * 0.88).astype(np.float32),
+                        "dur_sec": b["dur_sec"],
                         "gap_after": 3.4,
                     })
             blocks = blocks[:act4_pos] + drift_blocks + blocks[act4_pos:]
@@ -617,33 +714,20 @@ async def build_story_episode(target_date: str, version_suffix: str = "") -> dic
                         "text_ja": b["text_ja"],
                         "hint_zh": b["hint_zh"],
                         "arr": (b["arr"] * 0.88).astype(np.float32),
+                        "dur_sec": b["dur_sec"],
                         "gap_after": 4.2,
                     })
             blocks = blocks[:act4_pos] + drift_blocks + blocks[act4_pos:]
 
-        outro_tail_s = 90.0
+        # Deterministic timeline planner: guarantees >= 16.0 min across ALL stories & ALL 3 nights
+        blocks, total_sec, outro_tail_s = plan_sleep_timeline(
+            blocks,
+            mode=mode,
+            intro_lead_s=intro_lead_s,
+            base_outro_s=outro_tail_s,
+            target_min_sec=965.0,
+        )
 
-        def _layout(extra_gap: float = 0.0) -> float:
-            t_ = intro_lead_s
-            for bi_, blk_ in enumerate(blocks):
-                d_ = blk_["arr"].size / float(sr)
-                blk_["start_sec"] = round(t_, 2)
-                blk_["end_sec"] = round(t_ + d_, 2)
-                if bi_ == len(blocks) - 1:
-                    t_ += d_
-                else:
-                    g_ = float(blk_["gap_after"]) + (extra_gap if blk_["kind"] != "zh" else 0.0)
-                    t_ += d_ + g_
-            return t_
-
-        # Layout timeline (gently tune calm piano pockets so every night is >= 16 min, never rushed)
-        cur_t = _layout()
-        if cur_t + outro_tail_s < 975.0:
-            non_zh = max(1, sum(1 for b_ in blocks[:-1] if b_["kind"] != "zh"))
-            extra = min(4.5, (990.0 - (cur_t + outro_tail_s)) / float(non_zh))
-            cur_t = _layout(extra)
-
-        total_sec = cur_t + outro_tail_s
         stem = np.zeros(int(round(total_sec * sr)), dtype=np.float32)
         timeline: list[dict[str, Any]] = []
         for blk in blocks:
@@ -674,6 +758,10 @@ async def build_story_episode(target_date: str, version_suffix: str = "") -> dic
         fname = f"sleep_{target_date}{version_suffix}.mp3"
         out_mp3 = os.path.join(SLEEP_DIR, fname)
 
+        # Transactional snapshot so a failed or short sleep build NEVER corrupts audio/sleep/manifest.json
+        prev_manifest_bytes = open(ss.MANIFEST_PATH, "rb").read() if os.path.exists(ss.MANIFEST_PATH) else None
+        prev_mp3_existed = os.path.exists(out_mp3)
+
         zh_sec = sum(b["end_sec"] - b["start_sec"] for b in blocks if b["kind"] == "zh")
         meta = {
             "date": target_date,
@@ -687,17 +775,32 @@ async def build_story_episode(target_date: str, version_suffix: str = "") -> dic
             "title_zh": story["title_zh"],
             "subtitle_zh": story["subtitle_zh"],
             "ambience": story["ambience"],
+            "outro_tail_sec": round(outro_tail_s, 1),
             "voice": "Nanami+Xiaoxiao(silk)",
             "voice_engine": "edge-silk/Nanami+Xiaoxiao",
             "acts": story["acts"],
             "timeline": timeline,
             "zh_share_pct": round(100.0 * zh_sec / max(1.0, total_sec), 1),
         }
-        ep_meta = ss.master_bedtime_episode(stem_wav, meta, out_mp3, bitrate="80k")
-        ss.save_episode_to_manifest(ep_meta)
+        try:
+            ep_meta = ss.master_bedtime_episode(stem_wav, meta, out_mp3, bitrate="80k")
+            val_errs = validate_sleep_episode(ep_meta, out_mp3)
+            if val_errs:
+                raise RuntimeError(f"Bedtime episode failed self-validation: {'; '.join(val_errs)}")
+            ss.save_episode_to_manifest(ep_meta)
+        except Exception:
+            if prev_manifest_bytes is not None:
+                open(ss.MANIFEST_PATH, "wb").write(prev_manifest_bytes)
+            if not prev_mp3_existed and os.path.exists(out_mp3):
+                try:
+                    os.remove(out_mp3)
+                except OSError:
+                    pass
+            raise
+
         print(
             f"[sleep-builder] Built {target_date} ({cyc['label_zh']}): {story['title_ja']} "
-            f"| {ep_meta['duration_sec']/60:.1f} min | ZH={meta['zh_share_pct']}% | {fname}",
+            f"| {ep_meta['duration_sec']/60:.1f} min | outro={outro_tail_s:.0f}s | ZH={meta['zh_share_pct']}% | {fname}",
             flush=True,
         )
         return ep_meta
@@ -709,25 +812,36 @@ def main() -> int:
     parser.add_argument("--ensure-today", action="store_true", help="Build today's bedtime story if not yet built with beat-by-beat engine")
     parser.add_argument("--force", action="store_true", help="Force rebuild even if today's episode exists")
     parser.add_argument("--suffix", default="", help="Optional filename suffix (e.g. _v2 for cache busting)")
+    parser.add_argument("--soft-fail", action="store_true", help="Roll back & exit 0 on error so optional bedtime story never blocks core N3 study release")
     args = parser.parse_args()
 
     target_date = (args.date or "").strip()[:10] or datetime.datetime.now(PT_TZ).date().isoformat()
     if args.ensure_today and not args.force:
         mf = ss.load_manifest()
         existing = next((e for e in (mf.get("episodes") or []) if str(e.get("date") or "")[:10] == target_date), None)
-        if existing and str(existing.get("voice_engine") or "").startswith("edge-silk/"):
-            print(f"[sleep-builder] {target_date} already built ({existing.get('title_ja')}); skipping.", flush=True)
+        if (
+            existing
+            and str(existing.get("voice_engine") or "").startswith("edge-silk/")
+            and float(existing.get("duration_sec") or 0.0) >= 900.0
+        ):
+            print(f"[sleep-builder] {target_date} already built ({existing.get('title_ja')}, {existing.get('duration_sec')}s); skipping.", flush=True)
             return 0
 
-    coro = build_story_episode(target_date, version_suffix=args.suffix)
     try:
-        asyncio.get_running_loop()
-    except RuntimeError:
-        asyncio.run(coro)
-    else:
-        import concurrent.futures
-        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-            pool.submit(asyncio.run, coro).result()
+        coro = build_story_episode(target_date, version_suffix=args.suffix)
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            asyncio.run(coro)
+        else:
+            import concurrent.futures
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+                pool.submit(asyncio.run, coro).result()
+    except Exception as e:
+        print(f"[sleep-builder] WARNING: bedtime story build failed ({e}); previous sleep archive preserved.", flush=True)
+        if args.soft_fail:
+            return 0
+        raise
     return 0
 
 

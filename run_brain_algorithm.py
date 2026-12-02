@@ -1311,7 +1311,7 @@ def main():
         if os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], check=False)
         if os.path.exists(os.path.join(BASE_DIR, "sleep_story_builder.py")):
-            subprocess.run([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today"], check=False)
+            subprocess.run([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today", "--soft-fail"], check=False)
     elif not sync_only:
         subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_neural_audio.py")], check=True)
         if not radio_locked:
@@ -1319,7 +1319,7 @@ def main():
         if os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], check=False)
         if os.path.exists(os.path.join(BASE_DIR, "sleep_story_builder.py")):
-            subprocess.run([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today"], check=False)
+            subprocess.run([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today", "--soft-fail"], check=False)
 
     if not sync_only:
         subprocess.run([sys.executable, os.path.join(BASE_DIR, "build_html.py")], check=True)

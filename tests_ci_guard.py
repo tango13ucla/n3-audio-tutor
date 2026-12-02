@@ -2287,7 +2287,51 @@ def test_v99_kyoto_bedtime_story_sanctuary_guard() -> None:
     assert 'id="radio-sleep-stage"' in bh_txt and 'id="rsub-sleep"' in bh_txt, "Sleep sanctuary stage/tab missing in build_html.py"
     assert "n3_sleep_progress_v1" in bh_txt, "Sleep progress must stay local-only (zero N3 study check-in pollution)"
 
-    # 4. If audio/sleep/manifest.json exists, validate every archived bedtime episode
+    # 4. Zero-dependency regression test: ALL bedtime stories x ALL 3 nights MUST land >= 930s (safely above 900s floor)
+    import sleep_story_builder as ssb  # Must import cleanly in zero-dependency CI (lazy edge_tts/numpy)!
+    assert hasattr(ssb, "plan_sleep_timeline") and hasattr(ssb, "validate_sleep_episode"), "sleep_story_builder missing planner/validator"
+    ssb_src = (BASE_DIR / "sleep_story_builder.py").read_text(encoding="utf-8")
+    assert "--soft-fail" in ssb_src and "prev_manifest_bytes" in ssb_src, "sleep_story_builder must support --soft-fail and transactional rollback"
+    rba_src = (BASE_DIR / "run_brain_algorithm.py").read_text(encoding="utf-8")
+    assert "--soft-fail" in rba_src, "run_brain_algorithm.py must pass --soft-fail so optional sleep story never blocks core N3 release"
+    for wf_name in ("daily-n3-brain.yml", "morning-refresh-alarm.yml", "night-owl-relay.yml"):
+        wf_txt = (BASE_DIR / ".github" / "workflows" / wf_name).read_text(encoding="utf-8")
+        assert "[fault-isolation]" in wf_txt, f"{wf_name} missing [fault-isolation] sleep rollback guard so core learning never stalls"
+
+    sim_nights = 0
+    for story in ssb.EVERYDAY_STORIES:
+        for field in ("title_zh", "subtitle_zh"):
+            assert "—" not in str(story.get(field) or ""), f"Em-dash forbidden in story {story.get('slug')} {field}"
+        for night_mode in ("beat_twice", "beat_once", "pure"):
+            sim_blocks = []
+            for idx, (act, cue_zh, ja_sents) in enumerate(story["beats"]):
+                assert "—" not in str(cue_zh or ""), f"Em-dash forbidden in story {story.get('slug')} cue_zh"
+                is_lul = act >= 4
+                full_ja = "".join(ja_sents)
+                # Conservative fast TTS duration lower bound (0.12s/char JA, 0.14s/char ZH)
+                ja_dur = max(1.6, len(full_ja) * 0.12 + max(0, len(ja_sents) - 1) * 0.55)
+                if not is_lul and night_mode in ("beat_twice", "beat_once"):
+                    sim_blocks.append({"kind": "zh", "idx": idx, "act": act, "text_ja": "", "hint_zh": cue_zh, "dur_sec": max(1.0, len(cue_zh) * 0.14), "gap_after": 0.95})
+                rep_now = (not is_lul) and (night_mode == "beat_twice")
+                gap1 = 1.45 if rep_now else (6.5 if is_lul else (5.2 if night_mode == "pure" else 4.5))
+                sim_blocks.append({"kind": "ja", "idx": idx, "act": act, "text_ja": full_ja, "hint_zh": cue_zh, "dur_sec": ja_dur, "gap_after": gap1})
+                if rep_now:
+                    sim_blocks.append({"kind": "ja_repeat", "idx": idx, "act": act, "text_ja": full_ja, "hint_zh": cue_zh, "dur_sec": max(1.4, len(full_ja) * 0.11), "gap_after": 4.2})
+            act4_pos = next((i for i, b in enumerate(sim_blocks) if b["act"] >= 4), len(sim_blocks))
+            drift_blks = []
+            if night_mode in ("beat_twice", "beat_once"):
+                drift_blks.append({"kind": "zh", "idx": 900, "act": 3, "text_ja": "", "hint_zh": "bridge", "dur_sec": 3.5, "gap_after": 2.4})
+            for b in sim_blocks[:act4_pos]:
+                if b["kind"] == "ja":
+                    drift_blks.append({"kind": "ja_repeat", "idx": b["idx"], "act": b["act"], "text_ja": b["text_ja"], "hint_zh": b["hint_zh"], "dur_sec": b["dur_sec"], "gap_after": 3.4 if night_mode != "pure" else 4.2})
+            sim_blocks = sim_blocks[:act4_pos] + drift_blks + sim_blocks[act4_pos:]
+            _, tot_s, outro_s = ssb.plan_sleep_timeline(sim_blocks, mode=night_mode)
+            assert tot_s >= 930.0, f"Simulated sleep story {story.get('slug')} ({night_mode}) too short: {tot_s}s (<930s)"
+            assert tot_s <= 1320.0, f"Simulated sleep story {story.get('slug')} ({night_mode}) too long: {tot_s}s (>22m)"
+            assert outro_s >= 90.0, f"Simulated sleep story outro too short: {outro_s}s"
+            sim_nights += 1
+
+    # 5. If audio/sleep/manifest.json exists, validate every archived bedtime episode
     mf_path = BASE_DIR / "audio" / "sleep" / "manifest.json"
     if mf_path.exists():
         mf = json.loads(mf_path.read_text(encoding="utf-8"))
@@ -2302,7 +2346,7 @@ def test_v99_kyoto_bedtime_story_sanctuary_guard() -> None:
                 assert "—" not in str(ep.get(field) or ""), f"Em-dash forbidden in sleep story {field}: {ep.get(field)}"
             for sc in (ep.get("timeline") or []):
                 assert "—" not in str(sc.get("hint_zh") or ""), f"Em-dash forbidden in sleep hint_zh: {sc.get('hint_zh')}"
-    print("[PASS 33/34] v100 Kyoto Gentle Japanese Bedtime Story Sanctuary (lazy DSP, sw.js streaming, 7-ch mutex, zero check-in, & archive integrity) verified!")
+    print(f"[PASS 33/34] v100 Kyoto Gentle Japanese Bedtime Story Sanctuary ({sim_nights} simulated story-nights >=16m, fault isolation, lazy DSP, sw.js streaming, 7-ch mutex, & archive integrity) verified!")
 
 
 def test_v101_verbatim_podcast_review_and_true_landscape_guard() -> None:

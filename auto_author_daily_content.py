@@ -237,8 +237,10 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
             prefs["exam_date"] = str(_get_pi_sum(closed_study_day).get("exam_date") or "2027-07-04")
         except Exception:
             prefs["exam_date"] = "2027-07-04"
-    prefs["daily_load"] = {prefs["exam_date"]: {"load": "off", "why": "exam_day"}}
-    prefs.setdefault("load_caps", {"normal": 60, "light": 25, "off": 10})
+    _dl = dict(prefs.get("daily_load") or {})
+    _dl[prefs["exam_date"]] = {"load": "off", "why": "exam_day"}
+    prefs["daily_load"] = _dl
+    prefs.setdefault("load_caps", {"normal": 60, "light": 30, "off": 10})
     prefs.setdefault("grammar_audit_daily_count", 39)
     grammar_names = {str(p.get("name") or "") for p in (st_live.get("grammar_points") or []) if p.get("name")}
     relearn_all = [

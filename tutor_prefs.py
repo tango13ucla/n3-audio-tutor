@@ -66,10 +66,10 @@ def vocab_daily_count(prefs: dict | None = None, day: str | None = None) -> int:
     cur_day = day or study_date()
     if cur_day <= "2026-11-21":
         return 18
-    lv, _ = today_load(prefs, cur_day)
+    lv, why = today_load(prefs, cur_day)
     if lv == "off":
         return 12
-    if lv == "light":
+    if lv == "light" and why != "pre_exam_half_taper":
         return 18
     try:
         return max(12, min(40, int(prefs.get("vocab_daily_count", 24))))

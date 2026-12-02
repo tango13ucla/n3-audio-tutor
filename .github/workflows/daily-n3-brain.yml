@@ -346,7 +346,7 @@ jobs:
               sudo apt-get update -qq
               sudo apt-get install -y -qq --no-install-recommends ffmpeg
               pip install --quiet -U numpy scipy edge-tts certifi pykakasi
-              python sleep_story_builder.py --ensure-today
+              python sleep_story_builder.py --ensure-today --soft-fail
               touch "$RUNNER_TEMP/sleep_story_new"
             fi
           fi
@@ -379,7 +379,14 @@ jobs:
               python daily_progress_researcher.py --mode pre-deck
               python build_html.py
               python daily_progress_researcher.py --mode post-deck --strict
-              python tests_ci_guard.py
+              if ! python tests_ci_guard.py; then
+                echo "[fault-isolation] tests_ci_guard failed; rolling back optional audio/sleep/ so core N3 study pack never stalls..."
+                git checkout origin/main -- audio/sleep/ || true
+                git clean -fd audio/sleep/ || true
+                python build_html.py
+                python daily_progress_researcher.py --mode post-deck --strict
+                python tests_ci_guard.py
+              fi
             fi
             git add n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json index.html sw.js audio/
             [ -d video ] && git add -A video/ || true
@@ -505,7 +512,14 @@ jobs:
             python daily_progress_researcher.py --mode pre-deck
             python build_html.py
             python daily_progress_researcher.py --mode post-deck --strict
-            python tests_ci_guard.py
+            if ! python tests_ci_guard.py; then
+              echo "[fault-isolation] tests_ci_guard failed in morning-handoff; rolling back optional audio/sleep/ so core N3 study pack never stalls..."
+              git checkout origin/main -- audio/sleep/ || true
+              git clean -fd audio/sleep/ || true
+              python build_html.py
+              python daily_progress_researcher.py --mode post-deck --strict
+              python tests_ci_guard.py
+            fi
             git add n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json index.html sw.js audio/
             [ -d video ] && git add -A video/ || true
             [ -d img ] && git add -A img/ || true

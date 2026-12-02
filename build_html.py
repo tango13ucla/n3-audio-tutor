@@ -1058,7 +1058,8 @@ def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
             and (_days_since_last(p["id"]) >= 2 or resolve_point_streak(p["point_key"]) == 0)
         ]
         radio_synergy.sort(key=lambda p: _spaced_wave_key(p, allow_miss_top=True))
-        for p in radio_synergy[:5]:
+        _syn_cap = 3 if cap <= 35 else 5
+        for p in radio_synergy[:_syn_cap]:
             if len(chosen) >= cap:
                 break
             chosen.append(p)
@@ -1076,7 +1077,8 @@ def select_balanced_spaced_deck(candidates: list[dict], cap: int) -> list[dict]:
             and _days_since_last(p["id"]) >= _stale_gap
         ]
         stale_greens.sort(key=lambda p: (-_days_since_last(p["id"]), -p["exam_weight"], p["id"]))
-        for p in stale_greens[:3]:
+        _stale_cap = 2 if cap <= 35 else 3
+        for p in stale_greens[:_stale_cap]:
             if len(chosen) >= cap:
                 break
             chosen.append(p)

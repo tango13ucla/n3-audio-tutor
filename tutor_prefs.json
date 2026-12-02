@@ -1,8 +1,24 @@
 {
   "schema": "n3-tutor-prefs/3",
-  "generated_at": "2026-12-02T02:02-0800",
+  "generated_at": "2026-12-02T10:10-0800",
   "exam_date": "2026-12-06",
   "daily_load": {
+    "2026-12-02": {
+      "load": "light",
+      "why": "pre_exam_half_taper"
+    },
+    "2026-12-03": {
+      "load": "light",
+      "why": "pre_exam_half_taper"
+    },
+    "2026-12-04": {
+      "load": "light",
+      "why": "pre_exam_half_taper"
+    },
+    "2026-12-05": {
+      "load": "light",
+      "why": "pre_exam_half_taper"
+    },
     "2026-12-06": {
       "load": "off",
       "why": "exam_day"
@@ -10,7 +26,7 @@
   },
   "load_caps": {
     "normal": 60,
-    "light": 25,
+    "light": 30,
     "off": 10
   },
   "vocab_daily_count": 24,
@@ -43,6 +59,10 @@
     "〜きる／〜きれない",
     "N3L-368",
     "〜やすい／〜にくい",
+    "V-069",
+    "〜ほど〜ない",
+    "〜てはじめて",
+    "〜べきだ",
     "〜にちがいない",
     "〜しかない",
     "〜あいだ（に）",
@@ -60,11 +80,7 @@
     "〜がちだ",
     "〜うえで",
     "〜ついでに",
-    "〜にしては",
-    "〜ばかり",
-    "〜たとえ〜ても",
-    "〜たとたん",
-    "〜ということだ"
+    "〜にしては"
   ],
   "radio": {
     "prefer_tags": [
