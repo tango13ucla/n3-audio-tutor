@@ -1,51 +1,51 @@
 {
-  "closed_study_day": "2026-11-30",
-  "summarized_at_pt": "2026-12-01T04:05:35-08:00",
-  "day_events_count": 175,
+  "closed_study_day": "2026-12-01",
+  "summarized_at_pt": "2026-12-02T02:02:05-08:00",
+  "day_events_count": 114,
   "missed_or_unsure_points": [
-    "〜どころか",
-    "〜てばかりいる",
-    "うなずく",
-    "ざっと",
-    "さっと",
-    "いらいら",
-    "沈む",
-    "N3L-169",
-    "N3L-212",
-    "N3L-192",
-    "N3L-020",
-    "N3L-021",
-    "N3L-039",
-    "V-086",
-    "〜ごとに",
     "〜とともに",
-    "〜ということだ",
-    "〜ような気がする",
-    "少しも〜ない",
-    "〜おきに",
-    "〜うちに",
-    "〜なんか",
+    "〜ごとに",
+    "〜てたまらない",
+    "N3L-212",
     "T-013",
     "〜てもかまわない",
-    "〜にとって",
-    "V-065",
-    "T-028",
-    "〜ことはない",
-    "〜にちがいない",
-    "〜ように言う"
+    "N3L-020",
+    "〜ぶりに",
+    "〜ような気がする",
+    "〜からこそ",
+    "N3L-281",
+    "N3L-282",
+    "N3L-190",
+    "〜くらい／ぐらい",
+    "〜ために（原因）",
+    "〜あまり（に）",
+    "T-034",
+    "V-041",
+    "〜ば〜のに",
+    "〜こそ",
+    "ところだった",
+    "〜わけにはいかない",
+    "N3L-009",
+    "〜と同時に",
+    "〜ばかりか",
+    "〜きる／〜きれない",
+    "N3L-368",
+    "〜やすい／〜にくい"
   ],
-  "missed_vocab_words": [
-    "うなずく",
-    "ざっと",
-    "さっと",
-    "いらいら",
-    "沈む",
-    "備える",
-    "そっと",
-    "なまける",
-    "ふざける"
-  ],
+  "missed_vocab_words": [],
   "top_confusion_pairs": [
+    {
+      "point": "T-034",
+      "wrong_choice": "届って",
+      "count": 6,
+      "last_date": "20261201"
+    },
+    {
+      "point": "〜とともに",
+      "wrong_choice": "かわりに",
+      "count": 6,
+      "last_date": "20261201"
+    },
     {
       "point": "K-008",
       "wrong_choice": "存じており",
@@ -53,14 +53,26 @@
       "last_date": "20261127"
     },
     {
-      "point": "少しも〜ない",
-      "wrong_choice": "下げなかった",
+      "point": "〜てたまらない",
+      "wrong_choice": "かまわない",
       "count": 5,
-      "last_date": "20261130"
+      "last_date": "20261201"
     },
     {
-      "point": "〜とともに",
-      "wrong_choice": "かわりに",
+      "point": "〜てもかまわない",
+      "wrong_choice": "てたまらない",
+      "count": 5,
+      "last_date": "20261201"
+    },
+    {
+      "point": "〜あまり（に）",
+      "wrong_choice": "のおかげで",
+      "count": 5,
+      "last_date": "20261201"
+    },
+    {
+      "point": "少しも〜ない",
+      "wrong_choice": "下げなかった",
       "count": 5,
       "last_date": "20261130"
     },
@@ -77,44 +89,44 @@
       "last_date": "20261128"
     },
     {
+      "point": "V-041",
+      "wrong_choice": "歩かせた",
+      "count": 4,
+      "last_date": "20261201"
+    },
+    {
+      "point": "〜きる／〜きれない",
+      "wrong_choice": "やすい",
+      "count": 4,
+      "last_date": "20261201"
+    },
+    {
+      "point": "〜ごとに",
+      "wrong_choice": "までに",
+      "count": 4,
+      "last_date": "20261201"
+    },
+    {
       "point": "〜てばかりいる",
       "wrong_choice": "たばかりで",
       "count": 4,
       "last_date": "20261130"
     },
     {
-      "point": "〜てたまらない",
-      "wrong_choice": "かまわない",
-      "count": 4,
-      "last_date": "20261126"
-    },
-    {
-      "point": "T-034",
-      "wrong_choice": "届って",
-      "count": 4,
-      "last_date": "20261124"
-    },
-    {
-      "point": "K-014",
-      "wrong_choice": "お聞きになり",
-      "count": 4,
-      "last_date": "20261124"
-    },
-    {
-      "point": "〜てもかまわない",
-      "wrong_choice": "てたまらない",
+      "point": "〜からこそ",
+      "wrong_choice": "ばかりに",
       "count": 3,
-      "last_date": "20261130"
+      "last_date": "20261201"
+    },
+    {
+      "point": "〜ような気がする",
+      "wrong_choice": "ように気がする",
+      "count": 3,
+      "last_date": "20261201"
     },
     {
       "point": "〜おきに",
       "wrong_choice": "うちに",
-      "count": 3,
-      "last_date": "20261130"
-    },
-    {
-      "point": "〜ごとに",
-      "wrong_choice": "までに",
       "count": 3,
       "last_date": "20261130"
     },
@@ -141,30 +153,6 @@
       "wrong_choice": "だけでも",
       "count": 3,
       "last_date": "20261126"
-    },
-    {
-      "point": "〜しだい",
-      "wrong_choice": "決めるしだい",
-      "count": 3,
-      "last_date": "20261126"
-    },
-    {
-      "point": "謙譲語特殊動詞组",
-      "wrong_choice": "ご覧",
-      "count": 3,
-      "last_date": "20261125"
-    },
-    {
-      "point": "〜ところだ",
-      "wrong_choice": "ばかり",
-      "count": 3,
-      "last_date": "20261121"
-    },
-    {
-      "point": "〜ようとする",
-      "wrong_choice": "たばかりだ",
-      "count": 3,
-      "last_date": "20261120"
     }
   ],
   "leech_words": [
@@ -241,31 +229,59 @@
   ],
   "leech_points": [
     {
-      "id": "N3L-169",
-      "point": "〜ていただけないでしょうか",
-      "lapses": 6,
+      "id": "G-011",
+      "point": "〜あまり（に）",
+      "lapses": 7,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "N3L-190",
       "point": "お渡しできます",
-      "lapses": 5,
+      "lapses": 7,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "N3L-281",
       "point": "相談への返答",
-      "lapses": 5,
+      "lapses": 7,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "G-070",
       "point": "〜とともに",
+      "lapses": 6,
+      "d": 10.0,
+      "status": "red"
+    },
+    {
+      "id": "N3L-169",
+      "point": "〜ていただけないでしょうか",
+      "lapses": 6,
+      "d": 9.34,
+      "status": "yellow"
+    },
+    {
+      "id": "N3L-212",
+      "point": "〜分もあれば",
+      "lapses": 5,
+      "d": 10.0,
+      "status": "red"
+    },
+    {
+      "id": "G-020",
+      "point": "〜ごとに",
       "lapses": 5,
       "d": 9.41,
+      "status": "red"
+    },
+    {
+      "id": "N3L-009",
+      "point": "〜ちゃう",
+      "lapses": 5,
+      "d": 9.35,
       "status": "red"
     },
     {
@@ -276,8 +292,10 @@
       "status": "yellow"
     }
   ],
-  "looked_up_expressions": [],
-  "looked_up_words_count": 23,
+  "looked_up_expressions": [
+    "VAR14-L04"
+  ],
+  "looked_up_words_count": 24,
   "top_looked_up_words": [
     {
       "surface": "こっそり",
@@ -393,8 +411,13 @@
       "surface": "なかった",
       "count": 1,
       "last_ts": "2026-11-28T03:07:45.000Z"
+    },
+    {
+      "surface": "し",
+      "count": 1,
+      "last_ts": "2026-12-02T07:46:25.000Z"
     }
   ],
   "recent_radio_feedback": [],
-  "ever_seen_cards_count": 590
+  "ever_seen_cards_count": 612
 }
