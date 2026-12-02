@@ -2659,44 +2659,12 @@ def test_v117_wave14_anti_verbatim_repeat_and_listening_freshness() -> None:
     assert audit.get("unpicked_fresh_variant_count", 0) == 0, f"Unpicked fresh variants left unused: {audit}"
     assert audit.get("untouched_listening_repeat_count", 0) <= 2, f"Too many verbatim listening repeats: {audit}"
     print(
-        f"[PASS 41/42] v117 Wave-14 (+180 studio cards, 58 blind-ear listening w/ listen_parts, "
+        f"[PASS 41/43] v117 Wave-14 (+180 studio cards, 58 blind-ear listening w/ listen_parts, "
         f"untouched_verbatim={audit.get('untouched_verbatim_repeat_count', 0)}, "
         f"untouched_listening_rep={audit.get('untouched_listening_repeat_count', 0)}) verified!"
     )
 
 
-<<<<<<< HEAD
-def test_v118_choice_dependent_no_recall_veil_guard() -> None:
-    """Gate 42: ★ sentence-ordering & choice-dependent cards must never be hidden behind 2/3 recall veil."""
-    import re
-    import weak_expansion_wave13 as w13
-
-    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
-    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
-    assert m_sw and int(m_sw.group(1)) >= 118, f"build_html.py SW_CACHE_NAME must be >= v118, got {m_sw}"
-    for tok in (
-        "function isStarOrderPrompt(",
-        "function canUseRecallVeil(",
-        "function formatQuizPromptHTML(",
-        "const useRecallVeil = isFinalGrad && canUseRecallVeil(activeQuizObj);",
-        "语序终审",
-        "quiz-star-slots",
-        "Self-test 51 (v118)",
-    ):
-        assert tok in bh_txt, f"build_html.py missing v118 recall-veil guard token: {tok}"
-
-    html_txt = (BASE_DIR / "index.html").read_text(encoding="utf-8")
-    for tok in ("function canUseRecallVeil(", "const useRecallVeil = isFinalGrad && canUseRecallVeil(activeQuizObj);", ".quiz-star-slots"):
-        assert tok in html_txt, f"index.html missing compiled v118 token: {tok}"
-
-    star_cards = [c for c in w13.WAVE13_VARIANT_CARDS if "★" in str(c.get("prompt") or "")]
-    assert len(star_cards) >= 10, f"Expected >= 10 Wave-13 ★ star-order cards, got {len(star_cards)}"
-    for c in star_cards:
-        pr = str(c.get("prompt") or "")
-        assert "★" in pr and re.search(r"＿\s*＿\s*★\s*＿", pr), f"Malformed ★ star-order prompt in {c.get('id')}: {pr}"
-
-    print(f"[PASS 42/42] v118 choice-dependent no-recall-veil & ★ star-order typography guard ({len(star_cards)} ★ cards) verified!")
-=======
 def test_v118_proactive_2card_safety_runway_guard() -> None:
     """Gate 42: Guard permanent 4-layer zero-verbatim-repeat system (Wave-15 + N2 >=3-card Launch Month + Relay Decoder + Runway Audit)."""
     import base64
@@ -2806,11 +2774,42 @@ def test_v118_proactive_2card_safety_runway_guard() -> None:
     assert runway.get("verified"), f"Variant runway audit failed: {runway}"
     assert runway.get("n3_exhausted_0_unseen", 99) <= 18, f"Massive variant exhaustion regression: {runway}"
     print(
-        f"[PASS 42/42] v118 permanent 4-layer anti-repeat system (Wave-15 71 cards, N2 Days 1-25 50/50 >=3 scenarios, "
+        f"[PASS 42/43] v118 permanent 4-layer anti-repeat system (Wave-15 71 cards, N2 Days 1-25 50/50 >=3 scenarios, "
         f"ntfy relay decoder, runway: 0-unseen={runway['n3_exhausted_0_unseen']}, listen<2={runway['n3_listening_under2']}, "
         f"n2<2={runway['n2_upcoming_under2']}) verified!"
     )
->>>>>>> 2384587 (feat(v118): permanent 4-layer zero-verbatim-repeat system (Wave-15 +71 studio cards -> 878, N2 Days 1-25 50/50 >=3 scenarios, ntfy variant relay receiver, Gate 42))
+
+
+def test_v118_choice_dependent_no_recall_veil_guard() -> None:
+    """Gate 43: ★ sentence-ordering & choice-dependent cards must never be hidden behind 2/3 recall veil."""
+    import re
+    import weak_expansion_wave13 as w13
+
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
+    assert m_sw and int(m_sw.group(1)) >= 118, f"build_html.py SW_CACHE_NAME must be >= v118, got {m_sw}"
+    for tok in (
+        "function isStarOrderPrompt(",
+        "function canUseRecallVeil(",
+        "function formatQuizPromptHTML(",
+        "const useRecallVeil = isFinalGrad && canUseRecallVeil(activeQuizObj);",
+        "语序终审",
+        "quiz-star-slots",
+        "Self-test 51 (v118)",
+    ):
+        assert tok in bh_txt, f"build_html.py missing v118 recall-veil guard token: {tok}"
+
+    html_txt = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    for tok in ("function canUseRecallVeil(", "const useRecallVeil = isFinalGrad && canUseRecallVeil(activeQuizObj);", ".quiz-star-slots"):
+        assert tok in html_txt, f"index.html missing compiled v118 token: {tok}"
+
+    star_cards = [c for c in w13.WAVE13_VARIANT_CARDS if "★" in str(c.get("prompt") or "")]
+    assert len(star_cards) >= 10, f"Expected >= 10 Wave-13 ★ star-order cards, got {len(star_cards)}"
+    for c in star_cards:
+        pr = str(c.get("prompt") or "")
+        assert "★" in pr and re.search(r"＿\s*＿\s*★\s*＿", pr), f"Malformed ★ star-order prompt in {c.get('id')}: {pr}"
+
+    print(f"[PASS 43/43] v118 choice-dependent no-recall-veil & ★ star-order typography guard ({len(star_cards)} ★ cards) verified!")
 
 
 def main() -> int:
@@ -2855,12 +2854,9 @@ def main() -> int:
     test_v109_record_and_compare_shadowing_guard()
     test_v111_restraint_music_policy_guard()
     test_v117_wave14_anti_verbatim_repeat_and_listening_freshness()
-<<<<<<< HEAD
-    test_v118_choice_dependent_no_recall_veil_guard()
-=======
     test_v118_proactive_2card_safety_runway_guard()
->>>>>>> 2384587 (feat(v118): permanent 4-layer zero-verbatim-repeat system (Wave-15 +71 studio cards -> 878, N2 Days 1-25 50/50 >=3 scenarios, ntfy variant relay receiver, Gate 42))
-    print("[ALL PASS] tests_ci_guard.py 42/42 gates green!")
+    test_v118_choice_dependent_no_recall_veil_guard()
+    print("[ALL PASS] tests_ci_guard.py 43/43 gates green!")
     return 0
 
 
