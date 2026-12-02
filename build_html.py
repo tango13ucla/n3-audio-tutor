@@ -3472,6 +3472,46 @@ html = r"""<!DOCTYPE html>
   .quiz-blank-unit .quiz-blank {
     margin-right: 0.06em;
   }
+  .quiz-star-slots {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 0.3em;
+    margin: 0 0.24em;
+    vertical-align: -0.08em;
+    white-space: nowrap;
+  }
+  .quiz-star-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15em;
+    height: 1.05em;
+    border-bottom: 1.6px solid var(--moss);
+    opacity: 0.88;
+  }
+  .quiz-star-slot.is-star {
+    border-bottom-color: var(--ochre);
+    color: var(--ochre);
+    font-family: var(--sans);
+    font-size: 0.7em;
+    font-weight: 500;
+    line-height: 1;
+    opacity: 1;
+  }
+  .quiz-prompt-note {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: var(--sumi-3);
+  }
+  @media (max-width: 420px) {
+    .quiz-star-slots { gap: 0.24em; margin: 0 0.18em; }
+    .quiz-star-slot { width: 1.04em; }
+  }
   @media (min-width: 860px) and (min-height: 521px) {
     .quiz-ja { font-size: 26.5px; }
   }
@@ -13524,6 +13564,58 @@ function revealQuizChoicesNow() {
   if (list) list.classList.remove("recall-veiled");
 }
 
+function isStarOrderPrompt(qObj) {
+  const pr = String((qObj && qObj.prompt) || "");
+  return /[★☆]/.test(pr) || /语序|語順|排列|並べ替え/.test(pr);
+}
+
+function canUseRecallVeil(qObj) {
+  if (!qObj || qObj.is_listening) return false;
+  if (isStarOrderPrompt(qObj)) return false;
+  const pr = String(qObj.prompt || "");
+  if (/(?:使い方として|最もよいもの|正しいもの|不自然な|哪一句|哪一项)/.test(pr)) return false;
+  const blanks = pr.match(/(?:（[\s\u3000]*）|\([\s\u3000]{2,}\)|＿+|(?:^|[^A-Za-z0-9])_{2,}(?![A-Za-z0-9]))/g) || [];
+  if (blanks.length >= 2) return false;
+  return true;
+}
+
+function formatQuizPromptHTML(rawPrompt) {
+  let raw = String(rawPrompt || "").trim();
+  const isStar = /[★☆]/.test(raw) || /语序|語順|排列|並べ替え/.test(raw);
+  let noteTxt = "";
+  if (isStar) {
+    raw = raw.replace(/^【[^】]*(?:★|语序|語順|排列|並べ替え)[^】]*】\s*/, "");
+    const noteM = raw.match(/(?:\n|\s+)(选出填入\s*★\s*[^\n]*)[：:]?\s*$/);
+    if (noteM) {
+      raw = raw.slice(0, noteM.index).trim();
+    }
+    noteTxt = "排好语序，选出 ★ 处的词块";
+  }
+  let esc = escapeHtml(raw);
+  if (isStar) {
+    esc = esc.replace(/((?:(?:[＿_]+|★)\s*){2,})([。、？！）」』…]*)/g, (full, seq, punct) => {
+      if (!seq.includes("★")) return full;
+      const toks = seq.trim().split(/\s+/).filter(Boolean);
+      const inner = toks.map(t =>
+        t === "★"
+          ? '<span class="quiz-star-slot is-star" aria-label="星号位">★</span>'
+          : '<span class="quiz-star-slot" aria-hidden="true"></span>'
+      ).join("");
+      const slots = `<span class="quiz-star-slots" aria-label="语序空栏">${inner}</span>`;
+      return punct ? `<span class="quiz-blank-unit">${slots}${punct}</span>` : slots;
+    });
+  }
+  esc = esc.replace(/(?:（[\s\u3000]*）|\([\s\u3000]{2,}\))([。、？！）」』…]*)/g, (_, punct) =>
+    punct
+      ? `<span class="quiz-blank-unit"><span class="quiz-blank" aria-label="空栏"></span>${punct}</span>`
+      : '<span class="quiz-blank" aria-label="空栏"></span>'
+  );
+  if (noteTxt) {
+    esc += `<span class="quiz-prompt-note" lang="zh-Hans">${escapeHtml(noteTxt)}</span>`;
+  }
+  return esc;
+}
+
 function getPointById(pid) {
   return DATA.points.find(p => p.id === pid) || null;
 }
@@ -20362,7 +20454,8 @@ function submitAnswer(val) {
   const ps = A.pts[p.id];
   const isCorrect = (val === activeQuizObj.answer);
   const hadWrongToday = (ps.wrongCount || 0) > 0 || ((ps.retestAt || 0) > (A.resetAt || 0));
-  lastAnswerHesitant = !!(isCorrect && !activeQuizObj.is_listening && thinkMs >= 12000 && thinkMs < 90000);
+  const hesFloorMs = isStarOrderPrompt(activeQuizObj) ? 20000 : 12000;
+  lastAnswerHesitant = !!(isCorrect && !activeQuizObj.is_listening && thinkMs >= hesFloorMs && thinkMs < 90000);
 
   if (isCorrect) {
     sessionMissStreak = 0;
@@ -20962,8 +21055,11 @@ function renderTutor() {
     const isRetrySame = (ps.wrongCount || 0) > 0 && !isVariant;
     const effQ = getEffectiveMastery(p.point_key, p.point);
     // Kang, McDermott & Roediger (2007) + Tullis & Benjamin (2011):
-    // Self-paced tap-to-reveal on 2/3 graduation cards — never rush reading with a short countdown!
-    const useRecallVeil = !activeQuizObj.is_listening && (ps.wrongCount || 0) === 0 && (effQ.streak || 0) === 2;
+    // Self-paced tap-to-reveal on 2/3 graduation cards — never rush reading with a short countdown,
+    // and NEVER veil choice-dependent cards (★ sentence ordering, multi-blank, usage comparison)!
+    const isFinalGrad = !activeQuizObj.is_listening && (ps.wrongCount || 0) === 0 && (effQ.streak || 0) === 2;
+    const isStarQ = isStarOrderPrompt(activeQuizObj);
+    const useRecallVeil = isFinalGrad && canUseRecallVeil(activeQuizObj);
     quizChoicesRevealed = !useRecallVeil;
 
     const _qPod = getGpodForPoint(p);
@@ -20972,18 +21068,14 @@ function renderTutor() {
     else if (isVariant) label += " · 换题复考";
     else if (DATA.phase === "exam_day") label += " · 考前轻热身";
     else if (useRecallVeil) label += " · 终审盲考";
+    else if (isFinalGrad && isStarQ) label += " · 语序终审";
+    else if (isFinalGrad) label += " · 终审";
+    else if (isStarQ) label += " · 语序排列";
     else if (ps.audioPrimed) label += (_qPod && isGpodHeard(_qPod.gid)) ? " · 微课已聊" : " · 随身听已聊";
 
     const _is4Choices = !activeQuizObj.is_listening && currentChoices.length >= 4;
     const _choiceGridCls = _is4Choices ? " stack-4" : "";
-    const _renderQuizPromptHTML = (rawPrompt) => {
-      const esc = escapeHtml(rawPrompt || "");
-      return esc.replace(/(?:（[\s\u3000]*）|\([\s\u3000]{2,}\))([。、？！）」』…]*)/g, (_, punct) =>
-        punct
-          ? `<span class="quiz-blank-unit"><span class="quiz-blank" aria-label="空栏"></span>${punct}</span>`
-          : '<span class="quiz-blank" aria-label="空栏"></span>'
-      );
-    };
+    const _renderQuizPromptHTML = formatQuizPromptHTML;
     const controlsHTML = activeQuizObj.is_listening
       ? `<div class="listen-num-grid">
           ${currentChoices.map((c, cIdx) => `
@@ -29158,12 +29250,7 @@ function renderMockStage() {
   const isLast = idx + 1 >= total;
   const allAnswered = answeredCnt >= total;
   const optGridCls = card.is_listening ? "mock-opts cols-3" : "mock-opts";
-  const fmtMockStem = escapeHtml(card.prompt || "")
-    .replace(/(?:（[\s\u3000]*）|\([\s\u3000]{2,}\))([。、？！）」』…]*)/g, (_, punct) =>
-      punct
-        ? `<span class="quiz-blank-unit"><span class="quiz-blank" aria-label="空栏"></span>${punct}</span>`
-        : '<span class="quiz-blank" aria-label="空栏"></span>'
-    );
+  const fmtMockStem = formatQuizPromptHTML(card.prompt || "");
 
   const stemHTML = card.is_listening
     ? `
@@ -33314,7 +33401,7 @@ if (!roiEl || (!roiEl.innerHTML.includes('临门') && !roiEl.innerHTML.includes(
   throw new Error('Self-test 8 failed: dashboard missing ZPL exam-ROI focus line or contains em dash');
 }
 // 8.6 Quiz 2/3 recall veil is self-paced tap-to-reveal (zero auto-timer rush, full-area overlay)
-const qPt = vm.runInNewContext('DATA.points.find(p => p.primary && !p.primary.is_listening)', sb);
+const qPt = vm.runInNewContext('DATA.points.find(p => p.primary && canUseRecallVeil(p.primary))', sb);
 vm.runInNewContext(`
   if (A.pts[${JSON.stringify(qPt.id)}]) { A.pts[${JSON.stringify(qPt.id)}].wrongCount = 0; A.pts[${JSON.stringify(qPt.id)}].greenAt = 0; A.pts[${JSON.stringify(qPt.id)}].retestAt = 0; }
   BASE_MSTATE_MAP[${JSON.stringify(qPt.point_key)}] = "wip2:" + TODAY_TAG;
@@ -35553,11 +35640,76 @@ vm.runInNewContext(`(() => {
     requestAnimationFrame = origRaf;
   }
 })()`, sb);
+
+// Self-test 51 (v118): ★ sentence-ordering & choice-dependent cards MUST NEVER be hidden behind 2/3 recall veil
+vm.runInNewContext(`(() => {
+  const starCard = {
+    id: "TEST-STAR-51",
+    prompt: "【★ 语序排列】その新製品は機能が ＿ ＿ ★ ＿ とても美しい。\\n选出填入 ★ 的正确词块：",
+    choices: ["ばかりか", "優れている", "デザイン", "まで"],
+    answer: "デザイン",
+    is_listening: false
+  };
+  if (!isStarOrderPrompt(starCard) || canUseRecallVeil(starCard) !== false) {
+    throw new Error("Self-test 51 failed: ★ star-order card must disable recall veil");
+  }
+  const usageCard = { prompt: "「ぴったり」の使い方として最もよいものを選びなさい。", choices: ["A", "B", "C", "D"], is_listening: false };
+  const multiBlankCard = { prompt: "雨が降った ＿ ＿ 行けなくなった。", choices: ["A", "B", "C", "D"], is_listening: false };
+  if (canUseRecallVeil(usageCard) !== false || canUseRecallVeil(multiBlankCard) !== false) {
+    throw new Error("Self-test 51 failed: choice-dependent usage/multi-blank card must disable recall veil");
+  }
+  const regularBlank = { prompt: "雨が降った（　　）試合は中止になった。", choices: ["ために", "わりに", "くせに", "ばかりに"], is_listening: false };
+  const kanjiRead = { prompt: "「出張」の読み方は？", choices: ["しゅっちょう", "しゅうちょう", "でちょう", "しゅちょう"], is_listening: false };
+  if (canUseRecallVeil(regularBlank) !== true || canUseRecallVeil(kanjiRead) !== true) {
+    throw new Error("Self-test 51 failed: normal blank-fill & kanji-reading cards must still allow recall veil");
+  }
+  const hostPt = DATA.points.find(p => p.primary && !p.primary.is_listening);
+  const origPrimary = hostPt.primary;
+  const origBase = BASE_MSTATE_MAP[hostPt.point_key];
+  const origOverride = A.masteryOverrides && A.masteryOverrides[hostPt.point_key];
+  const origPs = Object.assign({}, A.pts[hostPt.id]);
+  try {
+    hostPt.primary = Object.assign({}, origPrimary, starCard);
+    A.pts[hostPt.id].wrongCount = 0;
+    A.pts[hostPt.id].greenAt = 0;
+    A.pts[hostPt.id].retestAt = 0;
+    A.pts[hostPt.id].useVariant = false;
+    A.pts[hostPt.id].retryCardId = "";
+    BASE_MSTATE_MAP[hostPt.point_key] = "wip2:" + TODAY_TAG;
+    setMasteryTier(hostPt.point_key, "wip2:" + TODAY_TAG, Math.floor(Date.now() / 1000) + 120);
+    setupCurrentTurn(hostPt.id);
+    viewStage = "quiz";
+    renderTutor();
+    const outHtml = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
+    if (quizChoicesRevealed !== true) {
+      throw new Error("Self-test 51 failed: ★ star-order 2/3 card left quizChoicesRevealed=false");
+    }
+    if (outHtml.includes("recall-veil-overlay") || outHtml.includes("recall-veiled") || outHtml.includes("终审盲考")) {
+      throw new Error("Self-test 51 failed: ★ star-order 2/3 card rendered recall veil or 终审盲考 label");
+    }
+    const wantStarLbl = DATA.phase === "exam_day" ? "考前轻热身" : "语序终审";
+    if (!outHtml.includes(wantStarLbl) || !outHtml.includes("quiz-star-slots") || !outHtml.includes("quiz-star-slot is-star") || !outHtml.includes("zen-choice")) {
+      throw new Error("Self-test 51 failed: ★ star-order 2/3 card missing clean star slots, " + wantStarLbl + " label, or visible choices");
+    }
+    if (outHtml.includes("【★ 语序排列】") || outHtml.includes("—")) {
+      throw new Error("Self-test 51 failed: ★ star-order prompt kept raw duplicate tag or em-dash");
+    }
+  } finally {
+    hostPt.primary = origPrimary;
+    if (typeof origBase === "undefined") delete BASE_MSTATE_MAP[hostPt.point_key];
+    else BASE_MSTATE_MAP[hostPt.point_key] = origBase;
+    if (A.masteryOverrides) {
+      if (typeof origOverride === "undefined") delete A.masteryOverrides[hostPt.point_key];
+      else A.masteryOverrides[hostPt.point_key] = origOverride;
+    }
+    A.pts[hostPt.id] = origPs;
+  }
+})()`, sb);
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v117"
+SW_CACHE_NAME = "n3-studio-tutor-v118"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()
