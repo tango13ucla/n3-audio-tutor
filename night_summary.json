@@ -1,7 +1,7 @@
 {
-  "closed_study_day": "2026-12-01",
-  "summarized_at_pt": "2026-12-02T10:20:28-08:00",
-  "day_events_count": 171,
+  "closed_study_day": "2026-12-02",
+  "summarized_at_pt": "2026-12-03T02:02:02-08:00",
+  "day_events_count": 11,
   "missed_or_unsure_points": [
     "〜とともに",
     "〜ごとに",
@@ -34,12 +34,7 @@
     "V-069",
     "〜ほど〜ない"
   ],
-  "missed_vocab_words": [
-    "さっと",
-    "象徴",
-    "省く",
-    "諦める"
-  ],
+  "missed_vocab_words": [],
   "top_confusion_pairs": [
     {
       "point": "T-034",
@@ -299,9 +294,7 @@
       "status": "yellow"
     }
   ],
-  "looked_up_expressions": [
-    "VAR14-L04"
-  ],
+  "looked_up_expressions": [],
   "looked_up_words_count": 24,
   "top_looked_up_words": [
     {
@@ -426,5 +419,5 @@
     }
   ],
   "recent_radio_feedback": [],
-  "ever_seen_cards_count": 621
+  "ever_seen_cards_count": 624
 }
