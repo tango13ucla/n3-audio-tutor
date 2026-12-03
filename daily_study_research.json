@@ -1,33 +1,33 @@
 {
   "schema": "n3-daily-study-research/1",
-  "plan_date": "2026-12-02",
-  "generated_at_pt": "2026-12-03 02:02 PT",
+  "plan_date": "2026-12-03",
+  "generated_at_pt": "2026-12-03 04:12 PT",
   "phase": "n3_sprint",
   "track_label": "N3",
   "exam_date": "2026-12-06",
-  "days_to_exam": 4,
+  "days_to_exam": 3,
   "health_verdict": "GREEN",
   "synthesized_by": "deterministic-analyst",
-  "headline": "距 N3 剩 4 天，昨日稳住 55% 正确率，今日扩大新点覆盖",
+  "headline": "距 N3 仅剩 3 天，全力收割 47 项临门提分点",
   "findings": [
-    "近 7 天做题最高频卡点在「限定与否定呼应」（如 〜だらけ、〜をはじめ、決して〜ない），今天优先安排异句辨析巩固。",
-    "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 自慢、納得、仲直り），昨日共记下 18 次犹豫，正逼近反应自动化。",
+    "近 7 天做题最高频卡点在「限定与否定呼应」（如 〜をはじめ、〜だらけ、〜だけしか〜ない），今天优先安排异句辨析巩固。",
+    "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 納得、象徴、現象），昨日共记下 0 次犹豫，正逼近反应自动化。",
     "全科共有 47 项停在 2/3 临门一脚（おっしゃる、上がる ↔ 上げる、一段动词 受身形（词干＋られる） 等已到期），今天干脆答对一次即可永久变真绿。"
   ],
   "today_focus": "今日 30 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换久未见的新考点与 2/3 到期收割题；24 张记词同步压低隔日重复并补充全新高频词。",
-  "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だらけ、〜をはじめ）",
+  "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜をはじめ、〜だらけ）",
   "yesterday": {
-    "date": "2026-12-01",
-    "quiz_total": 121,
-    "quiz_ok": 66,
-    "quiz_acc": 55,
-    "vocab_total": 31,
-    "vocab_ok": 24,
-    "hes_count": 18,
-    "lookup_count": 1,
+    "date": "2026-12-02",
+    "quiz_total": 3,
+    "quiz_ok": 3,
+    "quiz_acc": 100,
+    "vocab_total": 0,
+    "vocab_ok": 0,
+    "hes_count": 0,
+    "lookup_count": 0,
     "spk_count": 0,
-    "rv_count": 0,
-    "graduated": 7
+    "rv_count": 8,
+    "graduated": 1
   },
   "pillars": {
     "grammar": {
@@ -38,7 +38,7 @@
       "wip2": 13,
       "todo": 31,
       "gray": 0,
-      "graduated_yesterday": 3
+      "graduated_yesterday": 1
     },
     "henkei": {
       "label": "活用",
@@ -48,7 +48,7 @@
       "wip2": 16,
       "todo": 4,
       "gray": 191,
-      "graduated_yesterday": 1
+      "graduated_yesterday": 0
     },
     "listening": {
       "label": "听力",
@@ -68,48 +68,48 @@
       "wip2": 7,
       "todo": 5,
       "gray": 0,
-      "graduated_yesterday": 3
+      "graduated_yesterday": 0
     }
   },
   "bottlenecks": [
     {
       "family": "汉字读音与长短促音",
-      "signal_score": 157,
+      "signal_score": 137,
       "examples": [
-        "自慢",
         "納得",
-        "仲直り",
-        "象徴"
-      ]
-    },
-    {
-      "family": "限定与否定呼应",
-      "signal_score": 105,
-      "examples": [
-        "〜だらけ",
-        "〜をはじめ",
-        "決して〜ない",
-        "〜別に〜ない"
+        "象徴",
+        "現象",
+        "実施"
       ]
     },
     {
       "family": "纯假名与拟态副词",
-      "signal_score": 86,
+      "signal_score": 82,
       "examples": [
-        "ぎっしり",
         "うろうろ",
+        "ぎっしり",
         "ぴったり",
         "いらいら"
       ]
     },
     {
-      "family": "时间与瞬间",
-      "signal_score": 71,
+      "family": "限定与否定呼应",
+      "signal_score": 74,
       "examples": [
-        "〜たあとで",
+        "〜をはじめ",
+        "〜だらけ",
+        "〜だけしか〜ない",
+        "〜てたまらない"
+      ]
+    },
+    {
+      "family": "时间与瞬间",
+      "signal_score": 57,
+      "examples": [
         "〜うえで",
         "〜おきに",
-        "〜きり"
+        "〜きり",
+        "〜にかけて"
       ]
     }
   ],
@@ -125,65 +125,65 @@
       "key": "T-021",
       "name": "上がる ↔ 上げる",
       "section": "henkei_points",
-      "days_since": 7,
+      "days_since": 8,
       "hesitant": true
     },
     {
       "key": "V-033",
       "name": "一段动词 受身形（词干＋られる）",
       "section": "henkei_points",
-      "days_since": 7,
+      "days_since": 8,
       "hesitant": true
     },
     {
       "key": "V-085",
       "name": "一段／五段「る」结尾判别（見る一段 vs 帰る五段）",
       "section": "henkei_points",
-      "days_since": 7,
+      "days_since": 8,
       "hesitant": true
     },
     {
       "key": "K-025",
       "name": "お＋ます词干＋になる（尊敬）",
       "section": "henkei_points",
-      "days_since": 4,
+      "days_since": 5,
       "hesitant": true
     },
     {
       "key": "K-035",
       "name": "れる／られる尊敬与受身／可能的辨析",
       "section": "henkei_points",
-      "days_since": 4,
+      "days_since": 5,
       "hesitant": true
     }
   ],
   "auto_repairs": [],
   "steering_directives": {
-    "plan_date": "2026-12-02",
+    "plan_date": "2026-12-03",
     "priority_families": [
       "汉字读音与长短促音",
-      "限定与否定呼应",
-      "纯假名与拟态副词"
+      "纯假名与拟态副词",
+      "限定与否定呼应"
     ],
     "boost_points": [
-      "〜てもかまわない",
+      "〜させてもらう",
+      "〜だらけ",
       "〜ばかりに",
-      "〜に限る",
-      "〜をはじめ",
-      "〜にしたがって",
-      "〜からこそ",
-      "〜わけがない",
       "〜だけしか〜ない",
       "V-046",
-      "V-028"
+      "〜しかない",
+      "〜おきに",
+      "〜きり",
+      "〜とともに",
+      "〜にもかかわらず"
     ],
     "vocab_spotlight": [
-      "ぎっしり",
-      "自慢",
       "納得",
-      "仲直り",
       "象徴",
-      "うろうろ"
+      "うろうろ",
+      "現象",
+      "実施",
+      "記憶"
     ],
     "top_confusions": [
       {
@@ -211,23 +211,10 @@
         "count": 5
       }
     ],
-    "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だらけ、〜をはじめ）",
-    "updated_at_pt": "2026-12-03T02:02-0800"
+    "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜をはじめ、〜だらけ）",
+    "updated_at_pt": "2026-12-03T04:12-0800"
   },
   "daily_ledger": [
-    {
-      "date": "2026-11-25",
-      "quiz_total": 89,
-      "quiz_ok": 66,
-      "quiz_acc": 74,
-      "vocab_total": 31,
-      "vocab_ok": 22,
-      "hes_count": 22,
-      "lookup_count": 1,
-      "spk_count": 2,
-      "rv_count": 7,
-      "graduated": 21
-    },
     {
       "date": "2026-11-26",
       "quiz_total": 100,
@@ -305,11 +292,24 @@
       "spk_count": 0,
       "rv_count": 0,
       "graduated": 7
+    },
+    {
+      "date": "2026-12-02",
+      "quiz_total": 3,
+      "quiz_ok": 3,
+      "quiz_acc": 100,
+      "vocab_total": 0,
+      "vocab_ok": 0,
+      "hes_count": 0,
+      "lookup_count": 0,
+      "spk_count": 0,
+      "rv_count": 8,
+      "graduated": 1
     }
   ],
   "today_deck_audit": {
     "verified": true,
-    "plan_date": "2026-12-02",
+    "plan_date": "2026-12-03",
     "total_points": 30,
     "subject_counts": {
       "语法": 16,
@@ -317,14 +317,14 @@
       "词汇": 3,
       "听力": 6
     },
-    "overlap_vs_yesterday": 9,
-    "fresh_total_pct": 70,
+    "overlap_vs_yesterday": 0,
+    "fresh_total_pct": 100,
     "grammar_count": 16,
-    "grammar_fresh_count": 12,
-    "grammar_fresh_pct": 75,
+    "grammar_fresh_count": 16,
+    "grammar_fresh_pct": 100,
     "bounced_clean_count": 0,
     "bounced_clean": [],
-    "untouched_verbatim_repeat_count": 1,
+    "untouched_verbatim_repeat_count": 2,
     "untouched_listening_repeat_count": 0,
     "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",

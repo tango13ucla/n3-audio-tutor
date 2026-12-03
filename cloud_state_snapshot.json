@@ -6541,6 +6541,19 @@
         1796269752833
       ]
     },
+    "2026-12-03": {
+      "resetAt": 0,
+      "radioMaxSec": 0,
+      "radioPos": [
+        0,
+        0
+      ],
+      "radioSig": "",
+      "greenAt": {},
+      "retestAt": {},
+      "learning": {},
+      "sched": {}
+    },
     "2026-12-06": {
       "resetAt": 0,
       "radioMaxSec": 0,

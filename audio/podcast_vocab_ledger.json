@@ -365,6 +365,27 @@
       "れきし": 5,
       "スマホ": 3,
       "ルール": 3
+    },
+    "2026-12-03": {
+      "あかじ": 2,
+      "あんぜん": 3,
+      "かんりょう": 2,
+      "きぎょう": 1,
+      "きゅうりょう": 1,
+      "きょうじゅ": 1,
+      "ざっし": 1,
+      "しみん": 1,
+      "しゅっちょう": 1,
+      "しんかんせん": 4,
+      "じこ": 1,
+      "じょうけん": 2,
+      "せいじ": 1,
+      "せいふ": 2,
+      "せっけい": 1,
+      "てってい": 3,
+      "でんとう": 1,
+      "りえき": 1,
+      "れきし": 2
     }
   },
   "words": {
@@ -374,12 +395,12 @@
         "教授"
       ],
       "tier": "n3_core",
-      "exposures": 23,
-      "days_seen": 9,
+      "exposures": 24,
+      "days_seen": 10,
       "status": "locked_ja",
       "first_date": "2026-11-14",
       "graduated_date": "2026-11-16",
-      "last_date": "2026-12-01"
+      "last_date": "2026-12-03"
     },
     "しゅっちょう": {
       "kanji": "出張",
@@ -387,12 +408,12 @@
         "出差"
       ],
       "tier": "user_priority",
-      "exposures": 4,
-      "days_seen": 2,
+      "exposures": 5,
+      "days_seen": 3,
       "status": "locked_ja",
       "first_date": "2026-11-16",
       "graduated_date": "2026-11-22",
-      "last_date": "2026-11-22"
+      "last_date": "2026-12-03"
     },
     "スーパー": {
       "kanji": "スーパー",
@@ -453,18 +474,18 @@
         "安全"
       ],
       "tier": "n3_core",
-      "exposures": 10,
-      "days_seen": 5,
+      "exposures": 13,
+      "days_seen": 6,
       "status": "locked_ja",
       "first_date": "2026-11-22",
       "graduated_date": "2026-11-27",
-      "last_date": "2026-12-02"
+      "last_date": "2026-12-03"
     },
     "うちゅう": {
       "kanji": "宇宙",
       "zh": [
-        "宇宙",
-        "太空"
+        "太空",
+        "宇宙"
       ],
       "tier": "n4_existing",
       "exposures": 3,
@@ -542,8 +563,8 @@
     "かぞく": {
       "kanji": "家族",
       "zh": [
-        "家庭",
-        "家人"
+        "家人",
+        "家庭"
       ],
       "tier": "n4_existing",
       "exposures": 14,
@@ -559,12 +580,12 @@
         "官僚"
       ],
       "tier": "n2_core",
-      "exposures": 14,
-      "days_seen": 4,
+      "exposures": 16,
+      "days_seen": 5,
       "status": "locked_ja",
       "first_date": "2026-11-22",
       "graduated_date": "2026-11-26",
-      "last_date": "2026-11-27"
+      "last_date": "2026-12-03"
     },
     "がくせい": {
       "kanji": "学生",
@@ -689,12 +710,12 @@
         "杂志"
       ],
       "tier": "n3_core",
-      "exposures": 2,
-      "days_seen": 1,
+      "exposures": 3,
+      "days_seen": 2,
       "status": "learning",
       "first_date": "2026-11-22",
       "graduated_date": "",
-      "last_date": "2026-11-22"
+      "last_date": "2026-12-03"
     },
     "しじょう": {
       "kanji": "市場",
@@ -741,12 +762,12 @@
         "新干线"
       ],
       "tier": "n4_existing",
-      "exposures": 9,
-      "days_seen": 3,
+      "exposures": 13,
+      "days_seen": 4,
       "status": "locked_ja",
       "first_date": "2026-11-22",
       "graduated_date": "2026-11-24",
-      "last_date": "2026-11-24"
+      "last_date": "2026-12-03"
     },
     "しんぶん": {
       "kanji": "新聞",
@@ -793,12 +814,12 @@
         "设计"
       ],
       "tier": "n3_core",
-      "exposures": 21,
-      "days_seen": 11,
+      "exposures": 22,
+      "days_seen": 12,
       "status": "locked_ja",
       "first_date": "2026-11-22",
       "graduated_date": "2026-11-26",
-      "last_date": "2026-12-02"
+      "last_date": "2026-12-03"
     },
     "ちかてつ": {
       "kanji": "地下鉄",
@@ -963,12 +984,12 @@
         "历史"
       ],
       "tier": "n3_core",
-      "exposures": 29,
-      "days_seen": 11,
+      "exposures": 31,
+      "days_seen": 12,
       "status": "locked_ja",
       "first_date": "2026-11-22",
       "graduated_date": "2026-11-25",
-      "last_date": "2026-12-02"
+      "last_date": "2026-12-03"
     },
     "コンビニ": {
       "kanji": "コンビニ",
@@ -1158,12 +1179,12 @@
         "市民"
       ],
       "tier": "n3_core",
-      "exposures": 4,
-      "days_seen": 2,
+      "exposures": 5,
+      "days_seen": 3,
       "status": "learning",
       "first_date": "2026-11-23",
       "graduated_date": "",
-      "last_date": "2026-11-25"
+      "last_date": "2026-12-03"
     },
     "しょうちょう": {
       "kanji": "象徴",
@@ -1197,12 +1218,12 @@
         "传统"
       ],
       "tier": "n3_core",
-      "exposures": 28,
-      "days_seen": 9,
+      "exposures": 29,
+      "days_seen": 10,
       "status": "locked_ja",
       "first_date": "2026-11-23",
       "graduated_date": "2026-11-25",
-      "last_date": "2026-12-02"
+      "last_date": "2026-12-03"
     },
     "ひょうじゅん": {
       "kanji": "標準",
@@ -1315,12 +1336,12 @@
         "企业"
       ],
       "tier": "n3_core",
-      "exposures": 1,
-      "days_seen": 1,
+      "exposures": 2,
+      "days_seen": 2,
       "status": "learning",
       "first_date": "2026-11-24",
       "graduated_date": "",
-      "last_date": "2026-11-24"
+      "last_date": "2026-12-03"
     },
     "くうこう": {
       "kanji": "空港",
@@ -1351,9 +1372,9 @@
     "さいばん": {
       "kanji": "裁判",
       "zh": [
-        "法庭",
         "审判",
-        "裁判"
+        "裁判",
+        "法庭"
       ],
       "tier": "n3_core",
       "exposures": 4,
@@ -1379,8 +1400,8 @@
     "じしょ": {
       "kanji": "辞書",
       "zh": [
-        "辞典",
         "字典",
+        "辞典",
         "词典"
       ],
       "tier": "user_priority",
@@ -1420,16 +1441,16 @@
     "りえき": {
       "kanji": "利益",
       "zh": [
-        "利益",
-        "利润"
+        "利润",
+        "利益"
       ],
       "tier": "n3_core",
-      "exposures": 3,
-      "days_seen": 1,
+      "exposures": 4,
+      "days_seen": 2,
       "status": "learning",
       "first_date": "2026-11-24",
       "graduated_date": "",
-      "last_date": "2026-11-24"
+      "last_date": "2026-12-03"
     },
     "コスト": {
       "kanji": "コスト",
@@ -1460,8 +1481,8 @@
     "ルール": {
       "kanji": "ルール",
       "zh": [
-        "规则",
-        "规矩"
+        "规矩",
+        "规则"
       ],
       "tier": "n3_core",
       "exposures": 12,
@@ -1604,16 +1625,16 @@
     "あかじ": {
       "kanji": "赤字",
       "zh": [
-        "赤字",
-        "亏损"
+        "亏损",
+        "赤字"
       ],
       "tier": "n2_core",
-      "exposures": 2,
-      "days_seen": 1,
-      "status": "learning",
+      "exposures": 4,
+      "days_seen": 2,
+      "status": "locked_ja",
       "first_date": "2026-11-27",
-      "graduated_date": "",
-      "last_date": "2026-11-27"
+      "graduated_date": "2026-12-03",
+      "last_date": "2026-12-03"
     },
     "げんば": {
       "kanji": "現場",
@@ -1660,12 +1681,12 @@
         "政治"
       ],
       "tier": "n3_core",
-      "exposures": 11,
-      "days_seen": 2,
-      "status": "learning",
+      "exposures": 12,
+      "days_seen": 3,
+      "status": "locked_ja",
       "first_date": "2026-11-27",
-      "graduated_date": "",
-      "last_date": "2026-12-01"
+      "graduated_date": "2026-12-03",
+      "last_date": "2026-12-03"
     },
     "はくぶつかん": {
       "kanji": "博物館",
@@ -1683,16 +1704,16 @@
     "きゅうりょう": {
       "kanji": "給料",
       "zh": [
-        "工资",
-        "薪水"
+        "薪水",
+        "工资"
       ],
       "tier": "n3_core",
-      "exposures": 2,
-      "days_seen": 1,
+      "exposures": 3,
+      "days_seen": 2,
       "status": "learning",
       "first_date": "2026-11-28",
       "graduated_date": "",
-      "last_date": "2026-11-28"
+      "last_date": "2026-12-03"
     },
     "じゅんび": {
       "kanji": "準備",
@@ -1713,12 +1734,12 @@
         "彻底"
       ],
       "tier": "n2_core",
-      "exposures": 5,
-      "days_seen": 4,
+      "exposures": 8,
+      "days_seen": 5,
       "status": "locked_ja",
       "first_date": "2026-11-28",
       "graduated_date": "2026-11-30",
-      "last_date": "2026-12-02"
+      "last_date": "2026-12-03"
     },
     "じだい": {
       "kanji": "時代",
@@ -1825,9 +1846,48 @@
       "first_date": "2026-12-02",
       "graduated_date": "",
       "last_date": "2026-12-02"
+    },
+    "じこ": {
+      "kanji": "事故",
+      "zh": [
+        "事故"
+      ],
+      "tier": "n3_core",
+      "exposures": 1,
+      "days_seen": 1,
+      "status": "learning",
+      "first_date": "2026-12-03",
+      "graduated_date": "",
+      "last_date": "2026-12-03"
+    },
+    "じょうけん": {
+      "kanji": "条件",
+      "zh": [
+        "条件"
+      ],
+      "tier": "n3_core",
+      "exposures": 2,
+      "days_seen": 1,
+      "status": "learning",
+      "first_date": "2026-12-03",
+      "graduated_date": "",
+      "last_date": "2026-12-03"
+    },
+    "せいふ": {
+      "kanji": "政府",
+      "zh": [
+        "政府"
+      ],
+      "tier": "n3_core",
+      "exposures": 2,
+      "days_seen": 1,
+      "status": "learning",
+      "first_date": "2026-12-03",
+      "graduated_date": "",
+      "last_date": "2026-12-03"
     }
   },
-  "updated_date": "2026-12-02",
+  "updated_date": "2026-12-03",
   "min_graduation_days": 3,
   "relearn_hold": {
     "しょうちょう": "2026-11-23",

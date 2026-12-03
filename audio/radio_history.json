@@ -171,7 +171,15 @@
       "uchi30_s3a_contemporary_circles_part1",
       "uchi30_s3b_craft_mikoshi_part2",
       "uchi30_s4_world_keiko_thirdplace"
+    ],
+    "2026-12-03": [
+      "uchi12_s1_news_fallback",
+      "uchi12_s2a_seikan_part1",
+      "uchi12_s2b_seikan_part2",
+      "uchi12_s3a_jal_part1",
+      "uchi12_s3b_jal_part2",
+      "uchi12_s4_world_nuclear_space"
     ]
   },
-  "last_date": "2026-12-02"
+  "last_date": "2026-12-03"
 }
