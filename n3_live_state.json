@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-04 02:39 PT",
+  "updated_at": "2026-12-04 04:06 PT",
   "exam_date": "2026-12-06",
-  "days_left": 3,
+  "days_left": 2,
   "target_score": "120+ / 180",
   "mocks": [
     {
@@ -23712,8 +23712,8 @@
     "ga_done": false,
     "ga_total_audited": 156
   },
-  "study_date": "2026-12-03",
-  "_baked_epoch": 1796380795,
+  "study_date": "2026-12-04",
+  "_baked_epoch": 1796385966,
   "word_lookups": {
     "おく": {
       "count": 1,

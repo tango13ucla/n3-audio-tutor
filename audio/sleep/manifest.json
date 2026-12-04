@@ -1,7 +1,562 @@
 {
   "schema": "kyoto-sleep-library/1",
-  "updated_at": "2026-12-03T04:12:34-08:00",
+  "updated_at": "2026-12-04T04:12:47-08:00",
   "episodes": [
+    {
+      "date": "2026-12-04",
+      "slug": "quiet_park_walk",
+      "story_id": "quiet_park_walk_2026-12-03",
+      "night": 2,
+      "night_mode": "beat_once",
+      "night_label": "第2晚 轻点一下",
+      "night_about": "每句先轻声中文点一下，再听一遍日语",
+      "title_ja": "静かな 夜の 散歩",
+      "title_zh": "安静的夜晚散步",
+      "subtitle_zh": "晚风轻吹，在公园慢慢走一圈",
+      "ambience": "night_breeze",
+      "outro_tail_sec": 90.0,
+      "voice": "Nanami+Xiaoxiao(silk)",
+      "voice_engine": "edge-silk/Nanami+Xiaoxiao",
+      "acts": [
+        {
+          "act": 1,
+          "name_ja": "よるの 道",
+          "name_zh": "安静的夜路"
+        },
+        {
+          "act": 2,
+          "name_ja": "小さな 公園",
+          "name_zh": "小小的公园"
+        },
+        {
+          "act": 3,
+          "name_ja": "おうちに もどる",
+          "name_zh": "慢慢走回家"
+        },
+        {
+          "act": 4,
+          "name_ja": "ゆっくり おやすみ",
+          "name_zh": "安心入睡"
+        }
+      ],
+      "timeline": [
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 11.0,
+          "end_sec": 13.43,
+          "text_ja": "",
+          "hint_zh": "晚上好，今天也辛苦了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 14.38,
+          "end_sec": 18.75,
+          "text_ja": "こんばんは。今日も一日、おつかれさまでした。",
+          "hint_zh": "晚上好，今天也辛苦了。"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 23.25,
+          "end_sec": 26.39,
+          "text_ja": "",
+          "hint_zh": "晚饭吃完了，出去慢慢走一走。",
+          "kind": "zh"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 27.34,
+          "end_sec": 32.62,
+          "text_ja": "晩ごはんを食べました。少しだけ、外を歩きましょう。",
+          "hint_zh": "晚饭吃完了，出去慢慢走一走。"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 37.12,
+          "end_sec": 40.2,
+          "text_ja": "",
+          "hint_zh": "穿上暖和的外套，走出家门。",
+          "kind": "zh"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 41.15,
+          "end_sec": 45.3,
+          "text_ja": "あたたかいコートを着ます。家の外に出ます。",
+          "hint_zh": "穿上暖和的外套，走出家门。"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 49.8,
+          "end_sec": 52.76,
+          "text_ja": "",
+          "hint_zh": "夜晚的空气很凉爽，很舒服。",
+          "kind": "zh"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 53.71,
+          "end_sec": 57.33,
+          "text_ja": "夜の空気は、すずしくて気持ちがいいです。",
+          "hint_zh": "夜晚的空气很凉爽，很舒服。"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 61.83,
+          "end_sec": 64.49,
+          "text_ja": "",
+          "hint_zh": "街上人很少，非常安静。",
+          "kind": "zh"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 65.44,
+          "end_sec": 70.3,
+          "text_ja": "道には、あまり人がいません。とても静かです。",
+          "hint_zh": "街上人很少，非常安静。"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 74.8,
+          "end_sec": 77.68,
+          "text_ja": "",
+          "hint_zh": "慢慢走到家附近的小公园。",
+          "kind": "zh"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 78.63,
+          "end_sec": 82.3,
+          "text_ja": "家の近くの、小さな公園に着きました。",
+          "hint_zh": "慢慢走到家附近的小公园。"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 86.8,
+          "end_sec": 89.42,
+          "text_ja": "",
+          "hint_zh": "抬头看天空，月亮很亮。",
+          "kind": "zh"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 90.37,
+          "end_sec": 94.96,
+          "text_ja": "空を見上げます。丸い月が、きれいに見えます。",
+          "hint_zh": "抬头看天空，月亮很亮。"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 99.46,
+          "end_sec": 102.26,
+          "text_ja": "",
+          "hint_zh": "月亮旁边，有几颗小星星。",
+          "kind": "zh"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 103.21,
+          "end_sec": 107.01,
+          "text_ja": "月のとなりに、小さい星も光っています。",
+          "hint_zh": "月亮旁边，有几颗小星星。"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 111.51,
+          "end_sec": 113.7,
+          "text_ja": "",
+          "hint_zh": "微风轻轻吹过树叶。",
+          "kind": "zh"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 114.65,
+          "end_sec": 118.84,
+          "text_ja": "やさしい風が吹きます。木の音が聞こえます。",
+          "hint_zh": "微风轻轻吹过树叶。"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 123.34,
+          "end_sec": 125.4,
+          "text_ja": "",
+          "hint_zh": "在木头长椅上坐一会儿。",
+          "kind": "zh"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 126.35,
+          "end_sec": 130.25,
+          "text_ja": "ベンチに座ります。少し休みましょう。",
+          "hint_zh": "在木头长椅上坐一会儿。"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 134.75,
+          "end_sec": 137.43,
+          "text_ja": "",
+          "hint_zh": "不用看手机，也不用着急。",
+          "kind": "zh"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 138.38,
+          "end_sec": 143.15,
+          "text_ja": "スマホは見ません。急ぐことは、何もありません。",
+          "hint_zh": "不用看手机，也不用着急。"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 147.65,
+          "end_sec": 150.19,
+          "text_ja": "",
+          "hint_zh": "深深吸一口清新的晚风。",
+          "kind": "zh"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 151.14,
+          "end_sec": 156.4,
+          "text_ja": "きれいな空気を、ゆっくり吸います。頭がすっきりします。",
+          "hint_zh": "深深吸一口清新的晚风。"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 160.9,
+          "end_sec": 163.91,
+          "text_ja": "",
+          "hint_zh": "坐够了，起身往家的方向走。",
+          "kind": "zh"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 164.86,
+          "end_sec": 169.15,
+          "text_ja": "そろそろ帰りましょう。ゆっくり立ち上がります。",
+          "hint_zh": "坐够了，起身往家的方向走。"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 173.65,
+          "end_sec": 176.43,
+          "text_ja": "",
+          "hint_zh": "回家的路上，灯光很温柔。",
+          "kind": "zh"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 177.38,
+          "end_sec": 182.54,
+          "text_ja": "帰り道は、あかりがきれいです。心が落ち着きます。",
+          "hint_zh": "回家的路上，灯光很温柔。"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 187.04,
+          "end_sec": 189.59,
+          "text_ja": "",
+          "hint_zh": "回到家里，房间暖暖的。",
+          "kind": "zh"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 190.54,
+          "end_sec": 195.18,
+          "text_ja": "うちに着きました。部屋の中は、あたたかいです。",
+          "hint_zh": "回到家里，房间暖暖的。"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 199.68,
+          "end_sec": 202.28,
+          "text_ja": "",
+          "hint_zh": "喝一杯温水，放松一下。",
+          "kind": "zh"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 203.23,
+          "end_sec": 207.99,
+          "text_ja": "あたたかいお水を、少し飲みます。ほっとしますね。",
+          "hint_zh": "喝一杯温水，放松一下。"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 212.49,
+          "end_sec": 215.39,
+          "text_ja": "",
+          "hint_zh": "今天走得很舒服，该休息了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 216.34,
+          "end_sec": 220.47,
+          "text_ja": "いい散歩でしたね。もう、寝る時間です。",
+          "hint_zh": "今天走得很舒服，该休息了。"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 224.97,
+          "end_sec": 228.24,
+          "text_ja": "",
+          "hint_zh": "关掉房间里的灯，周围安静下来。",
+          "kind": "zh"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 229.19,
+          "end_sec": 233.37,
+          "text_ja": "電気を消します。部屋が静かになりました。",
+          "hint_zh": "关掉房间里的灯，周围安静下来。"
+        },
+        {
+          "idx": 900,
+          "act": 3,
+          "start_sec": 237.87,
+          "end_sec": 245.49,
+          "text_ja": "",
+          "hint_zh": "接下来，闭上眼睛，安静地把刚才的故事用纯日语再听一遍，慢慢睡吧。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 247.89,
+          "end_sec": 252.26,
+          "text_ja": "こんばんは。今日も一日、おつかれさまでした。",
+          "hint_zh": "晚上好，今天也辛苦了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 255.66,
+          "end_sec": 260.93,
+          "text_ja": "晩ごはんを食べました。少しだけ、外を歩きましょう。",
+          "hint_zh": "晚饭吃完了，出去慢慢走一走。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 264.33,
+          "end_sec": 268.49,
+          "text_ja": "あたたかいコートを着ます。家の外に出ます。",
+          "hint_zh": "穿上暖和的外套，走出家门。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 271.89,
+          "end_sec": 275.5,
+          "text_ja": "夜の空気は、すずしくて気持ちがいいです。",
+          "hint_zh": "夜晚的空气很凉爽，很舒服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 278.9,
+          "end_sec": 283.76,
+          "text_ja": "道には、あまり人がいません。とても静かです。",
+          "hint_zh": "街上人很少，非常安静。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 287.16,
+          "end_sec": 290.84,
+          "text_ja": "家の近くの、小さな公園に着きました。",
+          "hint_zh": "慢慢走到家附近的小公园。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 294.24,
+          "end_sec": 298.83,
+          "text_ja": "空を見上げます。丸い月が、きれいに見えます。",
+          "hint_zh": "抬头看天空，月亮很亮。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 302.23,
+          "end_sec": 306.04,
+          "text_ja": "月のとなりに、小さい星も光っています。",
+          "hint_zh": "月亮旁边，有几颗小星星。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 309.44,
+          "end_sec": 313.63,
+          "text_ja": "やさしい風が吹きます。木の音が聞こえます。",
+          "hint_zh": "微风轻轻吹过树叶。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 317.03,
+          "end_sec": 320.92,
+          "text_ja": "ベンチに座ります。少し休みましょう。",
+          "hint_zh": "在木头长椅上坐一会儿。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 324.32,
+          "end_sec": 329.09,
+          "text_ja": "スマホは見ません。急ぐことは、何もありません。",
+          "hint_zh": "不用看手机，也不用着急。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 332.49,
+          "end_sec": 337.75,
+          "text_ja": "きれいな空気を、ゆっくり吸います。頭がすっきりします。",
+          "hint_zh": "深深吸一口清新的晚风。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 341.15,
+          "end_sec": 345.45,
+          "text_ja": "そろそろ帰りましょう。ゆっくり立ち上がります。",
+          "hint_zh": "坐够了，起身往家的方向走。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 348.85,
+          "end_sec": 354.01,
+          "text_ja": "帰り道は、あかりがきれいです。心が落ち着きます。",
+          "hint_zh": "回家的路上，灯光很温柔。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 357.41,
+          "end_sec": 362.05,
+          "text_ja": "うちに着きました。部屋の中は、あたたかいです。",
+          "hint_zh": "回到家里，房间暖暖的。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 365.45,
+          "end_sec": 370.21,
+          "text_ja": "あたたかいお水を、少し飲みます。ほっとしますね。",
+          "hint_zh": "喝一杯温水，放松一下。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 373.61,
+          "end_sec": 377.73,
+          "text_ja": "いい散歩でしたね。もう、寝る時間です。",
+          "hint_zh": "今天走得很舒服，该休息了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 381.13,
+          "end_sec": 385.3,
+          "text_ja": "電気を消します。部屋が静かになりました。",
+          "hint_zh": "关掉房间里的灯，周围安静下来。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 18,
+          "act": 4,
+          "start_sec": 388.7,
+          "end_sec": 393.79,
+          "text_ja": "ベッドに横になります。あたたかい毛布をかけます。",
+          "hint_zh": "躺到床上，盖好被子。"
+        },
+        {
+          "idx": 19,
+          "act": 4,
+          "start_sec": 400.29,
+          "end_sec": 405.97,
+          "text_ja": "手も足も、あたたかくなります。とても気持ちがいいです。",
+          "hint_zh": "脚和手都慢慢暖和起来。"
+        },
+        {
+          "idx": 20,
+          "act": 4,
+          "start_sec": 412.47,
+          "end_sec": 417.94,
+          "text_ja": "ゆっくり息をします。もう何も考えなくていいですよ。",
+          "hint_zh": "慢慢呼吸，把心放空。"
+        },
+        {
+          "idx": 21,
+          "act": 4,
+          "start_sec": 424.44,
+          "end_sec": 432.28,
+          "text_ja": "今日も、よくがんばりましたね。ゆっくり休んでください。おやすみなさい。",
+          "hint_zh": "祝你今晚睡个好觉，晚安。"
+        }
+      ],
+      "zh_share_pct": 10.9,
+      "duration_sec": 522.3,
+      "audio_file": "sleep_2026-12-04.mp3",
+      "audio_url": "./audio/sleep/sleep_2026-12-04.mp3",
+      "audio_sha": "d05b7aaa27",
+      "mastered_at": "2026-12-04T04:12:47-08:00"
+    },
     {
       "date": "2026-12-03",
       "slug": "quiet_park_walk",

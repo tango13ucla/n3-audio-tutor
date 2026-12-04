@@ -179,7 +179,15 @@
       "uchi12_s3a_jal_part1",
       "uchi12_s3b_jal_part2",
       "uchi12_s4_world_nuclear_space"
+    ],
+    "2026-12-04": [
+      "uchi24_s1_news_fallback",
+      "uchi24_s2a_renaissance_ukiyoe_part1",
+      "uchi24_s2b_impressionism_echo_part2",
+      "uchi24_s3a_katsura_taut_part1",
+      "uchi24_s3b_taut_modernism_part2",
+      "uchi24_s4_world_immune_treg"
     ]
   },
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
 }

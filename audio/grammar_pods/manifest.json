@@ -1,8 +1,8 @@
 {
   "version": "gpod_v3_qq_real_pace_no_intro",
-  "updated_at": "2026-12-03 04:10 PT",
+  "updated_at": "2026-12-04 04:11 PT",
   "hosts": "文涛 · 文道 · 子东",
-  "count": 47,
+  "count": 51,
   "episodes": [
     {
       "gid": "G-026",
@@ -864,6 +864,86 @@
       "sig": "2bb082b9a2bc",
       "hosts": "文涛 · 文道 · 子东",
       "created_date": "2026-12-01"
+    },
+    {
+      "gid": "G-121",
+      "point": "〜ずにはいられない",
+      "point_keys": [
+        "〜ずにはいられない"
+      ],
+      "meaning": "忍不住……",
+      "twin": "",
+      "hook": "忍不住……",
+      "example_ja": "その映画のラストシーンは感動的で、見ていて泣かずにはいられなかった。",
+      "example_zh": "那部电影的结局太感人，看着看着忍不住哭了出来。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 100.8,
+      "duration_label": "1:41",
+      "audio_url": "./audio/grammar_pods/gpod_G-121.mp3?v=5360af57",
+      "sig": "5360af57a92c",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-04"
+    },
+    {
+      "gid": "G-122",
+      "point": "〜たところ",
+      "point_keys": [
+        "〜たところ"
+      ],
+      "meaning": "一……就发现",
+      "twin": "",
+      "hook": "一……就发现",
+      "example_ja": "念のため店に電話して聞いてみたところ、忘れ物は届いていた。",
+      "example_zh": "为了保险起见打电话问了店里一下，结果发现遗失的东西已经有人送过去了。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 102.0,
+      "duration_label": "1:42",
+      "audio_url": "./audio/grammar_pods/gpod_G-122.mp3?v=72c39ec3",
+      "sig": "72c39ec32dba",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-04"
+    },
+    {
+      "gid": "G-123",
+      "point": "〜た結果",
+      "point_keys": [
+        "〜た結果"
+      ],
+      "meaning": "……的结果",
+      "twin": "",
+      "hook": "……的结果",
+      "example_ja": "家族全員で何度も話し合った結果、来年田舎へ引っ越すことにした。",
+      "example_zh": "全家人反复商量了好几次之后，最终决定明年搬到乡下去住。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 101.0,
+      "duration_label": "1:41",
+      "audio_url": "./audio/grammar_pods/gpod_G-123.mp3?v=e0776117",
+      "sig": "e07761173a2e",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-04"
+    },
+    {
+      "gid": "G-126",
+      "point": "〜といっても",
+      "point_keys": [
+        "〜といっても"
+      ],
+      "meaning": "虽说……其实",
+      "twin": "",
+      "hook": "虽说……其实",
+      "example_ja": "料理ができるといっても、卵焼きとカレーくらいしか作れない。",
+      "example_zh": "虽说是会做饭，其实也就会做个玉子烧和咖喱罢了。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 100.3,
+      "duration_label": "1:40",
+      "audio_url": "./audio/grammar_pods/gpod_G-126.mp3?v=5a7f8081",
+      "sig": "5a7f8081c41f",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-04"
     },
     {
       "gid": "G-129",
