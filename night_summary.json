@@ -1,41 +1,28 @@
 {
-  "closed_study_day": "2026-12-02",
-  "summarized_at_pt": "2026-12-03T04:05:34-08:00",
-  "day_events_count": 11,
+  "closed_study_day": "2026-12-03",
+  "summarized_at_pt": "2026-12-04T02:39:54-08:00",
+  "day_events_count": 16,
   "missed_or_unsure_points": [
-    "〜とともに",
-    "〜ごとに",
-    "〜てたまらない",
-    "N3L-212",
-    "T-013",
-    "〜てもかまわない",
-    "N3L-020",
-    "〜ぶりに",
-    "〜ような気がする",
-    "〜からこそ",
-    "N3L-281",
-    "N3L-282",
-    "N3L-190",
-    "〜くらい／ぐらい",
-    "〜ために（原因）",
-    "〜あまり（に）",
-    "T-034",
     "V-041",
-    "〜ば〜のに",
-    "〜こそ",
-    "ところだった",
-    "〜わけにはいかない",
-    "N3L-009",
-    "〜と同時に",
-    "〜ばかりか",
     "〜きる／〜きれない",
-    "N3L-368",
-    "〜やすい／〜にくい",
-    "V-069",
-    "〜ほど〜ない"
+    "〜てもかまわない",
+    "〜ほど〜ない",
+    "ところだった"
   ],
   "missed_vocab_words": [],
   "top_confusion_pairs": [
+    {
+      "point": "〜てもかまわない",
+      "wrong_choice": "てたまらない",
+      "count": 7,
+      "last_date": "20261203"
+    },
+    {
+      "point": "〜きる／〜きれない",
+      "wrong_choice": "やすい",
+      "count": 6,
+      "last_date": "20261203"
+    },
     {
       "point": "T-034",
       "wrong_choice": "届って",
@@ -55,14 +42,14 @@
       "last_date": "20261127"
     },
     {
-      "point": "〜てたまらない",
-      "wrong_choice": "かまわない",
+      "point": "V-041",
+      "wrong_choice": "歩かせた",
       "count": 5,
-      "last_date": "20261201"
+      "last_date": "20261203"
     },
     {
-      "point": "〜てもかまわない",
-      "wrong_choice": "てたまらない",
+      "point": "〜てたまらない",
+      "wrong_choice": "かまわない",
       "count": 5,
       "last_date": "20261201"
     },
@@ -91,16 +78,10 @@
       "last_date": "20261128"
     },
     {
-      "point": "V-041",
-      "wrong_choice": "歩かせた",
+      "point": "〜ほど〜ない",
+      "wrong_choice": "より",
       "count": 4,
-      "last_date": "20261201"
-    },
-    {
-      "point": "〜きる／〜きれない",
-      "wrong_choice": "やすい",
-      "count": 4,
-      "last_date": "20261201"
+      "last_date": "20261203"
     },
     {
       "point": "〜ごとに",
@@ -115,10 +96,10 @@
       "last_date": "20261130"
     },
     {
-      "point": "〜ほど〜ない",
-      "wrong_choice": "より",
+      "point": "ところだった",
+      "wrong_choice": "消してしまったところだった",
       "count": 3,
-      "last_date": "20261201"
+      "last_date": "20261203"
     },
     {
       "point": "〜からこそ",
@@ -149,12 +130,6 @@
       "wrong_choice": "いただきました",
       "count": 3,
       "last_date": "20261128"
-    },
-    {
-      "point": "〜たものだ",
-      "wrong_choice": "だところだ",
-      "count": 3,
-      "last_date": "20261126"
     }
   ],
   "leech_words": [
@@ -284,6 +259,13 @@
       "point": "〜ごとに",
       "lapses": 5,
       "d": 9.41,
+      "status": "red"
+    },
+    {
+      "id": "G-005",
+      "point": "〜てもかまわない",
+      "lapses": 5,
+      "d": 9.35,
       "status": "red"
     },
     {
@@ -419,5 +401,5 @@
     }
   ],
   "recent_radio_feedback": [],
-  "ever_seen_cards_count": 624
+  "ever_seen_cards_count": 631
 }

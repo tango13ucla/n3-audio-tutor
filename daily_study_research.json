@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-03",
-  "generated_at_pt": "2026-12-03 04:12 PT",
+  "generated_at_pt": "2026-12-04 02:39 PT",
   "phase": "n3_sprint",
   "track_label": "N3",
   "exam_date": "2026-12-06",
@@ -44,9 +44,9 @@
       "label": "活用",
       "total": 250,
       "green": 19,
-      "wip": 36,
+      "wip": 38,
       "wip2": 16,
-      "todo": 4,
+      "todo": 2,
       "gray": 191,
       "graduated_yesterday": 0
     },
@@ -187,6 +187,18 @@
     ],
     "top_confusions": [
       {
+        "point": "〜てもかまわない",
+        "key": "〜てもかまわない",
+        "wrong_choice": "てたまらない",
+        "count": 7
+      },
+      {
+        "point": "〜きる／〜きれない",
+        "key": "〜きる／〜きれない",
+        "wrong_choice": "やすい",
+        "count": 6
+      },
+      {
         "point": "届く ↔ 届ける",
         "key": "T-034",
         "wrong_choice": "届って",
@@ -197,22 +209,10 @@
         "key": "〜とともに",
         "wrong_choice": "かわりに",
         "count": 6
-      },
-      {
-        "point": "ご存じだ",
-        "key": "K-008",
-        "wrong_choice": "存じており",
-        "count": 6
-      },
-      {
-        "point": "〜てたまらない",
-        "key": "〜てたまらない",
-        "wrong_choice": "かまわない",
-        "count": 5
       }
     ],
     "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜をはじめ、〜だらけ）",
-    "updated_at_pt": "2026-12-03T04:12-0800"
+    "updated_at_pt": "2026-12-04T02:39-0800"
   },
   "daily_ledger": [
     {
@@ -333,9 +333,9 @@
   "variant_runway": {
     "verified": true,
     "safety_runway_target": 2,
-    "n3_exhausted_0_unseen": 3,
+    "n3_exhausted_0_unseen": 8,
     "n3_listening_under2": 1,
-    "n3_henkei_low_streak_under2": 1,
+    "n3_henkei_low_streak_under2": 3,
     "n2_upcoming_window_max_day": 25,
     "n2_upcoming_under2": 0,
     "status": "REFILL_QUEUED"

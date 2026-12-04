@@ -1,7 +1,7 @@
 {
   "schema": "n3-grok-cloud-brief/1",
   "study_date": "2026-12-03",
-  "updated_at": "2026-12-03 21:32 PT",
+  "updated_at": "2026-12-04 02:39 PT",
   "days_left": 3,
   "grok_cloud_ingest_url": "https://ntfy.sh/n3grok_9c71e4b2a85f13d06e24ab891f03",
   "grammar": {
@@ -181,6 +181,11 @@
   },
   "top_confusion_pairs": [
     {
+      "point": "〜てもかまわない",
+      "wrong_choice": "てたまらない",
+      "count": 7
+    },
+    {
       "point": "K-008",
       "wrong_choice": "存じており",
       "count": 6
@@ -191,6 +196,11 @@
       "count": 6
     },
     {
+      "point": "〜きる／〜きれない",
+      "wrong_choice": "やすい",
+      "count": 6
+    },
+    {
       "point": "〜とともに",
       "wrong_choice": "かわりに",
       "count": 6
@@ -198,6 +208,11 @@
     {
       "point": "T-001",
       "wrong_choice": "開けて",
+      "count": 5
+    },
+    {
+      "point": "V-041",
+      "wrong_choice": "歩かせた",
       "count": 5
     },
     {
@@ -216,24 +231,9 @@
       "count": 5
     },
     {
-      "point": "〜てもかまわない",
-      "wrong_choice": "てたまらない",
-      "count": 5
-    },
-    {
       "point": "少しも〜ない",
       "wrong_choice": "下げなかった",
       "count": 5
-    },
-    {
-      "point": "V-041",
-      "wrong_choice": "歩かせた",
-      "count": 4
-    },
-    {
-      "point": "〜きる／〜きれない",
-      "wrong_choice": "やすい",
-      "count": 4
     },
     {
       "point": "〜ごとに",
@@ -246,27 +246,26 @@
       "count": 4
     },
     {
-      "point": "K-022",
-      "wrong_choice": "申し上げ",
-      "count": 3
+      "point": "〜ほど〜ない",
+      "wrong_choice": "より",
+      "count": 4
     },
     {
-      "point": "K-023",
-      "wrong_choice": "いただきました",
+      "point": "K-022",
+      "wrong_choice": "申し上げ",
       "count": 3
     }
   ],
   "henkei": {
     "red": [
       "V-041 五段动词 使役受身（あ段＋せられる／される）",
-      "V-069 動詞て形＋ある（结果状态・他动词）",
-      "T-013 割れる ↔ 割る",
-      "T-034 届く ↔ 届ける"
+      "T-013 割れる ↔ 割る"
     ],
     "orange": [],
     "yellow_1": [
       "V-015 一段动词 ます形",
       "V-065 やすい／にくい形",
+      "V-069 動詞て形＋ある（结果状态・他动词）",
       "V-086 可能形作自动词化（ドアが開かない→開けられない区别）",
       "A-042 「いい」不能说「いいそう」→「よさそう」",
       "K-007 寝る → お休みになる",
@@ -284,6 +283,7 @@
       "T-028 集まる ↔ 集める",
       "T-031 見つかる ↔ 見つける",
       "T-032 決まる ↔ 決める",
+      "T-034 届く ↔ 届ける",
       "T-040 直る ↔ 直す"
     ],
     "yellow_2": [
