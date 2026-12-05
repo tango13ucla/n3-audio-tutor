@@ -1,26 +1,23 @@
 {
-  "closed_study_day": "2026-12-03",
-  "summarized_at_pt": "2026-12-04T04:06:02-08:00",
-  "day_events_count": 16,
+  "closed_study_day": "2026-12-04",
+  "summarized_at_pt": "2026-12-05T02:02:02-08:00",
+  "day_events_count": 3,
   "missed_or_unsure_points": [
-    "V-041",
     "〜きる／〜きれない",
-    "〜てもかまわない",
-    "〜ほど〜ない",
     "ところだった"
   ],
   "missed_vocab_words": [],
   "top_confusion_pairs": [
     {
+      "point": "〜きる／〜きれない",
+      "wrong_choice": "やすい",
+      "count": 7,
+      "last_date": "20261204"
+    },
+    {
       "point": "〜てもかまわない",
       "wrong_choice": "てたまらない",
       "count": 7,
-      "last_date": "20261203"
-    },
-    {
-      "point": "〜きる／〜きれない",
-      "wrong_choice": "やすい",
-      "count": 6,
       "last_date": "20261203"
     },
     {
@@ -78,6 +75,12 @@
       "last_date": "20261128"
     },
     {
+      "point": "ところだった",
+      "wrong_choice": "消してしまったところだった",
+      "count": 4,
+      "last_date": "20261204"
+    },
+    {
       "point": "〜ほど〜ない",
       "wrong_choice": "より",
       "count": 4,
@@ -94,12 +97,6 @@
       "wrong_choice": "たばかりで",
       "count": 4,
       "last_date": "20261130"
-    },
-    {
-      "point": "ところだった",
-      "wrong_choice": "消してしまったところだった",
-      "count": 3,
-      "last_date": "20261203"
     },
     {
       "point": "〜からこそ",
@@ -234,15 +231,15 @@
       "status": "red"
     },
     {
-      "id": "G-070",
-      "point": "〜とともに",
-      "lapses": 6,
-      "d": 10.0,
-      "status": "red"
-    },
-    {
       "id": "N3L-169",
       "point": "〜ていただけないでしょうか",
+      "lapses": 6,
+      "d": 9.34,
+      "status": "yellow"
+    },
+    {
+      "id": "G-070",
+      "point": "〜とともに",
       "lapses": 6,
       "d": 9.34,
       "status": "yellow"
@@ -262,18 +259,18 @@
       "status": "red"
     },
     {
-      "id": "G-005",
-      "point": "〜てもかまわない",
+      "id": "G-045",
+      "point": "〜きる／〜きれない",
       "lapses": 5,
       "d": 9.35,
       "status": "red"
     },
     {
-      "id": "G-054",
-      "point": "〜たとえ〜ても",
+      "id": "G-005",
+      "point": "〜てもかまわない",
       "lapses": 5,
-      "d": 8.81,
-      "status": "yellow"
+      "d": 9.35,
+      "status": "red"
     }
   ],
   "looked_up_expressions": [],
@@ -401,5 +398,5 @@
     }
   ],
   "recent_radio_feedback": [],
-  "ever_seen_cards_count": 631
+  "ever_seen_cards_count": 632
 }

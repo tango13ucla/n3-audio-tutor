@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-04",
-  "generated_at_pt": "2026-12-04 04:12 PT",
+  "generated_at_pt": "2026-12-05 02:02 PT",
   "phase": "n3_sprint",
   "track_label": "N3",
   "exam_date": "2026-12-06",
@@ -34,9 +34,9 @@
       "label": "语法",
       "total": 156,
       "green": 63,
-      "wip": 62,
+      "wip": 63,
       "wip2": 13,
-      "todo": 31,
+      "todo": 30,
       "gray": 0,
       "graduated_yesterday": 0
     },
@@ -187,16 +187,16 @@
     ],
     "top_confusions": [
       {
+        "point": "〜きる／〜きれない",
+        "key": "〜きる／〜きれない",
+        "wrong_choice": "やすい",
+        "count": 7
+      },
+      {
         "point": "〜てもかまわない",
         "key": "〜てもかまわない",
         "wrong_choice": "てたまらない",
         "count": 7
-      },
-      {
-        "point": "〜きる／〜きれない",
-        "key": "〜きる／〜きれない",
-        "wrong_choice": "やすい",
-        "count": 6
       },
       {
         "point": "届く ↔ 届ける",
@@ -212,7 +212,7 @@
       }
     ],
     "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜ばかり、〜てたまらない）",
-    "updated_at_pt": "2026-12-04T04:12-0800"
+    "updated_at_pt": "2026-12-05T02:02-0800"
   },
   "daily_ledger": [
     {
@@ -324,7 +324,7 @@
     "grammar_fresh_pct": 81,
     "bounced_clean_count": 0,
     "bounced_clean": [],
-    "untouched_verbatim_repeat_count": 4,
+    "untouched_verbatim_repeat_count": 2,
     "untouched_listening_repeat_count": 0,
     "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",
@@ -333,7 +333,7 @@
   "variant_runway": {
     "verified": true,
     "safety_runway_target": 2,
-    "n3_exhausted_0_unseen": 8,
+    "n3_exhausted_0_unseen": 9,
     "n3_listening_under2": 1,
     "n3_henkei_low_streak_under2": 3,
     "n2_upcoming_window_max_day": 25,
