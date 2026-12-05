@@ -1,13 +1,5 @@
 {
   "recent_days": {
-    "2026-11-14": [
-      "story_konbini_ochazuke",
-      "story_love_hotel_hazuda",
-      "story_ginza_keigo",
-      "story_tanizaki_shadows",
-      "story_shibuya_midnight_cake",
-      "story_kyoto_praise_shade"
-    ],
     "2026-11-15": [
       "uchi_nov26_wage_tax",
       "uchi_nagatacho_sontaku",
@@ -187,7 +179,15 @@
       "uchi24_s3a_katsura_taut_part1",
       "uchi24_s3b_taut_modernism_part2",
       "uchi24_s4_world_immune_treg"
+    ],
+    "2026-12-05": [
+      "uchi13_s1_news_fallback",
+      "uchi13_s2a_heisei_1989_part1",
+      "uchi13_s2b_heisei_1989_part2",
+      "uchi13_s3a_toyota_kanban_part1",
+      "uchi13_s3b_toyota_kanban_part2",
+      "uchi13_s4_world_fusion_energy"
     ]
   },
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-05"
 }

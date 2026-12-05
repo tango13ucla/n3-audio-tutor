@@ -1,8 +1,8 @@
 {
   "version": "gpod_v3_qq_real_pace_no_intro",
-  "updated_at": "2026-12-04 04:11 PT",
+  "updated_at": "2026-12-05 04:11 PT",
   "hosts": "文涛 · 文道 · 子东",
-  "count": 51,
+  "count": 55,
   "episodes": [
     {
       "gid": "G-026",
@@ -946,6 +946,26 @@
       "created_date": "2026-12-04"
     },
     {
+      "gid": "G-127",
+      "point": "〜ところだ",
+      "point_keys": [
+        "〜ところだ"
+      ],
+      "meaning": "正要……",
+      "twin": "",
+      "hook": "正要……",
+      "example_ja": "「昼ごはん、もう食べた？」「うん、たった今、食べたところだよ。」",
+      "example_zh": "「午饭吃了吗？」「嗯，刚刚才吃完。」",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 96.4,
+      "duration_label": "1:36",
+      "audio_url": "./audio/grammar_pods/gpod_G-127.mp3?v=5b615b11",
+      "sig": "5b615b1109b6",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-05"
+    },
+    {
       "gid": "G-129",
       "point": "〜どころか",
       "point_keys": [
@@ -964,6 +984,26 @@
       "sig": "e4199a0ef4c3",
       "hosts": "文涛 · 文道 · 子东",
       "created_date": "2026-11-30"
+    },
+    {
+      "gid": "G-133",
+      "point": "〜ようとする",
+      "point_keys": [
+        "〜ようとする"
+      ],
+      "meaning": "试图/刚要……,意志形＋とする",
+      "twin": "",
+      "hook": "试图/刚要……,意志形＋とする",
+      "example_ja": "家を出ようとしたとき、ちょうど宅配便が届いた。",
+      "example_zh": "正准备出门的时候，快递刚好送到了。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 101.4,
+      "duration_label": "1:41",
+      "audio_url": "./audio/grammar_pods/gpod_G-133.mp3?v=fba72779",
+      "sig": "fba7277907f6",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-05"
     },
     {
       "gid": "G-135",
@@ -986,6 +1026,26 @@
       "created_date": "2026-11-30"
     },
     {
+      "gid": "GB-01",
+      "point": "〜させてもらう",
+      "point_keys": [
+        "〜させてもらう"
+      ],
+      "meaning": "礼貌请求许可做某事",
+      "twin": "",
+      "hook": "礼貌请求许可做某事",
+      "example_ja": "体調が悪いので、今日は早めに帰らせてもらってもいいですか。",
+      "example_zh": "因为身体不太舒服，今天可以请假让我早点回去吗？",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 103.1,
+      "duration_label": "1:43",
+      "audio_url": "./audio/grammar_pods/gpod_GB-01.mp3?v=16a7555d",
+      "sig": "16a7555ddc08",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-05"
+    },
+    {
       "gid": "GB-02",
       "point": "〜おきに",
       "point_keys": [
@@ -1004,6 +1064,26 @@
       "sig": "9527c59d7d07",
       "hosts": "文涛 · 文道 · 子东",
       "created_date": "2026-11-30"
+    },
+    {
+      "gid": "GB-04",
+      "point": "〜に限る",
+      "point_keys": [
+        "〜に限る"
+      ],
+      "meaning": "还是…最好、莫过于…",
+      "twin": "",
+      "hook": "还是…最好、莫过于…",
+      "example_ja": "激しい練習で体が疲れた日は、湯船にゆっくり浸かって早く寝るに限る。",
+      "example_zh": "剧烈训练累坏了的日子，还是舒舒服服泡个澡早点睡觉最管用。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 108.2,
+      "duration_label": "1:48",
+      "audio_url": "./audio/grammar_pods/gpod_GB-04.mp3?v=47330e21",
+      "sig": "47330e213d03",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-05"
     },
     {
       "gid": "GX-09",
