@@ -1,7 +1,7 @@
 {
   "schema": "n3-grok-cloud-brief/1",
   "study_date": "2026-12-04",
-  "updated_at": "2026-12-04 12:41 PT",
+  "updated_at": "2026-12-04 16:57 PT",
   "days_left": 2,
   "grok_cloud_ingest_url": "https://ntfy.sh/n3grok_9c71e4b2a85f13d06e24ab891f03",
   "grammar": {
@@ -22,7 +22,6 @@
       "〜くらい／ぐらい",
       "〜ために（原因）",
       "〜ておく",
-      "〜とともに",
       "〜なんか",
       "〜べきだ",
       "〜ほど〜ない",
@@ -55,6 +54,7 @@
       "〜たとたん",
       "〜てばかりいる",
       "〜ということだ",
+      "〜とともに",
       "〜にしても",
       "〜によると／によれば",
       "〜のように／ような",
@@ -181,6 +181,11 @@
   },
   "top_confusion_pairs": [
     {
+      "point": "〜きる／〜きれない",
+      "wrong_choice": "やすい",
+      "count": 7
+    },
+    {
       "point": "〜てもかまわない",
       "wrong_choice": "てたまらない",
       "count": 7
@@ -193,11 +198,6 @@
     {
       "point": "T-034",
       "wrong_choice": "届って",
-      "count": 6
-    },
-    {
-      "point": "〜きる／〜きれない",
-      "wrong_choice": "やすい",
       "count": 6
     },
     {
@@ -251,9 +251,9 @@
       "count": 4
     },
     {
-      "point": "K-022",
-      "wrong_choice": "申し上げ",
-      "count": 3
+      "point": "ところだった",
+      "wrong_choice": "消してしまったところだった",
+      "count": 4
     }
   ],
   "henkei": {

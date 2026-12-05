@@ -2977,3 +2977,6 @@
 {"id": "HES:VAR12-09", "point": "〜てもかまわない", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-12-04T06:06:31.000Z"}
 {"id": "VAR12-09", "point": "〜てもかまわない", "choice": "てもかまわない", "correct": "true", "ask_again": "false", "ts": "2026-12-04T06:06:31.000Z"}
 {"id": "VAR15-G09", "point": "ところだった", "choice": "ばかりだった", "correct": "false", "ask_again": "false", "ts": "2026-12-04T06:06:45.000Z"}
+{"id": "VAR11-14", "point": "〜きる／〜きれない", "choice": "読むきれない", "correct": "false", "ask_again": "false", "ts": "2026-12-04T22:25:41.000Z"}
+{"id": "VAR11-57", "point": "ところだった", "choice": "消してしまったところだった", "correct": "false", "ask_again": "false", "ts": "2026-12-04T22:35:04.000Z"}
+{"id": "VAR14-G35", "point": "〜とともに", "choice": "とともに", "correct": "true", "ask_again": "false", "ts": "2026-12-04T22:35:33.000Z"}
