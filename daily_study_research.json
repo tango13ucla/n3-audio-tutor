@@ -1,20 +1,20 @@
 {
   "schema": "n3-daily-study-research/1",
-  "plan_date": "2026-12-05",
-  "generated_at_pt": "2026-12-06 02:02 PT",
-  "phase": "n3_sprint",
+  "plan_date": "2026-12-06",
+  "generated_at_pt": "2026-12-06 04:14 PT",
+  "phase": "exam_day",
   "track_label": "N3",
   "exam_date": "2026-12-06",
-  "days_to_exam": 1,
+  "days_to_exam": 0,
   "health_verdict": "GREEN",
   "synthesized_by": "deterministic-analyst",
-  "headline": "距 N3 仅剩 1 天，全力收割 47 项临门提分点",
+  "headline": "距 N3 剩 7 天，昨日稳住 33% 正确率，今日扩大新点覆盖",
   "findings": [
     "近 7 天做题最高频卡点在「限定与否定呼应」（如 〜だけしか〜ない、少しも〜ない、〜ばかり），今天优先安排异句辨析巩固。",
     "词汇与听辨易犹豫区在「纯假名与拟态副词」（如 ぴったり、ぎっしり、うろうろ），昨日共记下 0 次犹豫，正逼近反应自动化。",
     "全科共有 47 项停在 2/3 临门一脚（おっしゃる、上がる ↔ 上げる、一段动词 受身形（词干＋られる） 等已到期），今天干脆答对一次即可永久变真绿。"
   ],
-  "today_focus": "今日 30 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换久未见的新考点与 2/3 到期收割题；24 张记词同步压低隔日重复并补充全新高频词。",
+  "today_focus": "今日 10 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换久未见的新考点与 2/3 到期收割题；24 张记词同步压低隔日重复并补充全新高频词。",
   "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だけしか〜ない、少しも〜ない）",
   "yesterday": {
     "date": "2026-12-04",
@@ -125,41 +125,41 @@
       "key": "T-021",
       "name": "上がる ↔ 上げる",
       "section": "henkei_points",
-      "days_since": 10,
+      "days_since": 11,
       "hesitant": true
     },
     {
       "key": "V-033",
       "name": "一段动词 受身形（词干＋られる）",
       "section": "henkei_points",
-      "days_since": 10,
+      "days_since": 11,
       "hesitant": true
     },
     {
       "key": "V-085",
       "name": "一段／五段「る」结尾判别（見る一段 vs 帰る五段）",
       "section": "henkei_points",
-      "days_since": 10,
+      "days_since": 11,
       "hesitant": true
     },
     {
       "key": "K-025",
       "name": "お＋ます词干＋になる（尊敬）",
       "section": "henkei_points",
-      "days_since": 7,
+      "days_since": 8,
       "hesitant": true
     },
     {
       "key": "K-035",
       "name": "れる／られる尊敬与受身／可能的辨析",
       "section": "henkei_points",
-      "days_since": 7,
+      "days_since": 8,
       "hesitant": true
     }
   ],
   "auto_repairs": [],
   "steering_directives": {
-    "plan_date": "2026-12-05",
+    "plan_date": "2026-12-06",
     "priority_families": [
       "纯假名与拟态副词",
       "汉字读音与长短促音",
@@ -212,7 +212,7 @@
       }
     ],
     "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だけしか〜ない、少しも〜ない）",
-    "updated_at_pt": "2026-12-06T02:02-0800"
+    "updated_at_pt": "2026-12-06T04:14-0800"
   },
   "daily_ledger": [
     {
@@ -309,22 +309,22 @@
   ],
   "today_deck_audit": {
     "verified": true,
-    "plan_date": "2026-12-05",
-    "total_points": 30,
+    "plan_date": "2026-12-06",
+    "total_points": 12,
     "subject_counts": {
-      "语法": 16,
-      "活用": 5,
+      "语法": 3,
+      "活用": 3,
       "词汇": 3,
-      "听力": 6
+      "听力": 3
     },
-    "overlap_vs_yesterday": 2,
-    "fresh_total_pct": 93,
-    "grammar_count": 16,
-    "grammar_fresh_count": 14,
-    "grammar_fresh_pct": 88,
+    "overlap_vs_yesterday": 0,
+    "fresh_total_pct": 100,
+    "grammar_count": 3,
+    "grammar_fresh_count": 3,
+    "grammar_fresh_pct": 100,
     "bounced_clean_count": 0,
     "bounced_clean": [],
-    "untouched_verbatim_repeat_count": 5,
+    "untouched_verbatim_repeat_count": 1,
     "untouched_listening_repeat_count": 0,
     "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",

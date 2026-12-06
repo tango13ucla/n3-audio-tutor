@@ -1,8 +1,8 @@
 {
   "version": "gpod_v3_qq_real_pace_no_intro",
-  "updated_at": "2026-12-05 04:11 PT",
+  "updated_at": "2026-12-06 04:11 PT",
   "hosts": "文涛 · 文道 · 子东",
-  "count": 55,
+  "count": 59,
   "episodes": [
     {
       "gid": "G-026",
@@ -1084,6 +1084,86 @@
       "sig": "47330e213d03",
       "hosts": "文涛 · 文道 · 子东",
       "created_date": "2026-12-05"
+    },
+    {
+      "gid": "GB-08",
+      "point": "〜というより",
+      "point_keys": [
+        "〜というより"
+      ],
+      "meaning": "与其说A不如说更像B",
+      "twin": "",
+      "hook": "与其说A不如说更像B",
+      "example_ja": "彼は私の先輩というより、何でも相談できる親友のような存在だ。",
+      "example_zh": "他与其说是我的前辈，不如说是无话不谈的挚友一般的存在。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 107.2,
+      "duration_label": "1:47",
+      "audio_url": "./audio/grammar_pods/gpod_GB-08.mp3?v=c6ba75ca",
+      "sig": "c6ba75ca0e25",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-06"
+    },
+    {
+      "gid": "GB-09",
+      "point": "〜にかけて",
+      "point_keys": [
+        "〜にかけて"
+      ],
+      "meaning": "从A到B连续跨越某时段或地域",
+      "twin": "",
+      "hook": "从A到B连续跨越某时段或地域",
+      "example_ja": "今夜から明日の朝にかけて、広い範囲で強い雨が降る見込みだ。",
+      "example_zh": "预计从今晚到明天早上，大范围地区将降下大雨。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 108.7,
+      "duration_label": "1:49",
+      "audio_url": "./audio/grammar_pods/gpod_GB-09.mp3?v=0735c84c",
+      "sig": "0735c84c947a",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-06"
+    },
+    {
+      "gid": "GB-10",
+      "point": "〜ばかりに",
+      "point_keys": [
+        "〜ばかりに"
+      ],
+      "meaning": "偏偏只因为…导致遗憾后果",
+      "twin": "",
+      "hook": "偏偏只因为…导致遗憾后果",
+      "example_ja": "添付ファイルを確認し忘れたばかりに、大事な商談の信用を落としてしまった。",
+      "example_zh": "就因为忘了核对一下邮件附件，把一场重要商谈的信任全搞砸了。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 109.2,
+      "duration_label": "1:49",
+      "audio_url": "./audio/grammar_pods/gpod_GB-10.mp3?v=935f41be",
+      "sig": "935f41be5600",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-06"
+    },
+    {
+      "gid": "GX-03",
+      "point": "〜うえに",
+      "point_keys": [
+        "〜うえに"
+      ],
+      "meaning": "不仅……而且……",
+      "twin": "",
+      "hook": "不仅……而且……",
+      "example_ja": "このレストランは料理がおいしいうえに、店員の対応もとても親切だ。",
+      "example_zh": "这家餐厅不仅菜好吃，而且店员的服务也非常周到热情。",
+      "phase": "n3_sprint",
+      "priority": 50,
+      "duration_sec": 101.4,
+      "duration_label": "1:41",
+      "audio_url": "./audio/grammar_pods/gpod_GX-03.mp3?v=98d792ce",
+      "sig": "98d792ce46ae",
+      "hosts": "文涛 · 文道 · 子东",
+      "created_date": "2026-12-06"
     },
     {
       "gid": "GX-09",

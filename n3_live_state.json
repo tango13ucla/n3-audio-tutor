@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-06 02:02 PT",
+  "updated_at": "2026-12-06 04:05 PT",
   "exam_date": "2026-12-06",
-  "days_left": 1,
+  "days_left": 0,
   "target_score": "120+ / 180",
   "mocks": [
     {
@@ -23715,8 +23715,8 @@
     "ga_done": false,
     "ga_total_audited": 156
   },
-  "study_date": "2026-12-05",
-  "_baked_epoch": 1796551353,
+  "study_date": "2026-12-06",
+  "_baked_epoch": 1796558739,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -25073,7 +25073,7 @@
     "〜てばかりいる": "20261202",
     "〜めったに〜ない": "20261202"
   },
-  "phase": "n3_sprint",
+  "phase": "exam_day",
   "track_label": "N3",
   "n2_day": 0,
   "is_travel_floor": false,

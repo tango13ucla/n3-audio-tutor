@@ -1,7 +1,724 @@
 {
   "schema": "kyoto-sleep-library/1",
-  "updated_at": "2026-12-05T04:12:55-08:00",
+  "updated_at": "2026-12-06T04:14:04-08:00",
   "episodes": [
+    {
+      "date": "2026-12-06",
+      "slug": "little_night_cafe",
+      "story_id": "little_night_cafe_2026-12-06",
+      "night": 1,
+      "night_mode": "beat_twice",
+      "night_label": "第1晚 逐句引路",
+      "night_about": "每句先轻声中文点一下，再听两遍日语",
+      "title_ja": "夜の 小さな カフェ",
+      "title_zh": "夜里的小咖啡馆",
+      "subtitle_zh": "暖黄灯光下，喝一杯热牛奶",
+      "ambience": "hearth_tea",
+      "outro_tail_sec": 90.0,
+      "voice": "Nanami+Xiaoxiao(silk)",
+      "voice_engine": "edge-silk/Nanami+Xiaoxiao",
+      "acts": [
+        {
+          "act": 1,
+          "name_ja": "あたたかい お店",
+          "name_zh": "走进小店"
+        },
+        {
+          "act": 2,
+          "name_ja": "ホットミルク",
+          "name_zh": "一杯热牛奶"
+        },
+        {
+          "act": 3,
+          "name_ja": "静かな 時間",
+          "name_zh": "安静的片刻"
+        },
+        {
+          "act": 4,
+          "name_ja": "ゆっくり おやすみ",
+          "name_zh": "安心入睡"
+        }
+      ],
+      "timeline": [
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 11.0,
+          "end_sec": 14.52,
+          "text_ja": "",
+          "hint_zh": "晚上好，今晚来一个小咖啡馆坐坐。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 15.47,
+          "end_sec": 20.21,
+          "text_ja": "こんばんは。今夜は、静かなカフェに行きましょう。",
+          "hint_zh": "晚上好，今晚来一个小咖啡馆坐坐。"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 21.66,
+          "end_sec": 26.45,
+          "text_ja": "こんばんは。今夜は、静かなカフェに行きましょう。",
+          "hint_zh": "晚上好，今晚来一个小咖啡馆坐坐。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 30.65,
+          "end_sec": 33.19,
+          "text_ja": "",
+          "hint_zh": "街角有一间很小的咖啡馆。",
+          "kind": "zh"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 34.14,
+          "end_sec": 39.69,
+          "text_ja": "道の角に、小さなカフェがあります。夜も開いています。",
+          "hint_zh": "街角有一间很小的咖啡馆。"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 41.14,
+          "end_sec": 46.74,
+          "text_ja": "道の角に、小さなカフェがあります。夜も開いています。",
+          "hint_zh": "街角有一间很小的咖啡馆。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 50.94,
+          "end_sec": 53.11,
+          "text_ja": "",
+          "hint_zh": "窗户透出暖暖的灯光。",
+          "kind": "zh"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 54.06,
+          "end_sec": 59.29,
+          "text_ja": "窓から、あたたかい光が見えます。入ってみましょう。",
+          "hint_zh": "窗户透出暖暖的灯光。"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 60.74,
+          "end_sec": 66.05,
+          "text_ja": "窓から、あたたかい光が見えます。入ってみましょう。",
+          "hint_zh": "窗户透出暖暖的灯光。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 70.25,
+          "end_sec": 73.12,
+          "text_ja": "",
+          "hint_zh": "轻轻推开门，店里很暖和。",
+          "kind": "zh"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 74.07,
+          "end_sec": 79.23,
+          "text_ja": "ドアを開けます。お店の中は、とてもあたたかいです。",
+          "hint_zh": "轻轻推开门，店里很暖和。"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 80.68,
+          "end_sec": 85.91,
+          "text_ja": "ドアを開けます。お店の中は、とてもあたたかいです。",
+          "hint_zh": "轻轻推开门，店里很暖和。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 90.11,
+          "end_sec": 92.7,
+          "text_ja": "",
+          "hint_zh": "店员笑着说欢迎光临。",
+          "kind": "zh"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 93.65,
+          "end_sec": 98.45,
+          "text_ja": "お店の人が、やさしく笑います。いらっしゃいませ。",
+          "hint_zh": "店员笑着说欢迎光临。"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 99.9,
+          "end_sec": 104.77,
+          "text_ja": "お店の人が、やさしく笑います。いらっしゃいませ。",
+          "hint_zh": "店员笑着说欢迎光临。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 108.97,
+          "end_sec": 111.71,
+          "text_ja": "",
+          "hint_zh": "挑一个靠窗的安静座位坐下。",
+          "kind": "zh"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 112.66,
+          "end_sec": 117.88,
+          "text_ja": "窓の近くの席に座ります。とても静かな席です。",
+          "hint_zh": "挑一个靠窗的安静座位坐下。"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 119.33,
+          "end_sec": 124.65,
+          "text_ja": "窓の近くの席に座ります。とても静かな席です。",
+          "hint_zh": "挑一个靠窗的安静座位坐下。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 128.85,
+          "end_sec": 131.16,
+          "text_ja": "",
+          "hint_zh": "点了一杯甜甜的热牛奶。",
+          "kind": "zh"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 132.11,
+          "end_sec": 138.12,
+          "text_ja": "あたたかいミルクをお願いします。少しだけ、甘くしてもらいます。",
+          "hint_zh": "点了一杯甜甜的热牛奶。"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 139.57,
+          "end_sec": 145.56,
+          "text_ja": "あたたかいミルクをお願いします。少しだけ、甘くしてもらいます。",
+          "hint_zh": "点了一杯甜甜的热牛奶。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 149.76,
+          "end_sec": 152.55,
+          "text_ja": "",
+          "hint_zh": "店里放着很轻很慢的钢琴曲。",
+          "kind": "zh"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 153.5,
+          "end_sec": 158.0,
+          "text_ja": "お店では、静かなピアノの音楽が流れています。",
+          "hint_zh": "店里放着很轻很慢的钢琴曲。"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 159.45,
+          "end_sec": 163.65,
+          "text_ja": "お店では、静かなピアノの音楽が流れています。",
+          "hint_zh": "店里放着很轻很慢的钢琴曲。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 167.85,
+          "end_sec": 170.78,
+          "text_ja": "",
+          "hint_zh": "没过多久，热牛奶端上来了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 171.73,
+          "end_sec": 177.49,
+          "text_ja": "すぐに、あたたかいミルクが来ました。ありがとう、と言います。",
+          "hint_zh": "没过多久，热牛奶端上来了。"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 178.94,
+          "end_sec": 184.71,
+          "text_ja": "すぐに、あたたかいミルクが来ました。ありがとう、と言います。",
+          "hint_zh": "没过多久，热牛奶端上来了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 188.91,
+          "end_sec": 192.03,
+          "text_ja": "",
+          "hint_zh": "白色的杯子，摸起来暖呼呼的。",
+          "kind": "zh"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 192.98,
+          "end_sec": 197.72,
+          "text_ja": "白いカップを持ちます。手がとてもあたたかいです。",
+          "hint_zh": "白色的杯子，摸起来暖呼呼的。"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 199.17,
+          "end_sec": 203.98,
+          "text_ja": "白いカップを持ちます。手がとてもあたたかいです。",
+          "hint_zh": "白色的杯子，摸起来暖呼呼的。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 208.18,
+          "end_sec": 211.4,
+          "text_ja": "",
+          "hint_zh": "小口慢慢地喝，香甜又舒服。",
+          "kind": "zh"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 212.35,
+          "end_sec": 217.2,
+          "text_ja": "少しずつ飲みます。甘くて、とてもおいしいです。",
+          "hint_zh": "小口慢慢地喝，香甜又舒服。"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 218.65,
+          "end_sec": 223.6,
+          "text_ja": "少しずつ飲みます。甘くて、とてもおいしいです。",
+          "hint_zh": "小口慢慢地喝，香甜又舒服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 227.8,
+          "end_sec": 230.38,
+          "text_ja": "",
+          "hint_zh": "翻开桌上一本安静的画册。",
+          "kind": "zh"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 231.33,
+          "end_sec": 237.47,
+          "text_ja": "テーブルの上の、きれいな本を開きます。写真をゆっくり見ます。",
+          "hint_zh": "翻开桌上一本安静的画册。"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 238.92,
+          "end_sec": 245.04,
+          "text_ja": "テーブルの上の、きれいな本を開きます。写真をゆっくり見ます。",
+          "hint_zh": "翻开桌上一本安静的画册。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 249.24,
+          "end_sec": 252.43,
+          "text_ja": "",
+          "hint_zh": "不用读字，随便看看就很放松。",
+          "kind": "zh"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 253.38,
+          "end_sec": 258.44,
+          "text_ja": "難しいことは考えません。ただ、ゆっくり見ます。",
+          "hint_zh": "不用读字，随便看看就很放松。"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 259.89,
+          "end_sec": 265.0,
+          "text_ja": "難しいことは考えません。ただ、ゆっくり見ます。",
+          "hint_zh": "不用读字，随便看看就很放松。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 269.2,
+          "end_sec": 271.76,
+          "text_ja": "",
+          "hint_zh": "窗外很安静，路灯亮着。",
+          "kind": "zh"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 272.71,
+          "end_sec": 277.65,
+          "text_ja": "窓の外は静かです。きれいな夜の町が見えます。",
+          "hint_zh": "窗外很安静，路灯亮着。"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 279.1,
+          "end_sec": 284.15,
+          "text_ja": "窓の外は静かです。きれいな夜の町が見えます。",
+          "hint_zh": "窗外很安静，路灯亮着。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 288.35,
+          "end_sec": 291.34,
+          "text_ja": "",
+          "hint_zh": "热牛奶喝完了，浑身都暖了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 292.29,
+          "end_sec": 296.95,
+          "text_ja": "ミルクを全部飲みました。体がぽかぽかします。",
+          "hint_zh": "热牛奶喝完了，浑身都暖了。"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 298.4,
+          "end_sec": 303.12,
+          "text_ja": "ミルクを全部飲みました。体がぽかぽかします。",
+          "hint_zh": "热牛奶喝完了，浑身都暖了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 307.32,
+          "end_sec": 309.91,
+          "text_ja": "",
+          "hint_zh": "道了声谢谢，走出小店。",
+          "kind": "zh"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 310.86,
+          "end_sec": 315.57,
+          "text_ja": "ごちそうさま、と言います。静かにお店を出ます。",
+          "hint_zh": "道了声谢谢，走出小店。"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 317.02,
+          "end_sec": 321.85,
+          "text_ja": "ごちそうさま、と言います。静かにお店を出ます。",
+          "hint_zh": "道了声谢谢，走出小店。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 326.05,
+          "end_sec": 328.75,
+          "text_ja": "",
+          "hint_zh": "慢慢走回家，准备睡觉了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 329.7,
+          "end_sec": 334.58,
+          "text_ja": "ゆっくりうちに帰ります。もう眠くなってきましたね。",
+          "hint_zh": "慢慢走回家，准备睡觉了。"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 336.03,
+          "end_sec": 341.01,
+          "text_ja": "ゆっくりうちに帰ります。もう眠くなってきましたね。",
+          "hint_zh": "慢慢走回家，准备睡觉了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 345.21,
+          "end_sec": 347.99,
+          "text_ja": "",
+          "hint_zh": "躺到自己的床上，真舒服。",
+          "kind": "zh"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 348.94,
+          "end_sec": 354.34,
+          "text_ja": "自分のベッドに入ります。やっぱり、うちが一番ですね。",
+          "hint_zh": "躺到自己的床上，真舒服。"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 355.79,
+          "end_sec": 361.24,
+          "text_ja": "自分のベッドに入ります。やっぱり、うちが一番ですね。",
+          "hint_zh": "躺到自己的床上，真舒服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 900,
+          "act": 3,
+          "start_sec": 365.44,
+          "end_sec": 373.07,
+          "text_ja": "",
+          "hint_zh": "接下来，闭上眼睛，安静地把刚才的故事用纯日语再听一遍，慢慢睡吧。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 375.47,
+          "end_sec": 380.2,
+          "text_ja": "こんばんは。今夜は、静かなカフェに行きましょう。",
+          "hint_zh": "晚上好，今晚来一个小咖啡馆坐坐。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 383.6,
+          "end_sec": 389.15,
+          "text_ja": "道の角に、小さなカフェがあります。夜も開いています。",
+          "hint_zh": "街角有一间很小的咖啡馆。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 392.55,
+          "end_sec": 397.78,
+          "text_ja": "窓から、あたたかい光が見えます。入ってみましょう。",
+          "hint_zh": "窗户透出暖暖的灯光。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 401.18,
+          "end_sec": 406.34,
+          "text_ja": "ドアを開けます。お店の中は、とてもあたたかいです。",
+          "hint_zh": "轻轻推开门，店里很暖和。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 409.74,
+          "end_sec": 414.54,
+          "text_ja": "お店の人が、やさしく笑います。いらっしゃいませ。",
+          "hint_zh": "店员笑着说欢迎光临。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 417.94,
+          "end_sec": 423.16,
+          "text_ja": "窓の近くの席に座ります。とても静かな席です。",
+          "hint_zh": "挑一个靠窗的安静座位坐下。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 426.56,
+          "end_sec": 432.56,
+          "text_ja": "あたたかいミルクをお願いします。少しだけ、甘くしてもらいます。",
+          "hint_zh": "点了一杯甜甜的热牛奶。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 435.96,
+          "end_sec": 440.46,
+          "text_ja": "お店では、静かなピアノの音楽が流れています。",
+          "hint_zh": "店里放着很轻很慢的钢琴曲。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 443.86,
+          "end_sec": 449.63,
+          "text_ja": "すぐに、あたたかいミルクが来ました。ありがとう、と言います。",
+          "hint_zh": "没过多久，热牛奶端上来了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 453.03,
+          "end_sec": 457.77,
+          "text_ja": "白いカップを持ちます。手がとてもあたたかいです。",
+          "hint_zh": "白色的杯子，摸起来暖呼呼的。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 461.17,
+          "end_sec": 466.02,
+          "text_ja": "少しずつ飲みます。甘くて、とてもおいしいです。",
+          "hint_zh": "小口慢慢地喝，香甜又舒服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 469.42,
+          "end_sec": 475.56,
+          "text_ja": "テーブルの上の、きれいな本を開きます。写真をゆっくり見ます。",
+          "hint_zh": "翻开桌上一本安静的画册。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 478.96,
+          "end_sec": 484.02,
+          "text_ja": "難しいことは考えません。ただ、ゆっくり見ます。",
+          "hint_zh": "不用读字，随便看看就很放松。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 487.42,
+          "end_sec": 492.36,
+          "text_ja": "窓の外は静かです。きれいな夜の町が見えます。",
+          "hint_zh": "窗外很安静，路灯亮着。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 495.76,
+          "end_sec": 500.41,
+          "text_ja": "ミルクを全部飲みました。体がぽかぽかします。",
+          "hint_zh": "热牛奶喝完了，浑身都暖了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 503.81,
+          "end_sec": 508.52,
+          "text_ja": "ごちそうさま、と言います。静かにお店を出ます。",
+          "hint_zh": "道了声谢谢，走出小店。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 511.92,
+          "end_sec": 516.81,
+          "text_ja": "ゆっくりうちに帰ります。もう眠くなってきましたね。",
+          "hint_zh": "慢慢走回家，准备睡觉了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 520.21,
+          "end_sec": 525.61,
+          "text_ja": "自分のベッドに入ります。やっぱり、うちが一番ですね。",
+          "hint_zh": "躺到自己的床上，真舒服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 18,
+          "act": 4,
+          "start_sec": 529.01,
+          "end_sec": 535.26,
+          "text_ja": "電気を消して、目を閉じます。部屋は、とても静かです。",
+          "hint_zh": "关上灯，闭上眼睛。"
+        },
+        {
+          "idx": 19,
+          "act": 4,
+          "start_sec": 541.76,
+          "end_sec": 547.04,
+          "text_ja": "ゆっくり息を吸います。そして、ゆっくり吐きます。",
+          "hint_zh": "耳边只剩下安静的呼吸声。"
+        },
+        {
+          "idx": 20,
+          "act": 4,
+          "start_sec": 553.54,
+          "end_sec": 558.31,
+          "text_ja": "肩の力をぬきます。体が軽くなります。",
+          "hint_zh": "肩背和手脚都彻底放松。"
+        },
+        {
+          "idx": 21,
+          "act": 4,
+          "start_sec": 564.81,
+          "end_sec": 571.06,
+          "text_ja": "もう、大丈夫ですよ。おやすみなさい。また明日。",
+          "hint_zh": "今晚好好睡一觉吧，晚安。"
+        }
+      ],
+      "zh_share_pct": 8.7,
+      "duration_sec": 661.1,
+      "audio_file": "sleep_2026-12-06.mp3",
+      "audio_url": "./audio/sleep/sleep_2026-12-06.mp3",
+      "audio_sha": "37728f7d6a",
+      "mastered_at": "2026-12-06T04:14:04-08:00"
+    },
     {
       "date": "2026-12-05",
       "slug": "quiet_park_walk",
