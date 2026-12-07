@@ -1502,6 +1502,75 @@ CURATED_YOUTUBE_ARCHIVES: dict[str, list[dict[str, Any]]] = {
             "dur": "00:53",
         },
     ],
+    "n2_v1_s2a": [
+        {
+            "vid": "Zn4y7ACg0m0",
+            "title": "日本综合超市黄昏：神奈川伊藤洋华堂单月连关三店实拍",
+            "source": "tvk 电视新闻官方",
+            "start": 10,
+            "dur": "08:30",
+        },
+        {
+            "vid": "_Srw7Rtc8Zo",
+            "title": "秘鲁与日本建交150年：驻日大使谈12万日裔与美食大国秘鲁",
+            "source": "ANN 朝日电视新闻",
+            "start": 5,
+            "dur": "06:15",
+        },
+        {
+            "vid": "krY6PsyQXkU",
+            "title": "日经3D拆解：地球深部探查船「ちきゅう」如何从南鸟岛6000米深海提取稀土泥",
+            "source": "日本经济新闻",
+            "start": 8,
+            "dur": "04:20",
+        },
+    ],
+    "n2_v2_s2a": [
+        {
+            "vid": "_cU1uxP-Zl0",
+            "title": "夕张市财政破产20年当事者证言：从煤矿、观光到353亿日元还债终点",
+            "source": "北海道 UHB 新闻",
+            "start": 10,
+            "dur": "09:40",
+        },
+        {
+            "vid": "PhbOFy4rp14",
+            "title": "1962 昭和历史档案胶片：筑丰煤矿兴衰实录",
+            "source": "中日映画社历史档案",
+            "start": 12,
+            "dur": "07:15",
+        },
+        {
+            "vid": "6UMLEIJvpwY",
+            "title": "联合国世界记忆遗产：筑丰煤矿画家山本作兵卫与田川记忆",
+            "source": "福冈县厅官方影像馆",
+            "start": 5,
+            "dur": "05:30",
+        },
+    ],
+    "n2_v3_s2a": [
+        {
+            "vid": "ZXjOr5CUfvw",
+            "title": "史书寻访《日本志》：锁国两百年里唯一透光的长崎出岛",
+            "source": "读卖新闻官方影像",
+            "start": 5,
+            "dur": "04:10",
+        },
+        {
+            "vid": "u_QD5h7wvuc",
+            "title": "JR福知山线脱轨事故20年纪录：安全究竟由谁来守护",
+            "source": "读卖电视 ytv 纪录片",
+            "start": 15,
+            "dur": "12:00",
+        },
+        {
+            "vid": "NsRrHkLxBGU",
+            "title": "福知山线事故20年后的铁路一线：如何把「允许承认差点出错」落进安全文化",
+            "source": "关西电视 NEWS",
+            "start": 8,
+            "dur": "08:20",
+        },
+    ],
 }
 
 # Preferred chapter poster overrides for curated storyboard episodes (so podcast cover art & chapter thumbnails

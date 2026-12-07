@@ -3186,6 +3186,32 @@ def test_v130_n2_full_automation_and_end_to_end_pipeline_guard() -> None:
     print(f"[PASS 47/47] v130 End-to-End N2 Automation Guard (N2L tracking, {twin_cnt} vs_twin notes, {len(all_jp)} jpdeep scripts, N2 relays, radio alignment, workflow hardening) verified!")
 
 
+def test_v132_n2_youtube_archives_and_self_test41_decoupling() -> None:
+    """Gate 48 (v132): Guard N2 Vol 1-3 verified YouTube documentary archives, yt_archive_id independent lookup, and Self-test 41 decoupling so Day 4+ dynamic N2/N1 episodes never fail daily builds."""
+    import visual_storyboards_vault as vsv
+
+    for sid in ("n2_v1_s2a", "n2_v2_s2a", "n2_v3_s2a"):
+        refs = vsv.CURATED_YOUTUBE_ARCHIVES.get(sid) or []
+        assert len(refs) >= 2, f"Expected >=2 verified YouTube documentary clips for {sid}, got {len(refs)}"
+        for yt in refs:
+            assert yt.get("vid") and yt.get("title") and yt.get("source"), f"Incomplete YT ref in {sid}: {yt}"
+            assert "—" not in str(yt.get("title")) and "—" not in str(yt.get("source")), f"Em dash in {sid} YT ref: {yt}"
+
+    rvs_src = (BASE_DIR / "radio_visual_studio.py").read_text(encoding="utf-8")
+    assert "yt_archive_id" in rvs_src and "CURATED_YOUTUBE_ARCHIVES.get(yt_archive_id or storyboard_id)" in rvs_src, (
+        "radio_visual_studio.py must resolve yt_archive_id independently of CURATED_BEAT_STORYBOARDS"
+    )
+
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    assert "hasRealYt41" in bh_src and '"n2_v1_s2a"' in bh_src and '"n2_v2_s2a"' in bh_src and '"n2_v3_s2a"' in bh_src, (
+        "build_html.py must decouple optional archival_youtube in Self-test 41 and include N2 Vol 1-3 fallback keys"
+    )
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 132, f"build_html.py SW_CACHE_NAME must be >= v132, got {m_sw}"
+
+    print("[PASS 48/48] v132 N2 YouTube Documentary Vault (Vol 1-3), yt_archive_id lookup & Day 4+ Self-test 41 decoupling verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -3234,7 +3260,8 @@ def main() -> int:
     test_v128_n2_historical_carryover_and_honest_ledger_guard()
     test_v129_zero_flicker_zero_jump_guard()
     test_v130_n2_full_automation_and_end_to_end_pipeline_guard()
-    print("[ALL PASS] tests_ci_guard.py 47/47 gates green!")
+    test_v132_n2_youtube_archives_and_self_test41_decoupling()
+    print("[ALL PASS] tests_ci_guard.py 48/48 gates green!")
     return 0
 
 

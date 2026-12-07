@@ -2660,6 +2660,7 @@ async def _build_jp_documentary_video(
     chapter_clips: dict[int, list[dict[str, str]]] | None = None,
     storyboard_id: str = "",
     chapters_meta: list[dict[str, Any]] | None = None,
+    yt_archive_id: str = "",
 ) -> dict[str, Any] | None:
     """
     v4.0 NHK Cinema Studio Pipeline:
@@ -3064,7 +3065,7 @@ async def _build_jp_documentary_video(
     dur_label = f"{mm:02d}:{ss:02d}"
     poster_url = chapter_posters.get(0) or chapter_posters.get(1) or ""
 
-    yt_archives = [dict(x) for x in (CURATED_YOUTUBE_ARCHIVES.get(storyboard_id) or [])]
+    yt_archives = [dict(x) for x in (CURATED_YOUTUBE_ARCHIVES.get(yt_archive_id or storyboard_id) or [])]
 
     return {
         "title_ja": str(script.get("title_ja") or "今日の日本ストーリー"),
@@ -3077,7 +3078,7 @@ async def _build_jp_documentary_video(
         "resolution": f"{VID_W}x{VID_H}",
         "audio_channels": 2,
         "cinema_ver": CINEMA_VER,
-        "storyboard_id": storyboard_id,
+        "storyboard_id": storyboard_id or yt_archive_id,
         "shot_count": n_shots,
         "archival_clip_count": archival_clip_count,
         "archival_sources": used_archival_labels,
@@ -3139,12 +3140,16 @@ async def build_episode_visuals_async(
 
     is_mock_ffmpeg = os.path.basename(ffmpeg_bin) == "true"
     storyboard_id = ""
+    yt_archive_id = ""
     if not is_mock_ffmpeg:
         for blk in story_blocks:
             sid = str(blk.get("id") or "").strip()
-            if sid in CURATED_BEAT_STORYBOARDS:
+            if not storyboard_id and sid in CURATED_BEAT_STORYBOARDS:
                 storyboard_id = sid
-                break
+            if not yt_archive_id and sid in CURATED_YOUTUBE_ARCHIVES:
+                yt_archive_id = sid
+        if storyboard_id and not yt_archive_id and storyboard_id in CURATED_YOUTUBE_ARCHIVES:
+            yt_archive_id = storyboard_id
     raw_curated_posters = CURATED_CHAPTER_POSTERS.get(storyboard_id) or {}
     if len(story_blocks) >= 7 and str(story_blocks[0].get("id") or "").startswith("live_nhk_news_"):
         curated_posters = {int(k) + 1: v for k, v in raw_curated_posters.items()}
@@ -3240,6 +3245,7 @@ async def build_episode_visuals_async(
             chapter_clips=chapter_clips,
             storyboard_id=storyboard_id,
             chapters_meta=chapters_meta,
+            yt_archive_id=yt_archive_id,
         )
 
         # 5. Build `story_arts` gallery for main player cover & chapter posters

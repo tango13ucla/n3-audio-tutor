@@ -2571,6 +2571,15 @@ if isinstance(radio_meta, dict) and isinstance(radio_meta.get("jp_video"), dict)
                     ("スーパーカブ", "uchi15_s2a_super_cub_1958_part1"),
                     ("ふるさと納税", "uchi16_s2a_toto_washlet_1980_part1"),
                     ("国鉄分割", "uchi17_s2a_jnr_part1"),
+                    ("イトーヨーカドー", "n2_v1_s2a"),
+                    ("伊藤洋华堂", "n2_v1_s2a"),
+                    ("南鳥島", "n2_v1_s2a"),
+                    ("成都", "n2_v1_s2a"),
+                    ("夕張", "n2_v2_s2a"),
+                    ("筑豊", "n2_v2_s2a"),
+                    ("セブン", "n2_v2_s2a"),
+                    ("出島", "n2_v3_s2a"),
+                    ("福知山", "n2_v3_s2a"),
                 )
                 for _kw, _cand_sid in _title_to_sid:
                     if _kw in _t_blob:
@@ -2697,7 +2706,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v131"
+SW_CACHE_NAME = "n3-studio-tutor-v132"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -39262,7 +39271,7 @@ if (gpods37.length > 0) {
   sb.closeModal();
 }
 
-// Self-test 41 (v99): Jobs x Kyoto Zen Video Theater + Historical YouTube Archives + True Landscape Mode
+// Self-test 41 (v99 + v132 decoupled): Jobs x Kyoto Zen Video Theater + Historical YouTube Archives + True Landscape Mode
 {
   sb.switchMode('radio', false);
   sb.openRadioJpVideo();
@@ -39270,9 +39279,11 @@ if (gpods37.length > 0) {
   if (jpvStage41.includes('rv-cinema-ctrls') || jpvStage41.includes('回随身听') || !jpvStage41.includes('jpv-thumb-bar') || !jpvStage41.includes('jpv-primary-cta')) {
     throw new Error('Self-test 41 failed: JP Video theater must remove corner pill overlay & dual boxed bottom buttons in favor of quiet thumb bar + single CTA');
   }
+  const jpv41 = sb.getRadioJpVideo();
+  const hasRealYt41 = !!(jpv41 && Array.isArray(jpv41.archival_youtube) && jpv41.archival_youtube.length > 0);
   sb.openJpVideoSheet();
   const sheetHtml41 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
-  if (!sheetHtml41.includes('jpv-chip') || !sheetHtml41.includes('历史原片') || sheetHtml41.includes('—')) {
+  if (!sheetHtml41.includes('jpv-chip') || sheetHtml41.includes('—') || (hasRealYt41 && !sheetHtml41.includes('历史原片'))) {
     throw new Error('Self-test 41 failed: JP Video bottom sheet missing vocab jump chips or curated historical YouTube archives');
   }
   sb.closeModal();
@@ -39288,14 +39299,28 @@ if (gpods37.length > 0) {
   if (vm.runInNewContext('jpvLandscapeOpen', sb) || els['jpv-fs-overlay'].classList.contains('open')) {
     throw new Error('Self-test 41 failed: closeJpVideoLandscape did not restore portrait lock or close overlay');
   }
-  sb.openYtArchivalViewer(0);
-  const ytFsHtml41 = (els['jpv-fs-overlay'] && els['jpv-fs-overlay'].innerHTML) || '';
-  if (!vm.runInNewContext('jpvLandscapeOpen', sb) || !ytFsHtml41.includes('youtube-nocookie.com/embed/') || !ytFsHtml41.includes('jpv-fs-viewport')) {
-    throw new Error('Self-test 41 failed: openYtArchivalViewer(0) did not open landscape YouTube archival embed inside .jpv-fs-viewport');
-  }
-  sb.closeJpVideoLandscape();
-  if (vm.runInNewContext('jpvLandscapeOpen', sb)) {
-    throw new Error('Self-test 41 failed: closing YouTube archival viewer did not restore portrait lock');
+  const origYt41 = (jpv41 && Array.isArray(jpv41.archival_youtube)) ? jpv41.archival_youtube.slice() : null;
+  try {
+    if (!hasRealYt41 && jpv41) {
+      jpv41.archival_youtube = [{ vid: 'VDerjbyqYMs', title: '测试历史影像', source: '历史档案', start: 0, dur: '02:00' }];
+      sb.openJpVideoSheet();
+      const synthSheet41 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
+      if (!synthSheet41.includes('历史原片')) {
+        throw new Error('Self-test 41 failed: openJpVideoSheet did not render 历史原片 when archival_youtube is populated');
+      }
+      sb.closeModal();
+    }
+    sb.openYtArchivalViewer(0);
+    const ytFsHtml41 = (els['jpv-fs-overlay'] && els['jpv-fs-overlay'].innerHTML) || '';
+    if (!vm.runInNewContext('jpvLandscapeOpen', sb) || !ytFsHtml41.includes('youtube-nocookie.com/embed/') || !ytFsHtml41.includes('jpv-fs-viewport')) {
+      throw new Error('Self-test 41 failed: openYtArchivalViewer(0) did not open landscape YouTube archival embed inside .jpv-fs-viewport');
+    }
+    sb.closeJpVideoLandscape();
+    if (vm.runInNewContext('jpvLandscapeOpen', sb)) {
+      throw new Error('Self-test 41 failed: closing YouTube archival viewer did not restore portrait lock');
+    }
+  } finally {
+    if (!hasRealYt41 && jpv41) jpv41.archival_youtube = origYt41 || [];
   }
   sb.closeRadioReview();
 }
@@ -39768,8 +39793,9 @@ vm.runInNewContext(`(() => {
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v131")) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v131 cache tag");
+  const swVerNum52 = parseInt(String(DATA.sw_cache_ver || "").split("-v")[1] || "0", 10);
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v") || swVerNum52 < 132) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver must be >= v132, got " + DATA.sw_cache_ver);
   }
   if (JPDEEP_LIST.length >= 2) {
     const curEp = getCurrentJpDeepEpisode();
