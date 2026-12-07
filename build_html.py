@@ -2650,7 +2650,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v121"
+SW_CACHE_NAME = "n3-studio-tutor-v122"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -11316,12 +11316,18 @@ html = r"""<!DOCTYPE html>
     flex-wrap: wrap;
   }
   .dir-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
     border: 1px solid var(--hairline-strong);
     background: transparent;
     color: var(--ink);
     border-radius: 7px;
-    padding: 7px 10px;
+    padding: 7px 11px;
     font-size: 12.5px;
+    line-height: 1.2;
     cursor: pointer;
     min-height: 35px;
     white-space: nowrap;
@@ -11330,6 +11336,44 @@ html = r"""<!DOCTYPE html>
     background: var(--cta-bg);
     color: var(--cta-fg);
     border-color: var(--cta-border, transparent);
+  }
+  .dir-minor-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 11.5px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-underline-offset: 3px;
+  }
+  .dir-minor-link:hover { color: var(--ink-soft); }
+  .dir-auto-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--moss);
+    background: var(--moss-soft);
+    border: 1px solid var(--moss-border);
+    border-radius: 5px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+  .dir-auto-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--moss);
+  }
+  .dir-grok-words {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    margin: 0;
   }
   .dir-sync-box {
     margin-top: 12px;
@@ -22007,7 +22051,7 @@ function renderTutor() {
 
       <div class="action-dock">
         <div class="tutor-aux-row">
-          <button type="button" class="dir-entry-link" id="teach-director-btn" onclick="openDirectorBridgeSheet(event, '${escapeHtml(_ptMain)}')">去 GPT 走路活聊 ›</button>
+          <a class="dir-entry-link" id="teach-director-btn" style="text-decoration:none" href="${escapeHtml(buildChatGptLaunchUrl('gpt_voice', _ptMain))}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this, '${escapeHtml(_ptMain)}')">打开 ChatGPT 走路聊 ›</a>
           <button class="rate-btn" id="ans-spd-btn" onclick="cycleExpSpeed()">${expSpeed}x</button>
         </div>
         <div class="dock-row">
@@ -22352,14 +22396,10 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
   }
   if (kind === "gpt_voice") {
     return [
-      `我现在准备边走路边跟你开语音聊 N2 第 ${dayNum} 天（请全程用自然散步聊天的短句节奏，每次只说 2 到 3 句就停下来等我开口，千万别念括号、字母选项或长篇大论）。`,
-      "",
-      "今天只死磕这两个全新的 N2 语法：",
-      gramTxt,
-      "",
-      `顺带在聊天里把这几个我容易读错或听漏的词织进去考我读音和听辨：${wordsTxt}。`,
-      "",
-      "规则：先用两句话讲透第 1 个语法的画面感，然后立刻给我一个生活场景让我开口用它说一句日语。根据我说的再动态追问。等我说「今天聊完了」，请切回文字给我 4 行真实程度诊断，并严格附这一行方便我同步给总导演或写入 Google Doc「" + logDoc + "」：",
+      `边走路开语音聊 N2 第 ${dayNum} 天（请用自然散步短句，每次只说 2 到 3 句就停下来等我开口，绝不念括号或选项字母）。`,
+      `今天只死磕这两个新 N2 语法：${gramNames.join("、") || "〜ざるを得ない、〜わけにはいかない"}。`,
+      `顺带把这几个易读错/听漏词织进对话考我读音：${wordsTxt}。`,
+      `先两句话立第 1 个语法画面，立刻给个生活场景让我开口造句，再按我回答动态追问。等我说「聊完了」请切回文字给 4 行程度诊断并附这一行（写入 Google Doc「${logDoc}」）：`,
       "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ..."
     ].join("\n");
   }
@@ -22410,16 +22450,38 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
     ].join("\n");
   }
   return [
-    `今天是我的 N2 第 ${dayNum} 天，咱们只死磕下面这 2 个全新的 N2 语法，顺带抽查我的汉字读音与耳聋词。`,
-    "",
-    "今日新语法：",
-    gramTxt,
-    "",
-    `顺带织进句子逼我打平假名读音的词：${wordsTxt}`,
-    "",
-    "请直接从第 1 个语法开始：先 3 句话立画面并对比 N3 近似表达，然后只出第 1 道不固定的活题等我回答。结束后输出 5 行程度诊脉和下面这行同步记录（如能访问 Google Drive，也帮我写进「" + logDoc + "」）：",
+    `N2 第 ${dayNum} 天打字深练：只死磕这两个全新 N2 语法：${gramNames.join("、") || "〜ざるを得ない、〜わけにはいかない"}。`,
+    `顺带把这些弱点汉字词织进句子逼我打平假名读音：${wordsTxt}。`,
+    `从第 1 个语法开始：先 3 句话立画面并对比 N3 近似表达，只出 1 道活题等我答，再根据我回答变角度追问。结束后给 4 行诊断并附这一行（写入 Google Doc「${logDoc}」）：`,
     "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ..."
   ].join("\n");
+}
+
+function buildChatGptLaunchUrl(kind, focusGrammarOpt) {
+  const txt = buildDirectorPromptText(kind || "gpt_voice", focusGrammarOpt);
+  return "https://chatgpt.com/?q=" + encodeURIComponent(txt);
+}
+
+function tryCopyQuietly(txt) {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(txt).catch(() => fallbackCopyText(txt));
+      return;
+    }
+  } catch (e) {}
+  fallbackCopyText(txt);
+}
+
+function onDirectAiLaunch(kind, btnEl, focusGrammarOpt, toastMsgOpt) {
+  const txt = buildDirectorPromptText(kind || "gpt_voice", focusGrammarOpt);
+  tryCopyQuietly(txt);
+  if (btnEl) {
+    const orig = btnEl.dataset.origLabel || btnEl.textContent;
+    btnEl.dataset.origLabel = orig;
+    btnEl.textContent = "已带题打开 ✓";
+    setTimeout(() => { if (btnEl) btnEl.textContent = orig; }, 1800);
+  }
+  showZenToast(toastMsgOpt || "已自动填入内容并打开 ChatGPT（剪贴板亦已备份）");
 }
 
 function copyDirectorPrompt(kind, btnEl, focusGrammarOpt) {
@@ -22431,7 +22493,7 @@ function copyDirectorPrompt(kind, btnEl, focusGrammarOpt) {
       btnEl.textContent = "已复制 ✓";
       setTimeout(() => { if (btnEl) btnEl.textContent = orig; }, 1800);
     }
-    showZenToast("已复制，直接粘贴开聊即可");
+    showZenToast("已复制，直接粘贴即可");
   };
   try {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
@@ -22509,7 +22571,9 @@ function openDirectorBridgeSheet(ev, focusGrammarOpt) {
   const focusList = focusGrammarOpt ? [focusGrammarOpt, ...gNames.filter(x => x !== focusGrammarOpt)].slice(0, 2) : gNames;
   const deafs = collectLiveDeafWords(5);
   const focusArg = focusGrammarOpt ? `, '${escapeHtml(focusGrammarOpt)}'` : "";
-  const grokSub = db.grok_cadence || "常态轻快：词汇 2×1 分钟 + 语法 1×1 分钟轻提醒，绝不出难题。";
+  const gptVoiceUrl = buildChatGptLaunchUrl("gpt_voice", focusGrammarOpt);
+  const gptTextUrl = buildChatGptLaunchUrl("gpt_text", focusGrammarOpt);
+  const grokSub = db.grok_cadence || "词汇 2×1 分钟 + 语法 1×1 分钟轻提醒（其余 3 个休眠 · 绝不出难题）";
   content.innerHTML = `
     <div class="dir-sheet-head">
       <h3 class="dir-sheet-title">总导演 · 外脑交接</h3>
@@ -22519,29 +22583,28 @@ function openDirectorBridgeSheet(ev, focusGrammarOpt) {
 
     <div class="dir-slip accent">
       <div class="dir-slip-top">
-        <span class="dir-slip-name">ChatGPT / Gemini · 新语法活态死磕</span>
+        <span class="dir-slip-name">ChatGPT / Gemini · 一键直达开聊</span>
       </div>
-      <p class="dir-slip-sub">围绕今日 1 到 2 个新语法变角度反复追问与造句，走路直接开语音模式聊。</p>
+      <p class="dir-slip-sub">点下面直接打开并自动填好今日新语法与读音词，发送后点语音键就能边走路边聊。</p>
       <div class="dir-btn-row">
-        <button type="button" class="dir-copy-btn primary" id="dir-copy-voice-btn" onclick="copyDirectorPrompt('gpt_voice', this${focusArg})">走路语音包</button>
-        <button type="button" class="dir-copy-btn" id="dir-copy-text-btn" onclick="copyDirectorPrompt('gpt_text', this${focusArg})">打字深练包</button>
-        <button type="button" class="dir-copy-btn" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">永久母版</button>
+        <a class="dir-copy-btn primary" id="dir-open-gpt-voice-btn" href="${escapeHtml(gptVoiceUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg})">打开 ChatGPT 走路聊</a>
+        <a class="dir-copy-btn" id="dir-open-gpt-text-btn" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg})">打字练</a>
+        <a class="dir-copy-btn" id="dir-open-gemini-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg}, '已复制今日内容并打开 Gemini，直接粘贴即可')">Gemini</a>
       </div>
+      <button type="button" class="dir-minor-link" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">复制永久母版（只需存一次）</button>
     </div>
 
     <div class="dir-slip">
       <div class="dir-slip-top">
-        <span class="dir-slip-name">Grok · 1 分钟轻量考词与小提醒</span>
+        <span class="dir-slip-name">Grok · 1 分钟轻快考词</span>
+        <span class="dir-auto-pill"><span class="dir-auto-dot" aria-hidden="true"></span>每日 07:30 自动同步</span>
       </div>
-      <p class="dir-slip-sub">${escapeHtml(grokSub)}</p>
-      <div class="dir-btn-row">
-        <button type="button" class="dir-copy-btn" id="dir-copy-grok-btn" onclick="copyDirectorPrompt('grok', this${focusArg})">今日 1 分钟考词包</button>
-        <button type="button" class="dir-copy-btn" id="dir-copy-grok-plan-btn" onclick="copyDirectorPrompt('grok_plan', this)">Grok N2 总计划</button>
-      </div>
+      <p class="dir-slip-sub">${escapeHtml(grokSub)}。总纲与进度表已自动下发，直接上 Grok 答就行，无需手动复制。</p>
+      <p class="dir-grok-words">今日自动下发词池：${escapeHtml(deafs.join(" · ") || "懸念 · 傾向 · 撤退 · 象徴")}</p>
     </div>
 
     <div class="dir-sync-box">
-      <p class="dir-sync-lbl">聊完把 [N2诊断] 粘进来同步总账（写入网盘「N2 外脑学习日志」我每天也会自动去读）：</p>
+      <p class="dir-sync-lbl">可选：聊完把 [N2诊断] 粘进来立刻入账（写入网盘「N2 外脑学习日志」每晚也会自动同步）：</p>
       <textarea class="dir-sync-input" id="dir-diag-input" placeholder="[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜わけにはいかない | 读音坑: 懸念, 象徴"></textarea>
       <div class="dir-sync-row">
         <span class="dir-sync-status" id="dir-sync-status"></span>
@@ -37126,28 +37189,34 @@ vm.runInNewContext(`(() => {
   }
   switchRadioChannel("daily");
 
-  // Director Bridge zero-PII prompt builder + [N2诊断] diagnosis parser + Grok N2 Master Plan
+  // Director Bridge zero-PII 1-tap ChatGPT ?q= auto-prefill + [N2诊断] parser + auto-managed Grok slip
   const pVoice = buildDirectorPromptText("gpt_voice");
+  const pText = buildDirectorPromptText("gpt_text");
   const pGrok = buildDirectorPromptText("grok");
   const pGrokPlan = buildDirectorPromptText("grok_plan");
   const pMaster = buildDirectorPromptText("master");
+  const uVoice = buildChatGptLaunchUrl("gpt_voice");
+  const uText = buildChatGptLaunchUrl("gpt_text");
+  if (!uVoice.startsWith("https://chatgpt.com/?q=") || !uText.startsWith("https://chatgpt.com/?q=") || uVoice.length > 4200 || uText.length > 4200) {
+    throw new Error("Self-test 52 failed: bad ChatGPT launch URL (len=" + uVoice.length + "/" + uText.length + ")");
+  }
   if (!pVoice.includes("走路") || !pGrok.includes("绝对不要出难题") || !pMaster.includes("N2 外脑学习日志")) {
     throw new Error("Self-test 52 failed: Director prompts missing walking voice, light-Grok guardrail, or Drive log title");
   }
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v121")) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v121 cache tag");
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v122")) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v122 cache tag");
   }
-  const allP = pVoice + pGrok + pGrokPlan + pMaster;
+  const allP = pVoice + pText + pGrok + pGrokPlan + pMaster;
   if (allP.includes("—") || allP.includes("docs.google.com/document/d/") || allP.includes("@gmail.com")) {
     throw new Error("Self-test 52 failed: Director prompts leaked em-dash or private PII/Doc ID");
   }
   openDirectorBridgeSheet(null);
   const modalBox = document.getElementById("modal-content");
-  if (!modalBox || !modalBox.innerHTML.includes("总导演 · 外脑交接") || !modalBox.innerHTML.includes("dir-diag-input") || !modalBox.innerHTML.includes("dir-copy-grok-plan-btn")) {
-    throw new Error("Self-test 52 failed: Director Bridge sheet failed to render Grok N2 Master Plan button");
+  if (!modalBox || !modalBox.innerHTML.includes("dir-open-gpt-voice-btn") || !modalBox.innerHTML.includes("https://chatgpt.com/?q=") || !modalBox.innerHTML.includes("dir-auto-pill")) {
+    throw new Error("Self-test 52 failed: Director Bridge sheet missing 1-tap ChatGPT direct link or Grok auto-sync pill");
   }
   const syncInput = document.getElementById("dir-diag-input");
   syncInput.value = "[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜かねない | 读音坑: 規模, 傾向";
