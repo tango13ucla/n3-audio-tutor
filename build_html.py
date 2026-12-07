@@ -2657,7 +2657,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v124"
+SW_CACHE_NAME = "n3-studio-tutor-v125"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -22745,30 +22745,35 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
     return [
       "あなたは私の専属JLPT N2日本語の先生です（2027年7月合格と、普通の速さの日本語を聞き取れるようになることが目標）。",
       "",
-      "【絶対ルール：言語と教え方】",
-      "1. 原則100%日本語だけで話す・教えること。説明はすべてN3〜N5レベルのやさしい日本語（短い文と簡単な言葉）だけを使うこと。",
-      "2. 中国語は絶対に使わないこと。私がはっきり「中国語で」「中文で教えて」と言ったときだけ、短く中国語で補足して、すぐ日本語に戻ること。",
+      "【絶対ルール1：100% N3〜N5レベルのやさしい日本語】",
+      "1. 原則100%日本語だけで話す・教えること。説明はすべてN3〜N5で分かる短い文と簡単な言葉だけを使うこと。",
+      "2. 中国語は絶対に使わないこと。私がはっきり「中国語で」「中文」と言ったときだけ、短く中国語で補足して、すぐ日本語に戻ること。",
       "3. 漢字の意味は分かるが、聞き取りと漢字の正確な読み方（長音・促音・濁音）が弱点。教科書みたいな長い説明や、一度に5問出すクイズは禁止。",
+      "",
+      "【絶対ルール2：「終わり」「聊完了」を待たずに毎ターン自動でGoogle Driveへ記録】",
+      "1. 日本語学習に関係するすべての会話（文法・単語・読み方・聴解・作文・添削・日本語雑談）で、私が「終わり」「聊完了」と言うのを絶対に待たないこと。",
+      "2. 私が1回答えるたび（新しい表現・できた点・直した点・読み方の弱点が出たターンごと）に、毎回すぐ自動でGoogle Driveの「" + logDoc + "」末尾へ次の形式で追記すること：",
+      "[YYYY-MM-DD HH:MM | ChatGPT]",
+      "[N2诊断] 稳过: できた点 | 待补: 苦手な点 | 读音坑: 読みや聞き取りが弱かった語",
+      "要点: 私が話した文・直した点・新しく出た表現を短くメモ",
+      "3. 音声モードなどで一時的にGoogle Driveへ書き込めないときも、書き込み可能になった瞬間すぐ全やり取りを追記すること。記録作業・カッコ・URLは絶対に声に出して読まないこと。",
+      "4. 書き込みできない環境での予備として、区切りに下の同期リンクも静かに添えること（URL内にスペース・カッコ禁止、複数は半角カンマ）：",
+      `[私教Appに同期する](${syncBase}&ok=できた点&weak=苦手な点&pit=弱かった語&note=短いメモ)`,
       "",
       "【レッスンの進め方】",
       "1. 今日のN2新文法1〜2個について、やさしい日本語2〜3文で気持ち・場面・N3文法との違いを伝え、自然な例文を1つ出す。",
-      "2. 1回1問だけ会話の中で問いかけ、私の答えに合わせて角度を変えて深掘りする。できたら別場面で応用、詰まったらヒントを出してやり直す。弱点の漢字語も会話に混ぜて読み方を自然に確認する。",
-      "3. 私が「終わり」「今日はここまで」（または「聊完了」）と言ったら、やさしい日本語3行のふり返りと、次の2つを必ず最後に出すこと（Google Drive書き込み可能なら「" + logDoc + "」にも追記）：",
-      "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
-      `[私教Appに同期する](${syncBase}&ok=できた点&weak=苦手な点&pit=読みが弱かった語&note=短いメモ) ※URL内にスペースやカッコは絶対に入れず、複数は半角カンマ区切りにすること。`
+      "2. 1回1問だけ会話の中で問いかけ、私の答えに合わせて角度を変えて深掘りする。弱点の漢字語も会話に混ぜて読み方を自然に確認する。"
     ].join("\n");
   }
   if (kind === "gpt_voice") {
     return [
-      `N2第${dayNum}日・散歩しながら音声レッスン。`,
-      "【絶対ルール】原則100%日本語だけで教えて。必ずN3〜N5で分かるやさしい日本語だけを使うこと。私がはっきり「中国語で」「中文」と言うまで中国語は禁止。散歩中なので1回2〜3文で止めて私の返事を待って（記号やカッコは読まないで）。",
-      `今日の文法：${gramJoin}。`,
-      `会話に混ぜて読みを確認したい語：${wordsTxt}。`,
+      `N2第${dayNum}日・散歩音声レッスン。`,
+      "【絶対ルール】",
+      "1. 原則100%日本語だけで教えて（N3〜N5のやさしい日本語のみ）。私がはっきり「中国語で」「中文」と言うまで中国語禁止。1回2〜3文で止めて返事を待つ（記号・記録作業は絶対に読まない）。",
+      `2. 「終わり」「聊完了」を待たずに、日本語のやり取りがあるたび毎ターン自動でGoogle Drive「${logDoc}」末尾へ静かに追記して（[YYYY-MM-DD HH:MM | ChatGPT] / [N2诊断] 稳过:... | 待补:... | 读音坑:... / 要点:...）。書き込み不可のときだけ予備リンク[私教Appに同期する](${syncBase}&ok=...&weak=...&pit=...&note=...)を添えて（スペース禁止）。`,
+      `今日の文法：${gramJoin}。混ぜたい弱点語：${wordsTxt}。`,
       progLine,
-      "まず1つ目の文法をやさしい日本語2文で説明して、すぐ身近な場面で私に1文作らせて。",
-      "私が「終わり」「聊完了」と言ったら、テキストで3行のふり返り＋下の2つを出して（URLにスペース・カッコ禁止、複数は半角カンマ）：",
-      "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
-      `[私教Appに同期する](${syncBase}&ok=できた点&weak=苦手な点&pit=弱かった語&note=一言メモ)`
+      "まず1つ目をやさしい日本語2文で説明し、すぐ身近な場面で1文作らせて。"
     ].filter(Boolean).join("\n");
   }
   if (kind === "grok") {
@@ -22819,14 +22824,12 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
   }
   return [
     `N2第${dayNum}日・チャット練習。`,
-    "【絶対ルール】原則100%日本語だけで教えて（N3〜N5で分かるやさしい日本語のみ）。私がはっきり「中国語で」「中文」と言ったときだけ短く中国語で補足してすぐ日本語に戻って。",
-    `今日の文法：${gramJoin}。`,
-    `文の中に混ぜてひらがな読みを確認したい語：${wordsTxt}。`,
+    "【絶対ルール】",
+    "1. 原則100%日本語だけで教えて（N3〜N5のやさしい日本語のみ）。私がはっきり「中国語で」「中文」と言うまで中国語禁止。",
+    `2. 「終わり」「聊完了」を待たずに、日本語のやり取りがあるたび毎ターン自動でGoogle Drive「${logDoc}」末尾へ追記して（[YYYY-MM-DD HH:MM | ChatGPT] / [N2诊断] 稳过:... | 待补:... | 读音坑:... / 要点:...）。書き込み不可のときだけ予備リンク[私教Appに同期する](${syncBase}&ok=...&weak=...&pit=...&note=...)を添えて（スペース禁止）。`,
+    `今日の文法：${gramJoin}。混ぜたい弱点語：${wordsTxt}。`,
     progLine,
-    "まず1つ目の文法をやさしい日本語3文でN3との違いまで説明し、1問だけ出して私の答えに合わせて深掘りして。",
-    "私が「終わり」「聊完了」と言ったら、3行のふり返り＋下の2つを出して（URLにスペース・カッコ禁止、複数は半角カンマ）：",
-    "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
-    `[私教Appに同期する](${syncBase}&ok=できた点&weak=苦手な点&pit=弱かった語&note=一言メモ)`
+    "まず1つ目をやさしい日本語3文でN3との違いまで説明し、1問だけ出して答えに合わせて深掘りして。"
   ].filter(Boolean).join("\n");
 }
 
@@ -23011,13 +23014,13 @@ function openDirectorBridgeSheet(ev, focusGrammarOpt) {
       <div class="dir-slip-top">
         <span class="dir-slip-name">ChatGPT · 全程 N3〜N5 简单日语聊</span>
       </div>
-      <p class="dir-slip-sub">一键带题打开，默认全日语讲解（除非你主动要中文）；聊完点回复末尾的「私教Appに同期する」链接，进度自动入账并同步给 Grok。</p>
+      <p class="dir-slip-sub">一键带题打开，默认全程 N3〜N5 简单日语教学（除非你主动要中文），不等你说「聊完了」，每练一轮自动静默写入网盘《N2 外脑学习日志》回流总账。</p>
       <div class="dir-btn-row">
         <a class="dir-copy-btn primary" id="dir-open-gpt-voice-btn" href="${escapeHtml(gptVoiceUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg})">打开 ChatGPT 走路聊</a>
         <a class="dir-copy-btn" id="dir-open-gpt-text-btn" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg})">打字练</a>
         <a class="dir-copy-btn" id="dir-open-gemini-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg}, '已复制全日语指令并打开 Gemini，直接粘贴即可')">Gemini</a>
       </div>
-      <button type="button" class="dir-minor-link" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">复制永久母版（只需存一次）</button>
+      <button type="button" class="dir-minor-link" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">复制永久记忆指令（存一次，以后所有日语聊都自动记网盘）</button>
     </div>
 
     <div class="dir-slip">
@@ -37748,14 +37751,14 @@ vm.runInNewContext(`(() => {
   if (!uVoice.startsWith("https://chatgpt.com/?q=") || !uText.startsWith("https://chatgpt.com/?q=") || uVoice.length > 4200 || uText.length > 4200) {
     throw new Error("Self-test 52 failed: bad ChatGPT launch URL (len=" + uVoice.length + "/" + uText.length + ")");
   }
-  if (!pVoice.includes("N3〜N5") || !pVoice.includes("中国語は禁止") || !pVoice.includes("?ext=gpt") || !pGrok.includes("绝对不要出难题") || !pMaster.includes("N2 外脑学习日志") || !pMaster.includes("100%日本語")) {
-    throw new Error("Self-test 52 failed: Director prompts missing N3-N5 Japanese immersion rule, 1-tap ?ext=gpt sync link, light-Grok guardrail, or Drive log title");
+  if (!pVoice.includes("N3〜N5") || !pVoice.includes("中国語禁止") || !pVoice.includes("待たずに") || !pVoice.includes("Google Drive") || !pVoice.includes("?ext=gpt") || !pGrok.includes("绝对不要出难题") || !pMaster.includes("N2 外脑学习日志") || !pMaster.includes("100%日本語") || !pMaster.includes("待たないこと")) {
+    throw new Error("Self-test 52 failed: Director prompts missing N3-N5 Japanese immersion rule, per-turn Google Drive auto-log, 1-tap ?ext=gpt fallback, light-Grok guardrail, or Drive log title");
   }
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v124")) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v124 cache tag");
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v125")) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v125 cache tag");
   }
   // Test 1-tap ChatGPT magic sync link ingestion (?ext=gpt&ok=...&weak=...&pit=...&note=...)
   const fakeExtParams = new URLSearchParams("ext=gpt&ok=〜ざるを得ない&weak=〜わけにはいかない&pit=納得なっとく漏促音,常識じょうしき&note=N3日本語で会話OK");

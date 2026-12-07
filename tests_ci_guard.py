@@ -2960,7 +2960,7 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     assert not re.search(r"docs\.google\.com/document/d/[A-Za-z0-9_-]{15,}", bh_src), "Private Google Doc URL leaked into public build_html.py!"
     for sym in ("openDirectorBridgeSheet", "buildDirectorPromptText", "buildChatGptLaunchUrl", "onDirectAiLaunch", "https://chatgpt.com/?q=", "ingestExternalAiFromParams", "getMergedExtAiContext", "commitExternalAiSync", "dir-pulse-list", "dir-auto-pill", "hasui-dash-vista", "pillar-enso", "hasui-empty-plate", "li-pip", "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill", "sw_cache_ver"):
         assert sym in bh_src, f"build_html.py missing v124 symbol: {sym}"
-    assert "N3〜N5" in bh_src and "?ext=gpt" in bh_src, "build_html.py missing N3-N5 Japanese ChatGPT immersion rule or 1-tap sync link!"
+    assert "N3〜N5" in bh_src and "?ext=gpt" in bh_src and "待たずに" in bh_src and "Google Drive" in bh_src, "build_html.py missing N3-N5 Japanese immersion or per-turn auto-log Google Drive rule!"
 
     # 7. Grok N2 Light 1-Minute Cloud Brief (schema v2, 4 targets, 8 reading words, non-empty grammar hooks, zero em dashes, zero PII)
     gb_json_p = BASE_DIR / "grok_daily_brief.json"

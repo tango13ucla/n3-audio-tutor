@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-06",
-  "generated_at_pt": "2026-12-06 22:49 PT",
+  "generated_at_pt": "2026-12-06 23:06 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -34,9 +34,9 @@
       "label": "语法",
       "total": 156,
       "green": 63,
-      "wip": 63,
+      "wip": 64,
       "wip2": 13,
-      "todo": 30,
+      "todo": 29,
       "gray": 0,
       "graduated_yesterday": 0
     },
@@ -62,11 +62,11 @@
     },
     "vocab": {
       "label": "词汇",
-      "total": 134,
+      "total": 135,
       "green": 74,
-      "wip": 50,
+      "wip": 49,
       "wip2": 10,
-      "todo": 10,
+      "todo": 12,
       "gray": 0,
       "graduated_yesterday": 0
     }
@@ -160,12 +160,15 @@
   "auto_repairs": [],
   "external_ai": {
     "chatgpt": {
-      "days": 1,
+      "days": 4,
       "ok": [],
       "weak": [],
       "notes": [
-        "N2散步第1天学习请求摘要",
-        "ざるを得ない讲解及待答提问摘要"
+        "N2わけにはいかない逐轮时间补充摘要",
+        "N3学习记录查询与讲解摘要",
+        "日语比较句提问与订正摘要",
+        "日语旅行服装问句订正摘要",
+        "わけにはいかない历史逐轮摘要补充"
       ],
       "last_date": "20261206"
     },
@@ -269,7 +272,7 @@
       }
     ],
     "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だけしか〜ない、少しも〜ない）",
-    "updated_at_pt": "2026-12-06T22:49-0800"
+    "updated_at_pt": "2026-12-06T23:06-0800"
   },
   "daily_ledger": [
     {
