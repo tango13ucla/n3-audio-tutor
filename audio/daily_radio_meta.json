@@ -7,10 +7,10 @@
   "music_mode": "voice_only",
   "display_date": "锵锵三人",
   "days_left": 209,
-  "script_sig": "cb166ed6a40ed4",
-  "audio_url": "./audio/daily_radio.mp3?v=2026-12-07_cb166e",
-  "duration_sec": 1655.6,
-  "duration_label": "28 分钟",
+  "script_sig": "f2c74406196ce1",
+  "audio_url": "./audio/daily_radio.mp3?v=2026-12-07_f2c744",
+  "duration_sec": 2323.4,
+  "duration_label": "39 分钟",
   "hosts": "文涛 · 文道 · 子东",
   "immersion_365": {
     "day_of_365": 23,
@@ -23,16 +23,30 @@
   },
   "immersion_vocab": {
     "graduation_threshold": 8,
-    "locked_total": 53,
-    "learning_total": 72,
+    "locked_total": 54,
+    "learning_total": 70,
     "today_new_count": 6,
     "today_graduated": [
+      {
+        "kana": "あかじ",
+        "kanji": "赤字",
+        "zh": "赤字",
+        "total": 9,
+        "days_seen": 3
+      },
       {
         "kana": "とし",
         "kanji": "都市",
         "zh": "城市",
         "total": 12,
         "days_seen": 7
+      },
+      {
+        "kana": "けんちく",
+        "kanji": "建築",
+        "zh": "建筑",
+        "total": 12,
+        "days_seen": 3
       }
     ],
     "today_spotlight": [
@@ -55,12 +69,12 @@
         "status": "learning"
       },
       {
-        "kana": "けいやく",
-        "kanji": "契約",
-        "zh": "合同",
+        "kana": "けいさつ",
+        "kanji": "警察",
+        "zh": "警察",
         "hits_today": 1,
-        "total": 1,
-        "days_seen": 1,
+        "total": 6,
+        "days_seen": 2,
         "status": "learning"
       },
       {
@@ -73,9 +87,9 @@
         "status": "learning"
       },
       {
-        "kana": "そうぞう",
-        "kanji": "想像",
-        "zh": "想象",
+        "kana": "じょうけん",
+        "kanji": "条件",
+        "zh": "条件",
         "hits_today": 1,
         "total": 3,
         "days_seen": 2,
@@ -109,11 +123,11 @@
         "reason": "今日聚焦"
       },
       {
-        "kana": "けいやく",
-        "kanji": "契約",
-        "zh": "合同",
+        "kana": "けいさつ",
+        "kanji": "警察",
+        "zh": "警察",
         "hits_today": 1,
-        "total": 1,
+        "total": 6,
         "reason": "今日聚焦"
       },
       {
@@ -146,71 +160,72 @@
   "chapters": [
     {
       "idx": 0,
+      "story_id": "live_nhk_news_2026-12-07",
       "title": "今日新闻",
       "start": 0.0,
-      "img": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4",
-      "story_id": "live_nhk_news_2026-12-07",
       "end": 172.8,
-      "is_encore": false
+      "is_encore": false,
+      "img": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 1,
+      "story_id": "n2_v1_s1_news_fallback",
       "title": "零售变局",
       "start": 172.8,
-      "img": "./img/ch_1.jpg?v=2026-12-07_cb166e_jp4",
-      "story_id": "n2_v1_s1_news_fallback",
-      "end": 433.7,
-      "is_encore": false
+      "end": 434.4,
+      "is_encore": false,
+      "img": "./img/ch_1.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 2,
-      "title": "成都伊藤",
-      "start": 433.7,
-      "img": "./img/ch_2.jpg?v=2026-12-07_cb166e_jp4",
       "story_id": "n2_v1_s2a",
-      "end": 662.1,
-      "is_encore": false
+      "title": "成都伊藤",
+      "start": 434.4,
+      "end": 1124.8,
+      "is_encore": false,
+      "img": "./img/ch_2.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 3,
-      "title": "北京华堂",
-      "start": 662.1,
-      "img": "./img/ch_3.jpg?v=2026-12-07_cb166e_jp4",
       "story_id": "n2_v1_s2b",
-      "end": 900.7,
-      "is_encore": false
+      "title": "北京华堂",
+      "start": 1124.8,
+      "end": 1570.0,
+      "is_encore": false,
+      "img": "./img/ch_3.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 4,
-      "title": "秘鲁日裔",
-      "start": 900.7,
-      "img": "./img/ch_4.jpg?v=2026-12-07_cb166e_jp4",
       "story_id": "n2_v1_s3a",
-      "end": 1147.6,
-      "is_encore": false
+      "title": "秘鲁日裔",
+      "start": 1570.0,
+      "end": 1815.9,
+      "is_encore": false,
+      "img": "./img/ch_4.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 5,
-      "title": "日系秘鲁菜",
-      "start": 1147.6,
-      "img": "./img/ch_5.jpg?v=2026-12-07_cb166e_jp4",
       "story_id": "n2_v1_s3b",
-      "end": 1332.8,
-      "is_encore": false
+      "title": "日系秘鲁菜",
+      "start": 1815.9,
+      "end": 2000.8,
+      "is_encore": false,
+      "img": "./img/ch_5.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 6,
-      "title": "深海稀土",
-      "start": 1332.8,
-      "img": "./img/ch_6.jpg?v=2026-12-07_cb166e_jp4",
       "story_id": "n2_v1_s4_world_rare_earth",
-      "end": 1655.6,
-      "is_encore": false
+      "title": "深海稀土",
+      "start": 2000.8,
+      "end": 2323.4,
+      "is_encore": false,
+      "img": "./img/ch_6.jpg?v=2026-12-07_cb166e_jp4"
     }
   ],
   "segments": [
     {
       "chapter": 0,
+      "story_id": "live_nhk_news_2026-12-07",
       "point_id": "N3-G74",
       "point_ids": [
         "N3-G74",
@@ -220,11 +235,11 @@
       "ja_focus": "今週会期末を迎える国会で、高市首相は食料品の消費税減税をめぐる支援金対象の年収上限を480万円程度とする想定を示した。いっぽうで、YouTubeは完全にAIで作成された楽曲を収益分配の対象外とすることを発表した。",
       "start": 0.0,
       "end": 172.8,
-      "story_id": "live_nhk_news_2026-12-07",
       "is_encore": false
     },
     {
       "chapter": 1,
+      "story_id": "n2_v1_s1_news_fallback",
       "point_id": "N2G-001",
       "point_ids": [
         "N2G-001",
@@ -233,40 +248,40 @@
       "title": "Seven & i 瘦身自救与日本综合超市黄昏：为什么昔日霸主伊藤洋华堂连连关店",
       "ja_focus": "赤字が続いており、不採算店を閉めざるを得ない。ただ、長年の常連客を裏切るわけにはいかない。",
       "start": 172.8,
-      "end": 433.7,
-      "story_id": "n2_v1_s1_news_fallback",
+      "end": 434.4,
       "is_encore": false
     },
     {
       "chapter": 2,
+      "story_id": "n2_v1_s2a",
       "point_id": "N2G-001",
       "point_ids": [
         "N2G-001",
         "N2G-002"
       ],
-      "title": "同一家伊藤洋华堂（上）：为什么它在成都春熙路封神，常年霸榜全球单店业绩第一",
-      "ja_focus": "地元の生活リズムをひたすら観察し続けたからこそ、日本のやり方をそのまま押し付けるわけにはいかないと考えた。",
-      "start": 433.7,
-      "end": 662.1,
-      "story_id": "n2_v1_s2a",
+      "title": "同一家伊藤洋华堂（上）：「大傻瓜」三枝富博、扔硬币的木柜台与九七年春熙路",
+      "ja_focus": "地元の暮らしをひたすら見つめ続けたからこそ、日本のやり方をそのまま押し付けるわけにはいかないと考えた。",
+      "start": 434.4,
+      "end": 1124.8,
       "is_encore": false
     },
     {
       "chapter": 3,
+      "story_id": "n2_v1_s2b",
       "point_id": "N2G-001",
       "point_ids": [
         "N2G-001",
         "N2G-002"
       ],
-      "title": "同一家伊藤洋华堂（下）：北京改名「华堂商场」的微妙心理与中日商业气候变迁",
+      "title": "同一家伊藤洋华堂（下）：「野山椒」今井诚北上折戟，与七十五岁三哥重返成都",
       "ja_focus": "時代の流れには逆らえず、北京から段階的に撤退せざるを得なかったが、油断すればどんな名門もすぐ置いていかれる。",
-      "start": 662.1,
-      "end": 900.7,
-      "story_id": "n2_v1_s2b",
+      "start": 1124.8,
+      "end": 1570.0,
       "is_encore": false
     },
     {
       "chapter": 4,
+      "story_id": "n2_v1_s3a",
       "point_id": "N2G-001",
       "point_ids": [
         "N2G-001",
@@ -274,13 +289,13 @@
       ],
       "title": "太平洋对岸的日系江湖（上）：1899 年佐仓丸苦力船，如何走出南美首位日裔总统",
       "ja_focus": "厳しい差別に直面しても、家族の生活を守るために仕事を投げ出すわけにはいかなかった。",
-      "start": 900.7,
-      "end": 1147.6,
-      "story_id": "n2_v1_s3a",
+      "start": 1570.0,
+      "end": 1815.9,
       "is_encore": false
     },
     {
       "chapter": 5,
+      "story_id": "n2_v1_s3b",
       "point_id": "N2G-001",
       "point_ids": [
         "N2G-001",
@@ -288,13 +303,13 @@
       ],
       "title": "太平洋对岸的日系江湖（下）：从乡愁小馆到世界第一餐厅，Nikkei 料理如何征服全球",
       "ja_focus": "伝統をそのまま守るだけでは生き残れず、現地の食材を取り入れざるを得なかった結果、かえって新しい名料理が生まれた。",
-      "start": 1147.6,
-      "end": 1332.8,
-      "story_id": "n2_v1_s3b",
+      "start": 1815.9,
+      "end": 2000.8,
       "is_encore": false
     },
     {
       "chapter": 6,
+      "story_id": "n2_v1_s4_world_rare_earth",
       "point_id": "N2G-001",
       "point_ids": [
         "N2G-001",
@@ -302,9 +317,8 @@
       ],
       "title": "日本看世界 · 深海科学：南鸟岛六千米深海稀土泥，一场关乎全球新能源与芯片的百年暗战",
       "ja_focus": "資源の輸入に頼り続けるわけにはいかず、技術的な壁が高くても深海開発に挑まざるを得ない。",
-      "start": 1332.8,
-      "end": 1655.6,
-      "story_id": "n2_v1_s4_world_rare_earth",
+      "start": 2000.8,
+      "end": 2323.4,
       "is_encore": false
     }
   ],
@@ -360,8 +374,8 @@
       "nuance": "接续：V辞书形 / Vない形 + わけにはいかない。于情于理、顾及面子或社会常识，绝对不能这么做（也不能不…）",
       "twin": "vs 〜ざるを得ない（被迫做）；わけにはいかない强调心理与道义底线",
       "mnemonic": "",
-      "clip_start": 354.6,
-      "clip_end": 378.2,
+      "clip_start": 355.3,
+      "clip_end": 378.9,
       "demo_audio": "",
       "hook_audio": "",
       "is_new_n2": true,
@@ -434,30 +448,30 @@
       "img": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
-      "id": "RVW-そうぞう",
+      "id": "RVW-じょうけん",
       "kind": "vocab",
-      "key": "想像",
+      "key": "条件",
       "point_id": "",
-      "title": "想像",
-      "kana": "そうぞう",
+      "title": "条件",
+      "kana": "じょうけん",
       "trap_hl": [
-        "そう"
+        "じょう"
       ],
       "trap_tag": "长音",
-      "zh": "想象",
+      "zh": "条件",
       "chapter_idx": 2,
       "chapter_title": "成都伊藤",
       "story_cue": "同一家伊藤洋华堂（上）",
-      "speaker": "文涛",
-      "context_line": "而且你想啊，在九十年代末到两千年代初，这种干干净净、热气腾腾的日式精致日常，刚好托住了很多成都家庭对美好生活的第一代想像（そうぞう）！",
-      "full_context": "而且你想啊，在九十年代末到两千年代初，这种干干净净、热气腾腾的日式精致日常，刚好托住了很多成都家庭对美好生活的第一代想像（そうぞう）！可奇怪的事来了：同一家公司、同一套管理血统，往北挪到北京，怎么就完全变了味儿呢？",
-      "ja_example": "想像（そうぞう）",
+      "speaker": "子东",
+      "context_line": "就三个条件（じょうけん）：机灵人我不要，普通傻瓜我也不要，我要的是「大傻瓜」，是能在中国踏实死磕、拼命干活的伙伴。",
+      "full_context": "他原话怎么说的？我记得特损又特实在。他说，我一个人要去中国了，可办公司光我一个人不够，愿意跟我去中国干的请报名。就三个条件（じょうけん）：机灵人我不要，普通傻瓜我也不要，我要的是「大傻瓜」，是能在中国踏实死磕、拼命干活的伙伴。说完鞠个躬，扭头就走了。",
+      "ja_example": "条件（じょうけん）",
       "nuance": "本期播客出现 1 次 · 累计 3 次",
       "twin": "",
-      "mnemonic": "“Soul(そう) Zone(ぞう)” 脑海展开长长想象，像必浊 ぞう → そうぞう",
-      "clip_start": 625.1,
-      "clip_end": 645.1,
-      "demo_audio": "./audio/words/w_f036a4389d.mp3",
+      "mnemonic": "“Joe(じょう) Can(けん)” 满足这几条条件 → じょうけん",
+      "clip_start": 481.6,
+      "clip_end": 501.6,
+      "demo_audio": "./audio/words/w_16bb1d2b09.mp3",
       "hook_audio": "",
       "is_new_n2": false,
       "status": "yellow",
@@ -465,36 +479,35 @@
       "img": "./img/ch_2.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
-      "id": "RVW-けいやく",
+      "id": "RVW-けいさつ",
       "kind": "vocab",
-      "key": "契約",
+      "key": "警察",
       "point_id": "",
-      "title": "契約",
-      "kana": "けいやく",
+      "title": "警察",
+      "kana": "けいさつ",
       "trap_hl": [
         "けい"
       ],
       "trap_tag": "长音",
-      "zh": "合同",
-      "chapter_idx": 4,
-      "chapter_title": "秘鲁日裔",
-      "story_cue": "太平洋对岸的日系江湖（上）",
-      "speaker": "子东",
-      "context_line": "契約（けいやく）里画的发财大饼全是假的，迎接他们的是烈日暴晒、疟疾横行、工头拿鞭子盯着干活的庄园。",
-      "full_context": "可上岸那一天，几乎所有人都傻了眼！契約（けいやく）里画的发财大饼全是假的，迎接他们的是烈日暴晒、疟疾横行、工头拿鞭子盯着干活的庄园。头一年就有上百人病死，好多日本人心里崩溃，可万里迢迢欠着船票债，想逃都无处可逃，实在不得不咬牙留下熬着！",
-      "ja_example": "契約（けいやく）",
-      "nuance": "本期播客出现 1 次 · 累计 1 次",
+      "zh": "警察",
+      "chapter_idx": 2,
+      "chapter_title": "成都伊藤",
+      "story_cue": "同一家伊藤洋华堂（上）",
+      "speaker": "文道",
+      "context_line": "先是一九九九年底，店里摆出两千瓶香槟迎新年，成都人打破在家过年的老习惯把春熙路挤得水泄不通，连警察（けいさつ）都开着警车赶过来维持秩序。",
+      "full_context": "而且三枝富博这帮人真正把成都人心里那道防线徹底（てってい）打穿的，是接下来十几年里头，一件件看着像「傻瓜」才会干的真事儿。先是一九九九年底，店里摆出两千瓶香槟迎新年，成都人打破在家过年的老习惯把春熙路挤得水泄不通，连警察（けいさつ）都开着警车赶过来维持秩序。紧接着二零零二年，三枝顶着满城质疑，把二号店开到了当年二环边还是一片田野的双楠。",
+      "ja_example": "警察（けいさつ）",
+      "nuance": "本期播客出现 1 次 · 累计 6 次",
       "twin": "",
-      "mnemonic": "“K(けい) Yak(やく)” 签合同，契 长音 けい + 约 短音 やく → けいやく",
-      "clip_start": 938.6,
-      "clip_end": 958.6,
-      "demo_audio": "./audio/rv_w_5.mp3?v=2026-12-07_cb166e_jp4",
+      "mnemonic": "“K(けい) Sat(さつ)” 巡逻警察 → けいさつ",
+      "clip_start": 814.1,
+      "clip_end": 834.1,
+      "demo_audio": "./audio/words/w_910a3de487.mp3",
       "hook_audio": "",
       "is_new_n2": false,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_4.jpg?v=2026-12-07_cb166e_jp4",
-      "word_audio": "./audio/rv_w_5.mp3?v=2026-12-07_cb166e_jp4"
+      "img": "./img/ch_2.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "id": "RVW-いみん",
@@ -518,8 +531,8 @@
       "nuance": "本期播客出现 3 次 · 累计 3 次",
       "twin": "",
       "mnemonic": "“E(い) Mean(みん)” 跨国迁徙的移民 → いみん",
-      "clip_start": 1036.9,
-      "clip_end": 1056.9,
+      "clip_start": 1705.2,
+      "clip_end": 1725.2,
       "demo_audio": "./audio/rv_w_6.mp3?v=2026-12-07_cb166e_jp4",
       "hook_audio": "",
       "is_new_n2": true,
@@ -550,8 +563,8 @@
       "nuance": "本期播客出现 1 次 · 累计 1 次",
       "twin": "",
       "mnemonic": "“Gain(げん) Jeans(じつ)” 脚踩冰冷现实 → げんじつ",
-      "clip_start": 1424.0,
-      "clip_end": 1444.0,
+      "clip_start": 2092.1,
+      "clip_end": 2112.1,
       "demo_audio": "./audio/words/w_b60ef58533.mp3",
       "hook_audio": "",
       "is_new_n2": false,
@@ -590,8 +603,8 @@
       "model_ja": "ここで諦めるわけにはいきません。",
       "model_zh": "现在实在不能放弃。",
       "coaching_tip": "动词原形 ＋ わけにはいかない",
-      "clip_start": 354.6,
-      "clip_end": 378.2,
+      "clip_start": 355.3,
+      "clip_end": 378.9,
       "demo_audio": "",
       "is_new_n2": true,
       "img": "./img/ch_1.jpg?v=2026-12-07_cb166e_jp4",
@@ -663,8 +676,8 @@
           "教授(きょうじゅ)",
           "時間(じかん)",
           "設計(せっけい)",
-          "ニュース(ニュース)",
           "文化(ぶんか)",
+          "ニュース(ニュース)",
           "会社(かいしゃ)",
           "社長(しゃちょう)",
           "スーパー(スーパー)",
@@ -674,17 +687,17 @@
           "車(くるま)",
           "新聞(しんぶん)",
           "電車(でんしゃ)",
-          "科学(かがく)",
           "ルール(ルール)",
+          "政治(せいじ)",
+          "科学(かがく)",
           "安全(あんぜん)",
           "家族(かぞく)",
-          "政治(せいじ)",
-          "新幹線(しんかんせん)",
           "国会(こっかい)",
+          "新幹線(しんかんせん)",
           "発見(はっけん)",
+          "都市(とし)",
           "習慣(しゅうかん)",
-          "音楽(おんがく)",
-          "技術(ぎじゅつ)"
+          "データ(データ)"
         ],
         "learning_in_progress": [
           "建築(けんちく:11/8)",
@@ -693,7 +706,6 @@
           "台風(たいふう:8/8)",
           "映画(えいが:7/8)",
           "学生(がくせい:7/8)",
-          "都市(とし:7/8)",
           "おにぎり(おにぎり:6/8)",
           "飛行機(ひこうき:6/8)",
           "ラーメン(ラーメン:6/8)",
@@ -706,7 +718,8 @@
           "ホテル(ホテル:5/8)",
           "現場(げんば:5/8)",
           "給料(きゅうりょう:5/8)",
-          "特許(とっきょ:5/8)"
+          "特許(とっきょ:5/8)",
+          "友達(ともだち:4/8)"
         ],
         "priority_to_introduce": [
           "図書館(としょかん)",

@@ -14,11 +14,13 @@
       "topics": [
         {
           "id": "cb_01_itoyokado_chengdu_beijing",
+          "covered_in_curated": true,
           "title": "同一家伊藤洋华堂，为什么在成都封神、在北京改名「华堂商场」却步步退场",
           "angle": "商业本土化与城市肌理：1997年春熙路开业、全球单店业绩第一传奇、成都慢生活与日式生鲜服务共振 vs 北京改名华堂的微妙心理、地缘波动与电商时代转折，前后呼应铃木敏文与Seven & i集团。"
         },
         {
           "id": "cb_02_convenience_store_east_asia",
+          "covered_in_curated": true,
           "title": "便利店出海记：7-Eleven、罗森、全家怎么在东京、台北、上海与成都长出四种性格",
           "angle": "关东煮、盒饭与冰美式背后的冷链供应链革命与城市夜经济。"
         },
@@ -70,6 +72,7 @@
       "topics": [
         {
           "id": "cb_11_peru_nikkei_century",
+          "covered_in_curated": true,
           "title": "秘鲁街头的日系基因：从 1899 年佐仓丸远航、藤森总统到征服全球米其林的 Nikkei 料理",
           "angle": "790名初代移民的血泪、反日风波里的社群自救、藤森谦也的功过戏剧、津村光晴与世界第一餐厅Maido如何用刺身刀工重塑安第斯酸橘汁腌鱼。"
         },
