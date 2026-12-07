@@ -3209,7 +3209,20 @@ def test_v132_n2_youtube_archives_and_self_test41_decoupling() -> None:
     m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
     assert m_sw and int(m_sw.group(1)) >= 132, f"build_html.py SW_CACHE_NAME must be >= v132, got {m_sw}"
 
-    print("[PASS 48/48] v132 N2 YouTube Documentary Vault (Vol 1-3), yt_archive_id lookup & Day 4+ Self-test 41 decoupling verified!")
+    # Verify N2 Day 2 (2026-12-07) NEVER bounces Day-1 cleanly passed N2G-001/N2G-002 back into the deck!
+    from n2_prep.n2_curriculum_engine import build_n2_question_bank as _b_n2q_g48, select_n2_daily_quiz_deck as _s_n2d_g48
+    _n2b_g48 = _b_n2q_g48()
+    _st_g48 = {
+        "〜ざるを得ない": {"status": "yellow", "streak": 1, "last_ok_date": "20261206", "last_ng_date": ""},
+        "〜わけにはいかない": {"status": "yellow", "streak": 1, "last_ok_date": "20261206", "last_ng_date": ""},
+    }
+    _deck_g48 = _s_n2d_g48(2, _n2b_g48, _st_g48, [], study_date_tag="2026-12-07")
+    _picked_ids_g48 = {p["id"] for p in _deck_g48}
+    assert "N2G-001" not in _picked_ids_g48 and "N2G-002" not in _picked_ids_g48, (
+        f"Day 2 N2 deck bounced cleanly-passed Day-1 grammar points back! picked={sorted(_picked_ids_g48)}"
+    )
+
+    print("[PASS 48/48] v132 N2 YouTube Documentary Vault (Vol 1-3), yt_archive_id lookup, Day 4+ Self-test 41 decoupling & Day 2 zero-bounceback verified!")
 
 
 def main() -> int:

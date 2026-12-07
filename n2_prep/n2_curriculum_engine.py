@@ -1284,7 +1284,7 @@ def select_n2_daily_quiz_deck(
                 dsl_n = max(0, (d_cur - d_prev).days)
             except Exception:
                 dsl_n = 2
-        clean_yesterday = bool(streak_n >= 1 and ok_d and (not ng_d or ok_d > ng_d) and dsl_n <= 1)
+        clean_yesterday = bool(streak_n >= 1 and ok_d and (not ng_d or ok_d > ng_d) and dsl_n == 1)
         if st in ("red", "orange"):
             return 0
         if st == "green":
@@ -1366,7 +1366,7 @@ def select_n2_daily_quiz_deck(
                 dsl_n = max(0, (d_cur - d_prev).days)
             except Exception:
                 dsl_n = 2
-        clean_yesterday = bool(streak_n >= 1 and ok_d and (not ng_d or ok_d > ng_d) and dsl_n <= 1)
+        clean_yesterday = bool(streak_n >= 1 and ok_d and (not ng_d or ok_d > ng_d) and dsl_n == 1)
         if item_retrievability_on_day is not None and st_obj:
             r_now, overdue, _s = item_retrievability_on_day(st_obj, day_tag)
             is_fsrs_due = (overdue >= 0) or (r_now <= 0.88)
@@ -1390,12 +1390,20 @@ def select_n2_daily_quiz_deck(
     for p in unlocked:
         if gram_added >= n2_gram_budget:
             break
+        if _fsrs_sort_key(p)[0] >= 3:
+            continue
         _add(p)
         gram_added += 1
 
-    # 3b. Early Day 1-2 gentle preview if grammar budget still has room
+    # 3b. Fill remaining grammar budget with fresh upcoming N2 grammar points (skip green/clean_yesterday!)
     if gram_added < n2_gram_budget:
-        upcoming = [p for p in n2_bank if clamped_day < p["day"] <= clamped_day + 3 and p["id"] not in chosen_ids]
+        upcoming = [
+            p for p in n2_bank
+            if p["day"] > clamped_day
+            and p["id"] not in chosen_ids
+            and _status_priority_tier(n2_status_map.get(p["point_key"])) not in (3, 4)
+        ]
+        upcoming.sort(key=lambda x: (int(x.get("day") or 999), x["id"]))
         for p in upcoming:
             if gram_added >= n2_gram_budget:
                 break
@@ -1415,7 +1423,8 @@ def select_n2_daily_quiz_deck(
                 0 if int(p.get("day") or 1) == ((raw_day - 1) % _num_days_l) + 1 else 1,
             )
         )
-        for p in rotated_long[:long_lis_quota]:
+        _eligible_long = [p for p in rotated_long if _status_priority_tier(lis_map.get(p["point_key"]) or lis_map.get(p["id"])) != 3]
+        for p in (_eligible_long or rotated_long)[:long_lis_quota]:
             _add(p)
 
     # 5. Priority Pillar #2: Chinese-Speaker Kanji Reading Snipers (zero meaning-guess loophole!)
@@ -1427,7 +1436,8 @@ def select_n2_daily_quiz_deck(
         rotated_kr.sort(
             key=lambda p: _status_priority_tier(voc_map.get(p["point_key"]) or voc_map.get(p["id"]))
         )
-        for p in rotated_kr[:kanji_read_quota]:
+        _eligible_kr = [p for p in rotated_kr if _status_priority_tier(voc_map.get(p["point_key"]) or voc_map.get(p["id"])) != 3]
+        for p in (_eligible_kr or rotated_kr)[:kanji_read_quota]:
             _add(p)
 
     # 6. Priority Pillar #3: N3/N2 Quick Listening Contractions/Keigo + Light Henkei/Vocab Bridge
@@ -1440,11 +1450,22 @@ def select_n2_daily_quiz_deck(
             _add(p)
             added += 1
 
-    # 7. Clean spillover if any slot remains
-    for p in kr_pool + long_pool + unlocked:
+    # 7. Clean spillover if any slot remains (strictly avoid bouncing clean_yesterday items!)
+    for p in kr_pool:
         if len(chosen) >= cap:
             break
-        _add(p)
+        if _status_priority_tier(voc_map.get(p["point_key"]) or voc_map.get(p["id"])) not in (3, 4):
+            _add(p)
+    for p in long_pool:
+        if len(chosen) >= cap:
+            break
+        if _status_priority_tier(lis_map.get(p["point_key"]) or lis_map.get(p["id"])) not in (3, 4):
+            _add(p)
+    for p in unlocked:
+        if len(chosen) >= cap:
+            break
+        if _fsrs_sort_key(p)[0] <= 2:
+            _add(p)
     if len(chosen) < cap:
         _spill_queues = [
             [p for p in n3_bridge_candidates if p.get("subject") == _s and p["id"] not in chosen_ids]

@@ -1328,7 +1328,17 @@ elif active_phase in ("n2_climb", "n1_sprint") and _build_n2_qbank is not None a
     except Exception:
         _n2_long_lis = []
         _n2_kanji_rd = []
-    _n3_bridge = [p for p in _all_n3_candidates_snapshot if p.get("subject") in ("听力", "活用", "词汇")]
+    def _is_bridge_resting(p: dict) -> bool:
+        pk = p["point_key"]
+        if _is_active_miss(p) or not _is_clean_since_miss(pk):
+            return False
+        sk = resolve_point_streak(pk)
+        if sk < 1:
+            return False
+        is_hes = (pk in _hesitant_points) or (p["id"] in _hesitant_points)
+        return _days_since_last(p["id"]) < _expanding_min_gap(sk, is_hes)
+    _n3_bridge_all = [p for p in _all_n3_candidates_snapshot if p.get("subject") in ("听力", "活用", "词汇")]
+    _n3_bridge = [p for p in _n3_bridge_all if not _is_bridge_resting(p)] or _n3_bridge_all
     _n3_bridge.sort(key=lambda p: _spaced_wave_key(p, allow_miss_top=True))
     raw_points = _select_n2_quiz_deck(
         n2_day_idx,
@@ -2652,10 +2662,10 @@ for _pt in ordered_points:
         if _dsl >= 2:
             _dr_g_fresh += 1
     _sk = resolve_point_streak(_pk)
-    _st_o = g_state_map.get(_pk) or h_state_map.get(_pk) or l_state_map.get(_pk) or v_state_map.get(_pk) or {}
+    _st_o = n2_status_map.get(_pk) or g_state_map.get(_pk) or h_state_map.get(_pk) or l_state_map.get(_pk) or v_state_map.get(_pk) or {}
     _okd = str(_st_o.get("last_ok_date") or "").replace("-", "")[:8]
     _ngd = str(_st_o.get("last_ng_date") or "").replace("-", "")[:8]
-    if _days_to_exam > 4 and active_phase == "n3_sprint" and _sk >= 1 and _okd == _dr_yday_ymd and (not _ngd or _ngd < _dr_yday_ymd) and _pk not in _hesitant_points and _pid not in _hesitant_points:
+    if _days_to_exam > 4 and _sk >= 1 and _okd == _dr_yday_ymd and (not _ngd or _ngd < _dr_yday_ymd) and _pk not in _hesitant_points and _pid not in _hesitant_points:
         _dr_bounced += 1
 daily_research_payload["deck_audit"] = {
     "total_points": len(ordered_points),
