@@ -3006,7 +3006,41 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     n2_vitems = ((d_obj.get("mastery") or {}).get("vocab") or {}).get("items") or []
     miss_wa = [it["name"] for it in n2_vitems if not (vc_map.get(it["name"]) or {}).get("word_audio")]
     assert not miss_wa, f"index.html N2 vocab items missing studio word_audio: {miss_wa[:5]}"
-    print(f"[PASS 44/44] v127 Intensive Listening Studio + Vocab Carryover Zero-Blank-Meaning + 100% Studio Audio ({len(l_pts)} N2L + {len(r_pts)} N2R + {len(n2l.N2_LISTENING_LEXICON)} N2L lex + {len(vc_map)} vocab cards) verified!")
+    print(f"[PASS 44/45] v127 Intensive Listening Studio + Vocab Carryover Zero-Blank-Meaning + 100% Studio Audio ({len(l_pts)} N2L + {len(r_pts)} N2R + {len(n2l.N2_LISTENING_LEXICON)} N2L lex + {len(vc_map)} vocab cards) verified!")
+
+
+def test_v129_zero_flicker_zero_jump_guard() -> None:
+    """Gate 46 (v129): Guard whole-app zero-flicker & zero-jump invariants (no body::after mix-blend-mode, no nested opacity blackout animations, ::before lantern pulse, preflight-verified SW reloads, in-place DOM updates)."""
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    idx_html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 129, f"build_html.py SW_CACHE_NAME must be >= v129, got {m_sw}"
+
+    m_ba = re.search(r"body::after\s*\{[\s\S]*?\}", idx_html)
+    assert m_ba, "index.html missing body::after Echizen Hosho paper grain"
+    assert "mix-blend-mode" not in m_ba.group(0), "body::after must NOT use mix-blend-mode (causes Android compositor flashes)!"
+    assert "translateZ(0)" in m_ba.group(0), "body::after must promote to its own GPU layer via translateZ(0)!"
+
+    assert not re.search(r"\.zen-panel:not\(\.hidden\)\s*\{[^}]*animation\s*:", idx_html), ".zen-panel:not(.hidden) must not trigger unconditional opacity flash!"
+    assert not re.search(r"\.stage-wrap\s*\{[^}]*animation\s*:\s*fadeTurn", idx_html), ".stage-wrap must not trigger unconditional fadeTurn!"
+    assert not re.search(r"\.vc-card\s*\{[^}]*animation\s*:\s*vcCardLiftIn", idx_html), ".vc-card must not trigger unconditional vcCardLiftIn!"
+    assert ".vc-ear-orb.is-playing::before" in idx_html and ".jpdeep-cover-mat.is-playing::before" in idx_html, "Lantern glow must animate ::before halo, never foreground element opacity!"
+
+    for sym in (
+        "hadSwControllerAtBoot",
+        "userInteractedThisSession",
+        "htmlHasApp",
+        "lisLastAutoScrolledTurn",
+        "lastSleepVeilKey",
+        "lastJpDeepVeilKey",
+        "lastDashVistaSig",
+        "vc-focal-slot",
+        "Self-test 55 (v129)",
+    ):
+        assert sym in bh_src, f"build_html.py missing v129 zero-flicker symbol: {sym}"
+
+    print("[PASS 46/46] v129 Whole-App Zero-Flicker & Zero-Jump Guard (GPU-safe grain, non-compounding transitions, preflight reloads, memoized playback/ledger DOM) verified!")
 
 
 def test_v128_n2_historical_carryover_and_honest_ledger_guard() -> None:
@@ -3110,7 +3144,8 @@ def main() -> int:
     test_v118_choice_dependent_no_recall_veil_guard()
     test_v120_n2_sound_first_and_director_bridge_guard()
     test_v128_n2_historical_carryover_and_honest_ledger_guard()
-    print("[ALL PASS] tests_ci_guard.py 45/45 gates green!")
+    test_v129_zero_flicker_zero_jump_guard()
+    print("[ALL PASS] tests_ci_guard.py 46/46 gates green!")
     return 0
 
 

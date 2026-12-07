@@ -1,6 +1,6 @@
-const CACHE_NAME = "n3-studio-tutor-v128";
+const CACHE_NAME = "n3-studio-tutor-v129";
 const IMMUTABLE_CACHE = "zen-immutable-v1";
-const BUILD_STAMP = "2026-12-06_95c8d1e652bd69_742a007a_9ffc42_cbf17cdc";
+const BUILD_STAMP = "2026-12-06_95c8d1e652bd69_742a007a_9ffc42_68c12e99";
 const CORE_SHELL = [
   "./",
   "./index.html",

@@ -2693,7 +2693,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v128"
+SW_CACHE_NAME = "n3-studio-tutor-v129"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -2803,6 +2803,9 @@ html = r"""<!DOCTYPE html>
     --sumi: #152130;
     --ink-2: #3A495B;
     --ink-3: #6C7B8C;
+    --ink: var(--sumi);
+    --ink-soft: var(--ink-2);
+    --ink-muted: var(--ink-3);
     --hairline: rgba(21, 36, 56, 0.11);
     --hairline-strong: rgba(21, 36, 56, 0.22);
     --track: #D7D2C6;
@@ -2835,12 +2838,12 @@ html = r"""<!DOCTYPE html>
     --card-rim: rgba(255, 254, 250, 0.82);
     --sheet-shadow: 0 14px 36px rgba(15, 28, 46, 0.14), inset 0 1px 0 rgba(255, 254, 250, 0.84);
     --print-shadow: 0 10px 26px rgba(16, 28, 44, 0.14), 0 1px 3px rgba(16, 28, 44, 0.08);
-    --grain-op: 0.072;
-    --grain-blend: multiply;
+    --grain-op: 0.042;
+    --grain-blend: normal;
     --ease-baren: cubic-bezier(0.22, 1, 0.36, 1);
-    /* Dual-Voice Woodblock Print Typography (雕版明朝 × 素净黑体) */
-    --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
-    --sans-jp: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    /* Dual-Voice Woodblock Print Typography (雕版明朝 × 素净黑体 · local-first CJK prevents mid-card FOUT) */
+    --sans: "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    --sans-jp: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
     --serif: "Hiragino Mincho ProN", "Songti SC", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif SC", "Noto Serif CJK JP", Georgia, serif;
     --serif-jp: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
     /* Living Kyoto Blackboard (Hasui Stone-Paper Day / Deep Indigo Slate Night) */
@@ -2948,8 +2951,8 @@ html = r"""<!DOCTYPE html>
       --card-rim: rgba(204, 224, 248, 0.12);
       --sheet-shadow: 0 18px 46px rgba(3, 8, 16, 0.60), inset 0 1px 0 rgba(204, 224, 248, 0.13);
       --print-shadow: 0 14px 36px rgba(3, 8, 16, 0.56), 0 1px 3px rgba(3, 8, 16, 0.36);
-      --grain-op: 0.070;
-      --grain-blend: soft-light;
+      --grain-op: 0.030;
+      --grain-blend: normal;
       --kb-surface: #111C2B;
       --kb-border: rgba(188, 208, 234, 0.13);
       --kb-divider: rgba(188, 208, 234, 0.14);
@@ -3019,7 +3022,7 @@ html = r"""<!DOCTYPE html>
     align-items: center;
     padding: calc(14px + env(safe-area-inset-top)) 26px max(16px, env(safe-area-inset-bottom));
   }
-  /* Echizen Hosho Laid Mulberry Paper & Baren Woodblock Fiber (越前奉書簀目和紙 · 馬連摺り質感) */
+  /* Echizen Hosho Laid Mulberry Paper & Baren Woodblock Fiber (越前奉書簀目和紙 · 馬連摺り質感 · zero mix-blend-mode GPU flash) */
   body::after {
     content: "";
     position: fixed;
@@ -3027,8 +3030,9 @@ html = r"""<!DOCTYPE html>
     pointer-events: none;
     z-index: 115;
     contain: strict;
+    transform: translateZ(0);
+    backface-visibility: hidden;
     opacity: var(--grain-op);
-    mix-blend-mode: var(--grain-blend);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.14 0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23w)'/%3E%3C/svg%3E");
     background-size: 220px 220px;
   }
@@ -3158,6 +3162,8 @@ html = r"""<!DOCTYPE html>
     display: flex;
     justify-content: space-between;
     align-items: center;
+    min-height: 30px;
+    line-height: 1.2;
     font-size: 13.5px;
     font-weight: 500;
     color: var(--ink-3);
@@ -3248,11 +3254,13 @@ html = r"""<!DOCTYPE html>
     flex-direction: column;
     justify-content: space-between;
     padding-top: 14px;
-    animation: fadeTurn 0.19s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stage-wrap.stage-enter {
+    animation: fadeTurn 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @keyframes fadeTurn {
-    from { opacity: 0.45; transform: translate3d(0, 4px, 0) scale(0.994); }
-    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    from { opacity: 0.90; transform: translate3d(0, 3px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
   /* Tactile Tinder-style card physics on Result & Teach pages (frameless open Washi) */
@@ -3437,25 +3445,22 @@ html = r"""<!DOCTYPE html>
     .thumb-link.is-playing { color: var(--moss); }
     .thumb-link:active,
     .thumb-link.is-pressed { opacity: 0.56; }
-    .zen-panel:not(.hidden) {
-      animation: zenModeIn 0.19s cubic-bezier(0.22, 1, 0.36, 1);
-    }
     .zen-panel.nav-from-right:not(.hidden) {
-      animation: zenSlideFromRight 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: zenSlideFromRight 0.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .zen-panel.nav-from-left:not(.hidden) {
-      animation: zenSlideFromLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: zenSlideFromLeft 0.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes zenModeIn {
-      from { opacity: 0.45; transform: translate3d(0, 4px, 0); }
+      from { opacity: 0.90; transform: translate3d(0, 3px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     @keyframes zenSlideFromRight {
-      from { opacity: 0.45; transform: translate3d(12px, 0, 0); }
+      from { opacity: 0.88; transform: translate3d(7px, 0, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     @keyframes zenSlideFromLeft {
-      from { opacity: 0.45; transform: translate3d(-12px, 0, 0); }
+      from { opacity: 0.88; transform: translate3d(-7px, 0, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
@@ -4998,11 +5003,13 @@ html = r"""<!DOCTYPE html>
   #radio-player-stage.hidden,
   #radio-review-stage.hidden,
   #radio-gpod-stage.hidden,
-  #radio-sleep-stage.hidden { display: none !important; }
+  #radio-sleep-stage.hidden,
+  #radio-jpdeep-stage.hidden { display: none !important; }
   #radio-player-stage,
   #radio-review-stage,
   #radio-gpod-stage,
-  #radio-sleep-stage {
+  #radio-sleep-stage,
+  #radio-jpdeep-stage {
     flex: 1;
     min-height: 0;
     overflow: hidden;
@@ -8620,11 +8627,13 @@ html = r"""<!DOCTYPE html>
     touch-action: none;
     cursor: pointer;
     will-change: transform, opacity;
-    animation: vcCardLiftIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vc-card.vc-card-enter {
+    animation: vcCardLiftIn 0.15s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @keyframes vcCardLiftIn {
-    from { opacity: 0.45; transform: translate3d(0, 7px, 0) scale(0.988); }
-    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    from { opacity: 0.90; transform: translate3d(0, 5px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
   .vc-card.dragging {
     transition: none !important;
@@ -9936,10 +9945,10 @@ html = r"""<!DOCTYPE html>
   .zb-stage::-webkit-scrollbar { display: none; }
   .zb-panel { display: none; flex-direction: column; flex: 1; min-height: 100%; }
   .zb-panel.active { display: flex; }
-  .zb-panel.zb-slide-r { will-change: transform, opacity; animation: zbSlideR 0.21s cubic-bezier(0.22, 1, 0.36, 1); }
-  .zb-panel.zb-slide-l { will-change: transform, opacity; animation: zbSlideL 0.21s cubic-bezier(0.22, 1, 0.36, 1); }
-  @keyframes zbSlideR { from { opacity: 0.32; transform: translate3d(14px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-  @keyframes zbSlideL { from { opacity: 0.32; transform: translate3d(-14px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  .zb-panel.zb-slide-r { will-change: transform, opacity; animation: zbSlideR 0.15s cubic-bezier(0.22, 1, 0.36, 1); }
+  .zb-panel.zb-slide-l { will-change: transform, opacity; animation: zbSlideL 0.15s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes zbSlideR { from { opacity: 0.90; transform: translate3d(7px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  @keyframes zbSlideL { from { opacity: 0.90; transform: translate3d(-7px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
   /* Generous Zen Ma (余白) floating the single focal decision cleanly into the right-thumb arc */
   .zb-ma { flex: 1 1 36px; min-height: 20px; max-height: 92px; }
@@ -11330,12 +11339,12 @@ html = r"""<!DOCTYPE html>
   }
 
   /* 7. Fluid Radio Channel Slides, Ledger Smooth Expand & Reduced-Motion Guard */
-  @keyframes radioSlideR { from { opacity: 0.45; transform: translate3d(12px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-  @keyframes radioSlideL { from { opacity: 0.45; transform: translate3d(-12px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-  .radio-stage-slide-r { animation: radioSlideR 0.19s var(--ease-baren); }
-  .radio-stage-slide-l { animation: radioSlideL 0.19s var(--ease-baren); }
-  @keyframes liExtraIn { from { opacity: 0; transform: translate3d(0, -4px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-  .li-extra:not(:empty) { animation: liExtraIn 0.19s var(--ease-baren); }
+  @keyframes radioSlideR { from { opacity: 0.90; transform: translate3d(7px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  @keyframes radioSlideL { from { opacity: 0.90; transform: translate3d(-7px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  .radio-stage-slide-r { animation: radioSlideR 0.15s var(--ease-baren); }
+  .radio-stage-slide-l { animation: radioSlideL 0.15s var(--ease-baren); }
+  @keyframes liExtraIn { from { opacity: 0.85; transform: translate3d(0, -2px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  .li-extra:not(:empty) { animation: liExtraIn 0.13s var(--ease-baren); }
 
   /* 8. Kawase Hasui N2 Sound-First Components (4-Step Intensive Listening, On-yomi Slips, Blind-Ear Orb, JP Deep Talk Harikomi, Director Bridge) */
   @media (max-width: 400px) {
@@ -11663,37 +11672,62 @@ html = r"""<!DOCTYPE html>
       min-height: 32px;
     }
   }
+  .vc-focal-slot {
+    width: 100%;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
   .vc-ear-orb-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 12px 0 6px;
+    padding: 8px 0 4px;
     gap: 10px;
   }
   .vc-ear-orb {
+    position: relative;
+    isolation: isolate;
     width: 68px;
     height: 68px;
     border-radius: 50%;
     border: 1px solid var(--hairline-strong);
     background: var(--slip-bg);
-    color: var(--ink);
+    color: var(--sumi);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     box-shadow: inset 0 1px 0 var(--card-rim), 0 0 0 8px var(--soft-bg);
-    transition: transform 0.16s ease, border-color 0.22s ease;
+    transition: transform 0.16s ease, border-color 0.22s ease, color 0.22s ease;
+  }
+  .vc-ear-orb::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 0 0 1.5px rgba(228, 164, 82, 0.36), 0 8px 24px var(--lantern-glow);
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.32s var(--ease-baren);
   }
   .vc-ear-orb:active { transform: scale(0.95); }
   .vc-ear-orb.is-playing {
     border-color: var(--ochre);
     color: var(--ochre);
+  }
+  .vc-ear-orb.is-playing::before {
+    will-change: transform, opacity;
     animation: hasuiLanternGlow 3.2s ease-in-out infinite;
   }
   .vc-ear-hint {
     font-size: 12.5px;
-    color: var(--ink-soft);
+    color: var(--ink-3);
     letter-spacing: 0.06em;
   }
   .vc-onyomi-pill {
@@ -11705,13 +11739,13 @@ html = r"""<!DOCTYPE html>
     border-left: 2.5px solid var(--ochre);
     font-size: 12.5px;
     line-height: 1.55;
-    color: var(--ink-soft);
+    color: var(--ink-2);
     text-align: left;
   }
   .vc-track-toggle {
     border: none;
     background: transparent;
-    color: var(--ink-soft);
+    color: var(--ink-3);
     font-size: 12.5px;
     padding: 4px 6px;
     cursor: pointer;
@@ -11731,6 +11765,7 @@ html = r"""<!DOCTYPE html>
   }
   .jpdeep-cover-mat {
     position: relative;
+    isolation: isolate;
     width: min(216px, 60vw);
     aspect-ratio: 16 / 10;
     padding: 5px;
@@ -11739,9 +11774,21 @@ html = r"""<!DOCTYPE html>
     border: 1px solid var(--hairline-strong);
     box-shadow: inset 0 1px 0 var(--card-rim), var(--print-shadow);
     margin: 6px auto 14px;
-    transition: box-shadow 0.4s ease;
   }
-  .jpdeep-cover-mat.is-playing {
+  .jpdeep-cover-mat::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 6px;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.36), 0 14px 36px var(--lantern-glow);
+    opacity: 0;
+    transform: scale(0.994);
+    transition: opacity 0.45s var(--ease-baren);
+  }
+  .jpdeep-cover-mat.is-playing::before {
+    will-change: transform, opacity;
     animation: hasuiLanternGlow 4.2s ease-in-out infinite;
   }
   .jpdeep-cover-img {
@@ -12707,26 +12754,30 @@ if (!RADIO_SPEEDS.includes(radioSpeed)) radioSpeed = 1.0;
 let activeKind = null;
 let activeMode = "tutor";
 let prevNonDashMode = "tutor";
+let userInteractedThisSession = false;
+try {
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("pointerdown", () => { userInteractedThisSession = true; }, { once: true, passive: true });
+    document.addEventListener("keydown", () => { userInteractedThisSession = true; }, { once: true, passive: true });
+  }
+} catch (e) {}
 
 if ("serviceWorker" in navigator) {
-  let swRefreshing = false;
+  const hadSwControllerAtBoot = !!navigator.serviceWorker.controller;
+  let swLastUpdateCheckMs = Date.now();
   navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(reg => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") reg.update().catch(() => {});
+      if (document.visibilityState === "visible" && (Date.now() - swLastUpdateCheckMs) > 180000) {
+        swLastUpdateCheckMs = Date.now();
+        reg.update().catch(() => {});
+      }
     });
   }).catch(() => {});
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (swRefreshing) return;
-    swRefreshing = true;
-    const radioIdle = (typeof radioPlayer === "undefined") || radioPlayer.paused;
-    const radioSessionLive = (typeof radioHasPlayedOnce !== "undefined") && radioHasPlayedOnce;
-    if (document.visibilityState === "visible" && !activeKind && radioIdle && !radioSessionLive) {
-      if (typeof reloadFreshEdition === "function") reloadFreshEdition();
-      else location.reload();
-    } else if (typeof pendingEditionReload !== "undefined") {
-      pendingEditionReload = true;
-    }
+    // Never reload on first-time SW claim or mid-session: checkNewDailyEdition verifies fresh HTML before any reload!
+    if (!hadSwControllerAtBoot) return;
+    if (typeof pendingEditionReload !== "undefined") pendingEditionReload = true;
   });
 }
 
@@ -14282,7 +14333,7 @@ function finalizeIncomingSync(changed, dayChanged, curChanged, fromSSE) {
       const expectedQ = (curPt && curPs) ? getQuizForPoint(curPt, curPs) : null;
       const expectedSalt = curPs ? ((curPs.wrongCount || 0) * 7 + (curPs.passStreak || 0) * 3 + 1) : 1;
       // Never rotate/shuffle options or swap variants under the user's thumb while they are actively answering an unfinished card!
-      const liveFreezeActive = !!(fromSSE && activeMode === "tutor" && viewStage === "quiz" && curOk && activeQuizObj && currentChoices.length > 0);
+      const liveFreezeActive = !!((fromSSE || userInteractedThisSession) && activeMode === "tutor" && viewStage === "quiz" && curOk && activeQuizObj && currentChoices.length > 0);
       const sameActiveCard = liveFreezeActive || !!(viewStage === "quiz" && curOk && expectedQ && expectedQ.id === prevQ && currentChoices.length > 0);
       if (sameActiveCard && curPs && prevQ) {
         curPs.lastChoiceOrder = { qid: prevQ, salt: expectedSalt, order: currentChoices.slice() };
@@ -16081,6 +16132,8 @@ function bindTutorScrollFadeListener() {
   }, { passive: true });
 }
 
+let lisLastAutoScrolledTurn = -1;
+let lisLastAutoScrolledQid = "";
 function syncListeningStudioUI() {
   const q = activeQuizObj;
   if (!q || !q.is_listening) return;
@@ -16094,47 +16147,56 @@ function syncListeningStudioUI() {
     const tEl = document.getElementById("lis-time");
     if (fill) fill.style.width = pct.toFixed(1) + "%";
     if (thumb) thumb.style.left = pct.toFixed(1) + "%";
-    if (tEl) tEl.textContent = `${fmtLisTime(cur)} / ${fmtLisTime(dur)}`;
+    const timeStr = `${fmtLisTime(cur)} / ${fmtLisTime(dur)}`;
+    if (tEl && tEl.textContent !== timeStr) tEl.textContent = timeStr;
     const hit = document.getElementById("lis-scrub-hit");
     if (hit) hit.setAttribute("aria-valuenow", String(Math.round(cur)));
   }
   const playBtn = document.getElementById("res-orig-btn") || document.getElementById("lis-blind-play-btn");
   if (playBtn && playBtn.classList && playBtn.classList.contains("lis-play-btn")) {
     playBtn.classList.toggle("playing", onQ);
-    playBtn.innerHTML = onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG;
-    playBtn.setAttribute("aria-label", onQ ? "暂停" : "播放");
+    const nextPlayKey = onQ ? "1" : "0";
+    if (!playBtn.dataset || playBtn.dataset.lisPlay !== nextPlayKey || !playBtn.innerHTML) {
+      if (playBtn.dataset) playBtn.dataset.lisPlay = nextPlayKey;
+      playBtn.innerHTML = onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG;
+      playBtn.setAttribute("aria-label", onQ ? "暂停" : "播放");
+    }
   }
   const slowBtn = document.getElementById("q-slow-btn");
   if (slowBtn) {
     const isSlow = qPlaybackRate < 0.95;
     slowBtn.classList.toggle("is-on", isSlow);
     slowBtn.classList.toggle("playing", onQ && isSlow);
-    if (slowBtn.closest && slowBtn.closest(".is-inline-blind")) {
-      slowBtn.textContent = isSlow ? "0.85x 慢速中" : "0.85x 慢听";
-    } else {
-      slowBtn.textContent = isSlow ? "0.85x" : "1.0x";
-    }
+    const nextSlowLbl = (slowBtn.closest && slowBtn.closest(".is-inline-blind"))
+      ? (isSlow ? "0.85x 慢速中" : "0.85x 慢听")
+      : (isSlow ? "0.85x" : "1.0x");
+    if (slowBtn.textContent !== nextSlowLbl) slowBtn.textContent = nextSlowLbl;
   }
   const loopBtn = document.getElementById("lis-loop-btn");
   if (loopBtn) {
     loopBtn.classList.toggle("is-on", lisLoopTurn >= 0);
-    loopBtn.textContent = lisLoopTurn >= 0 ? "单句循 · 开" : "单句循";
+    const nextLoopLbl = lisLoopTurn >= 0 ? "单句循 · 开" : "单句循";
+    if (loopBtn.textContent !== nextLoopLbl) loopBtn.textContent = nextLoopLbl;
   }
   const veilBtn = document.getElementById("lis-veil-btn");
   if (veilBtn) {
     veilBtn.classList.toggle("is-on", lisVeilOn);
-    veilBtn.textContent = lisVeilOn ? "亮原文" : "遮字听";
+    const nextVeilLbl = lisVeilOn ? "亮原文" : "遮字听";
+    if (veilBtn.textContent !== nextVeilLbl) veilBtn.textContent = nextVeilLbl;
   }
   const dlg = document.getElementById("lis-dlg-box");
   if (dlg) {
     const rows = dlg.querySelectorAll(".dlg-row[data-turn-idx]");
+    const turnChangedForScroll = (lisLastAutoScrolledQid !== q.id) || (lisLastAutoScrolledTurn !== lisActiveTurn);
     rows.forEach(row => {
       const rIdx = Number(row.dataset.turnIdx);
       const isSpk = (rIdx === lisActiveTurn) && (onQ || cur > 0.05);
       row.classList.toggle("is-speaking", isSpk);
       row.classList.toggle("is-looped", lisLoopTurn === rIdx);
       row.classList.toggle("is-peeked", lisVeilOn && lisPeekedTurn === rIdx);
-      if (isSpk && onQ && performance.now() - lisLastManualScrollAt > 2600) {
+      if (isSpk && onQ && turnChangedForScroll && performance.now() - lisLastManualScrollAt > 2600) {
+        lisLastAutoScrolledQid = q.id;
+        lisLastAutoScrolledTurn = lisActiveTurn;
         const fs = document.querySelector("#tutor-view .focal-space");
         if (fs && typeof row.getBoundingClientRect === "function") {
           const fr = fs.getBoundingClientRect();
@@ -16310,7 +16372,11 @@ function syncAudioButtons() {
   if (qOrigBtn) {
     if (qOrigBtn.classList && qOrigBtn.classList.contains("lis-play-btn")) {
       qOrigBtn.classList.toggle("playing", onQ);
-      qOrigBtn.innerHTML = onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG;
+      const wantLisPlay = onQ ? "1" : "0";
+      if (!qOrigBtn.dataset || qOrigBtn.dataset.lisPlay !== wantLisPlay) {
+        if (qOrigBtn.dataset) qOrigBtn.dataset.lisPlay = wantLisPlay;
+        qOrigBtn.innerHTML = onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG;
+      }
     } else {
       qOrigBtn.classList.toggle("playing", onQ && qPlaybackRate >= 0.95);
       qOrigBtn.textContent = (onQ && qPlaybackRate >= 0.95) ? "暂停" : "原题";
@@ -17189,6 +17255,7 @@ function updateChapterStripFade(stripEl) {
 }
 
 let curRadioChapIdx = 0;
+let lastRadioChapStructSig = "";
 function renderRadioChapters(activeChapIdx) {
   if (typeof activeChapIdx === "number" && Number.isFinite(activeChapIdx)) curRadioChapIdx = activeChapIdx;
   else activeChapIdx = curRadioChapIdx;
@@ -17196,26 +17263,39 @@ function renderRadioChapters(activeChapIdx) {
   const jpVid = (DATA.radio && DATA.radio.jp_video && DATA.radio.jp_video.video_url) ? DATA.radio.jp_video : null;
   const spkList = (DATA.radio && Array.isArray(DATA.radio.speaking_prompts)) ? DATA.radio.speaking_prompts : [];
   const rvMeta = getReviewClosingChapMeta();
-  const tailBtns = [];
-  if (jpVid) {
-    tailBtns.push(`<button type="button" class="chap-link chap-jpv${rvMeta && rvMeta.needsClose ? " is-ready" : ""}" id="radio-jpv-chap" onclick="openRadioJpVideo()">日语短片</button>`);
-  }
-  if (rvMeta) {
-    tailBtns.push(`<button type="button" class="chap-link chap-review${rvMeta.cls}" id="radio-review-chap" onclick="openRadioReview()">${escapeHtml(rvMeta.label)}</button>`);
-  }
-  if (spkList.length > 0) {
-    tailBtns.push(`<button type="button" class="chap-link chap-spk${rvMeta && rvMeta.needsClose ? " is-ready" : ""}" id="radio-spk-chap" onclick="openRadioSpeaking(0)">开口2句</button>`);
-  }
   const fbDone = !!getTodayRadioFeedback();
-  tailBtns.push(`<button type="button" class="chap-link chap-fb${fbDone ? " is-done" : (rvMeta && rvMeta.needsClose ? " is-ready" : "")}" id="radio-fb-chap" onclick="openRadioFeedbackModal()">${fbDone ? "已评 ✓" : "评本期"}</button>`);
-  const closingHTML = tailBtns.length
-    ? `<span class="chap-sep" aria-hidden="true"></span>${tailBtns.join("")}`
-    : "";
   const strip = document.getElementById("radio-chap-pills");
   if (!strip) return;
-  strip.innerHTML = chaps.map(c => `
-    <button class="chap-link ${c.idx === activeChapIdx ? 'active' : ''}" onclick="jumpRadioChapter(${c.start})">${escapeHtml(c.title.replace(/^[①②③④⑤⑥]\s*/, ""))}</button>
-  `).join("") + closingHTML;
+  const structSig = `${chaps.length}|${jpVid ? 1 : 0}|${spkList.length}|${rvMeta ? (rvMeta.label + "|" + rvMeta.cls + "|" + (rvMeta.needsClose ? 1 : 0)) : ""}|${fbDone ? 1 : 0}`;
+  const existingBtns = strip.querySelectorAll ? strip.querySelectorAll(".chap-link[data-chap-idx]") : [];
+  if (structSig === lastRadioChapStructSig && existingBtns && existingBtns.length === chaps.length && chaps.length > 0) {
+    existingBtns.forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.chapIdx) === Number(activeChapIdx));
+    });
+  } else {
+    lastRadioChapStructSig = structSig;
+    const prevScroll = strip.scrollLeft || 0;
+    const tailBtns = [];
+    if (jpVid) {
+      tailBtns.push(`<button type="button" class="chap-link chap-jpv${rvMeta && rvMeta.needsClose ? " is-ready" : ""}" id="radio-jpv-chap" onclick="openRadioJpVideo()">日语短片</button>`);
+    }
+    if (rvMeta) {
+      tailBtns.push(`<button type="button" class="chap-link chap-review${rvMeta.cls}" id="radio-review-chap" onclick="openRadioReview()">${escapeHtml(rvMeta.label)}</button>`);
+    }
+    if (spkList.length > 0) {
+      tailBtns.push(`<button type="button" class="chap-link chap-spk${rvMeta && rvMeta.needsClose ? " is-ready" : ""}" id="radio-spk-chap" onclick="openRadioSpeaking(0)">开口2句</button>`);
+    }
+    tailBtns.push(`<button type="button" class="chap-link chap-fb${fbDone ? " is-done" : (rvMeta && rvMeta.needsClose ? " is-ready" : "")}" id="radio-fb-chap" onclick="openRadioFeedbackModal()">${fbDone ? "已评 ✓" : "评本期"}</button>`);
+    const closingHTML = tailBtns.length
+      ? `<span class="chap-sep" aria-hidden="true"></span>${tailBtns.join("")}`
+      : "";
+    strip.innerHTML = chaps.map(c => `
+      <button class="chap-link ${c.idx === activeChapIdx ? 'active' : ''}" data-chap-idx="${c.idx}" onclick="jumpRadioChapter(${c.start})">${escapeHtml(c.title.replace(/^[①②③④⑤⑥]\s*/, ""))}</button>
+    `).join("") + closingHTML;
+    if (prevScroll > 0) {
+      try { strip.scrollLeft = prevScroll; } catch (e) {}
+    }
+  }
   if (!strip._fadeBound) {
     strip._fadeBound = true;
     strip.addEventListener("scroll", () => updateChapterStripFade(strip), { passive: true });
@@ -17396,8 +17476,12 @@ function syncRadioMiniBar() {
     const isBuf = (isGpodChan || isSleepChan || isJpDeepChan) ? false : radioBuffering;
     const playBtn = document.getElementById("rmb-play-btn");
     if (playBtn) {
-      playBtn.innerHTML = isPlaying ? (isBuf ? RMB_LOAD_SVG : RMB_PAUSE_SVG) : RMB_PLAY_SVG;
-      playBtn.setAttribute("aria-label", isPlaying ? (isBuf ? "缓冲中" : "暂停") : "播放");
+      const nextIconKey = isPlaying ? (isBuf ? "buf" : "pause") : "play";
+      if (!playBtn.dataset || playBtn.dataset.rmbIcon !== nextIconKey) {
+        if (playBtn.dataset) playBtn.dataset.rmbIcon = nextIconKey;
+        playBtn.innerHTML = isPlaying ? (isBuf ? RMB_LOAD_SVG : RMB_PAUSE_SVG) : RMB_PLAY_SVG;
+        playBtn.setAttribute("aria-label", isPlaying ? (isBuf ? "缓冲中" : "暂停") : "播放");
+      }
     }
     const wave = document.getElementById("rmb-wave-icon");
     if (wave) wave.classList.toggle("is-playing", isPlaying);
@@ -17737,15 +17821,29 @@ function renderRadioSubnav() {
   }
 }
 
+let lastGpodPillStructSig = "";
 function renderGpodPills() {
   const strip = document.getElementById("gpod-ep-pills");
   if (!strip || !GPOD_LIST.length) return;
-  strip.innerHTML = GPOD_LIST.map((ep, idx) => {
-    const isAct = idx === curGpodIdx;
-    const isH = isGpodHeard(ep.gid);
-    const shortNm = String(ep.point || "").replace(/^[〜～]+/, "").replace(/[（(][^）)]*[）)]/g, "").trim() || ep.point;
-    return `<button type="button" class="chap-link gpod-chip${isAct ? " active" : ""}" onclick="selectGpodEpisode(${idx}, true, false)">${isH ? '<span class="gpod-chip-dot" aria-hidden="true"></span>' : ""}<span>${escapeHtml(shortNm)}</span></button>`;
-  }).join("");
+  const structSig = GPOD_LIST.map(ep => `${ep.gid}:${isGpodHeard(ep.gid) ? 1 : 0}`).join("|");
+  const existingBtns = strip.querySelectorAll ? strip.querySelectorAll(".gpod-chip[data-gidx]") : [];
+  if (structSig === lastGpodPillStructSig && existingBtns && existingBtns.length === GPOD_LIST.length) {
+    existingBtns.forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.gidx) === Number(curGpodIdx));
+    });
+  } else {
+    lastGpodPillStructSig = structSig;
+    const prevScroll = strip.scrollLeft || 0;
+    strip.innerHTML = GPOD_LIST.map((ep, idx) => {
+      const isAct = idx === curGpodIdx;
+      const isH = isGpodHeard(ep.gid);
+      const shortNm = String(ep.point || "").replace(/^[〜～]+/, "").replace(/[（(][^）)]*[）)]/g, "").trim() || ep.point;
+      return `<button type="button" class="chap-link gpod-chip${isAct ? " active" : ""}" data-gidx="${idx}" onclick="selectGpodEpisode(${idx}, true, false)">${isH ? '<span class="gpod-chip-dot" aria-hidden="true"></span>' : ""}<span>${escapeHtml(shortNm)}</span></button>`;
+    }).join("");
+    if (prevScroll > 0) {
+      try { strip.scrollLeft = prevScroll; } catch (e) {}
+    }
+  }
   if (!strip._fadeBound) {
     strip._fadeBound = true;
     strip.addEventListener("scroll", () => updateChapterStripFade(strip), { passive: true });
@@ -18019,6 +18117,8 @@ function switchRadioChannel(ch, opts) {
   if (ch === "sleep" && (typeof SLEEP_LIST === "undefined" || !SLEEP_LIST.length)) return;
   if (ch === "jpdeep" && (typeof JPDEEP_LIST === "undefined" || !JPDEEP_LIST.length)) return;
   const prevCh = radioChannel;
+  const hasExplicitOpts = !!(opts && (opts.id || opts.gid || opts.date || opts.autoPlay));
+  if (prevCh === ch && !radioReviewOpen && !hasExplicitOpts) return;
   const dirCls = (prevCh !== ch)
     ? (RADIO_CH_ORDER.indexOf(ch) > RADIO_CH_ORDER.indexOf(prevCh) ? "radio-stage-slide-r" : "radio-stage-slide-l")
     : "";
@@ -18028,6 +18128,30 @@ function switchRadioChannel(ch, opts) {
     stopRadioReviewAudio();
     const rvStage = document.getElementById("radio-review-stage");
     if (rvStage) rvStage.classList.add("hidden");
+  }
+  // Populate target channel BEFORE unhiding so layout paints complete in 1 frame with 0 CLS
+  if (ch === "jpdeep") {
+    if (opts && typeof opts.id === "string") {
+      const idx = JPDEEP_LIST.findIndex(e => e.id === opts.id);
+      if (idx >= 0) curJpDeepIdx = idx;
+    }
+    if (typeof renderJpDeepStage === "function") renderJpDeepStage();
+  } else if (ch === "gpod") {
+    gpodInlineMode = false;
+    if (opts && typeof opts.gid === "string") {
+      const idx = GPOD_LIST.findIndex(e => e.gid === opts.gid);
+      if (idx >= 0) curGpodIdx = idx;
+    }
+    renderGpodStage();
+  } else if (ch === "sleep") {
+    if (opts && typeof opts.date === "string") {
+      const idx = SLEEP_LIST.findIndex(e => e.date === opts.date);
+      if (idx >= 0) curSleepIdx = idx;
+    }
+    renderSleepStage();
+  } else {
+    ensureRadioReady();
+    syncRadioUI();
   }
   const pStage = document.getElementById("radio-player-stage");
   const jStage = document.getElementById("radio-jpdeep-stage");
@@ -18041,39 +18165,19 @@ function switchRadioChannel(ch, opts) {
   if (gStage) gStage.classList.toggle("hidden", ch !== "gpod");
   if (sStage) sStage.classList.toggle("hidden", ch !== "sleep");
   const activeStage = ch === "daily" ? pStage : (ch === "jpdeep" ? jStage : (ch === "gpod" ? gStage : sStage));
-  if (activeStage && dirCls) activeStage.classList.add(dirCls);
+  if (activeStage && dirCls) {
+    activeStage.classList.add(dirCls);
+    if (typeof setTimeout === "function") {
+      setTimeout(() => { if (activeStage && activeStage.classList) activeStage.classList.remove("radio-stage-slide-r", "radio-stage-slide-l"); }, 180);
+    }
+  }
   renderRadioSubnav();
-  if (ch === "jpdeep") {
-    if (opts && typeof opts.id === "string") {
-      const idx = JPDEEP_LIST.findIndex(e => e.id === opts.id);
-      if (idx >= 0) curJpDeepIdx = idx;
-    }
-    if (typeof renderJpDeepStage === "function") renderJpDeepStage();
-    if (opts && opts.autoPlay && typeof selectJpDeepEpisode === "function") {
-      selectJpDeepEpisode(curJpDeepIdx, true);
-    }
-  } else if (ch === "gpod") {
-    gpodInlineMode = false;
-    if (opts && typeof opts.gid === "string") {
-      const idx = GPOD_LIST.findIndex(e => e.gid === opts.gid);
-      if (idx >= 0) curGpodIdx = idx;
-    }
-    renderGpodStage();
-    if (opts && opts.autoPlay) {
-      selectGpodEpisode(curGpodIdx, true, false);
-    }
-  } else if (ch === "sleep") {
-    if (opts && typeof opts.date === "string") {
-      const idx = SLEEP_LIST.findIndex(e => e.date === opts.date);
-      if (idx >= 0) curSleepIdx = idx;
-    }
-    renderSleepStage();
-    if (opts && opts.autoPlay) {
-      selectSleepEpisode(curSleepIdx, true);
-    }
-  } else {
-    ensureRadioReady();
-    syncRadioUI();
+  if (ch === "jpdeep" && opts && opts.autoPlay && typeof selectJpDeepEpisode === "function") {
+    selectJpDeepEpisode(curJpDeepIdx, true);
+  } else if (ch === "gpod" && opts && opts.autoPlay) {
+    selectGpodEpisode(curGpodIdx, true, false);
+  } else if (ch === "sleep" && opts && opts.autoPlay) {
+    selectSleepEpisode(curSleepIdx, true);
   }
 }
 
@@ -18399,10 +18503,14 @@ function getSleepActStartSec(ep, actNum) {
   return hit ? Math.max(0, Number(hit.start_sec || 0)) : 0;
 }
 
+let lastSleepVeilKey = "";
 function updateSleepLiveVeil(t) {
   const ep = getCurrentSleepEpisode();
   if (!ep) return;
   const { actObj, scene } = findSleepActAndScene(ep, t);
+  const veilKey = `${ep.date}|${actObj ? actObj.act : ""}|${scene ? (scene.start_sec + ":" + (scene.kind || "")) : ""}|${sleepVeilOpen ? 1 : 0}`;
+  if (veilKey === lastSleepVeilKey) return;
+  lastSleepVeilKey = veilKey;
   const actLbl = document.getElementById("sleep-act-lbl");
   if (actLbl && actObj) {
     const numCn = ["", "一", "二", "三", "四"][Number(actObj.act) || 1] || String(actObj.act || "");
@@ -18495,6 +18603,7 @@ function updateSleepMediaSessionPosition() {
 }
 
 function renderSleepStage() {
+  lastSleepVeilKey = "";
   const ep = getCurrentSleepEpisode();
   if (!ep) return;
   const ambCn = SLEEP_AMB_LABELS[ep.ambience] || "柔乐";
@@ -18911,10 +19020,14 @@ function getJpDeepActStartSec(ep, actNum) {
   const hit = tl.find(s => Number(s.act) === Number(actNum));
   return hit ? Math.max(0, Number(hit.start_sec || 0)) : 0;
 }
+let lastJpDeepVeilKey = "";
 function updateJpDeepLiveVeil(t) {
   const ep = getCurrentJpDeepEpisode();
   if (!ep) return;
   const { actObj, turn } = findJpDeepActAndTurn(ep, t);
+  const veilKey = `${ep.id}|${actObj ? actObj.act : ""}|${turn ? turn.start_sec : -1}|${jpdeepVeilOpen ? 1 : 0}`;
+  if (veilKey === lastJpDeepVeilKey) return;
+  lastJpDeepVeilKey = veilKey;
   const actLbl = document.getElementById("jpdeep-act-lbl");
   if (actLbl && actObj) {
     const numCn = ["", "一", "二", "三", "四"][Number(actObj.act) || 1] || String(actObj.act || "");
@@ -18982,6 +19095,7 @@ function syncJpDeepPlayUI(optimisticPlaying) {
   syncRadioMiniBar();
 }
 function renderJpDeepStage() {
+  lastJpDeepVeilKey = "";
   const ep = getCurrentJpDeepEpisode();
   if (!ep) return;
   const mins = Math.max(1, Math.round((ep.duration_sec || 300) / 60));
@@ -21252,9 +21366,17 @@ function setRadioImmersiveChrome(isImmersive) {
     else if (typeof renderRadioSubnav === "function") renderRadioSubnav();
   }
   const gStage = document.getElementById("radio-gpod-stage");
-  if (isImmersive && gStage) gStage.classList.add("hidden");
-  if (isImmersive && typeof gpodPlayer !== "undefined" && gpodPlayer && !gpodPlayer.paused) {
-    try { gpodPlayer.pause(); } catch (e) {}
+  const jStage = document.getElementById("radio-jpdeep-stage");
+  const sStage = document.getElementById("radio-sleep-stage");
+  if (isImmersive) {
+    if (gStage) gStage.classList.add("hidden");
+    if (jStage) jStage.classList.add("hidden");
+    if (sStage) sStage.classList.add("hidden");
+    if (typeof gpodPlayer !== "undefined" && gpodPlayer && !gpodPlayer.paused) {
+      try { gpodPlayer.pause(); } catch (e) {}
+    }
+    if (typeof pauseJpDeepSilently === "function") pauseJpDeepSilently();
+    if (typeof pauseSleepSilently === "function") pauseSleepSilently();
   }
 }
 
@@ -21709,19 +21831,28 @@ function closeRadioReview() {
   radioReviewOpen = false;
   rvPendingLeft = false;
   const pStage = document.getElementById("radio-player-stage");
+  const jStage = document.getElementById("radio-jpdeep-stage");
   const gStage = document.getElementById("radio-gpod-stage");
   const sStage = document.getElementById("radio-sleep-stage");
   const rStage = document.getElementById("radio-review-stage");
   if (rStage) rStage.classList.add("hidden");
-  if (radioChannel === "sleep" && sStage && typeof SLEEP_LIST !== "undefined" && SLEEP_LIST.length) {
+  if (radioChannel === "jpdeep" && jStage && typeof JPDEEP_LIST !== "undefined" && JPDEEP_LIST.length) {
     if (pStage) pStage.classList.add("hidden");
+    if (gStage) gStage.classList.add("hidden");
+    if (sStage) sStage.classList.add("hidden");
+    jStage.classList.remove("hidden");
+  } else if (radioChannel === "sleep" && sStage && typeof SLEEP_LIST !== "undefined" && SLEEP_LIST.length) {
+    if (pStage) pStage.classList.add("hidden");
+    if (jStage) jStage.classList.add("hidden");
     if (gStage) gStage.classList.add("hidden");
     sStage.classList.remove("hidden");
   } else if (radioChannel === "gpod" && gStage && GPOD_LIST.length) {
     if (pStage) pStage.classList.add("hidden");
+    if (jStage) jStage.classList.add("hidden");
     if (sStage) sStage.classList.add("hidden");
     gStage.classList.remove("hidden");
   } else if (pStage) {
+    if (jStage) jStage.classList.add("hidden");
     if (gStage) gStage.classList.add("hidden");
     if (sStage) sStage.classList.add("hidden");
     pStage.classList.remove("hidden");
@@ -23134,6 +23265,8 @@ function getTutorRenderSig() {
   ].join("\x1f");
 }
 
+let prevEnsoRingSigs = ["", "", "", ""];
+let isSwitchingMainTab = false;
 function renderGreenBoard() {
   const m = computeDaily120Metrics();
   const bm = (window.ZB && typeof window.ZB.getSummary === "function")
@@ -23162,10 +23295,32 @@ function renderGreenBoard() {
         { ratio: m.ritual3Ratio, done: m.ritual3Done, label: r3Label },
         { ratio: bm.ratio, done: bm.done, label: bm.label }
       ];
-      trioEl.innerHTML = rings.map((r, idx) => {
-        const newlyDone = r.done && prevEnsoDoneKey && prevEnsoDoneKey[idx] === "0";
-        return `<button class="enso-btn${r.done ? " done" : ""}${newlyDone ? " is-done" : ""}" id="enso-${idx + 1}" onclick="onEnsoTap(${idx}, event)" aria-label="${escapeHtml(r.label)}" title="${escapeHtml(r.label)}">${renderEnsoRingSVG(idx, r.ratio, r.done)}</button>`;
-      }).join("");
+      const existingBtns = trioEl.querySelectorAll ? trioEl.querySelectorAll(".enso-btn") : [];
+      if (existingBtns && existingBtns.length === 4) {
+        rings.forEach((r, idx) => {
+          const pct = Math.round(r.ratio * 100);
+          const rSig = `${r.done ? 1 : 0}|${pct}|${r.label}`;
+          if (rSig === prevEnsoRingSigs[idx]) return;
+          const prevSvgSig = (prevEnsoRingSigs[idx] || "").split("|").slice(0, 2).join("|");
+          const nextSvgSig = `${r.done ? 1 : 0}|${pct}`;
+          prevEnsoRingSigs[idx] = rSig;
+          const btn = existingBtns[idx];
+          const newlyDone = r.done && prevEnsoDoneKey && prevEnsoDoneKey[idx] === "0";
+          btn.classList.toggle("done", !!r.done);
+          btn.classList.toggle("is-done", !!newlyDone);
+          btn.setAttribute("aria-label", r.label);
+          btn.setAttribute("title", r.label);
+          if (nextSvgSig !== prevSvgSig) {
+            btn.innerHTML = renderEnsoRingSVG(idx, r.ratio, r.done);
+          }
+        });
+      } else {
+        trioEl.innerHTML = rings.map((r, idx) => {
+          prevEnsoRingSigs[idx] = `${r.done ? 1 : 0}|${Math.round(r.ratio * 100)}|${r.label}`;
+          const newlyDone = r.done && prevEnsoDoneKey && prevEnsoDoneKey[idx] === "0";
+          return `<button class="enso-btn${r.done ? " done" : ""}${newlyDone ? " is-done" : ""}" id="enso-${idx + 1}" onclick="onEnsoTap(${idx}, event)" aria-label="${escapeHtml(r.label)}" title="${escapeHtml(r.label)}">${renderEnsoRingSVG(idx, r.ratio, r.done)}</button>`;
+        }).join("");
+      }
       prevEnsoDoneKey = doneKey;
     }
   }
@@ -23222,7 +23377,11 @@ function renderTutor() {
   renderGreenBoard();
   clearActiveWordToken();
   const box = document.getElementById("voice-card");
-  lastTutorRenderSig = getTutorRenderSig();
+  const prevSig = lastTutorRenderSig;
+  const hadContent = !!(box && box.innerHTML);
+  const nextSig = getTutorRenderSig();
+  lastTutorRenderSig = nextSig;
+  const shouldPulseEnter = hadContent && prevSig !== nextSig && !isSwitchingMainTab;
   if (typeof quizVoiceMode !== "undefined" && quizVoiceMode && typeof renderQuizVoiceStage === "function") {
     box.className = "stage-wrap stage-quiz";
     box.style.transform = "";
@@ -23233,9 +23392,12 @@ function renderTutor() {
   const effStage = (viewStage === "done" || !curPointId)
     ? "done"
     : ((viewStage === "quiz" && activeQuizObj) ? "quiz" : viewStage);
-  box.className = "stage-wrap stage-" + effStage;
+  box.className = "stage-wrap stage-" + effStage + (shouldPulseEnter ? " stage-enter" : "");
   box.style.transform = "";
   box.style.opacity = "";
+  if (shouldPulseEnter && typeof setTimeout === "function") {
+    setTimeout(() => { if (box && box.classList) box.classList.remove("stage-enter"); }, 170);
+  }
 
   if (viewStage === "done" || !curPointId) {
     const m = computeDaily120Metrics();
@@ -24632,7 +24794,7 @@ function positionMainThumbBar(immediate) {
 window.addEventListener("resize", () => { THUMB_BAR_CACHE = null; positionMainThumbBar(true); });
 
 function switchMode(m, autoPlayRadio) {
-  if (m === activeMode && m === lastThumbPointerMode && (performance.now() - lastThumbPointerSwitchAt) < 420) {
+  if (m === activeMode && m === lastThumbPointerMode && (performance.now() - lastThumbPointerSwitchAt) < 900) {
     return;
   }
   const _zt = document.getElementById("zb-toast");
@@ -24641,6 +24803,32 @@ function switchMode(m, autoPlayRadio) {
     closeRadioReview();
     return;
   }
+  const panelMap = {
+    tutor: document.getElementById("tutor-view"),
+    radio: document.getElementById("radio-view"),
+    vocab: document.getElementById("vocab-view"),
+    body: document.getElementById("body-view"),
+    dash: document.getElementById("dash-view"),
+    mock: document.getElementById("mock-view")
+  };
+  const targetPanel = panelMap[m];
+  if (m === activeMode && targetPanel && !targetPanel.classList.contains("hidden")) {
+    if (m === "tutor") {
+      const vcBox0 = document.getElementById("voice-card");
+      if (vcBox0 && vcBox0.innerHTML && lastTutorRenderSig === getTutorRenderSig()) {
+        syncAudioButtons();
+        return;
+      }
+      renderTutor();
+      return;
+    }
+    if (m === "dash") { renderDashboard(); return; }
+    if (m === "vocab") { enterVocabMode(); return; }
+    if (m === "body") { if (window.ZB && typeof window.ZB.onEnter === "function") window.ZB.onEnter(); return; }
+    if (m === "mock") { if (typeof renderMockStage === "function") renderMockStage(); return; }
+    return;
+  }
+
   const prevMode = activeMode;
   const prevIdx = MODE_ORDER.indexOf(prevMode);
   const nextIdx = MODE_ORDER.indexOf(m);
@@ -24686,73 +24874,91 @@ function switchMode(m, autoPlayRadio) {
     if (b) b.classList.toggle("active", m === k);
   });
 
-  const panelMap = {
-    tutor: document.getElementById("tutor-view"),
-    radio: document.getElementById("radio-view"),
-    vocab: document.getElementById("vocab-view"),
-    body: document.getElementById("body-view"),
-    dash: document.getElementById("dash-view"),
-    mock: document.getElementById("mock-view")
-  };
-  Object.keys(panelMap).forEach(k => {
-    const el = panelMap[k];
-    if (!el) return;
-    el.classList.remove("nav-from-right", "nav-from-left");
-    const hide = m !== k;
-    el.classList.toggle("hidden", hide);
-    if (!hide && dirCls) el.classList.add(dirCls);
-  });
-  const gb = document.getElementById("green-board");
-  if (gb) gb.classList.remove("hidden");
-  positionMainThumbBar(false);
-
-  renderGreenBoard();
-
-  if (m === "radio") {
-    ensureRadioReady();
-    updateRadioReviewEntryBadge();
-    renderRadioSubnav();
-    const pStage = document.getElementById("radio-player-stage");
-    const gStage = document.getElementById("radio-gpod-stage");
-    const sStage = document.getElementById("radio-sleep-stage");
-    if (radioChannel === "sleep" && typeof SLEEP_LIST !== "undefined" && SLEEP_LIST.length && !radioReviewOpen) {
-      if (pStage) pStage.classList.add("hidden");
-      if (gStage) gStage.classList.add("hidden");
-      if (sStage) sStage.classList.remove("hidden");
-      renderSleepStage();
-    } else if (radioChannel === "gpod" && GPOD_LIST.length && !radioReviewOpen) {
-      if (pStage) pStage.classList.add("hidden");
-      if (gStage) gStage.classList.remove("hidden");
-      if (sStage) sStage.classList.add("hidden");
-      renderGpodStage();
-    } else {
-      if (!radioReviewOpen) {
-        if (pStage) pStage.classList.remove("hidden");
+  isSwitchingMainTab = true;
+  try {
+    // Prepare target radio/tutor/vocab/dash DOM BEFORE unhiding panel to prevent multi-frame layout jumps & stacked stages
+    if (m === "radio") {
+      ensureRadioReady();
+      updateRadioReviewEntryBadge();
+      renderRadioSubnav();
+      const pStage = document.getElementById("radio-player-stage");
+      const jStage = document.getElementById("radio-jpdeep-stage");
+      const gStage = document.getElementById("radio-gpod-stage");
+      const sStage = document.getElementById("radio-sleep-stage");
+      [pStage, jStage, gStage, sStage].forEach(el => {
+        if (el) el.classList.remove("radio-stage-slide-r", "radio-stage-slide-l");
+      });
+      if (radioChannel === "jpdeep" && typeof JPDEEP_LIST !== "undefined" && JPDEEP_LIST.length && !radioReviewOpen) {
+        if (typeof renderJpDeepStage === "function") renderJpDeepStage();
+        if (pStage) pStage.classList.add("hidden");
+        if (jStage) jStage.classList.remove("hidden");
         if (gStage) gStage.classList.add("hidden");
         if (sStage) sStage.classList.add("hidden");
-      }
-      const sleepBusy = typeof sleepPlayer !== "undefined" && !sleepPlayer.paused;
-      if (!radioReviewOpen && autoPlayRadio && radioPlayer.paused && (!gpodPlayer || gpodPlayer.paused) && !sleepBusy) {
-        toggleRadioPlay(true);
+      } else if (radioChannel === "sleep" && typeof SLEEP_LIST !== "undefined" && SLEEP_LIST.length && !radioReviewOpen) {
+        renderSleepStage();
+        if (pStage) pStage.classList.add("hidden");
+        if (jStage) jStage.classList.add("hidden");
+        if (gStage) gStage.classList.add("hidden");
+        if (sStage) sStage.classList.remove("hidden");
+      } else if (radioChannel === "gpod" && GPOD_LIST.length && !radioReviewOpen) {
+        renderGpodStage();
+        if (pStage) pStage.classList.add("hidden");
+        if (jStage) jStage.classList.add("hidden");
+        if (gStage) gStage.classList.remove("hidden");
+        if (sStage) sStage.classList.add("hidden");
       } else {
-        syncRadioUI();
+        if (!radioReviewOpen) {
+          if (pStage) pStage.classList.remove("hidden");
+          if (jStage) jStage.classList.add("hidden");
+          if (gStage) gStage.classList.add("hidden");
+          if (sStage) sStage.classList.add("hidden");
+        }
+        const sleepBusy = typeof sleepPlayer !== "undefined" && !sleepPlayer.paused;
+        const jpdeepBusy = typeof jpdeepPlayer !== "undefined" && !jpdeepPlayer.paused;
+        if (!radioReviewOpen && autoPlayRadio && radioPlayer.paused && (!gpodPlayer || gpodPlayer.paused) && !sleepBusy && !jpdeepBusy) {
+          toggleRadioPlay(true);
+        } else {
+          syncRadioUI();
+        }
+      }
+    } else if (m === "vocab") {
+      enterVocabMode();
+    } else if (m === "dash") {
+      renderDashboard();
+    } else if (m === "mock") {
+      if (typeof renderMockStage === "function") renderMockStage();
+    } else if (m === "tutor") {
+      const vcBox = document.getElementById("voice-card");
+      if (vcBox && vcBox.innerHTML && lastTutorRenderSig === getTutorRenderSig()) {
+        syncAudioButtons();
+      } else {
+        renderTutor();
       }
     }
-  } else if (m === "vocab") {
-    enterVocabMode();
-  } else if (m === "body") {
-    if (window.ZB && typeof window.ZB.onEnter === "function") window.ZB.onEnter();
-  } else if (m === "dash") {
-    renderDashboard();
-  } else if (m === "mock") {
-    if (typeof renderMockStage === "function") renderMockStage();
-  } else {
-    const vcBox = document.getElementById("voice-card");
-    if (vcBox && vcBox.innerHTML && lastTutorRenderSig === getTutorRenderSig()) {
-      syncAudioButtons();
-    } else {
-      renderTutor();
+
+    Object.keys(panelMap).forEach(k => {
+      const el = panelMap[k];
+      if (!el) return;
+      el.classList.remove("nav-from-right", "nav-from-left");
+      const hide = m !== k;
+      el.classList.toggle("hidden", hide);
+      if (!hide && dirCls) {
+        el.classList.add(dirCls);
+        if (typeof setTimeout === "function") {
+          setTimeout(() => { if (el && el.classList) el.classList.remove("nav-from-right", "nav-from-left"); }, 180);
+        }
+      }
+    });
+    const gb = document.getElementById("green-board");
+    if (gb) gb.classList.remove("hidden");
+    positionMainThumbBar(false);
+    renderGreenBoard();
+
+    if (m === "body") {
+      if (window.ZB && typeof window.ZB.onEnter === "function") window.ZB.onEnter();
     }
+  } finally {
+    isSwitchingMainTab = false;
   }
   syncRadioMiniBar();
 }
@@ -25470,6 +25676,7 @@ function openGrammarAuditFromAnywhere() {
 }
 
 let lastVocabRenderedSig = "";
+let lastVcCardWord = "";
 function getVocabRenderSig(sess) {
   const top = (sess && Array.isArray(sess.queue) && sess.queue.length) ? sess.queue[0] : "";
   return `${vocabSubMode}|${vcPracticeMode}|${top}|${sess ? sess.cleared : 0}|${sess ? sess.total : 0}|${vcRevealed ? 1 : 0}`;
@@ -26240,6 +26447,8 @@ function renderVocabStage() {
         <span class="vc-ear-hint">先听音辨词 · 轻点卡片掀字</span>
       </div>`
     : "";
+  const animateNewCard = !isSwitchingMainTab && (typeof lastVcCardWord !== "undefined" && lastVcCardWord && lastVcCardWord !== word);
+  lastVcCardWord = word;
   box.innerHTML = `
     <div class="meta-bar">
       <span class="overline${isRequeued ? " warm" : ""}">${escapeHtml(leftLabel)}${isLeechWord ? `<span class="vc-leech-cue"><span class="vc-leech-dot"></span>换角度记</span>` : ""}</span>
@@ -26249,15 +26458,17 @@ function renderVocabStage() {
     </div>
 
     <div class="vc-deck-area">
-      <div class="vc-card" id="vc-card">
+      <div class="vc-card${animateNewCard ? " vc-card-enter" : ""}" id="vc-card">
         <div class="vc-stamp right" id="vc-st-right">${rightStampTxt}</div>
         <div class="vc-stamp left" id="vc-st-left">${leftStampTxt}</div>
         <div class="vc-stamp up" id="vc-st-up">太熟封存</div>
 
         <div class="vc-cue${vcRevealed && !vcPendingLeft ? " quiet-hide" : ""}" id="vc-cue-line">${initCue}</div>
-        ${earOrbHTML}
-        ${kanaRecall ? `<div class="vc-kana-front${vcRevealed ? " revealed" : ""}" id="vc-kana-front">${escapeHtml(kanaFrontTxt)}</div>` : ""}
-        <div class="vc-chunk${chunkLenCls}${(earFirst || kanaRecall) && !vcRevealed ? " ear-veil" : ""} vc-tap-zone${vcRevealed ? " vc-live" : ""}"${earFirst && !vcRevealed ? ' style="display:none"' : ""} lang="ja" id="vc-chunk-box" data-vc-zone="phrase">${renderChunkHighlightHTML(card.chunk_ja, card.target)}</div>
+        <div class="vc-focal-slot">
+          ${earOrbHTML}
+          ${kanaRecall ? `<div class="vc-kana-front${vcRevealed ? " revealed" : ""}" id="vc-kana-front">${escapeHtml(kanaFrontTxt)}</div>` : ""}
+          <div class="vc-chunk${chunkLenCls}${(earFirst || kanaRecall) && !vcRevealed ? " ear-veil" : ""} vc-tap-zone${vcRevealed ? " vc-live" : ""}"${earFirst && !vcRevealed ? ' style="display:none"' : ""} lang="ja" id="vc-chunk-box" data-vc-zone="phrase">${renderChunkHighlightHTML(card.chunk_ja, card.target)}</div>
+        </div>
 
         <div class="vc-reveal${vcRevealed ? " shown" : ""}" id="vc-reveal-box">
           ${kanaHtml ? `<div class="vc-kana vc-tap-zone vc-live" id="vc-kana-box" data-vc-zone="word">${kanaHtml}</div>` : ""}
@@ -32461,6 +32672,9 @@ function openDashToolsSheet() {
 }
 
 let lastDashRenderSig = "";
+let lastDashVistaSig = "";
+let lastDashSummarySig = "";
+let lastDashTierSig = "";
 function renderDashboard(forceRefresh) {
   if (masteryDirty) applyMasteryOverrides();
   const qVal = (document.getElementById("pt-search") && document.getElementById("pt-search").value) || "";
@@ -32506,158 +32720,179 @@ function renderDashboard(forceRefresh) {
     const isN2 = DATA.phase === "n2_climb" || isN1;
     const isExamDay = DATA.phase === "exam_day" || dLeft === 0;
     const drHealthCrit = DATA.daily_research && String(DATA.daily_research.health_verdict || "GREEN") !== "GREEN";
-    const wipStr = totalWip2 > 0 ? ` · 临门 ${totalWip2}` : "";
-    const examLead = isExamDay
-      ? "<b>今日开考</b> · 轻装上阵 ›"
-      : (isN1
-        ? `每日研判${wipStr} ›`
-        : (isN2
-          ? `每日研判${wipStr} ›`
-          : `每日研判${wipStr} ›`));
     const hasPendingTool = (ga && ga.remaining > 0) || ((isN2) && !getLocalN3RealScore());
     const n2DayNum = Math.max(1, Number(DATA.n2_day || 1));
-    const totalJourneyDays = isN2 ? Math.max(210, n2DayNum + dLeft - 1) : Math.max(30, dLeft + 15);
-    const journeyPct = isExamDay ? 98 : Math.max(4, Math.min(96, Math.round(((totalJourneyDays - dLeft) / Math.max(1, totalJourneyDays)) * 100)));
-    const rakkanGlyph = isN1 ? "一" : (isN2 ? "二" : "三");
-    const vistaEyebrow = isExamDay
-      ? "轻装上阵 · 静候佳音"
-      : (isN1 ? "JLPT N1 · 远山长途" : (isN2 ? `JLPT N2 · 第 ${n2DayNum} 天` : "JLPT N3 · 考前静修"));
-    const vistaHero = isExamDay
-      ? `<span class="hasui-vista-num">今日开考</span>`
-      : `<span class="hasui-vista-num">${dLeft}</span><span class="hasui-vista-unit">天抵达考场</span>`;
-    const vistaSub = `已稳固 ${totalDoneAll} / ${totalAllItems}${totalWip2 > 0 ? ` · 临门 ${totalWip2}` : ""}`;
-    const examFootLbl = isN1 ? "12月考" : (isN2 ? "7月考" : "考日");
-    const vistaSvg = `
-      <svg class="hasui-vista-svg" viewBox="0 0 400 132" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="hvSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="var(--vista-sky-top)"/>
-            <stop offset="56%" stop-color="var(--vista-sky-mid)"/>
-            <stop offset="100%" stop-color="var(--vista-sky-bot)"/>
-          </linearGradient>
-          <radialGradient id="hvMoonHalo" cx="80%" cy="28%" r="32%">
-            <stop offset="0%" stop-color="var(--vista-moon)" stop-opacity="0.34"/>
-            <stop offset="52%" stop-color="var(--vista-moon)" stop-opacity="0.10"/>
-            <stop offset="100%" stop-color="var(--vista-moon)" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="hvLantern" cx="84%" cy="94%" r="36%">
-            <stop offset="0%" stop-color="var(--ochre)" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="var(--ochre)" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="hvWater" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="var(--vista-water)" stop-opacity="0.94"/>
-            <stop offset="100%" stop-color="var(--vista-water-deep)" stop-opacity="0.96"/>
-          </linearGradient>
-        </defs>
-        <rect width="400" height="132" fill="url(#hvSky)"/>
-        <rect width="400" height="132" fill="url(#hvMoonHalo)"/>
-        <rect width="400" height="132" fill="url(#hvLantern)"/>
-        <!-- Distant Snow Peak (考期远山 · 右聚左留白余白构图) -->
-        <path d="M210 95 C244 76 274 58 310 50 C338 45 368 52 400 66 L400 96 L210 96 Z" fill="var(--vista-mt-far)" fill-opacity="0.70"/>
-        <path d="M266 61 C286 54 300 51 310 50 C326 48 344 50 358 54" fill="none" stroke="var(--vista-snow-rim)" stroke-width="1.3" stroke-linecap="round"/>
-        <!-- Mid Prussian Ridge (中景墨山 · 避让左侧留白文字区) -->
-        <path d="M0 95 L155 95 C205 93 248 82 296 75 C338 70 370 76 400 84 L400 96 L0 96 Z" fill="var(--vista-mt-mid)" fill-opacity="0.72"/>
-        <!-- Calm Right Pine Headland Silhouette (远岸低岬) -->
-        <path d="M316 96 C346 88 372 86 400 84 L400 96 Z" fill="var(--vista-mt-near)" fill-opacity="0.82"/>
-        <!-- Still Lake Surface & Baren-Rubbed Water Ripples -->
-        <rect x="0" y="94" width="400" height="38" fill="url(#hvWater)"/>
-        <line x1="258" y1="104" x2="348" y2="104" stroke="var(--vista-moon)" stroke-opacity="0.26" stroke-width="0.9" stroke-linecap="round"/>
-        <line x1="280" y1="112" x2="338" y2="112" stroke="var(--vista-moon)" stroke-opacity="0.18" stroke-width="0.8" stroke-linecap="round"/>
-        <line x1="42" y1="117" x2="122" y2="117" stroke="var(--vista-moon)" stroke-opacity="0.14" stroke-width="0.8" stroke-linecap="round"/>
-      </svg>
-      <svg style="position:absolute;right:52px;top:9px;width:54px;height:54px;pointer-events:none;z-index:1;" viewBox="0 0 54 54" aria-hidden="true">
-        <circle cx="27" cy="27" r="24" fill="none" stroke="var(--vista-moon)" stroke-opacity="0.14" stroke-width="0.85"/>
-        <circle cx="27" cy="27" r="15.5" fill="none" stroke="var(--vista-moon)" stroke-opacity="0.25" stroke-width="0.9"/>
-        <circle cx="27" cy="27" r="8.2" fill="var(--vista-moon)" fill-opacity="0.94"/>
-      </svg>`;
-    roiEl.innerHTML = `
-      <div class="dash-zen-head">
-        <button type="button" class="dash-zen-focus" id="dash-research-btn" onclick="openDailyResearchSheet()" aria-label="打开每日学习研判">
-          <span class="dash-tool-dot${drHealthCrit ? " crit" : ""}" aria-hidden="true"></span>
-          <span class="dz-txt">${examLead}</span>
-        </button>
-        <button type="button" class="dash-tool-trigger" id="dash-tools-btn" onclick="openDashToolsSheet()" aria-label="打开专项练习">
-          ${hasPendingTool ? '<span class="dash-tool-dot warn" aria-hidden="true"></span>' : ''}
-          <span>专项练习</span>
-          <svg class="dash-tool-chev" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.4L6 7.9L9.5 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <button type="button" class="hasui-dash-vista" id="dash-hasui-vista" onclick="openDailyResearchSheet()" aria-label="查看学习研判与行程全景">
-        <div class="hasui-vista-frame">
-          ${vistaSvg}
-          <div class="hasui-vista-overlay">
-            <div class="hasui-vista-top">
+    const vistaSig = `${DATA.plan_date}|${dLeft}|${n2DayNum}|${totalDoneAll}|${totalAllItems}|${totalWip2}|${drHealthCrit ? 1 : 0}|${hasPendingTool ? 1 : 0}`;
+    if (forceRefresh || !roiEl.innerHTML || vistaSig !== lastDashVistaSig) {
+      lastDashVistaSig = vistaSig;
+      const wipStr = totalWip2 > 0 ? ` · 临门 ${totalWip2}` : "";
+      const examLead = isExamDay
+        ? "<b>今日开考</b> · 轻装上阵 ›"
+        : `每日研判${wipStr} ›`;
+      const totalJourneyDays = isN2 ? Math.max(210, n2DayNum + dLeft - 1) : Math.max(30, dLeft + 15);
+      const journeyPct = isExamDay ? 98 : Math.max(4, Math.min(96, Math.round(((totalJourneyDays - dLeft) / Math.max(1, totalJourneyDays)) * 100)));
+      const rakkanGlyph = isN1 ? "一" : (isN2 ? "二" : "三");
+      const vistaEyebrow = isExamDay
+        ? "轻装上阵 · 静候佳音"
+        : (isN1 ? "JLPT N1 · 远山长途" : (isN2 ? `JLPT N2 · 第 ${n2DayNum} 天` : "JLPT N3 · 考前静修"));
+      const vistaHero = isExamDay
+        ? `<span class="hasui-vista-num">今日开考</span>`
+        : `<span class="hasui-vista-num">${dLeft}</span><span class="hasui-vista-unit">天抵达考场</span>`;
+      const vistaSub = `已稳固 ${totalDoneAll} / ${totalAllItems}${totalWip2 > 0 ? ` · 临门 ${totalWip2}` : ""}`;
+      const examFootLbl = isN1 ? "12月考" : (isN2 ? "7月考" : "考日");
+      const vistaSvg = `
+        <svg class="hasui-vista-svg" viewBox="0 0 400 132" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="hvSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--vista-sky-top)"/>
+              <stop offset="56%" stop-color="var(--vista-sky-mid)"/>
+              <stop offset="100%" stop-color="var(--vista-sky-bot)"/>
+            </linearGradient>
+            <radialGradient id="hvMoonHalo" cx="80%" cy="28%" r="32%">
+              <stop offset="0%" stop-color="var(--vista-moon)" stop-opacity="0.34"/>
+              <stop offset="52%" stop-color="var(--vista-moon)" stop-opacity="0.10"/>
+              <stop offset="100%" stop-color="var(--vista-moon)" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="hvLantern" cx="84%" cy="94%" r="36%">
+              <stop offset="0%" stop-color="var(--ochre)" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="var(--ochre)" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hvWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--vista-water)" stop-opacity="0.94"/>
+              <stop offset="100%" stop-color="var(--vista-water-deep)" stop-opacity="0.96"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="132" fill="url(#hvSky)"/>
+          <rect width="400" height="132" fill="url(#hvMoonHalo)"/>
+          <rect width="400" height="132" fill="url(#hvLantern)"/>
+          <!-- Distant Snow Peak (考期远山 · 右聚左留白余白构图) -->
+          <path d="M210 95 C244 76 274 58 310 50 C338 45 368 52 400 66 L400 96 L210 96 Z" fill="var(--vista-mt-far)" fill-opacity="0.70"/>
+          <path d="M266 61 C286 54 300 51 310 50 C326 48 344 50 358 54" fill="none" stroke="var(--vista-snow-rim)" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- Mid Prussian Ridge (中景墨山 · 避让左侧留白文字区) -->
+          <path d="M0 95 L155 95 C205 93 248 82 296 75 C338 70 370 76 400 84 L400 96 L0 96 Z" fill="var(--vista-mt-mid)" fill-opacity="0.72"/>
+          <!-- Calm Right Pine Headland Silhouette (远岸低岬) -->
+          <path d="M316 96 C346 88 372 86 400 84 L400 96 Z" fill="var(--vista-mt-near)" fill-opacity="0.82"/>
+          <!-- Still Lake Surface & Baren-Rubbed Water Ripples -->
+          <rect x="0" y="94" width="400" height="38" fill="url(#hvWater)"/>
+          <line x1="258" y1="104" x2="348" y2="104" stroke="var(--vista-moon)" stroke-opacity="0.26" stroke-width="0.9" stroke-linecap="round"/>
+          <line x1="280" y1="112" x2="338" y2="112" stroke="var(--vista-moon)" stroke-opacity="0.18" stroke-width="0.8" stroke-linecap="round"/>
+          <line x1="42" y1="117" x2="122" y2="117" stroke="var(--vista-moon)" stroke-opacity="0.14" stroke-width="0.8" stroke-linecap="round"/>
+        </svg>
+        <svg style="position:absolute;right:52px;top:9px;width:54px;height:54px;pointer-events:none;z-index:1;" viewBox="0 0 54 54" aria-hidden="true">
+          <circle cx="27" cy="27" r="24" fill="none" stroke="var(--vista-moon)" stroke-opacity="0.14" stroke-width="0.85"/>
+          <circle cx="27" cy="27" r="15.5" fill="none" stroke="var(--vista-moon)" stroke-opacity="0.25" stroke-width="0.9"/>
+          <circle cx="27" cy="27" r="8.2" fill="var(--vista-moon)" fill-opacity="0.94"/>
+        </svg>`;
+      roiEl.innerHTML = `
+        <div class="dash-zen-head">
+          <button type="button" class="dash-zen-focus" id="dash-research-btn" onclick="openDailyResearchSheet()" aria-label="打开每日学习研判">
+            <span class="dash-tool-dot${drHealthCrit ? " crit" : ""}" aria-hidden="true"></span>
+            <span class="dz-txt">${examLead}</span>
+          </button>
+          <button type="button" class="dash-tool-trigger" id="dash-tools-btn" onclick="openDashToolsSheet()" aria-label="打开专项练习">
+            ${hasPendingTool ? '<span class="dash-tool-dot warn" aria-hidden="true"></span>' : ''}
+            <span>专项练习</span>
+            <svg class="dash-tool-chev" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.4L6 7.9L9.5 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <button type="button" class="hasui-dash-vista" id="dash-hasui-vista" onclick="openDailyResearchSheet()" aria-label="查看学习研判与行程全景">
+          <div class="hasui-vista-frame">
+            ${vistaSvg}
+            <div class="hasui-vista-overlay">
+              <div class="hasui-vista-top">
+                <div>
+                  <div class="hasui-vista-eyebrow">${vistaEyebrow}</div>
+                  <div class="hasui-vista-hero">${vistaHero}</div>
+                  <div class="hasui-vista-sub">${vistaSub}</div>
+                </div>
+                <span class="hasui-rakkan sm" aria-hidden="true">${rakkanGlyph}</span>
+              </div>
               <div>
-                <div class="hasui-vista-eyebrow">${vistaEyebrow}</div>
-                <div class="hasui-vista-hero">${vistaHero}</div>
-                <div class="hasui-vista-sub">${vistaSub}</div>
-              </div>
-              <span class="hasui-rakkan sm" aria-hidden="true">${rakkanGlyph}</span>
-            </div>
-            <div>
-              <div style="position:relative;height:10px;margin-bottom:3px;">
-                <div style="position:absolute;left:0;right:0;top:4px;height:1.5px;background:var(--vista-track);border-radius:1px;"></div>
-                <div style="position:absolute;left:0;width:${journeyPct}%;top:4px;height:1.5px;background:var(--moss);border-radius:1px;"></div>
-                <div style="position:absolute;left:${journeyPct}%;top:1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ochre);box-shadow:0 0 8px var(--ochre),0 6px 8px var(--ochre);"></div>
-              </div>
-              <div class="hasui-vista-foot">
-                <span>起程</span>
-                <span>${examFootLbl}</span>
+                <div style="position:relative;height:10px;margin-bottom:3px;">
+                  <div style="position:absolute;left:0;right:0;top:4px;height:1.5px;background:var(--vista-track);border-radius:1px;"></div>
+                  <div style="position:absolute;left:0;width:${journeyPct}%;top:4px;height:1.5px;background:var(--moss);border-radius:1px;"></div>
+                  <div style="position:absolute;left:${journeyPct}%;top:1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ochre);box-shadow:0 0 8px var(--ochre),0 6px 8px var(--ochre);"></div>
+                </div>
+                <div class="hasui-vista-foot">
+                  <span>起程</span>
+                  <span>${examFootLbl}</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </button>`;
+        </button>`;
+    }
   }
 
   // Keep auxiliary containers cleanly empty on the main ledger surface (all tucked into 专项练习 bottom sheet!)
   const mockEntryEl = document.getElementById("dash-mock-entry");
-  if (mockEntryEl) mockEntryEl.innerHTML = "";
+  if (mockEntryEl && mockEntryEl.innerHTML) mockEntryEl.innerHTML = "";
   const entryEl = document.getElementById("night-flash-entry");
-  if (entryEl) entryEl.innerHTML = "";
+  if (entryEl && entryEl.innerHTML) entryEl.innerHTML = "";
 
-  const RING_C = 116.24; // 2 * Math.PI * 18.5
-  document.getElementById("dash-summary").innerHTML = pillarMeta.map(({ k, m, c }) => {
-    const tot = Math.max(1, c.total);
-    const lenDone = (c.done / tot) * RING_C;
-    const lenWip = (c.wip / tot) * RING_C;
-    const lenTodo = (c.todo / tot) * RING_C;
-    const offWip = -lenDone;
-    const offTodo = -(lenDone + lenWip);
-    const pctDone = Math.round((c.done / tot) * 100);
-    const shortLbl = DASH_SHORT_LABELS[k] || m.label;
-    const ringSvg = `
-      <svg class="pillar-enso" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--track)" stroke-width="3.2" stroke-opacity="0.75"/>
-        ${lenTodo > 0.4 ? `<circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--bengara)" stroke-width="3.2" stroke-dasharray="${lenTodo.toFixed(2)} ${RING_C}" stroke-dashoffset="${offTodo.toFixed(2)}" transform="rotate(-90 24 24)" stroke-opacity="0.88"/>` : ""}
-        ${lenWip > 0.4 ? `<circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--ochre)" stroke-width="3.2" stroke-dasharray="${lenWip.toFixed(2)} ${RING_C}" stroke-dashoffset="${offWip.toFixed(2)}" transform="rotate(-90 24 24)" stroke-opacity="0.9"/>` : ""}
-        ${lenDone > 0.4 ? `<circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--moss)" stroke-width="3.4" stroke-dasharray="${lenDone.toFixed(2)} ${RING_C}" stroke-dashoffset="0" transform="rotate(-90 24 24)"/>` : ""}
-      </svg>`;
-    return `
-      <div class="pillar-row ${dashMod === k ? 'active' : ''}" onclick="selectDashMod('${k}')">
-        <div class="pillar-enso-wrap">
-          ${ringSvg}
-          <span class="pillar-enso-val">${pctDone}%</span>
+  const summaryCountsSig = pillarMeta.map(({ k, c }) => `${k}:${c.todo}/${c.wip}/${c.done}/${c.total}`).join("|");
+  const existingPillars = (sumEl && sumEl.querySelectorAll) ? sumEl.querySelectorAll(".pillar-row[data-mod]") : [];
+  if (!forceRefresh && summaryCountsSig === lastDashSummarySig && existingPillars && existingPillars.length === pillarMeta.length) {
+    existingPillars.forEach(row => {
+      row.classList.toggle("active", row.dataset.mod === dashMod);
+    });
+  } else if (sumEl) {
+    lastDashSummarySig = summaryCountsSig;
+    const RING_C = 116.24; // 2 * Math.PI * 18.5
+    sumEl.innerHTML = pillarMeta.map(({ k, m, c }) => {
+      const tot = Math.max(1, c.total);
+      const lenDone = (c.done / tot) * RING_C;
+      const lenWip = (c.wip / tot) * RING_C;
+      const lenTodo = (c.todo / tot) * RING_C;
+      const offWip = -lenDone;
+      const offTodo = -(lenDone + lenWip);
+      const pctDone = Math.round((c.done / tot) * 100);
+      const shortLbl = DASH_SHORT_LABELS[k] || m.label;
+      const ringSvg = `
+        <svg class="pillar-enso" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--track)" stroke-width="3.2" stroke-opacity="0.75"/>
+          ${lenTodo > 0.4 ? `<circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--bengara)" stroke-width="3.2" stroke-dasharray="${lenTodo.toFixed(2)} ${RING_C}" stroke-dashoffset="${offTodo.toFixed(2)}" transform="rotate(-90 24 24)" stroke-opacity="0.88"/>` : ""}
+          ${lenWip > 0.4 ? `<circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--ochre)" stroke-width="3.2" stroke-dasharray="${lenWip.toFixed(2)} ${RING_C}" stroke-dashoffset="${offWip.toFixed(2)}" transform="rotate(-90 24 24)" stroke-opacity="0.9"/>` : ""}
+          ${lenDone > 0.4 ? `<circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--moss)" stroke-width="3.4" stroke-dasharray="${lenDone.toFixed(2)} ${RING_C}" stroke-dashoffset="0" transform="rotate(-90 24 24)"/>` : ""}
+        </svg>`;
+      return `
+        <div class="pillar-row ${dashMod === k ? 'active' : ''}" data-mod="${k}" onclick="selectDashMod('${k}')">
+          <div class="pillar-enso-wrap">
+            ${ringSvg}
+            <span class="pillar-enso-val">${pctDone}%</span>
+          </div>
+          <div class="pillar-head">
+            <span class="pillar-name">${shortLbl}</span>
+            <span class="pillar-stat">${c.done}/${c.total}</span>
+          </div>
         </div>
-        <div class="pillar-head">
-          <span class="pillar-name">${shortLbl}</span>
-          <span class="pillar-stat">${c.done}/${c.total}</span>
-        </div>
-      </div>
-    `;
-  }).join("");
+      `;
+    }).join("");
+  }
 
   const curCounts = DATA.mastery[dashMod].counts;
   if (!dashTierManual && !curCounts[dashTier]) {
     dashTier = curCounts.todo > 0 ? "todo" : (curCounts.wip > 0 ? "wip" : (curCounts.done > 0 ? "done" : "unseen"));
   }
   lastDashRenderSig = `${masteryVer}|${dashMod}|${dashTier}|${dashTierManual ? 1 : 0}|${A.step}|${gaLen}|${mockSig}|${qVal}|${expandedPt}`;
-  document.getElementById("tier-tabs").innerHTML = `
-    <button class="tier-link ${dashTier === 'todo' ? 'active' : ''}" onclick="selectDashTier('todo')"><span class="tier-dot todo" aria-hidden="true"></span>待攻克 ${curCounts.todo}</button>
-    <button class="tier-link ${dashTier === 'wip' ? 'active' : ''}" onclick="selectDashTier('wip')"><span class="tier-dot wip" aria-hidden="true"></span>巩固中 ${curCounts.wip}</button>
-    <button class="tier-link ${dashTier === 'done' ? 'active' : ''}" onclick="selectDashTier('done')"><span class="tier-dot done" aria-hidden="true"></span>已掌握 ${curCounts.done}</button>
-    ${curCounts.unseen > 0 ? `<button class="tier-link ${dashTier === 'unseen' ? 'active' : ''}" onclick="selectDashTier('unseen')"><span class="tier-dot unseen" aria-hidden="true"></span>未学 ${curCounts.unseen}</button>` : ""}
-  `;
+  const tierEl = document.getElementById("tier-tabs");
+  const unseenCnt = Number(curCounts.unseen || 0);
+  const expectedTiers = unseenCnt > 0 ? 4 : 3;
+  const tierCountsSig = `${dashMod}|${curCounts.todo}|${curCounts.wip}|${curCounts.done}|${unseenCnt}`;
+  const existingTiers = (tierEl && tierEl.querySelectorAll) ? tierEl.querySelectorAll(".tier-link[data-tier]") : [];
+  if (!forceRefresh && tierCountsSig === lastDashTierSig && existingTiers && existingTiers.length === expectedTiers) {
+    existingTiers.forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tier === dashTier);
+    });
+  } else if (tierEl) {
+    lastDashTierSig = tierCountsSig;
+    tierEl.innerHTML = `
+      <button class="tier-link ${dashTier === 'todo' ? 'active' : ''}" data-tier="todo" onclick="selectDashTier('todo')"><span class="tier-dot todo" aria-hidden="true"></span>待攻克 ${curCounts.todo}</button>
+      <button class="tier-link ${dashTier === 'wip' ? 'active' : ''}" data-tier="wip" onclick="selectDashTier('wip')"><span class="tier-dot wip" aria-hidden="true"></span>巩固中 ${curCounts.wip}</button>
+      <button class="tier-link ${dashTier === 'done' ? 'active' : ''}" data-tier="done" onclick="selectDashTier('done')"><span class="tier-dot done" aria-hidden="true"></span>已掌握 ${curCounts.done}</button>
+      ${unseenCnt > 0 ? `<button class="tier-link ${dashTier === 'unseen' ? 'active' : ''}" data-tier="unseen" onclick="selectDashTier('unseen')"><span class="tier-dot unseen" aria-hidden="true"></span>未学 ${unseenCnt}</button>` : ""}
+    `;
+  }
 
   renderMasteryList();
 }
@@ -32980,14 +33215,14 @@ function renderMasteryList() {
     return;
   }
 
-  const FIRST_BATCH = 24;
+  const FIRST_BATCH = 120;
   if (items.length <= FIRST_BATCH || typeof listEl.insertAdjacentHTML !== "function" || typeof requestAnimationFrame !== "function") {
     listEl.innerHTML = items.map((it, i) => buildLedgerRowHTML(it, i)).join("");
     return;
   }
   listEl.innerHTML = items.slice(0, FIRST_BATCH).map((it, i) => buildLedgerRowHTML(it, i)).join("");
   let cursor = FIRST_BATCH;
-  const CHUNK = 40;
+  const CHUNK = 80;
   const appendMore = () => {
     if (seq !== ledgerRenderSeq) return;
     const end = Math.min(items.length, cursor + CHUNK);
@@ -33112,68 +33347,55 @@ window.addEventListener("hashchange", () => {
 
 let editionCheckBusy = false;
 let pendingEditionReload = false;
-function reloadFreshEdition() {
+let pendingEditionVerTag = "";
+let lastEditionCheckMs = 0;
+
+function reloadFreshEdition(verTag) {
   persistRadioPositionNow(true);
   let done = false;
   const go = () => {
     if (done) return;
     done = true;
-    location.reload();
+    try {
+      const u = new URL(location.href);
+      if (verTag) u.searchParams.set("v", String(verTag).replace(/[^A-Za-z0-9_.-]/g, ""));
+      location.replace(u.pathname + u.search + u.hash);
+    } catch (e) {
+      location.reload();
+    }
   };
-  setTimeout(go, 600);
-  if (typeof caches !== "undefined" && caches.keys) {
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.map(k =>
-          caches.open(k).then(c => Promise.all([c.delete("./"), c.delete("./index.html")])).catch(() => {})
-        )
-      )
-    ).finally(go);
-  } else {
-    go();
-  }
+  setTimeout(go, 450);
+  go();
 }
 function flushPendingEditionReload(allowDuringActiveRadioSession) {
   if (!pendingEditionReload) return;
-  // Never reload while backgrounded/screen-off or right after pausing radio:
-  // reloading destroys the active Android MediaSession so Pixel Buds tap-to-resume fails!
+  // Never reload while backgrounded/screen-off or during an active study/audio turn
   if (document.visibilityState !== "visible") return;
   if (!allowDuringActiveRadioSession && typeof radioHasPlayedOnce !== "undefined" && radioHasPlayedOnce) return;
-  if (!activeKind && radioPlayer.paused) {
+  const gpodBusy = typeof gpodPlayer !== "undefined" && !gpodPlayer.paused;
+  const sleepBusy = typeof sleepPlayer !== "undefined" && !sleepPlayer.paused;
+  const jpdeepBusy = typeof jpdeepPlayer !== "undefined" && !jpdeepPlayer.paused;
+  if (!activeKind && radioPlayer.paused && !gpodBusy && !sleepBusy && !jpdeepBusy) {
+    const vTag = pendingEditionVerTag;
     pendingEditionReload = false;
-    reloadFreshEdition();
+    reloadFreshEdition(vTag);
   }
 }
 radioPlayer.addEventListener("ended", () => setTimeout(() => flushPendingEditionReload(true), 400));
-if (typeof player !== "undefined" && player && player.addEventListener) {
-  player.addEventListener("pause", () => setTimeout(() => flushPendingEditionReload(false), 450));
-  player.addEventListener("ended", () => setTimeout(() => flushPendingEditionReload(false), 450));
-}
 
-function checkNewDailyEdition() {
+function checkNewDailyEdition(forceNow) {
+  const nowMs = Date.now();
+  if (!forceNow && lastEditionCheckMs && (nowMs - lastEditionCheckMs) < 180000) return;
+  lastEditionCheckMs = nowMs;
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.getRegistration().then(reg => { if (reg) reg.update().catch(() => {}); }).catch(() => {});
   }
   if (editionCheckBusy) return;
   editionCheckBusy = true;
-  const triggerRefresh = targetKey => {
-    try {
-      const prev = sessionStorage.getItem("n3_edition_reload") || "";
-      const parts = prev.split("@");
-      if (parts[0] === targetKey && (Date.now() - Number(parts[1] || 0)) < 20000) return;
-      sessionStorage.setItem("n3_edition_reload", `${targetKey}@${Date.now()}`);
-    } catch (e) {}
-    const radioSessionLive = typeof radioHasPlayedOnce !== "undefined" && radioHasPlayedOnce;
-    if (document.visibilityState === "visible" && !activeKind && radioPlayer.paused && !radioSessionLive) {
-      reloadFreshEdition();
-    } else {
-      pendingEditionReload = true;
-    }
-  };
-  const radioP = fetch("./audio/daily_radio_meta.json?t=" + Date.now(), { cache: "no-store" })
+  const radioP = fetch("./audio/daily_radio_meta.json?t=" + nowMs, { cache: "no-store" })
     .then(r => r.ok ? r.json() : null)
     .catch(() => null);
-  const swP = fetch("./sw.js?t=" + Date.now(), { cache: "no-store" })
+  const swP = fetch("./sw.js?t=" + nowMs, { cache: "no-store" })
     .then(r => r.ok ? r.text() : "")
     .catch(() => "");
   Promise.all([radioP, swP])
@@ -33190,30 +33412,70 @@ function checkNewDailyEdition() {
         isNewerDay = Boolean(DATA.plan_date && rm.date > DATA.plan_date);
         isNewerAudio = Boolean(curRadioDate && rm.date >= curRadioDate && rm.script_sig && curSig && rm.script_sig !== curSig);
       }
-      if (isNewerApp || isNewerDay || isNewerAudio) {
-        const targetKey = `${remoteCacheVer || curCacheVer}_${(rm && rm.date) || ""}_${(rm && rm.script_sig) || ""}`;
-        triggerRefresh(targetKey);
-      }
+      if (!isNewerApp && !isNewerDay && !isNewerAudio) return;
+      const targetKey = `${remoteCacheVer || curCacheVer}_${(rm && rm.date) || ""}_${(rm && rm.script_sig) || ""}`;
+      try {
+        const prev = sessionStorage.getItem("n3_edition_reload") || localStorage.getItem("n3_edition_reload") || "";
+        const parts = prev.split("@");
+        if (parts[0] === targetKey && (Date.now() - Number(parts[1] || 0)) < 300000) return;
+      } catch (e) {}
+      // Preflight-verify that index.html on the CDN actually has the new version BEFORE ever reloading (zero reload loops!)
+      const verTag = remoteCacheVer || ((rm && rm.date) || "fresh");
+      return fetch("./index.html?v=" + encodeURIComponent(verTag) + "&_=" + Date.now(), { cache: "no-store" })
+        .then(res => (res && res.ok ? res.text().then(txt => ({ res, txt })) : null))
+        .then(pack => {
+          if (!pack || !pack.txt || pack.txt.length < 50000) return;
+          const htmlHasApp = isNewerApp && pack.txt.includes(`"sw_cache_ver": "${remoteCacheVer}"`);
+          const htmlHasDay = isNewerDay && rm && rm.date && pack.txt.includes(`"plan_date": "${rm.date}"`);
+          const htmlHasAudio = isNewerAudio && rm && rm.script_sig && pack.txt.includes(`"script_sig": "${rm.script_sig}"`);
+          if (!htmlHasApp && !htmlHasDay && !htmlHasAudio) return;
+          const cachePrime = (typeof caches !== "undefined" && caches.open && typeof Response !== "undefined")
+            ? caches.open(remoteCacheVer || curCacheVer || "n3-studio-tutor").then(c =>
+                Promise.all([
+                  c.put("./index.html", new Response(pack.txt, { headers: { "Content-Type": "text/html; charset=utf-8" } })),
+                  c.put("./", new Response(pack.txt, { headers: { "Content-Type": "text/html; charset=utf-8" } }))
+                ])
+              ).catch(() => {})
+            : Promise.resolve();
+          return cachePrime.then(() => {
+            try {
+              const stampVal = `${targetKey}@${Date.now()}`;
+              sessionStorage.setItem("n3_edition_reload", stampVal);
+              localStorage.setItem("n3_edition_reload", stampVal);
+            } catch (e) {}
+            pendingEditionVerTag = verTag;
+            const radioSessionLive = typeof radioHasPlayedOnce !== "undefined" && radioHasPlayedOnce;
+            // Only auto-reload immediately at cold open before user started interacting; otherwise wait until next app resume
+            if (!userInteractedThisSession && document.visibilityState === "visible" && !activeKind && radioPlayer.paused && !radioSessionLive) {
+              reloadFreshEdition(verTag);
+            } else {
+              pendingEditionReload = true;
+            }
+          });
+        });
     })
     .catch(() => {})
     .finally(() => { editionCheckBusy = false; });
 }
 
 setInterval(() => {
-  if (document.visibilityState === "visible") checkNewDailyEdition();
+  if (document.visibilityState === "visible") checkNewDailyEdition(false);
 }, 10 * 60 * 1000);
 
+let lastHiddenAtMs = 0;
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
     tryLockPortrait();
-    if (pendingEditionReload && radioPlayer.paused && (!radioHasPlayedOnce || (Date.now() - lastRadioPauseMs) > 90000)) {
+    const awayMs = lastHiddenAtMs ? (Date.now() - lastHiddenAtMs) : 0;
+    if (pendingEditionReload && awayMs > 90000 && radioPlayer.paused && (!radioHasPlayedOnce || (Date.now() - lastRadioPauseMs) > 90000)) {
       flushPendingEditionReload(true);
     }
-    checkNewDailyEdition();
+    checkNewDailyEdition(false);
     pullCloudSync(true);
     connectCloudSSE();
     if (activeMode === "body" && window.ZB) window.ZB.onResume();
   } else {
+    lastHiddenAtMs = Date.now();
     persistRadioPositionNow(false);
     if (cloudPushTimer) {
       clearTimeout(cloudPushTimer);
@@ -33226,7 +33488,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 window.addEventListener("online", () => {
-  checkNewDailyEdition();
+  checkNewDailyEdition(false);
   pullCloudSync(true);
   connectCloudSSE();
   if (activeMode === "body" && window.ZB) window.ZB.onResume();
@@ -35219,18 +35481,21 @@ window.ZB = (function() {
     if (lk) lk.style.display = "none";
     if (ap) ap.style.display = "flex";
     bindGesturesOnce();
-    setTimeout(() => positionSubBar(true), 20);
+    positionSubBar(true);
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => positionSubBar(true));
   }
 
   async function onEnter() {
     if (!INITED) {
       INITED = true;
-      const ok = await tryRestoreVault();
-      if (!ok) {
-        const lk = ge("zb-locked"), ap = ge("zb-app");
-        if (lk) lk.style.display = "flex";
-        if (ap) ap.style.display = "none";
-        return;
+      if (!CKEY) {
+        const ok = await tryRestoreVault();
+        if (!ok) {
+          const lk = ge("zb-locked"), ap = ge("zb-app");
+          if (lk) lk.style.display = "flex";
+          if (ap) ap.style.display = "none";
+          return;
+        }
       }
       showApp();
       loadLocal();
@@ -35548,20 +35813,21 @@ window.ZB = (function() {
       const prev = SUB_ORDER.indexOf(SUBTAB), next = SUB_ORDER.indexOf(t);
       const dir = dirHint || (next > prev ? 1 : -1);
       SUBTAB = t;
+      const st = ge("zb-stage");
+      if (st) st.scrollTop = 0;
       document.querySelectorAll(".zb-subtab").forEach(b => b.classList.toggle("active", b.dataset.zbt === t));
+      const slideCls = dir > 0 ? "zb-slide-r" : "zb-slide-l";
       SUB_ORDER.forEach(k => {
         const el = ge("zb-p-" + k);
         if (!el) return;
         el.classList.remove("zb-slide-r", "zb-slide-l");
         el.style.transform = ""; el.style.transition = "";
         el.classList.toggle("active", k === t);
-        if (k === t) el.classList.add(dir > 0 ? "zb-slide-r" : "zb-slide-l");
+        if (k === t) {
+          el.classList.add(slideCls);
+          setTimeout(() => { if (el) el.classList.remove("zb-slide-r", "zb-slide-l"); }, 180);
+        }
       });
-      const st = ge("zb-stage");
-      if (st) {
-        if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => { st.scrollTop = 0; });
-        else st.scrollTop = 0;
-      }
       if (t === "body") renderChart();
       positionSubBar(false);
     },
@@ -38851,8 +39117,8 @@ vm.runInNewContext(`(() => {
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v128")) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v128 cache tag");
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v129")) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v129 cache tag");
   }
   // Test 1-tap ChatGPT magic sync link ingestion (?ext=gpt&ok=...&weak=...&pit=...&note=...)
   const fakeExtParams = new URLSearchParams("ext=gpt&ok=〜ざるを得ない&weak=〜わけにはいかない&pit=納得なっとく漏促音,常識じょうしき&note=N3日本語で会話OK");
@@ -39113,7 +39379,43 @@ vm.runInNewContext(`(() => {
       }
     }
   }
+
+  // Self-test 55 (v129): App-Wide Zero-Flicker & Zero-Jump Regression Guard
+  switchMode("radio");
+  switchRadioChannel("jpdeep");
+  switchMode("tutor");
+  switchMode("radio");
+  const rPlay55 = document.getElementById("radio-player-stage");
+  const rJpd55 = document.getElementById("radio-jpdeep-stage");
+  if (!rPlay55 || !rPlay55.classList.contains("hidden") || !rJpd55 || rJpd55.classList.contains("hidden")) {
+    throw new Error("Self-test 55 failed: returning to radio while on jpdeep stacked radio-player-stage and radio-jpdeep-stage!");
+  }
+  switchRadioChannel("daily");
+  switchMode("tutor");
 })()`, sb);
+
+// Self-test 55 static CSS & JS anti-flicker invariants
+const bodyAfter55 = html.match(/body::after\s*\{[\s\S]*?\}/);
+if (!bodyAfter55 || bodyAfter55[0].includes("mix-blend-mode") || !bodyAfter55[0].includes("translateZ(0)")) {
+  throw new Error("Self-test 55 failed: body::after must avoid mix-blend-mode and use GPU translateZ(0)");
+}
+if (/\.zen-panel:not\(\.hidden\)\s*\{[^}]*animation\s*:/m.test(html)) {
+  throw new Error("Self-test 55 failed: .zen-panel:not(.hidden) must not run unconditional opacity animation");
+}
+if (/\.stage-wrap\s*\{[^}]*animation\s*:\s*fadeTurn/m.test(html)) {
+  throw new Error("Self-test 55 failed: .stage-wrap must not run unconditional fadeTurn animation");
+}
+if (/\.vc-card\s*\{[^}]*animation\s*:\s*vcCardLiftIn/m.test(html)) {
+  throw new Error("Self-test 55 failed: .vc-card must not run unconditional vcCardLiftIn animation");
+}
+if (!html.includes(".vc-ear-orb.is-playing::before") || !html.includes(".jpdeep-cover-mat.is-playing::before")) {
+  throw new Error("Self-test 55 failed: lantern glow pulse must live on ::before halo instead of strobing foreground opacity");
+}
+for (const tok55 of ["hadSwControllerAtBoot", "userInteractedThisSession", "htmlHasApp", "lisLastAutoScrolledTurn", "lastSleepVeilKey", "lastJpDeepVeilKey", "vc-focal-slot"]) {
+  if (!html.includes(tok55)) {
+    throw new Error("Self-test 55 failed: compiled index.html missing anti-flicker symbol " + tok55);
+  }
+}
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
