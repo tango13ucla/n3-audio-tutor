@@ -1924,9 +1924,13 @@ vocab_twins_map = {k: sorted(v) for k, v in _twin_sets.items() if v}
 
 
 def count_tiers(items):
-    c = {"todo": 0, "wip": 0, "done": 0}
+    c = {"todo": 0, "wip": 0, "done": 0, "unseen": 0}
     for it in items:
-        c[it["tier"]] += 1
+        t = it["tier"]
+        if t == "wip" and int(it.get("streak") or 0) <= 0:
+            c["unseen"] += 1
+        else:
+            c[t] += 1
     c["total"] = len(items)
     return c
 
@@ -1941,6 +1945,11 @@ if active_phase in ("n2_climb", "n1_sprint") and _N2_SYLLABUS and _build_n2_vcar
         _st_obj = n2_status_map.get(_nm) or {"status": "gray", "streak": 0}
         _tier, _mstate, _streak = norm_tier_meta(_st_obj)
         _g_pid = point_id_by_key.get(_nm, "")
+        _co_note = clean_zen_text(str(_st_obj.get("carryover_note") or ""))
+        _conn = clean_zen_text(str(_g.get("connection") or ""))
+        _twin = clean_zen_text(str(_g.get("twin_contrast") or ""))
+        _note_parts = [p for p in [_co_note, f"接续：{_conn}" if _conn else "", _twin] if p]
+        _full_note = " · ".join(_note_parts)
         grammar_items.append({
             "gid": _gid,
             "key": _nm,
@@ -1955,7 +1964,7 @@ if active_phase in ("n2_climb", "n1_sprint") and _N2_SYLLABUS and _build_n2_vcar
             "nov_tested": False,
             "audit_code": 0,
             "point_id": _g_pid,
-            "note": clean_zen_text(f"接续：{_g.get('connection', '')} · {_g.get('twin_contrast', '')}"),
+            "note": _full_note,
         })
 
     _n2_vc_raw = _build_n2_vcards()
@@ -2684,7 +2693,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v127"
+SW_CACHE_NAME = "n3-studio-tutor-v128"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -7970,6 +7979,22 @@ html = r"""<!DOCTYPE html>
   .tier-dot.todo { background: var(--bengara); }
   .tier-dot.wip { background: var(--ochre); }
   .tier-dot.done { background: var(--moss); }
+  .tier-dot.unseen { background: transparent; border: 1.25px solid var(--ink-3); opacity: 0.72; }
+  .zen-search-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    color: var(--ink-2);
+    flex-shrink: 0;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .zen-search-btn:active, .ledger-controls.search-open .zen-search-btn {
+    color: var(--sumi);
+    background: var(--slip-bg);
+  }
   .zen-search {
     width: 128px;
     min-width: 68px;
@@ -8030,6 +8055,7 @@ html = r"""<!DOCTYPE html>
   .li-dot.todo { background: var(--bengara); }
   .li-dot.wip { background: var(--ochre); }
   .li-dot.done { background: var(--moss); }
+  .li-dot.unseen { background: transparent; border: 1.25px solid var(--ink-3); opacity: 0.68; }
   .li-name {
     font-family: var(--sans-jp);
     font-size: 17.5px;
@@ -8064,13 +8090,21 @@ html = r"""<!DOCTYPE html>
     white-space: nowrap;
   }
   @media (max-width: 859px), (max-height: 520px) {
-    .ledger-controls { gap: 8px; }
-    .tier-links { gap: 10px; }
-    .tier-link { font-size: 13.4px; gap: 4px; }
-    .zen-search { flex: 1 1 68px; min-width: 58px; max-width: 96px; width: auto; font-size: 13.5px; text-align: right; }
+    .ledger-controls { gap: 6px; flex-wrap: wrap; }
+    .tier-links { gap: 9px; flex: 1 1 auto; min-width: 0; }
+    .tier-link { font-size: 12.8px; gap: 3.5px; white-space: nowrap; }
+    .zen-search-btn { display: inline-flex; }
+    .zen-search { display: none; width: 100%; flex: 1 0 100%; max-width: none; min-width: 0; font-size: 14px; text-align: left; padding: 6px 2px 4px; margin-top: 2px; }
+    .ledger-controls.search-open .zen-search { display: block; }
     .li-name { font-size: 16.5px; }
     .li-sub { display: none; }
     .li-sub-mob { display: block; }
+  }
+  @media (max-width: 395px) {
+    .ledger-controls { gap: 4px; }
+    .tier-links { gap: 6px; }
+    .tier-link { font-size: 11.8px; gap: 3px; padding: 6px 0; }
+    .zen-search-btn { width: 24px; height: 26px; }
   }
   .li-streak {
     display: inline-flex;
@@ -12256,9 +12290,12 @@ html = r"""<!DOCTYPE html>
       <div class="ledger-layout">
         <div class="pillar-list" id="dash-summary"></div>
         <div>
-          <div class="ledger-controls">
+          <div class="ledger-controls" id="ledger-controls">
             <div class="tier-links" id="tier-tabs"></div>
-            <input type="search" class="zen-search" id="pt-search" placeholder="检索…" oninput="onDashSearchInput()" />
+            <button type="button" class="zen-search-btn" id="pt-search-btn" onclick="toggleDashSearch()" aria-label="检索考点">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+            </button>
+            <input type="search" class="zen-search" id="pt-search" placeholder="检索考点…" oninput="onDashSearchInput()" />
           </div>
           <div id="point-list"></div>
         </div>
@@ -24720,10 +24757,20 @@ function switchMode(m, autoPlayRadio) {
   syncRadioMiniBar();
 }
 
+function getDashBucket(it) {
+  if (!it) return "unseen";
+  if (it.tier === "done") return "done";
+  if (it.tier === "todo") return "todo";
+  const sk = (it.streak != null && it.streak !== "")
+    ? Number(it.streak)
+    : (it.mstate === "wip0" ? 0 : 1);
+  return sk >= 1 ? "wip" : "unseen";
+}
+
 function recalcCounts(modKey) {
   const items = DATA.mastery[modKey].items;
-  const c = { todo: 0, wip: 0, done: 0, total: items.length };
-  items.forEach(it => { c[it.tier] += 1; });
+  const c = { todo: 0, wip: 0, done: 0, unseen: 0, total: items.length };
+  items.forEach(it => { c[getDashBucket(it)] += 1; });
   DATA.mastery[modKey].counts = c;
   return c;
 }
@@ -24733,8 +24780,8 @@ function selectDashMod(modKey) {
   dashTierManual = false;
   expandedPt = null;
   const c = recalcCounts(modKey);
-  if (c[dashTier] === 0) {
-    dashTier = c.todo > 0 ? "todo" : (c.wip > 0 ? "wip" : "done");
+  if (!c[dashTier]) {
+    dashTier = c.todo > 0 ? "todo" : (c.wip > 0 ? "wip" : (c.done > 0 ? "done" : "unseen"));
   }
   renderDashboard();
 }
@@ -24744,6 +24791,19 @@ function selectDashTier(t) {
   dashTierManual = true;
   expandedPt = null;
   renderDashboard();
+}
+
+function toggleDashSearch() {
+  const box = document.getElementById("ledger-controls");
+  const inp = document.getElementById("pt-search");
+  if (!box) return;
+  const open = box.classList.toggle("search-open");
+  if (open && inp && typeof inp.focus === "function") {
+    setTimeout(() => { try { inp.focus(); } catch (_) {} }, 20);
+  } else if (!open && inp && inp.value) {
+    inp.value = "";
+    onDashSearchInput();
+  }
 }
 
 // ================= ONE-HANDED SWIPE VOCAB SANCTUARY ("记词") =================
@@ -32416,13 +32476,14 @@ function renderDashboard(forceRefresh) {
   const pillarMeta = order.map(k => {
     const m = DATA.mastery[k];
     const items = m.items || [];
-    const c = { todo: 0, wip: 0, done: 0, total: items.length };
+    const c = { todo: 0, wip: 0, done: 0, unseen: 0, total: items.length };
     let wip2 = 0, staleDone = 0, hesCnt = 0;
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
-      c[it.tier] = (c[it.tier] || 0) + 1;
-      if (it.tier === "wip" && Number(it.streak || 0) >= 2) wip2 += 1;
-      else if (it.tier === "done") {
+      const bkt = getDashBucket(it);
+      c[bkt] = (c[bkt] || 0) + 1;
+      if (bkt === "wip" && Number(it.streak || 0) >= 2) wip2 += 1;
+      else if (bkt === "done") {
         const ld = getEffectiveItemLastDate(it);
         if (ld && daysSinceTag(ld) >= 10) staleDone += 1;
       }
@@ -32587,14 +32648,15 @@ function renderDashboard(forceRefresh) {
   }).join("");
 
   const curCounts = DATA.mastery[dashMod].counts;
-  if (!dashTierManual && curCounts[dashTier] === 0) {
-    dashTier = curCounts.todo > 0 ? "todo" : (curCounts.wip > 0 ? "wip" : "done");
+  if (!dashTierManual && !curCounts[dashTier]) {
+    dashTier = curCounts.todo > 0 ? "todo" : (curCounts.wip > 0 ? "wip" : (curCounts.done > 0 ? "done" : "unseen"));
   }
   lastDashRenderSig = `${masteryVer}|${dashMod}|${dashTier}|${dashTierManual ? 1 : 0}|${A.step}|${gaLen}|${mockSig}|${qVal}|${expandedPt}`;
   document.getElementById("tier-tabs").innerHTML = `
     <button class="tier-link ${dashTier === 'todo' ? 'active' : ''}" onclick="selectDashTier('todo')"><span class="tier-dot todo" aria-hidden="true"></span>待攻克 ${curCounts.todo}</button>
     <button class="tier-link ${dashTier === 'wip' ? 'active' : ''}" onclick="selectDashTier('wip')"><span class="tier-dot wip" aria-hidden="true"></span>巩固中 ${curCounts.wip}</button>
     <button class="tier-link ${dashTier === 'done' ? 'active' : ''}" onclick="selectDashTier('done')"><span class="tier-dot done" aria-hidden="true"></span>已掌握 ${curCounts.done}</button>
+    ${curCounts.unseen > 0 ? `<button class="tier-link ${dashTier === 'unseen' ? 'active' : ''}" onclick="selectDashTier('unseen')"><span class="tier-dot unseen" aria-hidden="true"></span>未学 ${curCounts.unseen}</button>` : ""}
   `;
 
   renderMasteryList();
@@ -32832,22 +32894,25 @@ let ledgerRenderSeq = 0;
 
 function buildLedgerRowHTML(it, i) {
   const canSpeak = !!(it.audio || (Array.isArray(it.pat_seq) && it.pat_seq.length) || dashMod === "vocab" || DATA.words[it.name]);
-  const stNum = Math.max(0, Math.min(3, Number(it.streak || (it.tier === "done" ? 3 : (it.tier === "wip" ? 1 : 0)))));
-  const stCls = it.tier === "done" ? "s-done" : (it.tier === "wip" ? "s-wip" : "");
+  const bkt = getDashBucket(it);
+  const stNum = (it.streak != null && it.streak !== "")
+    ? Math.max(0, Math.min(3, Number(it.streak)))
+    : (bkt === "done" ? 3 : (bkt === "wip" ? 1 : 0));
+  const stCls = bkt === "done" ? "s-done" : (bkt === "wip" ? "s-wip" : "");
   const splitKids = (dashMod === "grammar" && it.gid && Array.isArray(GA_SPLIT_MAP[it.gid])) ? GA_SPLIT_MAP[it.gid] : null;
   const gaEff = (dashMod === "grammar" && it.gid) ? (splitKids ? getEffectiveParentGA(it.gid) : getEffectiveGA(it.gid)) : null;
   const gaSpec = (gaEff && gaEff.code >= 1 && gaEff.code <= 4) ? GA_SPECTRUM[gaEff.code] : null;
   const gaTagHTML = gaSpec ? `<span class="li-ga-tag ${gaSpec.cls}">${gaSpec.label}</span>` : "";
   const hesHTML = isItemHesitant(it) ? `<span class="li-hes">略生</span>` : "";
-  const lastD = it.tier === "done" ? getEffectiveItemLastDate(it) : "";
+  const lastD = bkt === "done" ? getEffectiveItemLastDate(it) : "";
   const dStale = lastD ? daysSinceTag(lastD) : 0;
-  const staleHTML = (it.tier === "done" && dStale >= 10) ? `<span class="li-stale">${dStale}天前·抽查</span>` : "";
+  const staleHTML = (bkt === "done" && dStale >= 10) ? `<span class="li-stale">${dStale}天前·抽查</span>` : "";
   const extraHTML = expandedPt === i ? buildLedgerExtraHTML(it) : "";
   return `
     <div class="ledger-item" onclick="togglePtNote(${i})">
       <div class="li-row">
         <div class="li-left">
-          <span class="li-dot ${it.tier}"></span>
+          <span class="li-dot ${bkt}"></span>
           <div class="li-name-stack">
             <div class="li-name-line">
               <span class="li-name" lang="ja">${escapeHtml(displayPointName(it.name))}</span>
@@ -32881,15 +32946,23 @@ function renderMasteryList() {
       }
       return it.name.toLowerCase().includes(q) || displayPointName(it.name).toLowerCase().includes(q) || (it.sub || "").toLowerCase().includes(q) || (it.family || "").toLowerCase().includes(q);
     }
-    return it.tier === dashTier;
+    return getDashBucket(it) === dashTier;
   });
+  if (!q && dashTier === "wip" && items.length > 1) {
+    items.sort((a, b) => (Number(b.streak || 0) - Number(a.streak || 0)));
+  }
   lastLedgerItems = items;
 
   const listEl = document.getElementById("point-list");
   if (!items.length) {
     const cc = DATA.mastery[dashMod].counts || {};
-    const altTier = !q ? (dashTier !== "wip" && cc.wip > 0 ? { k: "wip", lbl: `去看巩固中 ${cc.wip} ›` } : (dashTier !== "done" && cc.done > 0 ? { k: "done", lbl: `去看已掌握 ${cc.done} ›` } : (dashTier !== "todo" && cc.todo > 0 ? { k: "todo", lbl: `去看待攻克 ${cc.todo} ›` } : null))) : null;
-    const eTitle = q ? "未寻得此项" : (dashTier === "todo" ? "此境无红灯，静水无波" : (dashTier === "done" ? "初启此卷，静待青印" : "此处已清空"));
+    const altTier = !q ? (
+      dashTier !== "wip" && cc.wip > 0 ? { k: "wip", lbl: `去看巩固中 ${cc.wip} ›` } :
+      (dashTier !== "done" && cc.done > 0 ? { k: "done", lbl: `去看已掌握 ${cc.done} ›` } :
+      (dashTier !== "todo" && cc.todo > 0 ? { k: "todo", lbl: `去看待攻克 ${cc.todo} ›` } :
+      (dashTier !== "unseen" && cc.unseen > 0 ? { k: "unseen", lbl: `去看未学 ${cc.unseen} ›` } : null)))
+    ) : null;
+    const eTitle = q ? "未寻得此项" : (dashTier === "todo" ? "此境无红灯，静水无波" : (dashTier === "done" ? "初启此卷，静待青印" : (dashTier === "unseen" ? "全卷均已启程" : "此处已清空")));
     const eSub = q ? "换个假名或汉字试试" : (dashTier === "todo" ? "所有待攻克项已归于平静" : "每日稳步练完，自会点亮");
     listEl.innerHTML = `
       <div class="hasui-empty-plate">
@@ -38778,8 +38851,8 @@ vm.runInNewContext(`(() => {
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v127")) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v127 cache tag");
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v128")) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v128 cache tag");
   }
   // Test 1-tap ChatGPT magic sync link ingestion (?ext=gpt&ok=...&weak=...&pit=...&note=...)
   const fakeExtParams = new URLSearchParams("ext=gpt&ok=〜ざるを得ない&weak=〜わけにはいかない&pit=納得なっとく漏促音,常識じょうしき&note=N3日本語で会話OK");
@@ -38863,7 +38936,7 @@ vm.runInNewContext(`(() => {
       vcPracticeMode = "card";
       vocabSubMode = "cards";
       switchMode("vocab");
-      const ruleWord = Object.keys(DATA.vocab_cards || {}).find(w => DATA.vocab_cards[w] && DATA.vocab_cards[w].mode === "kanji_read" && DATA.vocab_cards[w].onyomi_rule);
+      const ruleWord = Object.keys(DATA.vocab_cards || {}).find(w => DATA.vocab_cards[w] && DATA.vocab_cards[w].mode === "kanji_read" && DATA.vocab_cards[w].onyomi_rule && getEffectiveMastery(w, w).tier !== "done");
       if (!ruleWord) throw new Error("Self-test 52 failed: no N2 kanji_read vocab card with onyomi_rule found");
       const sess52 = ensureVocabSession(false);
       const origQ52 = sess52.queue.slice();
@@ -39013,6 +39086,32 @@ vm.runInNewContext(`(() => {
     longTranscriptRevealedId = "";
     resetListeningViewFlags();
     stopQuizAudio();
+  }
+
+  // Self-test 54 (v128): Verified N2 historical carryover + honest 0/3 unseen pips + 未学 vs 巩固中 separation
+  if (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") {
+    switchMode("dash");
+    selectDashMod("grammar");
+    const gc54 = DATA.mastery.grammar.counts || {};
+    const tot54 = (gc54.done || 0) + (gc54.wip || 0) + (gc54.todo || 0) + (gc54.unseen || 0);
+    if (tot54 !== (DATA.mastery.grammar.items || []).length || (gc54.done || 0) < 10 || ((gc54.done || 0) + (gc54.wip || 0) + (gc54.todo || 0)) < 75) {
+      throw new Error("Self-test 54 failed: N2 grammar historical carryover counts unexpected: " + JSON.stringify(gc54));
+    }
+    const synthUnseen54 = { gid: "N2G-TEST", key: "〜ほかない", name: "〜ほかない", sub: "只好", family: "被迫与底线", tier: "wip", mstate: "wip0", streak: 0 };
+    if (getDashBucket(synthUnseen54) !== "unseen") {
+      throw new Error("Self-test 54 failed: wip0 streak=0 item not bucketed as unseen");
+    }
+    const rowUnseen54 = buildLedgerRowHTML(synthUnseen54, 0);
+    if (rowUnseen54.includes("li-pip on") || !rowUnseen54.includes('title="0/3"') || !rowUnseen54.includes("li-dot unseen")) {
+      throw new Error("Self-test 54 failed: unseen 0/3 item rendered fake filled pip or wrong dot: " + rowUnseen54.slice(0, 260));
+    }
+    if ((gc54.unseen || 0) > 0) {
+      selectDashTier("unseen");
+      const tabs54 = (document.getElementById("tier-tabs") && document.getElementById("tier-tabs").innerHTML) || "";
+      if (!tabs54.includes("未学") || !tabs54.includes("巩固中") || !tabs54.includes("已掌握") || !tabs54.includes("待攻克")) {
+        throw new Error("Self-test 54 failed: ledger tier tabs missing 未学/巩固中/已掌握/待攻克");
+      }
+    }
   }
 })()`, sb);
 """

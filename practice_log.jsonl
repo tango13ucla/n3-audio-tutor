@@ -3053,3 +3053,5 @@
 {"id": "N2L-001", "point": "N2L-001", "choice": "印刷会社にパンフレットを発注する", "correct": "false", "ask_again": "false", "ts": "2026-12-07T07:06:03.000Z"}
 {"id": "N2R-002", "point": "傾向", "choice": "けいこ", "correct": "false", "ask_again": "false", "ts": "2026-12-07T07:06:13.000Z"}
 {"id": "N2L-002", "point": "N2L-002", "choice": "不确定", "correct": "false", "ask_again": "false", "ts": "2026-12-07T07:06:47.000Z"}
+{"id": "VC-さっと", "point": "さっと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-07T07:20:11.000Z"}
+{"id": "VC-傾向", "point": "傾向", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-07T07:20:16.000Z"}

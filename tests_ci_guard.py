@@ -3009,6 +3009,61 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     print(f"[PASS 44/44] v127 Intensive Listening Studio + Vocab Carryover Zero-Blank-Meaning + 100% Studio Audio ({len(l_pts)} N2L + {len(r_pts)} N2R + {len(n2l.N2_LISTENING_LEXICON)} N2L lex + {len(vc_map)} vocab cards) verified!")
 
 
+def test_v128_n2_historical_carryover_and_honest_ledger_guard() -> None:
+    """Gate 45: Verified N2 historical carryover + zero kanji-vocab false match on N2G-171 + honest 0/3 unseen ledger."""
+    import run_brain_algorithm as rba
+    from n2_prep.n2_history_carryover import N2_HISTORICAL_CARRYOVER, apply_n2_historical_carryover
+
+    assert len(N2_HISTORICAL_CARRYOVER) >= 75, f"Expected >=75 verified N2 carryover mappings, got {len(N2_HISTORICAL_CARRYOVER)}"
+    # Verify 2-char kanji vocab word "指示" does NOT falsely match N2G-171 "〜こと（公文指示）"
+    fake_state = {
+        "phase": "n2_climb",
+        "grammar_points": [{"id": "G-043", "name": "〜がたい", "status": "green", "streak": 3, "last_ok_date": "20261124"}],
+        "henkei_points": [],
+        "listening_points": [],
+        "vocab_tracked": [{"word": "指示", "status": "yellow", "streak": 1, "seen": 2, "wrong": 0, "last_ok_date": "20261124"}],
+        "n2_grammar_points": [
+            {"id": "N2G-009", "point": "〜がたい", "status": "gray", "streak": 0},
+            {"id": "N2G-171", "point": "〜こと（公文指示）", "status": "yellow", "streak": 1, "last_ok_date": "20261206", "fsrs": {"reps": 0, "last_review": ""}},
+        ],
+        "_processed_log_ts": [],
+    }
+    res = apply_n2_historical_carryover(fake_state)
+    assert res["cleaned_fp"] == 1, f"Expected N2G-171 false positive cleanup, got {res}"
+    assert fake_state["n2_grammar_points"][0]["status"] == "green" and fake_state["n2_grammar_points"][0]["streak"] == 3, "N2G-009 should inherit green 3/3 from G-043"
+    assert fake_state["n2_grammar_points"][1]["status"] == "gray" and fake_state["n2_grammar_points"][1]["streak"] == 0, "N2G-171 should be cleaned back to gray 0/3"
+
+    # Now replay a Grok vocab pass on "指示" via apply_practice_logs and ensure it updates vocab_tracked, NOT N2G-171!
+    tmp_log = BASE_DIR / ".tmp_gate45_log.jsonl"
+    orig_log = rba.LOG_PATH
+    try:
+        tmp_log.write_text(
+            json.dumps({"id": "GROK_OK:指示", "point": "指示", "choice": "Grok稳过", "correct": "true", "ts": "2026-12-07T08:00:00Z"}, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        rba.LOG_PATH = str(tmp_log)
+        rba.apply_practice_logs(fake_state, "20261207")
+        assert fake_state["n2_grammar_points"][1]["status"] == "gray", f"Grok vocab 指示 hijacked N2G-171: {fake_state['n2_grammar_points'][1]}"
+        assert fake_state["vocab_tracked"][0]["streak"] == 2, f"Grok vocab 指示 did not increment vocab_tracked: {fake_state['vocab_tracked'][0]}"
+    finally:
+        rba.LOG_PATH = orig_log
+        if tmp_log.exists():
+            tmp_log.unlink()
+
+    # Check live state has carryover applied cleanly
+    with open(BASE_DIR / "n3_live_state.json", encoding="utf-8") as f:
+        live = json.load(f)
+    if live.get("phase") in ("n2_climb", "n1_sprint"):
+        n2s = live.get("n2_grammar_points") or []
+        g_cnt = sum(1 for x in n2s if x.get("status") == "green")
+        r_cnt = sum(1 for x in n2s if x.get("status") == "red")
+        y_cnt = sum(1 for x in n2s if x.get("status") == "yellow")
+        assert g_cnt >= 15 and r_cnt >= 10 and y_cnt >= 40, f"Live N2 carryover counts too low: green={g_cnt} yellow={y_cnt} red={r_cnt}"
+        g171 = next((x for x in n2s if x.get("id") == "N2G-171"), {})
+        assert g171.get("status") == "gray" and int(g171.get("streak") or 0) == 0, f"Live N2G-171 still dirty: {g171}"
+    print(f"[PASS 45/45] v128 Verified N2 Historical Carryover ({len(N2_HISTORICAL_CARRYOVER)} grammar + 4 vocab) + Zero False-Match + Honest 0/3 Ledger verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -3054,7 +3109,8 @@ def main() -> int:
     test_v118_proactive_2card_safety_runway_guard()
     test_v118_choice_dependent_no_recall_veil_guard()
     test_v120_n2_sound_first_and_director_bridge_guard()
-    print("[ALL PASS] tests_ci_guard.py 44/44 gates green!")
+    test_v128_n2_historical_carryover_and_honest_ledger_guard()
+    print("[ALL PASS] tests_ci_guard.py 45/45 gates green!")
     return 0
 
 

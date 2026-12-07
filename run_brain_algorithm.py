@@ -514,17 +514,25 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                             })
                             ext_log[:] = ext_log[-240:]
                         applied += 1
-                        # 1) Update matching N2 grammar point if present (supports point, name, or id)
+                        # 1) Update matching N2 grammar point if present (supports point, name, or id; strip Chinese notes!)
                         raw_key = rec_id.split(":", 1)[1].strip()
                         ext_core = ext_pt.lstrip("〜～").strip()
+                        ext_has_kana = bool(re.search(r"[ぁ-んァ-ヶ〜～]", ext_pt))
                         matched_gram = False
                         for gobj in (state.get("n2_grammar_points") or []):
                             gname = str(gobj.get("point") or gobj.get("name") or "")
+                            gclean = re.sub(r"[（(](?![ぁ-んァ-ヶー]+[）)])[^）)]*[）)]", "", gname)
+                            gclean_parts = [
+                                re.sub(r"[〜～~\s（()）]", "", seg).strip()
+                                for seg in re.split(r"[/／・|、]", gclean)
+                            ]
+                            gclean_parts = [seg for seg in gclean_parts if seg]
                             gid = str(gobj.get("id") or "")
                             if (
                                 (gid and (gid == raw_key or gid == ext_pt))
                                 or gname == ext_pt
-                                or (len(ext_core) >= 2 and ext_core in gname)
+                                or (ext_core and ext_core in gclean_parts)
+                                or (ext_has_kana and len(ext_core) >= 3 and any(ext_core in seg for seg in gclean_parts))
                             ):
                                 matched_gram = True
                                 if is_ext_ok:
@@ -1604,7 +1612,7 @@ def main():
     state["_baked_epoch"] = int(now_pt.timestamp())
 
     # Lazily initialize 190 N2 grammar mastery slots upon entering N2 climb (100% preserving N3 records!)
-    if state["phase"] == "n2_climb" and _N2_SYL:
+    if state["phase"] in ("n2_climb", "n1_sprint") and _N2_SYL:
         n2_pts = state.setdefault("n2_grammar_points", [])
         n2_seen = {p.get("point") for p in n2_pts if isinstance(p, dict)}
         for g in _N2_SYL:
@@ -1620,6 +1628,13 @@ def main():
                     "ok_days": [],
                 })
                 n2_seen.add(g["point"])
+        try:
+            from n2_prep.n2_history_carryover import apply_n2_historical_carryover as _apply_n2_carryover
+            _co_res = _apply_n2_carryover(state)
+            if _co_res.get("grammar_applied") or _co_res.get("vocab_applied") or _co_res.get("cleaned_fp"):
+                print(f"[n2-carryover] merged history: {_co_res}")
+        except Exception as _co_err:
+            print(f"[n2-carryover] warn: {_co_err}")
 
     count = apply_practice_logs(state, study_dt.strftime("%Y%m%d"))
     recompute_summary(state)

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 23:19 PT",
+  "updated_at": "2026-12-06 23:39 PT",
   "exam_date": "2027-07-04",
   "days_left": 210,
   "target_score": "120+ / 180",
@@ -137,18 +137,18 @@
         "gray": 0
       },
       "green": 74,
-      "yellow": 49,
-      "red": 12,
-      "total": 135,
+      "yellow": 51,
+      "red": 14,
+      "total": 139,
       "orange": 0,
       "gray": 0
     },
     "n2_grammar": {
-      "green": 0,
-      "yellow": 3,
+      "green": 15,
+      "yellow": 49,
       "orange": 0,
-      "red": 0,
-      "gray": 187,
+      "red": 13,
+      "gray": 113,
       "total": 190
     }
   },
@@ -20041,19 +20041,19 @@
       "word": "さっと",
       "category": "高频假名与副词",
       "status": "red",
-      "seen": 8,
-      "wrong": 5,
+      "seen": 9,
+      "wrong": 6,
       "streak": 0,
       "classroom_note": "强调动作干脆不拖泥带水：さっと拭く（顺手一擦）",
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 5,
-        "lapses": 6,
-        "last_review": "20261201",
-        "due": "20261202"
+        "reps": 6,
+        "lapses": 7,
+        "last_review": "20261206",
+        "due": "20261207"
       },
-      "last_ng_date": "20261201"
+      "last_ng_date": "20261206"
     },
     {
       "word": "ふと",
@@ -20133,17 +20133,89 @@
       "word": "傾向",
       "category": "汉字读音与训读",
       "status": "red",
-      "seen": 0,
-      "wrong": 0,
+      "seen": 1,
+      "wrong": 1,
       "streak": 0,
       "classroom_note": "",
       "last_ng_date": "20261206",
       "fsrs": {
-        "s": 0.7,
-        "d": 6.2,
-        "reps": 0,
-        "lapses": 1,
+        "s": 0.6,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 2,
         "last_review": "20261206",
+        "due": "20261207"
+      }
+    },
+    {
+      "word": "落ち着く",
+      "category": "N2 复合与动作词汇",
+      "status": "yellow",
+      "streak": 2,
+      "seen": 6,
+      "wrong": 0,
+      "last_ok_date": "20261025",
+      "note": "承接自历史词测记录（4/4 正确）",
+      "fsrs": {
+        "s": 6.0,
+        "d": 5.0,
+        "reps": 6,
+        "lapses": 0,
+        "last_review": "20261025",
+        "due": "20261031"
+      }
+    },
+    {
+      "word": "我慢",
+      "category": "N2 汉字读音与假朋友",
+      "status": "red",
+      "streak": 0,
+      "seen": 3,
+      "wrong": 2,
+      "last_ng_date": "20261022",
+      "note": "承接自历史实错记录（3 测 2 错）",
+      "fsrs": {
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 3,
+        "lapses": 2,
+        "last_review": "20261022",
+        "due": "20261207"
+      }
+    },
+    {
+      "word": "徹底",
+      "category": "N2 汉字读音狙击",
+      "status": "yellow",
+      "streak": 2,
+      "seen": 2,
+      "wrong": 0,
+      "last_ok_date": "20261128",
+      "note": "承接自听后复盘通过记录（2/2）",
+      "fsrs": {
+        "s": 6.0,
+        "d": 5.0,
+        "reps": 2,
+        "lapses": 0,
+        "last_review": "20261128",
+        "due": "20261204"
+      }
+    },
+    {
+      "word": "わざと",
+      "category": "N2 纯假名副词",
+      "status": "red",
+      "streak": 0,
+      "seen": 6,
+      "wrong": 3,
+      "last_ng_date": "20261024",
+      "note": "承接自历史实错记录（易与 わざわざ 混）",
+      "fsrs": {
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 6,
+        "lapses": 3,
+        "last_review": "20261024",
         "due": "20261207"
       }
     }
@@ -23354,6 +23426,8 @@
     "2026-12-07T07:06:03.000Z|N2L-001|N2L-001|印刷会社にパンフレットを発注する",
     "2026-12-07T07:06:13.000Z|N2R-002|傾向|けいこ",
     "2026-12-07T07:06:47.000Z|N2L-002|N2L-002|不确定",
+    "2026-12-07T07:20:11.000Z|VC-さっと|さっと|记词:没记住",
+    "2026-12-07T07:20:16.000Z|VC-傾向|傾向|记词:没记住",
     "grok:463:2026-11-13 23:15",
     "grok:463:2026-11-13 23:15|GROK-463|V-030|",
     "grok:466:2026-11-14 10:00",
@@ -23780,7 +23854,7 @@
     "いらいら": 1796198855,
     "うなずく": 1796198859,
     "ぐっと": 1796106625,
-    "さっと": 1796198872,
+    "さっと": 1796628011,
     "ざっと": 1796198886,
     "じっと": 1796019949,
     "つぶやく": 1796019952,
@@ -23826,7 +23900,7 @@
     "続く": 1796198853,
     "懸念": 1796625368,
     "〜ざるを得ない": 1796625334,
-    "傾向": 1796627173
+    "傾向": 1796628016
   },
   "daily_rituals": {
     "date": "2026-12-07",
@@ -23841,7 +23915,7 @@
     "ga_total_audited": 156
   },
   "study_date": "2026-12-06",
-  "_baked_epoch": 1796627956,
+  "_baked_epoch": 1796629146,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -24431,15 +24505,6 @@
       },
       "last_date": "20261130"
     },
-    "〜ことから": {
-      "top_wrong": "にもかかわらず",
-      "top_count": 2,
-      "total": 2,
-      "counts": {
-        "にもかかわらず": 2
-      },
-      "last_date": "20261121"
-    },
     "〜というより": {
       "top_wrong": "にしたがって",
       "top_count": 1,
@@ -24514,15 +24579,6 @@
         "走りかけた": 1
       },
       "last_date": "20261204"
-    },
-    "〜がたい": {
-      "top_wrong": "にくい",
-      "top_count": 1,
-      "total": 1,
-      "counts": {
-        "にくい": 1
-      },
-      "last_date": "20261123"
     },
     "〜たとえ〜ても": {
       "top_wrong": "さえ",
@@ -25364,7 +25420,10 @@
         "last_review": "20261206",
         "due": "20261210"
       },
-      "last_ok_date": "20261206"
+      "last_ok_date": "20261206",
+      "carryover_note": "承接自 N3 语法记录（〜わけにはいかない）",
+      "carryover_kind": "exact",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-003",
@@ -25390,17 +25449,21 @@
       "family": "被迫与底线",
       "point": "〜ないわけにはいかない",
       "meaning": "按人情世故或职责，不能不做（不得不出席/接受）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261020",
+        "due": "20261023"
+      },
+      "carryover_note": "承接自 Bunpro 模考与 ChatGPT 练习记录（〜ないわけにはいかない）",
+      "carryover_kind": "archive",
+      "last_ok_date": "20261020",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-005",
@@ -25426,17 +25489,22 @@
       "family": "随变化推进",
       "point": "〜にしたがって / 〜にしたがい",
       "meaning": "① 随着前项推进，后项同步变化；② 按照指令/规则行事",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261126",
+        "due": "20261129"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜にしたがって）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261126",
+      "last_ng_date": "20261125",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-007",
@@ -25480,17 +25548,22 @@
       "family": "负面推测与难度",
       "point": "〜がたい",
       "meaning": "从心理、情感或常识上「很难做到」（难以置信/难以原谅/难以理解）",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261124",
+        "due": "20261212"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜がたい）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261124",
+      "last_ng_date": "20261123",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-010",
@@ -25516,17 +25589,22 @@
       "family": "依据与中心",
       "point": "〜に基づいて / 〜に基づき",
       "meaning": "以真实数据、法律、调查或史实作为硬根据展开",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261125",
+        "due": "20261213"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜に基づいて）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261125",
+      "last_ng_date": "20261120",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-012",
@@ -25552,17 +25630,22 @@
       "family": "依据与中心",
       "point": "〜を中心に（して）",
       "meaning": "以某人/某地/某议题为核心向四周辐射展开",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261130",
+        "due": "20261203"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜を中心に）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261130",
+      "last_ng_date": "20261125",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-014",
@@ -25696,17 +25779,22 @@
       "family": "列举与省去",
       "point": "〜をはじめ（として）",
       "meaning": "举出最有代表性的头号例子，其余同类也都包含（以…为首）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261126",
+        "due": "20261129"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜をはじめ）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261126",
+      "last_ng_date": "20261125",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-022",
@@ -25714,17 +25802,21 @@
       "family": "列举与省去",
       "point": "〜抜きで / 〜抜きに（して）",
       "meaning": "① 省掉/不要某个配料或客套（お世辞抜きで）；② 少了某关键因素就干不成（〜抜きには〜ない）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261018",
+        "due": "20261021"
+      },
+      "carryover_note": "承接自 TRY! N3 实测记录（N＋ぬきで，1/1 正确）",
+      "carryover_kind": "archive",
+      "last_ok_date": "20261018",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-023",
@@ -25822,17 +25914,21 @@
       "family": "进行与趋势",
       "point": "〜一方だ",
       "meaning": "朝单一方向一路狂奔停不下来（往往越来越糟或越来越剧烈）",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261125",
+        "due": "20261213"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜一方だ）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261125",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-029",
@@ -25840,17 +25936,22 @@
       "family": "次第家族",
       "point": "〜次第（だ）",
       "meaning": "① 一旦前面做完，立刻马上去做后面（一…就立刻…，后必为意志/未完成）；② 全取决于 N",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261202",
+        "due": "20261208"
+      },
+      "carryover_note": "承接自 N3（〜しだい），N2 补齐「全取决于」义后满绿",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261202",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-030",
@@ -25876,17 +25977,22 @@
       "family": "因果过量",
       "point": "〜あまり / 〜あまりに",
       "meaning": "因为某种情绪或程度「太过了头」，结果闹出意料之外的后果",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3 待攻克记录（〜あまりに）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261114",
+      "last_ng_date": "20261201",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-032",
@@ -25894,17 +26000,22 @@
       "family": "因果过量",
       "point": "〜ばかりに",
       "meaning": "「都怪那一件小错/唯一原因」，结果酿成遗憾的坏后果（就因为…才落得…）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261127",
+        "due": "20261130"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜ばかりに）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261127",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-033",
@@ -25948,17 +26059,22 @@
       "family": "逆接让步",
       "point": "〜くせに",
       "meaning": "明明自己条件/表现那样，居然还好意思…（强烈吐槽、鄙视、不满）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261202"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜くせに）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-036",
@@ -25966,17 +26082,22 @@
       "family": "逆接让步",
       "point": "〜といっても",
       "meaning": "话虽这么说，其实实际程度远没听起来那么夸张（修正预期）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261202"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜といっても）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-037",
@@ -25984,17 +26105,22 @@
       "family": "假设让步",
       "point": "〜としても / 〜にしても",
       "meaning": "退一万步讲，就算假设前面成立，后面结论照样不变",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261130",
+        "due": "20261203"
+      },
+      "carryover_note": "承接自 N3（〜にしても），N2 合练 〜としても",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261130",
+      "last_ng_date": "20261129",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-038",
@@ -26020,17 +26146,22 @@
       "family": "どころ家族",
       "point": "〜どころか",
       "meaning": "别提 A 了，非但没做到 A，反而连更离谱的 B 都出现了（远不止/恰恰相反）",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3 待攻克记录（〜どころか）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261114",
+      "last_ng_date": "20261130",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-040",
@@ -26056,17 +26187,22 @@
       "family": "倾向与样子",
       "point": "〜がちだ / 〜がちの",
       "meaning": "老是容易偏向某种不太好的状态（常常/动不动就…）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261130",
+        "due": "20261203"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜がちだ）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261130",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-042",
@@ -26074,17 +26210,22 @@
       "family": "倾向与样子",
       "point": "〜気味だ",
       "meaning": "隐隐约约有点那股苗头/稍微偏了一点（多指身体不适或轻微趋势）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261202"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜気味）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261124",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-043",
@@ -26110,17 +26251,22 @@
       "family": "倾向与样子",
       "point": "〜っぽい",
       "meaning": "带有某种气质/颜色/脾气（孩子气、容易忘事、偏白），多含轻度吐槽或口语质感",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261124",
+        "due": "20261212"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜っぽい）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261124",
+      "last_ng_date": "20261121",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-045",
@@ -26164,17 +26310,21 @@
       "family": "可能性与绝无",
       "point": "〜っこない",
       "meaning": "口语拍胸脯断定：绝对不可能、想都别想！",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261011",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 TRY! N3 实错记录（〜っこない）",
+      "carryover_kind": "archive",
+      "last_ng_date": "20261011",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-048",
@@ -26200,17 +26350,22 @@
       "family": "もの家族",
       "point": "〜ものだ（本来・感慨・回忆）",
       "meaning": "① 世间常理本该如此；② 感叹时光/变化真惊人；③ た形+ものだ 回忆当年常常…",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261201",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3（〜ものだ 与 〜たものだ），N2 统一多义复核",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261201",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-050",
@@ -26254,17 +26409,21 @@
       "family": "もの家族",
       "point": "〜ものだから / 〜もんだから",
       "meaning": "因为某个客观无奈的小理由，结果就…（带辩解、不好意思的口吻）",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261025",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 TRY! N3 实错记录（〜もので／ものですから）",
+      "carryover_kind": "archive",
+      "last_ng_date": "20261025",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-053",
@@ -26272,17 +26431,22 @@
       "family": "忍无可忍家族",
       "point": "〜ずにはいられない",
       "meaning": "情不自禁、发自内心按捺不住想做某事（忍不住笑/哭/吐槽/感叹）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261202"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜ずにはいられない）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-054",
@@ -26308,17 +26472,22 @@
       "family": "情绪极致家族",
       "point": "〜てたまらない",
       "meaning": "某种生理或心理感受强烈到受不了（想得要命/担心得要命/困得不行）",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261128",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3 待攻克记录（〜てたまらない）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261128",
+      "last_ng_date": "20261201",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-056",
@@ -26362,17 +26531,21 @@
       "family": "二重否定委婉",
       "point": "〜ないことはない",
       "meaning": "不是没有可能/不是做不到（消极勉强承认：硬要说的话也不是不行）",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261130",
+        "due": "20261218"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜ないことはない）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261130",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-059",
@@ -26380,17 +26553,22 @@
       "family": "二重否定委婉",
       "point": "〜というわけではない",
       "meaning": "部分否定：并不是说前面那样就一定意味着…（打破绝对化误解）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261202"
+      },
+      "carryover_note": "承接自 N3（〜わけではない），N2 强化书面体 〜というわけではない",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261125",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-060",
@@ -26398,17 +26576,22 @@
       "family": "二重否定委婉",
       "point": "〜わけがない",
       "meaning": "按道理绝无可能、根本不可能！（比 はずがない 语气更强更笃定）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261128",
+        "due": "20261201"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜わけがない）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261128",
+      "last_ng_date": "20261125",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-061",
@@ -26452,17 +26635,21 @@
       "family": "针对与相关",
       "point": "〜に対して / 〜に対する",
       "meaning": "① 面向某对象采取态度/措施；② 拿 A 和 B 形成鲜明对比（…のに対して）",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261130",
+        "due": "20261218"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜に対して）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261130",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-064",
@@ -26470,17 +26657,22 @@
       "family": "针对与相关",
       "point": "〜に関して / 〜に関する",
       "meaning": "关于某个议题及其周边相关联的一切（比 〜について 更书面正式、范围更广）",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261123",
+        "due": "20261211"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜に関して）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261123",
+      "last_ng_date": "20261122",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-065",
@@ -26488,17 +26680,22 @@
       "family": "前提与之上",
       "point": "〜上で / 〜上の",
       "meaning": "① 先彻底做完 A，在这个前提之上再做 B（〜た上で）；② 在某领域/层面上（〜上［じょう］）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261126",
+        "due": "20261129"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜うえで）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261126",
+      "last_ng_date": "20261125",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-066",
@@ -26506,17 +26703,22 @@
       "family": "前提与之上",
       "point": "〜上（に）",
       "meaning": "好上加好，或雪上加霜（不但 A，而且还加上同方向的 B）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261124",
+        "due": "20261127"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜うえに）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261124",
+      "last_ng_date": "20261123",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-067",
@@ -26560,17 +26762,22 @@
       "family": "不仅而且",
       "point": "〜ばかりか",
       "meaning": "不仅 A，甚至连程度更惊人的 B 也…（书面递进，常配 〜まで / 〜さえ）",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3 待攻克记录（〜ばかりか）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261114",
+      "last_ng_date": "20261201",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-070",
@@ -26614,17 +26821,22 @@
       "family": "不论不管",
       "point": "〜にかかわらず / 〜にもかかわらず",
       "meaning": "【必辨双胞胎】① にかかわらず = 不论（晴雨/经验/赞否）；② にもかかわらず = 尽管（逆接）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261205"
+      },
+      "carryover_note": "承接自 N3（〜にもかかわらず），N2 双胞胎加入 〜にかかわらず",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-073",
@@ -26704,17 +26916,22 @@
       "family": "一瞬间接连",
       "point": "〜た途端（に）",
       "meaning": "就在 A 刚完成的下一毫秒，意想不到的 B 猛然发生了",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261202"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜たとたん）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261123",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-078",
@@ -26776,17 +26993,22 @@
       "family": "刚完成与趁早",
       "point": "〜ないうちに",
       "meaning": "趁着坏变化还没来之前赶紧把事办了（趁还没忘/趁天还没黑）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261201",
+        "due": "20261204"
+      },
+      "carryover_note": "承接自 N3（〜うちに），N2 专项辨析否定侧 〜ないうちに",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261201",
+      "last_ng_date": "20261130",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-082",
@@ -26794,17 +27016,22 @@
       "family": "既然顺便与趁机",
       "point": "〜ついでに",
       "meaning": "顺手牵羊式做副业：办主事 A 的时候顺路把小事 B 一块办了",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261202"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜ついでに）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-083",
@@ -26830,17 +27057,22 @@
       "family": "彻底与做到头",
       "point": "〜切る / 〜切れる / 〜切れない",
       "meaning": "① 彻底做完/到达极限（読み切る、疲れ切る、言い切る）；② 多到/重到根本做不完（数え切れない）",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261126",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3 待攻克记录（〜きる／きれない）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261126",
+      "last_ng_date": "20261204",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-085",
@@ -26866,17 +27098,22 @@
       "family": "反复与只顾",
       "point": "〜てばかりいる / 〜ばかりだ",
       "meaning": "老是干同一件事（带不满吐槽）；与「〜一方だ」近义的「〜ばかりだ（越来越糟）」",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261201",
+        "due": "20261204"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜てばかりいる 与 〜ばかりだ）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261201",
+      "last_ng_date": "20261130",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-087",
@@ -26884,17 +27121,22 @@
       "family": "反复与只顾",
       "point": "〜っぱなし",
       "meaning": "做了个动作就扔在那儿不管了（门开着不关、灯亮着不关、站了一整天）",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261126",
+        "due": "20261214"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜っぱなし）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261126",
+      "last_ng_date": "20261114",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-088",
@@ -26938,17 +27180,21 @@
       "family": "因果书面组",
       "point": "〜につき",
       "meaning": "极简告示牌/公文口吻的「因为…」（立入禁止、改装中につき休業）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261014",
+        "due": "20261017"
+      },
+      "carryover_note": "承接自 TRY! N3 实测记录（N＋につき，1/1 正确）",
+      "carryover_kind": "archive",
+      "last_ok_date": "20261014",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-091",
@@ -26956,17 +27202,22 @@
       "family": "因果书面组",
       "point": "〜ことから",
       "meaning": "正因为某个特征或线索，由此得名、由此判断或引发某事",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261125",
+        "due": "20261213"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜ことから）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261125",
+      "last_ng_date": "20261121",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-092",
@@ -26974,17 +27225,21 @@
       "family": "因果书面组",
       "point": "〜ことだから",
       "meaning": "以我平时对某人性格的了解，他肯定会…（熟人推测）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261011",
+        "due": "20261014"
+      },
+      "carryover_note": "承接自 TRY! N3 实测记录（N＋のことだから，1/1 正确）",
+      "carryover_kind": "archive",
+      "last_ok_date": "20261011",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-093",
@@ -26992,17 +27247,22 @@
       "family": "正因与既然",
       "point": "〜からこそ",
       "meaning": "恰恰正是因为这个理由（排他性强调），才格外如此",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261115",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3 待攻克记录（〜からこそ）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261115",
+      "last_ng_date": "20261201",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-094",
@@ -27046,17 +27306,21 @@
       "family": "不仅如此还",
       "point": "〜ばかりでなく",
       "meaning": "不仅如此，而且还…（常呼应 〜も，比 〜だけでなく 稍正式）",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261126",
+        "due": "20261214"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜ばかりでなく）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-097",
@@ -27136,17 +27400,21 @@
       "family": "通过与借助",
       "point": "〜を通じて / 〜を通して",
       "meaning": "① 通过某媒介/渠道/中间人；② 贯穿整个时间段（一年を通じて）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261014",
+        "due": "20261017"
+      },
+      "carryover_note": "承接自 TRY! N3 实测记录（〜を通じて／を通して，3 中 2 对）",
+      "carryover_kind": "archive",
+      "last_ok_date": "20261014",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-102",
@@ -27244,17 +27512,22 @@
       "family": "衡量与评价",
       "point": "〜にしては",
       "meaning": "照他这个身份/年龄/价位来看，实际表现却出乎意料（反差评价）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261202"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜にしては）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261125",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-108",
@@ -27370,17 +27643,21 @@
       "family": "比较与不如",
       "point": "〜に比べ（て） / 〜に比べれば",
       "meaning": "拿两者放一起比（书面常省略 て 直接用 に比べ）",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261217"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜に比べて）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261129",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-115",
@@ -27424,17 +27701,21 @@
       "family": "极端程度",
       "point": "〜ほど〜はない",
       "meaning": "最高级：世上再没有比这更…的了（无出其右）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261018",
+        "due": "20261021"
+      },
+      "carryover_note": "承接自 TRY! N3 实测记录（〜ほど…はない，1/1 正确）",
+      "carryover_kind": "archive",
+      "last_ok_date": "20261018",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-118",
@@ -27514,17 +27795,22 @@
       "family": "理所当然与难怪",
       "point": "〜はずだ / 〜わけだ（N2深度辨析）",
       "meaning": "N2 高频复考区分：はずだ = 事前按依据推理「理应如此」；わけだ = 看到结果后恍然大悟「怪不得」",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261127",
+        "due": "20261130"
+      },
+      "carryover_note": "承接自 N3（〜はずだ 与 〜わけだ），N2 深度辨析",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261127",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-123",
@@ -27532,17 +27818,22 @@
       "family": "绝非小事与充满",
       "point": "〜だらけ",
       "meaning": "满眼全是不想要的脏乱差或麻烦（满是错字、满身是泥、满是伤痕）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261201",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜だらけ）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261201",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-124",
@@ -27586,17 +27877,22 @@
       "family": "顺应与乘势",
       "point": "〜にかけて",
       "meaning": "从时间/空间 A 一带一直延续笼罩到 B 一带（界限柔和，不像 まで 那么死板）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261126",
+        "due": "20261129"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜にかけて）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261126",
+      "last_ng_date": "20261125",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-127",
@@ -27730,17 +28026,22 @@
       "family": "既然如此与干脆",
       "point": "〜くらい / 〜ほど（程度举例）",
       "meaning": "N2 程度夸张表达：忙到连饭都顾不上吃、感动到说不出话",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261123",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3 待攻克记录（〜くらい／ぐらい）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261123",
+      "last_ng_date": "20261201",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-135",
@@ -27766,17 +28067,22 @@
       "family": "只限于与专门",
       "point": "〜ばかり（原因/刚刚/光顾）",
       "meaning": "N2 梳理 ばかり 高阶义：「〜てばかり」「〜ばかりか」「〜ばかりに」「〜んばかり（差点就要…）」",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261128",
+        "due": "20261204"
+      },
+      "carryover_note": "承接自 N3（〜ばかり 与 〜ばかりだ），N2 补齐高阶义",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261128",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-137",
@@ -27802,17 +28108,22 @@
       "family": "无论如何与总归",
       "point": "〜に違いない",
       "meaning": "说话人凭直觉或线索百分之九十九确信：肯定没错、一定是！",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261126",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3 待攻克记录（〜にちがいない）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261126",
+      "last_ng_date": "20261130",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-139",
@@ -27874,17 +28185,21 @@
       "family": "只要就与一旦",
       "point": "〜さえ〜ば",
       "meaning": "把全部条件压缩到唯一底线：只要满足这唯一一条，其他全都能解决！",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261201",
+        "due": "20261219"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜さえ〜ば）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261201",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-143",
@@ -27892,17 +28207,21 @@
       "family": "只要就与一旦",
       "point": "〜でさえ / 〜さえ",
       "meaning": "举出最极端的例子：连那么厉害/那么简单的对象都这样，别人更不用说了",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261126",
+        "due": "20261214"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜さえ）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-144",
@@ -27946,17 +28265,21 @@
       "family": "全靠与托福",
       "point": "〜おかげで / 〜せいで（N2复合）",
       "meaning": "N2 考场陷阱：用「〜おかげで」故意说反话讽刺，以及与「〜ばかりに」「〜あまり」区分",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261126",
+        "due": "20261202"
+      },
+      "carryover_note": "承接自 N3（〜おかげで 与 〜せいで 均已掌握），N2 补反话讽刺陷阱",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-147",
@@ -27982,17 +28305,21 @@
       "family": "传闻与据说",
       "point": "〜とのことだ",
       "meaning": "商务、新闻或转述留言的正式「据说/对方转告说」（比 そうだ 更正式礼貌）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261014",
+        "due": "20261020"
+      },
+      "carryover_note": "承接自 TRY! N3 实测记录（〜とのことだ，6 中 5 对）",
+      "carryover_kind": "archive",
+      "last_ok_date": "20261014",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-149",
@@ -28000,17 +28327,22 @@
       "family": "传闻与据说",
       "point": "〜ということだ / 〜とか",
       "meaning": "① 正式转述听闻；② 归纳总结「也就是说…」；③ 〜とか 表不确定的小道传闻「听说好像…」",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261201",
+        "due": "20261204"
+      },
+      "carryover_note": "承接自 N3（〜ということだ），N2 合练 〜とか",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261201",
+      "last_ng_date": "20261130",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-150",
@@ -28054,17 +28386,22 @@
       "family": "无意与不知不觉",
       "point": "〜うちに / 〜ないうちに（深化）",
       "meaning": "N2 深化考「在持续做 A 的过程中，不知不觉自然发生了 B」（聴いているうちに慣れた）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261201",
+        "due": "20261204"
+      },
+      "carryover_note": "承接自 N3（〜うちに），N2 深化不知不觉变化义",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261201",
+      "last_ng_date": "20261130",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-153",
@@ -28090,17 +28427,21 @@
       "family": "刚一就与每次",
       "point": "〜たびに",
       "meaning": "每一次发生 A，都必定同步触发 B（每逢…就…）",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261122",
+        "due": "20261210"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜たびに）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261122",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-155",
@@ -28162,17 +28503,22 @@
       "family": "敬语与郑重句型",
       "point": "〜させていただく（N2深化）",
       "meaning": "征得许可并怀着感激来做某事（商务开场白、公告、致谢高频，辨析滥用陷阱）",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261128",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 TRY! N3 实错记录（〜させていただく）与 N3（〜させてもらう）",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261128",
+      "last_ng_date": "20261127",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-159",
@@ -28180,17 +28526,22 @@
       "family": "敬语与郑重句型",
       "point": "〜ていただく / 〜てくださる / 〜てさしあげる",
       "meaning": "N2 听力问题 1/2/4 必杀技：一秒锁定「谁给谁做、主语到底是谁」",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261201",
+        "due": "20261204"
+      },
+      "carryover_note": "承接自 N3 授受敬语与活用记录（〜ていただく／てくださる）",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261201",
+      "last_ng_date": "20261129",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-160",
@@ -28198,17 +28549,22 @@
       "family": "敬语与郑重句型",
       "point": "〜お〜になる / 〜お〜する（謙譲・尊敬）",
       "meaning": "N2 商务听力核心：区分「对方尊贵的动作」与「我方恭敬地为对方效劳」",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261130",
+        "due": "20261203"
+      },
+      "carryover_note": "承接自 N3 尊谦敬语与活用记录（お〜になる／お〜する）",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261130",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-161",
@@ -28234,17 +28590,22 @@
       "family": "假定与反事实",
       "point": "〜としたら / 〜とすれば",
       "meaning": "假设真出现某种情况的话（基于假设展开推理或表态）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261124",
+        "due": "20261127"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜としたら）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261124",
+      "last_ng_date": "20261123",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-163",
@@ -28288,17 +28649,22 @@
       "family": "限定与唯一",
       "point": "〜しかない / 〜より仕方がない",
       "meaning": "口语最常用：没办法，只能这么办了（与 ざるを得ない / ほかない 做全套收束对比）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261128",
+        "due": "20261204"
+      },
+      "carryover_note": "承接自 N3（〜しかない），N2 合练 〜より仕方がない",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261128",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-166",
@@ -28306,17 +28672,22 @@
       "family": "限定与唯一",
       "point": "〜だけだ / 〜ばかりだ（限定收束）",
       "meaning": "除了这么做别无他法，或仅仅如此别无深意（あとは結果を待つだけだ）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261128",
+        "due": "20261204"
+      },
+      "carryover_note": "承接自 N3（〜ばかりだ），N2 限定收束对比",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261128",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-167",
@@ -28324,17 +28695,21 @@
       "family": "话题引出与定义",
       "point": "〜といえば / 〜といったら",
       "meaning": "① 提起某个词立刻联想到最典型代表；② 顺着刚才的话茬岔开引出新话题",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261023",
+        "due": "20261029"
+      },
+      "carryover_note": "承接自 TRY! N3 实测记录（〜といえば 10/10，〜といったら 待复核）",
+      "carryover_kind": "archive",
+      "last_ok_date": "20261023",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-168",
@@ -28342,17 +28717,21 @@
       "family": "话题引出与定义",
       "point": "〜というと / 〜というのは",
       "meaning": "① 追问确认「你说的那个指的是…吗？」；② 一说到某事物，通常给人的普遍印象",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261023",
+        "due": "20261029"
+      },
+      "carryover_note": "承接自 TRY! N3 与 Bunpro 实测记录（〜というと／というのは）",
+      "carryover_kind": "archive",
+      "last_ok_date": "20261023",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-169",
@@ -28360,17 +28739,22 @@
       "family": "书面连接与原因",
       "point": "〜ため（に） / 〜ゆえ（に）",
       "meaning": "极高雅书面因果：正因如此（若さゆえの過ち = 年轻气盛犯的错）",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261123",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3（〜ために 原因待攻克），N2 补书面因果 〜ゆえに",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261123",
+      "last_ng_date": "20261201",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-170",
@@ -28378,17 +28762,22 @@
       "family": "书面连接与原因",
       "point": "〜につき / 〜によって（深化）",
       "meaning": "N2 阅读必考四义总清点：① 手段方法；② 原因；③ 被动行为者；④ 因人/因地而异（人によって違う）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261205"
+      },
+      "carryover_note": "承接自 N3（〜によって）与 TRY! N3（〜につき）",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261124",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-171",
@@ -28396,8 +28785,8 @@
       "family": "命令与劝告书面",
       "point": "〜こと（公文指示）",
       "meaning": "公告、试卷说明、制度条文的硬性规定：必须… / 不得…",
-      "status": "yellow",
-      "streak": 1,
+      "status": "gray",
+      "streak": 0,
       "ok_days": [],
       "fsrs": {
         "s": 1.0,
@@ -28406,8 +28795,7 @@
         "lapses": 0,
         "last_review": "",
         "due": "20261206"
-      },
-      "last_ok_date": "20261206"
+      }
     },
     {
       "id": "N2G-172",
@@ -28415,17 +28803,22 @@
       "family": "命令与劝告书面",
       "point": "〜べきだ / 〜べきではない（深化）",
       "meaning": "从道义、常识或长远利益出发「理应做 / 不该做」（区分 なければならない 外部硬义务）",
-      "status": "gray",
+      "status": "red",
       "streak": 0,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
-        "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "s": 0.8,
+        "d": 7.2,
+        "reps": 1,
+        "lapses": 1,
+        "last_review": "20261123",
+        "due": "20261207"
+      },
+      "carryover_note": "承接自 N3 待攻克记录（〜べきだ）与 TRY! N3 实错",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261123",
+      "last_ng_date": "20261201",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-173",
@@ -28433,17 +28826,22 @@
       "family": "顺手与趁便进阶",
       "point": "〜ついでに / 〜かたわら",
       "meaning": "一边干着本职主业，同时在业余坚持做另一件很有分量的事（斜杠青年句型）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 3.2,
+        "d": 5.2,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261129",
+        "due": "20261202"
+      },
+      "carryover_note": "承接自 N3（〜ついでに），N2 补书面斜杠句型 〜かたわら",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261129",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-174",
@@ -28451,17 +28849,22 @@
       "family": "顺手与趁便进阶",
       "point": "〜ながら（も）",
       "meaning": "N2 深化逆接用法：虽然处于某种不利条件，却依然做到令人佩服的事（狭いながらも楽しい）",
-      "status": "gray",
-      "streak": 0,
+      "status": "green",
+      "streak": 3,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
-        "d": 5.0,
-        "reps": 0,
+        "s": 18.0,
+        "d": 4.5,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261202",
+        "due": "20261220"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜ながらも）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261202",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-175",
@@ -28505,17 +28908,22 @@
       "family": "状态与一味",
       "point": "〜きり / 〜っきり",
       "meaning": "① 做了那一次之后就再也没下文了（会ったきり）；② 只剩下那么一丁点（二人っきり）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261128",
+        "due": "20261204"
+      },
+      "carryover_note": "承接自 N3 语法记录（〜きり）",
+      "carryover_kind": "exact",
+      "last_ok_date": "20261128",
+      "last_ng_date": "20261126",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-178",
@@ -28523,17 +28931,21 @@
       "family": "状态与一味",
       "point": "〜まま（N2书面深化）",
       "meaning": "保持原样未变；N2 重点考「〜たままにする（放任不管）」与「思うがまま（随心所欲）」",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 2,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 6.0,
         "d": 5.0,
-        "reps": 0,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261122",
+        "due": "20261128"
+      },
+      "carryover_note": "承接自 N3 已掌握记录（〜まま），N2 补书面深化用法",
+      "carryover_kind": "deepen",
+      "last_ok_date": "20261122",
+      "_carryover_v1": true
     },
     {
       "id": "N2G-179",
@@ -29049,5 +29461,6 @@
       "省く",
       "奪う"
     ]
-  }
+  },
+  "_n2_history_carryover_v1": true
 }

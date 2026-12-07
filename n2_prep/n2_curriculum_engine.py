@@ -1266,10 +1266,27 @@ def select_n2_daily_quiz_deck(
             chosen_ids.add(p["id"])
 
     # 1. Today's 1-2 brand-new N2 grammar points (Teach-First, capped strictly at 2/day so never overwhelming!)
+    # Skip points already green (3/3 mastered via verified N3 carryover) so new slots never waste time.
     gram_added = 0
-    for g in get_day_new_grammar(clamped_day)[:2]:
-        if g["id"] in by_id and gram_added < n2_gram_budget:
+    for g in get_day_new_grammar(clamped_day):
+        if gram_added >= min(2, n2_gram_budget):
+            break
+        if g["id"] in by_id:
+            _st_new = str((n2_status_map.get(g["point"]) or {}).get("status") or "gray")
+            if _st_new == "green":
+                continue
             _add(by_id[g["id"]])
+            gram_added += 1
+    if gram_added < min(2, n2_gram_budget):
+        for p in sorted(n2_bank, key=lambda x: (abs(int(x.get("day") or 999) - clamped_day), int(x.get("day") or 999), x["id"])):
+            if gram_added >= min(2, n2_gram_budget):
+                break
+            if p["id"] in chosen_ids:
+                continue
+            _st_cand = str((n2_status_map.get(p["point_key"]) or {}).get("status") or "gray")
+            if _st_cand == "green":
+                continue
+            _add(p)
             gram_added += 1
 
     # 2. Due spaced callbacks (+1 / +5 / +14 days) up to grammar budget

@@ -321,10 +321,18 @@ def _recompute_state_summary(state: dict) -> None:
         }
 
 
+def _active_grammar_section(state: dict) -> tuple[str, str]:
+    ph = str(state.get("phase") or "n3_sprint")
+    if ph in ("n2_climb", "n1_sprint") and state.get("n2_grammar_points"):
+        return "n2_grammar_points", "point"
+    return "grammar_points", "name"
+
+
 def _compute_pillar_snapshot(state: dict, plan_ymd: str) -> dict[str, dict]:
     out = {}
+    gram_sec, _ = _active_grammar_section(state)
     for sec, key, label in (
-        ("grammar_points", "grammar", "语法"),
+        (gram_sec, "grammar", "语法"),
         ("henkei_points", "henkei", "活用"),
         ("listening_points", "listening", "听力"),
         ("vocab_tracked", "vocab", "词汇"),
@@ -373,7 +381,8 @@ def _build_7day_ledger(
 ) -> list[dict]:
     # Count graduations per study day from n3_live_state last_ok_date where status == green
     grad_by_day: Counter[str] = Counter()
-    for sec in ("grammar_points", "henkei_points", "listening_points", "vocab_tracked"):
+    gram_sec, _ = _active_grammar_section(state)
+    for sec in (gram_sec, "henkei_points", "listening_points", "vocab_tracked"):
         for it in state.get(sec, []) or []:
             if isinstance(it, dict) and str(it.get("status")) == "green":
                 okd = _norm_ymd(it.get("last_ok_date") or "")
@@ -490,8 +499,9 @@ def _analyze_clusters_and_steering(
     # Harvestable 2/3 items (non-resting: unseen >=2d or hesitant)
     hes_set = set((state.get("hesitant_points") or {}).keys())
     harvestable = []
+    _gsec_h, _gkf_h = _active_grammar_section(state)
     for sec, kf in (
-        ("grammar_points", "name"),
+        (_gsec_h, _gkf_h),
         ("henkei_points", "id"),
         ("listening_points", "id"),
         ("vocab_tracked", "word"),
@@ -512,7 +522,7 @@ def _analyze_clusters_and_steering(
             if ds >= min_gap:
                 harvestable.append({
                     "key": k,
-                    "name": disp_map.get(k, str(it.get("name") or it.get("word") or k)),
+                    "name": disp_map.get(k, str(it.get("point") or it.get("name") or it.get("word") or k)),
                     "section": sec,
                     "days_since": ds,
                     "hesitant": is_hes,
