@@ -2991,7 +2991,22 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     assert "—" not in gb_md and "——" not in gb_md, "Em dash leaked into grok_daily_brief.md!"
     assert not re.search(r"docs\.google\.com/document/d/[A-Za-z0-9_-]{15,}", gb_md) and "@gmail.com" not in gb_md, "Private Doc URL or email leaked into grok_daily_brief.md!"
     assert "（画面：）" not in gb_md and "3. JLPT 词汇 Bot" in gb_md and "1. JLPT 语法 Bot" in gb_md, "grok_daily_brief.md malformed!"
-    print(f"[PASS 44/44] v125 Intensive Listening Studio + ChatGPT Immersion + Visual Ledger ({len(l_pts)} N2L + {len(r_pts)} N2R + {len(n2l.N2_LISTENING_LEXICON)} N2L lex) verified!")
+    # 8. v127 Vocab Zero-Blank-Meaning & N3 Carryover Guard in compiled index.html
+    idx_html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    m_data = re.search(r"const DATA = (\{.*?\});\n", idx_html)
+    assert m_data, "index.html missing DATA payload!"
+    d_obj = json.loads(m_data.group(1))
+    vc_map = d_obj.get("vocab_cards") or {}
+    w_map = d_obj.get("words") or {}
+    for cw in ("さっと", "都合", "諦める", "象徴"):
+        assert cw in vc_map and (vc_map[cw].get("zh_card") or vc_map[cw].get("zh")), f"index.html missing vocab meaning for {cw}"
+        assert cw in w_map, f"index.html DATA.words missing carryover word {cw}"
+    blank_zh = [k for k, v in vc_map.items() if not str((v or {}).get("zh_card") or (v or {}).get("zh") or "").strip()]
+    assert not blank_zh, f"index.html vocab_cards has blank meaning entries: {blank_zh[:5]}"
+    n2_vitems = ((d_obj.get("mastery") or {}).get("vocab") or {}).get("items") or []
+    miss_wa = [it["name"] for it in n2_vitems if not (vc_map.get(it["name"]) or {}).get("word_audio")]
+    assert not miss_wa, f"index.html N2 vocab items missing studio word_audio: {miss_wa[:5]}"
+    print(f"[PASS 44/44] v127 Intensive Listening Studio + Vocab Carryover Zero-Blank-Meaning + 100% Studio Audio ({len(l_pts)} N2L + {len(r_pts)} N2R + {len(n2l.N2_LISTENING_LEXICON)} N2L lex + {len(vc_map)} vocab cards) verified!")
 
 
 def main() -> int:

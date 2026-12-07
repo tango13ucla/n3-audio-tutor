@@ -736,11 +736,13 @@ try:
         select_n2_daily_quiz_deck as _select_n2_quiz_deck,
     )
     from n2_prep.n2_grammar_syllabus import N2_GRAMMAR_SYLLABUS as _N2_SYLLABUS
+    from n2_prep.n2_vocab_architecture import get_kanji_onyomi_rule as _get_kanji_onyomi_rule
     _phase_info = _get_phase_info(plan_date_str)
 except Exception:
     _build_n2_qbank = None
     _build_n2_vcards = None
     _select_n2_quiz_deck = None
+    _get_kanji_onyomi_rule = None
     _N2_SYLLABUS = []
     _phase_info = {
         "study_date": plan_date_str,
@@ -1865,6 +1867,18 @@ for vw in all_vc_keys:
         "word_audio": w_aud,
         "ask_audio": ask_aud,
     }
+    rich_words.setdefault(vw, {
+        "head": vw,
+        "kana": spec["kana"],
+        "pitch": spec.get("pitch", ""),
+        "pos": "N3語彙",
+        "zh": clean_zen_text(str(spec.get("zh") or "").split(" · ")[0]),
+        "tip": clean_zen_text(spec.get("twin", "")),
+        "mnemonic": _vc_distilled,
+        "mnemonic_cue": _vc_cue,
+        "mnemonic_scene": _vc_scene,
+        "audio": w_aud,
+    })
 
 # Anti-Interference Confusable Twin Graph (Nation 2000; Tinkham 1997; Waring 1997)
 CONFUSABLE_VOCAB_GROUPS = [
@@ -1946,12 +1960,18 @@ if active_phase in ("n2_climb", "n1_sprint") and _N2_SYLLABUS and _build_n2_vcar
 
     _n2_vc_raw = _build_n2_vcards()
     vocab_items = []
-    vocab_cards_payload = {}
+    # Preserve N3/carryover vocab_cards_payload so active session queues, Grok weak words & lookups NEVER render blank meaning!
+    if _get_kanji_onyomi_rule is not None:
+        for _cw, _cobj in vocab_cards_payload.items():
+            if isinstance(_cobj, dict) and _cobj.get("mode") == "kanji_read" and not _cobj.get("onyomi_rule"):
+                _c_rule = clean_zen_text(_get_kanji_onyomi_rule(_cw, str(_cobj.get("kana") or "")))
+                if _c_rule:
+                    _cobj["onyomi_rule"] = _c_rule
     for _vw, _vc in _n2_vc_raw.items():
         _v_st = v_state_map.get(_vw) or {"status": "gray", "streak": 0}
         _tier, _mstate, _streak = norm_tier_meta(_v_st)
         _vc_aud = vc_audio_manifest.get(_vw) or {}
-        _w_aud = resolve_word_audio(_vw) or _resolve_optional_mp3(str(_vc.get("audio") or ""))
+        _w_aud = _vc_aud.get("word") or resolve_word_audio(_vw) or _resolve_optional_mp3(str(_vc.get("audio") or ""))
         _front_aud = _vc_aud.get("front") or (_w_aud if _vc["mode"] == "kana_meaning" else "")
         _rev_aud = _vc_aud.get("rev") or _w_aud
         _full_aud = _vc_aud.get("full") or _rev_aud or _w_aud
@@ -2664,7 +2684,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v126"
+SW_CACHE_NAME = "n3-studio-tutor-v127"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -25010,36 +25030,60 @@ function ensureVocabSession(forceNewBatch) {
   if (!forceNewBatch && A.vocabSess && A.vocabSess.date === DATA.plan_date && Array.isArray(A.vocabSess.queue)) {
     const byKey = getVocabMasteryLookup();
     const refSet = new Set(Array.isArray(A.vocabSess.refreshWords) ? A.vocabSess.refreshWords : []);
-    const filtered = A.vocabSess.queue.filter(sw => {
-      if (typeof vcVoiceState !== "undefined" && vcVoiceState && vcVoiceState.pendingPopWord === sw) return true;
-      if (refSet.has(sw)) return true;
+    const kept = [];
+    let doneDropped = 0;
+    let invalidDropped = 0;
+    A.vocabSess.queue.forEach(sw => {
+      if (typeof vcVoiceState !== "undefined" && vcVoiceState && vcVoiceState.pendingPopWord === sw) {
+        kept.push(sw);
+        return;
+      }
+      const sp = getVocabCardSpec(sw);
+      if (!sp || !String(sp.zh_card || sp.zh || "").trim()) {
+        invalidDropped += 1;
+        return;
+      }
+      if (refSet.has(sw)) {
+        kept.push(sw);
+        return;
+      }
       const it = byKey[sw] || null;
-      return getEffectiveMastery((it && it.key) || sw, sw).tier !== "done";
+      if (getEffectiveMastery((it && it.key) || sw, sw).tier === "done") {
+        doneDropped += 1;
+        return;
+      }
+      kept.push(sw);
     });
-    if (filtered.length !== A.vocabSess.queue.length) {
-      const diff = A.vocabSess.queue.length - filtered.length;
-      A.vocabSess.queue = filtered;
-      A.vocabSess.cleared = Math.min(A.vocabSess.total || 0, (A.vocabSess.cleared || 0) + diff);
+    if (doneDropped > 0 || invalidDropped > 0) {
+      A.vocabSess.queue = kept;
+      if (doneDropped > 0) {
+        A.vocabSess.cleared = Math.min(A.vocabSess.total || 0, (A.vocabSess.cleared || 0) + doneDropped);
+      }
+      if (invalidDropped > 0) {
+        A.vocabSess.total = (A.vocabSess.cleared || 0) + A.vocabSess.queue.length;
+      }
     }
-    const clearedSet = new Set(Array.isArray(A.vocabSess.clearedWords) ? A.vocabSess.clearedWords : []);
-    const tappedSet = new Set(Array.isArray(A.tappedWords) ? A.tappedWords : []);
-    const urgent = (Array.isArray(DATA.recent_weak_words) ? DATA.recent_weak_words : []).filter(sw => {
-      if (!sw || clearedSet.has(sw) || A.vocabSess.queue.includes(sw)) return false;
-      const it = byKey[sw] || null;
-      return getEffectiveMastery((it && it.key) || sw, sw).tier === "todo";
-    });
-    if (urgent.length > 0 && A.vocabSess.queue.length > 1) {
-      const headCard = A.vocabSess.queue[0];
-      const rest = A.vocabSess.queue.slice(1);
-      const keepCap = Math.max(0, VOCAB_BATCH_SIZE - (A.vocabSess.cleared || 0) - 1);
-      const mergedRest = urgent.concat(rest.filter(w => tappedSet.has(w) || !urgent.includes(w))).slice(0, Math.max(rest.length, keepCap));
-      A.vocabSess.queue = [headCard].concat(mergedRest);
-      A.vocabSess.total = (A.vocabSess.cleared || 0) + A.vocabSess.queue.length;
+    if (!(invalidDropped > 0 && A.vocabSess.queue.length === 0 && (A.vocabSess.cleared || 0) === 0)) {
+      const clearedSet = new Set(Array.isArray(A.vocabSess.clearedWords) ? A.vocabSess.clearedWords : []);
+      const tappedSet = new Set(Array.isArray(A.tappedWords) ? A.tappedWords : []);
+      const urgent = (Array.isArray(DATA.recent_weak_words) ? DATA.recent_weak_words : []).filter(sw => {
+        if (!sw || clearedSet.has(sw) || A.vocabSess.queue.includes(sw)) return false;
+        const it = byKey[sw] || null;
+        return getEffectiveMastery((it && it.key) || sw, sw).tier === "todo";
+      });
+      if (urgent.length > 0 && A.vocabSess.queue.length > 1) {
+        const headCard = A.vocabSess.queue[0];
+        const rest = A.vocabSess.queue.slice(1);
+        const keepCap = Math.max(0, VOCAB_BATCH_SIZE - (A.vocabSess.cleared || 0) - 1);
+        const mergedRest = urgent.concat(rest.filter(w => tappedSet.has(w) || !urgent.includes(w))).slice(0, Math.max(rest.length, keepCap));
+        A.vocabSess.queue = [headCard].concat(mergedRest);
+        A.vocabSess.total = (A.vocabSess.cleared || 0) + A.vocabSess.queue.length;
+      }
+      if (A.vocabSess.queue.length === 0 && (A.vocabSess.total || 0) > 0) {
+        A.vocabSess.done = true;
+      }
+      return A.vocabSess;
     }
-    if (A.vocabSess.queue.length === 0 && (A.vocabSess.total || 0) > 0) {
-      A.vocabSess.done = true;
-    }
-    return A.vocabSess;
   }
 
   const queue = curateVocabBatch(VOCAB_BATCH_SIZE);
@@ -25452,7 +25496,7 @@ function cycleVocabEarTrack(ev) {
   try { localStorage.setItem("n2_vc_ear_track", vcEarTrackMode); } catch (_) {}
   const labels = {
     mixed: "双轨听词 · 一半盲听一半看字",
-    ear: "纯盲听 · 先听音不看汉字",
+    ear: "纯盲听 · 先听音不看字",
     read: "看字考音 · 专攻汉字读音"
   };
   if (typeof showZenToast === "function") showZenToast(labels[vcEarTrackMode] || "双轨听词");
@@ -25461,11 +25505,17 @@ function cycleVocabEarTrack(ev) {
 }
 
 function isEarFirstGradCard(card) {
-  if (!card || card.mode !== "kanji_read") return false;
+  if (!card) return false;
   const sess = A.vocabSess;
   if (sess && Array.isArray(sess.failedWords) && sess.failedWords.includes(card.word)) return false;
   const hasAud = !!(card.word_audio || card.front_audio || card.full_audio);
   if (!hasAud) return false;
+  if (card.mode !== "kanji_read") {
+    if ((DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") && vcEarTrackMode === "ear" && !isKanaRecallGradCard(card)) {
+      return true;
+    }
+    return false;
+  }
   const eff = getEffectiveMastery(card.key, card.word);
   if ((eff.streak || 0) === 2) return true;
   if (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") {
@@ -38728,8 +38778,8 @@ vm.runInNewContext(`(() => {
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v126")) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v126 cache tag");
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v127")) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v127 cache tag");
   }
   // Test 1-tap ChatGPT magic sync link ingestion (?ext=gpt&ok=...&weak=...&pit=...&note=...)
   const fakeExtParams = new URLSearchParams("ext=gpt&ok=〜ざるを得ない&weak=〜わけにはいかない&pit=納得なっとく漏促音,常識じょうしき&note=N3日本語で会話OK");
@@ -38818,6 +38868,8 @@ vm.runInNewContext(`(() => {
       const sess52 = ensureVocabSession(false);
       const origQ52 = sess52.queue.slice();
       const origF52 = Array.isArray(sess52.failedWords) ? sess52.failedWords.slice() : [];
+      const origT52 = sess52.total;
+      const origC52 = sess52.cleared;
       try {
         sess52.queue = [ruleWord];
         sess52.failedWords = [];
@@ -38829,12 +38881,51 @@ vm.runInNewContext(`(() => {
         }
         revealVocabCard(false);
         const vBoxAfter = document.getElementById("vocab-stage-box");
-        if (!vBoxAfter || !vBoxAfter.innerHTML.includes("vc-onyomi-pill")) {
-          throw new Error("Self-test 52 failed: N2 revealed vocab card missing On-yomi rule pill");
+        if (!vBoxAfter || !vBoxAfter.innerHTML.includes("vc-onyomi-pill") || !vBoxAfter.innerHTML.includes("vc-zh-box")) {
+          throw new Error("Self-test 52 failed: N2 revealed vocab card missing On-yomi rule pill or Chinese meaning");
+        }
+        // v126 regression: N3 carryover pure-kana card (さっと) + 100% non-empty meaning + 100% N2 word_audio + orphan filter
+        const emptyZhKeys = Object.keys(DATA.vocab_cards || {}).filter(k => {
+          const c = DATA.vocab_cards[k];
+          return !c || !String(c.zh_card || c.zh || "").trim();
+        });
+        if (emptyZhKeys.length > 0) {
+          throw new Error("Self-test 52 failed: vocab_cards entries missing Chinese meaning: " + emptyZhKeys.slice(0, 5).join(","));
+        }
+        const n2MissingAud = (DATA.mastery.vocab.items || []).filter(it => {
+          if (it.family === "今日查词") return false;
+          const c = DATA.vocab_cards && DATA.vocab_cards[it.name];
+          return !c || !c.word_audio;
+        });
+        if (n2MissingAud.length > 0) {
+          throw new Error("Self-test 52 failed: N2 vocab cards missing studio word_audio: " + n2MissingAud.slice(0, 5).map(x => x.name).join(","));
+        }
+        const sattoSpec = getVocabCardSpec("さっと");
+        if (!sattoSpec || !sattoSpec.zh_card || !sattoSpec.chunk_ja.includes("片付ける") || !DATA.words["さっと"]) {
+          throw new Error("Self-test 52 failed: N3 carryover word さっと lost meaning/chunk/words entry in N2 mode");
+        }
+        sess52.queue = ["さっと", "__不存在的空词__"];
+        sess52.failedWords = [];
+        ensureVocabSession(false);
+        if (sess52.queue.includes("__不存在的空词__") || sess52.queue[0] !== "さっと") {
+          throw new Error("Self-test 52 failed: ensureVocabSession did not filter empty-meaning orphan while preserving valid carryover さっと");
+        }
+        vcRevealed = false;
+        renderVocabStage();
+        const vSattoPre = document.getElementById("vocab-stage-box");
+        if (!vSattoPre || !vSattoPre.innerHTML.includes("vc-ear-orb-wrap")) {
+          throw new Error("Self-test 52 failed: 纯盲听 mode did not activate blind-ear orb on kana word さっと");
+        }
+        revealVocabCard(false);
+        const vSattoAfter = document.getElementById("vocab-stage-box");
+        if (!vSattoAfter || !vSattoAfter.innerHTML.includes("vc-zh-box") || !vSattoAfter.innerHTML.includes("麻利收拾")) {
+          throw new Error("Self-test 52 failed: さっと revealed card missing Chinese meaning 麻利收拾");
         }
       } finally {
         sess52.queue = origQ52;
         sess52.failedWords = origF52;
+        sess52.total = origT52;
+        sess52.cleared = origC52;
         vcRevealed = false;
       }
     } finally {
