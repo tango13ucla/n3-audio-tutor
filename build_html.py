@@ -2650,6 +2650,18 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
+SW_CACHE_NAME = "n3-studio-tutor-v121"
+if plan_date_str <= "2027-02-28":
+    _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
+elif plan_date_str <= "2027-05-31":
+    _grok_stage_lbl = "阶段二 · 易混读音与耳聋词狙击期（2027-03 至 2027-05）"
+else:
+    _grok_stage_lbl = "阶段三 · 考前 30 天轻快保温期（2027-06 至 2027-07-04）"
+_grok_cadence_lbl = (
+    "欧洲旅途减半：每天 1 轮共 1 分钟（2 读音词 + 1 句轻提醒）"
+    if is_travel_floor
+    else "常态轻快：词汇 2×1 分钟 + 语法 1×1 分钟轻提醒，绝不出难题"
+)
 director_brief_payload = {
     "plan_date": plan_date_str,
     "track": track_label,
@@ -2660,10 +2672,14 @@ director_brief_payload = {
     "reading_words": _dir_reading_words[:8],
     "log_doc_title": "N2 外脑学习日志（GPT · Gemini · Grok 同步给总导演）",
     "try_n2_ref": "TRY! N2 语法必备（已存 Google Drive 参考）",
+    "grok_stage": _grok_stage_lbl,
+    "grok_cadence": _grok_cadence_lbl,
+    "grok_live_brief_url": "https://tango13ucla.github.io/n3-audio-tutor/grok_daily_brief.md",
 }
 
 payload = json.dumps({
     "plan_date": plan_date_str,
+    "sw_cache_ver": SW_CACHE_NAME,
     "phase": active_phase,
     "track_label": track_label,
     "n2_day": n2_day_idx,
@@ -22349,10 +22365,48 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
   }
   if (kind === "grok") {
     return [
-      "来一轮 1 分钟轻量日语快抽（只考单词读音和极简小提醒，绝对不要出难题或长阅读，每次只出一题等我答完再出下一题）：",
-      `重点抽查这 8 个词的精确平假名（专门抓长音、促音、清浊音，答完一句话用普通话/粤语规律点破）：${wordsTxt}。`,
+      "来一轮 1 分钟轻量日语快抽（只考单词读音和极简小提醒，绝对不要出难题、不要出长阅读、每次只出一题等我答完再出下一题）：",
+      `重点抽查这 8 个词的精确平假名（专门抓长音、促音、清浊音，答完一句话用普通话/粤语/上海话音读规律点破，题干严禁标假名）：${wordsTxt}。`,
       `中间顺带穿插 1 句超轻小提醒，帮我晃一眼今天的新语法：${gramNames.join("、") || "〜ざるを得ない"}。`,
-      "8 题结束只用 3 行告诉我哪 2 个词读音最虚。直接出第 1 个词！"
+      "结束时只用 3 行告诉我哪 2 个词读音最虚，并严格附下面一行方便同步回总导演或写入 Google Doc「" + logDoc + "」：",
+      "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
+      "直接出第 1 个词！"
+    ].join("\n");
+  }
+  if (kind === "grok_plan") {
+    const liveUrl = db.grok_live_brief_url || "https://tango13ucla.github.io/n3-audio-tutor/grok_daily_brief.md";
+    const stageStr = db.grok_stage || "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）";
+    return [
+      "你是我的 JLPT N2（2027 年 7 月 4 日考期）轻量碎片守门员，听从总导演（Antigravity + 手机 App）统一调度。",
+      "",
+      "【分工红线，必须死守】",
+      "1. 唯一打卡圆相、总账、长对话真听力归手机 App；每天走路 8 到 10 分钟深挖新语法归 ChatGPT（未来 Gemini）。",
+      "2. 你的唯一职责是「1 分钟轻快考词读音 + 1 分钟极简语法轻提醒」。严禁出难题、严禁长阅读、严禁抢着深讲新语法、严禁让我另行打卡或叠楼催更。",
+      "",
+      "【给你的四大硬目标（210 天清零指标）】",
+      "1. 清零 600+ 高频汉字读音盲区：专治我看汉字会猜意思但读音发虚的 N3 遗留与 N2 职场财经词，练到看字 1 秒报出精确平假名（抓长音/促音/清浊音），跨 3 天稳过立刻移出词池。",
+      "2. 48 小时清剿手机 App 耳聋词：我在手机 App 听力和纯日深聊里点出的卡壳词，次日进你的当日词池，48 小时内连抽 2 到 3 轮打熟。",
+      "3. 250+ 纯假名副词与复合动词 1 秒出画面：专门抽查不能靠汉字猜意思的高频纯假名词。",
+      "4. 零负担保鲜 150 条新 N2 语法：只在中午 1 分钟帮我晃一眼今天新学或 3 天前的语法画面与接续 + 1 道 5 秒小填空，绝对不要出易混四选一长难题。",
+      "",
+      "【编制与每日轻量节奏（2 激活 + 3 休眠）】",
+      "- 主力激活「3. JLPT 词汇 Bot」：每天 2 轮各 1 分钟（09:00 / 15:00 PT，每轮 3 到 4 题；题干严禁标假名，答完用普通话/粤语/上海话音读规律一句话点破，严禁考中文一眼看懂的汉字字义）。",
+      "- 轻量激活「1. JLPT 语法 Bot」：每天 1 次 1 分钟轻提醒（13:30 PT，只晃一眼画面和接续 + 1 道 5 秒轻填空）。",
+      "- 全部休眠：单词变形 Bot、听力 Bot、日本文化 Bot 暂停推送，绝不刷屏。",
+      "- 欧洲旅途减半期（2026-12-14 至 2027-01-09）：自动减半为每天仅 1 轮共 1 分钟（2 个读音词 + 1 句轻提醒）。",
+      "",
+      "【210 天三阶段演进】",
+      `- 当前阶段：${stageStr}`,
+      "- 阶段一（2026-12 至 2027-02）：清完 N3 遗留读音坑 + N2 第一批高频职场财经词；每日 1 分钟晃一眼新语法。",
+      "- 阶段二（2027-03 至 2027-05）：狙击手机 App 真实耳聋词 + 长短音浊音对立词；每周 3 次 1 分钟近似句型轻对比。",
+      "- 阶段三（2027-06 至 2027-07-04）：只抽顽固读音红名单与接续快闪，30 到 60 秒轻快保温。",
+      "",
+      "【每日云端对齐与回流】",
+      `- 每天早 07:30 PT 请先读取总导演云端实时指令单：${liveUrl}`,
+      `- 每天晚 20:45 PT（或每轮结束）输出下面这一行，并同步写入 Google Doc「${logDoc}」：`,
+      "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
+      "",
+      "收到后请只用 3 行确认已切换为 N2 轻量守门员模式，并告诉我今天准备先抽哪几个读音词。"
     ].join("\n");
   }
   return [
@@ -22455,6 +22509,7 @@ function openDirectorBridgeSheet(ev, focusGrammarOpt) {
   const focusList = focusGrammarOpt ? [focusGrammarOpt, ...gNames.filter(x => x !== focusGrammarOpt)].slice(0, 2) : gNames;
   const deafs = collectLiveDeafWords(5);
   const focusArg = focusGrammarOpt ? `, '${escapeHtml(focusGrammarOpt)}'` : "";
+  const grokSub = db.grok_cadence || "常态轻快：词汇 2×1 分钟 + 语法 1×1 分钟轻提醒，绝不出难题。";
   content.innerHTML = `
     <div class="dir-sheet-head">
       <h3 class="dir-sheet-title">总导演 · 外脑交接</h3>
@@ -22478,9 +22533,10 @@ function openDirectorBridgeSheet(ev, focusGrammarOpt) {
       <div class="dir-slip-top">
         <span class="dir-slip-name">Grok · 1 分钟轻量考词与小提醒</span>
       </div>
-      <p class="dir-slip-sub">碎片 1 分钟快抽今日汉字读音与小语法晃一眼，绝不做难、不抢新语法。</p>
+      <p class="dir-slip-sub">${escapeHtml(grokSub)}</p>
       <div class="dir-btn-row">
-        <button type="button" class="dir-copy-btn" id="dir-copy-grok-btn" onclick="copyDirectorPrompt('grok', this${focusArg})">复制 1 分钟考词包</button>
+        <button type="button" class="dir-copy-btn" id="dir-copy-grok-btn" onclick="copyDirectorPrompt('grok', this${focusArg})">今日 1 分钟考词包</button>
+        <button type="button" class="dir-copy-btn" id="dir-copy-grok-plan-btn" onclick="copyDirectorPrompt('grok_plan', this)">Grok N2 总计划</button>
       </div>
     </div>
 
@@ -31393,28 +31449,43 @@ function checkNewDailyEdition() {
   }
   if (editionCheckBusy) return;
   editionCheckBusy = true;
-  fetch("./audio/daily_radio_meta.json?t=" + Date.now(), { cache: "no-store" })
+  const triggerRefresh = targetKey => {
+    try {
+      const prev = sessionStorage.getItem("n3_edition_reload") || "";
+      const parts = prev.split("@");
+      if (parts[0] === targetKey && (Date.now() - Number(parts[1] || 0)) < 20000) return;
+      sessionStorage.setItem("n3_edition_reload", `${targetKey}@${Date.now()}`);
+    } catch (e) {}
+    const radioSessionLive = typeof radioHasPlayedOnce !== "undefined" && radioHasPlayedOnce;
+    if (document.visibilityState === "visible" && !activeKind && radioPlayer.paused && !radioSessionLive) {
+      reloadFreshEdition();
+    } else {
+      pendingEditionReload = true;
+    }
+  };
+  const radioP = fetch("./audio/daily_radio_meta.json?t=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.json() : null)
-    .then(rm => {
-      if (!rm || !rm.date) return;
-      const curRadioDate = (DATA.radio && DATA.radio.date) || DATA.plan_date || "";
-      const curSig = (DATA.radio && DATA.radio.script_sig) || "";
-      const isNewerDay = DATA.plan_date && rm.date > DATA.plan_date;
-      const isNewerAudio = curRadioDate && rm.date >= curRadioDate && rm.script_sig && curSig && rm.script_sig !== curSig;
-      if (isNewerDay || isNewerAudio) {
-        const targetKey = `${rm.date}_${rm.script_sig || ""}`;
-        try {
-          const prev = sessionStorage.getItem("n3_edition_reload") || "";
-          const parts = prev.split("@");
-          if (parts[0] === targetKey && (Date.now() - Number(parts[1] || 0)) < 20000) return;
-          sessionStorage.setItem("n3_edition_reload", `${targetKey}@${Date.now()}`);
-        } catch (e) {}
-        const radioSessionLive = typeof radioHasPlayedOnce !== "undefined" && radioHasPlayedOnce;
-        if (document.visibilityState === "visible" && !activeKind && radioPlayer.paused && !radioSessionLive) {
-          reloadFreshEdition();
-        } else {
-          pendingEditionReload = true;
-        }
+    .catch(() => null);
+  const swP = fetch("./sw.js?t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.text() : "")
+    .catch(() => "");
+  Promise.all([radioP, swP])
+    .then(([rm, swTxt]) => {
+      const mSw = String(swTxt || "").match(/const\s+CACHE_NAME\s*=\s*"([^"]+)"/);
+      const remoteCacheVer = mSw ? mSw[1] : "";
+      const curCacheVer = String(DATA.sw_cache_ver || "");
+      const isNewerApp = Boolean(remoteCacheVer && curCacheVer && remoteCacheVer !== curCacheVer);
+      let isNewerDay = false;
+      let isNewerAudio = false;
+      if (rm && rm.date) {
+        const curRadioDate = (DATA.radio && DATA.radio.date) || DATA.plan_date || "";
+        const curSig = (DATA.radio && DATA.radio.script_sig) || "";
+        isNewerDay = Boolean(DATA.plan_date && rm.date > DATA.plan_date);
+        isNewerAudio = Boolean(curRadioDate && rm.date >= curRadioDate && rm.script_sig && curSig && rm.script_sig !== curSig);
+      }
+      if (isNewerApp || isNewerDay || isNewerAudio) {
+        const targetKey = `${remoteCacheVer || curCacheVer}_${(rm && rm.date) || ""}_${(rm && rm.script_sig) || ""}`;
+        triggerRefresh(targetKey);
       }
     })
     .catch(() => {})
@@ -37044,7 +37115,7 @@ vm.runInNewContext(`(() => {
     throw new Error("Self-test 52 failed: DATA.jp_deep must include >= 3 curated pure-Japanese episodes");
   }
   const jpdStr = JSON.stringify(DATA.jp_deep);
-  if (jpdStr.includes("—") || jpdStr.includes("1kdDmx")) {
+  if (jpdStr.includes("—") || jpdStr.includes("docs.google.com/document/d/")) {
     throw new Error("Self-test 52 failed: DATA.jp_deep contains em-dash or private Doc ID");
   }
   switchMode("radio");
@@ -37055,20 +37126,28 @@ vm.runInNewContext(`(() => {
   }
   switchRadioChannel("daily");
 
-  // Director Bridge zero-PII prompt builder + [N2诊断] diagnosis parser
+  // Director Bridge zero-PII prompt builder + [N2诊断] diagnosis parser + Grok N2 Master Plan
   const pVoice = buildDirectorPromptText("gpt_voice");
   const pGrok = buildDirectorPromptText("grok");
+  const pGrokPlan = buildDirectorPromptText("grok_plan");
   const pMaster = buildDirectorPromptText("master");
   if (!pVoice.includes("走路") || !pGrok.includes("绝对不要出难题") || !pMaster.includes("N2 外脑学习日志")) {
     throw new Error("Self-test 52 failed: Director prompts missing walking voice, light-Grok guardrail, or Drive log title");
   }
-  if ((pVoice + pGrok + pMaster).includes("—") || (pVoice + pGrok + pMaster).includes("1kdDmx") || (pVoice + pGrok + pMaster).includes("@gmail.com")) {
+  if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
+    throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
+  }
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v121")) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v121 cache tag");
+  }
+  const allP = pVoice + pGrok + pGrokPlan + pMaster;
+  if (allP.includes("—") || allP.includes("docs.google.com/document/d/") || allP.includes("@gmail.com")) {
     throw new Error("Self-test 52 failed: Director prompts leaked em-dash or private PII/Doc ID");
   }
   openDirectorBridgeSheet(null);
   const modalBox = document.getElementById("modal-content");
-  if (!modalBox || !modalBox.innerHTML.includes("总导演 · 外脑交接") || !modalBox.innerHTML.includes("dir-diag-input")) {
-    throw new Error("Self-test 52 failed: Director Bridge sheet failed to render");
+  if (!modalBox || !modalBox.innerHTML.includes("总导演 · 外脑交接") || !modalBox.innerHTML.includes("dir-diag-input") || !modalBox.innerHTML.includes("dir-copy-grok-plan-btn")) {
+    throw new Error("Self-test 52 failed: Director Bridge sheet failed to render Grok N2 Master Plan button");
   }
   const syncInput = document.getElementById("dir-diag-input");
   syncInput.value = "[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜かねない | 读音坑: 規模, 傾向";
@@ -37147,7 +37226,6 @@ vm.runInNewContext(`(() => {
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v120"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()

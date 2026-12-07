@@ -2956,12 +2956,27 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     assert st_ext["n2_grammar_points"][1]["status"] == "red" and st_ext["n2_grammar_points"][1]["streak"] == 0, f"GPT_WEAK failed: {st_ext['n2_grammar_points'][1]}"
     assert len(st_ext.get("external_ai_diagnoses") or []) == 2
 
-    # 6. Zero-PII & Kawase Hasui Director Bridge symbols in build_html.py
+    # 6. Zero-PII & Kawase Hasui Director Bridge symbols + same-day sw.js edition check in build_html.py
     bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
-    assert "1kdDmxDwAU8bTm" not in bh_src, "Private Google Doc ID leaked into public build_html.py!"
-    for sym in ("openDirectorBridgeSheet", "buildDirectorPromptText", "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill"):
-        assert sym in bh_src, f"build_html.py missing v120 symbol: {sym}"
-    print(f"[PASS 44/44] v120 July-2027 N2 Sound-First Architecture ({len(l_pts)} N2L + {len(r_pts)} N2R + 3 jpdeep + Director Bridge + GPT_OK/GPT_WEAK) verified!")
+    assert not re.search(r"docs\.google\.com/document/d/[A-Za-z0-9_-]{15,}", bh_src), "Private Google Doc URL leaked into public build_html.py!"
+    for sym in ("openDirectorBridgeSheet", "buildDirectorPromptText", "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill", 'kind === "grok_plan"', "sw_cache_ver"):
+        assert sym in bh_src, f"build_html.py missing v121 symbol: {sym}"
+
+    # 7. Grok N2 Light 1-Minute Cloud Brief (schema v2, 4 targets, 8 reading words, non-empty grammar hooks, zero em dashes, zero PII)
+    gb_json_p = BASE_DIR / "grok_daily_brief.json"
+    gb_md_p = BASE_DIR / "grok_daily_brief.md"
+    assert gb_json_p.exists() and gb_md_p.exists(), "Missing grok_daily_brief.json or .md"
+    gb_obj = json.loads(gb_json_p.read_text(encoding="utf-8"))
+    gb_md = gb_md_p.read_text(encoding="utf-8")
+    assert gb_obj.get("schema") == "n2-grok-cloud-brief/2", f"Unexpected Grok brief schema: {gb_obj.get('schema')}"
+    gp = gb_obj.get("n2_grok_plan") or {}
+    assert len(gp.get("grok_targets") or []) >= 4, "Grok brief missing 4 concrete N2 targets!"
+    assert len(gp.get("today_reading_words") or []) >= 8, f"Expected 8 reading words in Grok brief, got {len(gp.get('today_reading_words') or [])}"
+    assert gp.get("today_light_grammar") and all(str(x.get("meaning") or "").strip() for x in gp["today_light_grammar"]), "Grok brief has blank grammar meaning!"
+    assert "—" not in gb_md and "——" not in gb_md, "Em dash leaked into grok_daily_brief.md!"
+    assert not re.search(r"docs\.google\.com/document/d/[A-Za-z0-9_-]{15,}", gb_md) and "@gmail.com" not in gb_md, "Private Doc URL or email leaked into grok_daily_brief.md!"
+    assert "（画面：）" not in gb_md and "3. JLPT 词汇 Bot" in gb_md and "1. JLPT 语法 Bot" in gb_md, "grok_daily_brief.md malformed!"
+    print(f"[PASS 44/44] v121 July-2027 N2 Sound-First + Grok 1-Min Plan & 4 Targets ({len(l_pts)} N2L + {len(r_pts)} N2R + 3 jpdeep + Director Bridge + Auto-Refresh) verified!")
 
 
 def main() -> int:

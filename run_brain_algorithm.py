@@ -1144,12 +1144,130 @@ def write_cloud_grok_brief(state: dict) -> None:
         if isinstance(v, dict) and v.get("top_wrong")
     ]
 
+    study_date_str = str(state.get("study_date") or datetime.datetime.now(PT_TZ).date().isoformat())[:10]
+    phase_info = {"phase": "n3_sprint", "track_label": "N3", "days_to_exam": int(state.get("days_left") or 0), "n2_day": 0, "is_travel_floor": False, "exam_date": "2026-12-06"}
+    n2_new_grammar: list[dict] = []
+    n2_reading_targets: list[dict] = []
+    try:
+        from n2_prep.n2_curriculum_engine import get_phase_info as _get_pi
+        from n2_prep.n2_grammar_syllabus import get_day_new_grammar as _get_day_g
+        from n2_prep.n2_listening_studio import N2_KANJI_READING_BANK as _n2_rb
+        from n2_prep.n2_vocab_architecture import (
+            N3_CARRYOVER_READING_WORDS as _n3_carry,
+            get_kanji_onyomi_rule as _get_onyomi,
+        )
+        phase_info = _get_pi(study_date_str)
+        if phase_info.get("phase") in ("n2_climb", "n1_sprint"):
+            n2_day = max(1, int(phase_info.get("n2_day") or 1))
+            n2_new_grammar = list(_get_day_g(n2_day) or [])[:2]
+            green_words = set(v_b["green"])
+            seen_w: set[str] = set()
+            # 1) Recent App deaf-words / lookups first
+            wl_raw = state.get("word_lookups") or {}
+            for w_k, _ in sorted(wl_raw.items(), key=lambda kv: (-int((kv[1] or {}).get("count") or 1), kv[0])):
+                ws = str(w_k).strip()
+                if ws and ws not in green_words and ws not in seen_w and re.search(r"[\u4e00-\u9fff]", ws) and len(ws) <= 6:
+                    seen_w.add(ws)
+                    n2_reading_targets.append({"word": ws, "kana": "", "rule": _get_onyomi(ws, "") or "抓长音、促音与清浊音", "src": "耳聋词"})
+                if len(n2_reading_targets) >= 3:
+                    break
+            # 2) N3 carryover reading traps not yet green (tuples: word, kana, pattern, zh_meaning, onyomi_rule)
+            for cw in _n3_carry:
+                if isinstance(cw, (list, tuple)) and len(cw) >= 5:
+                    ws, wk, wr = str(cw[0]).strip(), str(cw[1]).strip(), str(cw[4]).strip()
+                elif isinstance(cw, dict):
+                    ws = str(cw.get("word") or "").strip()
+                    wk = str(cw.get("kana") or "").strip()
+                    wr = str(cw.get("onyomi_rule") or "").strip()
+                else:
+                    continue
+                if ws and ws not in green_words and ws not in seen_w:
+                    seen_w.add(ws)
+                    n2_reading_targets.append({
+                        "word": ws,
+                        "kana": wk,
+                        "rule": wr or _get_onyomi(ws, wk) or "抓长音、促音与清浊音",
+                        "src": "N3读音清坑",
+                    })
+                if len(n2_reading_targets) >= 5:
+                    break
+            # 3) Rotating N2 Kanji reading snipers for today's n2_day
+            if _n2_rb:
+                start_idx = ((n2_day - 1) * 4) % len(_n2_rb)
+                for off in range(len(_n2_rb)):
+                    rb = _n2_rb[(start_idx + off) % len(_n2_rb)]
+                    ws = str(rb.get("word") or "").strip()
+                    if ws and ws not in green_words and ws not in seen_w:
+                        seen_w.add(ws)
+                        n2_reading_targets.append({
+                            "word": ws,
+                            "kana": str(rb.get("kana") or ""),
+                            "rule": str(rb.get("onyomi_rule") or rb.get("why_line") or "抓长音、促音与清浊音"),
+                            "src": "N2高频读音",
+                        })
+                    if len(n2_reading_targets) >= 8:
+                        break
+    except Exception:
+        pass
+
+    is_n2_mode = phase_info.get("phase") in ("n2_climb", "n1_sprint")
+    n2_day_num = max(1, int(phase_info.get("n2_day") or 1)) if is_n2_mode else 0
+    is_travel_light = bool(phase_info.get("is_travel_floor"))
+    if study_date_str <= "2027-02-28":
+        n2_stage_name = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
+    elif study_date_str <= "2027-05-31":
+        n2_stage_name = "阶段二 · 高频易混读音与耳聋词狙击期（2027-03 至 2027-05）"
+    else:
+        n2_stage_name = "阶段三 · 考前 30 天轻快保温期（2027-06 至 2027-07-04）"
+
+    n2_g_b = bucket(state.get("n2_grammar_points", []), lambda x: str(x.get("point") or x.get("name") or x.get("id") or ""))
+    grok_targets = [
+        "目标一（清零 600+ 高频汉字读音盲区）：专治看汉字猜意思但读音发虚的 N3 遗留与 N2 职场财经词，练到看字 1 秒报出精确平假名（零长音/促音/清浊音错误），跨 3 天稳过即踢出词池。",
+        "目标二（48 小时清剿手机 App 耳聋词）：用户在手机 App 纯日深聊与长对话里随手点出的听卡生词，次日自动进当日词池，48 小时内连抽 2 到 3 轮打熟。",
+        "目标三（250+ 纯假名副词与复合动词 1 秒画面）：对不能靠汉字猜意思的纯假名副词（あっさり、うっかり、むしろ 等）练出 1 秒中文画面直觉。",
+        "目标四（零负担保鲜 150 条新 N2 语法）：只在中午用 1 分钟帮他晃一眼今日新学或 3 天前的语法画面与接续 + 1 道 5 秒小填空，绝不出难题、绝不抢新语法深讲。",
+    ]
+
+    formatted_light_grammar = []
+    for g in n2_new_grammar:
+        g_meaning = str(g.get("soul_meaning") or g.get("meaning") or "").strip()
+        g_hook = str(g.get("connection") or g.get("vs_twin") or g.get("hook") or "").strip()
+        formatted_light_grammar.append({
+            "id": str(g.get("id") or ""),
+            "point": str(g.get("point") or ""),
+            "meaning": g_meaning,
+            "hook": g_hook,
+            "example_ja": str(g.get("example_ja") or ""),
+        })
+
+    n2_grok_plan = {
+        "director": "Antigravity + 手机 App（唯一打卡圆相与总账、真听力、记词主阵地）",
+        "chatgpt_role": "每日 8 到 10 分钟走路语音或打字，围绕当日 1 到 2 条 N2 新语法变角度苏格拉底死磕",
+        "grok_role": "1 分钟轻量单词读音快抽 + 1 分钟极简语法轻提醒，绝不出难题、绝不抢新语法深讲",
+        "grok_targets": grok_targets,
+        "stage": n2_stage_name,
+        "is_travel_light": is_travel_light,
+        "active_bots": ["3. JLPT 词汇 Bot（每日 2 轮各 1 分钟，旅行期减半为 1 轮）", "1. JLPT 语法 Bot（每日 1 次 1 分钟轻提醒，旅行期隔日 1 次，禁出难题）"],
+        "dormant_bots": ["2. JLPT 单词变形 Bot（休眠）", "4. JLPT 听力 Bot（休眠，长对话与纯日深聊归手机 App）", "5. JLPT 日本文化 Bot（静默）"],
+        "today_reading_words": n2_reading_targets,
+        "today_light_grammar": formatted_light_grammar,
+        "sync_doc_title": "N2 外脑学习日志（GPT · Gemini · Grok 同步给总导演）",
+    }
+
     brief_obj = {
-        "schema": "n3-grok-cloud-brief/1",
-        "study_date": state.get("study_date", ""),
+        "schema": "n2-grok-cloud-brief/2" if is_n2_mode else "n3-grok-cloud-brief/1",
+        "phase": phase_info.get("phase", "n3_sprint"),
+        "track_label": phase_info.get("track_label", "N3"),
+        "exam_date": phase_info.get("exam_date", "2026-12-06"),
+        "n2_day": n2_day_num,
+        "n2_stage": n2_stage_name if is_n2_mode else "",
+        "is_travel_light": is_travel_light,
+        "study_date": study_date_str,
         "updated_at": state.get("updated_at", ""),
-        "days_left": state.get("days_left", 21),
+        "days_left": int(phase_info.get("days_to_exam", state.get("days_left", 0))),
         "grok_cloud_ingest_url": f"https://ntfy.sh/{grok_topic}" if grok_topic else "",
+        "n2_grok_plan": n2_grok_plan if is_n2_mode else None,
+        "n2_grammar": n2_g_b,
         "grammar": g_b,
         "grammar_audit": {
             "audited": ga_audited,
@@ -1169,58 +1287,113 @@ def write_cloud_grok_brief(state: dict) -> None:
     def join_or_none(arr: list[str]) -> str:
         return "、".join(arr) if arr else "（当前无）"
 
-    ga_line = (
-        f"- **全表语法 4 档光谱盘点进度**：已盘 `{ga_audited}/{len(state.get('grammar_points', []))}` 条（陌生 `{ga_counts['blank']}` · 易混 `{ga_counts['confuse']}` · 看懂 `{ga_counts['passive']}` · 本能 `{ga_counts['instinct']}`）"
-        if ga_audited > 0
-        else ""
-    )
-    conf_line = (
-        "- **高频真实错因对（优先做对比辨析）**："
-        + "；".join(f"{c['point']} 易误选「{c['wrong_choice']}」" for c in top_conf[:8])
-        if top_conf
-        else ""
-    )
+    if is_n2_mode:
+        cadence_txt = (
+            "欧洲旅途减半模式（12/14 至 01/09）：每天仅 1 轮共 1 分钟（2 个读音词 + 1 句语法轻提醒），绝不叠楼催更。"
+            if is_travel_light
+            else "常态轻量节奏：词汇 Bot 每天 2 轮各 1 分钟（09:00 / 15:00 PT，每轮 3 到 4 题）；语法 Bot 每天 1 次 1 分钟轻提醒（13:30 PT）。"
+        )
+        word_bullets = [
+            f"  - `{it['word']}`（{it['src']} | 规律提示：{it['rule']}）"
+            for it in n2_reading_targets
+        ] or ["  - `懸念`、`傾向`、`撤退`、`象徴`、`不採算`、`納得`、`予算`、`実施`"]
+        gram_bullets = [
+            f"  - `{g['point']}`：{g['meaning']}" + (f"（接续：{g['hook']}）" if g["hook"] else "")
+            for g in formatted_light_grammar
+        ] or ["  - `〜ざるを得ない`：心里不情愿但客观形势逼着不得不做", "  - `〜わけにはいかない`：顾及情理责任不能这么做"]
+        lines = [
+            "# JLPT N2 总导演云端实时指令单 · Grok 轻量 1 分钟执行版（Zero-PII Cloud Live Brief）",
+            "",
+            f"- **基准学习日**：`{study_date_str}`（N2 第 `{n2_day_num}` 天 · 距 `{brief_obj['exam_date']}` 正式 N2 考期还剩 `{brief_obj['days_left']}` 天）",
+            f"- **当前所属阶段**：{n2_stage_name}",
+            f"- **今日推送节律**：{cadence_txt}",
+            f"- **云端自动合流更新时间**：`{brief_obj['updated_at']}`",
+            "- **总导演定位红线（铁律）**：Antigravity + 手机 App 负责唯一打卡圆相、总账与长对话真听力；ChatGPT（未来 Gemini）负责走路语音 8 到 10 分钟深挖新语法；**Grok 只做 1 分钟轻快考词读音 + 1 分钟极简语法轻提醒，严禁出难题、严禁长阅读、严禁抢新语法深讲。**",
+            "",
+            "## 一、 Grok N2 四大硬目标（2026-12-06 至 2027-07-04）",
+            *[f"- {t}" for t in grok_targets],
+            "",
+            "## 二、 Grok N2 编制定案（2 轻快激活 + 3 休眠减法 + 1 后台回流）",
+            "- **✅ 主力激活 ① `3. JLPT 词汇 Bot`**：专攻「汉字精准平假名读音快抽（70%，抓长音/促音/清浊音，答完一句话用普通话/粤语/上海话音读规律点破，题干严禁标假名）」+「纯假名副词一秒画面（30%）」。严禁考中文母语者一眼看懂的汉字字义。",
+            "- **✅ 轻量激活 ② `1. JLPT 语法 Bot`**：彻底转型为「1 分钟记忆轻提醒」。只帮他晃一眼今天新学的 1 到 2 条 N2 语法（或 3 天前旧语法）+ 1 道 5 秒秒答轻测，**严禁出易混四选一长难题**。",
+            "- **⏸️ 休眠减负**：`2. JLPT 单词变形 Bot`、`4. JLPT 听力 Bot`、`5. JLPT 日本文化 Bot` 全部休眠，不刷屏、不制造多头欠账。",
+            "- **🔄 后台协调 `0. JLPT 群`**：早 `07:30 PT` 读取本指令单分发给 2 个激活 Bot；晚 `20:45 PT` 汇总当日读错的读音词与轻提醒结果回流总账。",
+            "",
+            "## 三、 今日 `3. JLPT 词汇 Bot` 优先抽查池（8 词 · 每次只抽 3 到 4 题）",
+            *word_bullets,
+            f"- **🔴 历史待清红词（优先复抽）**：{join_or_none(v_b['red'])}",
+            f"- **🟢 已过关免考（3/3，14 天内严禁重复出题）**：{join_or_none(v_b['green'][:40])}" + (f" 等共 {len(v_b['green'])} 词" if len(v_b["green"]) > 40 else ""),
+            "",
+            "## 四、 今日 `1. JLPT 语法 Bot` 1 分钟轻提醒池（绝不出难题）",
+            *gram_bullets,
+            f"- **🔴 N2 待补轻提醒池**：{join_or_none(n2_g_b['red'])}",
+            f"- **🟢 N2 已稳过免提醒**：{join_or_none(n2_g_b['green'])}",
+            "",
+            "## 五、 210 天三阶段 Grok 演进路线（2026-12-06 至 2027-07-04）",
+            "1. **阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）**：清完 N3 遗留高频读音坑 + N2 第一批高频职场财经汉字词读音；每日 1 分钟晃一眼新语法；`12/14 至 01/09` 欧洲旅途自动减半为每天 1 轮共 1 分钟。",
+            "2. **阶段二 · 易混读音与耳聋词狙击期（2027-03 至 2027-05）**：专打手机 App「纯日深聊」和长对话里点出来的真实耳聋词 + 长短音/浊音对立词；每周 3 次 1 分钟近似句型一句话轻对比。",
+            "3. **阶段三 · 考前 30 天轻快保温期（2027-06 至 2027-07-04）**：只抽历史顽固读音红名单与高频接续快闪，每次 30 秒到 1 分钟收尾，把精力留给真题模考。",
+            "",
+            "## 六、 每日回流给总导演的双通道（20:45 PT）",
+            "- **通道 1（Google Drive 外脑总日志）**：将当日简报按固定格式追加写入 Google Doc《N2 外脑学习日志（GPT · Gemini · Grok 同步给总导演）》：",
+            "  `[N2诊断] 稳过: ... | 待补: ... | 读音坑: 词1, 词2`",
+            f"- **通道 2（云端脱敏直传）**：如继续使用原直传通道，照常向 `{brief_obj['grok_cloud_ingest_url']}` 发送纯考点 JSON（严禁含任何个人隐私）：",
+            '  `{"a":"n3g","r":[[表行号,"YYYY-MM-DD HH:MM","科目","题目ID","考点","对/错","还是要考/不用再考/快速题不问"]]}`',
+            "",
+        ]
+    else:
+        ga_line = (
+            f"- **全表语法 4 档光谱盘点进度**：已盘 `{ga_audited}/{len(state.get('grammar_points', []))}` 条（陌生 `{ga_counts['blank']}` · 易混 `{ga_counts['confuse']}` · 看懂 `{ga_counts['passive']}` · 本能 `{ga_counts['instinct']}`）"
+            if ga_audited > 0
+            else ""
+        )
+        conf_line = (
+            "- **高频真实错因对（优先做对比辨析）**："
+            + "；".join(f"{c['point']} 易误选「{c['wrong_choice']}」" for c in top_conf[:8])
+            if top_conf
+            else ""
+        )
 
-    lines = [
-        "# JLPT N3 中央大脑云端实时教务指令单（Zero-PII Cloud Live Brief）",
-        "",
-        f"- **基准学习日**：`{brief_obj['study_date']}`（距 `2026-12-06` 考试还剩 `{brief_obj['days_left']}` 天）",
-        f"- **云端自动合流更新时间**：`{brief_obj['updated_at']}`",
-        "- **跨日 3/3 真掌握铁律**：同一天答对多次最多推进 `+1` 格；跨 3 个不同学习日答对（或明确点击「不用再考了 / 太熟 / 本能」）才进入 🟢 已过关免考名单。",
-        *( [ga_line] if ga_line else [] ),
-        *( [conf_line] if conf_line else [] ),
-        "",
-        "## 一、 语法 Bot（1. JLPT 语法）今日优先级",
-        f"- **🔴 P0 急需攻克（0/3，优先出正式题）**：{join_or_none(g_b['red'])}",
-        f"- **🟠 P1 重点复测（答对但要求再考 / 易混，0/3）**：{join_or_none(g_b['orange'])}",
-        f"- **🟡 P2 跨日巩固（2/3 临门一脚）**：{join_or_none(g_b['yellow_2'])}",
-        f"- **🟡 P2 跨日巩固（1/3 待隔日验证）**：{join_or_none(g_b['yellow_1'][:35])}" + (f" 等共 {len(g_b['yellow_1'])} 项" if len(g_b["yellow_1"]) > 35 else ""),
-        f"- **🟢 已过关免考（3/3，14 天内严禁重复出题）**：{join_or_none(g_b['green'])}",
-        "",
-        "## 二、 变形活用与敬语 Bot（2. JLPT 单词变形）今日优先级",
-        f"- **🔴 P0 急需攻克（0/3）**：{join_or_none(h_b['red'])}",
-        f"- **🟠 P1 重点复测（要求再考，0/3）**：{join_or_none(h_b['orange'])}",
-        f"- **🟡 P2 跨日巩固（2/3 与 1/3）**：{join_or_none(h_b['yellow_2'] + h_b['yellow_1'])}",
-        f"- **🟢 已过关免考（3/3，严禁重复出题）**：{join_or_none(h_b['green'])}",
-        "",
-        "## 三、 词汇与读音陷阱 Bot（3. JLPT 词汇）今日优先级",
-        f"- **🔴 P0 急需攻克（0/3，优先辨析双胞胎假名副词与促音/浊音/训读陷阱）**：{join_or_none(v_b['red'])}",
-        f"- **🟠 P1 重点复测（要求再考，0/3）**：{join_or_none(v_b['orange'])}",
-        f"- **🟡 P2 跨日巩固（2/3 与 1/3）**：{join_or_none(v_b['yellow_2'] + v_b['yellow_1'])}",
-        f"- **🟢 已过关免考（3/3，严禁重复出题）**：{join_or_none(v_b['green'])}",
-        "",
-        "## 四、 听力口语缩约 Bot（4. JLPT 听力）今日优先级",
-        f"- **🔴 P0 急需攻克（0/3）**：{join_or_none(l_b['red'])}",
-        f"- **🟠 P1 重点复测（要求再考，0/3）**：{join_or_none(l_b['orange'])}",
-        f"- **🟡 P2 跨日巩固（2/3 与 1/3）**：{join_or_none(l_b['yellow_2'] + l_b['yellow_1'])}",
-        f"- **🟢 已过关免考（3/3，严禁重复出题）**：{join_or_none(l_b['green'])}",
-        "",
-        "## 五、 Grok -> 云端大脑免中转直传通道（20:45 PT 归档时同步 POST）",
-        f"- 除照常写入 Google Sheet《N3答题总账（Bot练习）》外，`0. JLPT 群` 每次归档可同步向 `{brief_obj['grok_cloud_ingest_url']}` 发送纯考点 JSON（严禁含任何姓名/邮箱等个人信息）：",
-        '  `{"a":"n3g","r":[[表行号,"YYYY-MM-DD HH:MM","科目","题目ID","考点","对/错","还是要考/不用再考/快速题不问"]]}`',
-        "- 云端 GitHub Actions 每 4 小时及每日清晨自动拉取该通道并合成次日约 40 分钟《锵锵三人行》电台、每日靶向新卷与 24 词闪卡，彻底免除本地电脑中转依赖。",
-        "",
-    ]
+        lines = [
+            "# JLPT N3 中央大脑云端实时教务指令单（Zero-PII Cloud Live Brief）",
+            "",
+            f"- **基准学习日**：`{brief_obj['study_date']}`（距 `2026-12-06` 考试还剩 `{brief_obj['days_left']}` 天）",
+            f"- **云端自动合流更新时间**：`{brief_obj['updated_at']}`",
+            "- **跨日 3/3 真掌握铁律**：同一天答对多次最多推进 `+1` 格；跨 3 个不同学习日答对（或明确点击「不用再考了 / 太熟 / 本能」）才进入 🟢 已过关免考名单。",
+            *( [ga_line] if ga_line else [] ),
+            *( [conf_line] if conf_line else [] ),
+            "",
+            "## 一、 语法 Bot（1. JLPT 语法）今日优先级",
+            f"- **🔴 P0 急需攻克（0/3，优先出正式题）**：{join_or_none(g_b['red'])}",
+            f"- **🟠 P1 重点复测（答对但要求再考 / 易混，0/3）**：{join_or_none(g_b['orange'])}",
+            f"- **🟡 P2 跨日巩固（2/3 临门一脚）**：{join_or_none(g_b['yellow_2'])}",
+            f"- **🟡 P2 跨日巩固（1/3 待隔日验证）**：{join_or_none(g_b['yellow_1'][:35])}" + (f" 等共 {len(g_b['yellow_1'])} 项" if len(g_b["yellow_1"]) > 35 else ""),
+            f"- **🟢 已过关免考（3/3，14 天内严禁重复出题）**：{join_or_none(g_b['green'])}",
+            "",
+            "## 二、 变形活用与敬语 Bot（2. JLPT 单词变形）今日优先级",
+            f"- **🔴 P0 急需攻克（0/3）**：{join_or_none(h_b['red'])}",
+            f"- **🟠 P1 重点复测（要求再考，0/3）**：{join_or_none(h_b['orange'])}",
+            f"- **🟡 P2 跨日巩固（2/3 与 1/3）**：{join_or_none(h_b['yellow_2'] + h_b['yellow_1'])}",
+            f"- **🟢 已过关免考（3/3，严禁重复出题）**：{join_or_none(h_b['green'])}",
+            "",
+            "## 三、 词汇与读音陷阱 Bot（3. JLPT 词汇）今日优先级",
+            f"- **🔴 P0 急需攻克（0/3，优先辨析双胞胎假名副词与促音/浊音/训读陷阱）**：{join_or_none(v_b['red'])}",
+            f"- **🟠 P1 重点复测（要求再考，0/3）**：{join_or_none(v_b['orange'])}",
+            f"- **🟡 P2 跨日巩固（2/3 与 1/3）**：{join_or_none(v_b['yellow_2'] + v_b['yellow_1'])}",
+            f"- **🟢 已过关免考（3/3，严禁重复出题）**：{join_or_none(v_b['green'])}",
+            "",
+            "## 四、 听力口语缩约 Bot（4. JLPT 听力）今日优先级",
+            f"- **🔴 P0 急需攻克（0/3）**：{join_or_none(l_b['red'])}",
+            f"- **🟠 P1 重点复测（要求再考，0/3）**：{join_or_none(l_b['orange'])}",
+            f"- **🟡 P2 跨日巩固（2/3 与 1/3）**：{join_or_none(l_b['yellow_2'] + l_b['yellow_1'])}",
+            f"- **🟢 已过关免考（3/3，严禁重复出题）**：{join_or_none(l_b['green'])}",
+            "",
+            "## 五、 Grok -> 云端大脑免中转直传通道（20:45 PT 归档时同步 POST）",
+            f"- 除照常写入 Google Sheet《N3答题总账（Bot练习）》外，`0. JLPT 群` 每次归档可同步向 `{brief_obj['grok_cloud_ingest_url']}` 发送纯考点 JSON（严禁含任何姓名/邮箱等个人信息）：",
+            '  `{"a":"n3g","r":[[表行号,"YYYY-MM-DD HH:MM","科目","题目ID","考点","对/错","还是要考/不用再考/快速题不问"]]}`',
+            "- 云端 GitHub Actions 每 4 小时及每日清晨自动拉取该通道并合成次日约 40 分钟《锵锵三人行》电台、每日靶向新卷与 24 词闪卡，彻底免除本地电脑中转依赖。",
+            "",
+        ]
     md_txt = "\n".join(lines)
     assert_zero_pii_text(md_txt, "grok_daily_brief.md")
     with open(GROK_BRIEF_MD_PATH, "w", encoding="utf-8") as f:
