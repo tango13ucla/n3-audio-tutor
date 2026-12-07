@@ -47,7 +47,7 @@ HTML_PATH = BASE_DIR / "index.html"
 OUT_JSON = BASE_DIR / "daily_study_research.json"
 OUT_MD = BASE_DIR / "daily_study_research.md"
 
-NON_QUIZ_PREFIXES = ("VC-", "GA-", "HES:", "LK:", "SPK:", "RV:", "RADIO_FB:", "MOCK:", "N3_SCORE:", "CLINIC:", "FLASH-")
+NON_QUIZ_PREFIXES = ("VC-", "GA-", "HES:", "LK:", "SPK:", "RV:", "RADIO_FB:", "MOCK:", "N3_SCORE:", "CLINIC:", "FLASH-", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")
 
 
 def _clean_cn(text: str) -> str:
@@ -544,6 +544,23 @@ def _analyze_clusters_and_steering(
             if cand_k not in boost_points and len(boost_points) < 10:
                 boost_points.append(cand_k)
 
+    ext_sum_r = state.get("external_ai_summary") or {}
+    ext_weak_all = (
+        list((ext_sum_r.get("chatgpt") or {}).get("weak") or [])
+        + list((ext_sum_r.get("grok") or {}).get("weak") or [])
+        + list(ext_sum_r.get("pit_words") or [])
+    )
+    for ew in ext_weak_all:
+        ews = str(ew or "").strip()
+        if not ews or contains_pii(ews):
+            continue
+        if ews.startswith(("〜", "～")):
+            if ews not in boost_points and len(boost_points) < 12:
+                boost_points.append(ews)
+        elif len(ews) <= 8:
+            if ews not in vocab_spotlight and len(vocab_spotlight) < 8:
+                vocab_spotlight.append(ews)
+
     directives = {
         "plan_date": plan_date,
         "priority_families": [b["family"] for b in bottlenecks[:3]],
@@ -1002,6 +1019,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         except Exception:
             prev_doc = {}
 
+    ext_ai_snap = state.get("external_ai_summary") or {}
     fact_sheet = {
         "plan_date": plan_date,
         "days_to_exam": days_to_exam,
@@ -1013,6 +1031,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         "harvestable_wip2": harvestable[:6],
         "auto_repairs": repairs,
         "daily_ledger": ledger,
+        "external_ai": ext_ai_snap,
     }
 
     # In post-deck mode, reuse today's already-synthesized coach narrative if plan_date matches!
@@ -1053,6 +1072,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         "bottlenecks": bottlenecks,
         "harvestable_wip2": harvestable[:6],
         "auto_repairs": repairs,
+        "external_ai": ext_ai_snap,
         "steering_directives": directives,
         "daily_ledger": ledger,
         "today_deck_audit": audit,

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 22:02 PT",
+  "updated_at": "2026-12-06 22:48 PT",
   "exam_date": "2027-07-04",
   "days_left": 210,
   "target_score": "120+ / 180",
@@ -137,18 +137,18 @@
         "gray": 0
       },
       "green": 74,
-      "yellow": 51,
-      "red": 8,
-      "total": 133,
+      "yellow": 50,
+      "red": 10,
+      "total": 134,
       "orange": 0,
       "gray": 0
     },
     "n2_grammar": {
       "green": 0,
-      "yellow": 0,
+      "yellow": 2,
       "orange": 0,
       "red": 0,
-      "gray": 190,
+      "gray": 188,
       "total": 190
     }
   },
@@ -7825,13 +7825,13 @@
       "streak": 0,
       "fsrs": {
         "s": 0.6,
-        "d": 8.02,
-        "reps": 2,
-        "lapses": 2,
-        "last_review": "20261201",
-        "due": "20261202"
+        "d": 8.75,
+        "reps": 3,
+        "lapses": 3,
+        "last_review": "20261206",
+        "due": "20261207"
       },
-      "last_ng_date": "20261201"
+      "last_ng_date": "20261206"
     },
     {
       "id": "T-014",
@@ -17594,13 +17594,13 @@
       "word": "書類",
       "category": "2. 汉字读音（长短音/促音/清浊）",
       "status": "green",
-      "seen": 10,
+      "seen": 11,
       "wrong": 3,
       "streak": 3,
       "due": "2026-11-14",
       "classroom_note": "课堂实错(9/12 课上长短音误读)：書類（しょるい，しょ短音无う！）",
       "note": "课堂实错(9/12 课上误读しょうるい❌)：正确为 しょるい",
-      "last_ok_date": "20261121",
+      "last_ok_date": "20261206",
       "last_ng_date": "20261115",
       "fsrs": {
         "s": 10.2,
@@ -17615,13 +17615,13 @@
       "word": "出張",
       "category": "2. 汉字读音（长短音/促音/清浊）",
       "status": "green",
-      "seen": 12,
+      "seen": 13,
       "wrong": 4,
       "streak": 3,
       "due": "2026-11-14",
       "classroom_note": "课堂实错(8/21 课上漏促音)：出張（しゅっちょう，出差）≠ 主張（しゅちょう，主张）",
       "note": "课堂实错(8/21 课上漏促音)：しゅっちょう（有促音っ）",
-      "last_ok_date": "20261117",
+      "last_ok_date": "20261206",
       "last_ng_date": "20261115",
       "fsrs": {
         "s": 10.0,
@@ -18053,12 +18053,12 @@
       "word": "余る",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "green",
-      "seen": 20,
+      "seen": 21,
       "wrong": 11,
       "streak": 3,
       "due": "2026-11-04",
       "note": "累计见 2 次｜错 1 次｜当前连对 0",
-      "last_ok_date": "20261118",
+      "last_ok_date": "20261206",
       "last_ng_date": "20261116",
       "fsrs": {
         "s": 8.7,
@@ -18230,12 +18230,12 @@
       "word": "組む",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "green",
-      "seen": 18,
+      "seen": 19,
       "wrong": 4,
       "streak": 3,
       "due": "2026-10-29",
       "note": "累计见 2 次｜错 1 次｜当前连对 1",
-      "last_ok_date": "20261128",
+      "last_ok_date": "20261206",
       "last_ng_date": "20261123",
       "fsrs": {
         "s": 7.0,
@@ -18269,12 +18269,12 @@
       "word": "加える",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "green",
-      "seen": 24,
+      "seen": 25,
       "wrong": 9,
       "streak": 3,
       "due": "2026-10-30",
       "note": "累计见 2 次｜错 1 次｜当前连对 1",
-      "last_ok_date": "20261122",
+      "last_ok_date": "20261206",
       "last_ng_date": "20261118",
       "fsrs": {
         "s": 9.75,
@@ -18308,12 +18308,12 @@
       "word": "疑問",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "green",
-      "seen": 7,
+      "seen": 8,
       "wrong": 2,
       "streak": 3,
       "due": "2026-10-29",
       "note": "累计见 2 次｜错 1 次｜当前连对 1",
-      "last_ok_date": "20261116",
+      "last_ok_date": "20261206",
       "last_ng_date": "20261115",
       "fsrs": {
         "s": 10.29,
@@ -18443,13 +18443,13 @@
       "word": "慰める",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "green",
-      "seen": 44,
-      "wrong": 18,
+      "seen": 45,
+      "wrong": 19,
       "streak": 3,
       "due": "2026-11-13",
       "note": "累计见 1 次｜错 0 次｜当前连对 1",
       "last_ok_date": "20261130",
-      "last_ng_date": "20261126",
+      "last_ng_date": "20261206",
       "fsrs": {
         "s": 6.28,
         "d": 6.44,
@@ -19283,11 +19283,11 @@
       "word": "都合",
       "category": "汉字读音与训读",
       "status": "green",
-      "seen": 10,
-      "wrong": 4,
+      "seen": 11,
+      "wrong": 5,
       "streak": 3,
       "classroom_note": "假朋友：ご都合はいかがですか（您哪天方便？）",
-      "last_ng_date": "20261126",
+      "last_ng_date": "20261206",
       "fsrs": {
         "s": 4.32,
         "d": 6.68,
@@ -19320,12 +19320,12 @@
     {
       "word": "納得",
       "category": "汉字读音与训读",
-      "status": "yellow",
-      "seen": 12,
-      "wrong": 6,
-      "streak": 1,
+      "status": "red",
+      "seen": 13,
+      "wrong": 7,
+      "streak": 0,
       "classroom_note": "中间必带促音 っ：納得がいかない（怎么想都不服气）",
-      "last_ng_date": "20261128",
+      "last_ng_date": "20261206",
       "fsrs": {
         "s": 1.25,
         "d": 7.88,
@@ -19340,7 +19340,7 @@
       "word": "世間",
       "category": "汉字读音与训读",
       "status": "green",
-      "seen": 11,
+      "seen": 12,
       "wrong": 5,
       "streak": 3,
       "classroom_note": "对比：世界 せかい（世界）· 世間 偏指周遭社会与人言",
@@ -19353,7 +19353,7 @@
         "last_review": "20261130",
         "due": "20261205"
       },
-      "last_ok_date": "20261130"
+      "last_ok_date": "20261206"
     },
     {
       "word": "様子",
@@ -19451,11 +19451,11 @@
       "word": "発達",
       "category": "汉字读音与训读",
       "status": "yellow",
-      "seen": 1,
+      "seen": 2,
       "wrong": 0,
-      "streak": 1,
+      "streak": 2,
       "classroom_note": "对比：発展 はってん（发展繁荣）· 均为促音 っ",
-      "last_ok_date": "20261126",
+      "last_ok_date": "20261206",
       "fsrs": {
         "s": 1.8,
         "d": 5.2,
@@ -19469,11 +19469,11 @@
       "word": "発見",
       "category": "汉字读音与训读",
       "status": "yellow",
-      "seen": 8,
+      "seen": 9,
       "wrong": 4,
-      "streak": 1,
+      "streak": 2,
       "classroom_note": "注意促音 っ（对比：発言 はつげん 发言，无促音）",
-      "last_ok_date": "20261130",
+      "last_ok_date": "20261206",
       "fsrs": {
         "s": 1.17,
         "d": 8.15,
@@ -19507,7 +19507,7 @@
       "word": "実際",
       "category": "汉字读音与训读",
       "status": "green",
-      "seen": 6,
+      "seen": 7,
       "wrong": 2,
       "streak": 3,
       "classroom_note": "副词常用 実際に（实际上、亲自），带促音 っ",
@@ -19520,17 +19520,17 @@
         "last_review": "20261130",
         "due": "20261205"
       },
-      "last_ok_date": "20261130"
+      "last_ok_date": "20261206"
     },
     {
       "word": "欠席",
       "category": "汉字读音与训读",
       "status": "yellow",
-      "seen": 1,
+      "seen": 2,
       "wrong": 0,
-      "streak": 1,
+      "streak": 2,
       "classroom_note": "反义：出席 しゅっせき（出席）· 都有促音 っ",
-      "last_ok_date": "20261126",
+      "last_ok_date": "20261206",
       "fsrs": {
         "s": 1.8,
         "d": 5.2,
@@ -19544,9 +19544,9 @@
       "word": "結果",
       "category": "汉字读音与训读",
       "status": "yellow",
-      "seen": 1,
+      "seen": 2,
       "wrong": 0,
-      "streak": 1,
+      "streak": 2,
       "classroom_note": "中间必带促音 っ：その結果（结果、因此）",
       "fsrs": {
         "s": 3.2,
@@ -19556,13 +19556,13 @@
         "last_review": "20261127",
         "due": "20261201"
       },
-      "last_ok_date": "20261127"
+      "last_ok_date": "20261206"
     },
     {
       "word": "苦労",
       "category": "汉字读音与训读",
       "status": "green",
-      "seen": 1,
+      "seen": 2,
       "wrong": 0,
       "streak": 3,
       "classroom_note": "尾音长音 ろう：ご苦労様（辛苦了，上级对下级用）",
@@ -19574,14 +19574,14 @@
         "last_review": "20261127",
         "due": "20261206"
       },
-      "last_ok_date": "20261127"
+      "last_ok_date": "20261206"
     },
     {
       "word": "常識",
       "category": "汉字读音与训读",
       "status": "red",
-      "seen": 5,
-      "wrong": 3,
+      "seen": 6,
+      "wrong": 4,
       "streak": 0,
       "classroom_note": "首音长音 じょう，对比：知識 ちしき（知识）",
       "fsrs": {
@@ -19599,9 +19599,9 @@
       "word": "順番",
       "category": "汉字读音与训读",
       "status": "yellow",
-      "seen": 1,
+      "seen": 2,
       "wrong": 0,
-      "streak": 1,
+      "streak": 2,
       "classroom_note": "高频搭配：順番に（按顺序）、順番が回る（轮到次序）",
       "fsrs": {
         "s": 3.2,
@@ -19611,7 +19611,7 @@
         "last_review": "20261127",
         "due": "20261201"
       },
-      "last_ok_date": "20261127"
+      "last_ok_date": "20261206"
     },
     {
       "word": "話題",
@@ -19670,10 +19670,10 @@
     {
       "word": "断る",
       "category": "汉字读音与训读",
-      "status": "yellow",
-      "seen": 1,
-      "wrong": 0,
-      "streak": 1,
+      "status": "red",
+      "seen": 2,
+      "wrong": 1,
+      "streak": 0,
       "classroom_note": "假朋友：不是断绝，最常考的意思是拒绝或事先说明",
       "fsrs": {
         "s": 3.2,
@@ -19683,15 +19683,16 @@
         "last_review": "20261201",
         "due": "20261205"
       },
-      "last_ok_date": "20261201"
+      "last_ok_date": "20261201",
+      "last_ng_date": "20261206"
     },
     {
       "word": "諦める",
       "category": "汉字读音与训读",
-      "status": "red",
-      "seen": 5,
+      "status": "yellow",
+      "seen": 6,
       "wrong": 4,
-      "streak": 0,
+      "streak": 1,
       "classroom_note": "听力高频词：もう諦めた（已经死心放弃了）",
       "fsrs": {
         "s": 0.6,
@@ -19701,15 +19702,16 @@
         "last_review": "20261206",
         "due": "20261207"
       },
-      "last_ng_date": "20261206"
+      "last_ng_date": "20261206",
+      "last_ok_date": "20261206"
     },
     {
       "word": "譲る",
       "category": "汉字读音与训读",
-      "status": "red",
-      "seen": 0,
+      "status": "yellow",
+      "seen": 1,
       "wrong": 0,
-      "streak": 0,
+      "streak": 1,
       "classroom_note": "浊音 ず：席を譲る（让座）、道を譲る（让路）",
       "fsrs": {
         "s": 0.7,
@@ -19718,14 +19720,15 @@
         "lapses": 1,
         "last_review": "",
         "due": "20261126"
-      }
+      },
+      "last_ok_date": "20261206"
     },
     {
       "word": "省く",
       "category": "汉字读音与训读",
       "status": "red",
-      "seen": 2,
-      "wrong": 1,
+      "seen": 3,
+      "wrong": 2,
       "streak": 0,
       "classroom_note": "高频搭配：手間を省く（省事）、説明を省く（省略说明）",
       "fsrs": {
@@ -19736,15 +19739,15 @@
         "last_review": "20261201",
         "due": "20261202"
       },
-      "last_ng_date": "20261201"
+      "last_ng_date": "20261206"
     },
     {
       "word": "奪う",
       "category": "汉字读音与训读",
-      "status": "yellow",
-      "seen": 1,
-      "wrong": 0,
-      "streak": 1,
+      "status": "red",
+      "seen": 2,
+      "wrong": 1,
+      "streak": 0,
       "classroom_note": "常考被动形 奪われる，或 目を奪う（夺人眼球）",
       "fsrs": {
         "s": 3.2,
@@ -19754,7 +19757,8 @@
         "last_review": "20261201",
         "due": "20261205"
       },
-      "last_ok_date": "20261201"
+      "last_ok_date": "20261201",
+      "last_ng_date": "20261206"
     },
     {
       "word": "疑う",
@@ -20073,8 +20077,8 @@
       "word": "象徴",
       "category": "汉字读音与训读",
       "status": "red",
-      "seen": 20,
-      "wrong": 14,
+      "seen": 22,
+      "wrong": 15,
       "streak": 0,
       "classroom_note": "同音对比：省庁(しょうちょう · 中央省厅) · 所長(しょちょう · 短音)",
       "last_ng_date": "20261206",
@@ -20082,8 +20086,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 18,
-        "lapses": 14,
+        "reps": 19,
+        "lapses": 15,
         "last_review": "20261206",
         "due": "20261207"
       }
@@ -20106,6 +20110,24 @@
         "due": "20261207"
       },
       "last_ok_date": "20261201"
+    },
+    {
+      "word": "懸念",
+      "category": "汉字读音与训读",
+      "status": "red",
+      "seen": 0,
+      "wrong": 0,
+      "streak": 0,
+      "classroom_note": "",
+      "last_ng_date": "20261206",
+      "fsrs": {
+        "s": 0.7,
+        "d": 6.2,
+        "reps": 0,
+        "lapses": 1,
+        "last_review": "20261206",
+        "due": "20261207"
+      }
     }
   ],
   "_processed_log_ts": [
@@ -23241,12 +23263,56 @@
     "2026-12-04T22:25:41.000Z|VAR11-14|〜きる／〜きれない|読むきれない",
     "2026-12-04T22:35:04.000Z|VAR11-57|ところだった|消してしまったところだった",
     "2026-12-04T22:35:33.000Z|VAR14-G35|〜とともに|とともに",
+    "2026-12-07T05:34:15Z|GPT_LOG:2026-12-06:chatgpt:a555c1ca|chatgpt|N2散步第1天学习请求摘要",
+    "2026-12-07T05:34:17Z|GPT_LOG:2026-12-06:chatgpt:292c40a7|chatgpt|ざるを得ない讲解及待答提问摘要",
     "2026-12-07T05:41:44.000Z|VC-工夫|工夫|记词:没记住",
     "2026-12-07T05:42:00.000Z|VC-象徴|象徴|记词:没记住",
     "2026-12-07T05:42:10.000Z|VC-記憶|記憶|记词:没记住",
     "2026-12-07T05:42:15.000Z|VC-常識|常識|记词:没记住",
     "2026-12-07T05:42:24.000Z|VC-諦める|諦める|记词:没记住",
     "2026-12-07T05:42:36.000Z|VC-工夫|工夫|记词:没记住",
+    "2026-12-07T06:34:50.000Z|VAR14-H34|T-013|割られて",
+    "2026-12-07T06:35:07.000Z|N2R-004|象徴|そうちょう",
+    "2026-12-07T06:35:21.000Z|N2R-001|懸念|けんねん",
+    "2026-12-07T06:35:34.000Z|N2G-001|〜ざるを得ない|ざるを得ない",
+    "2026-12-07T06:35:54.000Z|N3-H49|T-013|割れて",
+    "2026-12-07T06:36:03.000Z|N2R-004|象徴|しょうちょう",
+    "2026-12-07T06:36:08.000Z|N2R-001|懸念|けねん",
+    "2026-12-07T06:36:49Z|GROK_OK:余る|余る|Grok稳过",
+    "2026-12-07T06:36:50Z|GROK_OK:書類|書類|Grok稳过",
+    "2026-12-07T06:36:51Z|GROK_OK:指示|指示|Grok稳过",
+    "2026-12-07T06:36:52Z|GROK_OK:疑問|疑問|Grok稳过",
+    "2026-12-07T06:36:53Z|GROK_OK:組む|組む|Grok稳过",
+    "2026-12-07T06:36:54Z|GROK_OK:出張|出張|Grok稳过",
+    "2026-12-07T06:36:55Z|GROK_OK:加える|加える|Grok稳过",
+    "2026-12-07T06:36:56Z|GROK_OK:欠席|欠席|Grok稳过",
+    "2026-12-07T06:36:57Z|GROK_OK:世間|世間|Grok稳过",
+    "2026-12-07T06:36:58Z|GROK_OK:順番|順番|Grok稳过",
+    "2026-12-07T06:36:59Z|GROK_OK:発達|発達|Grok稳过",
+    "2026-12-07T06:37:00Z|GROK_OK:苦労|苦労|Grok稳过",
+    "2026-12-07T06:37:01Z|GROK_OK:実際|実際|Grok稳过",
+    "2026-12-07T06:37:02Z|GROK_OK:発見|発見|Grok稳过",
+    "2026-12-07T06:37:03Z|GROK_OK:結果|結果|Grok稳过",
+    "2026-12-07T06:37:04Z|GROK_OK:譲る|譲る|Grok稳过",
+    "2026-12-07T06:37:05Z|GROK_OK:諦める|諦める|Grok稳过",
+    "2026-12-07T06:37:06Z|GROK_OK:到着|到着|Grok稳过",
+    "2026-12-07T06:37:19Z|GROK_WEAK:慰める|慰める|Grok待补",
+    "2026-12-07T06:37:20Z|GROK_WEAK:都合|都合|Grok待补",
+    "2026-12-07T06:37:21Z|GROK_WEAK:納得|納得|Grok待补",
+    "2026-12-07T06:37:22Z|GROK_WEAK:常識|常識|Grok待补",
+    "2026-12-07T06:37:23Z|GROK_WEAK:断る|断る|Grok待补",
+    "2026-12-07T06:37:24Z|GROK_WEAK:省く|省く|Grok待补",
+    "2026-12-07T06:37:25Z|GROK_WEAK:奪う|奪う|Grok待补",
+    "2026-12-07T06:37:34.000Z|N2L-001|N2L-001|メディア関係者に変更メールを送る",
+    "2026-12-07T06:37:49Z|LK:慰める|grok_pit|慰める",
+    "2026-12-07T06:37:50Z|LK:都合|grok_pit|都合",
+    "2026-12-07T06:37:51Z|LK:納得|grok_pit|納得",
+    "2026-12-07T06:37:52Z|LK:常識|grok_pit|常識",
+    "2026-12-07T06:37:53Z|LK:断る|grok_pit|断る",
+    "2026-12-07T06:37:54Z|LK:省く|grok_pit|省く",
+    "2026-12-07T06:37:55Z|LK:奪う|grok_pit|奪う",
+    "2026-12-07T06:38:04.000Z|LK:終わりました|N2L-001|終わりました",
+    "2026-12-07T06:38:06.000Z|LK:し|N2L-001|し",
     "grok:463:2026-11-13 23:15",
     "grok:463:2026-11-13 23:15|GROK-463|V-030|",
     "grok:466:2026-11-14 10:00",
@@ -23562,7 +23628,7 @@
     "〜ぶりに": 1796195312,
     "〜きり": 1795941240,
     "やっぱり": 1795562155,
-    "象徴": 1796622120,
+    "象徴": 1796625363,
     "予算": 1795589944,
     "油断": 1796019908,
     "都合": 1796106641,
@@ -23695,7 +23761,7 @@
     "N3L-192": 1796077664,
     "N3L-094": 1796077388,
     "T-007": 1796106214,
-    "T-013": 1796194750,
+    "T-013": 1796625354,
     "T-040": 1796106419,
     "V-065": 1796194791,
     "T-005": 1796106553,
@@ -23716,7 +23782,9 @@
     "疑う": 1796198899,
     "省く": 1796198904,
     "諦める": 1796622144,
-    "続く": 1796198853
+    "続く": 1796198853,
+    "懸念": 1796625368,
+    "〜ざるを得ない": 1796625334
   },
   "daily_rituals": {
     "date": "2026-12-07",
@@ -23731,7 +23799,7 @@
     "ga_total_audited": 156
   },
   "study_date": "2026-12-06",
-  "_baked_epoch": 1796623331,
+  "_baked_epoch": 1796626082,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -23896,10 +23964,67 @@
       ]
     },
     "し": {
-      "count": 1,
-      "last_ts": "2026-12-02T07:46:25.000Z",
+      "count": 2,
+      "last_ts": "2026-12-07T06:38:06.000Z",
       "contexts": [
-        "VAR14-L04"
+        "VAR14-L04",
+        "N2L-001"
+      ]
+    },
+    "慰める": {
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:49Z",
+      "contexts": [
+        "grok_pit"
+      ]
+    },
+    "都合": {
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:50Z",
+      "contexts": [
+        "grok_pit"
+      ]
+    },
+    "納得": {
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:51Z",
+      "contexts": [
+        "grok_pit"
+      ]
+    },
+    "常識": {
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:52Z",
+      "contexts": [
+        "grok_pit"
+      ]
+    },
+    "断る": {
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:53Z",
+      "contexts": [
+        "grok_pit"
+      ]
+    },
+    "省く": {
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:54Z",
+      "contexts": [
+        "grok_pit"
+      ]
+    },
+    "奪う": {
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:55Z",
+      "contexts": [
+        "grok_pit"
+      ]
+    },
+    "終わりました": {
+      "count": 1,
+      "last_ts": "2026-12-07T06:38:04.000Z",
+      "contexts": [
+        "N2L-001"
       ]
     }
   },
@@ -24970,11 +25095,12 @@
     "T-013": {
       "top_wrong": "割って",
       "top_count": 2,
-      "total": 2,
+      "total": 3,
       "counts": {
-        "割って": 2
+        "割って": 2,
+        "割られて": 1
       },
-      "last_date": "20261201"
+      "last_date": "20261206"
     },
     "〜にとって": {
       "top_wrong": "に対して",
@@ -25075,6 +25201,24 @@
         "ものだ": 2
       },
       "last_date": "20261201"
+    },
+    "象徴": {
+      "top_wrong": "そうちょう",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "そうちょう": 1
+      },
+      "last_date": "20261206"
+    },
+    "懸念": {
+      "top_wrong": "けんねん",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "けんねん": 1
+      },
+      "last_date": "20261206"
     }
   },
   "radio_verified_points": {
@@ -25139,17 +25283,18 @@
       "family": "被迫与底线",
       "point": "〜ざるを得ない",
       "meaning": "心里一百个不情愿，但客观形势逼着只能这么做（不得不）",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
-        "s": 1.0,
+        "s": 3.2,
         "d": 5.0,
-        "reps": 0,
+        "reps": 1,
         "lapses": 0,
-        "last_review": "",
-        "due": "20261206"
-      }
+        "last_review": "20261206",
+        "due": "20261210"
+      },
+      "last_ok_date": "20261206"
     },
     {
       "id": "N2G-002",
@@ -28199,8 +28344,8 @@
       "family": "命令与劝告书面",
       "point": "〜こと（公文指示）",
       "meaning": "公告、试卷说明、制度条文的硬性规定：必须… / 不得…",
-      "status": "gray",
-      "streak": 0,
+      "status": "yellow",
+      "streak": 1,
       "ok_days": [],
       "fsrs": {
         "s": 1.0,
@@ -28209,7 +28354,8 @@
         "lapses": 0,
         "last_review": "",
         "due": "20261206"
-      }
+      },
+      "last_ok_date": "20261206"
     },
     {
       "id": "N2G-172",
@@ -28553,5 +28699,251 @@
         "due": "20261206"
       }
     }
-  ]
+  ],
+  "external_ai_diagnoses": [
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "余る",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "書類",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "指示",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "疑問",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "組む",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "出張",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "加える",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "欠席",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "世間",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "順番",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "発達",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "苦労",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "実際",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "発見",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "結果",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "譲る",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "諦める",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "ok",
+      "point": "到着",
+      "note": "Grok稳过"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "weak",
+      "point": "慰める",
+      "note": "Grok待补"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "weak",
+      "point": "都合",
+      "note": "Grok待补"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "weak",
+      "point": "納得",
+      "note": "Grok待补"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "weak",
+      "point": "常識",
+      "note": "Grok待补"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "weak",
+      "point": "断る",
+      "note": "Grok待补"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "weak",
+      "point": "省く",
+      "note": "Grok待补"
+    },
+    {
+      "date": "20261206",
+      "source": "grok",
+      "kind": "weak",
+      "point": "奪う",
+      "note": "Grok待补"
+    },
+    {
+      "date": "20261206",
+      "source": "chatgpt",
+      "kind": "note",
+      "point": "chatgpt",
+      "note": "N2散步第1天学习请求摘要"
+    },
+    {
+      "date": "20261206",
+      "source": "chatgpt",
+      "kind": "note",
+      "point": "chatgpt",
+      "note": "ざるを得ない讲解及待答提问摘要"
+    }
+  ],
+  "external_ai_summary": {
+    "chatgpt": {
+      "days": 1,
+      "ok": [],
+      "weak": [],
+      "notes": [
+        "N2散步第1天学习请求摘要",
+        "ざるを得ない讲解及待答提问摘要"
+      ],
+      "last_date": "20261206"
+    },
+    "grok": {
+      "days": 1,
+      "ok": [
+        "余る",
+        "書類",
+        "指示",
+        "疑問",
+        "組む",
+        "出張",
+        "加える",
+        "欠席",
+        "世間",
+        "順番",
+        "発達",
+        "苦労",
+        "実際",
+        "発見",
+        "結果",
+        "譲る",
+        "諦める",
+        "到着"
+      ],
+      "weak": [
+        "慰める",
+        "都合",
+        "納得",
+        "常識",
+        "断る",
+        "省く",
+        "奪う"
+      ],
+      "notes": [],
+      "last_date": "20261206"
+    },
+    "pit_words": [
+      "慰める",
+      "都合",
+      "納得",
+      "常識",
+      "断る",
+      "省く",
+      "奪う"
+    ]
+  }
 }

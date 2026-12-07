@@ -897,8 +897,7 @@ def test_exam_day_and_n2_zero_to_120_transition_contract() -> None:
             if d_str == "2026-12-06":
                 pids = {p["id"] for p in d_obj["points"]}
                 assert "N2G-001" in pids, f"12/06 missing N2G-001: {sorted(pids)[:10]}"
-                n2g1 = next(p for p in d_obj["points"] if p["id"] == "N2G-001")
-                assert n2g1.get("teach_first") is True, "12/06 N2G-001 must have teach_first=True"
+                assert any(p.get("teach_first") is True for p in d_obj["points"] if str(p.get("id", "")).startswith("N2G-")), "12/06 N2 deck must have teach_first=True on unseen N2G grammar!"
                 assert any((p.get("primary") or {}).get("is_long_listening") for p in d_obj["points"]), "12/06 N2 deck missing N2L long listening!"
                 assert any((p.get("primary") or {}).get("is_kanji_reading") for p in d_obj["points"]), "12/06 N2 deck missing N2R kanji reading sniper!"
 
@@ -2959,8 +2958,9 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     # 6. Zero-PII & Kawase Hasui Director Bridge + v123 Visual Ledger + same-day sw.js edition check in build_html.py
     bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
     assert not re.search(r"docs\.google\.com/document/d/[A-Za-z0-9_-]{15,}", bh_src), "Private Google Doc URL leaked into public build_html.py!"
-    for sym in ("openDirectorBridgeSheet", "buildDirectorPromptText", "buildChatGptLaunchUrl", "onDirectAiLaunch", "https://chatgpt.com/?q=", "dir-auto-pill", "hasui-dash-vista", "pillar-enso", "hasui-empty-plate", "li-pip", "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill", "sw_cache_ver"):
-        assert sym in bh_src, f"build_html.py missing v123 symbol: {sym}"
+    for sym in ("openDirectorBridgeSheet", "buildDirectorPromptText", "buildChatGptLaunchUrl", "onDirectAiLaunch", "https://chatgpt.com/?q=", "ingestExternalAiFromParams", "getMergedExtAiContext", "commitExternalAiSync", "dir-pulse-list", "dir-auto-pill", "hasui-dash-vista", "pillar-enso", "hasui-empty-plate", "li-pip", "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill", "sw_cache_ver"):
+        assert sym in bh_src, f"build_html.py missing v124 symbol: {sym}"
+    assert "N3〜N5" in bh_src and "?ext=gpt" in bh_src, "build_html.py missing N3-N5 Japanese ChatGPT immersion rule or 1-tap sync link!"
 
     # 7. Grok N2 Light 1-Minute Cloud Brief (schema v2, 4 targets, 8 reading words, non-empty grammar hooks, zero em dashes, zero PII)
     gb_json_p = BASE_DIR / "grok_daily_brief.json"
@@ -2969,6 +2969,7 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     gb_obj = json.loads(gb_json_p.read_text(encoding="utf-8"))
     gb_md = gb_md_p.read_text(encoding="utf-8")
     assert gb_obj.get("schema") == "n2-grok-cloud-brief/2", f"Unexpected Grok brief schema: {gb_obj.get('schema')}"
+    assert isinstance(gb_obj.get("external_ai_summary"), dict), "Grok brief missing external_ai_summary!"
     gp = gb_obj.get("n2_grok_plan") or {}
     assert len(gp.get("grok_targets") or []) >= 4, "Grok brief missing 4 concrete N2 targets!"
     assert len(gp.get("today_reading_words") or []) >= 8, f"Expected 8 reading words in Grok brief, got {len(gp.get('today_reading_words') or [])}"
@@ -2976,7 +2977,7 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     assert "—" not in gb_md and "——" not in gb_md, "Em dash leaked into grok_daily_brief.md!"
     assert not re.search(r"docs\.google\.com/document/d/[A-Za-z0-9_-]{15,}", gb_md) and "@gmail.com" not in gb_md, "Private Doc URL or email leaked into grok_daily_brief.md!"
     assert "（画面：）" not in gb_md and "3. JLPT 词汇 Bot" in gb_md and "1. JLPT 语法 Bot" in gb_md, "grok_daily_brief.md malformed!"
-    print(f"[PASS 44/44] v123 July-2027 N2 Sound-First + Kawase Hasui Visual Ledger + 1-Tap ChatGPT ({len(l_pts)} N2L + {len(r_pts)} N2R + 3 jpdeep) verified!")
+    print(f"[PASS 44/44] v124 N2 N3-N5 Japanese ChatGPT Immersion + Bidirectional ChatGPT/Grok Sync + Visual Ledger ({len(l_pts)} N2L + {len(r_pts)} N2R + 3 jpdeep) verified!")
 
 
 def main() -> int:

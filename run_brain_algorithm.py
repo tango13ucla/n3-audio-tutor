@@ -466,23 +466,58 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                         dcs[cid] = cur
                     continue
 
-                # External AI Tutor Diagnosis Bridge ("GPT_OK:<pt>" / "GPT_WEAK:<pt>"):
+                # External AI Tutor Diagnosis Bridge ("GPT_OK:<pt>" / "GPT_WEAK:<pt>" / "GROK_OK:<pt>" / "GROK_WEAK:<pt>" / "GPT_LOG:<meta>"):
                 # Syncs ChatGPT / Gemini / Grok / Google Doc sparring outcomes cleanly into the master ledger!
-                if rec_id.startswith(("GPT_OK:", "GPT_WEAK:")):
+                if rec_id.startswith(("GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
                     day_tag_g = _iso_to_day_tag(ts, fallback_day_tag)
                     ext_log = state.setdefault("external_ai_diagnoses", [])
+                    ch_low = choice.lower()
+                    if rec_id.startswith(("GROK_OK:", "GROK_WEAK:")) or src == "grok" or "grok" in ch_low:
+                        ai_src = "grok"
+                    elif src == "gemini" or "gemini" in ch_low:
+                        ai_src = "gemini"
+                    else:
+                        ai_src = "chatgpt"
+                    if rec_id.startswith("GPT_LOG:"):
+                        note_txt = choice[:72].strip()
+                        if note_txt and "@" not in note_txt:
+                            dup_note = any(
+                                e.get("date") == day_tag_g and e.get("source") == ai_src and e.get("kind") == "note" and e.get("note") == note_txt
+                                for e in ext_log[-40:]
+                            )
+                            if not dup_note:
+                                ext_log.append({
+                                    "date": day_tag_g,
+                                    "source": ai_src,
+                                    "kind": "note",
+                                    "point": pt or ai_src,
+                                    "note": note_txt,
+                                })
+                                ext_log[:] = ext_log[-240:]
+                                applied += 1
+                        continue
+                    is_ext_ok = rec_id.startswith(("GPT_OK:", "GROK_OK:"))
                     ext_pt = (pt or rec_id.split(":", 1)[1]).strip()
                     if ext_pt:
-                        ext_log.append({
-                            "date": day_tag_g,
-                            "kind": "ok" if rec_id.startswith("GPT_OK:") else "weak",
-                            "point": ext_pt,
-                            "note": choice[:64],
-                        })
-                        ext_log[:] = ext_log[-120:]
-                        # Update matching N2 grammar point if present (supports point, name, or id)
+                        kind_tag = "ok" if is_ext_ok else "weak"
+                        dup_ext = any(
+                            e.get("date") == day_tag_g and e.get("source") == ai_src and e.get("kind") == kind_tag and e.get("point") == ext_pt
+                            for e in ext_log[-80:]
+                        )
+                        if not dup_ext:
+                            ext_log.append({
+                                "date": day_tag_g,
+                                "source": ai_src,
+                                "kind": kind_tag,
+                                "point": ext_pt,
+                                "note": choice[:64],
+                            })
+                            ext_log[:] = ext_log[-240:]
+                        applied += 1
+                        # 1) Update matching N2 grammar point if present (supports point, name, or id)
                         raw_key = rec_id.split(":", 1)[1].strip()
                         ext_core = ext_pt.lstrip("〜～").strip()
+                        matched_gram = False
                         for gobj in (state.get("n2_grammar_points") or []):
                             gname = str(gobj.get("point") or gobj.get("name") or "")
                             gid = str(gobj.get("id") or "")
@@ -491,7 +526,8 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                                 or gname == ext_pt
                                 or (len(ext_core) >= 2 and ext_core in gname)
                             ):
-                                if rec_id.startswith("GPT_OK:"):
+                                matched_gram = True
+                                if is_ext_ok:
                                     prev_d = str(gobj.get("last_ok_date") or "").replace("-", "")[:8]
                                     if prev_d != day_tag_g:
                                         gobj["streak"] = min(3, int(gobj.get("streak") or 0) + 1)
@@ -503,6 +539,25 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                                         gobj["status"] = "red"
                                         gobj["streak"] = 0
                                 break
+                        # 2) If not an N2 grammar point, update matching vocab word (e.g. Grok/ChatGPT reading drills)
+                        if not matched_gram and len(ext_pt) <= 10:
+                            vp_ext = v_map.get(ext_pt)
+                            if vp_ext is None and not is_ext_ok:
+                                vp_ext = _enroll_vocab_if_needed(state, v_map, ext_pt, extra_meta, "red")
+                            if vp_ext is not None:
+                                vp_ext["seen"] = int(vp_ext.get("seen") or 0) + 1
+                                if is_ext_ok:
+                                    prev_vd = str(vp_ext.get("last_ok_date") or "").replace("-", "")[:8]
+                                    if prev_vd != day_tag_g:
+                                        vp_ext["streak"] = min(3, int(vp_ext.get("streak") or 0) + 1)
+                                        vp_ext["last_ok_date"] = day_tag_g
+                                        vp_ext["status"] = "green" if vp_ext["streak"] >= 3 else "yellow"
+                                else:
+                                    vp_ext["wrong"] = int(vp_ext.get("wrong") or 0) + 1
+                                    vp_ext["last_ng_date"] = day_tag_g
+                                    if vp_ext.get("status") != "green":
+                                        vp_ext["status"] = "red"
+                                        vp_ext["streak"] = 0
                     continue
 
                 # Post-Listening 5-Min Contextual Review ("RV:<id>"):
@@ -777,7 +832,7 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                             except Exception:
                                 continue
                             _rid_c = str(_rec_c.get("id") or "")
-                            if not _rid_c or _rid_c.startswith(("LK:", "HES:", "SPK:", "SLIP:", "MP:", "SHAD:", "RET432:", "READ:", "TUTOR_USE:", "CLINIC:", "RADIO_FB:", "N3_SCORE:")):
+                            if not _rid_c or _rid_c.startswith(("LK:", "HES:", "SPK:", "SLIP:", "MP:", "SHAD:", "RET432:", "READ:", "TUTOR_USE:", "CLINIC:", "RADIO_FB:", "N3_SCORE:", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
                                 continue
                             _ts_c = str(_rec_c.get("ts") or "")
                             if not _ts_c or not _ts_c[0].isdigit():
@@ -892,6 +947,66 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
 
     state["_processed_log_ts"] = sorted(seen_ts)[-5000:]
     reconcile_adaptive_telemetry(state, fallback_day_tag)
+
+    # Compile live 14-day cross-AI progress summary (ChatGPT + Grok + Gemini) for App, Researcher & Grok Brief
+    ext_diag = state.get("external_ai_diagnoses") or []
+    try:
+        ref_d = datetime.date(int(fallback_day_tag[:4]), int(fallback_day_tag[4:6]), int(fallback_day_tag[6:8]))
+    except Exception:
+        ref_d = datetime.datetime.now(PT_TZ).date()
+    ext_sum: dict[str, dict] = {
+        "chatgpt": {"ok": [], "weak": [], "notes": [], "days": set(), "last_date": ""},
+        "grok": {"ok": [], "weak": [], "notes": [], "days": set(), "last_date": ""},
+    }
+    pit_words_all: list[str] = []
+    for e in ext_diag:
+        if not isinstance(e, dict):
+            continue
+        ed = str(e.get("date") or "").replace("-", "")[:8]
+        if len(ed) == 8 and ed.isdigit():
+            try:
+                if (ref_d - datetime.date(int(ed[:4]), int(ed[4:6]), int(ed[6:8]))).days > 14:
+                    continue
+            except Exception:
+                pass
+        esrc = str(e.get("source") or "chatgpt").lower()
+        bkt = ext_sum["grok"] if esrc == "grok" else ext_sum["chatgpt"]
+        ekind = str(e.get("kind") or "")
+        ept = str(e.get("point") or "").strip()
+        enote = str(e.get("note") or "").strip()
+        if ed:
+            bkt["days"].add(ed)
+            if ed > bkt["last_date"]:
+                bkt["last_date"] = ed
+        if ekind == "ok" and ept:
+            if ept not in bkt["ok"]:
+                bkt["ok"].append(ept)
+        elif ekind == "weak" and ept:
+            if ept not in bkt["weak"]:
+                bkt["weak"].append(ept)
+            if len(ept) <= 8 and not ept.startswith(("〜", "～")) and ept not in pit_words_all:
+                pit_words_all.append(ept)
+        elif ekind == "note" and enote:
+            if enote not in bkt["notes"]:
+                bkt["notes"].append(enote)
+    # Remove items from weak if later cleared on a newer date by the same source
+    state["external_ai_summary"] = {
+        "chatgpt": {
+            "days": len(ext_sum["chatgpt"]["days"]),
+            "ok": ext_sum["chatgpt"]["ok"][-24:],
+            "weak": ext_sum["chatgpt"]["weak"][-16:],
+            "notes": ext_sum["chatgpt"]["notes"][-5:],
+            "last_date": ext_sum["chatgpt"]["last_date"],
+        },
+        "grok": {
+            "days": len(ext_sum["grok"]["days"]),
+            "ok": ext_sum["grok"]["ok"][-24:],
+            "weak": ext_sum["grok"]["weak"][-16:],
+            "notes": ext_sum["grok"]["notes"][-5:],
+            "last_date": ext_sum["grok"]["last_date"],
+        },
+        "pit_words": pit_words_all[-16:],
+    }
     return applied
 
 
@@ -1162,14 +1277,23 @@ def write_cloud_grok_brief(state: dict) -> None:
             n2_new_grammar = list(_get_day_g(n2_day) or [])[:2]
             green_words = set(v_b["green"])
             seen_w: set[str] = set()
-            # 1) Recent App deaf-words / lookups first
+            # 0) Recent Grok & ChatGPT missed reading words first (immediate cross-AI remediation!)
+            ext_sum_b = state.get("external_ai_summary") or {}
+            for ew in list(ext_sum_b.get("pit_words") or []) + list((ext_sum_b.get("grok") or {}).get("weak") or []) + list((ext_sum_b.get("chatgpt") or {}).get("weak") or []):
+                ws = str(ew).strip()
+                if ws and ws not in green_words and ws not in seen_w and re.search(r"[\u4e00-\u9fff]", ws) and len(ws) <= 6 and not ws.startswith(("〜", "～")):
+                    seen_w.add(ws)
+                    n2_reading_targets.append({"word": ws, "kana": "", "rule": _get_onyomi(ws, "") or "抓长音、促音与清浊音", "src": "外脑错词复抽"})
+                if len(n2_reading_targets) >= 4:
+                    break
+            # 1) Recent App deaf-words / lookups next
             wl_raw = state.get("word_lookups") or {}
             for w_k, _ in sorted(wl_raw.items(), key=lambda kv: (-int((kv[1] or {}).get("count") or 1), kv[0])):
                 ws = str(w_k).strip()
                 if ws and ws not in green_words and ws not in seen_w and re.search(r"[\u4e00-\u9fff]", ws) and len(ws) <= 6:
                     seen_w.add(ws)
                     n2_reading_targets.append({"word": ws, "kana": "", "rule": _get_onyomi(ws, "") or "抓长音、促音与清浊音", "src": "耳聋词"})
-                if len(n2_reading_targets) >= 3:
+                if len(n2_reading_targets) >= 5:
                     break
             # 2) N3 carryover reading traps not yet green (tuples: word, kana, pattern, zh_meaning, onyomi_rule)
             for cw in _n3_carry:
@@ -1240,9 +1364,13 @@ def write_cloud_grok_brief(state: dict) -> None:
             "example_ja": str(g.get("example_ja") or ""),
         })
 
+    ext_sum_live = state.get("external_ai_summary") or {}
+    gpt_sum_live = ext_sum_live.get("chatgpt") or {}
+    grok_sum_live = ext_sum_live.get("grok") or {}
+
     n2_grok_plan = {
         "director": "Antigravity + 手机 App（唯一打卡圆相与总账、真听力、记词主阵地）",
-        "chatgpt_role": "每日 8 到 10 分钟走路语音或打字，围绕当日 1 到 2 条 N2 新语法变角度苏格拉底死磕",
+        "chatgpt_role": "每日 8 到 10 分钟全程 N3〜N5 简单日语沉浸式走路聊，围绕当日 1 到 2 条 N2 新语法变角度死磕，聊完一键回流总账",
         "grok_role": "1 分钟轻量单词读音快抽 + 1 分钟极简语法轻提醒，绝不出难题、绝不抢新语法深讲",
         "grok_targets": grok_targets,
         "stage": n2_stage_name,
@@ -1267,6 +1395,7 @@ def write_cloud_grok_brief(state: dict) -> None:
         "days_left": int(phase_info.get("days_to_exam", state.get("days_left", 0))),
         "grok_cloud_ingest_url": f"https://ntfy.sh/{grok_topic}" if grok_topic else "",
         "n2_grok_plan": n2_grok_plan if is_n2_mode else None,
+        "external_ai_summary": ext_sum_live,
         "n2_grammar": n2_g_b,
         "grammar": g_b,
         "grammar_audit": {
@@ -1308,7 +1437,7 @@ def write_cloud_grok_brief(state: dict) -> None:
             f"- **当前所属阶段**：{n2_stage_name}",
             f"- **今日推送节律**：{cadence_txt}",
             f"- **云端自动合流更新时间**：`{brief_obj['updated_at']}`",
-            "- **总导演定位红线（铁律）**：Antigravity + 手机 App 负责唯一打卡圆相、总账与长对话真听力；ChatGPT（未来 Gemini）负责走路语音 8 到 10 分钟深挖新语法；**Grok 只做 1 分钟轻快考词读音 + 1 分钟极简语法轻提醒，严禁出难题、严禁长阅读、严禁抢新语法深讲。**",
+            "- **总导演定位红线（铁律）**：Antigravity + 手机 App 负责唯一打卡圆相、总账与长对话真听力；ChatGPT（未来 Gemini）负责全程 N3〜N5 简单日语走路聊深挖新语法；**Grok 只做 1 分钟轻快考词读音 + 1 分钟极简语法轻提醒，严禁出难题、严禁长阅读、严禁抢新语法深讲。**",
             "",
             "## 一、 Grok N2 四大硬目标（2026-12-06 至 2027-07-04）",
             *[f"- {t}" for t in grok_targets],
@@ -1328,6 +1457,8 @@ def write_cloud_grok_brief(state: dict) -> None:
             *gram_bullets,
             f"- **🔴 N2 待补轻提醒池**：{join_or_none(n2_g_b['red'])}",
             f"- **🟢 N2 已稳过免提醒**：{join_or_none(n2_g_b['green'])}",
+            f"- **🔁 近 14 天 ChatGPT 走路聊联动**：稳过 {join_or_none((gpt_sum_live.get('ok') or [])[-8:])} | 待补 {join_or_none((gpt_sum_live.get('weak') or [])[-8:])}",
+            f"- **🔁 近 14 天 Grok 战绩回流**：稳过 {len(grok_sum_live.get('ok') or [])} 项 | 待补优先复抽 {join_or_none((grok_sum_live.get('weak') or [])[-10:])}",
             "",
             "## 五、 210 天三阶段 Grok 演进路线（2026-12-06 至 2027-07-04）",
             "1. **阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）**：清完 N3 遗留高频读音坑 + N2 第一批高频职场财经汉字词读音；每日 1 分钟晃一眼新语法；`12/14 至 01/09` 欧洲旅途自动减半为每天 1 轮共 1 分钟。",
