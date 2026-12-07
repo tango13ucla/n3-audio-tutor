@@ -2716,7 +2716,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v132"
+SW_CACHE_NAME = "n3-studio-tutor-v134"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -7405,6 +7405,7 @@ html = r"""<!DOCTYPE html>
   }
   #radio-review-stage .vc-card {
     padding: 8px 4px;
+    justify-content: center;
   }
   #radio-review-stage .vc-cue {
     margin-bottom: 10px;
@@ -8631,34 +8632,53 @@ html = r"""<!DOCTYPE html>
     scrollbar-width: none;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 8px 0 6px;
+    justify-content: flex-start;
+    padding: 0;
     position: relative;
+    touch-action: none;
   }
   .vc-deck-area::-webkit-scrollbar { display: none; }
   .vc-card {
     position: relative;
+    z-index: 1;
     width: 100%;
     flex: 1;
     min-height: 0;
     background: transparent;
     border: none;
     border-radius: 0;
-    padding: 12px 4px;
+    padding: clamp(18px, 6.2vh, 48px) 4px 10px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     text-align: center;
     touch-action: none;
     cursor: pointer;
     will-change: transform, opacity;
   }
+  .vc-card-under {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.976) translate3d(0, 4px, 0);
+    transition: transform 0.18s var(--ease-baren), opacity 0.16s ease;
+    will-change: transform, opacity;
+  }
+  .vc-card-ghost {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
   .vc-card.vc-card-enter {
-    animation: vcCardLiftIn 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: vcCardLiftIn 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @keyframes vcCardLiftIn {
-    from { opacity: 0.90; transform: translate3d(0, 5px, 0); }
+    from { opacity: 0.90; transform: translate3d(0, 4px, 0); }
     to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
   .vc-card.dragging {
@@ -8668,25 +8688,25 @@ html = r"""<!DOCTYPE html>
   }
   .vc-card.settling {
     animation: none !important;
-    transition: transform 0.3s cubic-bezier(0.34, 1.38, 0.64, 1), opacity 0.22s ease;
+    transition: transform 0.19s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.17s ease;
   }
   .vc-card.fly-right {
     animation: none !important;
-    transform: translate3d(122%, 10px, 0) rotate(8deg) !important;
+    transform: translate3d(114%, 8px, 0) rotate(6deg) !important;
     opacity: 0 !important;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease !important;
   }
   .vc-card.fly-left {
     animation: none !important;
-    transform: translate3d(-122%, 10px, 0) rotate(-8deg) !important;
+    transform: translate3d(-114%, 8px, 0) rotate(-6deg) !important;
     opacity: 0 !important;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease !important;
   }
   .vc-card.fly-up {
     animation: none !important;
-    transform: translate3d(0, -118%, 0) scale(0.96) !important;
+    transform: translate3d(0, -108%, 0) scale(0.95) !important;
     opacity: 0 !important;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease !important;
   }
 
   .vc-stamp {
@@ -8987,22 +9007,23 @@ html = r"""<!DOCTYPE html>
     text-wrap: balance;
   }
   @media (max-height: 700px) {
-    .vc-card { padding: 8px 2px; }
-    .vc-cue { margin-bottom: 10px; }
-    .vc-chunk { font-size: 34px; }
-    .vc-chunk.len-8 { font-size: 31px; }
-    .vc-chunk.len-9 { font-size: 28px; }
-    .vc-chunk.len-long { font-size: 25px; }
-    .vc-reveal { margin-top: 12px; min-height: 122px; }
-    .vc-kana { font-size: 21px; margin-bottom: 7px; }
-    .vc-zh { font-size: 19px; }
-    .vc-zh.quiet { font-size: 16.5px; }
-    .vc-hook { margin-top: 16px; padding-top: 14px; font-size: 15.5px; line-height: 1.54; }
-    .mn-word { font-size: 17px; }
-    .mn-kana { font-size: 10.5px; }
-    .vc-hook-scene { margin-top: 5px; font-size: 13.5px; }
-    .vc-hook-line { font-size: 15px; }
-    .vc-twin.sub { margin-top: 7px; font-size: 12px; }
+    .vc-card { padding: 6px 4px 4px; }
+    .vc-cue { margin-bottom: 4px; min-height: 14px; }
+    .vc-chunk { font-size: 33px; }
+    .vc-chunk.len-8 { font-size: 30px; }
+    .vc-chunk.len-9 { font-size: 27px; }
+    .vc-chunk.len-long { font-size: 24px; }
+    .vc-reveal { margin-top: 7px; min-height: 98px; }
+    .vc-kana { font-size: 19.5px; margin-bottom: 4px; }
+    .vc-zh { font-size: 18px; }
+    .vc-zh.quiet { font-size: 15.5px; }
+    .vc-hook { margin-top: 10px; padding-top: 10px; font-size: 14.5px; line-height: 1.48; }
+    .mn-word { font-size: 16.5px; }
+    .mn-kana { font-size: 10px; }
+    .vc-hook-scene { margin-top: 4px; font-size: 13px; }
+    .vc-hook-line { font-size: 14.5px; }
+    .vc-twin.sub { margin-top: 6px; font-size: 11.8px; }
+    .vc-aux-btn { height: 42px; min-height: 42px; }
   }
 
   /* Vocab Kanso Aux Row (簡素 · 上看下点: frameless thumb-zone secondary actions) */
@@ -9012,6 +9033,11 @@ html = r"""<!DOCTYPE html>
     justify-content: space-between;
     align-items: center;
     margin-bottom: 4px;
+    transition: opacity 0.16s ease;
+  }
+  .vc-aux-row.vc-aux-dim {
+    opacity: 0.24;
+    pointer-events: none;
   }
   .vc-aux-right {
     display: flex;
@@ -11889,7 +11915,7 @@ html = r"""<!DOCTYPE html>
   }
   .vc-focal-slot {
     width: 100%;
-    min-height: 112px;
+    min-height: 124px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -11956,6 +11982,14 @@ html = r"""<!DOCTYPE html>
     line-height: 1.55;
     color: var(--ink-2);
     text-align: left;
+  }
+  @media (max-height: 700px) {
+    .vc-focal-slot { min-height: 92px; }
+    .vc-ear-orb-wrap { padding: 4px 0 2px; gap: 6px; }
+    .vc-ear-orb { width: 56px; height: 56px; }
+    .vc-ear-hint { font-size: 12px; }
+    .vc-onyomi-pill { margin-top: 7px; padding: 6px 9px; font-size: 11.8px; line-height: 1.42; }
+    .vc-aux-btn { height: 40px; min-height: 40px; }
   }
   .vc-track-toggle {
     border: none;
@@ -22758,12 +22792,13 @@ function animateRvCardAndRun(dirCls, fn) {
     fn();
     return;
   }
-  card.classList.remove("dragging", "settling");
+  card.classList.remove("dragging", "settling", "vc-card-enter");
+  if (typeof card.offsetWidth === "number") void card.offsetWidth;
   card.classList.add(dirCls);
   setTimeout(() => {
     rvAnimating = false;
     fn();
-  }, 220);
+  }, 180);
 }
 
 function requeueCurrentRvItem(st, item) {
@@ -23011,7 +23046,7 @@ function bindRadioReviewCardGestures(cardEl) {
     hasDragged = false;
 
     if (rvPendingLeft) {
-      if (Math.abs(dx) >= 48 || (Math.abs(dx) >= 28 && Math.abs(vx) > 0.4)) {
+      if (Math.abs(dx) >= 42 || (Math.abs(dx) >= 22 && Math.abs(vx) > 0.28)) {
         acknowledgeRvPendingLeft(dx >= 0 ? "right" : "left");
       } else {
         resetRvCardTransform();
@@ -23019,11 +23054,11 @@ function bindRadioReviewCardGestures(cardEl) {
       return;
     }
 
-    if (dx >= 62 || (dx >= 34 && vx > 0.45 && Math.abs(dx) > Math.abs(dy))) {
+    if (dx >= 48 || (dx >= 24 && vx > 0.28 && Math.abs(dx) > Math.abs(dy))) {
       handleRadioReviewPass();
       return;
     }
-    if (dx <= -62 || (dx <= -34 && vx < -0.45 && Math.abs(dx) > Math.abs(dy))) {
+    if (dx <= -48 || (dx <= -24 && vx < -0.28 && Math.abs(dx) > Math.abs(dy))) {
       handleRadioReviewRelearn();
       return;
     }
@@ -26724,21 +26759,48 @@ function cardNeedsFullOnTap(surface) {
   return c.mode === "kanji_read";
 }
 
+let vcLastDragProg = 0;
+let vcNextPromoteFrom = null;
+let vcSettlingTimer = null;
+
+function syncVocabUnderCard(dragProg, animateBack) {
+  const under = document.getElementById("vc-card-under");
+  const p = Math.max(0, Math.min(1, Number(dragProg) || 0));
+  vcLastDragProg = p;
+  // Frameless Washi cards have transparent backgrounds: keep under-card opacity at 0 during drag so text/orbs never double-print on top of each other.
+  if (!under || !under.style) return;
+  under.style.transition = "none";
+  under.style.opacity = "0";
+  under.style.transform = "scale(0.985) translate3d(0, 2px, 0)";
+}
+
 function resetVocabCardTransform() {
   const cardEl = document.getElementById("vc-card");
-  if (!cardEl) return;
-  cardEl.classList.remove("dragging");
-  cardEl.classList.add("settling");
-  cardEl.style.transform = "";
+  if (cardEl) {
+    cardEl.classList.remove("dragging", "vc-card-enter");
+    cardEl.classList.add("settling");
+    if (cardEl.style) {
+      cardEl.style.transition = "";
+      cardEl.style.transform = "";
+      cardEl.style.opacity = "";
+    }
+    if (vcSettlingTimer) clearTimeout(vcSettlingTimer);
+    vcSettlingTimer = setTimeout(() => {
+      vcSettlingTimer = null;
+      const cur = document.getElementById("vc-card");
+      if (cur && cur.classList) cur.classList.remove("settling");
+    }, 200);
+  }
   ["vc-st-right", "vc-st-left", "vc-st-up"].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.style.opacity = "0";
+    if (el && el.style) el.style.opacity = "0";
   });
+  syncVocabUnderCard(0, true);
 }
 
 function animateOutAndNext(flyCls, afterOut) {
   const cardEl = document.getElementById("vc-card");
-  vcAnimating = true;
+  const deckEl = document.getElementById("vc-deck-area");
   JA_ASR.stop();
   stopVocabAudioAndTimers();
   if (!cardEl) {
@@ -26746,12 +26808,68 @@ function animateOutAndNext(flyCls, afterOut) {
     afterOut();
     return;
   }
-  cardEl.classList.remove("dragging", "settling");
+
+  // Real browser zero-flicker frameless ghost glide: leaving card glides briskly out on top GPU layer while next card glides in from opposite side (0 double-print, 0 blank frame, 0 input lockout!)
+  if (deckEl && deckEl.nodeType === 1 && typeof cardEl.cloneNode === "function" && typeof deckEl.appendChild === "function") {
+    if (deckEl.querySelectorAll) {
+      deckEl.querySelectorAll(".vc-card-ghost").forEach(old => {
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+      });
+    }
+    const ghost = cardEl.cloneNode(true);
+    ghost.removeAttribute("id");
+    if (ghost.querySelectorAll) {
+      ghost.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+    }
+    ghost.className = "vc-card vc-card-ghost";
+    const startTf = (cardEl.style && cardEl.style.transform) ? cardEl.style.transform : "translate3d(0, 0, 0)";
+    const startOp = (cardEl.style && cardEl.style.opacity) ? cardEl.style.opacity : "1";
+    ghost.style.transition = "none";
+    ghost.style.transform = startTf;
+    ghost.style.opacity = startOp;
+    const stampSel = flyCls === "fly-right" ? ".vc-stamp.right" : (flyCls === "fly-left" ? ".vc-stamp.left" : ".vc-stamp.up");
+    const gStamp = ghost.querySelector ? ghost.querySelector(stampSel) : null;
+    if (gStamp && parseFloat(gStamp.style.opacity || "0") < 0.75) {
+      gStamp.style.opacity = "0.95";
+    }
+    deckEl.appendChild(ghost);
+
+    const endTf = flyCls === "fly-right"
+      ? "translate3d(116%, 6px, 0) rotate(6deg)"
+      : (flyCls === "fly-left"
+        ? "translate3d(-116%, 6px, 0) rotate(-6deg)"
+        : "translate3d(0, -108%, 0) scale(0.95)");
+    void ghost.offsetWidth;
+    ghost.style.transition = "transform 0.145s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.105s ease";
+    ghost.style.transform = endTf;
+    ghost.style.opacity = "0";
+    setTimeout(() => {
+      if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+    }, 165);
+
+    const dragP = vcLastDragProg || 0;
+    const enterX = flyCls === "fly-right" ? -18 : (flyCls === "fly-left" ? 18 : 0);
+    const enterY = flyCls === "fly-up" ? 12 : 0;
+    vcNextPromoteFrom = {
+      op: dragP > 0.12 ? 0.74 : 0.52,
+      sc: 0.992,
+      x: enterX,
+      y: enterY,
+    };
+    vcLastDragProg = 0;
+    vcAnimating = false;
+    afterOut();
+    return;
+  }
+
+  // Lightweight fallback (Node VM smoke sandbox)
+  vcAnimating = true;
+  cardEl.classList.remove("dragging", "settling", "vc-card-enter");
   cardEl.classList.add(flyCls);
   setTimeout(() => {
     vcAnimating = false;
     afterOut();
-  }, 220);
+  }, 180);
 }
 
 function requeueCurrentFailedCard(sess) {
@@ -26772,6 +26890,22 @@ function acknowledgePendingLeft(flyDir) {
     saveAdaptiveState();
     dealCurrentVocabCard(true);
   });
+}
+
+function onVocabDockLeftClick(ev) {
+  if (vcPendingLeft) {
+    replayVocabAudio(ev);
+    return;
+  }
+  triggerVocabAction("left");
+}
+
+function onVocabDockRightClick() {
+  if (vcPendingLeft) {
+    acknowledgePendingLeft("left");
+    return;
+  }
+  triggerVocabAction("right");
 }
 
 function triggerVocabAction(dir) {
@@ -26804,25 +26938,34 @@ function triggerVocabAction(dir) {
     }
     pushVocabRecord(card, "记词:没记住", false, stamp);
     applyMasteryOverrides();
-    refreshMarkedWordTokens();
+    if (typeof setTimeout === "function") setTimeout(refreshMarkedWordTokens, 200);
     saveAdaptiveState();
     renderGreenBoard();
     scheduleCloudPush(100);
 
-    // If user swiped Left before seeing the answer, reveal + play Japanese & Mandarin first so they learn it!
+    // If user swiped Left before seeing the answer, glide calmly back & reveal in place without rebuilding dock buttons
     if (!vcRevealed) {
       resetVocabCardTransform();
       vcPendingLeft = true;
       const dotsWrap = document.getElementById("vc-meta-dots");
       if (dotsWrap) dotsWrap.innerHTML = renderStreakDotsHTML(0);
       const auxEl = document.getElementById("vc-aux-row");
-      if (auxEl) auxEl.style.visibility = "hidden";
-      const dockEl = document.getElementById("vc-dock-row");
-      if (dockEl) {
-        dockEl.innerHTML = `
-          <button class="vc-btn mid" onclick="replayVocabAudio(event)">再听一遍</button>
-          <button class="vc-btn ok" onclick="acknowledgePendingLeft('left')">听清了，稍后再考</button>
-        `;
+      if (auxEl && auxEl.classList) auxEl.classList.add("vc-aux-dim");
+      const lBtn = document.getElementById("vc-btn-left");
+      const rBtn = document.getElementById("vc-btn-right");
+      if (lBtn && rBtn) {
+        lBtn.className = "vc-btn mid";
+        lBtn.textContent = "再听一遍";
+        rBtn.className = "vc-btn ok";
+        rBtn.textContent = "听清了，稍后再考";
+      } else {
+        const dockEl = document.getElementById("vc-dock-row");
+        if (dockEl) {
+          dockEl.innerHTML = `
+            <button class="vc-btn mid" id="vc-btn-left" onclick="onVocabDockLeftClick(event)">再听一遍</button>
+            <button class="vc-btn ok" id="vc-btn-right" onclick="onVocabDockRightClick()">听清了，稍后再考</button>
+          `;
+        }
       }
       revealVocabCard(true, true);
       return;
@@ -26846,7 +26989,7 @@ function triggerVocabAction(dir) {
     }
     pushVocabRecord(card, "记词:太熟", true, stamp);
     applyMasteryOverrides();
-    refreshMarkedWordTokens();
+    if (typeof setTimeout === "function") setTimeout(refreshMarkedWordTokens, 200);
     animateOutAndNext("fly-up", () => {
       sess.queue.shift();
       if (!Array.isArray(sess.clearedWords)) sess.clearedWords = [];
@@ -26875,7 +27018,7 @@ function triggerVocabAction(dir) {
   }
   pushVocabRecord(card, "记词:记住", true, stamp);
   applyMasteryOverrides();
-  refreshMarkedWordTokens();
+  if (typeof setTimeout === "function") setTimeout(refreshMarkedWordTokens, 200);
 
   animateOutAndNext("fly-right", () => {
     sess.queue.shift();
@@ -26892,33 +27035,54 @@ function triggerVocabAction(dir) {
   });
 }
 
-function bindVocabCardGestures(cardEl) {
-  if (!cardEl) return;
+function bindVocabCardGestures(deckEl) {
+  if (!deckEl || deckEl._vcGestureBound) return;
+  deckEl._vcGestureBound = true;
   let tracking = false;
   let hasDragged = false;
+  let dragAxis = ""; // "" | "x" | "up"
   let activePid = null;
   let downTarget = null;
+  let startedOnActionBtn = false;
+  let suppressClickUntil = 0;
   let sx = 0, sy = 0, st = 0, lastDx = 0, lastDy = 0, rafId = 0;
-  let stR = null, stL = null, stU = null;
-  const DRAG_DEADZONE = 12;
+  let cardEl = null, stR = null, stL = null, stU = null;
+  const DRAG_DEADZONE = 10;
+
+  // Suppress stray click on blind-ear orb or clinic button immediately after a drag
+  deckEl.addEventListener("click", e => {
+    if (performance.now() < suppressClickUntil) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+  }, true);
 
   const paintVocabDrag = () => {
     rafId = 0;
-    if (!tracking || !hasDragged) return;
-    cardEl.style.transform = `translate3d(${lastDx.toFixed(1)}px, ${(lastDy * 0.42).toFixed(1)}px, 0) rotate(${(lastDx * 0.036).toFixed(2)}deg)`;
-    if (!vcPendingLeft && lastDy < -26 && Math.abs(lastDy) > Math.abs(lastDx) * 1.25) {
-      const p = Math.min(1, (-lastDy - 22) / 48);
-      if (stU) { stU.style.opacity = String(p); stU.style.transform = `translateX(-50%) scale(${(0.86 + p * 0.16).toFixed(3)})`; }
+    if (!tracking || !hasDragged || !cardEl) return;
+    if (dragAxis === "up") {
+      const upDy = Math.min(0, lastDy);
+      const upDx = lastDx * 0.22;
+      const p = Math.min(1, Math.max(0, (-upDy - 18) / 48));
+      cardEl.style.transform = `translate3d(${upDx.toFixed(1)}px, ${upDy.toFixed(1)}px, 0) scale(${(1 - p * 0.03).toFixed(4)})`;
+      cardEl.style.opacity = (1 - p * 0.14).toFixed(3);
+      if (stU) { stU.style.opacity = String(p); stU.style.transform = `translateX(-50%) scale(${(0.88 + p * 0.14).toFixed(3)})`; }
       if (stR) stR.style.opacity = "0";
       if (stL) stL.style.opacity = "0";
-    } else if (lastDx > 18) {
-      const p = Math.min(1, (lastDx - 16) / 50);
-      if (stR) { stR.style.opacity = String(p); stR.style.transform = `scale(${(0.86 + p * 0.16).toFixed(3)})`; }
+      syncVocabUnderCard(Math.min(1, Math.max(0, (-upDy - 14) / 76)), false);
+      return;
+    }
+    const pMag = Math.min(1, Math.max(0, (Math.abs(lastDx) - 14) / 80));
+    cardEl.style.transform = `translate3d(${lastDx.toFixed(1)}px, ${(lastDy * 0.18).toFixed(1)}px, 0) rotate(${(lastDx * 0.026).toFixed(2)}deg)`;
+    cardEl.style.opacity = (1 - pMag * 0.12).toFixed(3);
+    if (lastDx > 16) {
+      const p = Math.min(1, (lastDx - 14) / 44);
+      if (stR) { stR.style.opacity = String(p); stR.style.transform = `scale(${(0.88 + p * 0.14).toFixed(3)})`; }
       if (stL) stL.style.opacity = "0";
       if (stU) stU.style.opacity = "0";
-    } else if (lastDx < -18) {
-      const p = Math.min(1, (-lastDx - 16) / 50);
-      if (stL) { stL.style.opacity = String(p); stL.style.transform = `scale(${(0.86 + p * 0.16).toFixed(3)})`; }
+    } else if (lastDx < -16) {
+      const p = Math.min(1, (-lastDx - 14) / 44);
+      if (stL) { stL.style.opacity = String(p); stL.style.transform = `scale(${(0.88 + p * 0.14).toFixed(3)})`; }
       if (stR) stR.style.opacity = "0";
       if (stU) stU.style.opacity = "0";
     } else {
@@ -26926,16 +27090,21 @@ function bindVocabCardGestures(cardEl) {
       if (stL) stL.style.opacity = "0";
       if (stU) stU.style.opacity = "0";
     }
+    syncVocabUnderCard(pMag, false);
   };
 
-  cardEl.addEventListener("pointerdown", e => {
+  deckEl.addEventListener("pointerdown", e => {
     if (vcAnimating) return;
     if (typeof e.button === "number" && e.button !== 0) return;
-    if (e.target && e.target.closest && e.target.closest("button")) return;
+    cardEl = document.getElementById("vc-card");
+    if (!cardEl) return;
     tracking = true;
     hasDragged = false;
+    dragAxis = "";
     activePid = e.pointerId;
     downTarget = e.target || null;
+    // Allow swiping right off the center blind-ear orb & clinic button; only skip tap-reveal if user tapped the button cleanly
+    startedOnActionBtn = !!(e.target && e.target.closest && e.target.closest("button"));
     sx = fpX(e);
     sy = fpY(e);
     lastDx = 0; lastDy = 0;
@@ -26943,18 +27112,23 @@ function bindVocabCardGestures(cardEl) {
     stR = document.getElementById("vc-st-right");
     stL = document.getElementById("vc-st-left");
     stU = document.getElementById("vc-st-up");
-    cardEl.classList.remove("settling");
-    try { cardEl.setPointerCapture(e.pointerId); } catch (err) {}
+    cardEl.classList.remove("settling", "vc-card-enter");
   });
 
-  cardEl.addEventListener("pointermove", e => {
+  deckEl.addEventListener("pointermove", e => {
     if (!tracking || e.pointerId !== activePid) return;
     lastDx = fpX(e) - sx;
     lastDy = fpY(e) - sy;
     if (!hasDragged) {
       if (Math.hypot(lastDx, lastDy) < DRAG_DEADZONE) return;
       hasDragged = true;
-      cardEl.classList.add("dragging");
+      dragAxis = (!vcPendingLeft && lastDy < 0 && Math.abs(lastDy) > Math.abs(lastDx) * 1.32) ? "up" : "x";
+      suppressClickUntil = performance.now() + 450;
+      if (cardEl) {
+        cardEl.classList.remove("settling", "vc-card-enter");
+        cardEl.classList.add("dragging");
+      }
+      try { deckEl.setPointerCapture(e.pointerId); } catch (err) {}
     }
     if (!rafId) rafId = requestAnimationFrame(paintVocabDrag);
   });
@@ -26965,8 +27139,12 @@ function bindVocabCardGestures(cardEl) {
     activePid = null;
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     const tapTarget = downTarget;
+    const wasActionBtn = startedOnActionBtn;
+    const axisUsed = dragAxis;
     downTarget = null;
-    try { cardEl.releasePointerCapture(e.pointerId); } catch (err) {}
+    startedOnActionBtn = false;
+    dragAxis = "";
+    try { deckEl.releasePointerCapture(e.pointerId); } catch (err) {}
     if (isCancel) {
       if (hasDragged) resetVocabCardTransform();
       hasDragged = false;
@@ -26978,16 +27156,15 @@ function bindVocabCardGestures(cardEl) {
     const vx = dx / dt;
     const vy = dy / dt;
 
-    if (!hasDragged || (Math.hypot(dx, dy) < 20 && dt < 650)) {
-      if (hasDragged) resetVocabCardTransform();
-      hasDragged = false;
-      onVocabCardTapOrReplay(tapTarget);
+    if (!hasDragged) {
+      if (!wasActionBtn) onVocabCardTapOrReplay(tapTarget);
       return;
     }
+    suppressClickUntil = performance.now() + 350;
     hasDragged = false;
 
     if (vcPendingLeft) {
-      if (Math.abs(dx) >= 48 || (Math.abs(dx) >= 28 && Math.abs(vx) > 0.4)) {
+      if (Math.abs(dx) >= 42 || (Math.abs(dx) >= 22 && Math.abs(vx) > 0.28)) {
         acknowledgePendingLeft(dx >= 0 ? "right" : "left");
       } else {
         resetVocabCardTransform();
@@ -26995,23 +27172,110 @@ function bindVocabCardGestures(cardEl) {
       return;
     }
 
-    if ((dy <= -68 || (dy <= -40 && vy < -0.5)) && Math.abs(dy) > Math.abs(dx) * 1.25) {
-      triggerVocabAction("up");
+    if (axisUsed === "up") {
+      if (dy <= -58 || (dy <= -34 && vy < -0.38)) {
+        triggerVocabAction("up");
+        return;
+      }
+      resetVocabCardTransform();
       return;
     }
-    if (dx >= 62 || (dx >= 34 && vx > 0.45 && Math.abs(dx) > Math.abs(dy))) {
+
+    if (dx >= 48 || (dx >= 24 && vx > 0.28)) {
       triggerVocabAction("right");
       return;
     }
-    if (dx <= -62 || (dx <= -34 && vx < -0.45 && Math.abs(dx) > Math.abs(dy))) {
+    if (dx <= -48 || (dx <= -24 && vx < -0.28)) {
       triggerVocabAction("left");
       return;
     }
     resetVocabCardTransform();
   }
 
-  cardEl.addEventListener("pointerup", e => finishGesture(e, false));
-  cardEl.addEventListener("pointercancel", e => finishGesture(e, true));
+  deckEl.addEventListener("pointerup", e => finishGesture(e, false));
+  deckEl.addEventListener("pointercancel", e => finishGesture(e, true));
+}
+
+function buildVocabCardInnerHTML(word, sess, isUnderPreview) {
+  const card = getVocabCardSpec(word);
+  const eff = getEffectiveMastery(card.key, card.word);
+  const isRequeued = Array.isArray(sess.failedWords) && sess.failedWords.includes(word);
+  const isKanjiCard = card.mode === "kanji_read";
+  const earFirst = isEarFirstGradCard(card);
+  const kanaRecall = isKanaRecallGradCard(card);
+  const hasTargetKanji = /[\u4e00-\u9faf\u3400-\u4dbf]/.test(card.target || card.word);
+  const kanaHtml = (hasTargetKanji && card.kana)
+    ? renderTrapKanaHTML(card.target || card.word, card.kana, card.trap_hl, card.trap_tag)
+    : "";
+  const quietZh = isKanjiCard && !card.zh_opaque;
+  const isGradEar = earFirst && (eff.streak || 0) >= 2;
+  const initCue = earFirst
+    ? (isGradEar ? "盲听毕业考" : "盲听辨词")
+    : (kanaRecall
+      ? "看意想音"
+      : (isKanjiCard ? "默念读音" : "听音想意"));
+  const rightStampTxt = isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住")));
+  const leftStampTxt = earFirst ? "耳朵没认出" : (isKanjiCard ? "读音待练" : "没记住");
+  const zhDisplay = card.zh_card || card.zh || "";
+  const mnDisplay = card.mnemonic_card || card.mnemonic || "";
+  const onyomiDisplay = String(card.onyomi_rule || "").trim();
+  const kanaFrontTxt = kanaRecall ? (cleanSpeakZh(zhDisplay) || zhDisplay) : "";
+  const chunkLen = String(card.chunk_ja || "").length;
+  const chunkLenCls = chunkLen >= 10 ? " len-long" : (chunkLen === 9 ? " len-9" : (chunkLen === 8 ? " len-8" : ""));
+
+  const earSvg = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>`;
+
+  if (isUnderPreview) {
+    const previewOrb = earFirst
+      ? `<div class="vc-ear-orb-wrap"><div class="vc-ear-orb">${earSvg}</div><span class="vc-ear-hint">先听音辨词 · 轻点卡片掀字</span></div>`
+      : "";
+    return `
+      <div class="vc-cue">${initCue}</div>
+      <div class="vc-focal-slot">
+        ${previewOrb}
+        ${kanaRecall ? `<div class="vc-kana-front">${escapeHtml(kanaFrontTxt)}</div>` : ""}
+        <div class="vc-chunk${chunkLenCls}${(earFirst || kanaRecall) ? " ear-veil" : ""}"${earFirst ? ' style="display:none"' : ""} lang="ja">${renderChunkHighlightHTML(card.chunk_ja, card.target)}</div>
+      </div>
+    `;
+  }
+
+  const isLeechWord = Array.isArray(DATA.leech_words) && DATA.leech_words.includes(card.word);
+  const vcClinic = (isLeechWord || isRequeued) ? findClinicForText(card.key || "", `${card.word || ""} ${card.target || ""}`, "vocab") : null;
+  const vcClinicBtnHTML = vcClinic
+    ? `<button type="button" class="kb-vc-btn" id="vc-clinic-btn" onclick="event.stopPropagation();openBlackboardClinic('${vcClinic.id}')"><span class="kb-entry-dot"></span><span>换角度听对谈（${Math.round(vcClinic.duration || 28)}秒）›</span></button>`
+    : "";
+  const earOrbHTML = (earFirst && !vcRevealed)
+    ? `<div class="vc-ear-orb-wrap" id="vc-ear-orb-wrap">
+        <button type="button" class="vc-ear-orb" id="vc-ear-orb-btn" aria-label="重听盲听读音" onclick="replayVocabAudio(event)">${earSvg}</button>
+        <span class="vc-ear-hint">先听音辨词 · 轻点卡片掀字</span>
+      </div>`
+    : "";
+
+  return `
+    <div class="vc-stamp right" id="vc-st-right">${rightStampTxt}</div>
+    <div class="vc-stamp left" id="vc-st-left">${leftStampTxt}</div>
+    <div class="vc-stamp up" id="vc-st-up">太熟封存</div>
+
+    <div class="vc-cue${vcRevealed && !vcPendingLeft ? " quiet-hide" : ""}" id="vc-cue-line">${initCue}</div>
+    <div class="vc-focal-slot">
+      ${earOrbHTML}
+      ${kanaRecall ? `<div class="vc-kana-front${vcRevealed ? " revealed" : ""}" id="vc-kana-front">${escapeHtml(kanaFrontTxt)}</div>` : ""}
+      <div class="vc-chunk${chunkLenCls}${(earFirst || kanaRecall) && !vcRevealed ? " ear-veil" : ""} vc-tap-zone${vcRevealed ? " vc-live" : ""}"${earFirst && !vcRevealed ? ' style="display:none"' : ""} lang="ja" id="vc-chunk-box" data-vc-zone="phrase">${renderChunkHighlightHTML(card.chunk_ja, card.target)}</div>
+    </div>
+
+    <div class="vc-reveal${vcRevealed ? " shown" : ""}" id="vc-reveal-box">
+      ${kanaHtml ? `<div class="vc-kana vc-tap-zone vc-live" id="vc-kana-box" data-vc-zone="word">${kanaHtml}</div>` : ""}
+      ${zhDisplay ? `<div class="vc-zh${quietZh ? " quiet" : ""} vc-tap-zone vc-live" id="vc-zh-box" data-vc-zone="phrase">${escapeHtml(zhDisplay)}</div>` : ""}
+      ${mnDisplay ? `<div class="vc-hook vc-tap-zone vc-live" id="vc-hook-box" data-vc-zone="hook">${renderZenMnemonicHTML(card.mnemonic_cue, card.mnemonic_scene, mnDisplay)}</div>` : ""}
+      ${onyomiDisplay ? `<div class="vc-onyomi-pill" id="vc-onyomi-pill">${escapeHtml(onyomiDisplay)}</div>` : ""}
+      ${vcClinicBtnHTML}
+    </div>
+    <div class="mic-feedback" id="vc-mic-feedback"></div>
+  `;
 }
 
 function renderVocabStage() {
@@ -27027,6 +27291,7 @@ function renderVocabStage() {
   lastVocabRenderedSig = getVocabRenderSig(sess);
 
   if (!sess.queue.length) {
+    vcNextPromoteFrom = null;
     const remPool = countRemainingVocabPool();
     const m = computeDaily120Metrics();
     const needGA = m.ga && m.ga.requiredToday && !m.ga.gaDone && m.ga.remaining > 0;
@@ -27057,11 +27322,13 @@ function renderVocabStage() {
   }
 
   if (vcPracticeMode === "voice") {
+    vcNextPromoteFrom = null;
     renderVocabVoiceStage(box, sess);
     return;
   }
 
   const word = sess.queue[0];
+  const nextWord = sess.queue.length > 1 ? sess.queue[1] : "";
   const card = getVocabCardSpec(word);
   const eff = getEffectiveMastery(card.key, card.word);
   const isRequeued = Array.isArray(sess.failedWords) && sess.failedWords.includes(word);
@@ -27075,80 +27342,113 @@ function renderVocabStage() {
   const isKanjiCard = card.mode === "kanji_read";
   const earFirst = isEarFirstGradCard(card);
   const kanaRecall = isKanaRecallGradCard(card);
-  const hasTargetKanji = /[\u4e00-\u9faf\u3400-\u4dbf]/.test(card.target || card.word);
-  const kanaHtml = (hasTargetKanji && card.kana)
-    ? renderTrapKanaHTML(card.target || card.word, card.kana, card.trap_hl, card.trap_tag)
-    : "";
-  const quietZh = isKanjiCard && !card.zh_opaque;
   const isGradEar = earFirst && (eff.streak || 0) >= 2;
-  const initCue = earFirst
-    ? (isGradEar ? "盲听毕业考" : "盲听辨词")
-    : (kanaRecall
-      ? "看意想音"
-      : (isKanjiCard ? "默念读音" : "听音想意"));
-  const rightStampTxt = isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住")));
-  const leftStampTxt = earFirst ? "耳朵没认出" : (isKanjiCard ? "读音待练" : "没记住");
   const leftBtnTxt = earFirst ? "没听出来" : (isKanjiCard ? "读音不准" : "没记住");
   const rightBtnTxt = isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住")));
-  const zhDisplay = card.zh_card || card.zh || "";
-  const mnDisplay = card.mnemonic_card || card.mnemonic || "";
-  const onyomiDisplay = String(card.onyomi_rule || "").trim();
   const isN2TrackPhase = DATA.phase === "n2_climb" || DATA.phase === "n1_sprint";
   const trackBtnLbl = vcEarTrackMode === "ear" ? "纯盲听" : (vcEarTrackMode === "read" ? "看字考音" : "双轨听词");
-  const kanaFrontTxt = kanaRecall ? (cleanSpeakZh(zhDisplay) || zhDisplay) : "";
-  const chunkLen = String(card.chunk_ja || "").length;
-  const chunkLenCls = chunkLen >= 10 ? " len-long" : (chunkLen === 9 ? " len-9" : (chunkLen === 8 ? " len-8" : ""));
   const showVocabMic = JA_ASR.supported();
-
   const isLeechWord = Array.isArray(DATA.leech_words) && DATA.leech_words.includes(card.word);
-  const vcClinic = (isLeechWord || isRequeued) ? findClinicForText(card.key || "", `${card.word || ""} ${card.target || ""}`, "vocab") : null;
-  const vcClinicBtnHTML = vcClinic
-    ? `<button type="button" class="kb-vc-btn" id="vc-clinic-btn" onclick="event.stopPropagation();openBlackboardClinic('${vcClinic.id}')"><span class="kb-entry-dot"></span><span>换角度听对谈（${Math.round(vcClinic.duration || 28)}秒）›</span></button>`
-    : "";
-  const earOrbHTML = (earFirst && !vcRevealed)
-    ? `<div class="vc-ear-orb-wrap" id="vc-ear-orb-wrap">
-        <button type="button" class="vc-ear-orb" id="vc-ear-orb-btn" aria-label="重听盲听读音" onclick="replayVocabAudio(event)">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-        </button>
-        <span class="vc-ear-hint">先听音辨词 · 轻点卡片掀字</span>
-      </div>`
-    : "";
-  const animateNewCard = !isSwitchingMainTab && (typeof lastVcCardWord !== "undefined" && lastVcCardWord && lastVcCardWord !== word);
+  const metaLabelHTML = `${escapeHtml(leftLabel)}${isLeechWord ? `<span class="vc-leech-cue"><span class="vc-leech-dot"></span>换角度记</span>` : ""}`;
+  const cardInnerHTML = buildVocabCardInnerHTML(word, sess, false);
+  const underInnerHTML = nextWord ? buildVocabCardInnerHTML(nextWord, sess, true) : "";
+
+  const canInPlace = !!(
+    box.nodeType === 1
+    && box.querySelector
+    && box.querySelector("#vc-deck-area")
+    && box.querySelector("#vc-card")
+    && box.querySelector("#vc-card-under")
+    && box.querySelector("#vc-meta-label")
+    && box.querySelector("#vc-aux-row")
+    && box.querySelector("#vc-btn-left")
+    && box.querySelector("#vc-btn-right")
+  );
+
   lastVcCardWord = word;
+
+  if (canInPlace) {
+    const ml = document.getElementById("vc-meta-label");
+    if (ml) {
+      ml.className = "overline" + (isRequeued ? " warm" : "");
+      ml.innerHTML = metaLabelHTML;
+    }
+    const md = document.getElementById("vc-meta-dots");
+    if (md) md.innerHTML = renderStreakDotsHTML(eff.streak);
+    const auxEl = document.getElementById("vc-aux-row");
+    if (auxEl) {
+      auxEl.classList.remove("vc-aux-dim");
+      auxEl.style.visibility = "";
+    }
+    const trackBtn = document.getElementById("vc-ear-track-btn");
+    if (trackBtn) {
+      trackBtn.classList.toggle("on", vcEarTrackMode === "ear");
+      trackBtn.textContent = trackBtnLbl;
+    }
+    const lBtn = document.getElementById("vc-btn-left");
+    const rBtn = document.getElementById("vc-btn-right");
+    if (lBtn) { lBtn.className = "vc-btn ng"; lBtn.textContent = leftBtnTxt; }
+    if (rBtn) { rBtn.className = "vc-btn ok"; rBtn.textContent = rightBtnTxt; }
+
+    const underEl = document.getElementById("vc-card-under");
+    if (underEl) {
+      underEl.innerHTML = underInnerHTML;
+      underEl.style.transition = "none";
+      underEl.style.opacity = "0";
+      underEl.style.transform = "scale(0.976) translate3d(0, 4px, 0)";
+    }
+
+    const cardEl = document.getElementById("vc-card");
+    const promo = vcNextPromoteFrom;
+    vcNextPromoteFrom = null;
+    if (cardEl) {
+      if (cardEl._promoTimer) {
+        clearTimeout(cardEl._promoTimer);
+        cardEl._promoTimer = null;
+      }
+      cardEl.className = "vc-card";
+      cardEl.innerHTML = cardInnerHTML;
+      if (promo) {
+        const px = Number(promo.x || 0);
+        const py = Number(promo.y || 0);
+        cardEl.style.transition = "none";
+        cardEl.style.opacity = promo.op.toFixed(3);
+        cardEl.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${promo.sc.toFixed(4)})`;
+        void cardEl.offsetWidth;
+        cardEl.style.transition = "transform 0.155s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.145s ease";
+        cardEl.style.opacity = "1";
+        cardEl.style.transform = "translate3d(0, 0, 0)";
+        cardEl._promoTimer = setTimeout(() => {
+          cardEl._promoTimer = null;
+          const c = document.getElementById("vc-card");
+          if (c && !c.classList.contains("dragging")) {
+            c.style.transition = "";
+            c.style.transform = "";
+            c.style.opacity = "";
+          }
+        }, 170);
+      } else {
+        cardEl.style.transition = "";
+        cardEl.style.transform = "";
+        cardEl.style.opacity = "";
+      }
+    }
+    bindVocabCardGestures(document.getElementById("vc-deck-area"));
+    return;
+  }
+
+  vcNextPromoteFrom = null;
   box.innerHTML = `
     <div class="meta-bar">
-      <span class="overline${isRequeued ? " warm" : ""}">${escapeHtml(leftLabel)}${isLeechWord ? `<span class="vc-leech-cue"><span class="vc-leech-dot"></span>换角度记</span>` : ""}</span>
+      <span class="overline${isRequeued ? " warm" : ""}" id="vc-meta-label">${metaLabelHTML}</span>
       <div class="vc-meta-right">
         <span id="vc-meta-dots" style="display:inline-flex;align-items:center;gap:6px;">${renderStreakDotsHTML(eff.streak)}</span>
       </div>
     </div>
 
-    <div class="vc-deck-area">
-      <div class="vc-card${animateNewCard ? " vc-card-enter" : ""}" id="vc-card">
-        <div class="vc-stamp right" id="vc-st-right">${rightStampTxt}</div>
-        <div class="vc-stamp left" id="vc-st-left">${leftStampTxt}</div>
-        <div class="vc-stamp up" id="vc-st-up">太熟封存</div>
-
-        <div class="vc-cue${vcRevealed && !vcPendingLeft ? " quiet-hide" : ""}" id="vc-cue-line">${initCue}</div>
-        <div class="vc-focal-slot">
-          ${earOrbHTML}
-          ${kanaRecall ? `<div class="vc-kana-front${vcRevealed ? " revealed" : ""}" id="vc-kana-front">${escapeHtml(kanaFrontTxt)}</div>` : ""}
-          <div class="vc-chunk${chunkLenCls}${(earFirst || kanaRecall) && !vcRevealed ? " ear-veil" : ""} vc-tap-zone${vcRevealed ? " vc-live" : ""}"${earFirst && !vcRevealed ? ' style="display:none"' : ""} lang="ja" id="vc-chunk-box" data-vc-zone="phrase">${renderChunkHighlightHTML(card.chunk_ja, card.target)}</div>
-        </div>
-
-        <div class="vc-reveal${vcRevealed ? " shown" : ""}" id="vc-reveal-box">
-          ${kanaHtml ? `<div class="vc-kana vc-tap-zone vc-live" id="vc-kana-box" data-vc-zone="word">${kanaHtml}</div>` : ""}
-          ${zhDisplay ? `<div class="vc-zh${quietZh ? " quiet" : ""} vc-tap-zone vc-live" id="vc-zh-box" data-vc-zone="phrase">${escapeHtml(zhDisplay)}</div>` : ""}
-          ${mnDisplay ? `<div class="vc-hook vc-tap-zone vc-live" id="vc-hook-box" data-vc-zone="hook">${renderZenMnemonicHTML(card.mnemonic_cue, card.mnemonic_scene, mnDisplay)}</div>` : ""}
-          ${onyomiDisplay ? `<div class="vc-onyomi-pill" id="vc-onyomi-pill">${escapeHtml(onyomiDisplay)}</div>` : ""}
-          ${vcClinicBtnHTML}
-        </div>
-        <div class="mic-feedback" id="vc-mic-feedback"></div>
-      </div>
+    <div class="vc-deck-area" id="vc-deck-area">
+      <div class="vc-card vc-card-under" id="vc-card-under" aria-hidden="true">${underInnerHTML}</div>
+      <div class="vc-card" id="vc-card">${cardInnerHTML}</div>
     </div>
 
     <div class="vc-aux-row" id="vc-aux-row">
@@ -27164,12 +27464,12 @@ function renderVocabStage() {
     </div>
 
     <div class="vc-dock" id="vc-dock-row">
-      <button class="vc-btn ng" onclick="triggerVocabAction('left')">${leftBtnTxt}</button>
-      <button class="vc-btn ok" onclick="triggerVocabAction('right')">${rightBtnTxt}</button>
+      <button class="vc-btn ng" id="vc-btn-left" onclick="onVocabDockLeftClick(event)">${leftBtnTxt}</button>
+      <button class="vc-btn ok" id="vc-btn-right" onclick="onVocabDockRightClick()">${rightBtnTxt}</button>
     </div>
   `;
 
-  bindVocabCardGestures(document.getElementById("vc-card"));
+  bindVocabCardGestures(document.getElementById("vc-deck-area") || document.getElementById("vc-card"));
 }
 
 function toggleVocabMicCheck(ev) {
@@ -40179,6 +40479,25 @@ for (const tok55 of ["hadSwControllerAtBoot", "userInteractedThisSession", "html
   if (!html.includes(tok55)) {
     throw new Error("Self-test 55 failed: compiled index.html missing anti-flicker symbol " + tok55);
   }
+}
+
+// Self-test 57 (v133): Silky Two-Card Zero-Flicker Vocab Swipe & Full-Stage Orb-Draggable Gesture Guard
+for (const tok57 of ["vc-card-under", "vc-card-ghost", "vc-aux-dim", "syncVocabUnderCard", "buildVocabCardInnerHTML", "onVocabDockLeftClick", "onVocabDockRightClick", "_vcGestureBound"]) {
+  if (!html.includes(tok57)) {
+    throw new Error("Self-test 57 failed: compiled index.html missing v133 swipe token " + tok57);
+  }
+}
+const vcCardRule57 = html.match(/\n\s*\.vc-card\s*\{[\s\S]*?\}/);
+if (!vcCardRule57 || !vcCardRule57[0].includes("justify-content: flex-start")) {
+  throw new Error("Self-test 57 failed: .vc-card must anchor vertically via justify-content: flex-start to prevent 48px jump between cards");
+}
+const vcSettleRule57 = html.match(/\.vc-card\.settling\s*\{[\s\S]*?\}/);
+if (!vcSettleRule57 || vcSettleRule57[0].includes("1.38")) {
+  throw new Error("Self-test 57 failed: .vc-card.settling must use critically-damped easing without 1.38 spring overshoot");
+}
+const bindVc57 = html.match(/function bindVocabCardGestures[\s\S]*?\n\}/);
+if (!bindVc57 || bindVc57[0].includes('closest("button")) return')) {
+  throw new Error("Self-test 57 failed: bindVocabCardGestures must allow swiping right off the center blind-ear orb button!");
 }
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)

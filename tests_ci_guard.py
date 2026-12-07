@@ -3222,7 +3222,37 @@ def test_v132_n2_youtube_archives_and_self_test41_decoupling() -> None:
         f"Day 2 N2 deck bounced cleanly-passed Day-1 grammar points back! picked={sorted(_picked_ids_g48)}"
     )
 
-    print("[PASS 48/48] v132 N2 YouTube Documentary Vault (Vol 1-3), yt_archive_id lookup, Day 4+ Self-test 41 decoupling & Day 2 zero-bounceback verified!")
+    print("[PASS 48/49] v132/v133 N2 YouTube Documentary Vault (Vol 1-3), yt_archive_id lookup, Day 4+ Self-test 41 decoupling & Day 2 zero-bounceback verified!")
+
+
+def test_v133_silky_vocab_two_card_swipe_guard() -> None:
+    """Gate 49 (v134): Guard silky frameless zero-flicker vocab swipe (GPU ghost glide, fixed vertical horizon, full-stage orb-draggable gestures, in-place chrome updates)."""
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    idx_html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 134, f"build_html.py SW_CACHE_NAME must be >= v134, got {m_sw}"
+
+    for sym in (
+        "vc-card-under",
+        "vc-card-ghost",
+        "vc-aux-dim",
+        "syncVocabUnderCard",
+        "buildVocabCardInnerHTML",
+        "onVocabDockLeftClick",
+        "onVocabDockRightClick",
+        "Self-test 57 (v133)",
+    ):
+        assert sym in bh_src, f"build_html.py missing v134 swipe token: {sym}"
+
+    m_vc = re.search(r"\n\s*\.vc-card\s*\{[\s\S]*?\}", idx_html)
+    assert m_vc and "justify-content: flex-start" in m_vc.group(0), ".vc-card must use fixed top vertical anchor (justify-content: flex-start)!"
+    m_set = re.search(r"\.vc-card\.settling\s*\{[\s\S]*?\}", idx_html)
+    assert m_set and "1.38" not in m_set.group(0), ".vc-card.settling must not use bouncy 1.38 spring overshoot!"
+    m_bind = re.search(r"function bindVocabCardGestures[\s\S]*?\n\}", idx_html)
+    assert m_bind and 'closest("button")) return' not in m_bind.group(0), "bindVocabCardGestures must NOT block swiping from the blind-ear orb!"
+
+    print("[PASS 49/49] v134 Silky Frameless Zero-Flicker Vocab Swipe & Full-Stage Orb-Draggable Gesture Guard verified!")
 
 
 def main() -> int:
@@ -3274,7 +3304,8 @@ def main() -> int:
     test_v129_zero_flicker_zero_jump_guard()
     test_v130_n2_full_automation_and_end_to_end_pipeline_guard()
     test_v132_n2_youtube_archives_and_self_test41_decoupling()
-    print("[ALL PASS] tests_ci_guard.py 48/48 gates green!")
+    test_v133_silky_vocab_two_card_swipe_guard()
+    print("[ALL PASS] tests_ci_guard.py 49/49 gates green!")
     return 0
 
 
