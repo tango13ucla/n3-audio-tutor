@@ -2650,7 +2650,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v122"
+SW_CACHE_NAME = "n3-studio-tutor-v123"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -2809,6 +2809,20 @@ html = r"""<!DOCTYPE html>
     --kb-red: #B8382C;
     --kb-moss: #265D53;
     --kb-ochre: #A56120;
+    /* Kawase Hasui Mounted Vista Palette (雪晴浅葱 · 远山三叠 · 水面映月) */
+    --vista-sky-top: #B8CEE0;
+    --vista-sky-mid: #DCE7F0;
+    --vista-sky-bot: #F3EFE6;
+    --vista-mt-far: #8FAAC3;
+    --vista-mt-mid: #4F718F;
+    --vista-mt-near: #203751;
+    --vista-water: #D0DDE8;
+    --vista-water-deep: #A8C0D4;
+    --vista-track: rgba(21, 33, 48, 0.18);
+    --vista-moon: #FFFDF8;
+    --vista-snow-rim: rgba(255, 253, 248, 0.82);
+    --vista-ink: #152130;
+    --vista-ink-sub: rgba(21, 33, 48, 0.72);
   }
 
   /* Hasui Diurnal Light I: Asa Morning Mist (晨雾浅葱 · 05:00-10:59) */
@@ -2817,6 +2831,14 @@ html = r"""<!DOCTYPE html>
       radial-gradient(76% 24% at 24% 18%, rgba(255, 254, 248, 0.36) 0%, transparent 72%),
       radial-gradient(60% 32% at 86% 96%, rgba(182, 148, 92, 0.07) 0%, transparent 72%),
       linear-gradient(180deg, #CFDDE7 0%, #DFEAEF 14%, #EEF0EC 30%, #F4F1E9 60%, #ECE9E0 92%, #E4E2D8 100%);
+    --vista-sky-top: #B4CCD8;
+    --vista-sky-mid: #DCE8ED;
+    --vista-sky-bot: #F2F0E8;
+    --vista-mt-far: #8AA7B7;
+    --vista-mt-mid: #4B6C82;
+    --vista-mt-near: #1F3549;
+    --vista-water: #CCDCE4;
+    --vista-water-deep: #A5BECA;
   }
 
   /* Hasui Diurnal Light III: Tasogare Twilight Apricot (黄昏牛堀 · 16:30-19:29) */
@@ -2825,6 +2847,16 @@ html = r"""<!DOCTYPE html>
       radial-gradient(92% 28% at 50% 24%, rgba(220, 134, 76, 0.16) 0%, transparent 74%),
       radial-gradient(64% 36% at 86% 95%, rgba(218, 132, 62, 0.13) 0%, transparent 70%),
       linear-gradient(180deg, #C6D2E2 0%, #DADBE0 15%, #EFE6DB 32%, #F5EFE4 62%, #EEE5D6 92%, #E6DCCB 100%);
+    --vista-sky-top: #9EB3CB;
+    --vista-sky-mid: #DFC6B2;
+    --vista-sky-bot: #F2E4D1;
+    --vista-mt-far: #7C8EA7;
+    --vista-mt-mid: #4B5B76;
+    --vista-mt-near: #223045;
+    --vista-water: #DECAB9;
+    --vista-water-deep: #BFA898;
+    --vista-moon: #FFF3DE;
+    --vista-snow-rim: rgba(255, 232, 202, 0.72);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -2883,6 +2915,19 @@ html = r"""<!DOCTYPE html>
       --kb-red: #EA887A;
       --kb-moss: #7BC4AA;
       --kb-ochre: #E6B268;
+      --vista-sky-top: #1B3960;
+      --vista-sky-mid: #122845;
+      --vista-sky-bot: #0C1B30;
+      --vista-mt-far: #224066;
+      --vista-mt-mid: #162E4C;
+      --vista-mt-near: #091423;
+      --vista-water: #10243E;
+      --vista-water-deep: #091526;
+      --vista-track: rgba(255, 255, 255, 0.22);
+      --vista-moon: #F6F1E3;
+      --vista-snow-rim: rgba(196, 222, 248, 0.38);
+      --vista-ink: #F4EFE4;
+      --vista-ink-sub: rgba(214, 226, 242, 0.78);
     }
   }
 
@@ -7564,79 +7609,231 @@ html = r"""<!DOCTYPE html>
   .dr-ledger-grad { color: var(--moss); text-align: right; font-weight: 500; }
   .dr-ledger-vc { color: var(--ink-3); text-align: right; }
 
+  /* Kawase Hasui Mounted Woodblock Journey Vista (《远山行旅图》· 5px 挂轴表装) */
+  .hasui-dash-vista {
+    display: block;
+    width: 100%;
+    margin: 12px 0 14px;
+    padding: 5px;
+    border-radius: 5px;
+    background: var(--sheet-top);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: var(--print-shadow);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.18s var(--ease-baren), opacity 0.16s ease;
+    touch-action: manipulation;
+  }
+  .hasui-dash-vista:active { transform: scale(0.992); opacity: 0.9; }
+  .hasui-vista-frame {
+    position: relative;
+    width: 100%;
+    height: 118px;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid var(--hairline-strong);
+    background: var(--vista-sky-mid);
+  }
+  .hasui-vista-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hasui-vista-overlay {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 11px 14px 10px;
+    pointer-events: none;
+  }
+  .hasui-vista-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hasui-vista-top .hasui-rakkan {
+    font-weight: 600;
+    opacity: 0.96;
+  }
+  .hasui-vista-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--vista-ink-sub);
+    margin-bottom: 2px;
+  }
+  .hasui-vista-hero {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    color: var(--vista-ink);
+    line-height: 1.08;
+  }
+  .hasui-vista-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .hasui-vista-unit {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--vista-ink-sub);
+    letter-spacing: 0.06em;
+  }
+  .hasui-vista-sub {
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: var(--vista-ink-sub);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  .hasui-vista-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: rgba(244, 239, 228, 0.82);
+    text-shadow: 0 1px 2px rgba(8, 16, 28, 0.45);
+  }
+  @media (prefers-color-scheme: light) {
+    .hasui-vista-foot {
+      color: rgba(21, 33, 48, 0.72);
+      text-shadow: 0 1px 2px rgba(255, 253, 248, 0.55);
+    }
+  }
+  @media (max-width: 385px) {
+    .hasui-vista-frame { height: 106px; }
+    .hasui-vista-num { font-size: 25px; }
+  }
+
+  /* Four-Subject Carved Cherry-Wood Ensō Gallery (《四境圆相碑》) */
   .pillar-list {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin: 14px 0 18px;
+    gap: 8px;
+    margin: 0 0 16px;
   }
   .pillar-row {
-    padding: 6px 0 8px;
-    border-bottom: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 4px 9px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline);
+    border-bottom: 2.5px solid transparent;
+    box-shadow: inset 0 1px 0 var(--card-rim);
     cursor: pointer;
-    opacity: 0.52;
-    transition: opacity 0.18s ease;
+    opacity: 0.66;
+    transition: opacity 0.18s var(--ease-baren), border-color 0.18s var(--ease-baren), transform 0.14s ease;
     min-width: 0;
+    text-align: center;
   }
-  .pillar-row.active { opacity: 1; }
+  .pillar-row.active {
+    opacity: 1;
+    border-color: var(--hairline-strong);
+    border-bottom-color: var(--sumi);
+    background: var(--sheet);
+  }
+  .pillar-enso-wrap {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .pillar-enso {
+    width: 44px;
+    height: 44px;
+    display: block;
+  }
+  .pillar-enso-val {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--sumi);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
   .pillar-head {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    margin-bottom: 7px;
+    align-items: center;
+    gap: 1px;
+    min-width: 0;
   }
   .pillar-name {
-    font-size: 14px;
+    font-family: var(--serif);
+    font-size: 13.5px;
     font-weight: 500;
     color: var(--sumi);
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
     white-space: nowrap;
   }
   .pillar-stat {
-    font-size: 11.5px;
+    font-size: 10.5px;
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .pillar-line {
-    height: 2px;
-    background: var(--track);
-    display: flex;
-    overflow: hidden;
-    border-radius: 2px;
-  }
-  .pillar-row.active .pillar-line { height: 2.5px; }
+  .pillar-line { display: none; }
   .seg-moss { background: var(--moss); }
   .seg-ochre { background: var(--ochre); }
   .seg-bengara { background: var(--bengara); }
 
   @media (min-width: 860px) and (min-height: 521px) {
     .ledger-scroll { padding-bottom: 12px; }
+    .hasui-vista-frame { height: 134px; }
+    .hasui-vista-overlay { padding: 14px 20px 12px; }
+    .hasui-vista-num { font-size: 32px; }
     .ledger-layout {
       display: grid;
       grid-template-columns: 270px 1fr;
-      gap: 46px;
+      gap: 42px;
       align-items: start;
-      margin-top: 18px;
+      margin-top: 16px;
     }
     .pillar-list {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
       margin: 0 0 24px;
     }
     .pillar-row {
-      padding: 14px 0;
+      flex-direction: row;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 14px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--hairline);
-      opacity: 0.62;
+      border-left: 2.5px solid transparent;
+      opacity: 0.72;
+    }
+    .pillar-row.active {
+      opacity: 1;
+      border-bottom-color: var(--hairline-strong);
+      border-left-color: var(--sumi);
     }
     .pillar-head {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
+      align-items: flex-start;
+      gap: 3px;
     }
-    .pillar-name { font-size: 16px; }
-    .pillar-stat { font-size: 13.5px; }
+    .pillar-name { font-size: 15.5px; }
+    .pillar-stat { font-size: 12.5px; }
   }
 
   .ledger-controls {
@@ -7644,21 +7841,36 @@ html = r"""<!DOCTYPE html>
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--hairline);
     margin-bottom: 8px;
   }
-  .tier-links { display: flex; gap: 16px; flex-shrink: 0; }
+  .tier-links { display: flex; gap: 15px; flex-shrink: 0; }
   .tier-link {
-    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14.5px;
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
     padding: 6px 2px;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
   .tier-link.active {
     color: var(--sumi);
     font-weight: 500;
+    border-bottom-color: var(--sumi);
   }
+  .tier-dot {
+    width: 5.5px;
+    height: 5.5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tier-dot.todo { background: var(--bengara); }
+  .tier-dot.wip { background: var(--ochre); }
+  .tier-dot.done { background: var(--moss); }
   .zen-search {
     width: 128px;
     min-width: 68px;
@@ -7753,29 +7965,77 @@ html = r"""<!DOCTYPE html>
     white-space: nowrap;
   }
   @media (max-width: 859px), (max-height: 520px) {
-    .ledger-controls { gap: 10px; }
-    .tier-links { gap: 11px; }
-    .tier-link { font-size: 13.8px; }
-    .zen-search { flex: 1 1 74px; min-width: 62px; max-width: 102px; width: auto; font-size: 13.5px; text-align: right; }
+    .ledger-controls { gap: 8px; }
+    .tier-links { gap: 10px; }
+    .tier-link { font-size: 13.4px; gap: 4px; }
+    .zen-search { flex: 1 1 68px; min-width: 58px; max-width: 96px; width: auto; font-size: 13.5px; text-align: right; }
     .li-name { font-size: 16.5px; }
     .li-sub { display: none; }
     .li-sub-mob { display: block; }
   }
   .li-streak {
-    font-size: 12.5px;
-    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    gap: 3.5px;
+    font-size: 12px;
     color: var(--ink-3);
-    letter-spacing: 0.02em;
   }
-  .li-streak.s-wip { color: var(--ochre); font-weight: 500; }
-  .li-streak.s-done { color: var(--moss); font-weight: 500; }
+  .li-pip {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline-strong);
+    background: transparent;
+  }
+  .li-streak.s-wip .li-pip.on { background: var(--ochre); border-color: var(--ochre); }
+  .li-streak.s-done .li-pip.on { background: var(--moss); border-color: var(--moss); }
+  .li-streak .li-pip.on { background: var(--bengara); border-color: var(--bengara); }
+
+  /* Hasui Moonlit Empty-Pond Plate (静水无波空态版画) */
+  .hasui-empty-plate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 42px 20px 36px;
+    gap: 10px;
+  }
+  .hasui-empty-svg {
+    width: 96px;
+    height: 46px;
+    opacity: 0.72;
+  }
+  .hasui-empty-title {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    color: var(--ink-2);
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+  .hasui-empty-sub {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin: 0;
+  }
+  .hasui-empty-go {
+    margin-top: 4px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--slip-bg);
+    color: var(--sumi);
+    font-size: 12.5px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
   .li-act {
     font-size: 13px;
     color: var(--moss);
     font-weight: 500;
     height: 32px;
     padding: 0 11px;
-    border-radius: 9px;
+    border-radius: 6px;
     border: 1px solid var(--moss-border);
     background: var(--sheet);
     display: inline-flex;
@@ -23130,6 +23390,7 @@ document.addEventListener("keydown", e => {
 // ================= MODE ROUTING & ZEN LEDGER ("总表") =================
 let dashMod = "grammar";
 let dashTier = "todo";
+let dashTierManual = false;
 let expandedPt = null;
 
 const MODE_ORDER = ["tutor", "radio", "vocab", "body", "dash"];
@@ -23305,6 +23566,7 @@ function recalcCounts(modKey) {
 
 function selectDashMod(modKey) {
   dashMod = modKey;
+  dashTierManual = false;
   expandedPt = null;
   const c = recalcCounts(modKey);
   if (c[dashTier] === 0) {
@@ -23315,6 +23577,7 @@ function selectDashMod(modKey) {
 
 function selectDashTier(t) {
   dashTier = t;
+  dashTierManual = true;
   expandedPt = null;
   renderDashboard();
 }
@@ -30949,7 +31212,7 @@ function renderDashboard(forceRefresh) {
   const qVal = (document.getElementById("pt-search") && document.getElementById("pt-search").value) || "";
   const gaLen = (A.grammarAudit && Object.keys(A.grammarAudit).length) || 0;
   const mockSig = (loadMockHist()[DATA.plan_date] || {}).scaled || 0;
-  const dashSig = `${masteryVer}|${dashMod}|${dashTier}|${A.step}|${gaLen}|${mockSig}|${qVal}|${expandedPt}`;
+  const dashSig = `${masteryVer}|${dashMod}|${dashTier}|${dashTierManual ? 1 : 0}|${A.step}|${gaLen}|${mockSig}|${qVal}|${expandedPt}`;
   const sumEl = document.getElementById("dash-summary");
   if (!forceRefresh && sumEl && sumEl.innerHTML && lastDashRenderSig === dashSig) {
     return;
@@ -30975,9 +31238,11 @@ function renderDashboard(forceRefresh) {
     return { k, m, c, wip2, staleDone, hesCnt, roi: wip2 * (m.exam_pts || 25) };
   });
 
-  // Single-row Kyoto Zen Ledger Header (Zero stacked utility walls!)
+  // Single-row Kyoto Zen Ledger Header + Mounted Kawase Hasui Woodblock Journey Vista (《远山行旅图》)
   const dm = computeDaily120Metrics();
   const ga = dm.ga;
+  const totalDoneAll = pillarMeta.reduce((s, x) => s + x.c.done, 0);
+  const totalAllItems = Math.max(1, pillarMeta.reduce((s, x) => s + x.c.total, 0));
   const roiEl = document.getElementById("dash-roi-focus");
   if (roiEl) {
     const totalWip2 = pillarMeta.reduce((s, x) => s + x.wip2, 0);
@@ -30990,11 +31255,66 @@ function renderDashboard(forceRefresh) {
     const examLead = isExamDay
       ? "<b>今日开考</b> · 轻装上阵 ›"
       : (isN1
-        ? `距 N1 <b>${dLeft} 天</b>${wipStr} · 研判 ›`
+        ? `每日研判${wipStr} ›`
         : (isN2
-          ? `距 N2 <b>${dLeft} 天</b>${wipStr} · 研判 ›`
-          : `距考 <b>${dLeft} 天</b>${wipStr} · 研判 ›`));
+          ? `每日研判${wipStr} ›`
+          : `每日研判${wipStr} ›`));
     const hasPendingTool = (ga && ga.remaining > 0) || ((isN2) && !getLocalN3RealScore());
+    const n2DayNum = Math.max(1, Number(DATA.n2_day || 1));
+    const totalJourneyDays = isN2 ? Math.max(210, n2DayNum + dLeft - 1) : Math.max(30, dLeft + 15);
+    const journeyPct = isExamDay ? 98 : Math.max(4, Math.min(96, Math.round(((totalJourneyDays - dLeft) / Math.max(1, totalJourneyDays)) * 100)));
+    const rakkanGlyph = isN1 ? "一" : (isN2 ? "二" : "三");
+    const vistaEyebrow = isExamDay
+      ? "轻装上阵 · 静候佳音"
+      : (isN1 ? "JLPT N1 · 远山长途" : (isN2 ? `JLPT N2 · 第 ${n2DayNum} 天` : "JLPT N3 · 考前静修"));
+    const vistaHero = isExamDay
+      ? `<span class="hasui-vista-num">今日开考</span>`
+      : `<span class="hasui-vista-num">${dLeft}</span><span class="hasui-vista-unit">天抵达考场</span>`;
+    const vistaSub = `已稳固 ${totalDoneAll} / ${totalAllItems}${totalWip2 > 0 ? ` · 临门 ${totalWip2}` : ""}`;
+    const examFootLbl = isN1 ? "12月考" : (isN2 ? "7月考" : "考日");
+    const vistaSvg = `
+      <svg class="hasui-vista-svg" viewBox="0 0 400 132" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="hvSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--vista-sky-top)"/>
+            <stop offset="56%" stop-color="var(--vista-sky-mid)"/>
+            <stop offset="100%" stop-color="var(--vista-sky-bot)"/>
+          </linearGradient>
+          <radialGradient id="hvMoonHalo" cx="80%" cy="28%" r="32%">
+            <stop offset="0%" stop-color="var(--vista-moon)" stop-opacity="0.34"/>
+            <stop offset="52%" stop-color="var(--vista-moon)" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="var(--vista-moon)" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="hvLantern" cx="84%" cy="94%" r="36%">
+            <stop offset="0%" stop-color="var(--ochre)" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="var(--ochre)" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hvWater" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--vista-water)" stop-opacity="0.94"/>
+            <stop offset="100%" stop-color="var(--vista-water-deep)" stop-opacity="0.96"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="132" fill="url(#hvSky)"/>
+        <rect width="400" height="132" fill="url(#hvMoonHalo)"/>
+        <rect width="400" height="132" fill="url(#hvLantern)"/>
+        <!-- Distant Snow Peak (考期远山 · 右聚左留白余白构图) -->
+        <path d="M210 95 C244 76 274 58 310 50 C338 45 368 52 400 66 L400 96 L210 96 Z" fill="var(--vista-mt-far)" fill-opacity="0.70"/>
+        <path d="M266 61 C286 54 300 51 310 50 C326 48 344 50 358 54" fill="none" stroke="var(--vista-snow-rim)" stroke-width="1.3" stroke-linecap="round"/>
+        <!-- Mid Prussian Ridge (中景墨山 · 避让左侧留白文字区) -->
+        <path d="M0 95 L155 95 C205 93 248 82 296 75 C338 70 370 76 400 84 L400 96 L0 96 Z" fill="var(--vista-mt-mid)" fill-opacity="0.72"/>
+        <!-- Calm Right Pine Headland Silhouette (远岸低岬) -->
+        <path d="M316 96 C346 88 372 86 400 84 L400 96 Z" fill="var(--vista-mt-near)" fill-opacity="0.82"/>
+        <!-- Still Lake Surface & Baren-Rubbed Water Ripples -->
+        <rect x="0" y="94" width="400" height="38" fill="url(#hvWater)"/>
+        <line x1="258" y1="104" x2="348" y2="104" stroke="var(--vista-moon)" stroke-opacity="0.26" stroke-width="0.9" stroke-linecap="round"/>
+        <line x1="280" y1="112" x2="338" y2="112" stroke="var(--vista-moon)" stroke-opacity="0.18" stroke-width="0.8" stroke-linecap="round"/>
+        <line x1="42" y1="117" x2="122" y2="117" stroke="var(--vista-moon)" stroke-opacity="0.14" stroke-width="0.8" stroke-linecap="round"/>
+      </svg>
+      <svg style="position:absolute;right:52px;top:9px;width:54px;height:54px;pointer-events:none;z-index:1;" viewBox="0 0 54 54" aria-hidden="true">
+        <circle cx="27" cy="27" r="24" fill="none" stroke="var(--vista-moon)" stroke-opacity="0.14" stroke-width="0.85"/>
+        <circle cx="27" cy="27" r="15.5" fill="none" stroke="var(--vista-moon)" stroke-opacity="0.25" stroke-width="0.9"/>
+        <circle cx="27" cy="27" r="8.2" fill="var(--vista-moon)" fill-opacity="0.94"/>
+      </svg>`;
     roiEl.innerHTML = `
       <div class="dash-zen-head">
         <button type="button" class="dash-zen-focus" id="dash-research-btn" onclick="openDailyResearchSheet()" aria-label="打开每日学习研判">
@@ -31006,7 +31326,33 @@ function renderDashboard(forceRefresh) {
           <span>专项练习</span>
           <svg class="dash-tool-chev" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.4L6 7.9L9.5 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-      </div>`;
+      </div>
+      <button type="button" class="hasui-dash-vista" id="dash-hasui-vista" onclick="openDailyResearchSheet()" aria-label="查看学习研判与行程全景">
+        <div class="hasui-vista-frame">
+          ${vistaSvg}
+          <div class="hasui-vista-overlay">
+            <div class="hasui-vista-top">
+              <div>
+                <div class="hasui-vista-eyebrow">${vistaEyebrow}</div>
+                <div class="hasui-vista-hero">${vistaHero}</div>
+                <div class="hasui-vista-sub">${vistaSub}</div>
+              </div>
+              <span class="hasui-rakkan sm" aria-hidden="true">${rakkanGlyph}</span>
+            </div>
+            <div>
+              <div style="position:relative;height:10px;margin-bottom:3px;">
+                <div style="position:absolute;left:0;right:0;top:4px;height:1.5px;background:var(--vista-track);border-radius:1px;"></div>
+                <div style="position:absolute;left:0;width:${journeyPct}%;top:4px;height:1.5px;background:var(--moss);border-radius:1px;"></div>
+                <div style="position:absolute;left:${journeyPct}%;top:1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ochre);box-shadow:0 0 8px var(--ochre),0 6px 8px var(--ochre);"></div>
+              </div>
+              <div class="hasui-vista-foot">
+                <span>起程</span>
+                <span>${examFootLbl}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </button>`;
   }
 
   // Keep auxiliary containers cleanly empty on the main ledger surface (all tucked into 专项练习 bottom sheet!)
@@ -31015,31 +31361,46 @@ function renderDashboard(forceRefresh) {
   const entryEl = document.getElementById("night-flash-entry");
   if (entryEl) entryEl.innerHTML = "";
 
+  const RING_C = 116.24; // 2 * Math.PI * 18.5
   document.getElementById("dash-summary").innerHTML = pillarMeta.map(({ k, m, c }) => {
-    const pDone = ((c.done / Math.max(1, c.total)) * 100).toFixed(1);
-    const pWip = ((c.wip / Math.max(1, c.total)) * 100).toFixed(1);
-    const pTodo = ((c.todo / Math.max(1, c.total)) * 100).toFixed(1);
+    const tot = Math.max(1, c.total);
+    const lenDone = (c.done / tot) * RING_C;
+    const lenWip = (c.wip / tot) * RING_C;
+    const lenTodo = (c.todo / tot) * RING_C;
+    const offWip = -lenDone;
+    const offTodo = -(lenDone + lenWip);
+    const pctDone = Math.round((c.done / tot) * 100);
     const shortLbl = DASH_SHORT_LABELS[k] || m.label;
+    const ringSvg = `
+      <svg class="pillar-enso" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--track)" stroke-width="3.2" stroke-opacity="0.75"/>
+        ${lenTodo > 0.4 ? `<circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--bengara)" stroke-width="3.2" stroke-dasharray="${lenTodo.toFixed(2)} ${RING_C}" stroke-dashoffset="${offTodo.toFixed(2)}" transform="rotate(-90 24 24)" stroke-opacity="0.88"/>` : ""}
+        ${lenWip > 0.4 ? `<circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--ochre)" stroke-width="3.2" stroke-dasharray="${lenWip.toFixed(2)} ${RING_C}" stroke-dashoffset="${offWip.toFixed(2)}" transform="rotate(-90 24 24)" stroke-opacity="0.9"/>` : ""}
+        ${lenDone > 0.4 ? `<circle cx="24" cy="24" r="18.5" fill="none" stroke="var(--moss)" stroke-width="3.4" stroke-dasharray="${lenDone.toFixed(2)} ${RING_C}" stroke-dashoffset="0" transform="rotate(-90 24 24)"/>` : ""}
+      </svg>`;
     return `
       <div class="pillar-row ${dashMod === k ? 'active' : ''}" onclick="selectDashMod('${k}')">
+        <div class="pillar-enso-wrap">
+          ${ringSvg}
+          <span class="pillar-enso-val">${pctDone}%</span>
+        </div>
         <div class="pillar-head">
           <span class="pillar-name">${shortLbl}</span>
           <span class="pillar-stat">${c.done}/${c.total}</span>
-        </div>
-        <div class="pillar-line">
-          <div class="seg-moss" style="width:${pDone}%"></div>
-          <div class="seg-ochre" style="width:${pWip}%"></div>
-          <div class="seg-bengara" style="width:${pTodo}%"></div>
         </div>
       </div>
     `;
   }).join("");
 
   const curCounts = DATA.mastery[dashMod].counts;
+  if (!dashTierManual && curCounts[dashTier] === 0) {
+    dashTier = curCounts.todo > 0 ? "todo" : (curCounts.wip > 0 ? "wip" : "done");
+  }
+  lastDashRenderSig = `${masteryVer}|${dashMod}|${dashTier}|${dashTierManual ? 1 : 0}|${A.step}|${gaLen}|${mockSig}|${qVal}|${expandedPt}`;
   document.getElementById("tier-tabs").innerHTML = `
-    <button class="tier-link ${dashTier === 'todo' ? 'active' : ''}" onclick="selectDashTier('todo')">待攻克 ${curCounts.todo}</button>
-    <button class="tier-link ${dashTier === 'wip' ? 'active' : ''}" onclick="selectDashTier('wip')">巩固中 ${curCounts.wip}</button>
-    <button class="tier-link ${dashTier === 'done' ? 'active' : ''}" onclick="selectDashTier('done')">已掌握 ${curCounts.done}</button>
+    <button class="tier-link ${dashTier === 'todo' ? 'active' : ''}" onclick="selectDashTier('todo')"><span class="tier-dot todo" aria-hidden="true"></span>待攻克 ${curCounts.todo}</button>
+    <button class="tier-link ${dashTier === 'wip' ? 'active' : ''}" onclick="selectDashTier('wip')"><span class="tier-dot wip" aria-hidden="true"></span>巩固中 ${curCounts.wip}</button>
+    <button class="tier-link ${dashTier === 'done' ? 'active' : ''}" onclick="selectDashTier('done')"><span class="tier-dot done" aria-hidden="true"></span>已掌握 ${curCounts.done}</button>
   `;
 
   renderMasteryList();
@@ -31304,7 +31665,7 @@ function buildLedgerRowHTML(it, i) {
         <div class="li-right">
           <span class="li-sub">${escapeHtml(it.sub)}</span>
           ${staleHTML}
-          <span class="li-streak ${stCls}">${stNum}/3</span>
+          <span class="li-streak ${stCls}" title="${stNum}/3" aria-label="${stNum}/3"><span class="li-pip${stNum >= 1 ? " on" : ""}"></span><span class="li-pip${stNum >= 2 ? " on" : ""}"></span><span class="li-pip${stNum >= 3 ? " on" : ""}"></span></span>
           ${canSpeak ? `<button type="button" class="li-act" onclick="speakLedgerRow(${i}, event)">听音</button>` : ""}
           ${it.point_id ? `<button type="button" class="li-act" onclick="event.stopPropagation();jumpToPointById('${it.point_id}')">练习</button>` : ""}
         </div>
@@ -31332,7 +31693,23 @@ function renderMasteryList() {
 
   const listEl = document.getElementById("point-list");
   if (!items.length) {
-    listEl.innerHTML = `<div style="padding:36px 0;color:var(--ink-3);font-size:15px;">此处已清空</div>`;
+    const cc = DATA.mastery[dashMod].counts || {};
+    const altTier = !q ? (dashTier !== "wip" && cc.wip > 0 ? { k: "wip", lbl: `去看巩固中 ${cc.wip} ›` } : (dashTier !== "done" && cc.done > 0 ? { k: "done", lbl: `去看已掌握 ${cc.done} ›` } : (dashTier !== "todo" && cc.todo > 0 ? { k: "todo", lbl: `去看待攻克 ${cc.todo} ›` } : null))) : null;
+    const eTitle = q ? "未寻得此项" : (dashTier === "todo" ? "此境无红灯，静水无波" : (dashTier === "done" ? "初启此卷，静待青印" : "此处已清空"));
+    const eSub = q ? "换个假名或汉字试试" : (dashTier === "todo" ? "所有待攻克项已归于平静" : "每日稳步练完，自会点亮");
+    listEl.innerHTML = `
+      <div class="hasui-empty-plate">
+        <svg class="hasui-empty-svg" viewBox="0 0 96 46" aria-hidden="true">
+          <circle cx="48" cy="14" r="9" fill="none" stroke="var(--ink-3)" stroke-opacity="0.28" stroke-width="0.9"/>
+          <path d="M51 8.5 A6.2 6.2 0 1 0 51 19.5 A4.8 4.8 0 1 1 51 8.5 Z" fill="var(--ochre)" fill-opacity="0.72"/>
+          <line x1="20" y1="30" x2="76" y2="30" stroke="var(--ink-3)" stroke-opacity="0.34" stroke-width="1" stroke-linecap="round"/>
+          <line x1="31" y1="36" x2="65" y2="36" stroke="var(--ink-3)" stroke-opacity="0.22" stroke-width="0.9" stroke-linecap="round"/>
+          <line x1="40" y1="42" x2="56" y2="42" stroke="var(--ink-3)" stroke-opacity="0.14" stroke-width="0.8" stroke-linecap="round"/>
+        </svg>
+        <p class="hasui-empty-title">${eTitle}</p>
+        <p class="hasui-empty-sub">${eSub}</p>
+        ${altTier ? `<button type="button" class="hasui-empty-go" onclick="selectDashTier('${altTier.k}')">${altTier.lbl}</button>` : ""}
+      </div>`;
     return;
   }
 
@@ -37206,12 +37583,35 @@ vm.runInNewContext(`(() => {
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v122")) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v122 cache tag");
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v123")) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v123 cache tag");
   }
   const allP = pVoice + pText + pGrok + pGrokPlan + pMaster;
   if (allP.includes("—") || allP.includes("docs.google.com/document/d/") || allP.includes("@gmail.com")) {
     throw new Error("Self-test 52 failed: Director prompts leaked em-dash or private PII/Doc ID");
+  }
+  // v123 Kawase Hasui Visual Ledger assertions
+  dashMod = "grammar";
+  dashTier = "todo";
+  dashTierManual = false;
+  switchMode("dash");
+  renderDashboard(true);
+  const roiV123 = (document.getElementById("dash-roi-focus") && document.getElementById("dash-roi-focus").innerHTML) || "";
+  const sumV123 = (document.getElementById("dash-summary") && document.getElementById("dash-summary").innerHTML) || "";
+  const ptsV123 = (document.getElementById("point-list") && document.getElementById("point-list").innerHTML) || "";
+  if (!roiV123.includes("hasui-dash-vista") || !roiV123.includes("hasui-vista-svg") || !roiV123.includes("hasui-rakkan")) {
+    throw new Error("Self-test 52 failed: Dashboard missing mounted Kawase Hasui woodblock journey vista or rakkan seal");
+  }
+  if (!sumV123.includes("pillar-enso") || !ptsV123.includes("li-pip")) {
+    throw new Error("Self-test 52 failed: Dashboard missing multi-arc Ensō subject rings or 3-pip ink seals (or landed on empty tab!)");
+  }
+  if (DATA.mastery.grammar.counts.todo === 0) {
+    selectDashTier("todo");
+    const emptyV123 = (document.getElementById("point-list") && document.getElementById("point-list").innerHTML) || "";
+    if (!emptyV123.includes("hasui-empty-plate") || !emptyV123.includes("hasui-empty-svg")) {
+      throw new Error("Self-test 52 failed: empty ledger tier missing Kawase Hasui moonlit pond vignette");
+    }
+    selectDashMod("grammar");
   }
   openDirectorBridgeSheet(null);
   const modalBox = document.getElementById("modal-content");

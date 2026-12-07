@@ -2956,11 +2956,11 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     assert st_ext["n2_grammar_points"][1]["status"] == "red" and st_ext["n2_grammar_points"][1]["streak"] == 0, f"GPT_WEAK failed: {st_ext['n2_grammar_points'][1]}"
     assert len(st_ext.get("external_ai_diagnoses") or []) == 2
 
-    # 6. Zero-PII & Kawase Hasui Director Bridge 1-tap ChatGPT ?q= launch + same-day sw.js edition check in build_html.py
+    # 6. Zero-PII & Kawase Hasui Director Bridge + v123 Visual Ledger + same-day sw.js edition check in build_html.py
     bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
     assert not re.search(r"docs\.google\.com/document/d/[A-Za-z0-9_-]{15,}", bh_src), "Private Google Doc URL leaked into public build_html.py!"
-    for sym in ("openDirectorBridgeSheet", "buildDirectorPromptText", "buildChatGptLaunchUrl", "onDirectAiLaunch", "https://chatgpt.com/?q=", "dir-auto-pill", "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill", "sw_cache_ver"):
-        assert sym in bh_src, f"build_html.py missing v122 symbol: {sym}"
+    for sym in ("openDirectorBridgeSheet", "buildDirectorPromptText", "buildChatGptLaunchUrl", "onDirectAiLaunch", "https://chatgpt.com/?q=", "dir-auto-pill", "hasui-dash-vista", "pillar-enso", "hasui-empty-plate", "li-pip", "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill", "sw_cache_ver"):
+        assert sym in bh_src, f"build_html.py missing v123 symbol: {sym}"
 
     # 7. Grok N2 Light 1-Minute Cloud Brief (schema v2, 4 targets, 8 reading words, non-empty grammar hooks, zero em dashes, zero PII)
     gb_json_p = BASE_DIR / "grok_daily_brief.json"
@@ -2976,7 +2976,7 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     assert "—" not in gb_md and "——" not in gb_md, "Em dash leaked into grok_daily_brief.md!"
     assert not re.search(r"docs\.google\.com/document/d/[A-Za-z0-9_-]{15,}", gb_md) and "@gmail.com" not in gb_md, "Private Doc URL or email leaked into grok_daily_brief.md!"
     assert "（画面：）" not in gb_md and "3. JLPT 词汇 Bot" in gb_md and "1. JLPT 语法 Bot" in gb_md, "grok_daily_brief.md malformed!"
-    print(f"[PASS 44/44] v122 July-2027 N2 Sound-First + 1-Tap ChatGPT Launch + Auto-Managed Grok ({len(l_pts)} N2L + {len(r_pts)} N2R + 3 jpdeep) verified!")
+    print(f"[PASS 44/44] v123 July-2027 N2 Sound-First + Kawase Hasui Visual Ledger + 1-Tap ChatGPT ({len(l_pts)} N2L + {len(r_pts)} N2R + 3 jpdeep) verified!")
 
 
 def main() -> int:
