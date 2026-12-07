@@ -5075,13 +5075,13 @@
       "ask": "./audio/words/vc_9a75fe72c0_ask.mp3?v=7acba366"
     },
     "落ち着く": {
-      "front": "./audio/words/vc_55034fc95c_word.mp3?v=31acf8ba",
-      "rev": "./audio/words/vc_55034fc95c_rev.mp3?v=2da99eb5",
-      "full": "./audio/words/vc_55034fc95c_rev.mp3?v=2da99eb5",
-      "hook": "./audio/words/vc_55034fc95c_hook.mp3?v=ac5f71c9",
-      "phrase": "./audio/words/vc_55034fc95c_phrase.mp3?v=0753fb3d",
-      "word": "./audio/words/vc_55034fc95c_word.mp3?v=31acf8ba",
-      "clean": "./audio/words/vc_55034fc95c_clean.mp3?v=91bc3dfc",
+      "front": "",
+      "rev": "./audio/words/vc_55034fc95c_rev.mp3?v=d7af08e1",
+      "full": "./audio/words/vc_55034fc95c_rev.mp3?v=d7af08e1",
+      "hook": "./audio/words/vc_55034fc95c_hook.mp3?v=04212a38",
+      "phrase": "./audio/words/vc_55034fc95c_phrase.mp3?v=77098b72",
+      "word": "./audio/words/vc_55034fc95c_word.mp3?v=891cd86e",
+      "clean": "./audio/words/vc_55034fc95c_clean.mp3?v=bc0c4dd5",
       "ask": "./audio/words/vc_55034fc95c_ask.mp3?v=d924ef3e"
     },
     "取り消す": {
@@ -5395,14 +5395,14 @@
       "ask": "./audio/words/vc_6fa998a062_ask.mp3?v=884a230c"
     },
     "懸念": {
-      "front": "./audio/words/vc_ec75cd79f3_word.mp3?v=76cd1be8",
-      "rev": "./audio/words/vc_ec75cd79f3_rev.mp3?v=646aa714",
-      "full": "./audio/words/vc_ec75cd79f3_rev.mp3?v=646aa714",
-      "hook": "./audio/words/vc_ec75cd79f3_hook.mp3?v=179bef02",
-      "phrase": "./audio/words/vc_ec75cd79f3_phrase.mp3?v=39eee03e",
-      "word": "./audio/words/vc_ec75cd79f3_word.mp3?v=76cd1be8",
-      "clean": "./audio/words/vc_ec75cd79f3_clean.mp3?v=a7060f1c",
-      "ask": "./audio/words/vc_ec75cd79f3_ask.mp3?v=d924ef3e"
+      "front": "",
+      "rev": "./audio/words/vc_ec75cd79f3_rev.mp3?v=dbeb9e2b",
+      "full": "./audio/words/vc_ec75cd79f3_rev.mp3?v=dbeb9e2b",
+      "hook": "./audio/words/vc_ec75cd79f3_hook.mp3?v=3c871d9a",
+      "phrase": "./audio/words/vc_ec75cd79f3_phrase.mp3?v=3429e331",
+      "word": "./audio/words/vc_ec75cd79f3_word.mp3?v=9a34b870",
+      "clean": "./audio/words/vc_ec75cd79f3_clean.mp3?v=fa0a8418",
+      "ask": "./audio/words/vc_ec75cd79f3_ask.mp3?v=b6c4f341"
     },
     "把握": {
       "front": "",
@@ -5435,14 +5435,14 @@
       "ask": "./audio/words/vc_93cefe2f9f_ask.mp3?v=3f3b3d24"
     },
     "傾向": {
-      "front": "./audio/words/vc_f3c91499f5_word.mp3?v=b292ac3a",
-      "rev": "./audio/words/vc_f3c91499f5_rev.mp3?v=a981b851",
-      "full": "./audio/words/vc_f3c91499f5_rev.mp3?v=a981b851",
-      "hook": "./audio/words/vc_f3c91499f5_hook.mp3?v=a00fc1e7",
-      "phrase": "./audio/words/vc_f3c91499f5_phrase.mp3?v=b240d2e6",
-      "word": "./audio/words/vc_f3c91499f5_word.mp3?v=b292ac3a",
-      "clean": "./audio/words/vc_f3c91499f5_clean.mp3?v=6ec0ef86",
-      "ask": "./audio/words/vc_f3c91499f5_ask.mp3?v=367f9d7d"
+      "front": "",
+      "rev": "./audio/words/vc_f3c91499f5_rev.mp3?v=5316fb9c",
+      "full": "./audio/words/vc_f3c91499f5_rev.mp3?v=5316fb9c",
+      "hook": "./audio/words/vc_f3c91499f5_hook.mp3?v=bb38c369",
+      "phrase": "./audio/words/vc_f3c91499f5_phrase.mp3?v=cf565e27",
+      "word": "./audio/words/vc_f3c91499f5_word.mp3?v=42ef20af",
+      "clean": "./audio/words/vc_f3c91499f5_clean.mp3?v=0a0d3fdb",
+      "ask": "./audio/words/vc_f3c91499f5_ask.mp3?v=e2521ed3"
     },
     "基準": {
       "front": "",
@@ -7128,11 +7128,11 @@
     "vc_9a75fe72c0_word.mp3": "8b3780a010",
     "vc_9a75fe72c0_clean.mp3": "312eb1dfa1",
     "vc_9a75fe72c0_ask.mp3": "7acba3660a",
-    "vc_55034fc95c_rev.mp3": "2da99eb56e",
-    "vc_55034fc95c_hook.mp3": "ac5f71c974",
-    "vc_55034fc95c_phrase.mp3": "0753fb3de5",
-    "vc_55034fc95c_word.mp3": "31acf8babe",
-    "vc_55034fc95c_clean.mp3": "91bc3dfce3",
+    "vc_55034fc95c_rev.mp3": "d7af08e141",
+    "vc_55034fc95c_hook.mp3": "04212a3823",
+    "vc_55034fc95c_phrase.mp3": "77098b72ea",
+    "vc_55034fc95c_word.mp3": "891cd86e86",
+    "vc_55034fc95c_clean.mp3": "bc0c4dd556",
     "vc_55034fc95c_ask.mp3": "d924ef3e6f",
     "vc_3804deb71b_rev.mp3": "4ef3f17185",
     "vc_3804deb71b_hook.mp3": "c334b3ee03",
@@ -7320,12 +7320,12 @@
     "vc_6fa998a062_word.mp3": "3cff1010c5",
     "vc_6fa998a062_clean.mp3": "9118115e7f",
     "vc_6fa998a062_ask.mp3": "884a230c92",
-    "vc_ec75cd79f3_rev.mp3": "646aa714de",
-    "vc_ec75cd79f3_hook.mp3": "179bef02b4",
-    "vc_ec75cd79f3_phrase.mp3": "39eee03e2e",
-    "vc_ec75cd79f3_word.mp3": "76cd1be852",
-    "vc_ec75cd79f3_clean.mp3": "a7060f1cee",
-    "vc_ec75cd79f3_ask.mp3": "d924ef3e6f",
+    "vc_ec75cd79f3_rev.mp3": "dbeb9e2bd6",
+    "vc_ec75cd79f3_hook.mp3": "3c871d9af7",
+    "vc_ec75cd79f3_phrase.mp3": "3429e3311b",
+    "vc_ec75cd79f3_word.mp3": "9a34b87030",
+    "vc_ec75cd79f3_clean.mp3": "fa0a84189c",
+    "vc_ec75cd79f3_ask.mp3": "b6c4f34145",
     "vc_faf80565b6_rev.mp3": "b390fc13ef",
     "vc_faf80565b6_hook.mp3": "2b15394a83",
     "vc_faf80565b6_phrase.mp3": "249804cf7f",
@@ -7344,12 +7344,12 @@
     "vc_93cefe2f9f_word.mp3": "24175c94ba",
     "vc_93cefe2f9f_clean.mp3": "86c699277f",
     "vc_93cefe2f9f_ask.mp3": "3f3b3d2405",
-    "vc_f3c91499f5_rev.mp3": "a981b851e8",
-    "vc_f3c91499f5_hook.mp3": "a00fc1e782",
-    "vc_f3c91499f5_phrase.mp3": "b240d2e6be",
-    "vc_f3c91499f5_word.mp3": "b292ac3a72",
-    "vc_f3c91499f5_clean.mp3": "6ec0ef8662",
-    "vc_f3c91499f5_ask.mp3": "367f9d7dfa",
+    "vc_f3c91499f5_rev.mp3": "5316fb9c1f",
+    "vc_f3c91499f5_hook.mp3": "bb38c3699f",
+    "vc_f3c91499f5_phrase.mp3": "cf565e27a9",
+    "vc_f3c91499f5_word.mp3": "42ef20afb3",
+    "vc_f3c91499f5_clean.mp3": "0a0d3fdb88",
+    "vc_f3c91499f5_ask.mp3": "e2521ed355",
     "vc_488eb1e0cc_rev.mp3": "056f346e25",
     "vc_488eb1e0cc_hook.mp3": "9ef8a82a11",
     "vc_488eb1e0cc_phrase.mp3": "249a5b9470",
@@ -24670,6 +24670,27 @@
     "exp_audio": "./audio/N2G-015C_exp.mp3?v=15826622",
     "spoken_text": "作为父母，只要我力所能及，就想一直扶持孩子直到他能独立行走。 「力の続く限り（只要精力还能持续）」限定支撑的时间与能力边界。 V原形＋限り＝只要前项持续存在，就一直维持后项。"
   },
+  "N2G-016_q.mp3": "47ec67baaa8e",
+  "N2G-016_exp.mp3": "6225ca650abc",
+  "meta:N2G-016": {
+    "q_audio": "./audio/N2G-016_q.mp3?v=47ec67ba",
+    "exp_audio": "./audio/N2G-016_exp.mp3?v=6225ca65",
+    "spoken_text": "就我查到的范围来看，没有找到那样的记录。 就我看到、听到、查到的有限范围来看（常接 見た・聞いた・調べた） 接续：V辞书形/た形 / Nの + 限りでは。客气留余地的知情范围限定"
+  },
+  "N2G-016B_q.mp3": "d7df8a409006",
+  "N2G-016B_exp.mp3": "994a1c4239fe",
+  "meta:N2G-016B": {
+    "q_audio": "./audio/N2G-016B_q.mp3?v=d7df8a40",
+    "exp_audio": "./audio/N2G-016B_exp.mp3?v=994a1c42",
+    "spoken_text": "就我从昨天报道中了解到的范围来看，那条新线路预定明年春天开通。 「見る／聞く／調べる＋限りでは」限定信息来源范围「就我所见所知范围内」。 認知動詞た形＋限りでは＝就我了解到的范围而言（留有客观余地）。"
+  },
+  "N2G-016C_q.mp3": "9a711df52fd2",
+  "N2G-016C_exp.mp3": "63d93f82b80b",
+  "meta:N2G-016C": {
+    "q_audio": "./audio/N2G-016C_q.mp3?v=9a711df5",
+    "exp_audio": "./audio/N2G-016C_exp.mp3?v=63d93f82",
+    "spoken_text": "就目前分析过的用户问卷范围来看，操作简洁性获得了最高评价。 「分析した限りでは」严谨限定结论仅基于已分析的数据范围。 「調べた／分析した＋限りでは」是商务汇报最严谨的措辞。"
+  },
   "N2G-021_q.mp3": "669069770f15",
   "N2G-021_exp.mp3": "d5813e8b2121",
   "meta:N2G-021": {
@@ -24900,6 +24921,27 @@
     "q_audio": "./audio/N2G-049C_q.mp3?v=029d6acc",
     "exp_audio": "./audio/N2G-049C_exp.mp3?v=6715005a",
     "spoken_text": "不管计划做得多周密，真到实战总免不了会冒出一两件意外状况。 「V原形＋ものだ」以过来人口吻感慨世事常理「总归是难免会这样的」。 常理感慨「〜ものだ」强调放之四海皆准的经验规律。"
+  },
+  "N2G-053_q.mp3": "2cf032d0b3f0",
+  "N2G-053_exp.mp3": "04c221ac2913",
+  "meta:N2G-053": {
+    "q_audio": "./audio/N2G-053_q.mp3?v=2cf032d0",
+    "exp_audio": "./audio/N2G-053_exp.mp3?v=04c221ac",
+    "spoken_text": "每次看到那个名场面，都忍不住掉眼泪。 情不自禁、发自内心按捺不住想做某事（忍不住笑/哭/吐槽/感叹） 接续：Vない形(去ない) + ずにはいられない / する→せずにはいられない。vs 〜ざるを得ない（外部形势逼迫）；ずにはいられない是「内心情感控制不住」"
+  },
+  "N2G-053B_q.mp3": "f47dc8aa3431",
+  "N2G-053B_exp.mp3": "12d3afbacc56",
+  "meta:N2G-053B": {
+    "q_audio": "./audio/N2G-053B_q.mp3?v=f47dc8aa",
+    "exp_audio": "./audio/N2G-053B_exp.mp3?v=12d3afba",
+    "spoken_text": "深夜闻到刚出炉面包的香味，就算在减肥也忍不住非咬一口不可。 生理或情感冲动完全按捺不住，用「Vない干＋ずにはいられない」。 Vない干＋ずにはいられない＝忍不住非做不可（する → せずにはいられない）。"
+  },
+  "N2G-053C_q.mp3": "040b2d515cf8",
+  "N2G-053C_exp.mp3": "73eb9a7fee28",
+  "meta:N2G-053C": {
+    "q_audio": "./audio/N2G-053C_q.mp3?v=040b2d51",
+    "exp_audio": "./audio/N2G-053C_exp.mp3?v=73eb9a7f",
+    "spoken_text": "电话里听到久未谋面挚友充满活力的声音，我不由得禁不住露出了笑容。 「思わず＋Vない干＋ずにはいられなかった」＝自然而然情不自禁露出笑容。 五段「なる」→「なら」＋「ずにはいられなかった」。"
   },
   "N2G-057_q.mp3": "b7c7da688e93",
   "N2G-057_exp.mp3": "ad5732a91628",

@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-07 00:48 PT",
+  "updated_at": "2026-12-07 11:23 PT",
   "exam_date": "2027-07-04",
-  "days_left": 210,
+  "days_left": 209,
   "target_score": "120+ / 180",
   "mocks": [
     {
@@ -24240,8 +24240,8 @@
     "ga_done": false,
     "ga_total_audited": 156
   },
-  "study_date": "2026-12-06",
-  "_baked_epoch": 1796633316,
+  "study_date": "2026-12-07",
+  "_baked_epoch": 1796671437,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -25685,7 +25685,7 @@
   },
   "phase": "n2_climb",
   "track_label": "N2",
-  "n2_day": 1,
+  "n2_day": 2,
   "is_travel_floor": false,
   "sla_telemetry": {
     "fossil_slips": {},

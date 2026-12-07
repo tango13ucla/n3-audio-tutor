@@ -1,33 +1,33 @@
 {
   "schema": "n3-daily-study-research/1",
-  "plan_date": "2026-12-06",
-  "generated_at_pt": "2026-12-07 00:48 PT",
+  "plan_date": "2026-12-07",
+  "generated_at_pt": "2026-12-07 11:41 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
-  "days_to_exam": 210,
+  "days_to_exam": 209,
   "health_verdict": "GREEN",
   "synthesized_by": "deterministic-analyst",
-  "headline": "距 N2 剩 210 天，昨日稳住 33% 正确率，今日扩大新点覆盖",
+  "headline": "距 N2 剩 209 天，昨日稳住 35% 正确率，今日扩大新点覆盖",
   "findings": [
-    "近 7 天做题最高频卡点在「限定与否定呼应」（如 〜だけしか〜ない、少しも〜ない、〜ばかり），今天优先安排异句辨析巩固。",
-    "词汇与听辨易犹豫区在「纯假名与拟态副词」（如 ぴったり、ぎっしり、うろうろ），昨日共记下 0 次犹豫，正逼近反应自动化。",
+    "近 7 天做题最高频卡点在「限定与否定呼应」（如 〜ずに、〜かけだ、〜てばかりいる），今天优先安排异句辨析巩固。",
+    "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 囲む、備える、記憶），昨日共记下 0 次犹豫，正逼近反应自动化。",
     "全科共有 53 项停在 2/3 临门一脚（おっしゃる、上がる ↔ 上げる、一段动词 受身形（词干＋られる） 等已到期），今天干脆答对一次即可永久变真绿。"
   ],
   "today_focus": "今日 15 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、长对话听辨与 2/3 到期收割题；20 张记词同步压低隔日重复并优先补齐耳聋词与外脑读音坑。",
-  "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だけしか〜ない、少しも〜ない）",
+  "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜ずに、〜かけだ）",
   "yesterday": {
-    "date": "2026-12-04",
-    "quiz_total": 3,
-    "quiz_ok": 1,
-    "quiz_acc": 33,
-    "vocab_total": 0,
-    "vocab_ok": 0,
+    "date": "2026-12-06",
+    "quiz_total": 17,
+    "quiz_ok": 6,
+    "quiz_acc": 35,
+    "vocab_total": 15,
+    "vocab_ok": 3,
     "hes_count": 0,
-    "lookup_count": 0,
+    "lookup_count": 9,
     "spk_count": 0,
     "rv_count": 0,
-    "graduated": 0
+    "graduated": 9
   },
   "pillars": {
     "grammar": {
@@ -68,48 +68,48 @@
       "wip2": 12,
       "todo": 14,
       "gray": 0,
-      "graduated_yesterday": 0
+      "graduated_yesterday": 9
     }
   },
   "bottlenecks": [
     {
-      "family": "纯假名与拟态副词",
-      "signal_score": 74,
+      "family": "汉字读音与长短促音",
+      "signal_score": 146,
       "examples": [
-        "ぴったり",
-        "ぎっしり",
-        "うろうろ",
-        "いらいら"
+        "囲む",
+        "備える",
+        "記憶",
+        "発見"
       ]
     },
     {
-      "family": "汉字读音与长短促音",
-      "signal_score": 73,
+      "family": "纯假名与拟态副词",
+      "signal_score": 72,
       "examples": [
-        "囲む",
-        "記憶",
-        "発見",
-        "自慢"
+        "ぎっしり",
+        "いらいら",
+        "うなずく",
+        "ぐっと"
       ]
     },
     {
       "family": "限定与否定呼应",
-      "signal_score": 50,
+      "signal_score": 43,
       "examples": [
-        "〜だけしか〜ない",
-        "少しも〜ない",
-        "〜ばかり",
-        "〜ずに"
+        "〜ずに",
+        "〜かけだ",
+        "〜てばかりいる",
+        "〜めったに〜ない"
       ]
     },
     {
       "family": "时间与瞬间",
-      "signal_score": 36,
+      "signal_score": 28,
       "examples": [
-        "〜うちに",
-        "〜ごとに",
-        "〜きり",
-        "〜と同時に"
+        "〜たとたん",
+        "〜ところだ",
+        "〜までに",
+        "〜ごとに"
       ]
     }
   ],
@@ -125,35 +125,35 @@
       "key": "T-021",
       "name": "上がる ↔ 上げる",
       "section": "henkei_points",
-      "days_since": 11,
+      "days_since": 12,
       "hesitant": true
     },
     {
       "key": "V-033",
       "name": "一段动词 受身形（词干＋られる）",
       "section": "henkei_points",
-      "days_since": 11,
+      "days_since": 12,
       "hesitant": true
     },
     {
       "key": "V-085",
       "name": "一段／五段「る」结尾判别（見る一段 vs 帰る五段）",
       "section": "henkei_points",
-      "days_since": 11,
+      "days_since": 12,
       "hesitant": true
     },
     {
       "key": "K-025",
       "name": "お＋ます词干＋になる（尊敬）",
       "section": "henkei_points",
-      "days_since": 8,
+      "days_since": 9,
       "hesitant": true
     },
     {
       "key": "K-035",
       "name": "れる／られる尊敬与受身／可能的辨析",
       "section": "henkei_points",
-      "days_since": 8,
+      "days_since": 9,
       "hesitant": true
     }
   ],
@@ -217,31 +217,31 @@
     ]
   },
   "steering_directives": {
-    "plan_date": "2026-12-06",
+    "plan_date": "2026-12-07",
     "priority_families": [
-      "纯假名与拟态副词",
       "汉字读音与长短促音",
+      "纯假名与拟态副词",
       "限定与否定呼应"
     ],
     "boost_points": [
-      "〜とともに",
-      "N3L-387",
-      "〜ごとに",
-      "〜たとえ〜ても",
-      "〜ということだ",
-      "K-022",
-      "少しも〜ない",
-      "K-023",
+      "N3L-172",
+      "N3L-188",
       "N3L-169",
-      "N3L-188"
+      "〜にしても",
+      "〜かけだ",
+      "〜いくら〜ても",
+      "〜てばかりいる",
+      "〜ていく／〜てくる",
+      "〜からこそ",
+      "T-032"
     ],
     "vocab_spotlight": [
-      "ぴったり",
-      "ぎっしり",
-      "記憶",
-      "うろうろ",
-      "自慢",
       "囲む",
+      "備える",
+      "記憶",
+      "ぎっしり",
+      "いらいら",
+      "うなずく",
       "慰める",
       "都合"
     ],
@@ -271,23 +271,10 @@
         "count": 6
       }
     ],
-    "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だけしか〜ない、少しも〜ない）",
-    "updated_at_pt": "2026-12-07T00:48-0800"
+    "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜ずに、〜かけだ）",
+    "updated_at_pt": "2026-12-07T11:41-0800"
   },
   "daily_ledger": [
-    {
-      "date": "2026-11-28",
-      "quiz_total": 85,
-      "quiz_ok": 60,
-      "quiz_acc": 71,
-      "vocab_total": 30,
-      "vocab_ok": 23,
-      "hes_count": 28,
-      "lookup_count": 0,
-      "spk_count": 0,
-      "rv_count": 9,
-      "graduated": 5
-    },
     {
       "date": "2026-11-29",
       "quiz_total": 107,
@@ -365,11 +352,24 @@
       "spk_count": 0,
       "rv_count": 0,
       "graduated": 0
+    },
+    {
+      "date": "2026-12-06",
+      "quiz_total": 17,
+      "quiz_ok": 6,
+      "quiz_acc": 35,
+      "vocab_total": 15,
+      "vocab_ok": 3,
+      "hes_count": 0,
+      "lookup_count": 9,
+      "spk_count": 0,
+      "rv_count": 0,
+      "graduated": 9
     }
   ],
   "today_deck_audit": {
     "verified": true,
-    "plan_date": "2026-12-06",
+    "plan_date": "2026-12-07",
     "total_points": 15,
     "subject_counts": {
       "语法": 4,
@@ -377,15 +377,15 @@
       "词汇": 6,
       "听力": 4
     },
-    "overlap_vs_yesterday": 0,
-    "fresh_total_pct": 100,
+    "overlap_vs_yesterday": 4,
+    "fresh_total_pct": 73,
     "grammar_count": 4,
     "grammar_fresh_count": 4,
     "grammar_fresh_pct": 100,
     "bounced_clean_count": 0,
     "bounced_clean": [],
-    "untouched_verbatim_repeat_count": 0,
-    "untouched_listening_repeat_count": 0,
+    "untouched_verbatim_repeat_count": 4,
+    "untouched_listening_repeat_count": 1,
     "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",
     "issues": []
@@ -400,7 +400,7 @@
     "n2_upcoming_under2": 0,
     "n2_long_listening_unseen": 14,
     "n2_kanji_reading_unseen": 23,
-    "jpdeep_runway_days": 7,
+    "jpdeep_runway_days": 6,
     "status": "GREEN"
   }
 }

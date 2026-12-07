@@ -1,18 +1,5 @@
 {
   "recent_days": {
-    "2026-11-16": [
-      "uchi2_midterm_tax_2026",
-      "uchi2_ai_shafu_ringi",
-      "uchi2_kawabata_oe_nobel",
-      "uchi2_matsumoto_seicho",
-      "uchi2_riken_postdoc_crisis",
-      "uchi2_shiroi_kyoto_trial",
-      "uchi2_danchi_kodokushi",
-      "uchi2_konbini_economics",
-      "uchi2_oshikatsu_marriage",
-      "uchi2_shinkansen_local_decay",
-      "uchi2_shimbashi_yakitori_honne"
-    ],
     "2026-11-17": [
       "uchi3_gdp_yen160_boj",
       "uchi3_kasumigaseki_anpo",
@@ -182,7 +169,16 @@
       "uchi14_s3a_kaiten_sushi_part1",
       "uchi14_s3b_kaiten_sushi_part2",
       "uchi14_s4_world_quantum_crypto"
+    ],
+    "2026-12-07": [
+      "live_nhk_news_2026-12-07",
+      "n2_v1_s1_news_fallback",
+      "n2_v1_s2a",
+      "n2_v1_s2b",
+      "n2_v1_s3a",
+      "n2_v1_s3b",
+      "n2_v1_s4_world_rare_earth"
     ]
   },
-  "last_date": "2026-12-06"
+  "last_date": "2026-12-07"
 }

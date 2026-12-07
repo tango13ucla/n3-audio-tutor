@@ -1,108 +1,83 @@
 {
-  "date": "2026-12-06",
-  "phase": "exam_day",
-  "track_label": "N3",
-  "n2_day": 0,
+  "date": "2026-12-07",
+  "phase": "n2_climb",
+  "track_label": "N2",
+  "n2_day": 2,
   "radio_ver": "v47_qq_40m_real_pace_stereo_zmy",
-  "music_mode": "sunday_theme_only",
+  "music_mode": "voice_only",
   "display_date": "锵锵三人",
-  "days_left": 0,
-  "script_sig": "95c8d1e652bd69",
-  "audio_url": "./audio/daily_radio.mp3?v=2026-12-06_95c8d1",
-  "duration_sec": 2281.0,
-  "duration_label": "38 分钟",
+  "days_left": 209,
+  "script_sig": "cb166ed6a40ed4",
+  "audio_url": "./audio/daily_radio.mp3?v=2026-12-07_cb166e",
+  "duration_sec": 1655.6,
+  "duration_label": "28 分钟",
   "hosts": "文涛 · 文道 · 子东",
   "immersion_365": {
-    "day_of_365": 22,
-    "post_n3_day": 0,
+    "day_of_365": 23,
+    "post_n3_day": 1,
     "ramp_days": 700,
-    "phase": "n3_sprint",
-    "ja_ratio": 0.14,
-    "ja_sentence_rate": "-12%",
-    "bilingual_framing": false
+    "phase": "n2_climb",
+    "ja_ratio": 0.147,
+    "ja_sentence_rate": "-10%",
+    "bilingual_framing": true
   },
   "immersion_vocab": {
     "graduation_threshold": 8,
-    "locked_total": 51,
-    "learning_total": 70,
-    "today_new_count": 8,
+    "locked_total": 53,
+    "learning_total": 72,
+    "today_new_count": 6,
     "today_graduated": [
       {
-        "kana": "ひょうじゅん",
-        "kanji": "標準",
-        "zh": "标准",
-        "total": 8,
-        "days_seen": 3
-      },
-      {
-        "kana": "じだい",
-        "kanji": "時代",
-        "zh": "时代",
-        "total": 8,
-        "days_seen": 4
+        "kana": "とし",
+        "kanji": "都市",
+        "zh": "城市",
+        "total": 12,
+        "days_seen": 7
       }
     ],
     "today_spotlight": [
       {
-        "kana": "とっきょ",
-        "kanji": "特許",
-        "zh": "专利",
-        "hits_today": 5,
-        "total": 5,
+        "kana": "いみん",
+        "kanji": "移民",
+        "zh": "移民",
+        "hits_today": 3,
+        "total": 3,
         "days_seen": 1,
         "status": "learning"
       },
       {
-        "kana": "ひょうじゅん",
-        "kanji": "標準",
-        "zh": "标准",
-        "hits_today": 5,
-        "total": 8,
-        "days_seen": 3,
-        "status": "locked_ja"
-      },
-      {
-        "kana": "くふう",
-        "kanji": "工夫",
-        "zh": "巧思",
+        "kana": "システム",
+        "kanji": "システム",
+        "zh": "系统",
         "hits_today": 2,
-        "total": 3,
+        "total": 4,
         "days_seen": 2,
         "status": "learning"
       },
       {
-        "kana": "げんば",
-        "kanji": "現場",
-        "zh": "现场",
-        "hits_today": 1,
-        "total": 5,
-        "days_seen": 3,
-        "status": "learning"
-      },
-      {
-        "kana": "じょうしき",
-        "kanji": "常識",
-        "zh": "常识",
-        "hits_today": 1,
-        "total": 2,
-        "days_seen": 2,
-        "status": "learning"
-      },
-      {
-        "kana": "とうけい",
-        "kanji": "統計",
-        "zh": "统计",
+        "kana": "けいやく",
+        "kanji": "契約",
+        "zh": "合同",
         "hits_today": 1,
         "total": 1,
         "days_seen": 1,
         "status": "learning"
       },
       {
-        "kana": "ほうりつ",
-        "kanji": "法律",
-        "zh": "法律",
+        "kana": "げんじつ",
+        "kanji": "現実",
+        "zh": "现实",
         "hits_today": 1,
-        "total": 2,
+        "total": 1,
+        "days_seen": 1,
+        "status": "learning"
+      },
+      {
+        "kana": "そうぞう",
+        "kanji": "想像",
+        "zh": "想象",
+        "hits_today": 1,
+        "total": 3,
         "days_seen": 2,
         "status": "learning"
       },
@@ -111,35 +86,51 @@
         "kanji": "補助金",
         "zh": "补贴",
         "hits_today": 1,
-        "total": 3,
-        "days_seen": 2,
+        "total": 4,
+        "days_seen": 3,
         "status": "learning"
       }
     ],
     "rumination_words": [
       {
-        "kana": "とっきょ",
-        "kanji": "特許",
-        "zh": "专利",
-        "hits_today": 5,
-        "total": 5,
+        "kana": "いみん",
+        "kanji": "移民",
+        "zh": "移民",
+        "hits_today": 3,
+        "total": 3,
         "reason": "今日聚焦"
       },
       {
-        "kana": "ひょうじゅん",
-        "kanji": "標準",
-        "zh": "标准",
-        "hits_today": 5,
-        "total": 8,
+        "kana": "システム",
+        "kanji": "システム",
+        "zh": "系统",
+        "hits_today": 2,
+        "total": 4,
+        "reason": "今日聚焦"
+      },
+      {
+        "kana": "けいやく",
+        "kanji": "契約",
+        "zh": "合同",
+        "hits_today": 1,
+        "total": 1,
         "reason": "今日聚焦"
       },
       {
         "kana": "くふう",
         "kanji": "工夫",
         "zh": "巧思",
-        "hits_today": 2,
+        "hits_today": 0,
         "total": 3,
-        "reason": "今日聚焦"
+        "reason": "重点反刍"
+      },
+      {
+        "kana": "じょうしき",
+        "kanji": "常識",
+        "zh": "常识",
+        "hits_today": 0,
+        "total": 2,
+        "reason": "重点反刍"
       },
       {
         "kana": "しょうちょう",
@@ -148,442 +139,433 @@
         "hits_today": 0,
         "total": 5,
         "reason": "重点反刍"
-      },
-      {
-        "kana": "きおく",
-        "kanji": "記憶",
-        "zh": "记忆",
-        "hits_today": 0,
-        "total": 6,
-        "reason": "重点反刍"
-      },
-      {
-        "kana": "はくぶつかん",
-        "kanji": "博物館",
-        "zh": "博物馆",
-        "hits_today": 0,
-        "total": 1,
-        "reason": "昨日反刍"
       }
     ],
-    "today_total_inline_hits": 39
+    "today_total_inline_hits": 44
   },
   "chapters": [
     {
       "idx": 0,
-      "title": "野熊进城记",
+      "title": "今日新闻",
       "start": 0.0,
-      "img": "./img/ch_0.jpg?v=2026-12-06_95c8d1_jp4"
+      "img": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 1,
-      "title": "神户五点四六",
-      "start": 351.7,
-      "img": "./img/ch_1.jpg?v=2026-12-06_95c8d1_jp4"
+      "title": "零售变局",
+      "start": 172.8,
+      "img": "./img/ch_1.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 2,
-      "title": "志愿元年魂",
-      "start": 722.1,
-      "img": "./img/ch_2.jpg?v=2026-12-06_95c8d1_jp4"
+      "title": "成都伊藤",
+      "start": 433.7,
+      "img": "./img/ch_2.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 3,
-      "title": "回转寿司梦",
-      "start": 1073.6,
-      "img": "./img/ch_3.jpg?v=2026-12-06_95c8d1_jp4"
+      "title": "北京华堂",
+      "start": 662.1,
+      "img": "./img/ch_3.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 4,
-      "title": "万博百万盘",
-      "start": 1437.1,
-      "img": "./img/ch_4.jpg?v=2026-12-06_95c8d1_jp4"
+      "title": "秘鲁日裔",
+      "start": 900.7,
+      "img": "./img/ch_4.jpg?v=2026-12-07_cb166e_jp4"
     },
     {
       "idx": 5,
-      "title": "日本看世界",
-      "start": 1797.6,
-      "img": "./img/ch_5.jpg?v=2026-12-06_95c8d1_jp4"
+      "title": "日系秘鲁菜",
+      "start": 1147.6,
+      "img": "./img/ch_5.jpg?v=2026-12-07_cb166e_jp4"
+    },
+    {
+      "idx": 6,
+      "title": "深海稀土",
+      "start": 1332.8,
+      "img": "./img/ch_6.jpg?v=2026-12-07_cb166e_jp4"
     }
   ],
   "segments": [
     {
       "chapter": 0,
-      "point_id": "N3-G55",
+      "point_id": "N3-G74",
       "point_ids": [
-        "N3-G55",
-        "N3-V37",
-        "N3-G66",
-        "N3-G92",
-        "N3-G105"
+        "N3-G74",
+        "N3-G67"
       ],
-      "title": "东北与北海道野熊频频闯进市区：从橡果歉收到山村过疏，人与荒野的边界怎么不见了",
-      "ja_focus": "山村の人口が減るにつれて、市街地での熊の出没が増える一方だ。昔は町中ではめったに見なかった。",
+      "title": "高市拟设减税支援金四百八十万门槛与YouTube封杀纯AI音乐",
+      "ja_focus": "今週会期末を迎える国会で、高市首相は食料品の消費税減税をめぐる支援金対象の年収上限を480万円程度とする想定を示した。いっぽうで、YouTubeは完全にAIで作成された楽曲を収益分配の対象外とすることを発表した。",
       "start": 0.0,
-      "end": 351.7
+      "end": 172.8
     },
     {
       "chapter": 1,
-      "point_id": "N3-G32",
+      "point_id": "N2G-001",
       "point_ids": [
-        "N3-G32",
-        "N3-V33",
-        "N3-G34",
-        "N3-G47",
-        "N3-G50",
-        "N3-G128"
+        "N2G-001",
+        "N2G-002"
       ],
-      "title": "清晨五点四十六分的直下型剧震：阪神高速侧翻与日本都市安全神话崩塌（上）",
-      "ja_focus": "人々が眠っている最中に激しい揺れが襲った。町がぼろぼろになってはじめて、耐震の大切さを痛感した。",
-      "start": 351.7,
-      "end": 722.1
+      "title": "Seven & i 瘦身自救与日本综合超市黄昏：为什么昔日霸主伊藤洋华堂连连关店",
+      "ja_focus": "赤字が続いており、不採算店を閉めざるを得ない。ただ、長年の常連客を裏切るわけにはいかない。",
+      "start": 172.8,
+      "end": 433.7
     },
     {
       "chapter": 2,
-      "point_id": "N3-V26",
+      "point_id": "N2G-001",
       "point_ids": [
-        "N3-V26",
-        "N3-G53",
-        "G-20261114-03",
-        "G-20261114-01",
-        "N3-G90"
+        "N2G-001",
+        "N2G-002"
       ],
-      "title": "一百三十七万普通人涌向神户废墟：为什么一九九五被称为日本「志愿元年」（下）",
-      "ja_focus": "全国からわざわざ駆けつけた若者のおかげで、耐震法ばかりでなく市民の心も変わった。絶望を知ったからこそ希望の灯が輝く。",
-      "start": 722.1,
-      "end": 1073.6
+      "title": "同一家伊藤洋华堂（上）：为什么它在成都春熙路封神，常年霸榜全球单店业绩第一",
+      "ja_focus": "地元の生活リズムをひたすら観察し続けたからこそ、日本のやり方をそのまま押し付けるわけにはいかないと考えた。",
+      "start": 433.7,
+      "end": 662.1
     },
     {
       "chapter": 3,
-      "point_id": "N3-G106",
+      "point_id": "N2G-001",
       "point_ids": [
-        "N3-G106",
-        "N3-G44",
-        "N3-V29",
-        "N3-G81",
-        "N3-G46",
-        "N3-G125"
+        "N2G-001",
+        "N2G-002"
       ],
-      "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司（上）",
-      "ja_focus": "普通の労働者も寿司を楽しめるために考えた。カーブで皿が落ちないよう改良しようとして、ぴったりの速度を見つけた。",
-      "start": 1073.6,
-      "end": 1437.1
+      "title": "同一家伊藤洋华堂（下）：北京改名「华堂商场」的微妙心理与中日商业气候变迁",
+      "ja_focus": "時代の流れには逆らえず、北京から段階的に撤退せざるを得なかったが、油断すればどんな名門もすぐ置いていかれる。",
+      "start": 662.1,
+      "end": 900.7
     },
     {
       "chapter": 4,
-      "point_id": "N3-G63",
+      "point_id": "N2G-001",
       "point_ids": [
-        "N3-G63",
-        "N3-G101",
-        "N3-G52",
-        "N3-G71",
-        "N3-G129"
+        "N2G-001",
+        "N2G-002"
       ],
-      "title": "从被嘲笑不成体统到大阪万博狂卖百万盘：回转寿司如何征服全世界餐桌（下）",
-      "ja_focus": "古い職人の批判にもかかわらず行列が絶えなかった。驚くくらい大人気となり、誰でも気軽に寿司を楽しめるようになった。",
-      "start": 1437.1,
-      "end": 1797.6
+      "title": "太平洋对岸的日系江湖（上）：1899 年佐仓丸苦力船，如何走出南美首位日裔总统",
+      "ja_focus": "厳しい差別に直面しても、家族の生活を守るために仕事を投げ出すわけにはいかなかった。",
+      "start": 900.7,
+      "end": 1147.6
     },
     {
       "chapter": 5,
-      "point_id": "N3-G39",
+      "point_id": "N2G-001",
       "point_ids": [
-        "N3-G39",
-        "N3-G43",
-        "N3-G38",
-        "N3-G67",
-        "N3-G82",
-        "N3-G115"
+        "N2G-001",
+        "N2G-002"
       ],
-      "title": "从日本看世界：全球量子计算机纠错突破倒逼银行重写密码，日本理研与金融厅如何抢跑后量子时代",
-      "ja_focus": "量子計算機が実用化されないうちに、国際基準に基づいて銀行の暗号を書き換える必要がある。放置するわけがない。",
-      "start": 1797.6,
-      "end": 2281.0
+      "title": "太平洋对岸的日系江湖（下）：从乡愁小馆到世界第一餐厅，Nikkei 料理如何征服全球",
+      "ja_focus": "伝統をそのまま守るだけでは生き残れず、現地の食材を取り入れざるを得なかった結果、かえって新しい名料理が生まれた。",
+      "start": 1147.6,
+      "end": 1332.8
+    },
+    {
+      "chapter": 6,
+      "point_id": "N2G-001",
+      "point_ids": [
+        "N2G-001",
+        "N2G-002"
+      ],
+      "title": "日本看世界 · 深海科学：南鸟岛六千米深海稀土泥，一场关乎全球新能源与芯片的百年暗战",
+      "ja_focus": "資源の輸入に頼り続けるわけにはいかず、技術的な壁が高くても深海開発に挑まざるを得ない。",
+      "start": 1332.8,
+      "end": 1655.6
     }
   ],
   "review_items": [
     {
-      "id": "RVR-N3-G105",
+      "id": "RVR-N2G-001",
       "kind": "grammar",
-      "key": "〜ために（原因）",
-      "point_id": "N3-G105",
-      "title": "〜ために",
+      "key": "〜ざるを得ない",
+      "point_id": "N2G-001",
+      "title": "〜ざるを得ない",
       "kana": "",
       "trap_hl": [],
       "trap_tag": "",
-      "zh": "因为（书面原因）",
-      "chapter_idx": 0,
-      "chapter_title": "野熊进城记",
-      "story_cue": "东北与北海道野熊频频闯进市区",
-      "speaker": "子东",
-      "context_line": "客观交代原因的书面说法正是 ために： きのみがふさくになったために、くまがまちへおりてきた！平时 ために 表目的「为了」，前面接过去形或自然现象就立刻变成客观原因「由于」！",
-      "full_context": "客观交代原因的书面说法正是 ために： きのみがふさくになったために、くまがまちへおりてきた！平时 ために 表目的「为了」，前面接过去形或自然现象就立刻变成客观原因「由于」！",
-      "ja_example": "きのみがふさくになったために、くまがまちへおりてきた！",
-      "nuance": "交代客观原因（尤其书面报道交通事故、延误、故障等），用「非意志动词／た形／名词の＋ために」。",
-      "twin": "大雪が降ったために遅れた：既成原因（た形／名词の）＋ために＝由于下了大雪导致晚点 · 对比 合格するために勉強する：意志目的（原形）＋ために＝为了考上而学习",
-      "mnemonic": "",
-      "clip_start": 133.0,
-      "clip_end": 148.6,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_0.jpg?v=2026-12-06_95c8d1_jp4",
-      "story_ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-06_95c8d1_jp4",
-      "ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-06_95c8d1_jp4"
-    },
-    {
-      "id": "RVR-N3-G47",
-      "kind": "grammar",
-      "key": "ところだった",
-      "point_id": "N3-G47",
-      "title": "ところだった",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "差一点就……",
+      "zh": "心里一百个不情愿，但客观形势逼着…",
       "chapter_idx": 1,
-      "chapter_title": "神户五点四六",
-      "story_cue": "清晨五点四十六分的直下型剧震",
+      "chapter_title": "零售变局",
+      "story_cue": "Seven & i 瘦身自救与日本综合超市黄昏",
       "speaker": "文道",
-      "context_line": "形容「险些酿祸却惊险躲过」，正是 ところだった！",
-      "full_context": "真是千钧一发、差一丁点就车毁人亡！形容「险些酿祸却惊险躲过」，正是 ところだった！常配 もうすこしで，比如那辆 バス 险些坠桥： もうすこしでバスがおちるところだった！差点赶不上车叫 もうすこしでのりおくれるところだった！",
-      "ja_example": "もうすこしでバスがおちるところだった！",
-      "nuance": "前有「あと少しで・もう少しで・危うく」，表示险些出岔子但最后躲过去了，用「原形＋ところだった」。",
-      "twin": "乗り遅れるところだった：あと少しで／もう少しで＋原形＋ところだった＝差点就误车（实际赶上了） · 对比 着くはずだった：本来理应到达（实际没到）",
+      "context_line": "规则就一句话：把动词变成否定形，去掉尾巴上的 ない，直接焊上 ざるをえない！",
+      "full_context": "顺手把前面怎么接这一步也一次说透，省得以后听着发懵。规则就一句话：把动词变成否定形，去掉尾巴上的 ない，直接焊上 ざるをえない！比如关闭本来是 しめる，否定是 しめない，去掉尾巴接上就是 しめざるをえない！唯独有一个爱搞特殊的捣蛋鬼，就是 する，它不变 しざる，要变成 せざるをえない，比如不得不退出市场，就是 てったいせざるをえない！",
+      "ja_example": "赤字が続いており、不採算店を閉めざるを得ない。",
+      "nuance": "接续：Vない形(去ない)+ざるを得ない / する→せざるを得ない。心里一百个不情愿，但客观形势逼着只能这么做（不得不）",
+      "twin": "vs N3 〜なければならない（普通义务）；ざるを得ない带强烈无奈感",
       "mnemonic": "",
-      "clip_start": 477.7,
-      "clip_end": 496.8,
+      "clip_start": 275.1,
+      "clip_end": 297.1,
+      "demo_audio": "",
+      "hook_audio": "",
+      "is_new_n2": true,
+      "status": "yellow",
+      "streak": 0,
+      "img": "./img/ch_1.jpg?v=2026-12-07_cb166e_jp4",
+      "story_ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-07_cb166e_jp4",
+      "ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-07_cb166e_jp4"
+    },
+    {
+      "id": "RVR-N2G-002",
+      "kind": "grammar",
+      "key": "〜わけにはいかない",
+      "point_id": "N2G-002",
+      "title": "〜わけにはいかない",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "于情于理、顾及面子或社会常识，绝…",
+      "chapter_idx": 1,
+      "chapter_title": "零售变局",
+      "story_cue": "Seven & i 瘦身自救与日本综合超市黄昏",
+      "speaker": "文道",
+      "context_line": "わけにはいかない 前面最省心，直接接动词原形，比如背叛老主顾叫 うらぎる，绝不能辜负老主顾就是 じょうれんきゃくをうらぎるわけにはいかない！",
+      "full_context": "一针见血！ わけにはいかない 前面最省心，直接接动词原形，比如背叛老主顾叫 うらぎる，绝不能辜负老主顾就是 じょうれんきゃくをうらぎるわけにはいかない！记住这两兄弟的边界： ざるをえない 是外头形势拿枪指着你「不得不做」， わけにはいかない 是心里道义和面子拉着你「绝不能做」！",
+      "ja_example": "ざるをえない是外头形势拿枪指着你。",
+      "nuance": "接续：V辞书形 / Vない形 + わけにはいかない。于情于理、顾及面子或社会常识，绝对不能这么做（也不能不…）",
+      "twin": "vs 〜ざるを得ない（被迫做）；わけにはいかない强调心理与道义底线",
+      "mnemonic": "",
+      "clip_start": 354.6,
+      "clip_end": 378.2,
+      "demo_audio": "",
+      "hook_audio": "",
+      "is_new_n2": true,
+      "status": "yellow",
+      "streak": 1,
+      "img": "./img/ch_1.jpg?v=2026-12-07_cb166e_jp4",
+      "story_ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-07_cb166e_jp4",
+      "ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-07_cb166e_jp4"
+    },
+    {
+      "id": "RVR-N3-G67",
+      "kind": "grammar",
+      "key": "〜一方で",
+      "point_id": "N3-G67",
+      "title": "〜一方で",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "一方面……另一方面",
+      "chapter_idx": 0,
+      "chapter_title": "今日新闻",
+      "story_cue": "高市拟设减税支援金四百八十万门槛与YouTube封杀纯A",
+      "speaker": "文道",
+      "context_line": "其实你想想看啊，日本现在这物价涨成这样，高市首相在国会会期末硬推法案， いっぽうで 还要给支援金设门槛。这四百八十万日元一划线，刚好把相当一部分中产阶级卡在门外。",
+      "full_context": "其实你想想看啊，日本现在这物价涨成这样，高市首相在国会会期末硬推法案， いっぽうで 还要给支援金设门槛。这四百八十万日元一划线，刚好把相当一部分中产阶级卡在门外。",
+      "ja_example": "いっぽうで、YouTubeは完全にAIで作成された楽曲を収益分配の対象外とすることを発表した。",
+      "nuance": "把同一事物的正反两面（或两个不同群体的相反特征）并列对比，句中用「〜一方で」。",
+      "twin": "楽な一方で問題もある：一件事同时具备利弊两面（句中对比） · 对比 増える一方だ：句尾单向趋势持续加剧",
+      "mnemonic": "",
+      "clip_start": 17.5,
+      "clip_end": 35.1,
       "demo_audio": "",
       "hook_audio": "",
       "is_new_n2": false,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_1.jpg?v=2026-12-06_95c8d1_jp4",
-      "story_ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-06_95c8d1_jp4",
-      "ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-06_95c8d1_jp4"
+      "status": "green",
+      "streak": 3,
+      "img": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4",
+      "story_ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-07_cb166e_jp4",
+      "ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-07_cb166e_jp4"
     },
     {
-      "id": "RVW-とうけい",
+      "id": "RVW-ほじょきん",
       "kind": "vocab",
-      "key": "統計",
+      "key": "補助金",
       "point_id": "",
-      "title": "統計",
-      "kana": "とうけい",
+      "title": "補助金",
+      "kana": "ほじょきん",
       "trap_hl": [
-        "とう"
+        "じょ"
+      ],
+      "trap_tag": "连浊",
+      "zh": "补贴",
+      "chapter_idx": 0,
+      "chapter_title": "今日新闻",
+      "story_cue": "高市拟设减税支援金四百八十万门槛与YouTube封杀纯A",
+      "speaker": "子东",
+      "context_line": "不不不，我的问题是，四百八十万日元，在日本大概就是个普通社员的平均年薪吧。你多加班干两个月，超了这线，補助金（ほじょきん）没了，这不成了惩罚勤劳劳动者吗，对不对？",
+      "full_context": "不不不，我的问题是，四百八十万日元，在日本大概就是个普通社员的平均年薪吧。你多加班干两个月，超了这线，補助金（ほじょきん）没了，这不成了惩罚勤劳劳动者吗，对不对？",
+      "ja_example": "補助金（ほじょきん）",
+      "nuance": "本期播客出现 1 次 · 累计 4 次",
+      "twin": "",
+      "mnemonic": "“Hold(ほ) Joe(じょ) King(きん)” 政府给钱兜底 → ほじょきん",
+      "clip_start": 33.1,
+      "clip_end": 49.5,
+      "demo_audio": "./audio/words/w_9b13dc9602.mp3",
+      "hook_audio": "",
+      "is_new_n2": true,
+      "status": "yellow",
+      "streak": 0,
+      "img": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4"
+    },
+    {
+      "id": "RVW-そうぞう",
+      "kind": "vocab",
+      "key": "想像",
+      "point_id": "",
+      "title": "想像",
+      "kana": "そうぞう",
+      "trap_hl": [
+        "そう"
       ],
       "trap_tag": "长音",
-      "zh": "统计",
-      "chapter_idx": 1,
-      "chapter_title": "神户五点四六",
-      "story_cue": "清晨五点四十六分的直下型剧震",
+      "zh": "想象",
+      "chapter_idx": 2,
+      "chapter_title": "成都伊藤",
+      "story_cue": "同一家伊藤洋华堂（上）",
       "speaker": "文涛",
-      "context_line": "事后官方統計（とうけい）更震撼：老木屋底下获救的幸存者，不到两成是消防和自卫队挖出的，近八成竟是街坊邻居和家人徒手扒出来的！",
-      "full_context": "事后官方統計（とうけい）更震撼：老木屋底下获救的幸存者，不到两成是消防和自卫队挖出的，近八成竟是街坊邻居和家人徒手扒出来的！",
-      "ja_example": "統計（とうけい）",
+      "context_line": "而且你想啊，在九十年代末到两千年代初，这种干干净净、热气腾腾的日式精致日常，刚好托住了很多成都家庭对美好生活的第一代想像（そうぞう）！",
+      "full_context": "而且你想啊，在九十年代末到两千年代初，这种干干净净、热气腾腾的日式精致日常，刚好托住了很多成都家庭对美好生活的第一代想像（そうぞう）！可奇怪的事来了：同一家公司、同一套管理血统，往北挪到北京，怎么就完全变了味儿呢？",
+      "ja_example": "想像（そうぞう）",
+      "nuance": "本期播客出现 1 次 · 累计 3 次",
+      "twin": "",
+      "mnemonic": "“Soul(そう) Zone(ぞう)” 脑海展开长长想象，像必浊 ぞう → そうぞう",
+      "clip_start": 625.1,
+      "clip_end": 645.1,
+      "demo_audio": "./audio/words/w_f036a4389d.mp3",
+      "hook_audio": "",
+      "is_new_n2": false,
+      "status": "yellow",
+      "streak": 0,
+      "img": "./img/ch_2.jpg?v=2026-12-07_cb166e_jp4"
+    },
+    {
+      "id": "RVW-けいやく",
+      "kind": "vocab",
+      "key": "契約",
+      "point_id": "",
+      "title": "契約",
+      "kana": "けいやく",
+      "trap_hl": [
+        "けい"
+      ],
+      "trap_tag": "长音",
+      "zh": "合同",
+      "chapter_idx": 4,
+      "chapter_title": "秘鲁日裔",
+      "story_cue": "太平洋对岸的日系江湖（上）",
+      "speaker": "子东",
+      "context_line": "契約（けいやく）里画的发财大饼全是假的，迎接他们的是烈日暴晒、疟疾横行、工头拿鞭子盯着干活的庄园。",
+      "full_context": "可上岸那一天，几乎所有人都傻了眼！契約（けいやく）里画的发财大饼全是假的，迎接他们的是烈日暴晒、疟疾横行、工头拿鞭子盯着干活的庄园。头一年就有上百人病死，好多日本人心里崩溃，可万里迢迢欠着船票债，想逃都无处可逃，实在不得不咬牙留下熬着！",
+      "ja_example": "契約（けいやく）",
       "nuance": "本期播客出现 1 次 · 累计 1 次",
       "twin": "",
-      "mnemonic": "“Toe(とう) K(けい)” 汇总全部数据统计 → とうけい",
-      "clip_start": 673.4,
-      "clip_end": 687.6,
-      "demo_audio": "./audio/words/w_beb8f56ae0.mp3",
+      "mnemonic": "“K(けい) Yak(やく)” 签合同，契 长音 けい + 约 短音 やく → けいやく",
+      "clip_start": 938.6,
+      "clip_end": 958.6,
+      "demo_audio": "./audio/rv_w_5.mp3?v=2026-12-07_cb166e_jp4",
       "hook_audio": "",
-      "is_new_n2": true,
+      "is_new_n2": false,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_1.jpg?v=2026-12-06_95c8d1_jp4"
+      "img": "./img/ch_4.jpg?v=2026-12-07_cb166e_jp4",
+      "word_audio": "./audio/rv_w_5.mp3?v=2026-12-07_cb166e_jp4"
     },
     {
-      "id": "RVR-N3-G90",
-      "kind": "grammar",
-      "key": "〜をはじめ",
-      "point_id": "N3-G90",
-      "title": "〜をはじめ",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "以……为首",
-      "chapter_idx": 2,
-      "chapter_title": "志愿元年魂",
-      "story_cue": "一百三十七万普通人涌向神户废墟",
-      "speaker": "子东",
-      "context_line": "举带头代表群体，收个书面句型 をはじめ： だいがくせいをはじめ、おおぜいのひとがあつまった！",
-      "full_context": "而且赶来搭把手的人五花八门：以大学生和主妇为首，退休木匠、拉面老板、理发师，甚至平时让人绕着走的摩托暴走族全冲进了废墟！举带头代表群体，收个书面句型 をはじめ： だいがくせいをはじめ、おおぜいのひとがあつまった！",
-      "ja_example": "だいがくせいをはじめ、おおぜいのひとがあつまった。",
-      "nuance": "先举出最有代表性的头号例子，顺带说明同类还有很多，用「名词＋をはじめ（として）」。",
-      "twin": "清水寺をはじめ古い寺が多い：名词＋をはじめ＝以清水寺为头号代表，还有许多古寺 · 对比 旅行をきっかけに学ぶ：以旅行为契机开始学日语",
-      "mnemonic": "",
-      "clip_start": 781.8,
-      "clip_end": 803.4,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "yellow",
-      "streak": 1,
-      "img": "./img/ch_2.jpg?v=2026-12-06_95c8d1_jp4",
-      "story_ex_audio": "./audio/rv_ex_3.mp3?v=2026-12-06_95c8d1_jp4",
-      "ex_audio": "./audio/rv_ex_3.mp3?v=2026-12-06_95c8d1_jp4"
-    },
-    {
-      "id": "RVR-N3-G44",
-      "kind": "grammar",
-      "key": "〜ようとする",
-      "point_id": "N3-G44",
-      "title": "〜ようとする",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "试图、刚想要",
-      "chapter_idx": 3,
-      "chapter_title": "回转寿司梦",
-      "story_cue": "啤酒瓶流水线上转出的灵感",
-      "speaker": "子东",
-      "context_line": "完全命中！动词意志形加 とする，表达尝试、试图动手： カーブのベルトをかいりょうしようとする！后头常常跟着阻力或挫折，正好衬出迎难而上的倔劲！",
-      "full_context": "完全命中！动词意志形加 とする，表达尝试、试图动手： カーブのベルトをかいりょうしようとする！后头常常跟着阻力或挫折，正好衬出迎难而上的倔劲！",
-      "ja_example": "カーブのベルトをかいりょうしようとする！",
-      "nuance": "正打算做某个动作的当口被别的事件撞上，用「意向形＋としたとき」。",
-      "twin": "出ようとしたとき：意向形＋とする＝正准备迈步出门那一瞬间 · 对比 出たばかりだ：た形＋ばかりだ＝刚刚已经出门了",
-      "mnemonic": "",
-      "clip_start": 1277.6,
-      "clip_end": 1292.4,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "yellow",
-      "streak": 1,
-      "img": "./img/ch_3.jpg?v=2026-12-06_95c8d1_jp4",
-      "story_ex_audio": "./audio/rv_ex_4.mp3?v=2026-12-06_95c8d1_jp4",
-      "ex_audio": "./audio/rv_ex_4.mp3?v=2026-12-06_95c8d1_jp4"
-    },
-    {
-      "id": "RVW-とっきょ",
+      "id": "RVW-いみん",
       "kind": "vocab",
-      "key": "特許",
+      "key": "移民",
       "point_id": "",
-      "title": "特許",
-      "kana": "とっきょ",
+      "title": "移民",
+      "kana": "いみん",
       "trap_hl": [
-        "っ"
+        "い"
       ],
-      "trap_tag": "促音",
-      "zh": "专利",
-      "chapter_idx": 3,
-      "chapter_title": "回转寿司梦",
-      "story_cue": "啤酒瓶流水线上转出的灵感",
+      "trap_tag": "短音",
+      "zh": "移民",
+      "chapter_idx": 4,
+      "chapter_title": "秘鲁日裔",
+      "story_cue": "太平洋对岸的日系江湖（上）",
       "speaker": "文道",
-      "context_line": "一九五八年四月，世界首家回转寿司「旋转元禄寿司」在布施车站前开业，一九六二年拿下「传送带式旋回食事台」特許（とっきょ）！",
-      "full_context": "一九五八年四月，世界首家回转寿司「旋转元禄寿司」在布施车站前开业，一九六二年拿下「传送带式旋回食事台」特許（とっきょ）！三十张高脚凳，每盘两贯现捏 すし 统一二十日元，座前直装抹茶粉和热水龙头，连倒茶伙计都省了！",
-      "ja_example": "特許（とっきょ）",
-      "nuance": "本期播客出现 5 次 · 累计 5 次",
+      "context_line": "他爹妈就是当年从熊本穷乡僻壤渡海去秘鲁的移民（いみん）。",
+      "full_context": "Alberto Fujimori，日文名叫 ふじもり けんや！他爹妈就是当年从熊本穷乡僻壤渡海去秘鲁的移民（いみん）。一九九零年秘鲁通胀飙到几千倍、游击队天天搞爆炸，老百姓对伝統（でんとう）白人精英政客彻底绝望。原本只是国立农业大学校长的藤森，骑着拖拉机下乡拉票，竟然爆冷击败了后来拿诺贝尔文学奖的大作家略萨，成了西半球第一位日裔国家元首！",
+      "ja_example": "移民（いみん）",
+      "nuance": "本期播客出现 3 次 · 累计 3 次",
       "twin": "",
-      "mnemonic": "“Tok(とっ) Kyo(きょ)” 特别许可，特 促音 とっ + 许 短清 きょ → とっきょ",
-      "clip_start": 1378.5,
-      "clip_end": 1398.5,
-      "demo_audio": "./audio/rv_w_5.mp3?v=2026-12-06_95c8d1_jp4",
+      "mnemonic": "“E(い) Mean(みん)” 跨国迁徙的移民 → いみん",
+      "clip_start": 1036.9,
+      "clip_end": 1056.9,
+      "demo_audio": "./audio/rv_w_6.mp3?v=2026-12-07_cb166e_jp4",
       "hook_audio": "",
       "is_new_n2": true,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_3.jpg?v=2026-12-06_95c8d1_jp4",
-      "word_audio": "./audio/rv_w_5.mp3?v=2026-12-06_95c8d1_jp4"
+      "img": "./img/ch_4.jpg?v=2026-12-07_cb166e_jp4",
+      "word_audio": "./audio/rv_w_6.mp3?v=2026-12-07_cb166e_jp4"
     },
     {
-      "id": "RVR-N3-G101",
-      "kind": "grammar",
-      "key": "〜くらい／ぐらい",
-      "point_id": "N3-G101",
-      "title": "〜くらい／ぐらい",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "起码……",
-      "chapter_idx": 4,
-      "chapter_title": "万博百万盘",
-      "story_cue": "从被嘲笑不成体统到大阪万博狂卖百万盘",
-      "speaker": "子东",
-      "context_line": "丝毫不差！火到令人吃惊： おどろくくらいだいにんきになった！口语说排了一小时队、起码吃五盘： いちじかんぐらいならんだ、ごさらぐらいはたべたい！",
-      "full_context": "丝毫不差！火到令人吃惊： おどろくくらいだいにんきになった！口语说排了一小时队、起码吃五盘： いちじかんぐらいならんだ、ごさらぐらいはたべたい！",
-      "ja_example": "驚くくらい大人気となり、誰でも気軽に寿司を楽しめるようになった。",
-      "nuance": "举出微不足道的最低限度表示「起码做到…这点事总行吧」，用「〜くらい（は）」。",
-      "twin": "返事をするくらいはできる：动词原形＋くらいは＝起码回封邮件这点小事总能做到 · 对比 返事をするばかりだ：一个劲儿回邮件（趋势）",
-      "mnemonic": "",
-      "clip_start": 1590.7,
-      "clip_end": 1603.9,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_4.jpg?v=2026-12-06_95c8d1_jp4",
-      "story_ex_audio": "./audio/rv_ex_6.mp3?v=2026-12-06_95c8d1_jp4",
-      "ex_audio": "./audio/rv_ex_6.mp3?v=2026-12-06_95c8d1_jp4"
-    },
-    {
-      "id": "RVR-N3-G39",
-      "kind": "grammar",
-      "key": "〜うちに",
-      "point_id": "N3-G39",
-      "title": "〜うちに",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "趁着……",
-      "chapter_idx": 5,
-      "chapter_title": "日本看世界",
-      "story_cue": "从日本看世界",
-      "speaker": "子东",
-      "context_line": "あいだに 只说期间顺手做事； うちに 满是时不我待的紧迫感： りょうしコンピューターがひろまらないうちに、あんごうをかえる！",
-      "full_context": "三秒跟 あいだに 切清！ あいだに 只说期间顺手做事； うちに 满是时不我待的紧迫感： りょうしコンピューターがひろまらないうちに、あんごうをかえる！趁热吃面 あついうちにたべる、趁没忘记下 わすれないうちにメモする，全是它！",
-      "ja_example": "りょうしコンピューターがひろまらないうちに、あんごうをかえる！",
-      "nuance": "趁某状态还没发生变化前抓紧做某事，用「ない形／形容词＋うちに」。",
-      "twin": "冷めないうちに食べる：趁着还没变冷之前赶紧吃 · 对比 説明のとおりに作る：照着说明一模一样地做",
-      "mnemonic": "",
-      "clip_start": 1934.5,
-      "clip_end": 1953.3,
-      "demo_audio": "",
+      "id": "RVW-げんじつ",
+      "kind": "vocab",
+      "key": "現実",
+      "point_id": "",
+      "title": "現実",
+      "kana": "げんじつ",
+      "trap_hl": [
+        "じ"
+      ],
+      "trap_tag": "连浊",
+      "zh": "现实",
+      "chapter_idx": 6,
+      "chapter_title": "深海稀土",
+      "story_cue": "日本看世界 · 深海科学",
+      "speaker": "文道",
+      "context_line": "你说到了最核心的科学現実（げんじつ）！",
+      "full_context": "你说到了最核心的科学現実（げんじつ）！从二零二六年往前推，日本官民联合砸钱研发超长耐压管道和深海扬泥システム，计划展开连续抽泥试验。可即便技术上勉强抽得上来，每吨コスト比陆地开采贵出好几倍，再加上国际海底管理局和全球环保科学家对破坏深海未知生态系统的激烈警告，商业化之路远没有新闻标题吹得那么轻松！",
+      "ja_example": "現実（げんじつ）",
+      "nuance": "本期播客出现 1 次 · 累计 1 次",
+      "twin": "",
+      "mnemonic": "“Gain(げん) Jeans(じつ)” 脚踩冰冷现实 → げんじつ",
+      "clip_start": 1424.0,
+      "clip_end": 1444.0,
+      "demo_audio": "./audio/words/w_b60ef58533.mp3",
       "hook_audio": "",
       "is_new_n2": false,
       "status": "yellow",
-      "streak": 1,
-      "img": "./img/ch_5.jpg?v=2026-12-06_95c8d1_jp4",
-      "story_ex_audio": "./audio/rv_ex_7.mp3?v=2026-12-06_95c8d1_jp4",
-      "ex_audio": "./audio/rv_ex_7.mp3?v=2026-12-06_95c8d1_jp4"
+      "streak": 0,
+      "img": "./img/ch_6.jpg?v=2026-12-07_cb166e_jp4"
     }
   ],
   "speaking_prompts": [
     {
-      "id": "SPK-N3-G47",
-      "point_id": "N3-G47",
-      "key": "ところだった",
-      "title": "ところだった",
-      "zh": "差一点就……",
+      "id": "SPK-N2G-002",
+      "point_id": "N2G-002",
+      "key": "〜わけにはいかない",
+      "title": "〜わけにはいかない",
+      "zh": "于情于理、顾及面子或社会常识，绝…",
       "chapter_idx": 1,
-      "chapter_title": "神户五点四六",
-      "story_cue": "清晨五点四十六分的直下型剧震",
-      "prompt_short": "差点错过末班车",
-      "prompt_ja": "終電に遅れそうになった",
-      "prompt_zh": "差一点没赶上末班车",
+      "chapter_title": "零售变局",
+      "story_cue": "Seven & i 瘦身自救与日本综合超市黄昏",
+      "prompt_short": "现在实在不能放弃",
+      "prompt_ja": "大事な本番なので諦められない",
+      "prompt_zh": "现在实在不能放弃",
       "target_stems": [
-        "ところだった",
-        "ところでした"
+        "わけにはいかない",
+        "わけにはいかありません",
+        "わけにはいかなかった",
+        "わけにはいかありませんでした",
+        "わけにはいかなく",
+        "わけにはいきません",
+        "わけにいかない",
+        "わけにいかありません",
+        "わけにいかなかった",
+        "わけにいかありませんでした",
+        "わけにいかなく",
+        "わけにはいかな"
       ],
-      "model_ja": "もう少しで乗り遅れるところだった。",
-      "model_zh": "差一点就误车了。",
-      "coaching_tip": "注意浊音「だった」别清化",
-      "clip_start": 477.7,
-      "clip_end": 496.8,
+      "model_ja": "ここで諦めるわけにはいきません。",
+      "model_zh": "现在实在不能放弃。",
+      "coaching_tip": "动词原形 ＋ わけにはいかない",
+      "clip_start": 354.6,
+      "clip_end": 378.2,
       "demo_audio": "",
-      "is_new_n2": false,
-      "img": "./img/ch_1.jpg?v=2026-12-06_95c8d1_jp4",
-      "model_audio": "./audio/spk_0.mp3?v=2026-12-06_95c8d1_jp4",
-      "ask_audio": "./audio/spk_0_ask.mp3?v=2026-12-06_95c8d1_jp4",
-      "ask_spoken": "想表达「差点错过末班车」，试着用「ところだった」说一句日语。"
+      "is_new_n2": true,
+      "img": "./img/ch_1.jpg?v=2026-12-07_cb166e_jp4",
+      "model_audio": "./audio/spk_0.mp3?v=2026-12-07_cb166e_jp4",
+      "ask_audio": "./audio/spk_0_ask.mp3?v=2026-12-07_cb166e_jp4"
     },
     {
-      "id": "SPK-SLIP-4",
-      "point_id": "SLIP-4",
+      "id": "SPK-SLIP-3",
+      "point_id": "SLIP-3",
       "key": "〜からこそ",
       "title": "〜からこそ",
       "zh": "正因为难才值得做",
@@ -604,136 +586,306 @@
       "demo_audio": "",
       "is_new_n2": false,
       "img": "",
-      "model_audio": "./audio/spk_1.mp3?v=2026-12-06_95c8d1_jp4",
-      "ask_audio": "./audio/spk_1_ask.mp3?v=2026-12-06_95c8d1_jp4",
-      "ask_spoken": "想表达「正因为难才值得做」，试着用「からこそ」说一句日语。"
+      "model_audio": "./audio/spk_1.mp3?v=2026-12-07_cb166e_jp4",
+      "ask_audio": "./audio/spk_1_ask.mp3?v=2026-12-07_cb166e_jp4"
     }
   ],
-  "next_program": {
-    "lead_in": "接着为您播出",
-    "show": "震海听风录",
-    "line": "接着为您播出，震海听风录。",
-    "source": "calibrated_yunyang_zmy"
+  "n2_pedagogy": {
+    "day": 1,
+    "primary_new_grammar": [
+      {
+        "id": "N2G-001",
+        "point": "〜ざるを得ない",
+        "family": "被迫与底线",
+        "connection": "Vない形(去ない)+ざるを得ない / する→せざるを得ない",
+        "soul_meaning": "心里一百个不情愿，但客观形势逼着只能这么做（不得不）",
+        "vs_twin": "vs N3 〜なければならない（普通义务）；ざるを得ない带强烈无奈感",
+        "target_uses_in_episode": 4,
+        "first_intro_rule": "首次出场用约60秒大白话讲透情绪/接续/与双胞胎区别，之后在其余幕自然复现3-4次"
+      },
+      {
+        "id": "N2G-002",
+        "point": "〜わけにはいかない",
+        "family": "被迫与底线",
+        "connection": "V辞书形 / Vない形 + わけにはいかない",
+        "soul_meaning": "于情于理、顾及面子或社会常识，绝对不能这么做（也不能不…）",
+        "vs_twin": "vs 〜ざるを得ない（被迫做）；わけにはいかない强调心理与道义底线",
+        "target_uses_in_episode": 4,
+        "first_intro_rule": "首次出场用约60秒大白话讲透情绪/接续/与双胞胎区别，之后在其余幕自然复现3-4次"
+      }
+    ],
+    "spaced_callbacks": [],
+    "cumulative_vocab_graduation": {
+      "rule": "跨日 5 次累计播客毕业制（需跨至少 2 个不同日期且累计满 5 次，杜绝单日集中假毕业）：新词首次用「中文也就是日语」自然搭桥，同集下段直切无缝日语；若听后复盘标「重学」，下期自动再搭一次桥。",
+      "ledger_brief": {
+        "graduation_threshold": 8,
+        "locked_ja_words": [
+          "世界(せかい)",
+          "伝統(でんとう)",
+          "歴史(れきし)",
+          "現代(げんだい)",
+          "スマホ(スマホ)",
+          "教授(きょうじゅ)",
+          "時間(じかん)",
+          "設計(せっけい)",
+          "ニュース(ニュース)",
+          "文化(ぶんか)",
+          "会社(かいしゃ)",
+          "社長(しゃちょう)",
+          "スーパー(スーパー)",
+          "テレビ(テレビ)",
+          "徹底(てってい)",
+          "官僚(かんりょう)",
+          "車(くるま)",
+          "新聞(しんぶん)",
+          "電車(でんしゃ)",
+          "科学(かがく)",
+          "ルール(ルール)",
+          "安全(あんぜん)",
+          "家族(かぞく)",
+          "政治(せいじ)",
+          "新幹線(しんかんせん)",
+          "国会(こっかい)",
+          "発見(はっけん)",
+          "習慣(しゅうかん)",
+          "音楽(おんがく)",
+          "技術(ぎじゅつ)"
+        ],
+        "learning_in_progress": [
+          "建築(けんちく:11/8)",
+          "社員(しゃいん:10/8)",
+          "芸術(げいじゅつ:10/8)",
+          "台風(たいふう:8/8)",
+          "映画(えいが:7/8)",
+          "学生(がくせい:7/8)",
+          "都市(とし:7/8)",
+          "おにぎり(おにぎり:6/8)",
+          "飛行機(ひこうき:6/8)",
+          "ラーメン(ラーメン:6/8)",
+          "空港(くうこう:6/8)",
+          "記憶(きおく:6/8)",
+          "銀行(ぎんこう:5/8)",
+          "警察(けいさつ:5/8)",
+          "市民(しみん:5/8)",
+          "象徴(しょうちょう:5/8)",
+          "ホテル(ホテル:5/8)",
+          "現場(げんば:5/8)",
+          "給料(きゅうりょう:5/8)",
+          "特許(とっきょ:5/8)"
+        ],
+        "priority_to_introduce": [
+          "図書館(としょかん)",
+          "博物館(はくぶつかん)",
+          "書類(しょるい)"
+        ]
+      }
+    },
+    "post_listening_5min_review": {
+      "enabled": true,
+      "mode": "selective_rpl_contextual_relearn",
+      "speaking_output_2_sentences": true,
+      "rule": "听完 40 分钟立刻用 5 分钟快筛本期重点：秒懂的右滑跳过，只对卡住或 N2 全新点左滑「重学这个」，回听该词在故事里的原声语境片段（支持 0.85x 慢听 + 示范句跟读 + 语音试读纠音），收尾仅复查重学项，最后顺口完成「听后开口 2 句」实时语音输出检验。"
+    },
+    "flow_guardrail": "整期故事与世界视野占主体，回声点总数严控≤3个，单次回声不超过3-8秒，严禁打断叙事流畅性。"
   },
-  "artwork_url": "./img/ch_0.jpg?v=2026-12-06_95c8d1_jp4",
+  "artwork_url": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4",
   "story_arts": [
     {
       "chapters": [
         0
       ],
-      "img": "./img/ch_0.jpg?v=2026-12-06_95c8d1_jp4",
-      "title": "野熊进城记",
-      "subtitle": "东北与北海道野熊频频闯进市区：从橡果歉收到山村过疏，人与荒野的边界怎么不见了"
+      "img": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4",
+      "title": "今日新闻",
+      "subtitle": "高市拟设减税支援金四百八十万门槛与YouTube封杀纯AI音乐"
     },
     {
       "chapters": [
         1
       ],
-      "img": "./img/ch_1.jpg?v=2026-12-06_95c8d1_jp4",
-      "title": "神户五点四六",
-      "subtitle": "清晨五点四十六分的直下型剧震：阪神高速侧翻与日本都市安全神话崩塌（上）"
+      "img": "./img/ch_1.jpg?v=2026-12-07_cb166e_jp4",
+      "title": "零售变局",
+      "subtitle": "Seven & i 瘦身自救与日本综合超市黄昏：为什么昔日霸主伊藤洋华堂连连关店"
     },
     {
       "chapters": [
         2
       ],
-      "img": "./img/ch_2.jpg?v=2026-12-06_95c8d1_jp4",
-      "title": "志愿元年魂",
-      "subtitle": "一百三十七万普通人涌向神户废墟：为什么一九九五被称为日本「志愿元年」（下）"
+      "img": "./img/ch_2.jpg?v=2026-12-07_cb166e_jp4",
+      "title": "成都伊藤",
+      "subtitle": "同一家伊藤洋华堂（上）：为什么它在成都春熙路封神，常年霸榜全球单店业绩第一"
     },
     {
       "chapters": [
         3
       ],
-      "img": "./img/ch_3.jpg?v=2026-12-06_95c8d1_jp4",
-      "title": "回转寿司梦",
-      "subtitle": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司（上）"
+      "img": "./img/ch_3.jpg?v=2026-12-07_cb166e_jp4",
+      "title": "北京华堂",
+      "subtitle": "同一家伊藤洋华堂（下）：北京改名「华堂商场」的微妙心理与中日商业气候变迁"
     },
     {
       "chapters": [
         4
       ],
-      "img": "./img/ch_4.jpg?v=2026-12-06_95c8d1_jp4",
-      "title": "万博百万盘",
-      "subtitle": "从被嘲笑不成体统到大阪万博狂卖百万盘：回转寿司如何征服全世界餐桌（下）"
+      "img": "./img/ch_4.jpg?v=2026-12-07_cb166e_jp4",
+      "title": "秘鲁日裔",
+      "subtitle": "太平洋对岸的日系江湖（上）：1899 年佐仓丸苦力船，如何走出南美首位日裔总统"
     },
     {
       "chapters": [
         5
       ],
-      "img": "./img/ch_5.jpg?v=2026-12-06_95c8d1_jp4",
-      "title": "日本看世界",
-      "subtitle": "从日本看世界：全球量子计算机纠错突破倒逼银行重写密码，日本理研与金融厅如何抢跑后量子时代"
+      "img": "./img/ch_5.jpg?v=2026-12-07_cb166e_jp4",
+      "title": "日系秘鲁菜",
+      "subtitle": "太平洋对岸的日系江湖（下）：从乡愁小馆到世界第一餐厅，Nikkei 料理如何征服全球"
+    },
+    {
+      "chapters": [
+        6
+      ],
+      "img": "./img/ch_6.jpg?v=2026-12-07_cb166e_jp4",
+      "title": "深海稀土",
+      "subtitle": "日本看世界 · 深海科学：南鸟岛六千米深海稀土泥，一场关乎全球新能源与芯片的百年暗战"
     }
   ],
   "jp_video": {
-    "title_ja": "阪神大震災からの再生と、回転寿司のひらめき",
-    "title_zh": "1995阪神大地震后的重生与回转寿司灵感",
-    "video_url": "./video/daily_jp_story.mp4?v=2026-12-06_95c8d1_jp4",
-    "vtt_url": "./video/daily_jp_story.vtt?v=2026-12-06_95c8d1_jp4",
-    "poster_url": "./img/ch_0.jpg?v=2026-12-06_95c8d1_jp4",
-    "duration_sec": 124.66,
-    "duration_label": "02:05",
+    "title_ja": "成都のイトーヨーカドーとペルーの日系料理、南鳥島の深海資源",
+    "title_zh": "成都伊藤、秘鲁日系料理与南鸟岛深海稀土",
+    "video_url": "./video/daily_jp_story.mp4?v=2026-12-07_cb166e_jp4",
+    "vtt_url": "./video/daily_jp_story.vtt?v=2026-12-07_cb166e_jp4",
+    "poster_url": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4",
+    "duration_sec": 122.77,
+    "duration_label": "02:03",
     "resolution": "1280x720",
     "audio_channels": 2,
     "cinema_ver": "v4_nhk_hd_cinema",
-    "storyboard_id": "uchi14_s2a_hanshin_1995_part1",
-    "shot_count": 15,
-    "archival_clip_count": 8,
+    "storyboard_id": "n2_v1_s2a",
+    "shot_count": 18,
+    "archival_clip_count": 2,
     "archival_sources": [
-      "Northern Japan Mountain Edge",
-      "1995 Great Hanshin Earthquake Real Live Footage (5:47 AM)",
-      "1995 Kobe Earthquake Archival Footage",
-      "Japanese Sushi & Fish Market Archive",
-      "Japanese Culinary Craft",
-      "Quantum & Precision Research",
-      "Tokyo Financial Infrastructure",
-      "Modern Japanese City Resilience"
+      "Tokyo Commercial District",
+      "Tokyo Station Aerial"
     ],
     "archival_youtube": [
       {
-        "vid": "rTqH75f1d30",
-        "title": "1995年1月17日 阪神淡路大地震发生瞬间：关西唯一直播实录",
-        "source": "ANN 朝日电视档案",
+        "vid": "Zn4y7ACg0m0",
+        "title": "日本综合超市黄昏：神奈川伊藤洋华堂单月连关三店实拍",
+        "source": "tvk 电视新闻官方",
         "start": 10,
-        "dur": "08:04"
+        "dur": "08:30"
       },
       {
-        "vid": "JrItoyN4Mxk",
-        "title": "阪神淡路大地震30年：90秒真实历史影像记录",
-        "source": "读卖电视新闻",
-        "start": 15,
-        "dur": "11:15"
+        "vid": "_Srw7Rtc8Zo",
+        "title": "秘鲁与日本建交150年：驻日大使谈12万日裔与美食大国秘鲁",
+        "source": "ANN 朝日电视新闻",
+        "start": 5,
+        "dur": "06:15"
+      },
+      {
+        "vid": "krY6PsyQXkU",
+        "title": "日经3D拆解：地球深部探查船「ちきゅう」如何从南鸟岛6000米深海提取稀土泥",
+        "source": "日本经济新闻",
+        "start": 8,
+        "dur": "04:20"
       }
     ],
     "stamps": [
-      "過疎の山村 · 変わる自然境界",
-      "1995年1月17日 午前5時46分 · 神戸",
-      "1995 · 阪神・淡路大震災 神戸市",
-      "1995 · 耐震基準を書き換えた日",
-      "1995 · ボランティア元年 137万人",
-      "支え合う市民社会への転換",
-      "1958 · 東大阪 回転寿司の誕生",
-      "大阪 · 秒速8センチの黄金比",
-      "庶民に開かれた寿司文化",
-      "1970 · 大阪万博 100万皿の突破",
-      "世界へ広がった日本の外食革命",
-      "現代科学 · 量子計算と暗号防衛",
-      "金融インフラ · 国際ルールの書き換え",
-      "危機から始まる都市の進化"
+      "成都伊藤",
+      "北京华堂",
+      "秘鲁日裔"
     ],
     "target_words": [
       {
-        "word": "危機",
-        "kana": "きき",
-        "zh": "危机",
+        "word": "市場",
+        "kana": "しじょう",
+        "zh": "市场",
         "source": "播客",
-        "hits": 3,
-        "first_sec": 34.57,
+        "hits": 2,
+        "first_sec": 1.05,
         "times": [
-          34.57,
-          99.89,
-          115.87
+          1.05,
+          45.76
+        ]
+      },
+      {
+        "word": "変化",
+        "kana": "へんか",
+        "zh": "变化",
+        "source": "播客",
+        "hits": 2,
+        "first_sec": 1.05,
+        "times": [
+          1.05,
+          80.51
+        ]
+      },
+      {
+        "word": "家族",
+        "kana": "かぞく",
+        "zh": "家人",
+        "source": "播客",
+        "hits": 2,
+        "first_sec": 27.28,
+        "times": [
+          27.28,
+          107.82
+        ]
+      },
+      {
+        "word": "わけ",
+        "kana": "わけ",
+        "zh": "理由、原因；道理 · 迟到的原因",
+        "source": "记词",
+        "hits": 2,
+        "first_sec": 39.86,
+        "times": [
+          39.86,
+          107.82
+        ]
+      },
+      {
+        "word": "時代",
+        "kana": "じだい",
+        "zh": "时代",
+        "source": "播客",
+        "hits": 2,
+        "first_sec": 59.5,
+        "times": [
+          59.5,
+          80.51
+        ]
+      },
+      {
+        "word": "守る",
+        "kana": "まもる",
+        "zh": "遵守；保护 · 遵守约定",
+        "source": "记词",
+        "hits": 2,
+        "first_sec": 86.49,
+        "times": [
+          86.49,
+          107.82
+        ]
+      },
+      {
+        "word": "経済",
+        "kana": "けいざい",
+        "zh": "经济",
+        "source": "播客",
+        "hits": 1,
+        "first_sec": 1.05,
+        "times": [
+          1.05
+        ]
+      },
+      {
+        "word": "スーパー",
+        "kana": "スーパー",
+        "zh": "超市",
+        "source": "播客",
+        "hits": 1,
+        "first_sec": 1.05,
+        "times": [
+          1.05
         ]
       },
       {
@@ -741,127 +893,43 @@
         "kana": "しょうちょう",
         "zh": "象征",
         "source": "重点反刍",
-        "hits": 2,
-        "first_sec": 16.58,
+        "hits": 1,
+        "first_sec": 6.96,
         "times": [
-          16.58,
-          42.55
+          6.96
         ]
       },
       {
-        "word": "安全",
-        "kana": "あんぜん",
-        "zh": "安全",
+        "word": "消費",
+        "kana": "しょうひ",
+        "zh": "消费",
         "source": "播客",
-        "hits": 2,
-        "first_sec": 16.58,
+        "hits": 1,
+        "first_sec": 6.96,
         "times": [
-          16.58,
-          115.87
+          6.96
         ]
       },
       {
-        "word": "構造",
-        "kana": "こうぞう",
-        "zh": "结构",
-        "source": "播客",
-        "hits": 2,
-        "first_sec": 34.57,
-        "times": [
-          34.57,
-          115.87
-        ]
-      },
-      {
-        "word": "設計",
-        "kana": "せっけい",
-        "zh": "设计",
-        "source": "播客",
-        "hits": 2,
-        "first_sec": 34.57,
-        "times": [
-          34.57,
-          107.4
-        ]
-      },
-      {
-        "word": "研究",
-        "kana": "けんきゅう",
-        "zh": "研究",
-        "source": "播客",
-        "hits": 2,
-        "first_sec": 68.37,
-        "times": [
-          68.37,
-          99.89
-        ]
-      },
-      {
-        "word": "市場",
-        "kana": "しじょう",
-        "zh": "市场",
-        "source": "播客",
-        "hits": 2,
-        "first_sec": 83.1,
-        "times": [
-          83.1,
-          115.87
-        ]
-      },
-      {
-        "word": "ルール",
-        "kana": "ルール",
-        "zh": "规则",
-        "source": "播客",
-        "hits": 2,
-        "first_sec": 91.83,
-        "times": [
-          91.83,
-          107.4
-        ]
-      },
-      {
-        "word": "めったに",
-        "kana": "めったに",
-        "zh": "极少、难得（句尾必配否定） · 很少外食",
+        "word": "続く",
+        "kana": "つづく",
+        "zh": "持续、接着 · 雨连下三天",
         "source": "记词",
         "hits": 1,
-        "first_sec": 1.05,
+        "first_sec": 14.37,
         "times": [
-          1.05
+          14.37
         ]
       },
       {
-        "word": "話題",
-        "kana": "わだい",
-        "zh": "话题 · 聊起有趣的话题",
+        "word": "つい",
+        "kana": "つい",
+        "zh": "不知不觉、没忍住 · 没忍住吃了",
         "source": "记词",
         "hits": 1,
-        "first_sec": 1.05,
+        "first_sec": 14.37,
         "times": [
-          1.05
-        ]
-      },
-      {
-        "word": "減る",
-        "kana": "へる",
-        "zh": "减少；肚子饿 · 体重下降",
-        "source": "记词",
-        "hits": 1,
-        "first_sec": 8.59,
-        "times": [
-          8.59
-        ]
-      },
-      {
-        "word": "だんだん",
-        "kana": "だんだん",
-        "zh": "渐渐",
-        "source": "记词",
-        "hits": 1,
-        "first_sec": 8.59,
-        "times": [
-          8.59
+          14.37
         ]
       }
     ],
@@ -869,203 +937,220 @@
     "cues": [
       {
         "s": 1.05,
-        "e": 8.23,
-        "v": "M",
-        "ch": 0,
-        "ja": "近年、東北や北海道の市街地で、昔はめったに見なかった熊の出没が話題になっています。",
-        "zh": "近年来，过去难得一见的野熊频频闯进东北和北海道市区，成为热议话题。",
-        "hits": [
-          "めったに",
-          "話題"
-        ]
-      },
-      {
-        "s": 8.59,
-        "e": 15.84,
-        "v": "F",
-        "ch": 0,
-        "ja": "山村の人口が減るにつれて、森と暮らしを分けていた境界線がだんだん曖昧になったのですね。",
-        "zh": "随着山村人口减少，分隔森林与人类生活的边界线渐渐模糊了。",
-        "hits": [
-          "減る",
-          "だんだん",
-          "人口"
-        ]
-      },
-      {
-        "s": 16.58,
-        "e": 25.16,
+        "e": 6.6,
         "v": "M",
         "ch": 1,
-        "ja": "町の安全という常識が根底から揺らいだ象徴的な朝が、1995年一月の阪神淡路大震災でした。",
-        "zh": "彻底动摇城市安全常识的标志性清晨，是1995年1月的阪神淡路大地震。",
+        "ja": "日本の経済が変化するなか、老舗のスーパーも厳しい市場と向き合っています。",
+        "zh": "在日本经济变革之中，老牌超市也正直面严峻的市场。",
+        "hits": [
+          "市場",
+          "経済",
+          "変化",
+          "スーパー"
+        ]
+      },
+      {
+        "s": 6.96,
+        "e": 14.01,
+        "v": "F",
+        "ch": 1,
+        "ja": "かつては駅前のにぎわいを象徴していた大型店舗も、消費の形が変わり、苦戦が続いています。",
+        "zh": "曾经象征车站繁华的大型门店，随着消费形态变化也苦战连连。",
         "hits": [
           "象徴",
-          "常識",
-          "安全"
+          "消費"
         ]
       },
       {
-        "s": 25.52,
-        "e": 34.21,
-        "v": "F",
-        "ch": 1,
-        "ja": "午前五時四十六分、高速道路が倒れ、神戸の街がぼろぼろになった光景は強い印象を残しました。",
-        "zh": "清晨五点四十六分高架侧翻、神户城区满目疮痍的画面留下了强烈冲击。",
-        "hits": [
-          "印象",
-          "ぼろぼろ"
-        ]
-      },
-      {
-        "s": 34.57,
-        "e": 41.81,
+        "s": 14.37,
+        "e": 19.81,
         "v": "M",
         "ch": 1,
-        "ja": "想定外の危機に直面してはじめて、日本の都市は耐震構造と設計を徹底的に見直したのです。",
-        "zh": "直到直面超乎预想的危机，日本城市才彻底重审了抗震结构与建筑设计。",
+        "ja": "赤字が続く店舗については、経営を見直し、閉めざるを得ない状況です。",
+        "zh": "对于持续亏损的门店，不得不重新审视经营并忍痛关闭。",
         "hits": [
-          "構造",
-          "危機",
-          "設計",
-          "都市",
-          "徹底"
+          "続く",
+          "つい",
+          "赤字",
+          "状況"
         ]
       },
       {
-        "s": 42.55,
-        "e": 51.51,
+        "s": 20.17,
+        "e": 26.54,
         "v": "F",
-        "ch": 2,
-        "ja": "同時に全国から百三十七万人の若者が駆けつけ、助け合う心の象徴であるボランティア元年が生まれました。",
-        "zh": "与此同时全国一百三十七万年轻人奔赴灾区，诞生了象征守望相助的志愿元年。",
-        "hits": [
-          "象徴"
-        ]
+        "ch": 1,
+        "ja": "国内では縮小が相次ぐ一方で、海外のある街ではまったく違う景色が広がっていました。",
+        "zh": "在国内接连收缩的同时，海外的一座城市里却呈现出截然不同的景象。",
+        "hits": []
       },
       {
-        "s": 51.87,
-        "e": 57.76,
+        "s": 27.28,
+        "e": 33.23,
         "v": "M",
         "ch": 2,
-        "ja": "行政の指示を待つだけではなく、市民同士がしっかり手を組む社会へと変わったのですね。",
-        "zh": "人们不再只等行政指令，社会转向了市民彼此紧密携手的新形态。",
+        "ja": "中国の成都に進出した店舗は、四半世紀にわたり地元の家族に深く愛されてきました。",
+        "zh": "进驻中国成都的门店，在四分之一个世纪里深受当地家庭喜爱。",
         "hits": [
-          "しっかり",
-          "組む",
-          "指示",
-          "社会",
-          "市民"
+          "家族"
         ]
       },
       {
-        "s": 58.5,
-        "e": 68.01,
+        "s": 33.59,
+        "e": 39.5,
         "v": "F",
-        "ch": 3,
-        "ja": "視点を関西の食へ移すと、1958年に東大阪の白石義明さんが回転寿司を発明しました。",
-        "zh": "把镜头转向关西饮食，1958年东大阪的白石义明发明了回转寿司。",
+        "ch": 2,
+        "ja": "週末になると三世代で買い物を楽しみ、暮らしの一部のように定着していたのですね。",
+        "zh": "一到周末三代同堂来逛街购物，简直融入了日常生活之中。",
         "hits": [
-          "発明"
+          "世代"
         ]
       },
       {
-        "s": 68.37,
-        "e": 75.15,
+        "s": 39.86,
+        "e": 45.4,
         "v": "M",
-        "ch": 3,
-        "ja": "ビール工場のベルトから着想し、皿が落ちないぴったりの速度を十年かけて研究したそうです。",
-        "zh": "他从啤酒厂传送带获得灵感，耗时十年研究出转弯时碟子不滑落的黄金速度。",
+        "ch": 2,
+        "ja": "日本のやり方を押し付けるわけにはいかないと、現地の食卓や季節行事をひたすら研究したのです。",
+        "zh": "他们明白绝不能生搬硬套日本做法，于是一门心思研究当地餐桌与节令。",
         "hits": [
-          "ぴったり",
-          "研究",
-          "速度",
-          "工場"
+          "わけ",
+          "研究"
         ]
       },
       {
-        "s": 75.51,
-        "e": 82.36,
+        "s": 45.76,
+        "e": 53.12,
         "v": "F",
-        "ch": 3,
-        "ja": "普通の労働者も限られた予算で寿司を囲む楽しさを広めたいという工夫が素敵ですね。",
-        "zh": "想让普通劳动者用有限预算也能围坐吃寿司，这份巧思真动人。",
+        "ch": 2,
+        "ja": "清潔な売り場と丁寧な接客を守りつつ、地元の市場に近い活気を取り入れた点が支持されました。",
+        "zh": "守住整洁卖场与细致服务的同时，融入了近似本地菜市场的烟火气，因而赢得认可。",
+        "hits": [
+          "市場",
+          "丁寧"
+        ]
+      },
+      {
+        "s": 53.48,
+        "e": 58.76,
+        "v": "M",
+        "ch": 2,
+        "ja": "現場の声をすくい上げる地道な工夫が、長い信頼につながっていったのです。",
+        "zh": "倾听一线声音的踏实巧思，最终化作了长久的信任。",
         "hits": [
           "工夫",
-          "囲む",
-          "予算"
+          "現場"
         ]
       },
       {
-        "s": 83.1,
-        "e": 91.47,
-        "v": "M",
-        "ch": 4,
-        "ja": "当初は世間の批判も浴びましたが、1970年の大阪万博で百万皿を売り、一気に市場を開きました。",
-        "zh": "起初虽饱受世俗批评，但在1970年大阪万博狂卖百万盘后一举打开市场。",
-        "hits": [
-          "市場",
-          "世間",
-          "批判"
-        ]
-      },
-      {
-        "s": 91.83,
-        "e": 99.15,
+        "s": 59.5,
+        "e": 66.6,
         "v": "F",
-        "ch": 4,
-        "ja": "誰もが気軽に味わえる新しいルールを作り、回転寿司は日本食の代表になったのですね。",
-        "zh": "它定下人人都能轻松享用的新规矩，成了日本料理走向世界的代表。",
+        "ch": 3,
+        "ja": "ところが同じ会社でも、北京では時代の流れと激しい競争の中で別の現実を迎えました。",
+        "zh": "然而即便是同一家公司，在北京也因时代大潮与激烈竞争迎来了不同现实。",
         "hits": [
-          "代表",
-          "ルール"
+          "現実",
+          "競争",
+          "時代",
+          "会社"
         ]
       },
       {
-        "s": 99.89,
-        "e": 107.04,
+        "s": 66.96,
+        "e": 73.36,
         "v": "M",
-        "ch": 5,
-        "ja": "現代では量子コンピュータの研究がどんどん進み、銀行の暗号を守る新たな危機も迫っています。",
-        "zh": "如今量子计算研究突飞猛进，保护银行加密体系的新危机也在逼近。",
+        "ch": 3,
+        "ja": "ネット通販や即配サービスが一気に普及し、従来の大型店の強みが薄れていったのです。",
+        "zh": "网购与即时配送迅速普及，传统大型商场的优势随之淡化。",
         "hits": [
-          "研究",
-          "危機",
-          "どんどん",
-          "守る",
-          "現代",
-          "銀行"
+          "普及"
         ]
       },
       {
-        "s": 107.4,
-        "e": 115.51,
+        "s": 73.72,
+        "e": 80.15,
         "v": "F",
-        "ch": 5,
-        "ja": "実用化される前に国際ルールへ合わせて暗号設計を書き換えるのは、決して油断できない課題です。",
-        "zh": "在量子机实用化前按国际规则改写加密设计，是丝毫不能大意的课题。",
+        "ch": 3,
+        "ja": "過去の成功に油断すると、どれほど名門の企業であっても、すぐに取り残されてしまいます。",
+        "zh": "一旦沉迷过往成功而掉以轻心，哪怕再响亮的名门企业也会很快掉队。",
         "hits": [
-          "ルール",
-          "設計",
           "油断",
-          "国際",
-          "課題"
+          "企業",
+          "成功"
         ]
       },
       {
-        "s": 115.87,
-        "e": 122.81,
+        "s": 80.51,
+        "e": 86.13,
         "v": "M",
-        "ch": 5,
-        "ja": "街の構造も食の市場も金融の安全も、危機をはっきり見つめる所から進化が始まります。",
-        "zh": "无论城市结构、餐饮市场还是金融安全，进化都始于清醒直面危机。",
+        "ch": 3,
+        "ja": "時代の変化には逆らえず、苦渋の決断として段階的に撤退せざるを得ませんでした。",
+        "zh": "无法逆转时代潮流，最终作为艰难抉择不得不分阶段撤退。",
         "hits": [
-          "市場",
-          "はっきり",
-          "構造",
-          "危機",
-          "金融",
-          "安全"
+          "時代",
+          "変化"
+        ]
+      },
+      {
+        "s": 86.49,
+        "e": 92.6,
+        "v": "F",
+        "ch": 3,
+        "ja": "守るべき軸と変えるべき仕組みを見極める難しさが、この二つの都市の対比に表れています。",
+        "zh": "该守住什么轴心、该改掉什么机制，这份拿捏之难在两座城市的对比里一览无遗。",
+        "hits": [
+          "守る",
+          "都市",
+          "仕組み"
+        ]
+      },
+      {
+        "s": 93.34,
+        "e": 99.2,
+        "v": "M",
+        "ch": 4,
+        "ja": "視点を太平洋の向こう側へ移すと、ペルーでもまた別の適応の物語が見つかります。",
+        "zh": "把目光移向太平洋彼岸，在秘鲁也能看到另一段适应与扎根的故事。",
+        "hits": []
+      },
+      {
+        "s": 99.56,
+        "e": 107.46,
+        "v": "F",
+        "ch": 4,
+        "ja": "百年以上前に契約移民として海を渡った日系人たちは、言葉も習慣も違う土地でゼロから出発しました。",
+        "zh": "一百多年前作为契约移民渡海的日裔，在语言习俗迥异的土地上从零起步。",
+        "hits": [
+          "移民",
+          "契約",
+          "習慣"
+        ]
+      },
+      {
+        "s": 107.82,
+        "e": 113.35,
+        "v": "M",
+        "ch": 4,
+        "ja": "厳しい差別や苦しい暮らしのなかでも、家族を守るために仕事を投げ出すわけにはいきませんでした。",
+        "zh": "即便身处严酷歧视与清苦生活之中，为了守护家人也绝不能半途撂挑子。",
+        "hits": [
+          "わけ",
+          "守る",
+          "家族"
+        ]
+      },
+      {
+        "s": 113.71,
+        "e": 120.92,
+        "v": "F",
+        "ch": 4,
+        "ja": "信用を第一に地道に働き続けた結果、やがて地域社会に確かな居場所を築いたのですね。",
+        "zh": "把信用放在首位默默打拼，最终在当地社会站稳了脚跟。",
+        "hits": [
+          "結果",
+          "社会",
+          "信用"
         ]
       }
     ]
