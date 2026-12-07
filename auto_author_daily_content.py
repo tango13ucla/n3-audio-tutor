@@ -152,7 +152,7 @@ def collect_study_history(cutoff_study_day: str | None = None) -> tuple[
             if cid.startswith("HES:") or choice == "犹豫过关":
                 continue
 
-            if cid.startswith("N3_SCORE:") or choice.startswith("N3实考:") or cid.startswith("RADIO_FB:") or choice.startswith("评本期:"):
+            if cid.startswith("N3_SCORE:") or choice.startswith("N3实考:") or cid.startswith("RADIO_FB:") or cid.startswith("ENG:") or choice.startswith("评本期:"):
                 continue
 
             if cid.startswith("MOCK:"):
@@ -363,6 +363,15 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
     except Exception:
         _leeches = {"vocab": [], "points": []}
 
+    _eng_summary: dict = {}
+    try:
+        import listening_engagement_engine as _lee_ns
+        _next_day_str = (datetime.date.fromisoformat(closed_study_day) + datetime.timedelta(days=1)).isoformat()
+        _eng_led_ns = _lee_ns.rebuild_engagement_ledger(today_str=_next_day_str, persist=True)
+        _eng_summary = _lee_ns.format_engagement_summary_zh(_eng_led_ns)
+    except Exception as _lee_exc:
+        print(f"[night-summary] listening_engagement warning: {_lee_exc}")
+
     summary_obj = {
         "closed_study_day": closed_study_day,
         "phase": _live_phase or ("n2_climb" if is_post_n3_sum else "n3_sprint"),
@@ -381,6 +390,7 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
             for k, v in sorted_lookups[:40]
         ],
         "recent_radio_feedback": fb_hist,
+        "listening_engagement": _eng_summary,
         "ever_seen_cards_count": len(ever_seen),
     }
     sum_txt = json.dumps(summary_obj, ensure_ascii=False, indent=2) + "\n"

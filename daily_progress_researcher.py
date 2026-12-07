@@ -47,7 +47,7 @@ HTML_PATH = BASE_DIR / "index.html"
 OUT_JSON = BASE_DIR / "daily_study_research.json"
 OUT_MD = BASE_DIR / "daily_study_research.md"
 
-NON_QUIZ_PREFIXES = ("VC-", "GA-", "HES:", "LK:", "SPK:", "RV:", "RADIO_FB:", "MOCK:", "N3_SCORE:", "CLINIC:", "FLASH-", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")
+NON_QUIZ_PREFIXES = ("VC-", "GA-", "HES:", "LK:", "SPK:", "RV:", "RADIO_FB:", "ENG:", "MOCK:", "N3_SCORE:", "CLINIC:", "FLASH-", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")
 
 
 def _clean_cn(text: str) -> str:
@@ -202,7 +202,7 @@ def _parse_practice_log() -> tuple[dict[str, list[dict]], dict[str, dict[str, di
                 elif choice == "盘点:看懂":
                     outcomes[pt][ymd]["ga_cap2"] = 1
             continue
-        if cid.startswith(("LK:", "SPK:", "RV:", "RADIO_FB:", "N3_SCORE:", "CLINIC:", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
+        if cid.startswith(("LK:", "SPK:", "RV:", "RADIO_FB:", "ENG:", "N3_SCORE:", "CLINIC:", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
             continue
         if cid.startswith("VC-") or cid.startswith("FLASH-"):
             w = (pt or cid.split("-", 1)[1]).strip()
@@ -1057,6 +1057,15 @@ def _render_markdown(doc: dict) -> str:
             lines.append(
                 f"- 题库安全跑道自检（≥2 题未见过底线）：状态 `{runway.get('status', 'GREEN')}` · N3 全科 0 余量 `{runway.get('n3_exhausted_0_unseen', 0)}` 项 · N3 听力 <2 余量 `{runway.get('n3_listening_under2', 0)}` 项 · N3 低连胜活用 <2 余量 `{runway.get('n3_henkei_low_streak_under2', 0)}` 项 · N2 未来窗口（≤Day {runway.get('n2_upcoming_window_max_day', 25)}）<2 余量 `{runway.get('n2_upcoming_under2', 0)}` 项"
             )
+    eng = doc.get("listening_engagement") or {}
+    if eng:
+        lines.append(
+            f"- 近 7 日《锵锵》听读深度：认真听 `{eng.get('deep_chapters_7d', 0)}` 节 · 略听 `{eng.get('skimmed_chapters_7d', 0)}` 节 · 主动跳过 `{eng.get('skipped_chapters_7d', 0)}` 节 · 未听完 `{eng.get('unheard_chapters_7d', 0)}` 节（实听约 `{eng.get('real_listened_min_7d', 0)}` 分钟）"
+        )
+        eq_top = eng.get("encore_queue_top5") or []
+        if eq_top:
+            eq_str = "、".join(f"{x.get('short_tab', '')}({str(x.get('last_aired', ''))[5:10]})" for x in eq_top[:4])
+            lines.append(f"- 高口碑未听/略听返场队列：{eq_str}")
     lines.extend([
         "",
         "## 四、 近 7 个学习日趋势账本",
@@ -1097,6 +1106,14 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
     yday = ledger[-1] if ledger else {"date": "", "quiz_total": 0, "quiz_ok": 0, "quiz_acc": 0, "vocab_total": 0, "vocab_ok": 0, "hes_count": 0, "lookup_count": 0, "spk_count": 0, "rv_count": 0, "graduated": 0}
     bottlenecks, harvestable, directives = _analyze_clusters_and_steering(state, by_day, state_idx, disp_map, plan_date, days_to_exam)
 
+    eng_summary: dict = {}
+    try:
+        import listening_engagement_engine as _lee
+        _eng_led = _lee.rebuild_engagement_ledger(today_str=plan_date, persist=(mode != "post-deck"))
+        eng_summary = _lee.format_engagement_summary_zh(_eng_led)
+    except Exception as _eng_exc:
+        print(f"[progress-researcher] listening_engagement warning: {_eng_exc}")
+
     prev_doc = {}
     if OUT_JSON.exists():
         try:
@@ -1127,6 +1144,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         "auto_repairs": repairs,
         "daily_ledger": ledger,
         "external_ai": ext_ai_snap,
+        "listening_engagement": eng_summary,
     }
 
     # In post-deck mode, reuse today's already-synthesized coach narrative if plan_date matches!
@@ -1142,6 +1160,12 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         synth = _call_gemini_coach_synthesis(fact_sheet) or _deterministic_coach_synthesis(fact_sheet)
 
     directives["radio_note"] = synth["radio_note"]
+    if eng_summary:
+        directives["encore_queue_top5"] = eng_summary.get("encore_queue_top5") or []
+        directives["listening_taste"] = {
+            "deep_favorites": eng_summary.get("deep_favorites") or [],
+            "skipped_topics": eng_summary.get("skipped_topics") or [],
+        }
     directives["updated_at_pt"] = now_pt.strftime("%Y-%m-%dT%H:%M%z")
 
     audit = _audit_live_html(state, by_day) if (mode == "post-deck" or HTML_PATH.exists()) else {"verified": False, "health_verdict": "GREEN", "bounced_clean_count": 0}
@@ -1168,6 +1192,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         "harvestable_wip2": harvestable[:6],
         "auto_repairs": repairs,
         "external_ai": ext_ai_snap,
+        "listening_engagement": eng_summary,
         "steering_directives": directives,
         "daily_ledger": ledger,
         "today_deck_audit": audit,

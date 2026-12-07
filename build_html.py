@@ -2716,7 +2716,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v134"
+SW_CACHE_NAME = "n3-studio-tutor-v135"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -4961,6 +4961,28 @@ html = r"""<!DOCTYPE html>
     color: var(--sumi);
     background: var(--tap-bg);
     font-weight: 500;
+  }
+  .chap-link[data-chap-idx] {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chap-eng-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: none;
+  }
+  .chap-eng-dot.is-deep {
+    display: inline-block;
+    background: var(--moss);
+  }
+  .chap-eng-dot.is-skimmed {
+    display: inline-block;
+    background: transparent;
+    border: 1.25px solid var(--ink-3);
+    box-sizing: border-box;
   }
   .chap-sep {
     width: 1px;
@@ -13398,6 +13420,8 @@ function createFreshAdaptiveState() {
     vocabSess: null,
     radioReview: null,
     radioPins: null,
+    radioChapEng: null,
+    mediaEng: null,
     gaProg: [0, 0, 0, 0],
     gaMap: {},
     gaSess: null,
@@ -13408,6 +13432,334 @@ function createFreshAdaptiveState() {
     masteryOverrideTs: {},
     recentRecords: []
   };
+}
+
+// ================= MULTI-CHANNEL LISTENING DEPTH & ENCORE TELEMETRY (v135) =================
+// Engagement codes: 0=unheard, 1=skipped, 2=skimmed, 3=deep
+function getRadioSegBounds() {
+  const segs = (DATA.radio && Array.isArray(DATA.radio.segments)) ? DATA.radio.segments : [];
+  const chaps = (DATA.radio && Array.isArray(DATA.radio.chapters)) ? DATA.radio.chapters : [];
+  const dur = Math.max(60, Number((DATA.radio && DATA.radio.duration_sec) || 2100));
+  if (segs.length) {
+    return segs.map((sg, i) => ({
+      idx: typeof sg.chapter === "number" ? sg.chapter : i,
+      story_id: String(sg.story_id || (chaps[i] && chaps[i].story_id) || ("ch_" + i)),
+      title: String((chaps[i] && chaps[i].title) || sg.title || ("第" + (i + 1) + "节")),
+      start: Math.max(0, Number(sg.start || 0)),
+      end: Math.max(Number(sg.start || 0) + 15, Number(sg.end || dur))
+    }));
+  }
+  return chaps.map((ch, i) => {
+    const s0 = Math.max(0, Number(ch.start || 0));
+    const s1 = Number(ch.end || (chaps[i + 1] ? chaps[i + 1].start : dur));
+    return {
+      idx: typeof ch.idx === "number" ? ch.idx : i,
+      story_id: String(ch.story_id || ("ch_" + i)),
+      title: String(ch.title || ("第" + (i + 1) + "节")),
+      start: s0,
+      end: Math.max(s0 + 15, s1)
+    };
+  });
+}
+
+function findRadioChapIndexAt(sec) {
+  const bounds = getRadioSegBounds();
+  if (!bounds.length) return -1;
+  const t = Math.max(0, Number(sec || 0));
+  for (let i = 0; i < bounds.length; i++) {
+    if (t >= bounds[i].start && t < bounds[i].end) return i;
+  }
+  return t >= bounds[bounds.length - 1].start ? bounds.length - 1 : 0;
+}
+
+function makeEmptyChapEngSlot() {
+  return { sec: 0, bins: [], rep: 0, skp: 0, spdSum: 0, spdCnt: 0, pct: 0, code: 0, logged: 0 };
+}
+
+function ensureRadioChapEng(st) {
+  const target = st || A;
+  const n = Math.max(1, getRadioSegBounds().length);
+  if (!target.radioChapEng || target.radioChapEng.sig !== RADIO_SIG || target.radioChapEng.date !== DATA.plan_date || !Array.isArray(target.radioChapEng.chs)) {
+    target.radioChapEng = { sig: RADIO_SIG, date: DATA.plan_date, chs: [] };
+  }
+  while (target.radioChapEng.chs.length < n) target.radioChapEng.chs.push(makeEmptyChapEngSlot());
+  return target.radioChapEng;
+}
+
+function classifyChapEngSlot(slot, durSec, jumpedOver) {
+  const pct = Math.max(0, Math.min(100, Math.round(Number(slot.pct || 0))));
+  const sec = Math.max(0, Math.round(Number(slot.sec || 0)));
+  const rep = Math.max(0, Math.floor(Number(slot.rep || 0)));
+  const skp = Math.max(0, Math.floor(Number(slot.skp || 0)));
+  const avgSpd = (slot.spdCnt > 0) ? (slot.spdSum / slot.spdCnt) : 1.0;
+  if ((pct >= 72 && (avgSpd <= 1.35 || rep >= 1)) || (pct >= 60 && rep >= 2)) return 3;
+  if ((skp >= 1 || jumpedOver) && sec < 25 && pct < 15) return 1;
+  if (pct >= 15 || sec >= 25) return 2;
+  return 0;
+}
+
+function recomputeRadioChapEngCodes(st) {
+  const eng = ensureRadioChapEng(st);
+  const bounds = getRadioSegBounds();
+  let maxDeepIdx = -1;
+  eng.chs.forEach((slot, i) => {
+    const dur = bounds[i] ? Math.max(15, bounds[i].end - bounds[i].start) : 240;
+    const binBins = Array.isArray(slot.bins) ? slot.bins.length : 0;
+    const totalBins = Math.max(1, Math.ceil(dur / 10));
+    const binPct = Math.min(100, Math.round((binBins / totalBins) * 100));
+    slot.pct = Math.max(Math.min(100, Math.round(slot.pct || 0)), binPct);
+    const c0 = classifyChapEngSlot(slot, dur, false);
+    if (c0 === 3 && i > maxDeepIdx) maxDeepIdx = i;
+  });
+  let changed = false;
+  eng.chs.forEach((slot, i) => {
+    const dur = bounds[i] ? Math.max(15, bounds[i].end - bounds[i].start) : 240;
+    const jumpedOver = (slot.skp >= 1) && (i < maxDeepIdx);
+    const nextCode = classifyChapEngSlot(slot, dur, jumpedOver);
+    if (nextCode > (slot.code || 0)) {
+      slot.code = nextCode;
+      changed = true;
+    }
+  });
+  return changed;
+}
+
+function encodeRadioChapEngCompact(st) {
+  const target = st || A;
+  if (!target.radioChapEng || target.radioChapEng.sig !== RADIO_SIG || target.radioChapEng.date !== DATA.plan_date) return "";
+  const chs = target.radioChapEng.chs || [];
+  if (!chs.some(s => (s.code || 0) > 0 || (s.sec || 0) > 0 || (s.skp || 0) > 0)) return "";
+  return chs.map(s => {
+    const avg10 = (s.spdCnt > 0) ? Math.max(5, Math.min(30, Math.round((s.spdSum / s.spdCnt) * 10))) : 10;
+    return `${Math.floor(s.code || 0)}:${Math.min(100, Math.round(s.pct || 0))}:${Math.round(s.sec || 0)}:${Math.floor(s.rep || 0)}:${Math.floor(s.skp || 0)}:${avg10}`;
+  }).join(",");
+}
+
+function mergeRadioChapEngCompact(st, rcStr) {
+  if (typeof rcStr !== "string" || !rcStr.trim()) return false;
+  const eng = ensureRadioChapEng(st);
+  const parts = rcStr.split(",");
+  let changed = false;
+  parts.forEach((raw, i) => {
+    while (eng.chs.length <= i) eng.chs.push(makeEmptyChapEngSlot());
+    const f = raw.trim().split(":");
+    const code = Math.max(0, Math.min(3, parseInt(f[0] || "0", 10) || 0));
+    const pct = Math.max(0, Math.min(100, parseInt(f[1] || "0", 10) || 0));
+    const sec = Math.max(0, parseInt(f[2] || "0", 10) || 0);
+    const rep = Math.max(0, parseInt(f[3] || "0", 10) || 0);
+    const skp = Math.max(0, parseInt(f[4] || "0", 10) || 0);
+    const spd10 = Math.max(5, Math.min(30, parseInt(f[5] || "10", 10) || 10));
+    const slot = eng.chs[i];
+    if (code > (slot.code || 0)) { slot.code = code; changed = true; }
+    if (pct > (slot.pct || 0)) { slot.pct = pct; changed = true; }
+    if (sec > (slot.sec || 0)) {
+      slot.sec = sec;
+      if (!slot.spdCnt) { slot.spdSum = (spd10 / 10) * Math.max(1, sec); slot.spdCnt = Math.max(1, sec); }
+      changed = true;
+    }
+    if (rep > (slot.rep || 0)) { slot.rep = rep; changed = true; }
+    if (skp > (slot.skp || 0)) { slot.skp = skp; changed = true; }
+  });
+  return changed;
+}
+
+function ensureMediaEng(st) {
+  const target = st || A;
+  if (!target.mediaEng || typeof target.mediaEng !== "object") target.mediaEng = {};
+  return target.mediaEng;
+}
+
+function mergeMediaEngObj(st, inc) {
+  if (!inc || typeof inc !== "object") return false;
+  const cur = ensureMediaEng(st);
+  let changed = false;
+  ["v", "s"].forEach(k => {
+    if (!Array.isArray(inc[k]) || inc[k].length < 3) return;
+    const prev = Array.isArray(cur[k]) ? cur[k] : [0, 0, 0];
+    const next = [
+      Math.max(Math.floor(prev[0] || 0), Math.floor(inc[k][0] || 0)),
+      Math.max(Math.floor(prev[1] || 0), Math.floor(inc[k][1] || 0)),
+      Math.max(Math.floor(prev[2] || 0), Math.floor(inc[k][2] || 0))
+    ];
+    if (next[0] !== prev[0] || next[1] !== prev[1] || next[2] !== prev[2]) { cur[k] = next; changed = true; }
+  });
+  if (Array.isArray(inc.d) && inc.d.length >= 4) {
+    const prev = Array.isArray(cur.d) ? cur.d : ["", 0, 0, 0];
+    if (!prev[0] || prev[0] === String(inc.d[0])) {
+      const next = [
+        String(inc.d[0]),
+        Math.max(Math.floor(prev[1] || 0), Math.floor(inc.d[1] || 0)),
+        Math.max(Math.floor(prev[2] || 0), Math.floor(inc.d[2] || 0)),
+        Math.max(Math.floor(prev[3] || 0), Math.floor(inc.d[3] || 0))
+      ];
+      if (next[0] !== prev[0] || next[1] !== prev[1] || next[2] !== prev[2] || next[3] !== prev[3]) { cur.d = next; changed = true; }
+    } else if (Math.floor(inc.d[3] || 0) > Math.floor(prev[3] || 0)) {
+      cur.d = [String(inc.d[0]), Math.floor(inc.d[1] || 0), Math.floor(inc.d[2] || 0), Math.floor(inc.d[3] || 0)];
+      changed = true;
+    }
+  }
+  if (Array.isArray(inc.g) && inc.g.length >= 2) {
+    const prev = Array.isArray(cur.g) ? cur.g : [0, 0];
+    const next = [
+      Math.max(Math.floor(prev[0] || 0), Math.floor(inc.g[0] || 0)),
+      Math.max(Math.floor(prev[1] || 0), Math.floor(inc.g[1] || 0))
+    ];
+    if (next[0] !== prev[0] || next[1] !== prev[1]) { cur.g = next; changed = true; }
+  }
+  return changed;
+}
+
+function emitEngagementMilestone(channel, itemId, label, code, pct, avgRate) {
+  if (!itemId || code < 1) return;
+  const tag = code === 3 ? "认真听" : (code === 2 ? "略听" : "主动跳过");
+  const spdStr = avgRate ? `,${Number(avgRate).toFixed(1)}x` : "";
+  const choiceTxt = `${tag}(${Math.min(100, Math.round(pct || 0))}%${spdStr})`;
+  if (typeof pushSlaRecord === "function") {
+    pushSlaRecord(`ENG:${channel}:${itemId}`, String(label || itemId).slice(0, 36), choiceTxt, code === 3);
+  }
+}
+
+let radioLastEngTickPos = null;
+function recordRadioListeningTick(curT, rate) {
+  const t = Number(curT || 0);
+  if (!Number.isFinite(t) || t < 0) return;
+  if (radioLastEngTickPos === null) {
+    radioLastEngTickPos = t;
+    return;
+  }
+  const dt = t - radioLastEngTickPos;
+  radioLastEngTickPos = t;
+  // Only count continuous active playback (ignore seeks/jumps!)
+  if (dt <= 0.05 || dt > 4.5) return;
+  const bounds = getRadioSegBounds();
+  const ci = findRadioChapIndexAt(t);
+  if (ci < 0 || !bounds[ci]) return;
+  const eng = ensureRadioChapEng();
+  const slot = eng.chs[ci];
+  const seg = bounds[ci];
+  const spd = (Number.isFinite(rate) && rate > 0.4 && rate <= 3.0) ? rate : 1.0;
+  slot.sec = Number(slot.sec || 0) + dt;
+  slot.spdSum = Number(slot.spdSum || 0) + dt * spd;
+  slot.spdCnt = Number(slot.spdCnt || 0) + dt;
+  const binIdx = Math.max(0, Math.floor((t - seg.start) / 10));
+  if (!Array.isArray(slot.bins)) slot.bins = [];
+  if (!slot.bins.includes(binIdx)) slot.bins.push(binIdx);
+  const prevCode = slot.code || 0;
+  recomputeRadioChapEngCodes();
+  if (slot.code !== prevCode) {
+    if (slot.code > (slot.logged || 0) && (slot.code === 3 || slot.code === 2)) {
+      slot.logged = slot.code;
+      const avgR = slot.spdCnt > 0 ? (slot.spdSum / slot.spdCnt) : spd;
+      emitEngagementMilestone("RADIO", seg.story_id, seg.title, slot.code, slot.pct, avgR);
+    }
+    if (typeof syncRadioChapterEngDots === "function") syncRadioChapterEngDots();
+    saveAdaptiveState();
+    scheduleCloudPush(600);
+  }
+}
+
+function recordRadioSeekBehavior(fromT, toT) {
+  const f = Number(fromT || 0);
+  const t = Number(toT || 0);
+  radioLastEngTickPos = t;
+  if (!Number.isFinite(f) || !Number.isFinite(t)) return;
+  const delta = t - f;
+  const eng = ensureRadioChapEng();
+  const bounds = getRadioSegBounds();
+  if (delta < -4) {
+    // Rewind / replay -> high-attention signal on target chapter!
+    const ci = findRadioChapIndexAt(t);
+    if (ci >= 0 && eng.chs[ci]) {
+      eng.chs[ci].rep = Math.floor(eng.chs[ci].rep || 0) + 1;
+      recomputeRadioChapEngCodes();
+      if (typeof syncRadioChapterEngDots === "function") syncRadioChapterEngDots();
+    }
+  } else if (delta > 15) {
+    // Forward jump -> mark skip on bypassed unfinished chapter(s)
+    const fromCi = findRadioChapIndexAt(f);
+    const toCi = findRadioChapIndexAt(t);
+    if (fromCi >= 0 && eng.chs[fromCi]) {
+      const startI = fromCi;
+      const endI = Math.max(fromCi, Math.min(bounds.length - 1, toCi > fromCi ? toCi - 1 : fromCi));
+      for (let i = startI; i <= endI; i++) {
+        if (eng.chs[i] && (eng.chs[i].code || 0) < 3) {
+          eng.chs[i].skp = Math.floor(eng.chs[i].skp || 0) + 1;
+        }
+      }
+      recomputeRadioChapEngCodes();
+      if (typeof syncRadioChapterEngDots === "function") syncRadioChapterEngDots();
+    }
+  }
+}
+
+function recordRadioChapterTap(sec) {
+  const ci = findRadioChapIndexAt(sec);
+  const eng = ensureRadioChapEng();
+  if (ci >= 0 && eng.chs[ci]) {
+    eng.chs[ci].rep = Math.floor(eng.chs[ci].rep || 0) + 1;
+    recomputeRadioChapEngCodes();
+    if (typeof syncRadioChapterEngDots === "function") syncRadioChapterEngDots();
+  }
+}
+
+const _otherMediaTrack = { v: null, d: null, s: null, g: null };
+function recordOtherMediaTick(chKey, itemId, curT, durSec, rate, extraBoost) {
+  const t = Number(curT || 0);
+  const dur = Math.max(15, Number(durSec || 120));
+  const tr = _otherMediaTrack[chKey];
+  if (!tr || tr.id !== itemId) {
+    _otherMediaTrack[chKey] = { id: itemId, lastT: t, sec: 0, bins: [], logged: 0 };
+    return;
+  }
+  const dt = t - tr.lastT;
+  tr.lastT = t;
+  if (dt <= 0.05 || dt > 4.5) return;
+  tr.sec += dt;
+  const binIdx = Math.max(0, Math.floor(t / 5));
+  if (!tr.bins.includes(binIdx)) tr.bins.push(binIdx);
+  const totalBins = Math.max(1, Math.ceil(dur / 5));
+  const pct = Math.min(100, Math.round((tr.bins.length / totalBins) * 100));
+  const spd = (Number.isFinite(rate) && rate > 0.4) ? rate : 1.0;
+  let code = 0;
+  if ((pct >= 70 && (spd <= 1.35 || extraBoost)) || (pct >= 55 && extraBoost)) code = 3;
+  else if (pct >= 18 || tr.sec >= 20) code = 2;
+  if (code <= 0) return;
+
+  const me = ensureMediaEng();
+  let changed = false;
+  if (chKey === "v" || chKey === "s") {
+    const prev = Array.isArray(me[chKey]) ? me[chKey] : [0, 0, 0];
+    const next = [Math.max(prev[0] || 0, code), Math.max(prev[1] || 0, pct), Math.max(prev[2] || 0, Math.round(tr.sec))];
+    if (next[0] !== prev[0] || next[1] !== prev[1] || Math.abs(next[2] - (prev[2] || 0)) >= 15) {
+      me[chKey] = next;
+      changed = true;
+    }
+  } else if (chKey === "d") {
+    const prev = Array.isArray(me.d) && me.d[0] === itemId ? me.d : [itemId, 0, 0, 0];
+    const next = [itemId, Math.max(prev[1] || 0, code), Math.max(prev[2] || 0, pct), Math.max(prev[3] || 0, Math.round(tr.sec))];
+    if (next[1] !== prev[1] || next[2] !== prev[2] || Math.abs(next[3] - (prev[3] || 0)) >= 15) {
+      me.d = next;
+      changed = true;
+    }
+  } else if (chKey === "g") {
+    const heardN = (typeof getGpodHeardCount === "function") ? getGpodHeardCount() : 1;
+    const prev = Array.isArray(me.g) ? me.g : [0, 0];
+    const deepN = Math.max(prev[1] || 0, (code === 3 && tr.logged < 3) ? (prev[1] || 0) + 1 : (prev[1] || 0));
+    if (heardN > (prev[0] || 0) || deepN > (prev[1] || 0)) {
+      me.g = [Math.max(prev[0] || 0, heardN), deepN];
+      changed = true;
+    }
+  }
+  if (code > (tr.logged || 0)) {
+    tr.logged = code;
+    const chLabel = chKey === "v" ? "JPV" : (chKey === "d" ? "JPDEEP" : (chKey === "g" ? "GPOD" : "SLEEP"));
+    emitEngagementMilestone(chLabel, itemId, itemId, code, pct, spd);
+    changed = true;
+  }
+  if (changed) {
+    saveAdaptiveState();
+    scheduleCloudPush(900);
+  }
 }
 
 const GA_STORE_KEY = "n3_ga_map_v1";
@@ -13569,6 +13921,12 @@ function loadAdaptiveState() {
         };
       }
     }
+    if (typeof sd.radioChapEng === "string" && sd.radioChapEng.trim()) {
+      mergeRadioChapEngCompact(base, sd.radioChapEng);
+    }
+    if (sd.mediaEng && typeof sd.mediaEng === "object") {
+      mergeMediaEngObj(base, sd.mediaEng);
+    }
     if (Array.isArray(sd.tappedWords)) {
       sd.tappedWords.forEach(w => {
         const ws = String(w || "").trim();
@@ -13642,6 +14000,31 @@ function loadAdaptiveState() {
               base.radioPins.entries.push(ep);
             }
           });
+        }
+        if (saved.radioChapEng && saved.radioChapEng.sig === RADIO_SIG && saved.radioChapEng.date === DATA.plan_date && Array.isArray(saved.radioChapEng.chs)) {
+          const engB = ensureRadioChapEng(base);
+          saved.radioChapEng.chs.forEach((sc, ci) => {
+            if (!sc || typeof sc !== "object") return;
+            while (engB.chs.length <= ci) engB.chs.push(makeEmptyChapEngSlot());
+            const dst = engB.chs[ci];
+            dst.sec = Math.max(Number(dst.sec || 0), Number(sc.sec || 0));
+            dst.pct = Math.max(Number(dst.pct || 0), Number(sc.pct || 0));
+            dst.rep = Math.max(Math.floor(dst.rep || 0), Math.floor(sc.rep || 0));
+            dst.skp = Math.max(Math.floor(dst.skp || 0), Math.floor(sc.skp || 0));
+            dst.code = Math.max(Math.floor(dst.code || 0), Math.floor(sc.code || 0));
+            dst.logged = Math.max(Math.floor(dst.logged || 0), Math.floor(sc.logged || 0));
+            if (Number(sc.spdCnt || 0) > Number(dst.spdCnt || 0)) {
+              dst.spdSum = Number(sc.spdSum || 0);
+              dst.spdCnt = Number(sc.spdCnt || 0);
+            }
+            if (Array.isArray(sc.bins)) {
+              if (!Array.isArray(dst.bins)) dst.bins = [];
+              sc.bins.forEach(b => { if (!dst.bins.includes(b)) dst.bins.push(b); });
+            }
+          });
+        }
+        if (saved.mediaEng && typeof saved.mediaEng === "object") {
+          mergeMediaEngObj(base, saved.mediaEng);
         }
         if (saved.gaSess && saved.gaSess.date === DATA.plan_date && Array.isArray(saved.gaSess.queue)) {
           if (!base.gaSess || (saved.gaSess.updatedAt || 0) >= (base.gaSess.updatedAt || 0)) {
@@ -14282,6 +14665,21 @@ function buildCompactPacket() {
       size += rpnAdd;
     }
   }
+  const rcCompact = encodeRadioChapEngCompact(A);
+  if (rcCompact) {
+    const rcAdd = byteLen(rcCompact) + 8;
+    if (size + rcAdd <= CLOUD_BYTE_LIMIT - 100) {
+      pkt.rc = rcCompact;
+      size += rcAdd;
+    }
+  }
+  if (A.mediaEng && typeof A.mediaEng === "object" && Object.keys(A.mediaEng).length) {
+    const meAdd = byteLen(JSON.stringify(A.mediaEng)) + 7;
+    if (size + meAdd <= CLOUD_BYTE_LIMIT - 80) {
+      pkt.me = A.mediaEng;
+      size += meAdd;
+    }
+  }
   if (Array.isArray(A.tappedWords) && A.tappedWords.length) {
     const twSlice = A.tappedWords.slice(-30);
     const twAdd = byteLen(JSON.stringify(twSlice)) + 7;
@@ -14343,6 +14741,8 @@ function packetFingerprint(pkt) {
     gp: Array.isArray(pkt.gp) ? [Math.floor(pkt.gp[0] || 0), Math.floor(pkt.gp[1] || 0), Math.floor(pkt.gp[2] || 0)] : [],
     rv: Array.isArray(pkt.rv) ? [Math.floor(pkt.rv[0] || 0), Math.floor(pkt.rv[1] || 0)] : [],
     rpn: Array.isArray(pkt.rpn) ? pkt.rpn : [],
+    rc: String(pkt.rc || ""),
+    me: pkt.me || {},
     ga: sortedMap(pkt.ga || {}),
     z: String(pkt.z || "").split(";").filter(Boolean).sort().join(";"),
     c: pkt.c || [],
@@ -14465,6 +14865,15 @@ function mergeIncomingPacketData(pkt) {
           changed = true;
         }
       });
+    }
+    if (typeof pkt.rc === "string" && pkt.rc.trim()) {
+      if (mergeRadioChapEngCompact(A, pkt.rc)) {
+        changed = true;
+        if (typeof syncRadioChapterEngDots === "function") syncRadioChapterEngDots();
+      }
+    }
+    if (pkt.me && typeof pkt.me === "object") {
+      if (mergeMediaEngObj(A, pkt.me)) changed = true;
     }
 
     if (Array.isArray(pkt.rp) && pkt.rp.length === 2) {
@@ -17770,6 +18179,7 @@ function seekRadioBy(delta) {
   const dur = getEffectiveRadioDuration();
   const baseT = (pendingRadioSeekSec !== null) ? pendingRadioSeekSec : (radioPlayer.currentTime || 0);
   const nextT = Math.max(0, Math.min(dur - 1, baseT + delta));
+  recordRadioSeekBehavior(baseT, nextT);
   applyRadioSeek(nextT);
   markRadioPosByUser(nextT);
   if (radioHasPlayedOnce) updateMediaSessionPosition(true);
@@ -17777,6 +18187,8 @@ function seekRadioBy(delta) {
 
 function jumpRadioChapter(startSec) {
   ensureRadioReady();
+  const fromT = (pendingRadioSeekSec !== null) ? pendingRadioSeekSec : (radioPlayer.currentTime || 0);
+  recordRadioSeekBehavior(fromT, startSec);
   applyRadioSeek(startSec);
   markRadioPosByUser(startSec);
   if (radioPlayer.paused) toggleRadioPlay(true);
@@ -17825,7 +18237,9 @@ function onRadioScrubCommit(val) {
   if (seekEl) seekEl.classList.remove("is-scrubbing");
   hideScrubBubble("radio-scrub-bubble");
   ensureRadioReady();
+  const fromT = (pendingRadioSeekSec !== null) ? pendingRadioSeekSec : (radioPlayer.currentTime || 0);
   const nextT = parseFloat(val) || 0;
+  recordRadioSeekBehavior(fromT, nextT);
   applyRadioSeek(nextT);
   markRadioPosByUser(nextT);
 }
@@ -17856,6 +18270,28 @@ function updateChapterStripFade(stripEl) {
   } catch (e) {}
 }
 
+function getRadioChapEngCode(idx) {
+  if (!A || !A.radioChapEng || A.radioChapEng.sig !== RADIO_SIG || A.radioChapEng.date !== DATA.plan_date) return 0;
+  const slot = A.radioChapEng.chs && A.radioChapEng.chs[idx];
+  return slot ? Math.floor(slot.code || 0) : 0;
+}
+
+function syncRadioChapterEngDots() {
+  const strip = document.getElementById("radio-chap-pills");
+  if (!strip || !strip.querySelectorAll) return;
+  const btns = strip.querySelectorAll(".chap-link[data-chap-idx]");
+  if (!btns || !btns.length) return;
+  btns.forEach(btn => {
+    const ci = Number(btn.dataset.chapIdx);
+    const code = getRadioChapEngCode(ci);
+    const dot = btn.querySelector ? btn.querySelector(".chap-eng-dot") : null;
+    if (dot) {
+      dot.classList.toggle("is-deep", code === 3);
+      dot.classList.toggle("is-skimmed", code === 2);
+    }
+  });
+}
+
 let curRadioChapIdx = 0;
 let lastRadioChapStructSig = "";
 function renderRadioChapters(activeChapIdx) {
@@ -17874,6 +18310,7 @@ function renderRadioChapters(activeChapIdx) {
     existingBtns.forEach(btn => {
       btn.classList.toggle("active", Number(btn.dataset.chapIdx) === Number(activeChapIdx));
     });
+    syncRadioChapterEngDots();
   } else {
     lastRadioChapStructSig = structSig;
     const prevScroll = strip.scrollLeft || 0;
@@ -17891,9 +18328,13 @@ function renderRadioChapters(activeChapIdx) {
     const closingHTML = tailBtns.length
       ? `<span class="chap-sep" aria-hidden="true"></span>${tailBtns.join("")}`
       : "";
-    strip.innerHTML = chaps.map(c => `
-      <button class="chap-link ${c.idx === activeChapIdx ? 'active' : ''}" data-chap-idx="${c.idx}" onclick="jumpRadioChapter(${c.start})">${escapeHtml(c.title.replace(/^[①②③④⑤⑥]\s*/, ""))}</button>
-    `).join("") + closingHTML;
+    strip.innerHTML = chaps.map(c => {
+      const eCode = getRadioChapEngCode(c.idx);
+      const dotCls = eCode === 3 ? " is-deep" : (eCode === 2 ? " is-skimmed" : "");
+      return `
+      <button class="chap-link ${c.idx === activeChapIdx ? 'active' : ''}" data-chap-idx="${c.idx}" onclick="jumpRadioChapter(${c.start})"><span class="chap-eng-dot${dotCls}" aria-hidden="true"></span><span>${escapeHtml(c.title.replace(/^[①②③④⑤⑥]\s*/, ""))}</span></button>
+    `;
+    }).join("") + closingHTML;
     if (prevScroll > 0) {
       try { strip.scrollLeft = prevScroll; } catch (e) {}
     }
@@ -18209,11 +18650,13 @@ radioPlayer.addEventListener("seeked", () => {
     pendingRadioSeekSec = null;
     radioSeekIssuedTarget = null;
   }
+  radioLastEngTickPos = radioPlayer.currentTime || 0;
   updateRadioLiveDisplay(radioPlayer.currentTime || 0);
   if (radioHasPlayedOnce) updateMediaSessionPosition(true);
 });
 radioPlayer.addEventListener("pause", () => {
   lastRadioPauseMs = Date.now();
+  radioLastEngTickPos = null;
   radioPlayer.muted = false;
   setRadioBufferingUI(false);
   if (radioInitialized && radioHasPlayedOnce) {
@@ -18245,6 +18688,7 @@ radioPlayer.addEventListener("pause", () => {
 radioPlayer.addEventListener("ended", () => {
   pendingRadioSeekSec = null;
   radioSeekIssuedTarget = null;
+  radioLastEngTickPos = null;
   setRadioBufferingUI(false);
   setMediaSessionPlaybackState("paused");
   updateMediaSessionPosition(true);
@@ -18278,6 +18722,9 @@ radioPlayer.addEventListener("timeupdate", () => {
   const t = radioPlayer.currentTime || 0;
   updateRadioLiveDisplay(t);
   if (!radioPlayer.paused) {
+    if (!radioScrubActive) {
+      recordRadioListeningTick(t, radioPlayer.playbackRate || radioSpeed || 1.0);
+    }
     updateMediaSessionPosition(false);
   }
   if (!radioPlayer.paused && Math.abs(t - lastSavedSec) >= 2) {
@@ -18879,6 +19326,9 @@ gpodPlayer.addEventListener("timeupdate", () => {
   paintGpodSeek(t, dur);
   syncRadioMiniBar();
   syncTeachGpodStrip();
+  if (!gpodPlayer.paused) {
+    recordOtherMediaTick("g", ep.gid, t, dur, gpodPlayer.playbackRate || radioSpeed || 1.0, false);
+  }
   if (t / dur >= 0.70) {
     markGpodHeard(ep);
   }
@@ -19514,6 +19964,9 @@ sleepPlayer.addEventListener("timeupdate", () => {
   paintSleepSeek(t, dur);
   updateSleepLiveVeil(t);
   syncRadioMiniBar();
+  if (!sleepPlayer.paused) {
+    recordOtherMediaTick("s", ep.date || DATA.plan_date, t, dur, 1.0, false);
+  }
   if (Math.abs(t - sleepLastSavedTick) >= 5) {
     sleepLastSavedTick = t;
     const wasDone = isSleepDone(ep.date) || (t / dur >= 0.88);
@@ -19918,6 +20371,9 @@ jpdeepPlayer.addEventListener("timeupdate", () => {
   paintJpDeepSeek(t, dur);
   updateJpDeepLiveVeil(t);
   syncRadioMiniBar();
+  if (!jpdeepPlayer.paused) {
+    recordOtherMediaTick("d", ep.id, t, dur, jpdeepPlayer.playbackRate || jpdeepSpeed || 1.0, false);
+  }
   if (Math.abs(t - jpdeepLastSavedTick) >= 5) {
     jpdeepLastSavedTick = t;
     JPDEEP_PROG[ep.id] = { pos: Math.floor(t), done: isJpDeepDone(ep.id) || (t / dur >= 0.88), ts: nowUnixSec() };
@@ -21039,6 +21495,7 @@ function pinCurrentRadioMoment() {
     }
     rp.entries.unshift({ sec: sec, ch: chIdx });
     if (rp.entries.length > 8) rp.entries = rp.entries.slice(0, 8);
+    recordRadioChapterTap(sec);
     if (A.radioReview && A.radioReview.sig === RADIO_SIG && A.radioReview.date === DATA.plan_date && A.radioReview.triageIdx > 0 && !A.radioReview.done) {
       const pinId = `RVP-${sec}`;
       if (!Array.isArray(A.radioReview.tailQueue)) A.radioReview.tailQueue = [];
@@ -21508,7 +21965,12 @@ function ensureJpVideoEl() {
       if (ov) ov.classList.toggle("is-buffering", !!on);
     };
     jpvVideoEl.addEventListener("timeupdate", () => {
-      if (rvMode === "video" || jpvLandscapeOpen) syncJpVideoCue(jpvVideoEl.currentTime || 0);
+      const vt = jpvVideoEl.currentTime || 0;
+      if (rvMode === "video" || jpvLandscapeOpen) syncJpVideoCue(vt);
+      if (!jpvVideoEl.paused) {
+        const vDur = (jpvVideoEl.duration && isFinite(jpvVideoEl.duration)) ? jpvVideoEl.duration : ((DATA.radio && DATA.radio.jp_video && DATA.radio.jp_video.duration_sec) || 120);
+        recordOtherMediaTick("v", DATA.plan_date, vt, vDur, jpvVideoEl.playbackRate || jpvSpeed || 1.0, !!(jpvShadowMode || jpvShadowLoop));
+      }
     });
     jpvVideoEl.addEventListener("waiting", () => setBuf(true));
     jpvVideoEl.addEventListener("playing", () => {
@@ -25112,6 +25574,9 @@ function showInlineWordMeaning(surface, tokEl) {
   if (zhEl) zhEl.textContent = info.zh || "";
   if (metaEl) metaEl.textContent = metaLine;
   box.classList.remove("empty");
+  if (activeMode === "radio" && radioChannel === "daily" && !radioReviewOpen && typeof recordRadioChapterTap === "function") {
+    recordRadioChapterTap((radioPlayer && radioPlayer.currentTime) || (A.radioPos && A.radioPos[0]) || 0);
+  }
 
   if (activeMode === "tutor" && activeQuizObj && activeQuizObj.is_listening && activeKind === "q" && !player.paused) {
     pauseListeningInPlace();
@@ -40499,6 +40964,65 @@ const bindVc57 = html.match(/function bindVocabCardGestures[\s\S]*?\n\}/);
 if (!bindVc57 || bindVc57[0].includes('closest("button")) return')) {
   throw new Error("Self-test 57 failed: bindVocabCardGestures must allow swiping right off the center blind-ear orb button!");
 }
+
+// Self-test 58 (v135): Multi-Channel Listening Depth (deep/skimmed/skipped/unheard), Cloud rc/me CRDT & Chapter Depth Dots
+vm.runInNewContext(`(() => {
+  const bounds = getRadioSegBounds();
+  if (!bounds || bounds.length < 4) throw new Error("Self-test 58 failed: expected >=4 radio segments");
+  A.radioChapEng = null;
+  A.mediaEng = null;
+  radioLastEngTickPos = null;
+  // 1) Continuous 1.0x listen through Chapter 0 -> deep (3)
+  const b0 = bounds[0];
+  for (let t = b0.start; t <= b0.end - 1; t += 2) recordRadioListeningTick(t, 1.0);
+  const c0 = getRadioChapEngCode(0);
+  if (c0 !== 3) throw new Error("Self-test 58 failed: ch0 steady listen expected deep(3), got " + c0);
+  // 2) Fast partial 1.75x listen through Chapter 1 -> skimmed (2)
+  const b1 = bounds[1];
+  radioLastEngTickPos = b1.start;
+  for (let t = b1.start + 2; t <= b1.start + Math.min(80, (b1.end - b1.start) * 0.45); t += 2) recordRadioListeningTick(t, 1.75);
+  const c1 = getRadioChapEngCode(1);
+  if (c1 !== 2) throw new Error("Self-test 58 failed: ch1 fast partial listen expected skimmed(2), got " + c1);
+  // 3) Explicitly jump over Chapter 2 -> listen deeply to Chapter 3 -> ch2 becomes skipped(1), ch3 deep(3), ch4 unheard(0)
+  const b2 = bounds[2];
+  const b3 = bounds[3];
+  recordRadioSeekBehavior(b2.start + 1, b3.start + 1);
+  for (let t = b3.start + 1; t <= b3.end - 1; t += 2) recordRadioListeningTick(t, 1.0);
+  const c2 = getRadioChapEngCode(2);
+  const c3 = getRadioChapEngCode(3);
+  const c4 = bounds.length > 4 ? getRadioChapEngCode(4) : 0;
+  if (c2 !== 1 || c3 !== 3 || c4 !== 0) {
+    throw new Error("Self-test 58 failed: expected ch2=1/ch3=3/ch4=0, got " + [c2, c3, c4].join("/"));
+  }
+  // 4) Other media channel tick (jp_video) + compact cloud packet rc/me round-trip + CRDT merge
+  recordOtherMediaTick("v", DATA.plan_date, 0, 100, 1.0, false);
+  for (let vt = 2; vt <= 82; vt += 2) recordOtherMediaTick("v", DATA.plan_date, vt, 100, 1.0, false);
+  const pkt58 = buildCompactPacket();
+  if (!pkt58.rc || !pkt58.rc.startsWith("3:")) throw new Error("Self-test 58 failed: buildCompactPacket missing rc: " + pkt58.rc);
+  if (!pkt58.me || !Array.isArray(pkt58.me.v) || pkt58.me.v[0] !== 3) throw new Error("Self-test 58 failed: buildCompactPacket missing me.v deep");
+  // Merge remote packet upgrading ch4 -> deep(3) monotonically without downgrading ch0
+  const remoteParts = pkt58.rc.split(",");
+  if (remoteParts.length > 4) remoteParts[4] = "3:92:180:1:0:10";
+  const mRes = mergeIncomingPacketData({ a: "n3z", v: 15, d: DATA.plan_date, rc: remoteParts.join(","), me: { s: [3, 88, 420] } });
+  if (!mRes.changed || (remoteParts.length > 4 && getRadioChapEngCode(4) !== 3) || !A.mediaEng.s || A.mediaEng.s[0] !== 3) {
+    throw new Error("Self-test 58 failed: CRDT merge of rc/me failed");
+  }
+  // 5) Outbox emitted ENG:RADIO milestone + chapter strip renders deep/skimmed dots
+  const hasEngOut = loadOutbox().some(r => Array.isArray(r) && String(r[0] || "").startsWith("ENG:RADIO:"));
+  if (!hasEngOut) throw new Error("Self-test 58 failed: ENG:RADIO milestone not written to outbox");
+  lastRadioChapStructSig = "";
+  renderRadioChapters(0);
+  const strip58 = (document.getElementById("radio-chap-pills") && document.getElementById("radio-chap-pills").innerHTML) || "";
+  if (!strip58.includes("chap-eng-dot is-deep") || !strip58.includes("chap-eng-dot is-skimmed")) {
+    throw new Error("Self-test 58 failed: chapter pills missing serene deep/skimmed dots");
+  }
+  // Clean reset of synthetic engagement test state
+  A.radioChapEng = null;
+  A.mediaEng = null;
+  radioLastEngTickPos = null;
+  lastRadioChapStructSig = "";
+  renderRadioChapters(0);
+})()`, sb);
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 

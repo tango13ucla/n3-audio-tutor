@@ -3252,7 +3252,92 @@ def test_v133_silky_vocab_two_card_swipe_guard() -> None:
     m_bind = re.search(r"function bindVocabCardGestures[\s\S]*?\n\}", idx_html)
     assert m_bind and 'closest("button")) return' not in m_bind.group(0), "bindVocabCardGestures must NOT block swiping from the blind-ear orb!"
 
-    print("[PASS 49/49] v134 Silky Frameless Zero-Flicker Vocab Swipe & Full-Stage Orb-Draggable Gesture Guard verified!")
+    print("[PASS 49/50] v134 Silky Frameless Zero-Flicker Vocab Swipe & Full-Stage Orb-Draggable Gesture Guard verified!")
+
+
+def test_v135_listening_depth_and_editorial_encore_guard() -> None:
+    """Gate 50 (v135): Guard Multi-Channel Listening Depth (deep/skimmed/skipped/unheard), Cloud rc/me CRDT, ENG: quiz isolation & Editorial Encore Queue."""
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    idx_html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 135, f"build_html.py SW_CACHE_NAME must be >= v135, got {m_sw}"
+
+    for sym in (
+        "recordRadioListeningTick",
+        "recordRadioSeekBehavior",
+        "recordRadioChapterTap",
+        "recordOtherMediaTick",
+        "encodeRadioChapEngCompact",
+        "mergeRadioChapEngCompact",
+        "syncRadioChapterEngDots",
+        "chap-eng-dot",
+        "Self-test 58 (v135)",
+    ):
+        assert sym in bh_src, f"build_html.py missing v135 engagement symbol: {sym}"
+    assert ".chap-eng-dot.is-deep" in idx_html and ".chap-eng-dot.is-skimmed" in idx_html, "index.html missing .chap-eng-dot CSS!"
+
+    import listening_engagement_engine as lee
+    import sync_cloud_store as scs
+
+    # 1. Verify rc & me CRDT monotonic merge + compact ntfy round-trip
+    merged_rc = lee.merge_rc_strings("3:92:240:1:0:10,2:35:80:0:1:15,0:0:0:0:0:10", "2:40:100:0:0:10,3:85:210:1:0:10,1:5:8:0:2:10")
+    parsed_rc = lee.parse_rc_string(merged_rc)
+    assert [x["code"] for x in parsed_rc] == [3, 3, 1], f"Unexpected CRDT rc merge: {parsed_rc}"
+    pkt_in = {
+        "a": "n3z", "v": 15, "u": 1796700000, "d": "2026-12-07",
+        "rc": merged_rc, "me": {"v": [3, 88, 110], "d": ["jpdeep_ep02", 2, 42, 95]},
+    }
+    unpacked = scs.unpack_compact_ntfy(pkt_in)
+    assert unpacked and unpacked["dates"]["2026-12-07"]["radioChapEng"] == merged_rc
+    assert unpacked["dates"]["2026-12-07"]["mediaEng"]["v"] == [3, 88, 110]
+    repacked = scs.pack_compact_ntfy(unpacked, "2026-12-07")
+    assert repacked.get("rc") == merged_rc and repacked.get("me", {}).get("v") == [3, 88, 110]
+
+    # 2. Verify synthetic engagement ledger rules (news excluded, skipped retired, unheard queued, cooldown respected)
+    syn_hist = {
+        "recent_days": {
+            "2026-12-04": [
+                "uchi24_s1_news_fallback",
+                "uchi24_s2a_renaissance_ukiyoe_part1",
+                "uchi24_s2b_impressionism_echo_part2",
+                "uchi24_s3a_katsura_taut_part1",
+                "uchi24_s3b_taut_modernism_part2",
+                "uchi24_s4_world_immune_treg",
+            ],
+        }
+    }
+    syn_snap = {
+        "dates": {
+            "2026-12-04": {
+                "radioMaxSec": 1800,
+                # ch0 news deep, ch1-2 unheard, ch3-4 explicitly skipped, ch5 deep!
+                "radioChapEng": "3:95:200:0:0:10,0:0:0:0:0:10,0:0:0:0:0:10,1:5:8:0:2:10,1:0:0:0:2:10,3:90:320:1:0:10",
+            }
+        }
+    }
+    syn_led = lee.rebuild_engagement_ledger(today_str="2026-12-07", persist=False, snapshot_override=syn_snap, history_override=syn_hist)
+    eq = syn_led["encore_queue"]
+    eq_sids = [sid for it in eq for sid in it["story_ids"]]
+    assert "uchi24_s2a_renaissance_ukiyoe_part1" in eq_sids and "uchi24_s2b_impressionism_echo_part2" in eq_sids, "Unheard gem pair must be queued!"
+    assert "uchi24_s1_news_fallback" not in eq_sids, "Daily news must NEVER be queued for encore!"
+    assert "uchi24_s3a_katsura_taut_part1" not in eq_sids, "Explicitly skipped chapter must NEVER be forced back!"
+    assert "uchi24_s4_world_immune_treg" not in eq_sids, "Deeply heard chapter must NEVER be queued for encore!"
+
+    # 3. Verify ENG: prefix is cleanly isolated from quiz accuracy across all scripts
+    for fname in ("run_brain_algorithm.py", "sync_cloud_store.py", "daily_progress_researcher.py", "auto_author_daily_content.py"):
+        src_t = (BASE_DIR / fname).read_text(encoding="utf-8")
+        assert '"ENG:"' in src_t, f"{fname} must explicitly isolate ENG: telemetry from quiz metrics!"
+
+    # 4. Verify live ledger & daily_study_research.json have listening_engagement and zero em dashes
+    led_path = BASE_DIR / "audio" / "listening_engagement_ledger.json"
+    assert led_path.exists(), "Missing audio/listening_engagement_ledger.json!"
+    led_txt = led_path.read_text(encoding="utf-8")
+    assert "—" not in led_txt, "listening_engagement_ledger.json must contain zero em dashes!"
+    dr_obj = json.loads((BASE_DIR / "daily_study_research.json").read_text(encoding="utf-8"))
+    assert isinstance(dr_obj.get("listening_engagement"), dict), "daily_study_research.json missing listening_engagement!"
+
+    print("[PASS 50/50] v135 Multi-Channel Listening Depth, Cloud rc/me CRDT, ENG: Quiz Isolation & Editorial Encore Engine verified!")
 
 
 def main() -> int:
@@ -3305,7 +3390,8 @@ def main() -> int:
     test_v130_n2_full_automation_and_end_to_end_pipeline_guard()
     test_v132_n2_youtube_archives_and_self_test41_decoupling()
     test_v133_silky_vocab_two_card_swipe_guard()
-    print("[ALL PASS] tests_ci_guard.py 49/49 gates green!")
+    test_v135_listening_depth_and_editorial_encore_guard()
+    print("[ALL PASS] tests_ci_guard.py 50/50 gates green!")
     return 0
 
 

@@ -26,6 +26,16 @@ from grok_point_resolver import (
     resolve_grok_points,
     to_pt_iso,
 )
+try:
+    from listening_engagement_engine import merge_me_dicts, merge_rc_strings
+except Exception:
+    def merge_rc_strings(a: str, b: str) -> str:
+        return b if len(str(b or "")) >= len(str(a or "")) else str(a or "")
+
+    def merge_me_dicts(a: dict | None, b: dict | None) -> dict:
+        out = dict(a or {})
+        out.update(b or {})
+        return out
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(BASE_DIR, "cloud_sync_config.json")
@@ -341,6 +351,12 @@ def merge_day_bucket(dst: dict, src: dict) -> dict:
     rd_done = max(int(dst.get("radioDone") or 0), int(src.get("radioDone") or 0))
     if rd_done > 0:
         out["radioDone"] = rd_done
+    rc_merged = merge_rc_strings(str(dst.get("radioChapEng") or ""), str(src.get("radioChapEng") or ""))
+    if rc_merged:
+        out["radioChapEng"] = rc_merged
+    me_merged = merge_me_dicts(dst.get("mediaEng"), src.get("mediaEng"))
+    if me_merged:
+        out["mediaEng"] = me_merged
     return out
 
 
@@ -487,6 +503,10 @@ def unpack_compact_ntfy(pkt: dict) -> dict | None:
             int(rv[1] or 0),
             int(rv[2] if len(rv) >= 3 and rv[2] else (pkt.get("u") or 0)),
         ]
+    if isinstance(pkt.get("rc"), str) and pkt["rc"].strip():
+        day["radioChapEng"] = str(pkt["rc"])[:220]
+    if isinstance(pkt.get("me"), dict) and pkt["me"]:
+        day["mediaEng"] = merge_me_dicts({}, pkt["me"])
     recs = []
     for item in pkt.get("l") or []:
         if isinstance(item, list) and len(item) >= 4:
@@ -613,6 +633,10 @@ def pack_compact_ntfy(state: dict, plan_date: str, baked_epoch: int = 0) -> dict
         rv = [int(x or 0) for x in (day["radioReview"] + [0, 0, 0])[:3]]
         if rv[0] > 0 or rv[1] > 0:
             pkt["rv"] = rv
+    if isinstance(day.get("radioChapEng"), str) and day["radioChapEng"].strip():
+        pkt["rc"] = str(day["radioChapEng"])[:220]
+    if isinstance(day.get("mediaEng"), dict) and day["mediaEng"]:
+        pkt["me"] = day["mediaEng"]
 
     def size(obj) -> int:
         return len(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
@@ -749,6 +773,7 @@ def seed_from_practice_log(state: dict, plan_date: str) -> tuple[dict, list[dict
                 or raw_qid.startswith("FLASH-")
                 or raw_qid.startswith("VC-")
                 or raw_qid.startswith("RADIO_FB:")
+                or raw_qid.startswith("ENG:")
                 or raw_qid.startswith("N3_SCORE:")
                 or raw_qid.startswith("MOCK:")
             ):

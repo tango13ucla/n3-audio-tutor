@@ -354,6 +354,26 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                     state["radio_feedback_history"] = hist[-30:]
                     continue
 
+                # Multi-channel listening/viewing engagement milestones ("ENG:<CHANNEL>:<id>"):
+                # Never pollutes quiz FSRS streaks; records deep/skimmed/skipped milestones cleanly.
+                if rec_id.startswith("ENG:"):
+                    day_tag_eng = _iso_to_day_tag(ts, fallback_day_tag)
+                    eng_hist = state.setdefault("listening_engagement_events", [])
+                    eng_entry = {
+                        "id": rec_id[:72],
+                        "point": str(pt or "")[:48],
+                        "choice": str(choice or "")[:48],
+                        "date": day_tag_eng,
+                        "ts": ts,
+                    }
+                    eng_hist = [
+                        e for e in eng_hist
+                        if isinstance(e, dict) and not (e.get("id") == eng_entry["id"] and e.get("date") == day_tag_eng)
+                    ]
+                    eng_hist.append(eng_entry)
+                    state["listening_engagement_events"] = eng_hist[-80:]
+                    continue
+
                 # Post-exam real JLPT N3 score calibration ("N3_SCORE:<total>"):
                 if rec_id.startswith("N3_SCORE:") or choice.startswith("N3实考:"):
                     day_tag_sc = _iso_to_day_tag(ts, fallback_day_tag)
@@ -857,7 +877,7 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                             except Exception:
                                 continue
                             _rid_c = str(_rec_c.get("id") or "")
-                            if not _rid_c or _rid_c.startswith(("LK:", "HES:", "SPK:", "SLIP:", "MP:", "SHAD:", "RET432:", "READ:", "TUTOR_USE:", "CLINIC:", "RADIO_FB:", "N3_SCORE:", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
+                            if not _rid_c or _rid_c.startswith(("LK:", "HES:", "SPK:", "SLIP:", "MP:", "SHAD:", "RET432:", "READ:", "TUTOR_USE:", "CLINIC:", "RADIO_FB:", "ENG:", "N3_SCORE:", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
                                 continue
                             _ts_c = str(_rec_c.get("ts") or "")
                             if not _ts_c or not _ts_c[0].isdigit():
@@ -1139,7 +1159,7 @@ def reconcile_adaptive_telemetry(state: dict, fallback_day_tag: str = "") -> Non
                     except Exception:
                         continue
                     rec_id = str(rec.get("id") or rec.get("question_id") or "").strip()
-                    if not rec_id or rec_id.startswith(("LK:", "HES:", "SPK:", "RV:", "GPOD:", "RADIO_FB:", "N3_SCORE:", "GA-", "VC-", "FLASH-", "GROK-", "N3L-", "N3-L", "L-", "CLINIC:", "MP:", "SL:", "CD:", "MR:", "R432:")):
+                    if not rec_id or rec_id.startswith(("LK:", "HES:", "SPK:", "RV:", "GPOD:", "RADIO_FB:", "ENG:", "N3_SCORE:", "GA-", "VC-", "FLASH-", "GROK-", "N3L-", "N3-L", "L-", "CLINIC:", "MP:", "SL:", "CD:", "MR:", "R432:")):
                         continue
                     inner_id = rec_id[5:].strip() if rec_id.startswith("MOCK:") else rec_id
                     if inner_id.startswith(("N3L-", "N3-L", "L-")) or inner_id in _star_qids:

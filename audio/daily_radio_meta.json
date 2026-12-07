@@ -148,43 +148,64 @@
       "idx": 0,
       "title": "今日新闻",
       "start": 0.0,
-      "img": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4"
+      "img": "./img/ch_0.jpg?v=2026-12-07_cb166e_jp4",
+      "story_id": "live_nhk_news_2026-12-07",
+      "end": 172.8,
+      "is_encore": false
     },
     {
       "idx": 1,
       "title": "零售变局",
       "start": 172.8,
-      "img": "./img/ch_1.jpg?v=2026-12-07_cb166e_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-07_cb166e_jp4",
+      "story_id": "n2_v1_s1_news_fallback",
+      "end": 433.7,
+      "is_encore": false
     },
     {
       "idx": 2,
       "title": "成都伊藤",
       "start": 433.7,
-      "img": "./img/ch_2.jpg?v=2026-12-07_cb166e_jp4"
+      "img": "./img/ch_2.jpg?v=2026-12-07_cb166e_jp4",
+      "story_id": "n2_v1_s2a",
+      "end": 662.1,
+      "is_encore": false
     },
     {
       "idx": 3,
       "title": "北京华堂",
       "start": 662.1,
-      "img": "./img/ch_3.jpg?v=2026-12-07_cb166e_jp4"
+      "img": "./img/ch_3.jpg?v=2026-12-07_cb166e_jp4",
+      "story_id": "n2_v1_s2b",
+      "end": 900.7,
+      "is_encore": false
     },
     {
       "idx": 4,
       "title": "秘鲁日裔",
       "start": 900.7,
-      "img": "./img/ch_4.jpg?v=2026-12-07_cb166e_jp4"
+      "img": "./img/ch_4.jpg?v=2026-12-07_cb166e_jp4",
+      "story_id": "n2_v1_s3a",
+      "end": 1147.6,
+      "is_encore": false
     },
     {
       "idx": 5,
       "title": "日系秘鲁菜",
       "start": 1147.6,
-      "img": "./img/ch_5.jpg?v=2026-12-07_cb166e_jp4"
+      "img": "./img/ch_5.jpg?v=2026-12-07_cb166e_jp4",
+      "story_id": "n2_v1_s3b",
+      "end": 1332.8,
+      "is_encore": false
     },
     {
       "idx": 6,
       "title": "深海稀土",
       "start": 1332.8,
-      "img": "./img/ch_6.jpg?v=2026-12-07_cb166e_jp4"
+      "img": "./img/ch_6.jpg?v=2026-12-07_cb166e_jp4",
+      "story_id": "n2_v1_s4_world_rare_earth",
+      "end": 1655.6,
+      "is_encore": false
     }
   ],
   "segments": [
@@ -198,7 +219,9 @@
       "title": "高市拟设减税支援金四百八十万门槛与YouTube封杀纯AI音乐",
       "ja_focus": "今週会期末を迎える国会で、高市首相は食料品の消費税減税をめぐる支援金対象の年収上限を480万円程度とする想定を示した。いっぽうで、YouTubeは完全にAIで作成された楽曲を収益分配の対象外とすることを発表した。",
       "start": 0.0,
-      "end": 172.8
+      "end": 172.8,
+      "story_id": "live_nhk_news_2026-12-07",
+      "is_encore": false
     },
     {
       "chapter": 1,
@@ -210,7 +233,9 @@
       "title": "Seven & i 瘦身自救与日本综合超市黄昏：为什么昔日霸主伊藤洋华堂连连关店",
       "ja_focus": "赤字が続いており、不採算店を閉めざるを得ない。ただ、長年の常連客を裏切るわけにはいかない。",
       "start": 172.8,
-      "end": 433.7
+      "end": 433.7,
+      "story_id": "n2_v1_s1_news_fallback",
+      "is_encore": false
     },
     {
       "chapter": 2,
@@ -222,7 +247,9 @@
       "title": "同一家伊藤洋华堂（上）：为什么它在成都春熙路封神，常年霸榜全球单店业绩第一",
       "ja_focus": "地元の生活リズムをひたすら観察し続けたからこそ、日本のやり方をそのまま押し付けるわけにはいかないと考えた。",
       "start": 433.7,
-      "end": 662.1
+      "end": 662.1,
+      "story_id": "n2_v1_s2a",
+      "is_encore": false
     },
     {
       "chapter": 3,
@@ -234,7 +261,9 @@
       "title": "同一家伊藤洋华堂（下）：北京改名「华堂商场」的微妙心理与中日商业气候变迁",
       "ja_focus": "時代の流れには逆らえず、北京から段階的に撤退せざるを得なかったが、油断すればどんな名門もすぐ置いていかれる。",
       "start": 662.1,
-      "end": 900.7
+      "end": 900.7,
+      "story_id": "n2_v1_s2b",
+      "is_encore": false
     },
     {
       "chapter": 4,
@@ -246,7 +275,9 @@
       "title": "太平洋对岸的日系江湖（上）：1899 年佐仓丸苦力船，如何走出南美首位日裔总统",
       "ja_focus": "厳しい差別に直面しても、家族の生活を守るために仕事を投げ出すわけにはいかなかった。",
       "start": 900.7,
-      "end": 1147.6
+      "end": 1147.6,
+      "story_id": "n2_v1_s3a",
+      "is_encore": false
     },
     {
       "chapter": 5,
@@ -258,7 +289,9 @@
       "title": "太平洋对岸的日系江湖（下）：从乡愁小馆到世界第一餐厅，Nikkei 料理如何征服全球",
       "ja_focus": "伝統をそのまま守るだけでは生き残れず、現地の食材を取り入れざるを得なかった結果、かえって新しい名料理が生まれた。",
       "start": 1147.6,
-      "end": 1332.8
+      "end": 1332.8,
+      "story_id": "n2_v1_s3b",
+      "is_encore": false
     },
     {
       "chapter": 6,
@@ -270,7 +303,9 @@
       "title": "日本看世界 · 深海科学：南鸟岛六千米深海稀土泥，一场关乎全球新能源与芯片的百年暗战",
       "ja_focus": "資源の輸入に頼り続けるわけにはいかず、技術的な壁が高くても深海開発に挑まざるを得ない。",
       "start": 1332.8,
-      "end": 1655.6
+      "end": 1655.6,
+      "story_id": "n2_v1_s4_world_rare_earth",
+      "is_encore": false
     }
   ],
   "review_items": [

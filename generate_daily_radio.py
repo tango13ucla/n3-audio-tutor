@@ -2802,12 +2802,49 @@ async def main():
         selected_stories = _n2_acts
     elif _phase_info.get("phase") in ("n2_climb", "n1_sprint") and len(_n2_auto_acts) >= 3 and not pinned_today_ids:
         # Day 4+ automated N2/N1 pedagogy-anchored episode (`n2_auto_{YYYYMMDD}_1..4` + live news & world finale)
-        _picked_n2 = ([live_news_story] if live_news_story else []) + _n2_auto_acts
+        # If private Gemini bridge has NOT already woven an Encore gem today, rescue 1 completely unheard
+        # high-craft masterpiece pair (e.g. Ukiyo-e/Katsura, Seikan, Toyota Kanban, Kaiten-Sushi, or N2 flagship)
+        # cleanly into acts 3-4 while keeping Live News + Fresh N2 Topic 1 (acts 1-2) + World Finale 100% fresh!
+        _n2_acts_final = list(_n2_auto_acts)
+        _bridge_did_encore = any(bool(st.get("encore_of")) for st in _n2_acts_final)
+        _encored_ids_today: list[str] = []
+        if not _bridge_did_encore and len(_n2_acts_final) >= 4:
+            try:
+                import listening_engagement_engine as _lee_r
+                _eng_led_r = _lee_r.rebuild_engagement_ledger(today_str=today_str, persist=False)
+                _top_enc = _lee_r.get_top_encore_candidate(
+                    _eng_led_r,
+                    target_date=today_str,
+                    allow_modes=("full_encore",),
+                    require_non_world=True,
+                    min_age_days=2,
+                )
+                if _top_enc and int(_top_enc.get("quality_score") or 0) >= 76:
+                    _enc_objs = []
+                    for _esid in (_top_enc.get("story_ids") or [])[:2]:
+                        if _esid in story_by_id:
+                            _ecopy = dict(story_by_id[_esid])
+                            _ecopy["is_encore"] = True
+                            _ecopy["encore_reason"] = str(_top_enc.get("reason_zh") or "")
+                            _enc_objs.append(_ecopy)
+                    if len(_enc_objs) == 2:
+                        _n2_acts_final = _n2_acts_final[:2] + _enc_objs
+                        _encored_ids_today = [str(x["id"]) for x in _enc_objs]
+                        print(f"[radio-encore] Rescued unheard gem into acts 3-4: {_encored_ids_today} ({_top_enc.get('reason_zh', '')})")
+            except Exception as _enc_exc:
+                print(f"[radio-encore] Skipped encore check: {_enc_exc}")
+        _picked_n2 = ([live_news_story] if live_news_story else []) + _n2_acts_final
         if live_world_finale_story:
             _picked_n2.append(live_world_finale_story)
         elif _n2_auto_worlds:
             _picked_n2.append(_n2_auto_worlds[0])
         selected_stories = _picked_n2
+        if _encored_ids_today and not dry_test:
+            try:
+                import listening_engagement_engine as _lee_m
+                _lee_m.mark_encore_aired(_encored_ids_today, today_str)
+            except Exception:
+                pass
     elif pinned_today_ids and all(sid in story_by_id for sid in pinned_today_ids):
         selected_stories = [story_by_id[sid] for sid in pinned_today_ids]
     else:
@@ -2935,6 +2972,8 @@ async def main():
             "ja_focus": st["ja_focus"],
             "pair_part": int(st.get("pair_part") or 0),
             "is_world_finale": _is_world_finale_story(st),
+            "is_encore": bool(st.get("is_encore") or st.get("encore_of")),
+            "encore_of": st.get("encore_of") or [],
             "raw_turns": st_turns,
             "events": [],
         })
@@ -3799,17 +3838,26 @@ async def main():
             s_end = chapter_starts.get(i + 1, final_dur) if (i + 1 < len(story_blocks)) else final_dur
             segments_meta.append({
                 "chapter": b["chapter"],
+                "story_id": b.get("id") or "",
                 "point_id": b["point_id"] or "",
                 "point_ids": b["point_ids"],
                 "title": b["title"],
                 "ja_focus": b["ja_focus"],
                 "start": round(s_start, 1),
                 "end": round(s_end, 1),
+                "is_encore": bool(b.get("is_encore")),
             })
 
         chapters_meta = [
-            {"idx": b["chapter"], "title": b["short_tab"], "start": round(chapter_starts.get(b["chapter"], 0.0), 1)}
-            for b in story_blocks
+            {
+                "idx": b["chapter"],
+                "story_id": b.get("id") or "",
+                "title": b["short_tab"],
+                "start": round(chapter_starts.get(b["chapter"], 0.0), 1),
+                "end": round(chapter_starts.get(i + 1, final_dur) if (i + 1 < len(story_blocks)) else final_dur, 1),
+                "is_encore": bool(b.get("is_encore")),
+            }
+            for i, b in enumerate(story_blocks)
         ]
         public_vocab_meta = {k: v for k, v in imm_vocab_report.items() if not k.startswith("_")}
         review_items: list[dict] = []

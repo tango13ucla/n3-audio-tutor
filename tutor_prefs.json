@@ -198,6 +198,86 @@
       }
     ],
     "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜ずに、〜かけだ）",
-    "updated_at_pt": "2026-12-07T11:41-0800"
+    "encore_queue_top5": [
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi24_s2a_renaissance_ukiyoe_part1",
+          "uchi24_s2b_impressionism_echo_part2"
+        ],
+        "short_tab": "北斋与透视",
+        "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
+        "last_aired": "2026-12-04",
+        "status": "unheard",
+        "encore_score": 156,
+        "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi24_s3a_katsura_taut_part1",
+          "uchi24_s3b_taut_modernism_part2"
+        ],
+        "short_tab": "陶特桂离宫",
+        "title": "一九三三年 Bruno Taut 流亡日本初见桂离宫泪流满面：结构诚实与留白比例",
+        "last_aired": "2026-12-04",
+        "status": "unheard",
+        "encore_score": 156,
+        "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi12_s2a_seikan_part1",
+          "uchi12_s2b_seikan_part2"
+        ],
+        "short_tab": "洞爷丸海难",
+        "title": "一千一百五十五条生命催生的执念：二十四年挖穿津轻海峡的青函海底隧道",
+        "last_aired": "2026-12-03",
+        "status": "unheard",
+        "encore_score": 154,
+        "reason_zh": "12/03 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi12_s3a_jal_part1",
+          "uchi12_s3b_jal_part2"
+        ],
+        "short_tab": "日航破产",
+        "title": "负债二点三兆日元轰然倒下：七十八岁稻盛和夫为什么零薪水接手破产日航",
+        "last_aired": "2026-12-03",
+        "status": "unheard",
+        "encore_score": 154,
+        "reason_zh": "12/03 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi13_s2a_heisei_1989_part1",
+          "uchi13_s2b_heisei_1989_part2"
+        ],
+        "short_tab": "平成元年",
+        "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
+        "last_aired": "2026-12-05",
+        "status": "unheard",
+        "encore_score": 154,
+        "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
+      }
+    ],
+    "listening_taste": {
+      "deep_favorites": [
+        "浅间山庄",
+        "三亿悬案",
+        "时效成谜",
+        "巅峰隐退",
+        "常盘庄梦",
+        "松叶拉面",
+        "泡沫狂潮",
+        "新干线赌局"
+      ],
+      "skipped_topics": []
+    },
+    "updated_at_pt": "2026-12-07T12:43-0800"
   }
 }
