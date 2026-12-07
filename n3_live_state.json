@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-06 16:13 PT",
-  "exam_date": "2026-12-06",
-  "days_left": 0,
+  "updated_at": "2026-12-06 16:39 PT",
+  "exam_date": "2027-07-04",
+  "days_left": 210,
   "target_score": "120+ / 180",
   "mocks": [
     {
@@ -142,6 +142,14 @@
       "total": 133,
       "orange": 0,
       "gray": 0
+    },
+    "n2_grammar": {
+      "green": 0,
+      "yellow": 0,
+      "orange": 0,
+      "red": 0,
+      "gray": 190,
+      "total": 190
     }
   },
   "grammar_points": [
@@ -23716,7 +23724,7 @@
     "ga_total_audited": 156
   },
   "study_date": "2026-12-06",
-  "_baked_epoch": 1796602399,
+  "_baked_epoch": 1796603986,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -24250,6 +24258,15 @@
       },
       "last_date": "20261130"
     },
+    "〜ことから": {
+      "top_wrong": "にもかかわらず",
+      "top_count": 2,
+      "total": 2,
+      "counts": {
+        "にもかかわらず": 2
+      },
+      "last_date": "20261121"
+    },
     "〜というより": {
       "top_wrong": "にしたがって",
       "top_count": 1,
@@ -24324,6 +24341,15 @@
         "走りかけた": 1
       },
       "last_date": "20261204"
+    },
+    "〜がたい": {
+      "top_wrong": "にくい",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "にくい": 1
+      },
+      "last_date": "20261123"
     },
     "〜たとえ〜ても": {
       "top_wrong": "さえ",
@@ -25073,9 +25099,9 @@
     "〜てばかりいる": "20261202",
     "〜めったに〜ない": "20261202"
   },
-  "phase": "exam_day",
-  "track_label": "N3",
-  "n2_day": 0,
+  "phase": "n2_climb",
+  "track_label": "N2",
+  "n2_day": 1,
   "is_travel_floor": false,
   "sla_telemetry": {
     "fossil_slips": {},
@@ -25098,5 +25124,3427 @@
     "G-049": "20261202",
     "G-077": "20261202",
     "G-026": "20261202"
-  }
+  },
+  "n2_grammar_points": [
+    {
+      "id": "N2G-001",
+      "day": 1,
+      "family": "被迫与底线",
+      "point": "〜ざるを得ない",
+      "meaning": "心里一百个不情愿，但客观形势逼着只能这么做（不得不）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-002",
+      "day": 1,
+      "family": "被迫与底线",
+      "point": "〜わけにはいかない",
+      "meaning": "于情于理、顾及面子或社会常识，绝对不能这么做（也不能不…）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-003",
+      "day": 2,
+      "family": "被迫与底线",
+      "point": "〜ほかない / 〜ほかはない",
+      "meaning": "别的路全堵死了，除了这一招别无选择（只好）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-004",
+      "day": 2,
+      "family": "被迫与底线",
+      "point": "〜ないわけにはいかない",
+      "meaning": "按人情世故或职责，不能不做（不得不出席/接受）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-005",
+      "day": 3,
+      "family": "随变化推进",
+      "point": "〜に伴って / 〜に伴い",
+      "meaning": "随着大局/大变化发生，附带引发另一件事（正式新闻/经济常用）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-006",
+      "day": 3,
+      "family": "随变化推进",
+      "point": "〜にしたがって / 〜にしたがい",
+      "meaning": "① 随着前项推进，后项同步变化；② 按照指令/规则行事",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-007",
+      "day": 4,
+      "family": "负面推测与难度",
+      "point": "〜かねない",
+      "meaning": "乌鸦嘴警报：弄不好可能会引发坏结果（很有可能出事）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-008",
+      "day": 15,
+      "family": "负面推测与难度",
+      "point": "〜かねる",
+      "meaning": "不是技术不行，而是心理/立场/规定上「实在难以启齿或办不到」（委婉拒绝）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-009",
+      "day": 83,
+      "family": "负面推测与难度",
+      "point": "〜がたい",
+      "meaning": "从心理、情感或常识上「很难做到」（难以置信/难以原谅/难以理解）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-010",
+      "day": 87,
+      "family": "负面推测与难度",
+      "point": "〜恐れがある",
+      "meaning": "新闻气象/财经官方口吻：有发生不良后果的危险/隐忧",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-011",
+      "day": 5,
+      "family": "依据与中心",
+      "point": "〜に基づいて / 〜に基づき",
+      "meaning": "以真实数据、法律、调查或史实作为硬根据展开",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-012",
+      "day": 16,
+      "family": "依据与中心",
+      "point": "〜をもとに（して）",
+      "meaning": "以某个素材、原型或经历为蓝本创作/构建",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-013",
+      "day": 82,
+      "family": "依据与中心",
+      "point": "〜を中心に（して）",
+      "meaning": "以某人/某地/某议题为核心向四周辐射展开",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-014",
+      "day": 86,
+      "family": "依据与中心",
+      "point": "〜をめぐって / 〜をめぐる",
+      "meaning": "围绕某个有争议的焦点，多方展开争论、博弈或争夺",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-015",
+      "day": 4,
+      "family": "范围与限定",
+      "point": "〜限り（は）",
+      "meaning": "只要某种状态还持续着，就一直成立（只要…就…）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-016",
+      "day": 12,
+      "family": "范围与限定",
+      "point": "〜限りでは",
+      "meaning": "就我看到、听到、查到的有限范围来看（常接 見た・聞いた・調べた）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-017",
+      "day": 22,
+      "family": "范围与限定",
+      "point": "〜に限らず",
+      "meaning": "不光局限于 A，连 B、C 也全都一样（不仅限于…）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-018",
+      "day": 78,
+      "family": "范围与限定",
+      "point": "〜に限って / 〜に限り",
+      "meaning": "① 偏偏就在最倒霉/最意外的时刻或人身上（抱怨）；② 仅限今日/会员（商业公告用 に限り）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-019",
+      "day": 85,
+      "family": "范围与限定",
+      "point": "〜を除いて / 〜を除き",
+      "meaning": "把某个例外单独摘出去，其余全部如此（除了…之外）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-020",
+      "day": 87,
+      "family": "范围与限定",
+      "point": "〜を問わず",
+      "meaning": "不管什么条件都不计较、一视同仁（常接 年齢・性別・国籍・昼夜）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-021",
+      "day": 8,
+      "family": "列举与省去",
+      "point": "〜をはじめ（として）",
+      "meaning": "举出最有代表性的头号例子，其余同类也都包含（以…为首）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-022",
+      "day": 85,
+      "family": "列举与省去",
+      "point": "〜抜きで / 〜抜きに（して）",
+      "meaning": "① 省掉/不要某个配料或客套（お世辞抜きで）；② 少了某关键因素就干不成（〜抜きには〜ない）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-023",
+      "day": 5,
+      "family": "时间与契机",
+      "point": "〜に際して / 〜に際し",
+      "meaning": "在人生或公务的重大节点、正式仪式之际（比 N3 〜とき 庄重得多）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-024",
+      "day": 15,
+      "family": "时间与契机",
+      "point": "〜に当たり / 〜に当たって",
+      "meaning": "正当面临某件重要大事的开端之前，做好准备或致辞",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-025",
+      "day": 81,
+      "family": "时间与契机",
+      "point": "〜を契機に（して）",
+      "meaning": "以某件大事为转折点，之后局势发生重大转向（比 〜をきっかけに 更正式）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-026",
+      "day": 86,
+      "family": "时间与契机",
+      "point": "〜をきっかけに（して）",
+      "meaning": "以某个具体小事或偶遇为导火索/契机开始某事（日常到书面通吃）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-027",
+      "day": 9,
+      "family": "进行与趋势",
+      "point": "〜つつある",
+      "meaning": "某种大趋势正在一步步发生转变（书面语里的「正在逐渐…」）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-028",
+      "day": 84,
+      "family": "进行与趋势",
+      "point": "〜一方だ",
+      "meaning": "朝单一方向一路狂奔停不下来（往往越来越糟或越来越剧烈）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-029",
+      "day": 9,
+      "family": "次第家族",
+      "point": "〜次第（だ）",
+      "meaning": "① 一旦前面做完，立刻马上去做后面（一…就立刻…，后必为意志/未完成）；② 全取决于 N",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-030",
+      "day": 84,
+      "family": "次第家族",
+      "point": "〜次第で（は）",
+      "meaning": "取决于前项条件的不同，后项结果也会跟着变（视…情况而定）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-031",
+      "day": 10,
+      "family": "因果过量",
+      "point": "〜あまり / 〜あまりに",
+      "meaning": "因为某种情绪或程度「太过了头」，结果闹出意料之外的后果",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-032",
+      "day": 83,
+      "family": "因果过量",
+      "point": "〜ばかりに",
+      "meaning": "「都怪那一件小错/唯一原因」，结果酿成遗憾的坏后果（就因为…才落得…）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-033",
+      "day": 6,
+      "family": "逆接让步",
+      "point": "〜ものの",
+      "meaning": "虽然前面确实是真的，但后面却没像预想那样顺利（书面版「虽然…可是…」）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-034",
+      "day": 16,
+      "family": "逆接让步",
+      "point": "〜つつ（も）",
+      "meaning": "① 虽然心里明知如此，却还是忍不住做了相反的事（逆接）；② 一边…一边…（书面同时）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-035",
+      "day": 28,
+      "family": "逆接让步",
+      "point": "〜くせに",
+      "meaning": "明明自己条件/表现那样，居然还好意思…（强烈吐槽、鄙视、不满）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-036",
+      "day": 82,
+      "family": "逆接让步",
+      "point": "〜といっても",
+      "meaning": "话虽这么说，其实实际程度远没听起来那么夸张（修正预期）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-037",
+      "day": 10,
+      "family": "假设让步",
+      "point": "〜としても / 〜にしても",
+      "meaning": "退一万步讲，就算假设前面成立，后面结论照样不变",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-038",
+      "day": 22,
+      "family": "假设让步",
+      "point": "〜にしろ / 〜にせよ",
+      "meaning": "① 就算退一步说；② 无论是 A 还是 B（〜にしろ〜にしろ，无论哪种都一样）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-039",
+      "day": 11,
+      "family": "どころ家族",
+      "point": "〜どころか",
+      "meaning": "别提 A 了，非但没做到 A，反而连更离谱的 B 都出现了（远不止/恰恰相反）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-040",
+      "day": 23,
+      "family": "どころ家族",
+      "point": "〜どころではない",
+      "meaning": "眼下火烧眉毛或条件根本不允许，完全顾不上/谈不上做那件事",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-041",
+      "day": 6,
+      "family": "倾向与样子",
+      "point": "〜がちだ / 〜がちの",
+      "meaning": "老是容易偏向某种不太好的状态（常常/动不动就…）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-042",
+      "day": 17,
+      "family": "倾向与样子",
+      "point": "〜気味だ",
+      "meaning": "隐隐约约有点那股苗头/稍微偏了一点（多指身体不适或轻微趋势）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-043",
+      "day": 29,
+      "family": "倾向与样子",
+      "point": "〜げ / 〜げだ / 〜げに",
+      "meaning": "从对方神态表情里流露出的某种情绪模样（看起来像是…的样子）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-044",
+      "day": 81,
+      "family": "倾向与样子",
+      "point": "〜っぽい",
+      "meaning": "带有某种气质/颜色/脾气（孩子气、容易忘事、偏白），多含轻度吐槽或口语质感",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-045",
+      "day": 7,
+      "family": "可能性与绝无",
+      "point": "〜得る（うる / える）/ 〜得ない",
+      "meaning": "从逻辑或现实看「有可能发生 / 绝无可能」（书面高频：あり得る、起こり得る）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-046",
+      "day": 17,
+      "family": "可能性与绝无",
+      "point": "〜ようがない / 〜ようもない",
+      "meaning": "连个下手的方法或门路都没有，根本没法做（无从谈起）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-047",
+      "day": 28,
+      "family": "可能性与绝无",
+      "point": "〜っこない",
+      "meaning": "口语拍胸脯断定：绝对不可能、想都别想！",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-048",
+      "day": 80,
+      "family": "可能性与绝无",
+      "point": "〜ものか / 〜もんか",
+      "meaning": "强烈反问否定：怎么可能！打死我也不干！（绝不再去/绝不会输）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-049",
+      "day": 7,
+      "family": "もの家族",
+      "point": "〜ものだ（本来・感慨・回忆）",
+      "meaning": "① 世间常理本该如此；② 感叹时光/变化真惊人；③ た形+ものだ 回忆当年常常…",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-050",
+      "day": 18,
+      "family": "もの家族",
+      "point": "〜ものではない",
+      "meaning": "从社会常理和教养上讲「不应该做那样的事」（劝诫、叮嘱）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-051",
+      "day": 29,
+      "family": "もの家族",
+      "point": "〜というものではない",
+      "meaning": "并不是只要满足前面那样就万事大吉了（温和否定片面看法）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-052",
+      "day": 79,
+      "family": "もの家族",
+      "point": "〜ものだから / 〜もんだから",
+      "meaning": "因为某个客观无奈的小理由，结果就…（带辩解、不好意思的口吻）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-053",
+      "day": 12,
+      "family": "忍无可忍家族",
+      "point": "〜ずにはいられない",
+      "meaning": "情不自禁、发自内心按捺不住想做某事（忍不住笑/哭/吐槽/感叹）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-054",
+      "day": 24,
+      "family": "忍无可忍家族",
+      "point": "〜ないではいられない",
+      "meaning": "与 〜ずにはいられない 几乎同义，稍偏口语：实在忍不住不做某事",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-055",
+      "day": 13,
+      "family": "情绪极致家族",
+      "point": "〜てたまらない",
+      "meaning": "某种生理或心理感受强烈到受不了（想得要命/担心得要命/困得不行）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-056",
+      "day": 25,
+      "family": "情绪极致家族",
+      "point": "〜てならない",
+      "meaning": "自然而然涌上心头的强烈情感（比 たまらない 更书面、多用于思念/遗憾/担忧）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-057",
+      "day": 8,
+      "family": "二重否定委婉",
+      "point": "〜ないわけではない",
+      "meaning": "也不是说完全不…（话留三分余地，其实还是有一点的）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-058",
+      "day": 19,
+      "family": "二重否定委婉",
+      "point": "〜ないことはない",
+      "meaning": "不是没有可能/不是做不到（消极勉强承认：硬要说的话也不是不行）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-059",
+      "day": 30,
+      "family": "二重否定委婉",
+      "point": "〜というわけではない",
+      "meaning": "部分否定：并不是说前面那样就一定意味着…（打破绝对化误解）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-060",
+      "day": 78,
+      "family": "二重否定委婉",
+      "point": "〜わけがない",
+      "meaning": "按道理绝无可能、根本不可能！（比 はずがない 语气更强更笃定）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-061",
+      "day": 14,
+      "family": "回应与对应",
+      "point": "〜に応じて / 〜に応じ",
+      "meaning": "根据客观条件（预算/能力/季节/人数）灵活调整匹配",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-062",
+      "day": 30,
+      "family": "回应与对应",
+      "point": "〜に応えて / 〜に応え",
+      "meaning": "不辜负他人的期待、呼声、要求而给出行动回应",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-063",
+      "day": 18,
+      "family": "针对与相关",
+      "point": "〜に対して / 〜に対する",
+      "meaning": "① 面向某对象采取态度/措施；② 拿 A 和 B 形成鲜明对比（…のに対して）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-064",
+      "day": 31,
+      "family": "针对与相关",
+      "point": "〜に関して / 〜に関する",
+      "meaning": "关于某个议题及其周边相关联的一切（比 〜について 更书面正式、范围更广）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-065",
+      "day": 19,
+      "family": "前提与之上",
+      "point": "〜上で / 〜上の",
+      "meaning": "① 先彻底做完 A，在这个前提之上再做 B（〜た上で）；② 在某领域/层面上（〜上［じょう］）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-066",
+      "day": 32,
+      "family": "前提与之上",
+      "point": "〜上（に）",
+      "meaning": "好上加好，或雪上加霜（不但 A，而且还加上同方向的 B）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-067",
+      "day": 20,
+      "family": "既然与以上",
+      "point": "〜以上（は）",
+      "meaning": "既然已经成为既定事实或既然下了决心，就理所当然必须承担到底",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-068",
+      "day": 33,
+      "family": "既然与以上",
+      "point": "〜からには",
+      "meaning": "既然都…了，那就一定要…！（比 以上（は） 主观斗志与情感色彩更浓）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-069",
+      "day": 11,
+      "family": "不仅而且",
+      "point": "〜ばかりか",
+      "meaning": "不仅 A，甚至连程度更惊人的 B 也…（书面递进，常配 〜まで / 〜さえ）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-070",
+      "day": 23,
+      "family": "不仅而且",
+      "point": "〜のみならず",
+      "meaning": "极其正式的书面语：不仅仅 A，而且 B 也…（演讲、论文、新闻高频）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-071",
+      "day": 35,
+      "family": "不仅而且",
+      "point": "〜にとどまらず",
+      "meaning": "没有停留在 A 的小圈子里，而是进一步扩散到了 B",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-072",
+      "day": 21,
+      "family": "不论不管",
+      "point": "〜にかかわらず / 〜にもかかわらず",
+      "meaning": "【必辨双胞胎】① にかかわらず = 不论（晴雨/经验/赞否）；② にもかかわらず = 尽管（逆接）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-073",
+      "day": 35,
+      "family": "不论不管",
+      "point": "〜をよそに",
+      "meaning": "全然不顾周围人的担心、反对或议论，我行我素地干自己的事",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-074",
+      "day": 13,
+      "family": "虽然但是进阶",
+      "point": "〜とはいえ",
+      "meaning": "话虽这么说（承认前半事实），但实际上还没到那种程度/不能掉以轻心",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-075",
+      "day": 25,
+      "family": "虽然但是进阶",
+      "point": "〜とはいうものの",
+      "meaning": "虽说是那样没错，但现实摆在眼前还是有落差（比 ものの 多一层引述让步）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-076",
+      "day": 37,
+      "family": "虽然但是进阶",
+      "point": "〜ことは〜が",
+      "meaning": "先勉强承认一件事（做是做了/懂是懂了），紧接着转折说出不足",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-077",
+      "day": 14,
+      "family": "一瞬间接连",
+      "point": "〜た途端（に）",
+      "meaning": "就在 A 刚完成的下一毫秒，意想不到的 B 猛然发生了",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-078",
+      "day": 26,
+      "family": "一瞬间接连",
+      "point": "〜かと思うと / 〜かと思ったら",
+      "meaning": "前脚刚觉得发生 A，一眨眼马上变成 B（快得让人反应不过来，常用于他人或天气）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-079",
+      "day": 38,
+      "family": "一瞬间接连",
+      "point": "〜か〜ないかのうちに",
+      "meaning": "A 几乎还没来得及彻底结束，B 就迫不及待紧贴着发生了",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-080",
+      "day": 26,
+      "family": "刚完成与趁早",
+      "point": "〜てからでないと / 〜てからでなければ",
+      "meaning": "非得先把 A 做完了才行，不然 B 绝对办不成（硬前置条件）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-081",
+      "day": 38,
+      "family": "刚完成与趁早",
+      "point": "〜ないうちに",
+      "meaning": "趁着坏变化还没来之前赶紧把事办了（趁还没忘/趁天还没黑）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-082",
+      "day": 27,
+      "family": "既然顺便与趁机",
+      "point": "〜ついでに",
+      "meaning": "顺手牵羊式做副业：办主事 A 的时候顺路把小事 B 一块办了",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-083",
+      "day": 39,
+      "family": "既然顺便与趁机",
+      "point": "〜がてら",
+      "meaning": "更雅致书面的「顺便」：一边干件轻松事，同时达成另一目的（散歩がてら）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-084",
+      "day": 31,
+      "family": "彻底与做到头",
+      "point": "〜切る / 〜切れる / 〜切れない",
+      "meaning": "① 彻底做完/到达极限（読み切る、疲れ切る、言い切る）；② 多到/重到根本做不完（数え切れない）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-085",
+      "day": 43,
+      "family": "彻底与做到头",
+      "point": "〜抜く",
+      "meaning": "顶着巨大困难咬牙坚持到最后彻底完成（やり抜く、考え抜く、走り抜く）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-086",
+      "day": 32,
+      "family": "反复与只顾",
+      "point": "〜てばかりいる / 〜ばかりだ",
+      "meaning": "老是干同一件事（带不满吐槽）；与「〜一方だ」近义的「〜ばかりだ（越来越糟）」",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-087",
+      "day": 44,
+      "family": "反复与只顾",
+      "point": "〜っぱなし",
+      "meaning": "做了个动作就扔在那儿不管了（门开着不关、灯亮着不关、站了一整天）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-088",
+      "day": 33,
+      "family": "结果与末路",
+      "point": "〜末（に） / 〜の末（に）",
+      "meaning": "历经漫长波折、纠结或努力之后，终于迎来的最终结局",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-089",
+      "day": 45,
+      "family": "结果与末路",
+      "point": "〜あげく（に）",
+      "meaning": "折腾了半天，最后竟然落得个糟糕、白费力气或荒唐的坏结局",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-090",
+      "day": 20,
+      "family": "因果书面组",
+      "point": "〜につき",
+      "meaning": "极简告示牌/公文口吻的「因为…」（立入禁止、改装中につき休業）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-091",
+      "day": 34,
+      "family": "因果书面组",
+      "point": "〜ことから",
+      "meaning": "正因为某个特征或线索，由此得名、由此判断或引发某事",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-092",
+      "day": 46,
+      "family": "因果书面组",
+      "point": "〜ことだから",
+      "meaning": "以我平时对某人性格的了解，他肯定会…（熟人推测）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-093",
+      "day": 21,
+      "family": "正因与既然",
+      "point": "〜からこそ",
+      "meaning": "恰恰正是因为这个理由（排他性强调），才格外如此",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-094",
+      "day": 35,
+      "family": "正因与既然",
+      "point": "〜だけに",
+      "meaning": "① 正因为程度非比寻常，后果/感受也相应加倍；② 不愧是符合该身份的表现",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-095",
+      "day": 47,
+      "family": "正因与既然",
+      "point": "〜だけあって",
+      "meaning": "果然名不虚传、不愧是…（只用于高度夸赞、佩服）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-096",
+      "day": 36,
+      "family": "不仅如此还",
+      "point": "〜ばかりでなく",
+      "meaning": "不仅如此，而且还…（常呼应 〜も，比 〜だけでなく 稍正式）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-097",
+      "day": 48,
+      "family": "不仅如此还",
+      "point": "〜に加えて / 〜に加え",
+      "meaning": "在原本就已经存在的 A 之上，雪上加霜或锦上添花地再加上 B",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-098",
+      "day": 24,
+      "family": "不管条件与立场",
+      "point": "〜にかかわりなく",
+      "meaning": "与某条件完全无关（比 〜にかかわらず 更书面正式，常用于制度条文）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-099",
+      "day": 36,
+      "family": "不管条件与立场",
+      "point": "〜はともかく（として）",
+      "meaning": "先把 A 搁在一边暂且不谈，眼下最要紧/最突出的是 B",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-100",
+      "day": 48,
+      "family": "不管条件与立场",
+      "point": "〜はさておき",
+      "meaning": "先把某议题暂时搁置，赶紧进入正题（常用于开会、演讲、写文章）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-101",
+      "day": 37,
+      "family": "通过与借助",
+      "point": "〜を通じて / 〜を通して",
+      "meaning": "① 通过某媒介/渠道/中间人；② 贯穿整个时间段（一年を通じて）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-102",
+      "day": 49,
+      "family": "通过与借助",
+      "point": "〜をもって",
+      "meaning": "① 以某时刻作为正式截止/结束（本日をもって）；② 凭借某种手段/诚意（书面极正式）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-103",
+      "day": 27,
+      "family": "视角与立场",
+      "point": "〜からすると / 〜からすれば",
+      "meaning": "① 站在某人立场上看；② 从某条线索/迹象来推断",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-104",
+      "day": 39,
+      "family": "视角与立场",
+      "point": "〜から見ると / 〜から見れば",
+      "meaning": "从某个具体角度、外部视角或客观数据去看待（外人眼里看日本）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-105",
+      "day": 51,
+      "family": "视角与立场",
+      "point": "〜にしてみれば / 〜にすれば",
+      "meaning": "设身处地替某个人着想：站在他的处境想想，人家也很难/也会那么想",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-106",
+      "day": 38,
+      "family": "衡量与评价",
+      "point": "〜からいうと / 〜からいえば",
+      "meaning": "单从某个维度（成本/实力/性格）来说的话",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-107",
+      "day": 50,
+      "family": "衡量与评价",
+      "point": "〜にしては",
+      "meaning": "照他这个身份/年龄/价位来看，实际表现却出乎意料（反差评价）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-108",
+      "day": 40,
+      "family": "符合与相称",
+      "point": "〜にふさわしい",
+      "meaning": "跟某身份、场合或称号严丝合缝地般配（配得上、相称）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-109",
+      "day": 52,
+      "family": "符合与相称",
+      "point": "〜だけある",
+      "meaning": "放在句尾赞叹：不愧是…、果然有两把刷子（だけあって 的结句版）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-110",
+      "day": 40,
+      "family": "标准与沿袭",
+      "point": "〜に沿って / 〜に沿い",
+      "meaning": "① 沿着海岸/铁路线走；② 顺着既定方针、计划或主题展开（不跑偏）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-111",
+      "day": 52,
+      "family": "标准与沿袭",
+      "point": "〜にしたがい / 〜に準じて",
+      "meaning": "参照某个现行标准或规则同样适用（比照…执行）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-112",
+      "day": 41,
+      "family": "反抗与违背",
+      "point": "〜に反して / 〜に反し",
+      "meaning": "与大家的预想、期待、意愿或规则完全背道而驰（事与愿违/违反）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-113",
+      "day": 53,
+      "family": "反抗与违背",
+      "point": "〜に反比例して / 〜とは裏腹に",
+      "meaning": "表面上的样子和内心真实想法（或实际结果）完全拧着反着来",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-114",
+      "day": 34,
+      "family": "比较与不如",
+      "point": "〜に比べ（て） / 〜に比べれば",
+      "meaning": "拿两者放一起比（书面常省略 て 直接用 に比べ）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-115",
+      "day": 45,
+      "family": "比较与不如",
+      "point": "〜に越したことはない",
+      "meaning": "没有比这更好的了，还是那样最稳妥（越…越好，最好还是…）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-116",
+      "day": 57,
+      "family": "比较与不如",
+      "point": "〜よりほかない",
+      "meaning": "比 〜ほかない 语气更重的唯一退路：除了这么做实在别无他法",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-117",
+      "day": 41,
+      "family": "极端程度",
+      "point": "〜ほど〜はない",
+      "meaning": "最高级：世上再没有比这更…的了（无出其右）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-118",
+      "day": 53,
+      "family": "极端程度",
+      "point": "〜くらいなら / 〜ぐらいなら",
+      "meaning": "与其屈辱/痛苦地做 A，我宁可选择 B！（宁死不屈式对比）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-119",
+      "day": 42,
+      "family": "仅仅与绝非",
+      "point": "〜にすぎない",
+      "meaning": "轻描淡写往下压：不过仅仅只是…罢了（没什么大不了）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-120",
+      "day": 54,
+      "family": "仅仅与绝非",
+      "point": "〜にほかならない",
+      "meaning": "斩钉截铁画等号：不是别的，正是…！（书面极强断定）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-121",
+      "day": 42,
+      "family": "理所当然与难怪",
+      "point": "〜のも無理はない / 〜のももっともだ",
+      "meaning": "站在人之常情上表示理解：人家那样生气/惊讶也是情有可原、难怪如此",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-122",
+      "day": 54,
+      "family": "理所当然与难怪",
+      "point": "〜はずだ / 〜わけだ（N2深度辨析）",
+      "meaning": "N2 高频复考区分：はずだ = 事前按依据推理「理应如此」；わけだ = 看到结果后恍然大悟「怪不得」",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-123",
+      "day": 37,
+      "family": "绝非小事与充满",
+      "point": "〜だらけ",
+      "meaning": "满眼全是不想要的脏乱差或麻烦（满是错字、满身是泥、满是伤痕）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-124",
+      "day": 49,
+      "family": "绝非小事与充满",
+      "point": "〜まみれ",
+      "meaning": "浑身上下糊满液体、灰尘、汗水或泥巴（血まみれ、汗まみれ、借金まみれ）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-125",
+      "day": 61,
+      "family": "绝非小事与充满",
+      "point": "〜ずくめ",
+      "meaning": "清一色全都是同一样（黒ずくめ 一身黑；いいことずくめ 好事连连）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-126",
+      "day": 43,
+      "family": "顺应与乘势",
+      "point": "〜にかけて",
+      "meaning": "从时间/空间 A 一带一直延续笼罩到 B 一带（界限柔和，不像 まで 那么死板）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-127",
+      "day": 55,
+      "family": "顺应与乘势",
+      "point": "〜にかけては",
+      "meaning": "单论这一项绝活/专长，没人比得过他！（后必接高度夸奖）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-128",
+      "day": 44,
+      "family": "关系与无关",
+      "point": "〜をめぐり / 〜に関わらず",
+      "meaning": "直接牵扯到生死、名誉、命运等重大根基（动词句型：命にかかわる、信用にかかわる）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-129",
+      "day": 56,
+      "family": "关系与无关",
+      "point": "〜とは関係なく / 〜を抜きにしては",
+      "meaning": "要是少了这个核心角色/条件，这件事根本就谈不上、干不成",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-130",
+      "day": 44,
+      "family": "不顾与无视",
+      "point": "〜をものともせず（に）",
+      "meaning": "压根没把巨大的困难、伤痛或逆境当回事，硬生生顶着冲过去",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-131",
+      "day": 57,
+      "family": "不顾与无视",
+      "point": "〜をきっかけとして / 〜を皮切りに（して）",
+      "meaning": "以 A 作为第一炮/序幕，后面接二连三爆发一连串同类型事件",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-132",
+      "day": 45,
+      "family": "趁势与正逢",
+      "point": "〜際（に） / 〜折（に）",
+      "meaning": "更雅致、带书信寒暄感的「在那个时候/借那个机会」（お立ち寄りの折には）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-133",
+      "day": 58,
+      "family": "趁势与正逢",
+      "point": "〜にあたらない",
+      "meaning": "根本犯不着、不值得（驚くにあたらない = 丝毫不值得大惊小怪）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-134",
+      "day": 46,
+      "family": "既然如此与干脆",
+      "point": "〜くらい / 〜ほど（程度举例）",
+      "meaning": "N2 程度夸张表达：忙到连饭都顾不上吃、感动到说不出话",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-135",
+      "day": 59,
+      "family": "既然如此与干脆",
+      "point": "〜だけに（反差）/ 〜だけましだ",
+      "meaning": "虽说情况不理想，但好歹还留了这点安慰，已经算不错了（总比…强）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-136",
+      "day": 47,
+      "family": "只限于与专门",
+      "point": "〜ばかり（原因/刚刚/光顾）",
+      "meaning": "N2 梳理 ばかり 高阶义：「〜てばかり」「〜ばかりか」「〜ばかりに」「〜んばかり（差点就要…）」",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-137",
+      "day": 60,
+      "family": "只限于与专门",
+      "point": "〜だけ（は） / 〜だけのことはある",
+      "meaning": "付出了那么多心血/价钱，结果确实值回票价、不负所望",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-138",
+      "day": 47,
+      "family": "无论如何与总归",
+      "point": "〜に違いない",
+      "meaning": "说话人凭直觉或线索百分之九十九确信：肯定没错、一定是！",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-139",
+      "day": 61,
+      "family": "无论如何与总归",
+      "point": "〜に相違ない",
+      "meaning": "に違いない 的硬核书面文言版：毫无疑问、必然如此（评论/法庭/报告高频）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-140",
+      "day": 50,
+      "family": "与其不如与宁可",
+      "point": "〜よりむしろ",
+      "meaning": "比起说它是 A，倒不如说更接近 B（重新定性或做选择）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-141",
+      "day": 62,
+      "family": "与其不如与宁可",
+      "point": "〜というか〜というか",
+      "meaning": "一时找不准最精准的词形容：该说是 A 呢，还是说 B 呢…",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-142",
+      "day": 51,
+      "family": "只要就与一旦",
+      "point": "〜さえ〜ば",
+      "meaning": "把全部条件压缩到唯一底线：只要满足这唯一一条，其他全都能解决！",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-143",
+      "day": 63,
+      "family": "只要就与一旦",
+      "point": "〜でさえ / 〜さえ",
+      "meaning": "举出最极端的例子：连那么厉害/那么简单的对象都这样，别人更不用说了",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-144",
+      "day": 54,
+      "family": "连都不与甚至",
+      "point": "〜すら / 〜ですら",
+      "meaning": "〜さえ 的书面硬核版：甚至连最起码的…都没有（多带强烈反差或批判）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-145",
+      "day": 66,
+      "family": "连都不与甚至",
+      "point": "〜はおろか",
+      "meaning": "别提程度高的 A 了，就连最基本、门槛最低的 B 都没做到！",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-146",
+      "day": 55,
+      "family": "全靠与托福",
+      "point": "〜おかげで / 〜せいで（N2复合）",
+      "meaning": "N2 考场陷阱：用「〜おかげで」故意说反话讽刺，以及与「〜ばかりに」「〜あまり」区分",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-147",
+      "day": 67,
+      "family": "全靠与托福",
+      "point": "〜あっての",
+      "meaning": "全靠有前面 N1 的存在，后面 N2 才能成立（没有 A 就没有 B）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-148",
+      "day": 56,
+      "family": "传闻与据说",
+      "point": "〜とのことだ",
+      "meaning": "商务、新闻或转述留言的正式「据说/对方转告说」（比 そうだ 更正式礼貌）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-149",
+      "day": 68,
+      "family": "传闻与据说",
+      "point": "〜ということだ / 〜とか",
+      "meaning": "① 正式转述听闻；② 归纳总结「也就是说…」；③ 〜とか 表不确定的小道传闻「听说好像…」",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-150",
+      "day": 58,
+      "family": "正因为与岂止",
+      "point": "〜どころの騒ぎではない",
+      "meaning": "程度远超「有点…」，简直夸张到没边了（岂止是…那么简单）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-151",
+      "day": 70,
+      "family": "正因为与岂止",
+      "point": "〜てはいられない",
+      "meaning": "形势逼人或心里着急，再也坐不住/不能继续这么耗下去了",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-152",
+      "day": 58,
+      "family": "无意与不知不觉",
+      "point": "〜うちに / 〜ないうちに（深化）",
+      "meaning": "N2 深化考「在持续做 A 的过程中，不知不觉自然发生了 B」（聴いているうちに慣れた）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-153",
+      "day": 70,
+      "family": "无意与不知不觉",
+      "point": "〜てからというもの",
+      "meaning": "自从那次关键事件之后，后面的状态就一直持续改变了（前后判若两人）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-154",
+      "day": 59,
+      "family": "刚一就与每次",
+      "point": "〜たびに",
+      "meaning": "每一次发生 A，都必定同步触发 B（每逢…就…）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-155",
+      "day": 71,
+      "family": "刚一就与每次",
+      "point": "〜につけ / 〜につけて（も）",
+      "meaning": "① 每逢见到/想起某事就自然涌起某种感慨（見るにつけ）；② 无论正反两面（良いにつけ悪いにつけ）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-156",
+      "day": 60,
+      "family": "只要一就与干脆",
+      "point": "〜ならまだしも",
+      "meaning": "要是前面那点小错那倒还勉强能原谅，可现在这也太过分了！",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-157",
+      "day": 72,
+      "family": "只要一就与干脆",
+      "point": "〜くらいだから / 〜ほどだから",
+      "meaning": "连极端例子都这样了，更何况普通情况呢！（以极端推常识）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-158",
+      "day": 49,
+      "family": "敬语与郑重句型",
+      "point": "〜させていただく（N2深化）",
+      "meaning": "征得许可并怀着感激来做某事（商务开场白、公告、致谢高频，辨析滥用陷阱）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-159",
+      "day": 62,
+      "family": "敬语与郑重句型",
+      "point": "〜ていただく / 〜てくださる / 〜てさしあげる",
+      "meaning": "N2 听力问题 1/2/4 必杀技：一秒锁定「谁给谁做、主语到底是谁」",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-160",
+      "day": 73,
+      "family": "敬语与郑重句型",
+      "point": "〜お〜になる / 〜お〜する（謙譲・尊敬）",
+      "meaning": "N2 商务听力核心：区分「对方尊贵的动作」与「我方恭敬地为对方效劳」",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-161",
+      "day": 63,
+      "family": "假定与反事实",
+      "point": "〜ものなら",
+      "meaning": "① 接可能形：要是真能做到的话真想…（明知极难实现的愿望）；② 接意志形：要是敢做的话后果不堪设想",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-162",
+      "day": 73,
+      "family": "假定与反事实",
+      "point": "〜としたら / 〜とすれば",
+      "meaning": "假设真出现某种情况的话（基于假设展开推理或表态）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-163",
+      "day": 64,
+      "family": "反问与感叹",
+      "point": "〜ないだろうか / 〜のではないだろうか",
+      "meaning": "学术与评论委婉提出自己核心观点：难道不是这样吗？（我认为大概如此）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-164",
+      "day": 74,
+      "family": "反问与感叹",
+      "point": "〜ことか / 〜ことだろう",
+      "meaning": "书面强烈感叹：那是多么令人…啊！不知有多少次…啊！",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-165",
+      "day": 64,
+      "family": "限定与唯一",
+      "point": "〜しかない / 〜より仕方がない",
+      "meaning": "口语最常用：没办法，只能这么办了（与 ざるを得ない / ほかない 做全套收束对比）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-166",
+      "day": 74,
+      "family": "限定与唯一",
+      "point": "〜だけだ / 〜ばかりだ（限定收束）",
+      "meaning": "除了这么做别无他法，或仅仅如此别无深意（あとは結果を待つだけだ）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-167",
+      "day": 65,
+      "family": "话题引出与定义",
+      "point": "〜といえば / 〜といったら",
+      "meaning": "① 提起某个词立刻联想到最典型代表；② 顺着刚才的话茬岔开引出新话题",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-168",
+      "day": 75,
+      "family": "话题引出与定义",
+      "point": "〜というと / 〜というのは",
+      "meaning": "① 追问确认「你说的那个指的是…吗？」；② 一说到某事物，通常给人的普遍印象",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-169",
+      "day": 65,
+      "family": "书面连接与原因",
+      "point": "〜ため（に） / 〜ゆえ（に）",
+      "meaning": "极高雅书面因果：正因如此（若さゆえの過ち = 年轻气盛犯的错）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-170",
+      "day": 75,
+      "family": "书面连接与原因",
+      "point": "〜につき / 〜によって（深化）",
+      "meaning": "N2 阅读必考四义总清点：① 手段方法；② 原因；③ 被动行为者；④ 因人/因地而异（人によって違う）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-171",
+      "day": 66,
+      "family": "命令与劝告书面",
+      "point": "〜こと（公文指示）",
+      "meaning": "公告、试卷说明、制度条文的硬性规定：必须… / 不得…",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-172",
+      "day": 75,
+      "family": "命令与劝告书面",
+      "point": "〜べきだ / 〜べきではない（深化）",
+      "meaning": "从道义、常识或长远利益出发「理应做 / 不该做」（区分 なければならない 外部硬义务）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-173",
+      "day": 67,
+      "family": "顺手与趁便进阶",
+      "point": "〜ついでに / 〜かたわら",
+      "meaning": "一边干着本职主业，同时在业余坚持做另一件很有分量的事（斜杠青年句型）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-174",
+      "day": 76,
+      "family": "顺手与趁便进阶",
+      "point": "〜ながら（も）",
+      "meaning": "N2 深化逆接用法：虽然处于某种不利条件，却依然做到令人佩服的事（狭いながらも楽しい）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-175",
+      "day": 68,
+      "family": "范围与极限",
+      "point": "〜に至るまで",
+      "meaning": "从头到尾无一遗漏，甚至细微到连最后一环都包圆了（从大到小全覆盖）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-176",
+      "day": 76,
+      "family": "范围与极限",
+      "point": "〜にわたって / 〜にわたり",
+      "meaning": "横跨漫长时间、广阔地域或众多领域（強調规模宏大：三日間にわたって、十年にわたり）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-177",
+      "day": 69,
+      "family": "状态与一味",
+      "point": "〜きり / 〜っきり",
+      "meaning": "① 做了那一次之后就再也没下文了（会ったきり）；② 只剩下那么一丁点（二人っきり）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-178",
+      "day": 77,
+      "family": "状态与一味",
+      "point": "〜まま（N2书面深化）",
+      "meaning": "保持原样未变；N2 重点考「〜たままにする（放任不管）」与「思うがまま（随心所欲）」",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-179",
+      "day": 69,
+      "family": "对比与与其",
+      "point": "〜反面 / 〜半面",
+      "meaning": "同一件事一体两面：拥有某种优点的同时，背面必然伴随某种缺点或代价",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-180",
+      "day": 77,
+      "family": "对比与与其",
+      "point": "〜反面 vs 〜一方（で） 终极对比",
+      "meaning": "N2 阅读与语法压轴辨析：一秒分清何时填 反面、何时填 一方で",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-181",
+      "day": 71,
+      "family": "列举与典型",
+      "point": "〜とか〜とか / 〜やら〜やら",
+      "meaning": "乱七八糟一大堆事挤在一起（多带焦头烂额、复杂难言的情绪）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-182",
+      "day": 79,
+      "family": "列举与典型",
+      "point": "〜なり〜なり",
+      "meaning": "随便举两个可行例子给对方提建议：干点 A 也好 B 也好，总之别干愣着",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-183",
+      "day": 72,
+      "family": "不顾一切与顺便",
+      "point": "〜てでも",
+      "meaning": "哪怕付出巨大代价、采用极端手段，也非要做成某事（就算借钱也要/就算熬夜也要）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-184",
+      "day": 80,
+      "family": "不顾一切与顺便",
+      "point": "〜てまで",
+      "meaning": "居然做到那么极端的地步去干某事（多带惊讶、佩服或不解：何必做到那种份上）",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-185",
+      "day": 88,
+      "family": "程度与绝不",
+      "point": "〜っこない / 〜ようがない / 〜わけがない 三连总决算",
+      "meaning": "考前终极清理：口语断言 っこない vs 无计可施 ようがない vs 道理不通 わけがない",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-186",
+      "day": 88,
+      "family": "程度与绝不",
+      "point": "〜ざるを得ない / 〜わけにはいかない / 〜ずにはいられない 三连总决算",
+      "meaning": "外部逼迫 ざるを得ない vs 身份道义 わけにはいかない vs 情感难抑 ずにはいられない",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-187",
+      "day": 89,
+      "family": "书面逻辑收网",
+      "point": "〜に伴って / 〜につれて / 〜にしたがって 三连总决算",
+      "meaning": "新闻阅读与排序题必考三姐妹最终校准",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-188",
+      "day": 89,
+      "family": "书面逻辑收网",
+      "point": "〜かねる / 〜かねない / 〜がたい / 〜得る 四连总决算",
+      "meaning": "N2 动词ます形复合语法终极总决算",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-189",
+      "day": 90,
+      "family": "总复习与阅读骨架",
+      "point": "〜をめぐって / 〜に基づいて / 〜に沿って / 〜に反して 新闻骨架总复盘",
+      "meaning": "抓准这四个路标，看 800 字 N2 长文章三秒锁定「争议焦点、依据、方向、转折」",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    },
+    {
+      "id": "N2G-190",
+      "day": 90,
+      "family": "总复习与阅读骨架",
+      "point": "〜ものの / 〜とはいえ / 〜どころか / 〜ばかりか 转折递进总复盘",
+      "meaning": "凡见这四个词，前面全当铺垫、后面才是作者和说话人真正要考你的答案！",
+      "status": "gray",
+      "streak": 0,
+      "ok_days": [],
+      "fsrs": {
+        "s": 1.0,
+        "d": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_review": "",
+        "due": "20261206"
+      }
+    }
+  ]
 }
