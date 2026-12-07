@@ -2693,7 +2693,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v129"
+SW_CACHE_NAME = "n3-studio-tutor-v130"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -4101,15 +4101,18 @@ html = r"""<!DOCTYPE html>
     font-size: 16.5px;
     line-height: 1.54;
   }
-  .dlg.is-veiled .dlg-row:not(.is-peeked) .dlg-ja {
+  .dlg.is-veiled .dlg-row:not(.is-peeked) .dlg-ja,
+  .dlg.is-veiled .dlg-row:not(.is-peeked) .dlg-zh {
     filter: blur(5.5px);
-    opacity: 0.36;
+    opacity: 0.30;
     user-select: none;
+    transition: filter 0.22s ease, opacity 0.22s ease;
   }
   .dlg.is-veiled .dlg-row:not(.is-peeked) .w-tok {
     pointer-events: none;
   }
-  .dlg.is-veiled .dlg-row.is-peeked .dlg-ja {
+  .dlg.is-veiled .dlg-row.is-peeked .dlg-ja,
+  .dlg.is-veiled .dlg-row.is-peeked .dlg-zh {
     filter: none;
     opacity: 1;
   }
@@ -11520,7 +11523,8 @@ html = r"""<!DOCTYPE html>
     margin: 14px auto 0;
     padding: 6px 2px 2px;
   }
-  .listen-medallion-wrap .lis-dock.is-inline-blind .lis-play-btn {
+  .listen-medallion-wrap .lis-dock.is-inline-blind .lis-play-btn,
+  .lis-micro-blind .lis-dock.is-inline-blind .lis-play-btn {
     display: none;
   }
   .n2-clue-card .lis-dock.is-inline-blind {
@@ -11659,6 +11663,168 @@ html = r"""<!DOCTYPE html>
     border-left-color: var(--ochre);
     background: var(--slip-bg);
   }
+  /* v128 Kawase Hasui Micro-Listening Chunk Studio (分段微精听 | 整段模考) */
+  .lis-mode-seg {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--soft-bg);
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .lis-mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-3);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1;
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+  .lis-mode-btn.is-on {
+    background: var(--sheet-top);
+    color: var(--sumi);
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(10, 18, 30, 0.10), inset 0 1px 0 var(--card-rim);
+  }
+  .lis-chunk-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--hairline);
+    flex-shrink: 0;
+  }
+  .lis-chunk-steps {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .lis-chunk-steps::-webkit-scrollbar { display: none; }
+  .lis-chunk-step {
+    position: relative;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-3);
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  }
+  .lis-chunk-step.is-visited {
+    color: var(--moss);
+  }
+  .lis-chunk-step.is-active {
+    color: var(--sumi);
+    background: var(--slip-bg);
+    border-color: var(--hairline-strong);
+  }
+  .lis-chunk-step.is-active::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 99px;
+    background: var(--ochre);
+  }
+  .lis-chunk-meta {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .lis-micro-stage {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lis-micro-blind {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0 4px;
+    gap: 10px;
+  }
+  .lis-micro-caption {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+  .lis-chunk-box {
+    width: 100%;
+    text-align: left;
+    padding: 12px 0 6px;
+  }
+  .quiz-focal:has(.lis-chunk-box) {
+    justify-content: flex-start;
+    padding-top: 2px;
+  }
+  .lis-chunk-box .dlg {
+    gap: 10px;
+  }
+  .lis-chunk-box .dlg-ja {
+    font-size: 17px;
+    line-height: 1.56;
+  }
+  .lis-chunk-box .dlg-zh {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 4px;
+    color: var(--ink-3);
+  }
+  .lis-micro-rwl-bar {
+    width: min(340px, 100%);
+    margin: 4px auto 0;
+  }
+  .lis-chunk-box + .lis-dock {
+    width: 100%;
+    margin: 6px 0 0;
+    padding: 6px 0 2px;
+    border-top: 1px solid var(--hairline);
+  }
+  .lis-chunk-box + .lis-dock .lis-play-btn {
+    display: inline-flex;
+  }
+  .lis-micro-jump-link {
+    border: none;
+    background: transparent;
+    color: var(--ink-3);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    padding: 6px 4px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .lis-micro-jump-link:hover {
+    color: var(--sumi);
+  }
   @media (max-height: 700px) {
     .dlg.is-long .dlg-ja {
       font-size: 15.5px;
@@ -11670,6 +11836,32 @@ html = r"""<!DOCTYPE html>
     }
     .lis-scrub-row {
       min-height: 32px;
+    }
+    .lis-chunk-nav {
+      padding: 4px 0 6px;
+      margin-bottom: 2px;
+    }
+    .lis-micro-blind {
+      padding: 6px 0 2px;
+      gap: 6px;
+    }
+    .lis-micro-blind .listen-medallion {
+      width: 68px;
+      height: 68px;
+    }
+    .lis-chunk-box {
+      padding: 10px 0 4px;
+    }
+    .lis-chunk-box .dlg {
+      gap: 8px;
+    }
+    .lis-chunk-box .dlg-ja {
+      font-size: 15px;
+      line-height: 1.46;
+    }
+    .lis-chunk-box .dlg-zh {
+      font-size: 12px;
+      line-height: 1.42;
     }
   }
   .vc-focal-slot {
@@ -15483,14 +15675,17 @@ function renderDialogueHTML(fullJa, ans, zh, qObj) {
   const ja = splitSpeakerLines(fullJa);
   if (ja.length < 2 || ja.some(l => !l.who)) return "";
   const zl = splitSpeakerLines(zh);
-  const zhOk = zl.length === ja.length && zl.every(l => l.who);
+  const turnsZh = (qObj && Array.isArray(qObj.turns_zh) && qObj.turns_zh.length === ja.length) ? qObj.turns_zh : null;
+  const zhOk = !turnsZh && zl.length === ja.length && zl.every(l => l.who);
+  const hasLineZh = !!(turnsZh || zhOk);
   const interactive = !!(qObj && qObj.is_listening);
   const isLong = ja.length >= 5 || !!(qObj && qObj.is_long_listening);
   const qJa = interactive ? String(qObj.question_ja || (qObj.listen_parts && qObj.listen_parts.q_ja) || "").trim() : "";
+  const qZh = interactive ? String(qObj.question_zh || "").trim() : "";
   const dlgCls = `dlg${isLong ? " is-long" : ""}${interactive && lisVeilOn ? " is-veiled" : ""}`;
   const rowsHtml = ja.map((l, i) => {
     const isAns = ans && l.text.indexOf(ans) >= 0;
-    const zhTxt = zhOk ? zl[i].text.replace(/^「|」$/g, "") : "";
+    const zhTxt = turnsZh ? String(turnsZh[i] || "") : (zhOk ? zl[i].text.replace(/^「|」$/g, "") : "");
     const spkCls = (interactive && lisActiveTurn === i) ? " is-speaking" : "";
     const lpCls = (interactive && lisLoopTurn === i) ? " is-looped" : "";
     const pkCls = (interactive && lisVeilOn && lisPeekedTurn === i) ? " is-peeked" : "";
@@ -15499,9 +15694,9 @@ function renderDialogueHTML(fullJa, ans, zh, qObj) {
   }).join("");
   const qIdx = ja.length;
   const qRowHtml = qJa
-    ? `<div class="dlg-row is-clickable is-q-row${lisActiveTurn === qIdx ? " is-speaking" : ""}${lisLoopTurn === qIdx ? " is-looped" : ""}${lisVeilOn && lisPeekedTurn === qIdx ? " is-peeked" : ""}" data-turn-idx="${qIdx}" onclick="playListeningTurn(${qIdx}, event)"><span class="dlg-who">問</span><div><div class="dlg-ja">${annotateJapanese(qJa)}</div></div></div>`
+    ? `<div class="dlg-row is-clickable is-q-row${lisActiveTurn === qIdx ? " is-speaking" : ""}${lisLoopTurn === qIdx ? " is-looped" : ""}${lisVeilOn && lisPeekedTurn === qIdx ? " is-peeked" : ""}" data-turn-idx="${qIdx}" onclick="playListeningTurn(${qIdx}, event)"><span class="dlg-who">問</span><div><div class="dlg-ja">${annotateJapanese(qJa)}</div>${qZh ? `<div class="dlg-zh">${escapeHtml(qZh)}</div>` : ""}</div></div>`
     : "";
-  return `<div class="${dlgCls}" id="lis-dlg-box">${rowsHtml}${qRowHtml}</div>${!zhOk && zh ? `<p class="result-zh">${escapeHtml(zh)}</p>` : ""}`;
+  return `<div class="${dlgCls}" id="lis-dlg-box">${rowsHtml}${qRowHtml}</div>${!hasLineZh && zh ? `<p class="result-zh">${escapeHtml(zh)}</p>` : ""}`;
 }
 
 const audioBlobMap = new Map();
@@ -15539,9 +15734,10 @@ function warmAudio(url) {
 
 let qPlaybackRate = 1.0;
 
-// ================= v124 KAWASE HASUI INTENSIVE LISTENING STUDIO ENGINE =================
+// ================= v128 KAWASE HASUI MICRO-LISTENING & INTENSIVE STUDIO ENGINE =================
 const LIS_PLAY_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>`;
 const LIS_PAUSE_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+const LIS_CHUNK_ORDINALS = ["一", "二", "三", "四", "五", "六", "七", "八"];
 let lisPosMap = {};
 let lisLoadedQid = "";
 let lisLoadedStemMode = false;
@@ -15556,6 +15752,12 @@ let lisScrubDragging = false;
 let lisLastManualScrollAt = 0;
 let lisPlayingOptIdx = -1;
 let lisPlayingKeyIdx = -1;
+let lisStudyMode = "micro"; // "micro" (分段微精听 10-18s 默认) | "exam" (整段模考)
+let lisChunkIdx = 0;
+let lisChunkTextOpen = false;
+let lisChunkLoopOn = false;
+let lisChunkVisited = {};
+let lisUsedChunkRwl = false;
 
 function fmtLisTime(sec) {
   const s = Math.max(0, Math.floor(Number(sec) || 0));
@@ -15572,6 +15774,7 @@ function getListeningStemUrl(qObj) {
 function isClueVeilActiveFor(qObj) {
   if (!qObj || !qObj.is_listening || !qObj.is_long_listening) return false;
   if (viewStage !== "result") return false;
+  if (lisUsedChunkRwl) return false;
   const isUns = pickedVal === "__UNSURE__";
   const isOk = !isUns && pickedVal === qObj.answer;
   return (!isOk || isUns) && (longTranscriptRevealedId !== qObj.id);
@@ -15621,6 +15824,90 @@ function getListeningTurnTimings(qObj, durHint) {
   });
 }
 
+function getListeningChunks(qObj) {
+  if (!qObj || !qObj.is_listening) return [];
+  const dur = getListeningDuration(qObj);
+  const timings = getListeningTurnTimings(qObj, dur);
+  const lines = splitSpeakerLines(qObj.full_ja);
+  const qJa = String(qObj.question_ja || (qObj.listen_parts && qObj.listen_parts.q_ja) || "").trim();
+  const hasQ = !!qJa && timings.length > lines.length;
+  const nDlg = hasQ ? lines.length : timings.length;
+  if (dur < 26 || nDlg < 3 || timings.length < 3) return [];
+  const chunks = [];
+  let i = 0;
+  while (i < nDlg) {
+    const s0 = timings[i][0];
+    let endT = timings[i][1];
+    let d0 = endT - s0;
+    const idxs = [i];
+    while (i + 1 < nDlg && idxs.length < 2) {
+      const ns = timings[i + 1][0];
+      const ne = timings[i + 1][1];
+      const comb = ne - s0;
+      const nextD = ne - ns;
+      if (comb <= 19.2 || ((d0 < 5.5 || nextD < 4.5) && comb <= 22.8)) {
+        i += 1;
+        idxs.push(i);
+        endT = ne;
+        d0 = comb;
+      } else {
+        break;
+      }
+    }
+    chunks.push({ turnIdxs: idxs, start: s0, end: endT, dur: Math.max(1, endT - s0), isQ: false });
+    i += 1;
+  }
+  if (chunks.length >= 2 && chunks[chunks.length - 1].dur < 5.0 && (chunks[chunks.length - 1].end - chunks[chunks.length - 2].start) <= 23.5) {
+    const last = chunks.pop();
+    const prev = chunks[chunks.length - 1];
+    prev.turnIdxs = prev.turnIdxs.concat(last.turnIdxs);
+    prev.end = last.end;
+    prev.dur = Math.max(1, prev.end - prev.start);
+  }
+  if (hasQ && timings[nDlg]) {
+    const qs = timings[nDlg][0];
+    const qe = timings[nDlg][1];
+    chunks.push({ turnIdxs: [nDlg], start: qs, end: qe, dur: Math.max(1, qe - qs), isQ: true });
+  }
+  return chunks;
+}
+
+function canUseMicroListening(qObj) {
+  return !!(qObj && qObj.is_listening && getListeningChunks(qObj).length >= 2);
+}
+
+function isMicroChunkActive(qObj) {
+  return !!(qObj && viewStage === "quiz" && lisStudyMode === "micro" && canUseMicroListening(qObj));
+}
+
+function getActiveListeningChunk(qObj) {
+  const chunks = getListeningChunks(qObj);
+  if (!chunks.length) return null;
+  const idx = Math.max(0, Math.min(chunks.length - 1, lisChunkIdx));
+  lisChunkIdx = idx;
+  return { chunk: chunks[idx], idx, total: chunks.length, chunks };
+}
+
+function getListeningWindow(qObj) {
+  const fullDur = getListeningDuration(qObj);
+  if (isMicroChunkActive(qObj)) {
+    const info = getActiveListeningChunk(qObj);
+    if (info && info.chunk) {
+      return {
+        start: info.chunk.start,
+        end: info.chunk.end,
+        dur: Math.max(1, info.chunk.end - info.chunk.start),
+        isChunk: true,
+        chunk: info.chunk,
+        idx: info.idx,
+        total: info.total,
+        chunks: info.chunks
+      };
+    }
+  }
+  return { start: 0, end: fullDur, dur: fullDur, isChunk: false, chunk: null, idx: 0, total: 1, chunks: [] };
+}
+
 function findTurnIndexAtTime(qObj, sec) {
   const timings = getListeningTurnTimings(qObj, getListeningDuration(qObj));
   if (!timings.length) return -1;
@@ -15642,6 +15929,11 @@ function resetListeningViewFlags() {
   lisActiveTurn = -1;
   lisPlayingOptIdx = -1;
   lisPlayingKeyIdx = -1;
+  lisChunkIdx = 0;
+  lisChunkTextOpen = false;
+  lisChunkLoopOn = false;
+  lisChunkVisited = {};
+  lisUsedChunkRwl = false;
   if (lisLoopTimer) {
     clearTimeout(lisLoopTimer);
     lisLoopTimer = null;
@@ -15850,6 +16142,177 @@ function startListeningStem(qObj, startSec, opts) {
   startResolvedClip(resolved, "q", seq, clamped);
 }
 
+function setListeningStudyMode(mode, fromResultClue) {
+  const nextMode = (mode === "exam") ? "exam" : "micro";
+  lisStudyMode = nextMode;
+  pauseListeningInPlace();
+  lisLoopTurn = -1;
+  lisChunkLoopOn = false;
+  lisChunkTextOpen = false;
+  lisVeilOn = false;
+  lisPeekedTurn = -1;
+  if (fromResultClue && activeQuizObj) {
+    viewStage = "quiz";
+    longTranscriptRevealedId = "";
+    lisChunkIdx = 0;
+  }
+  if (activeQuizObj && activeQuizObj.is_listening) {
+    const win = getListeningWindow(activeQuizObj);
+    lisPosMap[activeQuizObj.id] = win.start;
+    lisActiveTurn = findTurnIndexAtTime(activeQuizObj, win.start);
+  }
+  renderTutor();
+}
+
+function selectListeningChunk(idx, autoPlay) {
+  const q = activeQuizObj;
+  if (!q || !isMicroChunkActive(q)) return;
+  const chunks = getListeningChunks(q);
+  if (!chunks.length) return;
+  const nextIdx = Math.max(0, Math.min(chunks.length - 1, Number(idx) || 0));
+  pauseListeningInPlace();
+  lisChunkIdx = nextIdx;
+  lisChunkTextOpen = false;
+  lisVeilOn = false;
+  lisPeekedTurn = -1;
+  lisChunkVisited[nextIdx] = true;
+  const ch = chunks[nextIdx];
+  lisPosMap[q.id] = ch.start;
+  lisActiveTurn = ch.turnIdxs[0];
+  renderTutor();
+  if (autoPlay) {
+    startListeningStem(q, ch.start, {
+      includeShuffledOpts: !!ch.isQ,
+      autoPlay: true,
+      stopAtSec: ch.isQ ? null : ch.end
+    });
+  }
+}
+
+function stepListeningChunk(delta) {
+  const q = activeQuizObj;
+  if (!q || !isMicroChunkActive(q)) return;
+  const chunks = getListeningChunks(q);
+  const nextIdx = Math.max(0, Math.min(chunks.length - 1, lisChunkIdx + (Number(delta) || 0)));
+  if (nextIdx === lisChunkIdx) return;
+  selectListeningChunk(nextIdx, true);
+}
+
+function jumpToListeningQuestionChunk() {
+  const q = activeQuizObj;
+  if (!q || !isMicroChunkActive(q)) return;
+  const chunks = getListeningChunks(q);
+  if (!chunks.length) return;
+  selectListeningChunk(chunks.length - 1, true);
+}
+
+function toggleListeningChunkText() {
+  const q = activeQuizObj;
+  if (!q || !isMicroChunkActive(q)) return;
+  const info = getActiveListeningChunk(q);
+  if (!info || !info.chunk) return;
+  if (!lisChunkTextOpen) {
+    lisChunkTextOpen = true;
+    lisVeilOn = false;
+    lisPeekedTurn = -1;
+    lisUsedChunkRwl = true;
+    renderTutor();
+    return;
+  }
+  if (!lisVeilOn) {
+    lisVeilOn = true;
+    lisPeekedTurn = -1;
+    const dlg = document.getElementById("lis-dlg-box");
+    if (dlg) {
+      dlg.classList.add("is-veiled");
+      dlg.querySelectorAll(".dlg-row.is-peeked").forEach(el => el.classList.remove("is-peeked"));
+    }
+    // Beat 3 (Anna Chang RWL -> Blind Check): replay this short chunk immediately under Hasui mist
+    startListeningStem(q, info.chunk.start, {
+      includeShuffledOpts: !!info.chunk.isQ,
+      autoPlay: true,
+      stopAtSec: info.chunk.isQ ? null : info.chunk.end
+    });
+    syncListeningStudioUI();
+    return;
+  }
+  lisVeilOn = false;
+  lisPeekedTurn = -1;
+  const dlg = document.getElementById("lis-dlg-box");
+  if (dlg) {
+    dlg.classList.remove("is-veiled");
+    dlg.querySelectorAll(".dlg-row.is-peeked").forEach(el => el.classList.remove("is-peeked"));
+  }
+  syncListeningStudioUI();
+}
+
+function toggleListeningChunkLoop() {
+  const q = activeQuizObj;
+  if (!q || !isMicroChunkActive(q)) return;
+  const info = getActiveListeningChunk(q);
+  if (!info || !info.chunk) return;
+  lisChunkLoopOn = !lisChunkLoopOn;
+  if (!lisChunkLoopOn) {
+    if (lisLoopTimer) { clearTimeout(lisLoopTimer); lisLoopTimer = null; }
+    syncListeningStudioUI();
+    return;
+  }
+  lisChunkVisited[info.idx] = true;
+  if (!(activeKind === "q" && !player.paused)) {
+    startListeningStem(q, info.chunk.start, {
+      includeShuffledOpts: false,
+      autoPlay: true,
+      stopAtSec: info.chunk.end
+    });
+  } else {
+    syncListeningStudioUI();
+  }
+}
+
+function renderMicroChunkNavHTML(qObj) {
+  const info = getActiveListeningChunk(qObj);
+  if (!info) return "";
+  const stepsHtml = info.chunks.map((c, idx) => {
+    const lbl = c.isQ ? "問" : (LIS_CHUNK_ORDINALS[idx] || String(idx + 1));
+    const actCls = idx === info.idx ? " is-active" : "";
+    const visCls = (idx !== info.idx && lisChunkVisited[idx]) ? " is-visited" : "";
+    return `<button type="button" class="lis-chunk-step${actCls}${visCls}" data-chunk-idx="${idx}" onclick="selectListeningChunk(${idx}, true)" aria-label="${c.isQ ? "问题" : `第${idx + 1}段`}">${lbl}</button>`;
+  }).join("");
+  const curDur = Math.max(1, Math.round(info.chunk.dur));
+  const metaTxt = info.chunk.isQ ? "听题作答" : `本段 ${curDur} 秒`;
+  return `
+    <div class="lis-chunk-nav" id="lis-chunk-nav" data-no-swipe="1">
+      <div class="lis-chunk-steps">${stepsHtml}</div>
+      <span class="lis-chunk-meta" id="lis-chunk-meta">${metaTxt}</span>
+    </div>
+  `;
+}
+
+function renderChunkDialogueHTML(qObj, chunk) {
+  if (!qObj || !chunk) return "";
+  const ja = splitSpeakerLines(qObj.full_ja);
+  const turnsZh = (Array.isArray(qObj.turns_zh) && qObj.turns_zh.length === ja.length) ? qObj.turns_zh : null;
+  const zl = turnsZh ? null : splitSpeakerLines(qObj.zh_meaning);
+  const zhOk = !!(zl && zl.length === ja.length && zl.every(l => l.who));
+  const qJa = String(qObj.question_ja || (qObj.listen_parts && qObj.listen_parts.q_ja) || "").trim();
+  const qZh = String(qObj.question_zh || "").trim();
+  const rowsHtml = chunk.turnIdxs.map(tIdx => {
+    if (chunk.isQ || tIdx >= ja.length) {
+      if (!qJa) return "";
+      const spkCls = lisActiveTurn === tIdx ? " is-speaking" : "";
+      const pkCls = (lisVeilOn && lisPeekedTurn === tIdx) ? " is-peeked" : "";
+      return `<div class="dlg-row is-clickable is-q-row${spkCls}${pkCls}" data-turn-idx="${tIdx}" onclick="playListeningTurn(${tIdx}, event)"><span class="dlg-who">問</span><div><div class="dlg-ja">${annotateJapanese(qJa)}</div>${qZh ? `<div class="dlg-zh">${escapeHtml(qZh)}</div>` : ""}</div></div>`;
+    }
+    const line = ja[tIdx];
+    if (!line) return "";
+    const zhTxt = turnsZh ? String(turnsZh[tIdx] || "") : (zhOk ? zl[tIdx].text.replace(/^「|」$/g, "") : "");
+    const spkCls = lisActiveTurn === tIdx ? " is-speaking" : "";
+    const pkCls = (lisVeilOn && lisPeekedTurn === tIdx) ? " is-peeked" : "";
+    return `<div class="dlg-row is-clickable${spkCls}${pkCls}" data-turn-idx="${tIdx}" onclick="playListeningTurn(${tIdx}, event)"><span class="dlg-who">${escapeHtml(line.who)}</span><div><div class="dlg-ja">${annotateJapanese(line.text)}</div>${zhTxt ? `<div class="dlg-zh">${escapeHtml(zhTxt)}</div>` : ""}</div></div>`;
+  }).join("");
+  return `<div class="lis-chunk-box" id="lis-chunk-box"><div class="dlg${lisVeilOn ? " is-veiled" : ""}" id="lis-dlg-box">${rowsHtml}</div></div>`;
+}
+
 function toggleListeningPlayPause(qObj, rateOverride) {
   const q = qObj || activeQuizObj;
   if (!q) return;
@@ -15873,9 +16336,18 @@ function toggleListeningPlayPause(qObj, rateOverride) {
     syncListeningStudioUI();
     return;
   }
-  const dur = getListeningDuration(q);
-  let startSec = Number(lisPosMap[q.id] || 0);
-  if (!isFinite(startSec) || startSec < 0 || startSec >= dur - 0.35) startSec = 0;
+  const win = getListeningWindow(q);
+  let startSec = Number(lisPosMap[q.id] || win.start);
+  if (!isFinite(startSec) || startSec < win.start - 0.1 || startSec >= win.end - 0.35) startSec = win.start;
+  if (win.isChunk) {
+    lisChunkVisited[win.idx] = true;
+    startListeningStem(q, startSec, {
+      includeShuffledOpts: !!win.chunk.isQ,
+      autoPlay: true,
+      stopAtSec: win.chunk.isQ ? null : win.end
+    });
+    return;
+  }
   const needShuffledOpts = (viewStage === "quiz") || isClueVeilActiveFor(q);
   startListeningStem(q, startSec, { includeShuffledOpts: needShuffledOpts, autoPlay: true });
 }
@@ -15883,17 +16355,22 @@ function toggleListeningPlayPause(qObj, rateOverride) {
 function seekListeningTo(sec, autoPlay, qObj) {
   const q = qObj || activeQuizObj;
   if (!q || !q.is_listening) return;
-  const dur = getListeningDuration(q);
-  const target = Math.max(0, Math.min(Math.max(0, dur - 0.08), Number(sec) || 0));
+  const win = getListeningWindow(q);
+  const target = Math.max(win.start, Math.min(Math.max(win.start, win.end - 0.08), Number(sec) || win.start));
   lisPosMap[q.id] = target;
-  lisStopAtSec = null;
+  lisStopAtSec = (win.isChunk && !win.chunk.isQ) ? win.end : null;
   const tIdx = findTurnIndexAtTime(q, target);
   lisActiveTurn = tIdx;
   if (lisLoopTurn >= 0 && tIdx >= 0) lisLoopTurn = tIdx;
-  const needShuffledOpts = (viewStage === "quiz") || isClueVeilActiveFor(q);
+  const needShuffledOpts = win.isChunk ? !!win.chunk.isQ : ((viewStage === "quiz") || isClueVeilActiveFor(q));
   const shouldPlay = (autoPlay !== undefined) ? !!autoPlay : (activeKind === "q" && !player.paused);
   if (shouldPlay) {
-    startListeningStem(q, target, { includeShuffledOpts: needShuffledOpts, autoPlay: true });
+    if (win.isChunk) lisChunkVisited[win.idx] = true;
+    startListeningStem(q, target, {
+      includeShuffledOpts: needShuffledOpts,
+      autoPlay: true,
+      stopAtSec: (win.isChunk && !win.chunk.isQ) ? win.end : null
+    });
   } else {
     if (lisLoadedQid === q.id && lisLoadedStemMode && player.readyState >= 1) {
       try { player.currentTime = target; } catch (e) {}
@@ -15907,9 +16384,10 @@ function seekListeningTo(sec, autoPlay, qObj) {
 function nudgeListeningSec(deltaSec) {
   const q = activeQuizObj;
   if (!q || !q.is_listening) return;
+  const win = getListeningWindow(q);
   const cur = getCurrentListeningTime(q);
-  const dur = getListeningDuration(q);
-  const target = Math.max(0, Math.min(Math.max(0, dur - 0.12), cur + (Number(deltaSec) || 0)));
+  const baseCur = (cur < win.start || cur > win.end) ? win.start : cur;
+  const target = Math.max(win.start, Math.min(Math.max(win.start, win.end - 0.12), baseCur + (Number(deltaSec) || 0)));
   seekListeningTo(target, true, q);
 }
 
@@ -15924,7 +16402,9 @@ function playListeningTurn(turnIdx, ev) {
   if (lisVeilOn) lisPeekedTurn = idx;
   if (lisLoopTurn >= 0) lisLoopTurn = idx;
   lisActiveTurn = idx;
-  startListeningStem(q, timings[idx][0], { includeShuffledOpts: false, autoPlay: true, stopAtSec: null });
+  const win = getListeningWindow(q);
+  const stopAt = (win.isChunk && !win.chunk.isQ) ? win.end : null;
+  startListeningStem(q, timings[idx][0], { includeShuffledOpts: !!(win.isChunk && win.chunk.isQ), autoPlay: true, stopAtSec: stopAt });
 }
 
 function toggleListeningLoop() {
@@ -16022,39 +16502,54 @@ function playListeningOptionAudio(optIdx, ev) {
 
 function renderListeningScrubberHTML(qObj, isInlineBlind) {
   if (!qObj || !qObj.is_listening) return "";
-  const dur = getListeningDuration(qObj);
-  const cur = getCurrentListeningTime(qObj);
-  const pct = dur > 0 ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0;
+  const win = getListeningWindow(qObj);
+  const rawCur = getCurrentListeningTime(qObj);
+  const relCur = Math.max(0, Math.min(win.dur, rawCur - win.start));
+  const pct = win.dur > 0 ? Math.max(0, Math.min(100, (relCur / win.dur) * 100)) : 0;
   const onQ = activeKind === "q" && (!player.paused || !!listenSeqTimer);
-  const timings = getListeningTurnTimings(qObj, dur);
-  const ticksHtml = timings.slice(1).map(pair => {
-    const tp = dur > 0 ? Math.max(1, Math.min(99, (pair[0] / dur) * 100)) : 0;
-    return `<span class="lis-tick" style="left:${tp.toFixed(1)}%"></span>`;
-  }).join("");
+  const timings = getListeningTurnTimings(qObj, getListeningDuration(qObj));
+  const ticksHtml = timings
+    .filter(pair => pair[0] > win.start + 0.45 && pair[0] < win.end - 0.45)
+    .map(pair => {
+      const tp = win.dur > 0 ? Math.max(2, Math.min(98, ((pair[0] - win.start) / win.dur) * 100)) : 0;
+      return `<span class="lis-tick" style="left:${tp.toFixed(1)}%"></span>`;
+    }).join("");
   const playIdAttr = isInlineBlind ? `id="lis-blind-play-btn"` : `id="res-orig-btn"`;
-  const auxRowHtml = isInlineBlind
-    ? `<div class="tutor-aux-row lis-aux">
+  let auxRowHtml = "";
+  if (win.isChunk) {
+    const rwlLabel = !lisChunkTextOpen ? "看字对音" : (lisVeilOn ? "亮出原文" : "遮字复听");
+    const rwlActive = lisChunkTextOpen;
+    auxRowHtml = `<div class="tutor-aux-row lis-aux">
+        <button type="button" class="rate-btn${rwlActive ? " is-on" : ""}" id="lis-rwl-btn" onclick="toggleListeningChunkText()">${rwlLabel}</button>
+        ${!win.chunk.isQ ? `<button type="button" class="rate-btn${lisChunkLoopOn ? " is-on" : ""}" id="lis-chunk-loop-btn" onclick="toggleListeningChunkLoop()">${lisChunkLoopOn ? "循环 · 开" : "循环跟读"}</button>` : ""}
+        <button type="button" class="rate-btn" id="lis-rew-btn" onclick="nudgeListeningSec(-3)">-3秒</button>
+        <button type="button" class="rate-btn${qPlaybackRate < 0.95 ? " is-on" : ""}" id="q-slow-btn" onclick="toggleListeningSpeed()">${qPlaybackRate < 0.95 ? "0.85x" : "1.0x"}</button>
+      </div>`;
+  } else if (isInlineBlind) {
+    auxRowHtml = `<div class="tutor-aux-row lis-aux">
         <button type="button" class="rate-btn" id="lis-rew-btn" onclick="nudgeListeningSec(-5)">-5秒</button>
         <button type="button" class="rate-btn${qPlaybackRate < 0.95 ? " is-on" : ""}" id="q-slow-btn" onclick="toggleListeningSpeed()">${qPlaybackRate < 0.95 ? "0.85x 慢速中" : "0.85x 慢听"}</button>
-      </div>`
-    : `<div class="tutor-aux-row lis-aux">
+      </div>`;
+  } else {
+    auxRowHtml = `<div class="tutor-aux-row lis-aux">
         <button type="button" class="rate-btn" id="lis-rew-btn" onclick="nudgeListeningSec(-5)">-5秒</button>
         <button type="button" class="rate-btn${lisLoopTurn >= 0 ? " is-on" : ""}" id="lis-loop-btn" onclick="toggleListeningLoop()">${lisLoopTurn >= 0 ? "单句循 · 开" : "单句循"}</button>
         <button type="button" class="rate-btn${qPlaybackRate < 0.95 ? " is-on" : ""}" id="q-slow-btn" onclick="toggleListeningSpeed()">${qPlaybackRate < 0.95 ? "0.85x" : "1.0x"}</button>
         <button type="button" class="rate-btn${lisVeilOn ? " is-on" : ""}" id="lis-veil-btn" onclick="toggleListeningVeil()">${lisVeilOn ? "亮原文" : "遮字听"}</button>
       </div>`;
+  }
   return `
     <div class="lis-dock${isInlineBlind ? " is-inline-blind" : ""}" id="lis-dock" data-no-swipe="1">
       <div class="lis-scrub-row">
         <button type="button" class="lis-play-btn${onQ ? " playing" : ""}" ${playIdAttr} onclick="toggleListeningPlayPause(activeQuizObj)" aria-label="${onQ ? "暂停" : "播放"}">${onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG}</button>
-        <div class="lis-scrub-hit" id="lis-scrub-hit" data-no-swipe="1" role="slider" aria-label="听力进度" aria-valuemin="0" aria-valuemax="${Math.round(dur)}" aria-valuenow="${Math.round(cur)}">
+        <div class="lis-scrub-hit" id="lis-scrub-hit" data-no-swipe="1" role="slider" aria-label="听力进度" aria-valuemin="0" aria-valuemax="${Math.round(win.dur)}" aria-valuenow="${Math.round(relCur)}">
           <div class="lis-track">
             ${ticksHtml}
             <div class="lis-fill" id="lis-fill" style="width:${pct.toFixed(1)}%"></div>
             <div class="lis-thumb" id="lis-thumb" style="left:${pct.toFixed(1)}%"></div>
           </div>
         </div>
-        <span class="lis-time" id="lis-time">${fmtLisTime(cur)} / ${fmtLisTime(dur)}</span>
+        <span class="lis-time" id="lis-time">${fmtLisTime(relCur)} / ${fmtLisTime(win.dur)}</span>
       </div>
       ${auxRowHtml}
     </div>
@@ -16073,16 +16568,17 @@ function bindListeningScrubHandlers() {
   };
   const paintRatio = r => {
     const q = activeQuizObj;
-    const dur = getListeningDuration(q);
-    const sec = r * dur;
+    const win = getListeningWindow(q);
+    const relSec = r * win.dur;
+    const absSec = win.start + relSec;
     const pct = (r * 100).toFixed(1) + "%";
     const fill = document.getElementById("lis-fill");
     const thumb = document.getElementById("lis-thumb");
     const tEl = document.getElementById("lis-time");
     if (fill) fill.style.width = pct;
     if (thumb) thumb.style.left = pct;
-    if (tEl) tEl.textContent = `${fmtLisTime(sec)} / ${fmtLisTime(dur)}`;
-    return sec;
+    if (tEl) tEl.textContent = `${fmtLisTime(relSec)} / ${fmtLisTime(win.dur)}`;
+    return absSec;
   };
   let activePtr = null;
   let lastSec = 0;
@@ -16137,9 +16633,10 @@ let lisLastAutoScrolledQid = "";
 function syncListeningStudioUI() {
   const q = activeQuizObj;
   if (!q || !q.is_listening) return;
-  const dur = getListeningDuration(q);
-  const cur = getCurrentListeningTime(q);
-  const pct = dur > 0 ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0;
+  const win = getListeningWindow(q);
+  const rawCur = getCurrentListeningTime(q);
+  const relCur = Math.max(0, Math.min(win.dur, rawCur - win.start));
+  const pct = win.dur > 0 ? Math.max(0, Math.min(100, (relCur / win.dur) * 100)) : 0;
   const onQ = activeKind === "q" && (!player.paused || !!listenSeqTimer);
   if (!lisScrubDragging) {
     const fill = document.getElementById("lis-fill");
@@ -16147,10 +16644,10 @@ function syncListeningStudioUI() {
     const tEl = document.getElementById("lis-time");
     if (fill) fill.style.width = pct.toFixed(1) + "%";
     if (thumb) thumb.style.left = pct.toFixed(1) + "%";
-    const timeStr = `${fmtLisTime(cur)} / ${fmtLisTime(dur)}`;
+    const timeStr = `${fmtLisTime(relCur)} / ${fmtLisTime(win.dur)}`;
     if (tEl && tEl.textContent !== timeStr) tEl.textContent = timeStr;
     const hit = document.getElementById("lis-scrub-hit");
-    if (hit) hit.setAttribute("aria-valuenow", String(Math.round(cur)));
+    if (hit) hit.setAttribute("aria-valuenow", String(Math.round(relCur)));
   }
   const playBtn = document.getElementById("res-orig-btn") || document.getElementById("lis-blind-play-btn");
   if (playBtn && playBtn.classList && playBtn.classList.contains("lis-play-btn")) {
@@ -16167,10 +16664,20 @@ function syncListeningStudioUI() {
     const isSlow = qPlaybackRate < 0.95;
     slowBtn.classList.toggle("is-on", isSlow);
     slowBtn.classList.toggle("playing", onQ && isSlow);
-    const nextSlowLbl = (slowBtn.closest && slowBtn.closest(".is-inline-blind"))
+    const nextSlowLbl = (!win.isChunk && slowBtn.closest && slowBtn.closest(".is-inline-blind"))
       ? (isSlow ? "0.85x 慢速中" : "0.85x 慢听")
       : (isSlow ? "0.85x" : "1.0x");
     if (slowBtn.textContent !== nextSlowLbl) slowBtn.textContent = nextSlowLbl;
+  }
+  const rwlBtn = document.getElementById("lis-rwl-btn");
+  if (rwlBtn) {
+    rwlBtn.classList.toggle("is-on", lisChunkTextOpen);
+    rwlBtn.textContent = !lisChunkTextOpen ? "看字对音" : (lisVeilOn ? "亮出原文" : "遮字复听");
+  }
+  const cLoopBtn = document.getElementById("lis-chunk-loop-btn");
+  if (cLoopBtn) {
+    cLoopBtn.classList.toggle("is-on", lisChunkLoopOn);
+    cLoopBtn.textContent = lisChunkLoopOn ? "循环 · 开" : "循环跟读";
   }
   const loopBtn = document.getElementById("lis-loop-btn");
   if (loopBtn) {
@@ -16190,7 +16697,7 @@ function syncListeningStudioUI() {
     const turnChangedForScroll = (lisLastAutoScrolledQid !== q.id) || (lisLastAutoScrolledTurn !== lisActiveTurn);
     rows.forEach(row => {
       const rIdx = Number(row.dataset.turnIdx);
-      const isSpk = (rIdx === lisActiveTurn) && (onQ || cur > 0.05);
+      const isSpk = (rIdx === lisActiveTurn) && (onQ || relCur > 0.05);
       row.classList.toggle("is-speaking", isSpk);
       row.classList.toggle("is-looped", lisLoopTurn === rIdx);
       row.classList.toggle("is-peeked", lisVeilOn && lisPeekedTurn === rIdx);
@@ -16223,6 +16730,19 @@ function playQuizQuestionAudio(qObj, toggleIfSame, rateOverride) {
     if (toggleIfSame) {
       toggleListeningPlayPause(qObj, nextRate);
       return;
+    }
+    if (isMicroChunkActive(qObj)) {
+      const info = getActiveListeningChunk(qObj);
+      if (info && info.chunk) {
+        lisChunkVisited[info.idx] = true;
+        startListeningStem(qObj, info.chunk.start, {
+          includeShuffledOpts: !!info.chunk.isQ,
+          autoPlay: true,
+          stopAtSec: info.chunk.isQ ? null : info.chunk.end,
+          rateOverride: nextRate
+        });
+        return;
+      }
     }
     const needShuffledOpts = (viewStage === "quiz") || isClueVeilActiveFor(qObj);
     startListeningStem(qObj, 0, { includeShuffledOpts: needShuffledOpts, autoPlay: true, rateOverride: nextRate });
@@ -16294,6 +16814,31 @@ player.addEventListener("timeupdate", () => {
   const timings = getListeningTurnTimings(activeQuizObj, dur);
   const nextTurn = findTurnIndexAtTime(activeQuizObj, t);
   if (nextTurn >= 0) lisActiveTurn = nextTurn;
+  if (!lisScrubDragging && isMicroChunkActive(activeQuizObj)) {
+    const info = getActiveListeningChunk(activeQuizObj);
+    if (info && info.chunk && !info.chunk.isQ && t >= info.chunk.end - 0.05 && !player.paused && !lisLoopTimer) {
+      if (lisChunkLoopOn) {
+        try { player.pause(); } catch (e) {}
+        const seqSnap = playReqSeq;
+        const restartSec = info.chunk.start;
+        lisLoopTimer = setTimeout(() => {
+          lisLoopTimer = null;
+          if (seqSnap !== playReqSeq || !lisChunkLoopOn) return;
+          try { player.currentTime = restartSec; } catch (e) {}
+          const pr = player.play();
+          if (pr && typeof pr.catch === "function") pr.catch(() => {});
+          syncListeningStudioUI();
+        }, 750);
+        syncListeningStudioUI();
+        return;
+      }
+      lisStopAtSec = null;
+      pauseListeningInPlace();
+      lisPosMap[activeQuizObj.id] = info.chunk.start;
+      syncListeningStudioUI();
+      return;
+    }
+  }
   if (!lisScrubDragging && lisLoopTurn >= 0 && timings[lisLoopTurn]) {
     const [ls, le] = timings[lisLoopTurn];
     if (t >= le - 0.04 && !player.paused && !lisLoopTimer) {
@@ -23503,8 +24048,14 @@ function renderTutor() {
     quizChoicesRevealed = !useRecallVeil;
 
     const _qPod = getGpodForPoint(p);
+    const canMicroLis = canUseMicroListening(activeQuizObj);
+    const microLisOn = isMicroChunkActive(activeQuizObj);
+    const microInfo = microLisOn ? getActiveListeningChunk(activeQuizObj) : null;
+    const microChunk = microInfo ? microInfo.chunk : null;
+
     let label = p.subject;
-    if (activeQuizObj.is_long_listening && activeQuizObj.qtype_label) label = `N2 長聴解 · ${activeQuizObj.qtype_label}`;
+    if (microLisOn && activeQuizObj.qtype_label) label = `N2 微精听 · ${activeQuizObj.qtype_label}`;
+    else if (activeQuizObj.is_long_listening && activeQuizObj.qtype_label) label = `N2 整段模考 · ${activeQuizObj.qtype_label}`;
     else if (activeQuizObj.is_kanji_reading) label = "汉字读音狙击";
     else if (isRetrySame) label += " · 乱序重考";
     else if (isVariant) label += " · 换题复考";
@@ -23515,49 +24066,105 @@ function renderTutor() {
     else if (isStarQ) label += " · 语序排列";
     else if (ps.audioPrimed) label += (_qPod && isGpodHeard(_qPod.gid)) ? " · 微课已聊" : " · 随身听已聊";
 
+    const modeSwitchHTML = canMicroLis
+      ? `<div class="lis-mode-seg" id="lis-mode-seg" data-no-swipe="1" role="tablist" aria-label="听力模式">
+          <button type="button" class="lis-mode-btn${microLisOn ? " is-on" : ""}" id="lis-mode-micro-btn" onclick="setListeningStudyMode('micro')">分段</button>
+          <button type="button" class="lis-mode-btn${!microLisOn ? " is-on" : ""}" id="lis-mode-exam-btn" onclick="setListeningStudyMode('exam')">整段</button>
+        </div>`
+      : "";
+
     const _is4Choices = !activeQuizObj.is_listening && currentChoices.length >= 4;
     const _choiceGridCls = _is4Choices ? " stack-4" : "";
     const _renderQuizPromptHTML = formatQuizPromptHTML;
-    const controlsHTML = activeQuizObj.is_listening
-      ? `<div class="listen-num-grid">
+
+    let quizFocalHTML = "";
+    let controlsHTML = "";
+    let quizAuxHTML = "";
+
+    if (microLisOn && microInfo && microChunk) {
+      const dlgTotal = microInfo.chunks.filter(c => !c.isQ).length;
+      const curSec = Math.max(1, Math.round(microChunk.dur));
+      const blindCap = microChunk.isQ
+        ? "听问题与三个选项，下面选 1 / 2 / 3"
+        : `第 ${microInfo.idx + 1}/${dlgTotal} 段 · 仅 ${curSec} 秒，先盲听一遍`;
+      quizFocalHTML = `
+        <div class="lis-micro-stage" id="lis-micro-stage">
+          ${lisChunkTextOpen
+            ? `${renderChunkDialogueHTML(activeQuizObj, microChunk)}${renderListeningScrubberHTML(activeQuizObj, false)}`
+            : `<div class="lis-micro-blind">
+                <button class="listen-medallion" id="voice-orb" onclick="playQuizQuestionAudio(activeQuizObj, true)" aria-label="播放本段">
+                  <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
+                  <div class="med-waves"><span></span><span></span><span></span></div>
+                </button>
+                <div class="lis-micro-caption" id="lis-micro-caption">${escapeHtml(blindCap)}</div>
+                ${renderListeningScrubberHTML(activeQuizObj, true)}
+              </div>`}
+        </div>`;
+
+      if (microChunk.isQ) {
+        controlsHTML = `<div class="listen-num-grid">
           ${currentChoices.map((c, cIdx) => `
             <button class="listen-num-btn" onclick="submitAnswer(currentChoices[${cIdx}])">${cIdx + 1}</button>
           `).join("")}
-        </div>`
-      : `<div class="choice-veil-wrap">
-          ${useRecallVeil ? `<button type="button" class="recall-veil-overlay" id="quiz-recall-veil" onclick="revealQuizChoicesNow()"><span class="recall-veil-title">读完题，先在心里想答案</span><span class="recall-veil-sub">想好轻点这里看选项</span></button>` : ""}
-          <div class="choice-list${_choiceGridCls}${useRecallVeil ? " recall-veiled" : ""}" id="quiz-choice-list">
-            ${currentChoices.map((c, cIdx) => `
-              <button class="zen-choice" lang="ja" onclick="submitAnswer(currentChoices[${cIdx}])">
-                <span>${escapeHtml(c)}</span>
-                <span class="kbd-tag">${cIdx + 1}</span>
-              </button>
-            `).join("")}
+        </div>`;
+        quizAuxHTML = `<div class="quiz-aux-row">
+          <button class="unsure-btn" onclick="revealWithoutGuess()">
+            <span>不确定 · 直接看讲解</span>
+            <span class="kbd-tag">0</span>
+          </button>
+          <div class="quiz-aux-right">
+            <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
+            <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
           </div>
         </div>`;
-
-    box.innerHTML = `
-      <div class="meta-bar">
-        <span class="overline">${escapeHtml(label)}</span>
-      </div>
-
-      <div class="focal-space">
-        <div class="quiz-focal">
-          ${activeQuizObj.is_listening ? `
-          <div class="listen-medallion-wrap">
-            ${activeQuizObj.is_long_listening ? `<div class="n2-qtype-eyebrow">盲听长对话 · 先不看字</div>` : ""}
+      } else {
+        const nextChunk = microInfo.chunks[microInfo.idx + 1];
+        const nextLabel = (nextChunk && nextChunk.isQ)
+          ? "听问题作答 · 問"
+          : (nextChunk ? `下一段（${microInfo.idx + 2}/${dlgTotal} · ${Math.max(1, Math.round(nextChunk.dur))}秒）` : "听问题作答");
+        controlsHTML = `<div class="dock-row">
+          ${microInfo.idx > 0 ? `<button type="button" class="ghost-btn" id="lis-prev-chunk-btn" onclick="stepListeningChunk(-1)">上一段</button>` : ""}
+          <button type="button" class="sumi-btn" id="lis-next-chunk-btn" onclick="stepListeningChunk(1)"><span>${escapeHtml(nextLabel)}</span></button>
+        </div>`;
+        quizAuxHTML = `<div class="quiz-aux-row">
+          <button type="button" class="lis-micro-jump-link" id="lis-jump-q-btn" onclick="jumpToListeningQuestionChunk()">直接去选答案 ›</button>
+          <div class="quiz-aux-right">
+            <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
+            <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
+          </div>
+        </div>`;
+      }
+    } else {
+      quizFocalHTML = activeQuizObj.is_listening
+        ? `<div class="listen-medallion-wrap">
+            ${activeQuizObj.is_long_listening ? `<div class="n2-qtype-eyebrow">盲听整段 · 模拟考场</div>` : ""}
             <button class="listen-medallion" id="voice-orb" onclick="playQuizQuestionAudio(activeQuizObj, true)" aria-label="播放">
               <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
               <div class="med-waves"><span></span><span></span><span></span></div>
             </button>
             ${activeQuizObj.is_long_listening ? renderListeningScrubberHTML(activeQuizObj, true) : ""}
-          </div>` : `<p class="quiz-ja" lang="ja" onclick="playQuizQuestionAudio(activeQuizObj, true)" title="轻点重听题目">${_renderQuizPromptHTML(activeQuizObj.prompt)}</p>`}
-        </div>
-      </div>
+          </div>`
+        : `<p class="quiz-ja" lang="ja" onclick="playQuizQuestionAudio(activeQuizObj, true)" title="轻点重听题目">${_renderQuizPromptHTML(activeQuizObj.prompt)}</p>`;
 
-      <div class="action-dock">
-        ${controlsHTML}
-        <div class="quiz-aux-row">
+      controlsHTML = activeQuizObj.is_listening
+        ? `<div class="listen-num-grid">
+            ${currentChoices.map((c, cIdx) => `
+              <button class="listen-num-btn" onclick="submitAnswer(currentChoices[${cIdx}])">${cIdx + 1}</button>
+            `).join("")}
+          </div>`
+        : `<div class="choice-veil-wrap">
+            ${useRecallVeil ? `<button type="button" class="recall-veil-overlay" id="quiz-recall-veil" onclick="revealQuizChoicesNow()"><span class="recall-veil-title">读完题，先在心里想答案</span><span class="recall-veil-sub">想好轻点这里看选项</span></button>` : ""}
+            <div class="choice-list${_choiceGridCls}${useRecallVeil ? " recall-veiled" : ""}" id="quiz-choice-list">
+              ${currentChoices.map((c, cIdx) => `
+                <button class="zen-choice" lang="ja" onclick="submitAnswer(currentChoices[${cIdx}])">
+                  <span>${escapeHtml(c)}</span>
+                  <span class="kbd-tag">${cIdx + 1}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>`;
+
+      quizAuxHTML = `<div class="quiz-aux-row">
           <button class="unsure-btn" onclick="revealWithoutGuess()">
             <span>不确定 · 直接看讲解</span>
             <span class="kbd-tag">0</span>
@@ -23567,13 +24174,33 @@ function renderTutor() {
             <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
             ${!activeQuizObj.is_listening ? `<button class="dock-replay-btn aux-read-btn" id="q-play-btn" onclick="playQuizQuestionAudio(activeQuizObj, true)">读题</button>` : ""}
           </div>
+        </div>`;
+    }
+
+    box.innerHTML = `
+      <div class="meta-bar">
+        <span class="overline">${escapeHtml(label)}</span>
+        ${modeSwitchHTML}
+      </div>
+      ${microLisOn ? renderMicroChunkNavHTML(activeQuizObj) : ""}
+
+      <div class="focal-space">
+        <div class="quiz-focal">
+          ${quizFocalHTML}
         </div>
       </div>
+
+      <div class="action-dock">
+        ${controlsHTML}
+        ${quizAuxHTML}
+      </div>
+      ${activeQuizObj.is_listening ? lexBoxHTML("tutor-inline-lex") : ""}
     `;
     syncAudioButtons();
     if (activeQuizObj.is_listening) {
       bindListeningScrubHandlers();
       syncListeningStudioUI();
+      bindTutorScrollFadeListener();
     }
     scheduleWarmUpcomingQuiz();
     return;
@@ -23675,12 +24302,11 @@ function renderTutor() {
       </button>`
     : "";
 
-  // 4-Step Intensive Listening for N2 Long Dialogues (問題1-5):
-  // Step 2: on miss/unsure, gently veil full script first with a 1-line listening clue + seekable blind scrubber;
-  // Step 3: tap to reveal full transcript with amber signal highlights + tap any line to jump + tap any word to mark deaf-word;
-  // Step 4: tap key lines to hear real Tokyo dialogue stem at native/0.85x speed!
+  // Intensive & Micro Listening Review for N2 Dialogues (問題1-5):
+  // If user stayed blind (exam mode or micro without opening RWL), gently offer Step 2 clue + 1-tap switch to micro chunks;
+  // If user already used RWL 看字对音 in micro mode, jump straight to full interactive review!
   const isLongLis = !!(q.is_listening && q.is_long_listening);
-  const showClueVeil = isLongLis && (!isCorrect || isUnsure) && (longTranscriptRevealedId !== q.id);
+  const showClueVeil = isLongLis && (!isCorrect || isUnsure) && (longTranscriptRevealedId !== q.id) && !lisUsedChunkRwl;
   const rawTranscriptHTML = (q.is_listening && renderDialogueHTML(q.full_ja, q.answer, q.zh_meaning, q))
     || `<div class="result-ja" lang="ja">${annotateSentenceWithAnswer(q.full_ja, q.answer)}</div>${q.zh_meaning ? `<p class="result-zh">${escapeHtml(q.zh_meaning)}</p>` : ""}`;
   const transcriptBoxHTML = showClueVeil
@@ -23689,6 +24315,7 @@ function renderTutor() {
         <p class="n2-clue-txt">${escapeHtml(q.clue_zh || "先不看文字，集中抓后半段改口和真正结论再听一遍。")}</p>
         ${renderListeningScrubberHTML(q, true)}
         <div class="n2-clue-actions">
+          ${canUseMicroListening(q) ? `<button type="button" class="n2-clue-btn" id="n2-switch-micro-btn" onclick="setListeningStudyMode('micro', true)">改用分段微精听</button>` : ""}
           <button type="button" class="n2-clue-btn primary" id="n2-reveal-script-btn" onclick="revealLongTranscriptNow('${escapeHtml(q.id)}')">展开原文找耳聋词</button>
         </div>
       </div>`
@@ -24438,7 +25065,8 @@ document.addEventListener("click", e => {
     return;
   }
   const tok = e.target.closest && e.target.closest(".w-tok");
-  if (tok && !(activeMode === "tutor" && viewStage === "quiz")) {
+  const inMicroRwl = !!(tok && tok.closest && tok.closest("#lis-chunk-box"));
+  if (tok && (!(activeMode === "tutor" && viewStage === "quiz") || inMicroRwl)) {
     e.preventDefault();
     e.stopPropagation();
     showInlineWordMeaning(tok.dataset.w, tok);
@@ -24727,6 +25355,14 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (viewStage === "quiz" && activeQuizObj) {
+    if (isMicroChunkActive(activeQuizObj)) {
+      const mInfo = getActiveListeningChunk(activeQuizObj);
+      if (e.key === " ") { e.preventDefault(); toggleListeningPlayPause(activeQuizObj); return; }
+      if (e.key === "ArrowLeft") { e.preventDefault(); nudgeListeningSec(-3); return; }
+      if (e.key.toLowerCase() === "v") { e.preventDefault(); toggleListeningChunkText(); return; }
+      if (e.key.toLowerCase() === "l") { e.preventDefault(); toggleListeningChunkLoop(); return; }
+      if ((e.key === "Enter" || e.key === "ArrowRight") && mInfo && !mInfo.chunk.isQ) { e.preventDefault(); stepListeningChunk(1); return; }
+    }
     if (e.key === " ") { e.preventDefault(); playQuizQuestionAudio(activeQuizObj, true); }
     else if (activeQuizObj.is_listening && e.key === "ArrowLeft") { e.preventDefault(); nudgeListeningSec(-5); }
     else if (e.key === "Enter" && !quizChoicesRevealed) { e.preventDefault(); revealQuizChoicesNow(); }
@@ -39117,8 +39753,8 @@ vm.runInNewContext(`(() => {
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v129")) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v129 cache tag");
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v130")) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v130 cache tag");
   }
   // Test 1-tap ChatGPT magic sync link ingestion (?ext=gpt&ok=...&weak=...&pit=...&note=...)
   const fakeExtParams = new URLSearchParams("ext=gpt&ok=〜ざるを得ない&weak=〜わけにはいかない&pit=納得なっとく漏促音,常識じょうしき&note=N3日本語で会話OK");
@@ -39392,6 +40028,75 @@ vm.runInNewContext(`(() => {
   }
   switchRadioChannel("daily");
   switchMode("tutor");
+
+  // Self-test 56 (v130): Evidence-Based Micro-Listening Studio (Default 10-18s Chunks, 3-Beat RWL -> Mist Replay -> 750ms Shadowing Loop, Per-Line turns_zh, & 1-Tap Exam Switch)
+  const microPt56 = DATA.points.find(p => p.primary && p.primary.is_long_listening && canUseMicroListening(p.primary));
+  if (microPt56) {
+    switchMode("tutor");
+    lisStudyMode = "micro";
+    setupCurrentTurn(microPt56.id);
+    viewStage = "quiz";
+    renderTutor();
+    if (!isMicroChunkActive(activeQuizObj)) {
+      throw new Error("Self-test 56 failed: >26s N2L dialogue did not default to micro-listening mode");
+    }
+    const chunks56 = getListeningChunks(activeQuizObj);
+    const dlgChunks56 = chunks56.filter(c => !c.isQ);
+    if (dlgChunks56.length < 3 || dlgChunks56.some(c => c.dur > 24.5)) {
+      throw new Error("Self-test 56 failed: micro chunks out of bounds: " + JSON.stringify(dlgChunks56.map(c => c.dur)));
+    }
+    const vc56a = document.getElementById("voice-card");
+    const h56a = vc56a ? vc56a.innerHTML : "";
+    if (!h56a.includes('id="lis-mode-seg"') || !h56a.includes('id="lis-chunk-nav"') || !h56a.includes('id="lis-rwl-btn"') || !h56a.includes('id="lis-next-chunk-btn"') || !h56a.includes('id="tutor-inline-lex"')) {
+      throw new Error("Self-test 56 failed: micro-listening quiz view missing chunk stepper, RWL button, next button, or inline lex box");
+    }
+    // Beat 2: open RWL 看字对音 -> must show ONLY chunk turns + turns_zh + clickable .w-tok
+    toggleListeningChunkText();
+    if (!lisChunkTextOpen || !lisUsedChunkRwl) {
+      throw new Error("Self-test 56 failed: toggleListeningChunkText did not open RWL text");
+    }
+    const vc56b = document.getElementById("voice-card");
+    const h56b = vc56b ? vc56b.innerHTML : "";
+    if (!h56b.includes('id="lis-chunk-box"') || !h56b.includes("dlg-zh") || !h56b.includes("w-tok")) {
+      throw new Error("Self-test 56 failed: RWL chunk box missing Japanese clickable words or per-line turns_zh");
+    }
+    // Beat 3: tap again -> morning-mist veil + replay
+    toggleListeningChunkText();
+    if (!lisVeilOn) throw new Error("Self-test 56 failed: second RWL tap did not engage morning-mist veil");
+    // Shadowing chunk loop
+    toggleListeningChunkLoop();
+    if (!lisChunkLoopOn) throw new Error("Self-test 56 failed: toggleListeningChunkLoop did not engage chunk loop");
+    toggleListeningChunkLoop();
+    // Advance to Chunk 2 -> resets RWL text closed for clean blind pass
+    stepListeningChunk(1);
+    if (lisChunkIdx !== 1 || lisChunkTextOpen || lisVeilOn) {
+      throw new Error("Self-test 56 failed: stepListeningChunk(1) did not advance cleanly to Chunk 2 blind state");
+    }
+    // Jump to Q chunk -> shows 1/2/3 listening grid
+    jumpToListeningQuestionChunk();
+    const vc56q = document.getElementById("voice-card");
+    if (!vc56q || !vc56q.innerHTML.includes("listen-num-grid")) {
+      throw new Error("Self-test 56 failed: Q chunk did not show 1/2/3 answer buttons");
+    }
+    // Submitting wrong after using RWL skips redundant Step 2 blind clue-veil straight to full Review!
+    const wrong56 = activeQuizObj.choices.find(c => c !== activeQuizObj.answer);
+    submitAnswer(wrong56);
+    const vc56r = document.getElementById("voice-card");
+    if (!vc56r || vc56r.innerHTML.includes("n2-clue-card") || !vc56r.innerHTML.includes("lis-dlg-box")) {
+      throw new Error("Self-test 56 failed: submitting after micro RWL should skip redundant blind clue card and show full review");
+    }
+    // Verify 1-tap Exam mode switch
+    setupCurrentTurn(microPt56.id);
+    viewStage = "quiz";
+    setListeningStudyMode("exam");
+    if (isMicroChunkActive(activeQuizObj) || lisStudyMode !== "exam") {
+      throw new Error("Self-test 56 failed: setListeningStudyMode('exam') did not switch to full exam mode");
+    }
+    setListeningStudyMode("micro");
+    longTranscriptRevealedId = "";
+    resetListeningViewFlags();
+    stopQuizAudio();
+  }
 })()`, sb);
 
 // Self-test 55 static CSS & JS anti-flicker invariants

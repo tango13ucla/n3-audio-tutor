@@ -479,9 +479,11 @@ def align_stem_turn_timings(mp3_path: str, stem_turns: list) -> tuple[float, lis
             txt = str(val or "").strip()
             if not txt:
                 continue
-            if speech_texts:
-                gap_targets.append(pending_gap if pending_gap > 0.05 else 0.22)
-            speech_texts.append(txt)
+            parts = [s.strip() for s in re.split(r"(?<=。)", txt) if s.strip()] if (len(txt) > 150 and "。" in txt) else [txt]
+            for pi, part in enumerate(parts):
+                if speech_texts:
+                    gap_targets.append(0.95 if pi > 0 else (pending_gap if pending_gap > 0.05 else 0.22))
+                speech_texts.append(part)
             pending_gap = 0.0
     if not speech_texts:
         return 0.0, []

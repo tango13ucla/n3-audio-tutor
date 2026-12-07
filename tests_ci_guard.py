@@ -2965,16 +2965,24 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
         "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill", "sw_cache_ver",
         "renderListeningScrubberHTML", "playListeningTurn", "pauseListeningInPlace", "seekListeningTo",
         "nudgeListeningSec", "toggleListeningLoop", "toggleListeningVeil", "playListeningKeyLine", "playListeningOptionAudio",
+        "getListeningChunks", "toggleListeningChunkText", "toggleListeningChunkLoop", "setListeningStudyMode",
+        "renderMicroChunkNavHTML", "renderChunkDialogueHTML",
     ):
-        assert sym in bh_src, f"build_html.py missing v126 symbol: {sym}"
+        assert sym in bh_src, f"build_html.py missing v128 symbol: {sym}"
     assert "N3〜N5" in bh_src and "?ext=gpt" in bh_src and "待たずに" in bh_src and "Google Drive" in bh_src, "build_html.py missing N3-N5 Japanese immersion or per-turn auto-log Google Drive rule!"
     assert len(getattr(n2l, "N2_LISTENING_LEXICON", {}) or {}) >= 200, "N2_LISTENING_LEXICON incomplete!"
+    assert len(getattr(n2l, "N2_TURNS_ZH", {}) or {}) >= 16, "N2_TURNS_ZH incomplete!"
+    for pt in l_pts:
+        pr = pt["primary"]
+        assert len(pr.get("turns_zh") or []) == len([ln for ln in pr["full_ja"].splitlines() if ln.strip()]), f"turns_zh mismatch on {pt['id']}"
     am_path = BASE_DIR / "audio" / "audio_manifest.json"
     if am_path.exists():
         am_data = json.loads(am_path.read_text(encoding="utf-8"))
-        for _lid in ("N2L-001", "N2L-002", "N2L-004"):
+        for _lid in ("N2L-001", "N2L-002", "N2L-003", "N2L-004", "N2L-009", "N2L-016"):
             _lp = (am_data.get(f"meta:{_lid}") or {}).get("listen_parts") or {}
             assert _lp.get("turn_timings") and _lp.get("stem_dur"), f"audio_manifest missing exact turn_timings for {_lid}"
+            if _lid in ("N2L-003", "N2L-009", "N2L-016"):
+                assert len(_lp["turn_timings"]) >= 7, f"Monologue {_lid} missing sentence-level turn_timings!"
 
     # 7. Grok N2 Light 1-Minute Cloud Brief (schema v2, 4 targets, 8 reading words, non-empty grammar hooks, zero em dashes, zero PII)
     gb_json_p = BASE_DIR / "grok_daily_brief.json"
@@ -3006,7 +3014,7 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     n2_vitems = ((d_obj.get("mastery") or {}).get("vocab") or {}).get("items") or []
     miss_wa = [it["name"] for it in n2_vitems if not (vc_map.get(it["name"]) or {}).get("word_audio")]
     assert not miss_wa, f"index.html N2 vocab items missing studio word_audio: {miss_wa[:5]}"
-    print(f"[PASS 44/45] v127 Intensive Listening Studio + Vocab Carryover Zero-Blank-Meaning + 100% Studio Audio ({len(l_pts)} N2L + {len(r_pts)} N2R + {len(n2l.N2_LISTENING_LEXICON)} N2L lex + {len(vc_map)} vocab cards) verified!")
+    print(f"[PASS 44/46] v130 Micro-Listening Studio + Vocab Carryover Zero-Blank-Meaning + 100% Studio Audio ({len(l_pts)} N2L + {len(r_pts)} N2R + {len(n2l.N2_LISTENING_LEXICON)} N2L lex + {len(vc_map)} vocab cards) verified!")
 
 
 def test_v129_zero_flicker_zero_jump_guard() -> None:

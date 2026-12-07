@@ -1243,9 +1243,9 @@ def select_n2_daily_quiz_deck(
     else:
         cap = 15
         n2_gram_budget = 4
-        long_lis_quota = 2
+        long_lis_quota = 1
         kanji_read_quota = 5
-        bridge_quotas = {"听力": 2, "活用": 1, "词汇": 1}
+        bridge_quotas = {"听力": 3, "活用": 1, "词汇": 1}
 
     by_id = {p["id"]: p for p in n2_bank}
     chosen: list[dict[str, Any]] = []
