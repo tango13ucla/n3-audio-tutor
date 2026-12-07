@@ -2980,3 +2980,9 @@
 {"id": "VAR11-14", "point": "〜きる／〜きれない", "choice": "読むきれない", "correct": "false", "ask_again": "false", "ts": "2026-12-04T22:25:41.000Z"}
 {"id": "VAR11-57", "point": "ところだった", "choice": "消してしまったところだった", "correct": "false", "ask_again": "false", "ts": "2026-12-04T22:35:04.000Z"}
 {"id": "VAR14-G35", "point": "〜とともに", "choice": "とともに", "correct": "true", "ask_again": "false", "ts": "2026-12-04T22:35:33.000Z"}
+{"id": "VC-工夫", "point": "工夫", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-07T05:41:44.000Z"}
+{"id": "VC-象徴", "point": "象徴", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-07T05:42:00.000Z"}
+{"id": "VC-記憶", "point": "記憶", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-07T05:42:10.000Z"}
+{"id": "VC-常識", "point": "常識", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-07T05:42:15.000Z"}
+{"id": "VC-諦める", "point": "諦める", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-07T05:42:24.000Z"}
+{"id": "VC-工夫", "point": "工夫", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-07T05:42:36.000Z"}
