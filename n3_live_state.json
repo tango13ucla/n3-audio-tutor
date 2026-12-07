@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 12:46 PT",
+  "updated_at": "2026-12-07 15:18 PT",
   "exam_date": "2027-07-04",
   "days_left": 209,
   "target_score": "120+ / 180",
@@ -24231,7 +24231,7 @@
   "daily_rituals": {
     "date": "2026-12-07",
     "quiz_green": 0,
-    "radio_max_sec": 523,
+    "radio_max_sec": 1039,
     "flash_seen": 0,
     "flash_target": 0,
     "flash_done": false,
@@ -24241,7 +24241,7 @@
     "ga_total_audited": 156
   },
   "study_date": "2026-12-07",
-  "_baked_epoch": 1796676403,
+  "_baked_epoch": 1796685501,
   "word_lookups": {
     "おく": {
       "count": 1,
