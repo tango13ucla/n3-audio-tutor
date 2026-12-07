@@ -133,15 +133,18 @@ def _clean_family_label(raw_fam: str, section: str) -> str:
 
 
 def _build_state_index(state: dict) -> tuple[dict[str, tuple[str, dict]], dict[str, str]]:
-    """Map every lookup key (name, id, word) -> (section, item_dict) and key -> canonical display name."""
+    """Map every lookup key (point, name, id, word) -> (section, item_dict) and key -> canonical display name."""
     idx: dict[str, tuple[str, dict]] = {}
     disp: dict[str, str] = {}
-    spec = (
+    is_n2 = str(state.get("phase") or "") in ("n2_climb", "n1_sprint") and bool(state.get("n2_grammar_points"))
+    spec: tuple[tuple[str, tuple[str, ...]], ...] = (
         ("grammar_points", ("name", "id")),
         ("henkei_points", ("id", "name")),
         ("listening_points", ("id", "name")),
         ("vocab_tracked", ("word",)),
     )
+    if is_n2:
+        spec = spec + (("n2_grammar_points", ("point", "id")),)
     for sec, fields in spec:
         for it in state.get(sec, []) or []:
             if not isinstance(it, dict):
@@ -153,7 +156,7 @@ def _build_state_index(state: dict) -> tuple[dict[str, tuple[str, dict]], dict[s
                 k = str(it.get(f) or "").strip()
                 if k:
                     idx[k] = (sec, it)
-                    raw_d = str(it.get("name") or it.get("word") or canon)
+                    raw_d = str(it.get("point") or it.get("name") or it.get("word") or canon)
                     if sec == "henkei_points" and "→" in raw_d:
                         raw_d = raw_d.split("→", 1)[1].strip()
                     disp[k] = raw_d
@@ -199,7 +202,7 @@ def _parse_practice_log() -> tuple[dict[str, list[dict]], dict[str, dict[str, di
                 elif choice == "盘点:看懂":
                     outcomes[pt][ymd]["ga_cap2"] = 1
             continue
-        if cid.startswith(("LK:", "SPK:", "RV:", "RADIO_FB:", "N3_SCORE:", "CLINIC:")):
+        if cid.startswith(("LK:", "SPK:", "RV:", "RADIO_FB:", "N3_SCORE:", "CLINIC:", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
             continue
         if cid.startswith("VC-") or cid.startswith("FLASH-"):
             w = (pt or cid.split("-", 1)[1]).strip()
@@ -230,12 +233,14 @@ def _self_heal_stuck_items(
 ) -> list[dict]:
     """Detect & self-heal any item whose verified post-audit multi-day clean passes exceed stored streak."""
     repairs: list[dict] = []
-    spec = (
+    spec: tuple[tuple[str, tuple[str, ...]], ...] = (
         ("grammar_points", ("name", "id")),
         ("henkei_points", ("id", "name")),
         ("listening_points", ("id", "name")),
         ("vocab_tracked", ("word",)),
     )
+    if state.get("n2_grammar_points"):
+        spec = spec + (("n2_grammar_points", ("point", "id")),)
     for sec, fields in spec:
         for it in state.get(sec, []) or []:
             if not isinstance(it, dict):
@@ -297,12 +302,15 @@ def _self_heal_stuck_items(
 
 def _recompute_state_summary(state: dict) -> None:
     summ = state.setdefault("summary", {})
-    for sec, skey in (
+    groups: list[tuple[str, str]] = [
         ("grammar_points", "grammar"),
         ("henkei_points", "henkei"),
         ("listening_points", "listening"),
         ("vocab_tracked", "vocab"),
-    ):
+    ]
+    if state.get("n2_grammar_points"):
+        groups.append(("n2_grammar_points", "n2_grammar"))
+    for sec, skey in groups:
         arr = state.get(sec, []) or []
         cnts = Counter(str(x.get("status") or "gray") for x in arr if isinstance(x, dict))
         slot = summ.setdefault(skey, {})
@@ -585,12 +593,14 @@ def _call_gemini_coach_synthesis(fact_sheet: dict) -> dict | None:
     api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not api_key:
         return None
+    _qcap_g = int(fact_sheet.get("deck_cap") or 15)
+    _vcap_g = int(fact_sheet.get("vocab_daily_count") or 20)
     sys_prompt = (
         "你是一位极其专业、克制、诚实的 JLPT 日语私人学习研究员。\n"
         "请基于下方真实多日学习数据（绝不编造任何不存在的题号或数字），输出严格 JSON：\n"
         "{\"headline\": \"一句不超过32字的今日学习总判断\", "
         "\"findings\": [\"发现1（点出具体薄弱家族与典型考点，不超过58字）\", \"发现2（点出犹豫或连胜进度趋势，不超过58字）\", \"发现3（点出临门毕业机会或薄弱科，不超过58字）\"], "
-        "\"today_focus\": \"两句话以内说明今天60题和24记词的重点策略与原因（不超过88字）\", "
+        f"\"today_focus\": \"两句话以内说明今天{_qcap_g}题和{_vcap_g}张记词的重点策略与原因（不超过88字）\", "
         "\"radio_note\": \"一句给明日《锵锵》顺带植入的易混语法/词汇提示（不超过48字）\"}\n"
         "硬性铁律：\n"
         "1. 全部说大白话人话，绝不用破折号（不用 — 或 ——），绝不提任何脚本名、代码、缓存、API 或工程黑话。\n"
@@ -679,20 +689,16 @@ def _deterministic_coach_synthesis(fact_sheet: dict) -> dict:
         h_names = "、".join(x["name"] for x in harv[:3])
         findings.append(f"全科共有 {tot_wip2} 项停在 2/3 临门一脚（{h_names} 等已到期），今天干脆答对一次即可永久变真绿。")
     else:
-        findings.append(f"目前语法已真绿 {g.get('green', 0)}/{g.get('total', 156)}、词汇 {v.get('green', 0)}/{v.get('total', 133)}、听力 {l.get('green', 0)}、活用 {h.get('green', 0)}，四科齐头推进。")
+        findings.append(f"目前{track}语法已真绿 {g.get('green', 0)}/{g.get('total', 190)}、词汇 {v.get('green', 0)}/{v.get('total', 133)}、听力 {l.get('green', 0)}、活用 {h.get('green', 0)}，四科齐头推进。")
 
     if repairs:
         findings[-1] = f"每日自检已自动追回 {len(repairs)} 项被误压的真实连胜进度，确保每一道做对的题都如实算数。"
 
-    _qcap = 60
-    try:
-        import tutor_prefs as _tp
-        _qcap = int(_tp.deck_cap(day=str(fact_sheet.get("plan_date") or "")[:10] or None))
-    except Exception:
-        pass
+    _qcap = int(fact_sheet.get("deck_cap") or (15 if phase in ("n2_climb", "n1_sprint") else 60))
+    _vcap = int(fact_sheet.get("vocab_daily_count") or (20 if phase in ("n2_climb", "n1_sprint") else 24))
     today_focus = (
-        f"今日 {_qcap} 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换久未见的新考点与 2/3 到期收割题；"
-        f"24 张记词同步压低隔日重复并补充全新高频词。"
+        f"今日 {_qcap} 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、长对话听辨与 2/3 到期收割题；"
+        f"{_vcap} 张记词同步压低隔日重复并优先补齐耳聋词与外脑读音坑。"
     )
     radio_top = quiz_bns[0] if quiz_bns else (bns[0] if bns else None)
     radio_note = (
@@ -718,7 +724,6 @@ def _audit_live_html(state: dict, by_day: dict[str, list[dict]]) -> dict:
         return {"verified": False, "reason": "DATA block missing"}
     data = json.loads(m.group(1))
     plan_date = str(data.get("plan_date") or "")[:10]
-    plan_ymd = plan_date.replace("-", "")
     days_to_exam = int(data.get("days_to_exam") if data.get("days_to_exam") is not None else 14)
     phase = str(data.get("phase") or "n3_sprint")
     points = data.get("points") or []
@@ -730,11 +735,23 @@ def _audit_live_html(state: dict, by_day: dict[str, list[dict]]) -> dict:
         yday_date = d0.isoformat()
         yday_ymd = d0.strftime("%Y%m%d")
 
-    st_lookup = {}
-    for sec, kf in (("grammar_points", "name"), ("henkei_points", "id"), ("listening_points", "id"), ("vocab_tracked", "word")):
+    st_lookup: dict[str, dict] = {}
+    _lookup_spec: tuple[tuple[str, tuple[str, ...]], ...] = (
+        ("grammar_points", ("name", "id")),
+        ("henkei_points", ("id", "name")),
+        ("listening_points", ("id", "name")),
+        ("vocab_tracked", ("word",)),
+    )
+    if phase in ("n2_climb", "n1_sprint") and state.get("n2_grammar_points"):
+        _lookup_spec = _lookup_spec + (("n2_grammar_points", ("point", "id")),)
+    for sec, kfs in _lookup_spec:
         for it in state.get(sec, []) or []:
-            if isinstance(it, dict) and it.get(kf):
-                st_lookup[it[kf]] = it
+            if not isinstance(it, dict):
+                continue
+            for kf in kfs:
+                kv = str(it.get(kf) or "").strip()
+                if kv:
+                    st_lookup[kv] = it
     hes_set = set((state.get("hesitant_points") or {}).keys())
 
     # Keys answered in quiz on yday AND exact card IDs ever answered before plan_date
@@ -776,11 +793,11 @@ def _audit_live_html(state: dict, by_day: dict[str, list[dict]]) -> dict:
         by_subj[subj] += 1
         if pk in yday_touched or pid in yday_touched:
             overlap_by_subj[subj] += 1
-        so = st_lookup.get(pk) or {}
+        so = st_lookup.get(pk) or st_lookup.get(pid) or {}
         sk = int(so.get("streak") or 0)
         okd = _norm_ymd(so.get("last_ok_date") or "")
         ngd = _norm_ymd(so.get("last_ng_date") or "")
-        if days_to_exam > 4 and phase == "n3_sprint" and sk >= 1 and okd == yday_ymd and (not ngd or ngd < yday_ymd) and pk not in hes_set and pid not in hes_set:
+        if days_to_exam > 4 and sk >= 1 and okd == yday_ymd and (not ngd or ngd < yday_ymd) and pk not in hes_set and pid not in hes_set:
             bounced_clean.append({"subject": subj, "id": pid, "point_key": pk, "streak": sk})
         # Check verbatim question-ID repeat on untouched points (the exact bug that causes hearing the same listening audio verbatim!)
         is_touched_today = (pid in today_answered_pids) or (prim_id in today_answered_pids) or (pk in today_answered_pids)
@@ -839,7 +856,7 @@ def _audit_live_html(state: dict, by_day: dict[str, list[dict]]) -> dict:
 
 
 def _audit_variant_runway(state: dict, plan_date: str) -> dict:
-    """Proactive safety-runway telemetry: flag any active N3 Listening/Henkei or upcoming 21d N2 point with <2 unseen cards."""
+    """Proactive safety-runway telemetry across N2 grammar, N2 long listening, N2 Kanji reading, pure-Japanese deep talk, and N3 bridge."""
     try:
         from adaptive_bank import EXTRA_PRIMARY_CARDS, VARIANT_CARDS
         from auto_author_daily_content import collect_study_history
@@ -850,6 +867,7 @@ def _audit_variant_runway(state: dict, plan_date: str) -> dict:
 
     _, ever_seen, _, _, _ = collect_study_history(cutoff_study_day=None)
     phase_info = get_phase_info(plan_date)
+    phase = str(phase_info.get("phase") or "n3_sprint")
     n2_day = int(phase_info.get("n2_day") or 0)
     n2_max_day = max(25, n2_day + 21) if n2_day >= 1 else 25
 
@@ -871,12 +889,20 @@ def _audit_variant_runway(state: dict, plan_date: str) -> dict:
             return "vocab"
         return "grammar"
 
-    st_by_b: dict[str, dict[str, tuple[str, int]]] = {"grammar": {}, "henkei": {}, "listening": {}, "vocab": {}}
-    for mod, b in (("grammar_points", "grammar"), ("henkei_points", "henkei"), ("listening_points", "listening"), ("vocab_tracked", "vocab")):
+    st_by_b: dict[str, dict[str, tuple[str, int]]] = {"grammar": {}, "n2_grammar": {}, "henkei": {}, "listening": {}, "vocab": {}}
+    for mod, b in (
+        ("grammar_points", "grammar"),
+        ("n2_grammar_points", "n2_grammar"),
+        ("henkei_points", "henkei"),
+        ("listening_points", "listening"),
+        ("vocab_tracked", "vocab"),
+    ):
         for it in state.get(mod) or []:
+            if not isinstance(it, dict):
+                continue
             stt = str(it.get("status") or "yellow")
             stk = int(it.get("streak") or 0)
-            for fld in ("id", "name", "word"):
+            for fld in ("id", "point", "name", "word"):
                 v = str(it.get(fld) or "").strip()
                 if v:
                     st_by_b[b][v] = (stt, stk)
@@ -926,12 +952,44 @@ def _audit_variant_runway(state: dict, plan_date: str) -> dict:
         if int(pt.get("day") or 999) > n2_max_day:
             continue
         gid = str(pt["id"])
-        stt, _ = st_by_b["grammar"].get(gid) or st_by_b["grammar"].get(str(pt.get("point_key") or "")) or ("yellow", 0)
+        stt, _ = st_by_b["n2_grammar"].get(gid) or st_by_b["n2_grammar"].get(str(pt.get("point_key") or "")) or ("gray", 0)
         if stt == "green":
             continue
         cids = [str(pt["primary"]["id"])] + [str(v["id"]) for v in (pt.get("variants") or [])]
         if len([c for c in cids if c not in ever_seen]) < 2:
             n2_upcoming_under2 += 1
+
+    n2_long_unseen = 0
+    n2_reading_unseen = 0
+    jpdeep_runway_days = 0
+    try:
+        from n2_prep.n2_listening_studio import get_all_n2_kanji_reading_bank, get_all_n2_long_listening_bank
+        for _li in get_all_n2_long_listening_bank():
+            _lid = str(_li.get("id") or "")
+            _lst, _ = st_by_b["listening"].get(_lid) or ("gray", 0)
+            if _lst != "green" and _lid not in ever_seen:
+                n2_long_unseen += 1
+        for _ri in get_all_n2_kanji_reading_bank():
+            _rid = str(_ri.get("id") or "")
+            _rw = str(_ri.get("word") or "")
+            _rst, _ = st_by_b["vocab"].get(_rw) or ("gray", 0)
+            if _rst != "green" and _rid not in ever_seen:
+                n2_reading_unseen += 1
+    except Exception:
+        pass
+    try:
+        from n2_prep.jp_deep_talk_studio import get_all_jp_deep_scripts
+        _all_jp = get_all_jp_deep_scripts()
+        _max_jp_date = max((str(e.get("date") or "") for e in _all_jp), default="")
+        if _max_jp_date and plan_date:
+            jpdeep_runway_days = max(0, (datetime.date.fromisoformat(_max_jp_date[:10]) - datetime.date.fromisoformat(plan_date[:10])).days + 1)
+    except Exception:
+        pass
+
+    if phase in ("n2_climb", "n1_sprint"):
+        runway_ok = (n2_upcoming_under2 == 0 and n2_long_unseen >= 6 and n2_reading_unseen >= 10 and jpdeep_runway_days >= 2)
+    else:
+        runway_ok = (n3_exhausted_0 == 0 and n3_listen_under2 == 0 and n2_upcoming_under2 == 0)
 
     return {
         "verified": True,
@@ -941,7 +999,10 @@ def _audit_variant_runway(state: dict, plan_date: str) -> dict:
         "n3_henkei_low_streak_under2": n3_henkei_low_under2,
         "n2_upcoming_window_max_day": n2_max_day,
         "n2_upcoming_under2": n2_upcoming_under2,
-        "status": "GREEN" if (n3_exhausted_0 == 0 and n3_listen_under2 == 0 and n2_upcoming_under2 == 0) else "REFILL_QUEUED",
+        "n2_long_listening_unseen": n2_long_unseen,
+        "n2_kanji_reading_unseen": n2_reading_unseen,
+        "jpdeep_runway_days": jpdeep_runway_days,
+        "status": "GREEN" if runway_ok else "REFILL_QUEUED",
     }
 
 
@@ -950,11 +1011,13 @@ def _render_markdown(doc: dict) -> str:
     runway = doc.get("variant_runway") or {}
     yday = doc.get("yesterday") or {}
     pillars = doc.get("pillars") or {}
+    ext_ai = doc.get("external_ai") or {}
+    is_n2 = str(doc.get("phase") or "") in ("n2_climb", "n1_sprint")
     lines = [
         f"# 每日学习进度深度研报 ({doc.get('plan_date', '')})",
         "",
         f"- 更新时间：`{doc.get('generated_at_pt', '')}`",
-        f"- 阶段与倒计时：`{doc.get('track_label', 'N3')}` · 距考 **`{doc.get('days_to_exam', '?')}` 天**",
+        f"- 阶段与倒计时：`{doc.get('track_label', 'N2')}` · 距考 **`{doc.get('days_to_exam', '?')}` 天**",
         f"- 零浪费体检结论：**`{doc.get('health_verdict', 'GREEN')}`**（昨日过关误返 `{audit.get('bounced_clean_count', 0)}` 题 · 卡死自愈 `{len(doc.get('auto_repairs') or [])}` 项 · 语法新/久未见 `{audit.get('grammar_fresh_count', '?')}/{audit.get('grammar_count', '?')}`）",
         f"- 核心判断：{doc.get('headline', '')}",
         "",
@@ -965,6 +1028,12 @@ def _render_markdown(doc: dict) -> str:
         p = pillars.get(k) or {}
         lines.append(
             f"- **{p.get('label', k)}**：真绿 `{p.get('green', 0)}/{p.get('total', 0)}` · 巩固中 `{p.get('wip', 0)}`（临门 2/3 `{p.get('wip2', 0)}`）· 待攻克 `{p.get('todo', 0)}`"
+        )
+    gpt_s = ext_ai.get("chatgpt") or {}
+    grk_s = ext_ai.get("grok") or {}
+    if gpt_s.get("ok") or gpt_s.get("weak") or grk_s.get("ok") or grk_s.get("weak"):
+        lines.append(
+            f"- **外脑近 14 天联动**：ChatGPT 稳过 `{len(gpt_s.get('ok') or [])}` / 待补 `{len(gpt_s.get('weak') or [])}` · Grok 稳过 `{len(grk_s.get('ok') or [])}` / 待补 `{len(grk_s.get('weak') or [])}`"
         )
     lines.extend(["", "## 二、 深度错因与瓶颈发现"])
     for f in doc.get("findings") or []:
@@ -977,12 +1046,17 @@ def _render_markdown(doc: dict) -> str:
     if audit.get("verified"):
         sc = audit.get("subject_counts") or {}
         lines.append(
-            f"- 今日 {audit.get('total_points', 60)} 题实盘校验：语法 `{sc.get('语法', 0)}` · 听力 `{sc.get('听力', 0)}` · 活用 `{sc.get('活用', 0)}` · 词汇 `{sc.get('词汇', 0)}`（新/久未见占比 `{audit.get('fresh_total_pct', 0)}%`，昨日过关误返 `{audit.get('bounced_clean_count', 0)}` 题，未做原句重复 `{audit.get('untouched_verbatim_repeat_count', 0)}` 题，听力原录音重复 `{audit.get('untouched_listening_repeat_count', 0)}` 题）"
+            f"- 今日 {audit.get('total_points', 15)} 题实盘校验：语法 `{sc.get('语法', 0)}` · 听力 `{sc.get('听力', 0)}` · 活用 `{sc.get('活用', 0)}` · 词汇 `{sc.get('词汇', 0)}`（新/久未见占比 `{audit.get('fresh_total_pct', 0)}%`，昨日过关误返 `{audit.get('bounced_clean_count', 0)}` 题，未做原句重复 `{audit.get('untouched_verbatim_repeat_count', 0)}` 题，听力原录音重复 `{audit.get('untouched_listening_repeat_count', 0)}` 题）"
         )
     if runway.get("verified"):
-        lines.append(
-            f"- 题库安全跑道自检（≥2 题未见过底线）：状态 `{runway.get('status', 'GREEN')}` · N3 全科 0 余量 `{runway.get('n3_exhausted_0_unseen', 0)}` 项 · N3 听力 <2 余量 `{runway.get('n3_listening_under2', 0)}` 项 · N3 低连胜活用 <2 余量 `{runway.get('n3_henkei_low_streak_under2', 0)}` 项 · N2 未来窗口（≤Day {runway.get('n2_upcoming_window_max_day', 25)}）<2 余量 `{runway.get('n2_upcoming_under2', 0)}` 项"
-        )
+        if is_n2:
+            lines.append(
+                f"- N2 题库与内容跑道自检：状态 `{runway.get('status', 'GREEN')}` · N2 语法未来窗口（≤Day {runway.get('n2_upcoming_window_max_day', 25)}）<2 余量 `{runway.get('n2_upcoming_under2', 0)}` 项 · N2 长听力未见 `{runway.get('n2_long_listening_unseen', 0)}` 题 · N2 读音狙击未见 `{runway.get('n2_kanji_reading_unseen', 0)}` 题 · 纯日深聊储备 `{runway.get('jpdeep_runway_days', 0)}` 天"
+            )
+        else:
+            lines.append(
+                f"- 题库安全跑道自检（≥2 题未见过底线）：状态 `{runway.get('status', 'GREEN')}` · N3 全科 0 余量 `{runway.get('n3_exhausted_0_unseen', 0)}` 项 · N3 听力 <2 余量 `{runway.get('n3_listening_under2', 0)}` 项 · N3 低连胜活用 <2 余量 `{runway.get('n3_henkei_low_streak_under2', 0)}` 项 · N2 未来窗口（≤Day {runway.get('n2_upcoming_window_max_day', 25)}）<2 余量 `{runway.get('n2_upcoming_under2', 0)}` 项"
+            )
     lines.extend([
         "",
         "## 四、 近 7 个学习日趋势账本",
@@ -1002,12 +1076,13 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
     state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
     plan_date = str(state.get("study_date") or (now_pt - datetime.timedelta(hours=4)).strftime("%Y-%m-%d"))[:10]
     plan_ymd = plan_date.replace("-", "")
-    exam_date = str(state.get("exam_date") or "2026-12-06")[:10]
+    default_exam = "2027-07-04" if plan_date >= "2026-12-06" else "2026-12-06"
+    exam_date = str(state.get("exam_date") or default_exam)[:10]
     try:
         days_to_exam = max(0, (datetime.date.fromisoformat(exam_date) - datetime.date.fromisoformat(plan_date)).days)
     except Exception:
         days_to_exam = int(state.get("days_left") or 7)
-    phase = str(state.get("phase") or ("exam_day" if days_to_exam == 0 else "n3_sprint"))
+    phase = str(state.get("phase") or ("n2_climb" if plan_date >= "2026-12-06" else "n3_sprint"))
     track_label = str(state.get("track_label") or ("N2" if phase == "n2_climb" else ("N1" if phase == "n1_sprint" else "N3")))
 
     by_day, outcomes = _parse_practice_log()
@@ -1029,12 +1104,22 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         except Exception:
             prev_doc = {}
 
+    try:
+        import tutor_prefs as _tp_fs
+        _deck_cap_fs = int(_tp_fs.deck_cap(day=plan_date))
+        _vocab_cap_fs = int(_tp_fs.vocab_daily_count(day=plan_date))
+    except Exception:
+        _deck_cap_fs = 15 if phase in ("n2_climb", "n1_sprint") else 60
+        _vocab_cap_fs = 20 if phase in ("n2_climb", "n1_sprint") else 24
+
     ext_ai_snap = state.get("external_ai_summary") or {}
     fact_sheet = {
         "plan_date": plan_date,
         "days_to_exam": days_to_exam,
         "phase": phase,
         "track_label": track_label,
+        "deck_cap": _deck_cap_fs,
+        "vocab_daily_count": _vocab_cap_fs,
         "yesterday": yday,
         "pillars": pillars,
         "bottlenecks": bottlenecks,

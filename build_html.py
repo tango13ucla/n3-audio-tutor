@@ -147,8 +147,8 @@ for fam in KANA_ADVERBS_36:
                     "tip": ad.get("colloc", ""),
                 }
 try:
-    from n2_prep.n2_listening_studio import N2_LISTENING_LEXICON as _N2L_LEX
-    for _nlw, _nlinfo in _N2L_LEX.items():
+    from n2_prep.n2_listening_studio import get_all_n2_listening_lexicon as _get_n2l_lex
+    for _nlw, _nlinfo in _get_n2l_lex().items():
         if _nlw not in merged_raw_words:
             merged_raw_words[_nlw] = dict(_nlinfo)
 except Exception:
@@ -1339,6 +1339,8 @@ elif active_phase in ("n2_climb", "n1_sprint") and _build_n2_qbank is not None a
         study_date_tag=plan_date_str,
         n2_long_listening=_n2_long_lis,
         n2_kanji_reading=_n2_kanji_rd,
+        listening_status_map=l_state_map,
+        vocab_status_map=v_state_map,
     )
     DECK_CAP = len(raw_points)
 else:
@@ -1761,6 +1763,8 @@ for p in live_state.get("listening_points", []):
         "point_id": l_pid,
         "note": clean_zen_text(p.get("trap", "") or p.get("note", "")),
     })
+if active_phase in ("n2_climb", "n1_sprint"):
+    listening_items.sort(key=lambda x: (0 if str(x.get("key") or "").startswith("N2L-") else 1, str(x.get("key") or "")))
 
 DROP_CASUAL_WORDS = {"ぱさぱさ", "ずしっと", "万年筆", "こと", "おく", "ない", "だ"}
 vocab_items = []
@@ -1947,7 +1951,7 @@ if active_phase in ("n2_climb", "n1_sprint") and _N2_SYLLABUS and _build_n2_vcar
         _g_pid = point_id_by_key.get(_nm, "")
         _co_note = clean_zen_text(str(_st_obj.get("carryover_note") or ""))
         _conn = clean_zen_text(str(_g.get("connection") or ""))
-        _twin = clean_zen_text(str(_g.get("twin_contrast") or ""))
+        _twin = clean_zen_text(str(_g.get("vs_twin") or _g.get("twin_contrast") or ""))
         _note_parts = [p for p in [_co_note, f"接续：{_conn}" if _conn else "", _twin] if p]
         _full_note = " · ".join(_note_parts)
         grammar_items.append({
@@ -2693,7 +2697,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v130"
+SW_CACHE_NAME = "n3-studio-tutor-v131"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -19517,7 +19521,18 @@ let JPDEEP_PROG = (() => {
 function saveJpDeepProgressMap() {
   try { localStorage.setItem(JPDEEP_STORE_KEY, JSON.stringify(JPDEEP_PROG)); } catch (e) {}
 }
-let curJpDeepIdx = 0;
+let curJpDeepIdx = (() => {
+  if (!JPDEEP_LIST.length) return 0;
+  const targetD = String(DATA.plan_date || "").slice(0, 10);
+  const exactIdx = targetD ? JPDEEP_LIST.findIndex(e => String(e.date || "").slice(0, 10) === targetD) : -1;
+  if (exactIdx >= 0) return exactIdx;
+  let bestIdx = -1;
+  for (let i = 0; i < JPDEEP_LIST.length; i++) {
+    const ed = String(JPDEEP_LIST[i].date || "").slice(0, 10);
+    if (ed && (!targetD || ed <= targetD)) bestIdx = i;
+  }
+  return bestIdx >= 0 ? bestIdx : Math.max(0, JPDEEP_LIST.length - 1);
+})();
 let jpdeepLoadedId = "";
 let jpdeepHasPlayedOnce = false;
 let jpdeepVeilOpen = false;
@@ -39753,8 +39768,16 @@ vm.runInNewContext(`(() => {
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v130")) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v130 cache tag");
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v131")) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v131 cache tag");
+  }
+  if (JPDEEP_LIST.length >= 2) {
+    const curEp = getCurrentJpDeepEpisode();
+    const todayStr = String(DATA.plan_date || "").slice(0, 10);
+    const hasExactToday = JPDEEP_LIST.some(e => String(e.date || "").slice(0, 10) === todayStr);
+    if (hasExactToday && (!curEp || String(curEp.date || "").slice(0, 10) !== todayStr)) {
+      throw new Error("Self-test 52 failed: curJpDeepIdx did not auto-select today's jpdeep episode (" + todayStr + ")");
+    }
   }
   // Test 1-tap ChatGPT magic sync link ingestion (?ext=gpt&ok=...&weak=...&pit=...&note=...)
   const fakeExtParams = new URLSearchParams("ext=gpt&ok=〜ざるを得ない&weak=〜わけにはいかない&pit=納得なっとく漏促音,常識じょうしき&note=N3日本語で会話OK");

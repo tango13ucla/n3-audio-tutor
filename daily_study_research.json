@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-06",
-  "generated_at_pt": "2026-12-07 00:06 PT",
+  "generated_at_pt": "2026-12-07 00:48 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -14,7 +14,7 @@
     "词汇与听辨易犹豫区在「纯假名与拟态副词」（如 ぴったり、ぎっしり、うろうろ），昨日共记下 0 次犹豫，正逼近反应自动化。",
     "全科共有 53 项停在 2/3 临门一脚（おっしゃる、上がる ↔ 上げる、一段动词 受身形（词干＋られる） 等已到期），今天干脆答对一次即可永久变真绿。"
   ],
-  "today_focus": "今日 10 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换久未见的新考点与 2/3 到期收割题；24 张记词同步压低隔日重复并补充全新高频词。",
+  "today_focus": "今日 15 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、长对话听辨与 2/3 到期收割题；20 张记词同步压低隔日重复并优先补齐耳聋词与外脑读音坑。",
   "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だけしか〜ない、少しも〜ない）",
   "yesterday": {
     "date": "2026-12-04",
@@ -52,12 +52,12 @@
     },
     "listening": {
       "label": "听力",
-      "total": 403,
+      "total": 419,
       "green": 29,
       "wip": 30,
       "wip2": 11,
-      "todo": 9,
-      "gray": 335,
+      "todo": 11,
+      "gray": 349,
       "graduated_yesterday": 0
     },
     "vocab": {
@@ -94,7 +94,7 @@
     },
     {
       "family": "限定与否定呼应",
-      "signal_score": 59,
+      "signal_score": 50,
       "examples": [
         "〜だけしか〜ない",
         "少しも〜ない",
@@ -272,7 +272,7 @@
       }
     ],
     "radio_note": "明日顺口带出「限定与否定呼应」核心辨析（〜だけしか〜ない、少しも〜ない）",
-    "updated_at_pt": "2026-12-07T00:06-0800"
+    "updated_at_pt": "2026-12-07T00:48-0800"
   },
   "daily_ledger": [
     {
@@ -398,6 +398,9 @@
     "n3_henkei_low_streak_under2": 4,
     "n2_upcoming_window_max_day": 25,
     "n2_upcoming_under2": 0,
-    "status": "REFILL_QUEUED"
+    "n2_long_listening_unseen": 14,
+    "n2_kanji_reading_unseen": 23,
+    "jpdeep_runway_days": 7,
+    "status": "GREEN"
   }
 }

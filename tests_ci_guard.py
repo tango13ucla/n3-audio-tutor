@@ -3106,6 +3106,86 @@ def test_v128_n2_historical_carryover_and_honest_ledger_guard() -> None:
     print(f"[PASS 45/45] v128 Verified N2 Historical Carryover ({len(N2_HISTORICAL_CARRYOVER)} grammar + 4 vocab) + Zero False-Match + Honest 0/3 Ledger verified!")
 
 
+def test_v130_n2_full_automation_and_end_to_end_pipeline_guard() -> None:
+    """Gate 47 (v130): Guard end-to-end N2 daily automation, N2L tracking, vs_twin ledger, jpdeep today-select & 7+ episodes, external-AI ntfy bus, radio day alignment, and workflow n2_prep/** coverage."""
+    import auto_author_daily_content as aadc
+    import daily_progress_researcher as dpr
+    import tutor_prefs as tp
+    from n2_prep import jp_deep_talk_studio as jpds
+    from n2_prep import n2_curriculum_engine as n2ce
+    from n2_prep import n2_listening_studio as n2ls
+
+    # 1. Shared N2 radio day alignment (Day 1 = 2026-12-07; Day 0 on 2026-12-06)
+    assert n2ce.get_n2_radio_day("2026-12-06") == 0
+    assert n2ce.get_n2_radio_day("2026-12-07") == 1
+    assert n2ce.get_n2_radio_day("2026-12-10") == 4
+    gdr_src = (BASE_DIR / "generate_daily_radio.py").read_text(encoding="utf-8")
+    aadc_src = (BASE_DIR / "auto_author_daily_content.py").read_text(encoding="utf-8")
+    assert "get_n2_radio_day" in gdr_src and "get_n2_radio_day" in aadc_src, "generate_daily_radio and auto_author_daily_content must share get_n2_radio_day!"
+
+    # 2. Phase-aware tutor_prefs (N2 normal=15/20/0, travel=10/14/0)
+    assert tp.deck_cap(day="2026-12-07") == 15
+    assert tp.deck_cap(day="2026-12-18") == 10
+    assert tp.vocab_daily_count(day="2026-12-07") == 20
+    assert tp.vocab_daily_count(day="2026-12-18") == 14
+    assert tp.grammar_audit_daily_count(day="2026-12-07") == 0
+
+    # 3. Cloud sync external-AI ntfy bus & N2 salon relay topic
+    cfg = json.loads((BASE_DIR / "cloud_sync_config.json").read_text(encoding="utf-8"))
+    assert cfg.get("n2_salon_ntfy_topic"), "cloud_sync_config.json missing n2_salon_ntfy_topic!"
+    scs_src = (BASE_DIR / "sync_cloud_store.py").read_text(encoding="utf-8")
+    assert '"GPT_OK:"' in scs_src and '"GROK_WEAK:"' in scs_src, "sync_cloud_store.py must ingest external-AI prefixes over ntfy bus!"
+    assert hasattr(aadc, "pull_relayed_n2_salon_from_ntfy") and hasattr(aadc, "pull_relayed_n2_assets_from_ntfy"), "auto_author_daily_content missing N2 relay pullers!"
+
+    # 4. N2L long listening tracking in live state + Visual Ledger vs_twin + jpdeep 7+ curated scripts
+    live = json.loads((BASE_DIR / "n3_live_state.json").read_text(encoding="utf-8"))
+    if live.get("phase") in ("n2_climb", "n1_sprint"):
+        n2l_live = [x for x in (live.get("listening_points") or []) if str(x.get("id") or "").startswith("N2L-")]
+        assert len(n2l_live) >= 16, f"Expected >=16 N2L-* slots tracked in n3_live_state.json listening_points, got {len(n2l_live)}"
+        n2l_001 = next((x for x in n2l_live if x.get("id") == "N2L-001"), {})
+        assert n2l_001.get("status") != "gray", f"Historical N2L-001 attempts must be tracked (got {n2l_001})"
+
+    all_jp = jpds.get_all_jp_deep_scripts()
+    assert len(all_jp) >= 7, f"Expected >=7 curated pure-Japanese deep talk scripts, got {len(all_jp)}"
+    for ep in all_jp:
+        blob = json.dumps(ep, ensure_ascii=False)
+        assert "—" not in blob and "——" not in blob, f"Em dash found in jpdeep script {ep.get('id')}"
+
+    # 5. Dynamic N2L/N2R/lexicon helpers & build_html vs_twin + jpdeep auto-select + v130 cache
+    assert len(n2ls.get_all_n2_long_listening_bank()) >= 16
+    assert len(n2ls.get_all_n2_kanji_reading_bank()) >= 30
+    assert len(n2ls.get_all_n2_listening_lexicon()) >= 200
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    assert 'get("vs_twin")' in bh_src, "build_html.py must read vs_twin for N2 grammar Visual Ledger!"
+    assert "listening_status_map=l_state_map" in bh_src and "vocab_status_map=v_state_map" in bh_src, "build_html.py must pass listening/vocab status maps into N2 deck selector!"
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 130, f"build_html.py SW_CACHE_NAME must be >= v130, got {m_sw}"
+    idx_html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    m_data = re.search(r"const DATA = (\{.*?\});\n", idx_html)
+    assert m_data, "index.html missing DATA payload!"
+    d_obj = json.loads(m_data.group(1))
+    from n2_prep.n2_grammar_syllabus import N2_GRAMMAR_SYLLABUS as _n2_syl_g47
+    g_items = ((d_obj.get("mastery") or {}).get("grammar") or {}).get("items") or []
+    by_gk = {x["key"]: str(x.get("note") or "") for x in g_items}
+    twin_cnt = sum(
+        1 for g in _n2_syl_g47
+        if g.get("vs_twin") and g["vs_twin"].replace("——", "，").replace("—", "，")[:6] in by_gk.get(g["point"], "")
+    )
+    assert twin_cnt >= 185, f"Expected >=185 N2 grammar Visual Ledger items with vs_twin notes, got {twin_cnt}"
+    l_items = ((d_obj.get("mastery") or {}).get("listening") or {}).get("items") or []
+    if d_obj.get("phase") in ("n2_climb", "n1_sprint"):
+        assert l_items and str(l_items[0].get("key") or "").startswith("N2L-"), "N2 Listening Visual Ledger should put N2L-* long dialogues first!"
+
+    # 6. Workflow & researcher N2 guards
+    wf_src = (BASE_DIR / ".github" / "workflows" / "daily-n3-brain.yml").read_text(encoding="utf-8")
+    assert "'n2_prep/**'" in wf_src, "daily-n3-brain.yml missing n2_prep/** push path!"
+    assert '"n2_"' in wf_src, "daily-n3-brain.yml today_has_main_vol must recognize n2_ chapters!"
+    dpr_src = (BASE_DIR / "daily_progress_researcher.py").read_text(encoding="utf-8")
+    assert "今天60题和24记词" not in dpr_src and "n2_long_listening_unseen" in dpr_src and "jpdeep_runway_days" in dpr_src, "daily_progress_researcher.py still has stale N3 hardcodes or missing N2 runway!"
+
+    print(f"[PASS 47/47] v130 End-to-End N2 Automation Guard (N2L tracking, {twin_cnt} vs_twin notes, {len(all_jp)} jpdeep scripts, N2 relays, radio alignment, workflow hardening) verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -3153,12 +3233,14 @@ def main() -> int:
     test_v120_n2_sound_first_and_director_bridge_guard()
     test_v128_n2_historical_carryover_and_honest_ledger_guard()
     test_v129_zero_flicker_zero_jump_guard()
-    print("[ALL PASS] tests_ci_guard.py 46/46 gates green!")
+    test_v130_n2_full_automation_and_end_to_end_pipeline_guard()
+    print("[ALL PASS] tests_ci_guard.py 47/47 gates green!")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 
 

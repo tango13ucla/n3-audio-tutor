@@ -1121,12 +1121,24 @@ async def main():
     if os.path.exists(live_path):
         try:
             with open(live_path, encoding="utf-8") as lf:
-                for vp in json.load(lf).get("vocab_tracked", []):
-                    vw = vp.get("word", "")
-                    if vw and vw not in merged_words:
-                        merged_words[vw] = {"kana": vw}
+                _live_na = json.load(lf)
+            for vp in _live_na.get("vocab_tracked", []):
+                vw = vp.get("word", "")
+                if vw and vw not in merged_words:
+                    merged_words[vw] = {"kana": vw}
+            for _pw in ((_live_na.get("external_ai_summary") or {}).get("pit_words") or []):
+                _pws = str(_pw or "").strip()
+                if _pws and _pws not in merged_words:
+                    merged_words[_pws] = {"kana": _pws}
         except Exception:
             pass
+    try:
+        from n2_prep.n2_listening_studio import get_all_n2_listening_lexicon as _get_n2l_lex_na
+        for _lw, _linfo in _get_n2l_lex_na().items():
+            if _lw and _lw not in merged_words:
+                merged_words[_lw] = {"kana": str(_linfo.get("kana") or _lw)}
+    except Exception:
+        pass
 
     if not partial_only:
         word_sem = asyncio.Semaphore(8)
@@ -1557,8 +1569,8 @@ async def main():
             new_manifest["ga_cards"][gid] = entry
 
     if not partial_only:
-        done_txt = "今天这五十个考点全部过关了。再去听一段三人闲聊，一百二十分就稳稳拿住了，好好歇会儿吧。"
-        done_hash = hashlib.sha256((f"v18:{det_tag}:" + done_txt).encode("utf-8")).hexdigest()[:12]
+        done_txt = "今天的练习全部过关了。再去听一段随身听或纯日深聊，好好歇会儿吧。"
+        done_hash = hashlib.sha256((f"v19:{det_tag}:" + done_txt).encode("utf-8")).hexdigest()[:12]
         done_abs = os.path.join(AUDIO_DIR, "done.mp3")
         if (old_manifest.get("done.mp3") != done_hash or not os.path.exists(done_abs)) and can_synth:
             await synth_raw_clip("T", voice_map["T"][0], voice_map["T"][1], done_txt, done_abs, sem)

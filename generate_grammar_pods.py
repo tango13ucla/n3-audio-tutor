@@ -956,9 +956,26 @@ def _collect_daily_expansion_candidates(existing_gids: set[str], max_new: int, t
         try:
             from n2_prep.n2_grammar_syllabus import N2_GRAMMAR_SYLLABUS
             n2_day = max(1, int(pinfo.get("n2_day") or 1))
-            # Prioritize today's & recent unlocked N2 grammar points first
-            unlocked = [g for g in N2_GRAMMAR_SYLLABUS if int(g.get("day", 999)) <= n2_day]
-            unlocked.sort(key=lambda g: (-int(g.get("day", 0)), g["id"]))
+            n2_green_ids: set[str] = set()
+            n2_red_ids: set[str] = set()
+            if os.path.exists(STATE_PATH):
+                try:
+                    _st_gp = json.load(open(STATE_PATH, encoding="utf-8"))
+                    for _p in _st_gp.get("n2_grammar_points") or []:
+                        if not isinstance(_p, dict) or not _p.get("id"):
+                            continue
+                        if _p.get("status") == "green":
+                            n2_green_ids.add(str(_p["id"]))
+                        elif _p.get("status") in ("red", "orange"):
+                            n2_red_ids.add(str(_p["id"]))
+                except Exception:
+                    pass
+            # Prioritize red/orange & newly unlocked unmastered N2 grammar points (skip already-green carryover!)
+            unlocked = [
+                g for g in N2_GRAMMAR_SYLLABUS
+                if int(g.get("day", 999)) <= n2_day + 3 and g["id"] not in n2_green_ids
+            ]
+            unlocked.sort(key=lambda g: (0 if g["id"] in n2_red_ids else 1, -int(g.get("day", 0)) if int(g.get("day", 999)) <= n2_day else int(g.get("day", 999)), g["id"]))
             for g in unlocked:
                 if g["id"] in existing_gids:
                     continue

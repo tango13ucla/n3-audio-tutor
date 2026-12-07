@@ -1,12 +1,90 @@
 {
-  "closed_study_day": "2026-12-05",
-  "summarized_at_pt": "2026-12-06T04:05:36-08:00",
-  "day_events_count": 0,
+  "closed_study_day": "2026-12-06",
+  "phase": "n2_climb",
+  "summarized_at_pt": "2026-12-07T00:48:34-08:00",
+  "day_events_count": 68,
   "missed_or_unsure_points": [
-    "〜きる／〜きれない",
-    "ところだった"
+    "慰める",
+    "都合",
+    "納得",
+    "常識",
+    "断る",
+    "省く",
+    "奪う",
+    "T-013",
+    "象徴",
+    "懸念",
+    "N2L-001",
+    "傾向",
+    "N2L-002"
   ],
-  "missed_vocab_words": [],
+  "missed_vocab_words": [
+    "工夫",
+    "象徴",
+    "記憶",
+    "常識",
+    "諦める",
+    "さっと",
+    "傾向"
+  ],
+  "external_ai_summary": {
+    "chatgpt": {
+      "days": 4,
+      "ok": [],
+      "weak": [],
+      "notes": [
+        "N2わけにはいかない逐轮时间补充摘要",
+        "N3学习记录查询与讲解摘要",
+        "日语比较句提问与订正摘要",
+        "日语旅行服装问句订正摘要",
+        "わけにはいかない历史逐轮摘要补充"
+      ],
+      "last_date": "20261206"
+    },
+    "grok": {
+      "days": 1,
+      "ok": [
+        "余る",
+        "書類",
+        "指示",
+        "疑問",
+        "組む",
+        "出張",
+        "加える",
+        "欠席",
+        "世間",
+        "順番",
+        "発達",
+        "苦労",
+        "実際",
+        "発見",
+        "結果",
+        "譲る",
+        "諦める",
+        "到着"
+      ],
+      "weak": [
+        "慰める",
+        "都合",
+        "納得",
+        "常識",
+        "断る",
+        "省く",
+        "奪う"
+      ],
+      "notes": [],
+      "last_date": "20261206"
+    },
+    "pit_words": [
+      "慰める",
+      "都合",
+      "納得",
+      "常識",
+      "断る",
+      "省く",
+      "奪う"
+    ]
+  },
   "top_confusion_pairs": [
     {
       "point": "〜きる／〜きれない",
@@ -99,6 +177,12 @@
       "last_date": "20261130"
     },
     {
+      "point": "T-013",
+      "wrong_choice": "割って",
+      "count": 3,
+      "last_date": "20261206"
+    },
+    {
       "point": "〜からこそ",
       "wrong_choice": "ばかりに",
       "count": 3,
@@ -121,21 +205,22 @@
       "wrong_choice": "申し上げ",
       "count": 3,
       "last_date": "20261128"
-    },
-    {
-      "point": "K-023",
-      "wrong_choice": "いただきました",
-      "count": 3,
-      "last_date": "20261128"
     }
   ],
   "leech_words": [
     {
       "word": "慰める",
-      "wrong": 18,
-      "seen": 44,
-      "err_pct": 41,
+      "wrong": 19,
+      "seen": 45,
+      "err_pct": 42,
       "status": "green"
+    },
+    {
+      "word": "象徴",
+      "wrong": 17,
+      "seen": 25,
+      "err_pct": 68,
+      "status": "red"
     },
     {
       "word": "こっそり",
@@ -150,13 +235,6 @@
       "seen": 24,
       "err_pct": 58,
       "status": "green"
-    },
-    {
-      "word": "象徴",
-      "wrong": 13,
-      "seen": 19,
-      "err_pct": 68,
-      "status": "red"
     },
     {
       "word": "ぼろぼろ",
@@ -175,8 +253,8 @@
     {
       "word": "余る",
       "wrong": 11,
-      "seen": 20,
-      "err_pct": 55,
+      "seen": 21,
+      "err_pct": 52,
       "status": "green"
     },
     {
@@ -259,22 +337,25 @@
       "status": "red"
     },
     {
+      "id": "N2L-001",
+      "point": "課題理解 · 改口与任务先后排序",
+      "lapses": 5,
+      "d": 9.41,
+      "status": "red"
+    },
+    {
       "id": "G-045",
       "point": "〜きる／〜きれない",
       "lapses": 5,
       "d": 9.35,
       "status": "red"
-    },
-    {
-      "id": "G-005",
-      "point": "〜てもかまわない",
-      "lapses": 5,
-      "d": 9.35,
-      "status": "red"
     }
   ],
-  "looked_up_expressions": [],
-  "looked_up_words_count": 24,
+  "looked_up_expressions": [
+    "grok_pit",
+    "N2L-001"
+  ],
+  "looked_up_words_count": 32,
   "top_looked_up_words": [
     {
       "surface": "こっそり",
@@ -285,6 +366,11 @@
       "surface": "ところ",
       "count": 2,
       "last_ts": "2026-11-28T05:16:59.000Z"
+    },
+    {
+      "surface": "し",
+      "count": 2,
+      "last_ts": "2026-12-07T06:38:06.000Z"
     },
     {
       "surface": "おく",
@@ -392,11 +478,46 @@
       "last_ts": "2026-11-28T03:07:45.000Z"
     },
     {
-      "surface": "し",
+      "surface": "慰める",
       "count": 1,
-      "last_ts": "2026-12-02T07:46:25.000Z"
+      "last_ts": "2026-12-07T06:37:49Z"
+    },
+    {
+      "surface": "都合",
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:50Z"
+    },
+    {
+      "surface": "納得",
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:51Z"
+    },
+    {
+      "surface": "常識",
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:52Z"
+    },
+    {
+      "surface": "断る",
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:53Z"
+    },
+    {
+      "surface": "省く",
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:54Z"
+    },
+    {
+      "surface": "奪う",
+      "count": 1,
+      "last_ts": "2026-12-07T06:37:55Z"
+    },
+    {
+      "surface": "終わりました",
+      "count": 1,
+      "last_ts": "2026-12-07T06:38:04.000Z"
     }
   ],
   "recent_radio_feedback": [],
-  "ever_seen_cards_count": 632
+  "ever_seen_cards_count": 674
 }

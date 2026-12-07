@@ -64,10 +64,24 @@ except Exception:
 N3_EXAM_DATE = datetime.date(2026, 12, 6)
 # N3 exam completed on 2026-12-06 afternoon PT; enter July-2027 N2 Sound-First Track immediately!
 N2_START_DATE = datetime.date(2026, 12, 6)
+N2_RADIO_START_DATE = datetime.date(2026, 12, 7)
 N2_TARGET_DATE = datetime.date(2027, 7, 4)
 N1_TARGET_DATE = datetime.date(2027, 12, 5)
 TRAVEL_START_DATE = datetime.date(2026, 12, 14)
 TRAVEL_END_DATE = datetime.date(2027, 1, 9)
+
+
+def get_n2_radio_day(study_date_str: str | None = None) -> int:
+    """Canonical N2 radio episode day index (Day 1 = 2026-12-07 N2 Vol.1 premiere; 0 before 2026-12-07)."""
+    if not study_date_str:
+        study_date_str = os.environ.get("FORCE_STUDY_DATE", "").strip()
+    if study_date_str:
+        dt = datetime.date.fromisoformat(str(study_date_str)[:10])
+    else:
+        dt = datetime.date.today()
+    if dt < N2_RADIO_START_DATE:
+        return 0
+    return (dt - N2_RADIO_START_DATE).days + 1
 
 
 def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
@@ -87,6 +101,7 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
             "exam_date": N3_EXAM_DATE.isoformat(),
             "days_to_exam": (N3_EXAM_DATE - dt).days,
             "n2_day": 0,
+            "n2_radio_day": 0,
             "is_travel_floor": False,
             "target_score": 120,
         }
@@ -99,6 +114,7 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
             "exam_date": N2_TARGET_DATE.isoformat(),
             "days_to_exam": (N2_TARGET_DATE - dt).days,
             "n2_day": n2_day,
+            "n2_radio_day": get_n2_radio_day(dt.isoformat()),
             "is_travel_floor": TRAVEL_START_DATE <= dt <= TRAVEL_END_DATE,
             "target_score": 130,
         }
@@ -109,6 +125,7 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
         "exam_date": N1_TARGET_DATE.isoformat(),
         "days_to_exam": max(0, (N1_TARGET_DATE - dt).days),
         "n2_day": (N2_TARGET_DATE - N2_START_DATE).days + 1,
+        "n2_radio_day": get_n2_radio_day(dt.isoformat()),
         "is_travel_floor": False,
         "target_score": 120,
     }
@@ -1206,6 +1223,8 @@ def select_n2_daily_quiz_deck(
     study_date_tag: str = "",
     n2_long_listening: list[dict[str, Any]] | None = None,
     n2_kanji_reading: list[dict[str, Any]] | None = None,
+    listening_status_map: dict[str, dict[str, Any]] | None = None,
+    vocab_status_map: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """
     Build the light, sound-first July-2027 JLPT N2 daily quiz deck (post-N3 redesign):
@@ -1247,6 +1266,35 @@ def select_n2_daily_quiz_deck(
         kanji_read_quota = 5
         bridge_quotas = {"听力": 3, "活用": 1, "词汇": 1}
 
+    lis_map = listening_status_map if listening_status_map is not None else n2_status_map
+    voc_map = vocab_status_map if vocab_status_map is not None else n2_status_map
+
+    def _status_priority_tier(st_obj: dict[str, Any] | None) -> int:
+        st_obj = st_obj or {}
+        st = str(st_obj.get("status") or "gray")
+        streak_n = int(st_obj.get("streak") or 0)
+        ok_d = str(st_obj.get("last_ok_date") or "").replace("-", "")[:8]
+        ng_d = str(st_obj.get("last_ng_date") or "").replace("-", "")[:8]
+        last_seen_d = max(ok_d, ng_d)
+        dsl_n = 999
+        if last_seen_d and len(last_seen_d) == 8 and last_seen_d.isdigit() and len(day_tag) == 8 and day_tag.isdigit():
+            try:
+                d_cur = datetime.date(int(day_tag[:4]), int(day_tag[4:6]), int(day_tag[6:8]))
+                d_prev = datetime.date(int(last_seen_d[:4]), int(last_seen_d[4:6]), int(last_seen_d[6:8]))
+                dsl_n = max(0, (d_cur - d_prev).days)
+            except Exception:
+                dsl_n = 2
+        clean_yesterday = bool(streak_n >= 1 and ok_d and (not ng_d or ok_d > ng_d) and dsl_n <= 1)
+        if st in ("red", "orange"):
+            return 0
+        if st == "green":
+            return 4
+        if clean_yesterday and not is_final_sprint:
+            return 3
+        if st == "gray":
+            return 1
+        return 2
+
     by_id = {p["id"]: p for p in n2_bank}
     chosen: list[dict[str, Any]] = []
     chosen_ids: set[str] = set()
@@ -1266,14 +1314,14 @@ def select_n2_daily_quiz_deck(
             chosen_ids.add(p["id"])
 
     # 1. Today's 1-2 brand-new N2 grammar points (Teach-First, capped strictly at 2/day so never overwhelming!)
-    # Skip points already green (3/3 mastered via verified N3 carryover) so new slots never waste time.
+    # Skip points already green (3/3 mastered via verified N3 carryover) or cleanly passed yesterday.
     gram_added = 0
     for g in get_day_new_grammar(clamped_day):
         if gram_added >= min(2, n2_gram_budget):
             break
         if g["id"] in by_id:
-            _st_new = str((n2_status_map.get(g["point"]) or {}).get("status") or "gray")
-            if _st_new == "green":
+            _st_obj_new = n2_status_map.get(g["point"]) or {}
+            if _status_priority_tier(_st_obj_new) in (3, 4):
                 continue
             _add(by_id[g["id"]])
             gram_added += 1
@@ -1283,17 +1331,20 @@ def select_n2_daily_quiz_deck(
                 break
             if p["id"] in chosen_ids:
                 continue
-            _st_cand = str((n2_status_map.get(p["point_key"]) or {}).get("status") or "gray")
-            if _st_cand == "green":
+            _st_obj_cand = n2_status_map.get(p["point_key"]) or {}
+            if _status_priority_tier(_st_obj_cand) in (3, 4):
                 continue
             _add(p)
             gram_added += 1
 
-    # 2. Due spaced callbacks (+1 / +5 / +14 days) up to grammar budget
+    # 2. Due spaced callbacks (+1 / +5 / +14 days) up to grammar budget (respect zero-bounceback!)
     for g in get_day_callback_grammar(clamped_day):
         if gram_added >= n2_gram_budget:
             break
         if g["id"] in by_id and g["id"] not in chosen_ids:
+            _st_cb = n2_status_map.get(g["point"]) or {}
+            if _status_priority_tier(_st_cb) in (3, 4):
+                continue
             _add(by_id[g["id"]])
             gram_added += 1
 
@@ -1352,22 +1403,30 @@ def select_n2_daily_quiz_deck(
             gram_added += 1
 
     # 4. Priority Pillar #1: N2 Authentic 45-90s Multi-Turn Listening (問題1-5)
+    # Uses real listening_status_map so missed N2L items return immediately, while cleanly passed yesterday & 3/3 green rest!
     long_pool = list(n2_long_listening if n2_long_listening is not None else (build_n2_long_listening_points() if build_n2_long_listening_points else []))
     if long_pool and long_lis_quota > 0:
-        # Rotate deterministically by raw_day so every day serves fresh 問題1-5 scenarios
         rot = ((raw_day - 1) * long_lis_quota) % len(long_pool)
         rotated_long = long_pool[rot:] + long_pool[:rot]
-        # Prefer unseen/red/yellow over graduated green
-        rotated_long.sort(key=lambda p: (1 if (n2_status_map.get(p["point_key"]) or {}).get("status") == "green" else 0, 0 if p["day"] == ((raw_day - 1) % 8) + 1 else 1))
+        _num_days_l = max(1, len(long_pool) // max(1, long_lis_quota))
+        rotated_long.sort(
+            key=lambda p: (
+                _status_priority_tier(lis_map.get(p["point_key"]) or lis_map.get(p["id"])),
+                0 if int(p.get("day") or 1) == ((raw_day - 1) % _num_days_l) + 1 else 1,
+            )
+        )
         for p in rotated_long[:long_lis_quota]:
             _add(p)
 
     # 5. Priority Pillar #2: Chinese-Speaker Kanji Reading Snipers (zero meaning-guess loophole!)
+    # Uses real vocab_status_map so missed N2R words return first, while cleanly passed yesterday & 3/3 green rest!
     kr_pool = list(n2_kanji_reading if n2_kanji_reading is not None else (build_n2_kanji_reading_points() if build_n2_kanji_reading_points else []))
     if kr_pool and kanji_read_quota > 0:
         rot_k = ((raw_day - 1) * kanji_read_quota) % len(kr_pool)
         rotated_kr = kr_pool[rot_k:] + kr_pool[:rot_k]
-        rotated_kr.sort(key=lambda p: (1 if (n2_status_map.get(p["point_key"]) or {}).get("status") == "green" else 0))
+        rotated_kr.sort(
+            key=lambda p: _status_priority_tier(voc_map.get(p["point_key"]) or voc_map.get(p["id"]))
+        )
         for p in rotated_kr[:kanji_read_quota]:
             _add(p)
 

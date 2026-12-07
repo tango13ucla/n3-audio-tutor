@@ -31,6 +31,7 @@ on:
       - 'daily_progress_researcher.py'
       - 'sync_cloud_store.py'
       - 'tests_ci_guard.py'
+      - 'n2_prep/**'
       - 'audio/qq_real_*.wav'
       - '.github/workflows/daily-n3-brain.yml'
   schedule:
@@ -161,7 +162,7 @@ jobs:
           # Stage 1 (00:05-03:59 AM PT): Widened Overnight Precision Bridge (nearly 4h catch net)!
           # If a tick lands at 00:05-01:59 PT, hold cleanly until 02:02 PT before closing out the day.
           # Once closed (or if already closed during 02:00-03:59 PT), arm the `morning-handoff` bridge
-          # so today's new episode & 50 questions ALWAYS launch at 04:05 AM PT sharp regardless of cron lag!
+          # so today's new episode & daily deck ALWAYS launch at 04:05 AM PT sharp regardless of cron lag!
           in_overnight_bridge = (now_pt.hour == 0 and now_pt.minute >= 5) or (1 <= now_pt.hour < 4)
           if ev == "schedule" and in_overnight_bridge:
               if now_pt.hour < 2:
@@ -216,14 +217,14 @@ jobs:
           need_new_vol = False
           need_new_cards = False
           need_listen_parts = False
-          today_has_uchi = False
+          today_has_main_vol = False
           try:
               from radio_dialogue_bank import SALON_STORIES
               rhist = (json.load(open("audio/radio_history.json", encoding="utf-8")).get("recent_days") or {}) if os.path.exists("audio/radio_history.json") else {}
               today_sids = set(rhist.get(study_pt) or [])
-              today_has_uchi = any(str(s).startswith("uchi") or str(s).startswith("live_nhk_news_") for s in today_sids)
+              today_has_main_vol = any(str(s).startswith(("uchi", "live_nhk_news_", "n2_")) for s in today_sids)
               past_sids = {sid for d, sids in rhist.items() if d < study_pt for sid in (sids or [])}
-              if SALON_STORIES and not today_has_uchi:
+              if SALON_STORIES and not today_has_main_vol and study_pt < "2026-12-07":
                   top_st = SALON_STORIES[0]
                   top_id = str(top_st.get("id") or "")
                   if (top_id.startswith("uchi") or top_st.get("tier") == "uchi_intellectual") and top_id not in past_sids and top_id not in today_sids:
@@ -234,8 +235,9 @@ jobs:
               import re
               from clear_explanations import CARDS_75
               from weak_explanations_bank import NEW_CARDS_AUDIO
+              from n2_prep.n2_listening_studio import build_n2_listening_audio_specs
               mf = json.load(open("audio/audio_manifest.json", encoding="utf-8")) if os.path.exists("audio/audio_manifest.json") else {}
-              for cid in NEW_CARDS_AUDIO:
+              for cid in list(NEW_CARDS_AUDIO.keys()) + list(build_n2_listening_audio_specs().keys()):
                   q_rel = (mf.get(f"meta:{cid}") or {}).get("q_audio", "")
                   q_clean = q_rel.split("?")[0].lstrip("./") if q_rel else ""
                   if not q_clean or not os.path.exists(q_clean):
@@ -286,6 +288,15 @@ jobs:
           mf = json.load(open("audio/audio_manifest.json", encoding="utf-8")) if os.path.exists("audio/audio_manifest.json") else {}
           vc_mf = mf.get("vocab_cards") or {}
           missing = [p["word"] for p in st.get("vocab_tracked", []) if p.get("word") and p["word"] not in vc_mf]
+          try:
+              from n2_prep.n2_listening_studio import build_n2_listening_audio_specs
+              for cid in build_n2_listening_audio_specs():
+                  q_rel = (mf.get(f"meta:{cid}") or {}).get("q_audio", "")
+                  q_clean = q_rel.split("?")[0].lstrip("./") if q_rel else ""
+                  if not q_clean or not os.path.exists(q_clean):
+                      missing.append(cid)
+          except Exception:
+              pass
           sys.exit(0 if missing else 1)
           PY
             then
@@ -330,8 +341,17 @@ jobs:
           mf = json.load(open("audio/audio_manifest.json", encoding="utf-8")) if os.path.exists("audio/audio_manifest.json") else {}
           vc_mf = mf.get("vocab_cards") or {}
           missing = [p["word"] for p in st.get("vocab_tracked", []) if p.get("word") and p["word"] not in vc_mf]
+          try:
+              from n2_prep.n2_listening_studio import build_n2_listening_audio_specs
+              for cid in build_n2_listening_audio_specs():
+                  q_rel = (mf.get(f"meta:{cid}") or {}).get("q_audio", "")
+                  q_clean = q_rel.split("?")[0].lstrip("./") if q_rel else ""
+                  if not q_clean or not os.path.exists(q_clean):
+                      missing.append(cid)
+          except Exception:
+              pass
           if missing:
-              print(f"[auto-audio] {len(missing)} newly enrolled vocab words need studio MP3s: {missing[:8]}")
+              print(f"[auto-audio] {len(missing)} newly enrolled vocab/N2 audio items need studio MP3s: {missing[:8]}")
               sys.exit(0)
           sys.exit(1)
           PY
@@ -340,6 +360,25 @@ jobs:
               sudo apt-get install -y -qq --no-install-recommends ffmpeg
               pip install --quiet -U edge-tts certifi pykakasi
               python generate_neural_audio.py
+            fi
+            # Ensure today's pure-Japanese deep talk episode exists (self-healing if newly relayed or morning skipped)
+            if python - <<'PY'
+          import datetime, json, os, sys
+          from zoneinfo import ZoneInfo
+          sd = (datetime.datetime.now(ZoneInfo("America/Los_Angeles")) - datetime.timedelta(hours=4)).date().isoformat()
+          if sd < "2026-12-06":
+              sys.exit(1)
+          from n2_prep.jp_deep_talk_studio import get_all_jp_deep_scripts, load_jp_deep_episodes
+          built_ids = {e["id"] for e in load_jp_deep_episodes() if os.path.exists(os.path.join("audio", "jpdeep", f"{e['id']}.mp3"))}
+          due = [e for e in get_all_jp_deep_scripts() if str(e.get("date") or "") <= sd and e["id"] not in built_ids]
+          sys.exit(0 if due else 1)
+          PY
+            then
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq --no-install-recommends ffmpeg
+              pip install --quiet -U edge-tts certifi
+              python n2_prep/jp_deep_talk_studio.py --ensure-today || true
+              touch "$RUNNER_TEMP/sleep_story_new"
             fi
             # Ensure today's beat-by-beat everyday bedtime story exists (self-healing if morning skipped)
             if python -c 'import datetime,json,os,sys; from zoneinfo import ZoneInfo; d=datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat(); eps=(json.load(open("audio/sleep/manifest.json")) if os.path.exists("audio/sleep/manifest.json") else {}).get("episodes") or []; ok=any(str(e.get("date",""))[:10]==d and str(e.get("voice_engine","")).startswith("edge-silk/") for e in eps); sys.exit(1 if ok else 0)'; then

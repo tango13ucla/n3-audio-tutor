@@ -2534,24 +2534,27 @@ async def main():
             pass
     today_str = study_dt.strftime("%Y-%m-%d")
     try:
+        from n2_prep.n2_curriculum_engine import get_n2_radio_day as _get_n2_radio_day
         from n2_prep.n2_curriculum_engine import get_n2_radio_stories_for_day as _get_n2_radio
         from n2_prep.n2_curriculum_engine import get_phase_info as _get_phase_info
         _phase_info = _get_phase_info(today_str)
     except Exception:
         _get_n2_radio = None
+        _get_n2_radio_day = None
         _phase_info = {"phase": "n3_sprint", "track_label": "N3", "days_to_exam": max(0, (EXAM_DATE - study_dt).days), "n2_day": 0}
     days_left = int(_phase_info.get("days_to_exam", max(0, (EXAM_DATE - study_dt).days)))
     day_ord = study_dt.toordinal()
     _n2_radio_bundle = None
-    if _phase_info.get("phase") in ("n2_climb", "n1_sprint") and _get_n2_radio is not None and study_dt >= datetime.date(2026, 12, 7):
-        _radio_n2_day = max(1, (study_dt - datetime.date(2026, 12, 7)).days + 1)
-        _n2_radio_bundle = _get_n2_radio(
-            _radio_n2_day,
-            recent_wrong_ids=[str(x) for x in (state.get("radio_relearn_queue") or {}).keys()],
-            recent_lookup_ids=[str(x) for x in (state.get("word_lookups") or {}).keys()],
-            speaking_slip_points=[str(x) for x in ((state.get("speaking_practice") or {}).get("slips") or {}).keys()],
-            confusion_pairs=state.get("confusion_pairs") or {},
-        )
+    if _phase_info.get("phase") in ("n2_climb", "n1_sprint") and _get_n2_radio is not None and _get_n2_radio_day is not None:
+        _radio_n2_day = _get_n2_radio_day(today_str)
+        if _radio_n2_day >= 1:
+            _n2_radio_bundle = _get_n2_radio(
+                _radio_n2_day,
+                recent_wrong_ids=[str(x) for x in (state.get("radio_relearn_queue") or {}).keys()],
+                recent_lookup_ids=[str(x) for x in (state.get("word_lookups") or {}).keys()],
+                speaking_slip_points=[str(x) for x in ((state.get("speaking_practice") or {}).get("slips") or {}).keys()],
+                confusion_pairs=state.get("confusion_pairs") or {},
+            )
 
     _rp = tutor_prefs.radio_prefs()
     _focus = tutor_prefs.focus_set()

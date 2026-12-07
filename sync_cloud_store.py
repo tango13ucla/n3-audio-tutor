@@ -867,24 +867,33 @@ def pull_grok_ntfy_bus(cfg: dict, existing_log: list[dict]) -> list[dict]:
                         continue
                     gid = str(rec.get("id") or "").strip()
                     pt = str(rec.get("point") or "").strip()
-                    if not gid.startswith("GROK-") or not pt or gid in existing_ids:
+                    ext_prefixes = ("GROK-", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:", "LK:")
+                    if not gid.startswith(ext_prefixes) or not pt:
                         continue
+                    rec_ts = to_pt_iso(str(rec.get("ts") or ""), 1)
+                    rec_choice = str(rec.get("choice") or "").strip()
+                    dedup_id = gid if gid.startswith("GROK-") else f"{rec_ts[:19]}|{gid}|{rec_choice}"
+                    if dedup_id in existing_ids:
+                        continue
+                    rec_src = str(rec.get("source") or ("grok" if gid.startswith(("GROK-", "GROK_")) else ("lookup" if gid.startswith("LK:") else "chatgpt"))).strip().lower()
+                    if rec_src not in ("grok", "chatgpt", "gemini", "lookup"):
+                        rec_src = "chatgpt"
                     clean_rec = {
                         "id": gid,
                         "point": pt,
                         "correct": str(rec.get("correct", "")).lower() == "true" or rec.get("correct") is True,
                         "ask_again": str(rec.get("ask_again", "")).lower() == "true" or rec.get("ask_again") is True,
-                        "source": "grok",
-                        "ts": to_pt_iso(str(rec.get("ts") or ""), 1),
+                        "source": rec_src,
+                        "ts": rec_ts,
                     }
-                    if rec.get("choice") == "Grok:不用再考":
-                        clean_rec["choice"] = "Grok:不用再考"
-                    existing_ids.add(gid)
+                    if rec_choice:
+                        clean_rec["choice"] = rec_choice[:72]
+                    existing_ids.add(dedup_id)
                     added.append(clean_rec)
             except Exception:
                 continue
         if added:
-            print(f"[sync] Pulled {len(added)} new Grok records from cloud grok_ntfy_topic")
+            print(f"[sync] Pulled {len(added)} new Grok/External-AI records from cloud grok_ntfy_topic")
     except Exception as e:
         print(f"[sync] grok_ntfy_topic pull skipped: {e}")
     return added

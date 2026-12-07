@@ -15,8 +15,15 @@ Designed directly from post-N3 exam feedback (2026-12-06):
 """
 from __future__ import annotations
 
+import json
+import os
 import re
 from typing import Any
+
+_STUDIO_DIR = os.path.dirname(os.path.abspath(__file__))
+_ROOT_DIR = os.path.dirname(_STUDIO_DIR)
+AUTO_N2_LISTENING_PATH = os.path.join(_ROOT_DIR, "audio", "auto_generated_n2_listening.json")
+AUTO_N2_READING_PATH = os.path.join(_ROOT_DIR, "audio", "auto_generated_n2_reading.json")
 
 
 # ==============================================================================
@@ -1174,10 +1181,93 @@ def expand_n2_display_turns(turns: list[tuple[str, str]]) -> list[tuple[str, str
     return out
 
 
+def _load_auto_json_list(path: str) -> list[dict[str, Any]]:
+    if not os.path.exists(path):
+        return []
+    try:
+        raw = json.load(open(path, encoding="utf-8"))
+        return [x for x in raw if isinstance(x, dict)] if isinstance(raw, list) else []
+    except Exception:
+        return []
+
+
+def get_all_n2_long_listening_bank() -> list[dict[str, Any]]:
+    """Return curated N2_LONG_LISTENING_BANK + validated auto-authored N2L items."""
+    out: list[dict[str, Any]] = list(N2_LONG_LISTENING_BANK)
+    seen = {str(x["id"]) for x in out}
+    for it in _load_auto_json_list(AUTO_N2_LISTENING_PATH):
+        lid = str(it.get("id") or "").strip()
+        turns = it.get("turns") or []
+        choices = it.get("choices") or []
+        ans = str(it.get("answer") or "").strip()
+        if not lid or lid in seen or not lid.startswith("N2L-"):
+            continue
+        if not isinstance(turns, list) or len(turns) < 2 or not isinstance(choices, list) or len(choices) != 3 or ans not in choices:
+            continue
+        blob = json.dumps(it, ensure_ascii=False)
+        if "—" in blob or "——" in blob:
+            continue
+        norm_turns = []
+        for t in turns:
+            if isinstance(t, (list, tuple)) and len(t) >= 2:
+                norm_turns.append((str(t[0]), str(t[1])))
+        if len(norm_turns) < 2:
+            continue
+        clean_it = dict(it)
+        clean_it["turns"] = norm_turns
+        out.append(clean_it)
+        seen.add(lid)
+    return out
+
+
+def get_all_n2_kanji_reading_bank() -> list[dict[str, Any]]:
+    """Return curated N2_KANJI_READING_BANK + validated auto-authored N2R items."""
+    out: list[dict[str, Any]] = list(N2_KANJI_READING_BANK)
+    seen_ids = {str(x["id"]) for x in out}
+    seen_words = {str(x["word"]) for x in out}
+    for it in _load_auto_json_list(AUTO_N2_READING_PATH):
+        rid = str(it.get("id") or "").strip()
+        word = str(it.get("word") or "").strip()
+        choices = it.get("choices") or []
+        ans = str(it.get("answer") or "").strip()
+        if not rid or rid in seen_ids or not rid.startswith("N2R-") or not word or word in seen_words:
+            continue
+        if not isinstance(choices, list) or len(choices) != 4 or len(set(choices)) != 4 or ans not in choices:
+            continue
+        blob = json.dumps(it, ensure_ascii=False)
+        if "—" in blob or "——" in blob:
+            continue
+        out.append(it)
+        seen_ids.add(rid)
+        seen_words.add(word)
+    return out
+
+
+def get_all_n2_listening_lexicon() -> dict[str, dict[str, Any]]:
+    """Return static N2_LISTENING_LEXICON merged with any lexicon attached to auto-authored N2L items."""
+    merged = dict(N2_LISTENING_LEXICON)
+    for it in _load_auto_json_list(AUTO_N2_LISTENING_PATH):
+        lex = it.get("lexicon")
+        if isinstance(lex, dict):
+            for w, meta in lex.items():
+                ws = str(w or "").strip()
+                if ws and ws not in merged and isinstance(meta, dict) and meta.get("kana") and meta.get("zh"):
+                    merged[ws] = meta
+    for it in get_all_n2_kanji_reading_bank():
+        w = str(it.get("word") or "").strip()
+        if w and w not in merged and it.get("kana"):
+            merged[w] = {
+                "kana": str(it["kana"]),
+                "zh": str(it.get("zh_meaning") or it.get("why_line") or w),
+                "pos": "名",
+            }
+    return merged
+
+
 def build_n2_long_listening_points() -> list[dict[str, Any]]:
-    """Build quiz point objects for N2 authentic multi-turn & micro-listening items."""
+    """Build quiz point objects for N2 authentic multi-turn & micro-listening items (curated + auto-authored)."""
     pts: list[dict[str, Any]] = []
-    for item in N2_LONG_LISTENING_BANK:
+    for item in get_all_n2_long_listening_bank():
         lid = item["id"]
         disp_turns = expand_n2_display_turns(item["turns"])
         full_lines = []
@@ -1186,14 +1276,18 @@ def build_n2_long_listening_points() -> list[dict[str, Any]]:
             full_lines.append(f"{lbl}：{txt}")
         full_ja = "\n".join(full_lines)
         zh_meta = N2_TURNS_ZH.get(lid) or {}
+        turns_zh = list(zh_meta.get("turns") or item.get("turns_zh") or [])
+        if len(turns_zh) != len(disp_turns):
+            turns_zh = [str(item.get("zh_meaning") or "") for _ in disp_turns]
+        question_zh = str(zh_meta.get("q") or item.get("question_zh") or "")
         q_card = {
             "id": lid,
             "prompt": f"{item['qtype_label']} · {item['question_ja']}",
             "choices": list(item["choices"]),
             "answer": item["answer"],
             "full_ja": full_ja,
-            "turns_zh": list(zh_meta.get("turns") or []),
-            "question_zh": str(zh_meta.get("q") or ""),
+            "turns_zh": turns_zh,
+            "question_zh": question_zh,
             "zh_meaning": item["zh_meaning"],
             "why_line": item["why_line"],
             "form_line": item["form_line"],
@@ -1227,9 +1321,9 @@ def build_n2_long_listening_points() -> list[dict[str, Any]]:
 
 
 def build_n2_kanji_reading_points() -> list[dict[str, Any]]:
-    """Build quiz point objects for N2 Kanji Reading Sniper cards (zero meaning-guess loophole)."""
+    """Build quiz point objects for N2 Kanji Reading Sniper cards (curated + auto-authored)."""
     pts: list[dict[str, Any]] = []
-    for item in N2_KANJI_READING_BANK:
+    for item in get_all_n2_kanji_reading_bank():
         rid = item["id"]
         q_card = {
             "id": rid,
@@ -1269,7 +1363,7 @@ def build_n2_kanji_reading_points() -> list[dict[str, Any]]:
 def build_n2_listening_audio_specs() -> dict[str, dict[str, Any]]:
     """Return neural TTS synthesis specs for both N2 long listening & Kanji reading snipers."""
     specs: dict[str, dict[str, Any]] = {}
-    for item in N2_LONG_LISTENING_BANK:
+    for item in get_all_n2_long_listening_bank():
         lid = item["id"]
         q_turns: list[tuple[str, Any]] = []
         for idx, (spk, txt) in enumerate(item["turns"]):
@@ -1298,7 +1392,7 @@ def build_n2_listening_audio_specs() -> dict[str, dict[str, Any]]:
             "exp_turns": [("T", exp_zh)],
         }
 
-    for item in N2_KANJI_READING_BANK:
+    for item in get_all_n2_kanji_reading_bank():
         rid = item["id"]
         prompt_str = item["prompt"]
         # ZERO-SPOILER: mask the 【word】 target with a clean 0.55s pause so audio NEVER leaks the reading!

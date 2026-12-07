@@ -2,5 +2,6 @@
   "ntfy_topic": "n3zen_e843a12f060d2710ea5f1697eed5",
   "grok_ntfy_topic": "n3grok_9c71e4b2a85f13d06e24ab891f03",
   "live_news_ntfy_topic": "n3news_f955b72596c8404104dfc2e8",
-  "variant_relay_ntfy_topic": "n3vars_8e41c92a7b3d50f19a4c6e20"
+  "variant_relay_ntfy_topic": "n3vars_8e41c92a7b3d50f19a4c6e20",
+  "n2_salon_ntfy_topic": "n2salon_c3f8a1e47b92d6051e84a9b2"
 }

@@ -142,7 +142,160 @@ JP_DEEP_EPISODES: list[dict[str, Any]] = [
             (3, "K", "ありがとうございました。", "谢谢。"),
         ],
     },
+    {
+        "id": "jpdeep_ep04",
+        "day": 4,
+        "date": "2026-12-09",
+        "title_ja": "燕三条の金属加工：下請けから世界ブランドへ",
+        "title_zh": "燕三条金属工艺：从代工厂到世界品牌",
+        "subtitle_zh": "全日语正常语速对谈 · 地方制造与工艺转型",
+        "cover_img": "./img/ch_3.jpg",
+        "focus_words": ["加工", "下請け", "品質", "磨き上げる", "徹底", "採算", "見直す", "象徴"],
+        "focus_grammar": ["〜かねない", "〜をもとに"],
+        "acts": [
+            {"act": 1, "name_ja": "川と鍛冶の原点", "name_zh": "洪涝与锻造的起点"},
+            {"act": 2, "name_ja": "価格競争の危機", "name_zh": "低价竞争的危机"},
+            {"act": 3, "name_ja": "自社ブランドと美学", "name_zh": "自有品牌与器物美学"},
+        ],
+        "turns": [
+            (1, "N", "こんばんは。今夜は新潟県の燕三条エリアを取り上げます。包丁やカトラリー、キャンプ用品で世界的に知られる金属加工の産地ですね。", "晚上好。今晚聊聊新潟县的燕三条地区，那里是以菜刀、餐具和露营装备闻名世界的金属加工产地。"),
+            (1, "K", "ええ。もともとは信濃川の氾濫に悩まされた農家が、冬の収入源として和釘を作り始めたのが原点だと言われています。", "是的。据说最初是因为饱受信浓川泛滥困扰的农户，在冬天为了补贴生计开始打制日式铁钉，这就是原点。"),
+            (1, "N", "つまり、豊かな環境からではなく、厳しい自然条件を乗り切る知恵をもとに技術が積み上がっていったわけですね。", "也就是说并非源于优渥环境，而是以克服严酷自然条件的智慧为蓝本一点点积累起手艺。"),
+            (1, "K", "そうなんです。しかも燕三条の強みは、一社だけで完結せず、プレス、溶接、研磨といった工程ごとに専門の町工場が分業して支え合っている点にあります。", "正是如此。而且燕三条的强项在于不靠单打独斗，冲压、焊接、抛光每道工序都由专业小厂分工协作互相托举。"),
+            (2, "N", "ただ、高度成長期のあとは海外の安い製品が一気に広がって、下請けのままでは仕事が消えかねない危機もあったんですよね。", "不过高速增长期之后海外低价产品迅速铺开，一直做代工弄不好连订单都会消失，也曾面临危机吧。"),
+            (2, "K", "はい。取引先から値下げを求められ続け、このまま受託加工に頼り切っていては産地全体が立ち行かなくなりかねないという強い危機感がありました。", "没错。客户不断压价，大家强烈意识到再死守来料加工，整个产地弄不好都会撑不下去。"),
+            (2, "N", "そこで工場同士が殻を破って、自社ブランドを立ち上げる動きが広がったのですね。", "于是各家工厂打破局限，纷纷开始创立自有品牌。"),
+            (2, "K", "ええ。たとえば金属の鏡面磨きという高い技術を生かして、デジタル機器の背面仕上げや、世界中のレストランで使われる洋食器、さらにはアウトドア用品へと用途を徹底的に広げました。", "是的。比如发挥金属镜面抛光的高超手艺，拓展到数码设备背壳打磨、全球名餐厅西餐具乃至户外装备，把用途彻底拓宽了。"),
+            (3, "N", "面白いのは、機能を突き詰めた結果、無駄な飾りのない静かな美しさが生まれている点です。", "有意思的是，把功能打磨到极致之后，反而生出了一种毫无多余装饰的静谧美感。"),
+            (3, "K", "本当にそうですね。値段の安さではなく、手に取った瞬間の重みや口当たりで選ばれるものを作る。その覚悟が燕三条を世界ブランドへ押し上げました。", "确实如此。不拼低价，而是靠拿在手里的分量感和触口体验让人选择。正是这份定力把燕三条推向了世界品牌。"),
+            (3, "N", "町工場の誇りと設計思想が一つにつながった好例ですね。今夜もありがとうございました。", "小厂匠人的骄傲和设计哲学完美合流的好例子。今晚也感谢收听。"),
+            (3, "K", "ありがとうございました。", "谢谢。"),
+        ],
+    },
+    {
+        "id": "jpdeep_ep05",
+        "day": 5,
+        "date": "2026-12-10",
+        "title_ja": "日本のキャッシュレス化：現金主義はなぜ根強いのか",
+        "title_zh": "日本无现金化：为什么现金习惯依然顽强",
+        "subtitle_zh": "全日语正常语速对谈 · 金融基础设施与社会信任",
+        "cover_img": "./img/ch_0.jpg",
+        "focus_words": ["普及", "手数料", "災害", "停電", "負担", "維持", "導入", "懸念"],
+        "focus_grammar": ["〜にしたがって", "〜恐れがある"],
+        "acts": [
+            {"act": 1, "name_ja": "急速に伸びた決済比率", "name_zh": "迅速攀升的无现金比例"},
+            {"act": 2, "name_ja": "現金が残る三つの理由", "name_zh": "现金难退场的三个原因"},
+            {"act": 3, "name_ja": "小規模店舗の本音", "name_zh": "街边小店的真心话"},
+        ],
+        "turns": [
+            (1, "N", "こんばんは。最近、日本の街中でもスマホ決済やタッチ決済を使う人がずいぶん増えましたね。", "晚上好。最近在日本街头用手机支付和碰一碰刷卡的人明显多了不少。"),
+            (1, "K", "ええ。政府の統計に基づいても、キャッシュレス決済の比率はここ数年で四割を超えてきました。訪日客が増えるにしたがって、対応する店舗も一気に広がっています。", "是的。据政府统计，无现金支付比例这几年已经突破四成。随着访日游客增加，支持的门店也迅速铺开。"),
+            (1, "N", "それでも海外の主要都市と比べると、いまだに現金しか使えないラーメン店や老舗の和菓子屋を見かけますよね。", "但即便如此，和海外大城市相比，还是常能看到只收现金的拉面店和老字号和果子铺。"),
+            (2, "K", "そこには日本ならではの事情が三つあります。一つ目は治安の良さと偽札の少なさです。現金を持ち歩いても盗難に遭う恐れが極めて低いので、わざわざ変える動機が弱かったんです。", "这里有日本特有的三个原因。第一是治安好、假钞极少，随身带现金遭窃的风险极低，所以大家切换的动力本来就不强。"),
+            (2, "N", "なるほど。二つ目は地震や台風などの災害ですね。", "原来如此。第二个是地震台风这类自然灾害吧。"),
+            (2, "K", "その通りです。大規模な停電や通信障害が起きると、電子決済は一瞬で使えなくなる恐れがあります。だから防災バッグに小銭と千円札を入れておく家庭が今も多いんです。", "正是如此。一旦发生大停电或通信中断，电子支付有瞬间失灵的风险。所以很多家庭防灾包里至今都备着硬币和千元钞。"),
+            (3, "N", "そして三つ目が、個人商店にとっての手数料の負担ですよね。", "而第三个就是对个体小店而言的手续费负担吧。"),
+            (3, "K", "はい。利益率が薄い飲食店にとって、売上の数パーセントが決済手数料で引かれるのは決して軽くないんです。しかも入金までに時間がかかると、日々の仕入れに影響が出かねません。", "是的。对毛利微薄的餐饮店来说，营业额被扣掉几个点手续费并不轻松，而且到账一慢，弄不好会影响每天进货周转。"),
+            (3, "N", "便利さだけで現金を悪者にするわけにはいかないですね。速度と安心の両立をどう設計するかが今後の鍵になりそうです。", "确实不能光图方便就把现金当成落后事物。如何兼顾速度与安心感，会是今后的关键。"),
+            (3, "K", "ええ。街のレジ周りの変化を見ているだけでも、日本の社会の価値観がよく見えてきますね。ありがとうございました。", "嗯。光看街头收银台的变化，就能看清日本社会的价值观。非常感谢。"),
+        ],
+    },
+    {
+        "id": "jpdeep_ep06",
+        "day": 6,
+        "date": "2026-12-11",
+        "title_ja": "木造高層ビルとCLT：日本の建築が挑む新しい構造",
+        "title_zh": "木造高层建筑与 CLT：日本建筑的新挑战",
+        "subtitle_zh": "全日语正常语速对谈 · 建筑工学与森林经济",
+        "cover_img": "./img/ch_1.jpg",
+        "focus_words": ["構造", "耐震", "林業", "循環", "基準", "普及", "課題", "見直す"],
+        "focus_grammar": ["〜に基づいて", "〜がたい"],
+        "acts": [
+            {"act": 1, "name_ja": "東京に立つ木のビル", "name_zh": "矗立东京的木构大楼"},
+            {"act": 2, "name_ja": "防火と耐震の突破口", "name_zh": "防火与抗震的技术突破"},
+            {"act": 3, "name_ja": "森を活かす経済循環", "name_zh": "盘活山林的经济循环"},
+        ],
+        "turns": [
+            (1, "N", "こんばんは。今日はちょっと意外なテーマですが、東京の都心に増えつつある『木造の高層ビル』について話してみます。", "晚上好。今天聊一个有点意想不到的话题，就是正在东京市中心逐渐增多的木造高层建筑。"),
+            (1, "K", "木造というと一戸建ての住宅を思い浮かべがちですが、最近は十階建て以上のオフィスビルやホテルに木材を本格的に使う計画が相次いでいますよね。", "说起木造大家总想到独栋民宅，但最近十层以上的写字楼和酒店里大规模用木材的方案接连落地。"),
+            (1, "N", "地震が多くて火災にも厳しい日本で、高いビルを木で作るなんて、昔なら信じがたい発想でした。", "在地震频发、防火要求又极严的日本，用木头盖高楼放在过去简直令人难以置信。"),
+            (2, "K", "それを可能にした主役の一つが、CLTと呼ばれる直交集成板です。木の板を繊維の方向が直角になるよう何層も貼り合わせることで、コンクリートに迫る強度と軽さを両立させました。", "让这一切成为可能的主角之一叫 CLT 正交胶合木。把木板按纤维方向垂直交错层层压合，同时做到了逼近混凝土的强度与更轻的自重。"),
+            (2, "N", "燃えにくさの面はどうクリアしているんでしょう。", "那防火耐燃这一关是怎么攻克的呢？"),
+            (2, "K", "厳格な燃焼実験のデータに基づいて、表面が炭化しても内部の柱が何時間も強度を保てる設計が確立されたんです。鉄骨と木を組み合わせるハイブリッド構造も広く使われています。", "基于严格的燃烧实验数据，已经确立了就算表面炭化、内部柱芯也能在数小时内守住强度的设计方案，钢骨配木材的混合结构也应用很广。"),
+            (3, "N", "しかも建築だけでなく、日本の林業にとっても大きな意味があるんですよね。", "而且这不仅关乎建筑，对日本林业也有很深的意义吧。"),
+            (3, "K", "そうなんです。戦後に植えられた杉やヒノキが今ちょうど伐採期を迎えているのに、使い道が足りず放置された山が増えています。切って使い、また植える循環を取り戻すことが、結果的に土砂災害の防止にもつながるんです。", "正是如此。战后种下的杉树和柏树如今正好到了采伐期，却因缺少销路导致许多山林荒废。重拾采伐、利用再补种的循环，最终还能顺带防止山体滑坡。"),
+            (3, "N", "最先端の工学が、実は日本の古い山の知恵とつながっているんですね。ありがとうございました。", "最前沿的建筑工学，其实和日本古老的山林智慧连在了一起。非常感谢。"),
+            (3, "K", "ありがとうございました。", "谢谢。"),
+        ],
+    },
+    {
+        "id": "jpdeep_ep07",
+        "day": 7,
+        "date": "2026-12-12",
+        "title_ja": "温泉街の再生：団体旅行の終わりと新しい宿のかたち",
+        "title_zh": "日本温泉街重生：团客落幕后的新旅宿形态",
+        "subtitle_zh": "全日语正常语速对谈 · 地方再生与空间美学",
+        "cover_img": "./img/ch_2.jpg",
+        "focus_words": ["団体", "廃業", "改装", "余白", "魅力", "連携", "模索", "立て直す"],
+        "focus_grammar": ["〜を中心に", "〜ほかない"],
+        "acts": [
+            {"act": 1, "name_ja": "巨大旅館の時代が終わる", "name_zh": "巨型温泉旅馆时代落幕"},
+            {"act": 2, "name_ja": "街ごと宿にする発想", "name_zh": "把整条街变成旅馆的思路"},
+            {"act": 3, "name_ja": "静けさを売る次の十年", "name_zh": "贩卖静谧的下个十年"},
+        ],
+        "turns": [
+            (1, "N", "こんばんは。今夜は、全国各地の温泉街がいま直面している変化と、そこから生まれた再生の知恵をたどってみます。", "晚上好。今晚梳理一下日本各地温泉街正在面临的巨变，以及从中长出来的再生智慧。"),
+            (1, "K", "高度成長期からバブル期にかけて、日本の温泉地は会社の慰安旅行を中心に、何百人も泊まれる巨大な旅館が立ち並んでいましたよね。", "从高速增长期到泡沫期，日本温泉地以公司团建旅行为中心，建起了一排排能住下几百人的巨型旅馆。"),
+            (1, "N", "ところが社員旅行の文化が薄れるにつれて、大型の宴会場を持つ宿ほど維持費が重くなり、廃業が相次ぎました。", "但随着公司集体旅行文化淡出，越是带着大宴会厅的旅馆维护费越沉重，接连停业。"),
+            (2, "K", "そんな中で注目されているのが、一つの旅館の中に全部を閉じ込めないやり方です。若い経営者を中心に、あえて夕食を外の商店街で食べてもらう『泊食分離』へ舵を切る温泉街が増えています。", "在这样的困境里备受关注的，是打破「把客人关在一家旅馆里消费」的老做法。以年轻一代经营者为核心，越来越多温泉街转向刻意让客人去街上小店吃晚饭的住餐分离模式。"),
+            (2, "N", "宿は気持ちよく眠って湯に浸かることに集中して、食事や夜の散歩は街の居酒屋やカフェと連携するわけですね。", "旅馆专心把泡汤和睡眠体验做好，吃饭和夜游就和街上的居酒屋、咖啡馆打通联动。"),
+            (2, "K", "ええ。古い空き家を改装して本屋や焙煎所を入れたら、一軒の宿だけでなく通り全体に人の気配が戻ってきたという事例がいくつもあります。単体で戦えないなら、地域全体で魅力を編み直すほかないという覚悟ですね。", "是的。把老空屋改成书店和烘焙咖啡馆后，不止一家旅馆、整条街都重新有了烟火气的案例已经不止一处。单打独斗撑不住，只好把整片街区的魅力重新编织起来。"),
+            (3, "N", "派手なテーマパークにするのではなく、その土地の湯と木造の風景、静かな余白を守りながら更新している点がいいですよね。", "没有硬做成花哨的主题乐园，而是守住当地的泉水、木构风景和安静留白去温和更新，这一点特别好。"),
+            (3, "K", "本当にそうです。旅人が求めているのは過剰なサービスではなく、土地の時間にしっとりと浸る体験なのかもしれません。今夜もありがとうございました。", "确实如此。旅人真正想要的或许不是过度堆砌的服务，而是静静浸入一方水土时间里的体验。今晚也感谢收听。"),
+            (3, "N", "ありがとうございました。", "谢谢。"),
+        ],
+    },
 ]
+
+AUTO_SCRIPTS_PATH = os.path.join(OUT_DIR, "auto_jpdeep_scripts.json")
+
+
+def get_all_jp_deep_scripts() -> list[dict[str, Any]]:
+    """Return curated flagship episodes + validated auto-authored pure-Japanese deep talk scripts."""
+    by_id: dict[str, dict[str, Any]] = {}
+    for ep in JP_DEEP_EPISODES:
+        by_id[ep["id"]] = ep
+    if os.path.exists(AUTO_SCRIPTS_PATH):
+        try:
+            raw = json.load(open(AUTO_SCRIPTS_PATH, encoding="utf-8"))
+            if isinstance(raw, list):
+                for ep in raw:
+                    if not isinstance(ep, dict):
+                        continue
+                    eid = str(ep.get("id") or "").strip()
+                    turns = ep.get("turns") or []
+                    if not eid or eid in by_id or not isinstance(turns, list) or len(turns) < 8:
+                        continue
+                    blob = json.dumps(ep, ensure_ascii=False)
+                    if "—" in blob or "——" in blob:
+                        continue
+                    norm_turns = []
+                    ok_turns = True
+                    for t in turns:
+                        if not isinstance(t, (list, tuple)) or len(t) < 4:
+                            ok_turns = False
+                            break
+                        norm_turns.append((int(t[0] or 1), str(t[1] or "K"), str(t[2] or "").strip(), str(t[3] or "").strip()))
+                    if not ok_turns or any(not x[2] for x in norm_turns):
+                        continue
+                    ep_clean = dict(ep)
+                    ep_clean["turns"] = norm_turns
+                    by_id[eid] = ep_clean
+        except Exception:
+            pass
+    eps = list(by_id.values())
+    eps.sort(key=lambda x: (str(x.get("date") or ""), int(x.get("day") or 99), str(x.get("id") or "")))
+    return eps
 
 
 async def _synth_turn(voice: str, rate: str, pitch: str, text: str, out_mp3: str) -> None:
@@ -299,9 +452,19 @@ async def build_episode(ep: dict[str, Any], force: bool = False) -> dict[str, An
     return rec
 
 
-async def build_all_jp_deep_episodes(max_eps: int = 3, force: bool = False) -> list[dict[str, Any]]:
+async def build_all_jp_deep_episodes(
+    max_eps: int | None = None,
+    force: bool = False,
+    through_date: str | None = None,
+) -> list[dict[str, Any]]:
+    all_eps = get_all_jp_deep_scripts()
+    selected = all_eps
+    if through_date:
+        selected = [e for e in all_eps if str(e.get("date") or "") <= through_date]
+    if max_eps is not None:
+        selected = selected[:max_eps]
     results = []
-    for ep in JP_DEEP_EPISODES[:max_eps]:
+    for ep in selected:
         results.append(await build_episode(ep, force=force))
     return results
 
@@ -312,11 +475,34 @@ def load_jp_deep_episodes() -> list[dict[str, Any]]:
     try:
         data = json.load(open(MANIFEST_PATH, encoding="utf-8"))
         eps = [v for v in data.values() if isinstance(v, dict) and v.get("id")]
-        eps.sort(key=lambda x: int(x.get("day") or 99))
+        eps.sort(key=lambda x: (str(x.get("date") or ""), int(x.get("day") or 99), str(x.get("id") or "")))
         return eps
     except Exception:
         return []
 
 
 if __name__ == "__main__":
-    asyncio.run(build_all_jp_deep_episodes(max_eps=3, force=False))
+    import argparse
+    import datetime
+    from zoneinfo import ZoneInfo
+
+    ap = argparse.ArgumentParser(description="Build Native-Speed Pure-Japanese Deep Talk episodes")
+    ap.add_argument("--ensure-today", action="store_true", help="Synthesize all curated & auto episodes up through study_date + 2 days")
+    ap.add_argument("--all", action="store_true", help="Synthesize every curated and auto-authored episode")
+    ap.add_argument("--force", action="store_true", help="Force re-synthesis even when SHA-256 matches")
+    args = ap.parse_args()
+
+    if args.ensure_today:
+        _pt = ZoneInfo("America/Los_Angeles")
+        _forced = os.environ.get("FORCE_STUDY_DATE", "").strip()
+        if _forced:
+            _sd = datetime.date.fromisoformat(_forced[:10])
+        else:
+            _sd = (datetime.datetime.now(_pt) - datetime.timedelta(hours=4)).date()
+        _through = (_sd + datetime.timedelta(days=2)).isoformat()
+        asyncio.run(build_all_jp_deep_episodes(max_eps=None, force=args.force, through_date=_through))
+    elif args.all:
+        asyncio.run(build_all_jp_deep_episodes(max_eps=None, force=args.force))
+    else:
+        asyncio.run(build_all_jp_deep_episodes(max_eps=None, force=args.force))
+

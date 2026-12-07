@@ -51,6 +51,7 @@ PT_TZ = ZoneInfo("America/Los_Angeles")
 MIN_REAL_TS = 1_700_000_000
 SAFETY_RUNWAY = 2
 DEFAULT_VARIANT_RELAY_TOPIC = "n3vars_8e41c92a7b3d50f19a4c6e20"
+DEFAULT_N2_SALON_RELAY_TOPIC = "n2salon_c3f8a1e47b92d6051e84a9b2"
 
 LOG_PATH = BASE_DIR / "practice_log.jsonl"
 SNAP_PATH = BASE_DIR / "cloud_state_snapshot.json"
@@ -60,6 +61,9 @@ CLOUD_SYNC_CFG_PATH = BASE_DIR / "cloud_sync_config.json"
 AUTO_SALON_JSON = BASE_DIR / "audio" / "auto_generated_salon.json"
 AUTO_VARIANTS_JSON = BASE_DIR / "audio" / "auto_generated_variants.json"
 AUTO_N2_VARIANTS_JSON = BASE_DIR / "audio" / "auto_generated_n2_variants.json"
+AUTO_N2_LISTENING_JSON = BASE_DIR / "audio" / "auto_generated_n2_listening.json"
+AUTO_N2_READING_JSON = BASE_DIR / "audio" / "auto_generated_n2_reading.json"
+AUTO_JPDEEP_JSON = BASE_DIR / "audio" / "jpdeep" / "auto_jpdeep_scripts.json"
 
 
 def collect_study_history(cutoff_study_day: str | None = None) -> tuple[
@@ -203,21 +207,32 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
 
     subprocess.run([sys.executable, str(BASE_DIR / "run_brain_algorithm.py"), "--sync-only"], cwd=str(BASE_DIR), check=True)
     st_live = json.loads((BASE_DIR / "n3_live_state.json").read_text(encoding="utf-8")) if (BASE_DIR / "n3_live_state.json").exists() else {}
+    _live_phase = str(st_live.get("phase") or "")
+    is_post_n3_sum = _live_phase in ("n2_climb", "n1_sprint") or closed_study_day >= "2026-12-06"
     green_keys: set[str] = set()
     audit_blank_keys: list[str] = []
     audit_confuse_keys: list[str] = []
-    for _mod, _fld in (
+    _mods_sum = (
+        ("n2_grammar_points", "point"),
+        ("n2_grammar_points", "id"),
+        ("henkei_points", "id"),
+        ("vocab_tracked", "word"),
+        ("listening_points", "id"),
+    ) if is_post_n3_sum else (
         ("grammar_points", "name"),
         ("henkei_points", "id"),
         ("vocab_tracked", "word"),
         ("listening_points", "id"),
-    ):
+    )
+    for _mod, _fld in _mods_sum:
         for _it in st_live.get(_mod, []):
+            if not isinstance(_it, dict):
+                continue
             if _it.get("status") == "green":
                 _k = str(_it.get(_fld) or "").strip()
                 if _k:
                     green_keys.add(_k)
-            if _mod == "grammar_points" and _it.get("status") != "green":
+            if (not is_post_n3_sum) and _mod == "grammar_points" and _it.get("status") != "green":
                 _av = str(_it.get("audit_verdict") or "")
                 _wk = str(_it.get("name") or "").strip()
                 if _wk:
@@ -229,20 +244,26 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
     old_prefs = json.loads(PREFS_PATH.read_text(encoding="utf-8")) if PREFS_PATH.exists() else {}
     prefs = json.loads(json.dumps(old_prefs, ensure_ascii=False))
     prefs["schema"] = prefs.get("schema") or "n3-tutor-prefs/3"
-    if closed_study_day <= "2026-12-06":
+    if not is_post_n3_sum:
         prefs["exam_date"] = "2026-12-06"
+        prefs.setdefault("load_caps", {"normal": 60, "light": 30, "off": 10})
+        prefs.setdefault("grammar_audit_daily_count", 39)
     else:
         try:
             from n2_prep.n2_curriculum_engine import get_phase_info as _get_pi_sum
             prefs["exam_date"] = str(_get_pi_sum(closed_study_day).get("exam_date") or "2027-07-04")
         except Exception:
             prefs["exam_date"] = "2027-07-04"
+        prefs["load_caps"] = {"normal": 15, "light": 10, "off": 10}
+        prefs["vocab_daily_count"] = 20
+        prefs["grammar_audit_daily_count"] = 0
     _dl = dict(prefs.get("daily_load") or {})
     _dl[prefs["exam_date"]] = {"load": "off", "why": "exam_day"}
     prefs["daily_load"] = _dl
-    prefs.setdefault("load_caps", {"normal": 60, "light": 30, "off": 10})
-    prefs.setdefault("grammar_audit_daily_count", 39)
-    grammar_names = {str(p.get("name") or "") for p in (st_live.get("grammar_points") or []) if p.get("name")}
+    if is_post_n3_sum:
+        grammar_names = {str(p.get("point") or "") for p in (st_live.get("n2_grammar_points") or []) if isinstance(p, dict) and p.get("point")}
+    else:
+        grammar_names = {str(p.get("name") or "") for p in (st_live.get("grammar_points") or []) if isinstance(p, dict) and p.get("name")}
     relearn_all = [
         k for k in (st_live.get("radio_relearn_queue") or {}).keys()
         if k and k not in green_keys and not contains_pii(k)
@@ -251,25 +272,40 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
         k for k in ((st_live.get("speaking_practice") or {}).get("slips") or {}).keys()
         if k and k not in green_keys and not contains_pii(k)
     ]
-    relearn_grammar = [k for k in relearn_all + spk_slip_all if k.startswith("〜") or k in grammar_names]
-    relearn_vocab = [k for k in relearn_all + spk_slip_all if not k.startswith("〜") and k not in grammar_names]
+    ext_ai_sum = st_live.get("external_ai_summary") or {}
+    ext_weak_raw = [
+        str(x or "").strip()
+        for x in (
+            list((ext_ai_sum.get("chatgpt") or {}).get("weak") or [])
+            + list((ext_ai_sum.get("grok") or {}).get("weak") or [])
+            + list(ext_ai_sum.get("pit_words") or [])
+        )
+        if str(x or "").strip() and str(x or "").strip() not in green_keys and not contains_pii(str(x or ""))
+    ]
+    ext_weak_grammar = [k for k in ext_weak_raw if k.startswith(("〜", "～")) or k in grammar_names]
+    ext_weak_vocab = [k for k in ext_weak_raw if not k.startswith(("〜", "～")) and k not in grammar_names and len(k) <= 10]
+    relearn_grammar = [k for k in relearn_all + spk_slip_all if k.startswith(("〜", "～")) or k in grammar_names]
+    relearn_vocab = [k for k in relearn_all + spk_slip_all if not k.startswith(("〜", "～")) and k not in grammar_names]
 
     prev_focus = [p for p in prefs.get("focus_points", []) if isinstance(p, str)]
+    if is_post_n3_sum:
+        # Cleanly retire old N3-only focus_points once in N2 unless still active N2 grammar / N2L / N2R
+        prev_focus = [p for p in prev_focus if (p in grammar_names or p.startswith(("N2L-", "N2G-", "N2R-")) or p in ext_weak_grammar)]
     merged_focus: list[str] = []
-    # Prioritize live mistakes + active radio/speaking grammar slips first, then self-audited blank/confuse blind spots
-    for p in missed_today + relearn_grammar + audit_blank_keys + audit_confuse_keys + prev_focus:
+    # Prioritize live mistakes + external AI weak points + active radio/speaking grammar slips first
+    for p in missed_today + ext_weak_grammar + relearn_grammar + audit_blank_keys + audit_confuse_keys + prev_focus:
         if p and p not in green_keys and not contains_pii(p) and p not in merged_focus:
             merged_focus.append(p)
     prefs["focus_points"] = merged_focus[:50]
 
-    # Dedicated vocab focus slot so 36+ grammar audit items NEVER evict failed vocab cards, lookups, or radio relearn words!
+    # Dedicated vocab focus slot so grammar items NEVER evict failed vocab cards, lookups, external-AI pit words, or radio relearn words!
     prev_focus_vocab = [
         w for w in prefs.get("focus_vocab", [])
-        if isinstance(w, str) and not w.startswith("〜") and w not in grammar_names
+        if isinstance(w, str) and not w.startswith(("〜", "～")) and w not in grammar_names
     ]
     merged_vocab: list[str] = []
-    for w in missed_vocab_today + relearn_vocab + prev_focus_vocab:
-        if w and w not in green_keys and not w.startswith("〜") and w not in grammar_names and not contains_pii(w) and w not in merged_vocab:
+    for w in missed_vocab_today + ext_weak_vocab + relearn_vocab + prev_focus_vocab:
+        if w and w not in green_keys and not w.startswith(("〜", "～")) and w not in grammar_names and not contains_pii(w) and w not in merged_vocab:
             merged_vocab.append(w)
     prefs["focus_vocab"] = merged_vocab[:28]
 
@@ -329,10 +365,12 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
 
     summary_obj = {
         "closed_study_day": closed_study_day,
+        "phase": _live_phase or ("n2_climb" if is_post_n3_sum else "n3_sprint"),
         "summarized_at_pt": now_pt.isoformat(timespec="seconds"),
         "day_events_count": len(day_events),
         "missed_or_unsure_points": missed_today[:30],
         "missed_vocab_words": missed_vocab_today[:20],
+        "external_ai_summary": ext_ai_sum,
         "top_confusion_pairs": top_conf,
         "leech_words": _leeches.get("vocab", []),
         "leech_points": _leeches.get("points", []),
@@ -349,9 +387,9 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
     assert_zero_pii_text(sum_txt, "night_summary.json")
     NIGHT_SUMMARY_PATH.write_text(sum_txt, encoding="utf-8")
     print(
-        f"[night-summary] Closed {closed_study_day} at {now_pt.strftime('%H:%M PT')}: "
+        f"[night-summary] Closed {closed_study_day} at {now_pt.strftime('%H:%M PT')} (phase={summary_obj['phase']}): "
         f"events={len(day_events)}, missed_quiz={len(missed_today)}, "
-        f"missed_vocab={len(missed_vocab_today)}, leeches={len(_leeches.get('vocab', []))}, lookups={len(looked_up_today)}, confusions={len(top_conf)}, radio_fb={len(fb_hist)}"
+        f"missed_vocab={len(missed_vocab_today)}, ext_weak={len(ext_weak_raw)}, leeches={len(_leeches.get('vocab', []))}, lookups={len(looked_up_today)}, confusions={len(top_conf)}, radio_fb={len(fb_hist)}"
     )
     try:
         import daily_progress_researcher as _dpr
@@ -382,8 +420,23 @@ def _load_variant_relay_ntfy_topic() -> str:
     return DEFAULT_VARIANT_RELAY_TOPIC
 
 
-def decode_ntfy_variant_batches(messages: list[str], min_date: str = "") -> list[dict]:
-    """Reassemble SHA-256 verified gzip+b64 variant batches published by private Variant Runway Factory."""
+def _load_n2_salon_relay_ntfy_topic() -> str:
+    env_t = (os.environ.get("N2_SALON_RELAY_NTFY_TOPIC") or "").strip()
+    if env_t:
+        return env_t
+    if CLOUD_SYNC_CFG_PATH.exists():
+        try:
+            cfg = json.loads(CLOUD_SYNC_CFG_PATH.read_text(encoding="utf-8"))
+            t = str(cfg.get("n2_salon_ntfy_topic") or "").strip()
+            if t:
+                return t
+        except Exception:
+            pass
+    return DEFAULT_N2_SALON_RELAY_TOPIC
+
+
+def decode_ntfy_chunked_batches(messages: list[str], expected_schema: str, min_date: str = "") -> list[dict]:
+    """Reassemble SHA-256 verified gzip+b64 JSON batches published from the private workspace over ntfy."""
     buckets: dict[str, dict] = {}
     order: list[str] = []
     for raw_msg in messages or []:
@@ -427,11 +480,29 @@ def decode_ntfy_variant_batches(messages: list[str], min_date: str = "") -> list
             if hashlib.sha256(raw).hexdigest()[:12] != b["sha"]:
                 continue
             data = json.loads(raw.decode("utf-8"))
-            if isinstance(data, dict) and data.get("schema") == "variant_runway_v1":
+            if isinstance(data, dict) and data.get("schema") == expected_schema:
                 batches.append(data)
         except Exception:
             continue
     return batches
+
+
+def decode_ntfy_variant_batches(messages: list[str], min_date: str = "") -> list[dict]:
+    """Reassemble SHA-256 verified gzip+b64 variant batches published by private Variant Runway Factory."""
+    return decode_ntfy_chunked_batches(messages, expected_schema="variant_runway_v1", min_date=min_date)
+
+
+def _poll_ntfy_lines(topic: str, timeout: float = 10.0, user_agent: str = "N3VariantRelay/1.0") -> list[str]:
+    if not topic:
+        return []
+    url = f"https://ntfy.sh/{topic}/json?poll=1&since=all"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": user_agent})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read().decode("utf-8", errors="replace").splitlines()
+    except Exception as e:
+        print(f"[info] ntfy relay poll ({topic[:8]}...) skipped: {e}")
+        return []
 
 
 def pull_relayed_variants_from_ntfy(study_today: str, lookback_days: int = 7, timeout: float = 10.0) -> tuple[list[dict], list[dict]]:
@@ -440,20 +511,110 @@ def pull_relayed_variants_from_ntfy(study_today: str, lookback_days: int = 7, ti
     if not topic:
         return [], []
     min_date = (datetime.date.fromisoformat(str(study_today)[:10]) - datetime.timedelta(days=lookback_days)).isoformat()
-    url = f"https://ntfy.sh/{topic}/json?poll=1&since=all"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "N3VariantRelay/1.0"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            lines = resp.read().decode("utf-8", errors="replace").splitlines()
-    except Exception as e:
-        print(f"[info] variant relay ntfy poll skipped: {e}")
-        return [], []
+    lines = _poll_ntfy_lines(topic, timeout=timeout, user_agent="N3VariantRelay/1.0")
     n3_items: list[dict] = []
     n2_items: list[dict] = []
     for batch in decode_ntfy_variant_batches(lines, min_date=min_date):
         n3_items.extend([x for x in (batch.get("n3_variants") or []) if isinstance(x, dict)])
         n2_items.extend([x for x in (batch.get("n2_variants") or []) if isinstance(x, dict)])
     return n3_items, n2_items
+
+
+def pull_relayed_n2_assets_from_ntfy(study_today: str, lookback_days: int = 14, timeout: float = 10.0) -> dict[str, list[dict]]:
+    """Pull auto-authored N2 long listening (N2L), Kanji reading snipers (N2R), and pure-Japanese deep talk episodes."""
+    out: dict[str, list[dict]] = {"n2_listening": [], "n2_reading": [], "jpdeep_episodes": []}
+    topic = _load_variant_relay_ntfy_topic()
+    if not topic:
+        return out
+    min_date = (datetime.date.fromisoformat(str(study_today)[:10]) - datetime.timedelta(days=lookback_days)).isoformat()
+    lines = _poll_ntfy_lines(topic, timeout=timeout, user_agent="N2AssetRelay/1.0")
+    for batch in decode_ntfy_variant_batches(lines, min_date=min_date):
+        out["n2_listening"].extend([x for x in (batch.get("n2_listening") or []) if isinstance(x, dict)])
+        out["n2_reading"].extend([x for x in (batch.get("n2_reading") or []) if isinstance(x, dict)])
+        out["jpdeep_episodes"].extend([x for x in (batch.get("jpdeep_episodes") or []) if isinstance(x, dict)])
+    return out
+
+
+def pull_relayed_n2_salon_from_ntfy(study_today: str, lookback_days: int = 5, timeout: float = 10.0) -> list[dict]:
+    """Pull validated Day 4+ N2 《锵锵》 & World-from-Japan chapters authored in private workspace."""
+    topic = _load_n2_salon_relay_ntfy_topic()
+    if not topic:
+        return []
+    min_date = (datetime.date.fromisoformat(str(study_today)[:10]) - datetime.timedelta(days=lookback_days)).isoformat()
+    lines = _poll_ntfy_lines(topic, timeout=timeout, user_agent="N2SalonRelay/1.0")
+    stories: list[dict] = []
+    for batch in decode_ntfy_chunked_batches(lines, expected_schema="n2_salon_v1", min_date=min_date):
+        for st in (batch.get("stories") or []):
+            if isinstance(st, dict) and st.get("id"):
+                stories.append(st)
+    return stories
+
+
+def _validate_auto_n2_listening(item: dict, existing_ids: set[str]) -> bool:
+    if not isinstance(item, dict):
+        return False
+    lid = str(item.get("id") or "").strip()
+    if not lid or lid in existing_ids or not lid.startswith("N2L-"):
+        return False
+    blob = json.dumps(item, ensure_ascii=False)
+    if "—" in blob or "——" in blob or contains_pii(blob):
+        return False
+    turns = item.get("turns") or []
+    choices = item.get("choices") or []
+    ans = str(item.get("answer") or "").strip()
+    if not isinstance(turns, list) or len(turns) < 2 or not isinstance(choices, list) or len(choices) != 3 or len(set(choices)) != 3 or ans not in choices:
+        return False
+    if not str(item.get("question_ja") or "").strip() or not str(item.get("zh_meaning") or "").strip():
+        return False
+    notes = item.get("opt_notes") or {}
+    if not isinstance(notes, dict) or set(notes.keys()) != set(choices):
+        return False
+    return all(len(str(v or "").strip()) >= 6 for v in notes.values())
+
+
+def _validate_auto_n2_reading(item: dict, existing_ids: set[str], existing_words: set[str]) -> bool:
+    if not isinstance(item, dict):
+        return False
+    rid = str(item.get("id") or "").strip()
+    word = str(item.get("word") or "").strip()
+    kana = str(item.get("kana") or "").strip()
+    if not rid or rid in existing_ids or not rid.startswith("N2R-") or not word or word in existing_words or not kana:
+        return False
+    blob = json.dumps(item, ensure_ascii=False)
+    if "—" in blob or "——" in blob or contains_pii(blob):
+        return False
+    choices = item.get("choices") or []
+    ans = str(item.get("answer") or "").strip()
+    if not isinstance(choices, list) or len(choices) != 4 or len(set(choices)) != 4 or ans not in choices:
+        return False
+    if f"【{word}】" not in str(item.get("prompt") or "") or not str(item.get("onyomi_rule") or "").strip():
+        return False
+    notes = item.get("opt_notes") or {}
+    if not isinstance(notes, dict) or set(notes.keys()) != set(choices):
+        return False
+    return all(len(str(v or "").strip()) >= 4 for v in notes.values())
+
+
+def _validate_auto_jpdeep_episode(ep: dict, existing_ids: set[str]) -> bool:
+    if not isinstance(ep, dict):
+        return False
+    eid = str(ep.get("id") or "").strip()
+    if not eid or eid in existing_ids or not eid.startswith("jpdeep_"):
+        return False
+    blob = json.dumps(ep, ensure_ascii=False)
+    if "—" in blob or "——" in blob or contains_pii(blob):
+        return False
+    turns = ep.get("turns") or []
+    if not isinstance(turns, list) or len(turns) < 8:
+        return False
+    if not str(ep.get("date") or "").strip() or not str(ep.get("title_ja") or "").strip() or not str(ep.get("title_zh") or "").strip():
+        return False
+    for t in turns:
+        if not isinstance(t, (list, tuple)) or len(t) < 4:
+            return False
+        if str(t[1]) not in ("K", "N") or not str(t[2] or "").strip() or not str(t[3] or "").strip():
+            return False
+    return True
 
 
 def _validate_auto_variant(card: dict, base_id: str, existing_ids: set[str]) -> bool:
@@ -843,17 +1004,19 @@ def run_morning_prepare() -> int:
     _phase_info = {"phase": "n3_sprint", "n2_day": 0}
     _n2_bundle = None
     try:
-        from n2_prep.n2_curriculum_engine import get_n2_radio_stories_for_day, get_phase_info
+        from n2_prep.n2_curriculum_engine import get_n2_radio_day, get_n2_radio_stories_for_day, get_phase_info
         _phase_info = get_phase_info(study_today)
         if _phase_info.get("phase") in ("n2_climb", "n1_sprint"):
             _st_cur = json.loads((BASE_DIR / "n3_live_state.json").read_text(encoding="utf-8")) if (BASE_DIR / "n3_live_state.json").exists() else {}
-            _n2_bundle = get_n2_radio_stories_for_day(
-                int(_phase_info.get("n2_day") or 1),
-                recent_wrong_ids=[str(x) for x in (_st_cur.get("radio_relearn_queue") or {}).keys()],
-                recent_lookup_ids=[str(x) for x in (_st_cur.get("word_lookups") or {}).keys()],
-                speaking_slip_points=[str(x) for x in ((_st_cur.get("speaking_practice") or {}).get("slips") or {}).keys()],
-                confusion_pairs=_st_cur.get("confusion_pairs") or {},
-            )
+            _r_day = get_n2_radio_day(study_today)
+            if _r_day >= 1:
+                _n2_bundle = get_n2_radio_stories_for_day(
+                    _r_day,
+                    recent_wrong_ids=[str(x) for x in (_st_cur.get("radio_relearn_queue") or {}).keys()],
+                    recent_lookup_ids=[str(x) for x in (_st_cur.get("word_lookups") or {}).keys()],
+                    speaking_slip_points=[str(x) for x in ((_st_cur.get("speaking_practice") or {}).get("slips") or {}).keys()],
+                    confusion_pairs=_st_cur.get("confusion_pairs") or {},
+                )
     except Exception:
         _n2_bundle = None
 
@@ -914,7 +1077,7 @@ def run_morning_prepare() -> int:
     day_compact = study_today.replace("-", "")
 
     # Post-N3 (N2 Day 4+ -> 2027-12): Always guarantee a dedicated N2/N1 episode anchored to today's
-    # exact `plan_n2_episode_pedagogy(n2_day)` (+1/+5/+14 spaced callbacks) instead of falling back to N3!
+    # exact `plan_n2_episode_pedagogy(radio_day)` (+1/+5/+14 spaced callbacks) instead of falling back to N3!
     is_post_n3 = _phase_info.get("phase") in ("n2_climb", "n1_sprint")
     has_curated_n2_today = bool(_n2_bundle and _n2_bundle.get("stories"))
     n2_ped = (_n2_bundle or {}).get("pedagogy") if isinstance(_n2_bundle, dict) else None
@@ -927,6 +1090,24 @@ def run_morning_prepare() -> int:
                     n2_pids_today.append(str(_g["id"]))
                 if _g.get("point") and str(_g["point"]) not in n2_target_labels:
                     n2_target_labels.append(str(_g["point"]))
+
+    # Priority A for Day 4+ N2 Salon: Pull pre-authored Gemini N2 《锵锵》 & World chapters from private workspace relay!
+    if is_post_n3 and not has_curated_n2_today:
+        relayed_salon = pull_relayed_n2_salon_from_ntfy(study_today)
+        pulled_salon_n = 0
+        for rst in relayed_salon:
+            rcid = str(rst.get("id") or "").strip()
+            if not rcid or rcid in existing_ids:
+                continue
+            rst["turns"] = _sanitize_generated_turns(rst.get("turns") or [])
+            if validate_generated_story(rst, require_light_explain=(ja_pct < 45), min_chars=650) and not contains_pii(json.dumps(rst, ensure_ascii=False)):
+                existing_auto.insert(0, rst)
+                existing_ids.add(rcid)
+                existing_titles.add(str(rst.get("title") or ""))
+                added_chapters += 1
+                pulled_salon_n += 1
+        if pulled_salon_n > 0:
+            print(f"[morning-prepare] Pulled +{pulled_salon_n} validated Day 4+ N2 Salon chapters from private cloud relay!")
 
     if is_post_n3 and not has_curated_n2_today:
         today_n2_auto_ids = [sid for sid in existing_ids if str(sid).startswith(f"n2_auto_{day_compact}_")]
@@ -1053,10 +1234,10 @@ def run_morning_prepare() -> int:
     if added_chapters > 0:
         AUTO_SALON_JSON.parent.mkdir(parents=True, exist_ok=True)
         AUTO_SALON_JSON.write_text(json.dumps(existing_auto, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"[morning-prepare] Auto-authored {added_chapters} validated Uchi/World chapters into {AUTO_SALON_JSON.name}")
+        print(f"[morning-prepare] Auto-authored/relayed {added_chapters} validated Salon chapters into {AUTO_SALON_JSON.name}")
 
-    # 2. Permanent Proactive Variant Runway Replenishment (>= 2 unseen cards across N3 Listening/Text & N2!)
-    # Priority A: Pull pre-authored Gemini variants from private Variant Runway Factory ntfy relay (zero extra secrets in public repo)
+    # 2. Permanent Proactive Variant Runway Replenishment (>= 2 unseen cards across N2 Grammar/Listening/Reading/JpDeep & N3 Bridge!)
+    # Priority A: Pull pre-authored Gemini assets from private Variant Runway Factory ntfy relay (zero extra secrets in public repo)
     by_base: dict[str, list[str]] = {}
     existing_card_ids: set[str] = set()
     existing_ja_sigs: set[str] = set()
@@ -1180,14 +1361,74 @@ def run_morning_prepare() -> int:
         AUTO_N2_VARIANTS_JSON.write_text(json.dumps(auto_n2_vars, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"[morning-prepare] Pulled +{pulled_n2} validated N2 variants from private cloud relay into {AUTO_N2_VARIANTS_JSON.name}")
 
-    # Priority B: Direct local LLM fallback (only if API key is present in this env and active points still < SAFETY_RUNWAY)
+    # Priority A2: Pull relayed N2 Long Listening (N2L), Kanji Reading Snipers (N2R), and Pure-Japanese Deep Talk scripts!
+    relayed_assets = pull_relayed_n2_assets_from_ntfy(study_today)
+    if relayed_assets.get("n2_listening"):
+        try:
+            from n2_prep.n2_listening_studio import get_all_n2_long_listening_bank
+            exist_n2l_ids = {str(x["id"]) for x in get_all_n2_long_listening_bank()}
+        except Exception:
+            exist_n2l_ids = set()
+        auto_n2l = json.loads(AUTO_N2_LISTENING_JSON.read_text(encoding="utf-8")) if AUTO_N2_LISTENING_JSON.exists() else []
+        pulled_n2l = 0
+        for lit in relayed_assets["n2_listening"]:
+            if _validate_auto_n2_listening(lit, exist_n2l_ids):
+                auto_n2l.append(lit)
+                exist_n2l_ids.add(str(lit["id"]))
+                pulled_n2l += 1
+        if pulled_n2l > 0:
+            AUTO_N2_LISTENING_JSON.parent.mkdir(parents=True, exist_ok=True)
+            AUTO_N2_LISTENING_JSON.write_text(json.dumps(auto_n2l, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"[morning-prepare] Pulled +{pulled_n2l} validated N2 Long Listening dialogues into {AUTO_N2_LISTENING_JSON.name}")
+
+    if relayed_assets.get("n2_reading"):
+        try:
+            from n2_prep.n2_listening_studio import get_all_n2_kanji_reading_bank
+            _cur_rb = get_all_n2_kanji_reading_bank()
+            exist_n2r_ids = {str(x["id"]) for x in _cur_rb}
+            exist_n2r_words = {str(x["word"]) for x in _cur_rb}
+        except Exception:
+            exist_n2r_ids, exist_n2r_words = set(), set()
+        auto_n2r = json.loads(AUTO_N2_READING_JSON.read_text(encoding="utf-8")) if AUTO_N2_READING_JSON.exists() else []
+        pulled_n2r = 0
+        for rit in relayed_assets["n2_reading"]:
+            if _validate_auto_n2_reading(rit, exist_n2r_ids, exist_n2r_words):
+                auto_n2r.append(rit)
+                exist_n2r_ids.add(str(rit["id"]))
+                exist_n2r_words.add(str(rit["word"]))
+                pulled_n2r += 1
+        if pulled_n2r > 0:
+            AUTO_N2_READING_JSON.parent.mkdir(parents=True, exist_ok=True)
+            AUTO_N2_READING_JSON.write_text(json.dumps(auto_n2r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"[morning-prepare] Pulled +{pulled_n2r} validated N2 Kanji Reading snipers into {AUTO_N2_READING_JSON.name}")
+
+    if relayed_assets.get("jpdeep_episodes"):
+        try:
+            from n2_prep.jp_deep_talk_studio import get_all_jp_deep_scripts
+            exist_jp_ids = {str(x["id"]) for x in get_all_jp_deep_scripts()}
+        except Exception:
+            exist_jp_ids = set()
+        auto_jp = json.loads(AUTO_JPDEEP_JSON.read_text(encoding="utf-8")) if AUTO_JPDEEP_JSON.exists() else []
+        pulled_jp = 0
+        for jep in relayed_assets["jpdeep_episodes"]:
+            if _validate_auto_jpdeep_episode(jep, exist_jp_ids):
+                auto_jp.append(jep)
+                exist_jp_ids.add(str(jep["id"]))
+                pulled_jp += 1
+        if pulled_jp > 0:
+            AUTO_JPDEEP_JSON.parent.mkdir(parents=True, exist_ok=True)
+            AUTO_JPDEEP_JSON.write_text(json.dumps(auto_jp, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"[morning-prepare] Pulled +{pulled_jp} validated Pure-Japanese Deep Talk episodes into {AUTO_JPDEEP_JSON.name}")
+
+    # Priority B: Direct local LLM fallback (only during pre-N3 sprint when API key is configured locally)
     low_runway_bases = []
-    for bid, pinfo in prim_map.items():
-        if str(pinfo.get("subject") or "") in ("聴解", "听力"):
-            continue
-        all_cids = [bid] + by_base.get(bid, [])
-        if len([c for c in all_cids if c not in ever_seen]) < SAFETY_RUNWAY:
-            low_runway_bases.append(pinfo)
+    if not is_post_n3:
+        for bid, pinfo in prim_map.items():
+            if str(pinfo.get("subject") or "") in ("聴解", "听力"):
+                continue
+            all_cids = [bid] + by_base.get(bid, [])
+            if len([c for c in all_cids if c not in ever_seen]) < SAFETY_RUNWAY:
+                low_runway_bases.append(pinfo)
 
     if low_runway_bases:
         print(f"[morning-prepare] Local fallback check: {len(low_runway_bases)} non-listening bases below runway {SAFETY_RUNWAY}; attempting direct LLM if key configured...")

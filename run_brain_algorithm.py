@@ -197,6 +197,23 @@ def _load_extra_vocab_meta() -> dict:
                 "category": "高频假名副词",
                 "note": f"声调 {pitch} · {desc}",
             })
+        try:
+            from n2_prep.n2_listening_studio import get_all_n2_kanji_reading_bank, get_all_n2_listening_lexicon
+            for r_it in get_all_n2_kanji_reading_bank():
+                rw = str(r_it.get("word") or "").strip()
+                if rw:
+                    meta[rw] = {
+                        "category": "N2汉字读音狙击",
+                        "note": str(r_it.get("onyomi_rule") or r_it.get("why_line") or ""),
+                    }
+            for lw, linfo in get_all_n2_listening_lexicon().items():
+                if lw and lw not in meta and isinstance(linfo, dict) and linfo.get("zh"):
+                    meta[lw] = {
+                        "category": "N2精听核心词",
+                        "note": str(linfo.get("zh") or ""),
+                    }
+        except Exception:
+            pass
     except Exception:
         pass
     return meta
@@ -734,8 +751,8 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                 elif (pt in h_map or pt in h_name_map) and not is_vocab_card:
                     hp = h_map.get(pt) or h_name_map.get(pt)
                     _apply_cross_day_step(hp, day_tag, ok, again, instant_seal)
-                elif (pt in l_map or pt in l_name_map) and not is_vocab_card:
-                    lp = l_map.get(pt) or l_name_map.get(pt)
+                elif (rec_id in l_map or pt in l_map or pt in l_name_map) and not is_vocab_card:
+                    lp = l_map.get(rec_id) or l_map.get(pt) or l_name_map.get(pt)
                     _apply_cross_day_step(lp, day_tag, ok, again, instant_seal)
                 else:
                     vp = v_map.get(pt)
@@ -1274,11 +1291,12 @@ def write_cloud_grok_brief(state: dict) -> None:
     try:
         from n2_prep.n2_curriculum_engine import get_phase_info as _get_pi
         from n2_prep.n2_grammar_syllabus import get_day_new_grammar as _get_day_g
-        from n2_prep.n2_listening_studio import N2_KANJI_READING_BANK as _n2_rb
+        from n2_prep.n2_listening_studio import get_all_n2_kanji_reading_bank as _get_n2_rb
         from n2_prep.n2_vocab_architecture import (
             N3_CARRYOVER_READING_WORDS as _n3_carry,
             get_kanji_onyomi_rule as _get_onyomi,
         )
+        _n2_rb = _get_n2_rb()
         phase_info = _get_pi(study_date_str)
         if phase_info.get("phase") in ("n2_climb", "n1_sprint"):
             n2_day = max(1, int(phase_info.get("n2_day") or 1))
@@ -1611,7 +1629,7 @@ def main():
     state["updated_at"] = now_pt.strftime("%Y-%m-%d %H:%M PT")
     state["_baked_epoch"] = int(now_pt.timestamp())
 
-    # Lazily initialize 190 N2 grammar mastery slots upon entering N2 climb (100% preserving N3 records!)
+    # Lazily initialize 190 N2 grammar mastery slots & N2L long listening mastery slots upon entering N2 climb (100% preserving N3 records!)
     if state["phase"] in ("n2_climb", "n1_sprint") and _N2_SYL:
         n2_pts = state.setdefault("n2_grammar_points", [])
         n2_seen = {p.get("point") for p in n2_pts if isinstance(p, dict)}
@@ -1628,6 +1646,62 @@ def main():
                     "ok_days": [],
                 })
                 n2_seen.add(g["point"])
+        try:
+            from n2_prep.n2_listening_studio import get_all_n2_long_listening_bank as _get_n2l_bank
+            lp_list = state.setdefault("listening_points", [])
+            lp_seen = {str(x.get("id") or "") for x in lp_list if isinstance(x, dict)}
+            new_n2l_added = 0
+            for _litem in _get_n2l_bank():
+                _lid = str(_litem.get("id") or "").strip()
+                if _lid and _lid not in lp_seen:
+                    lp_list.append({
+                        "id": _lid,
+                        "name": str(_litem.get("point") or _lid),
+                        "category": str(_litem.get("qtype_label") or "N2长对话"),
+                        "meaning": str(_litem.get("zh_meaning") or ""),
+                        "trap": str(_litem.get("why_line") or ""),
+                        "level": "N2",
+                        "is_n2_long": True,
+                        "is_core165": True,
+                        "status": "gray",
+                        "streak": 0,
+                    })
+                    lp_seen.add(_lid)
+                    new_n2l_added += 1
+            # One-time backfill of any historical N2L-* attempts recorded before N2L slots were enrolled
+            if (new_n2l_added > 0 or not state.get("_n2l_init_v1")) and os.path.exists(LOG_PATH):
+                n2l_by_id = {str(x.get("id") or ""): x for x in lp_list if isinstance(x, dict) and str(x.get("id") or "").startswith("N2L-")}
+                _seen_ts_prev = set(state.get("_processed_log_ts", []))
+                _replayed_n2l = 0
+                with open(LOG_PATH, encoding="utf-8") as _lf_n2l:
+                    for _ln in _lf_n2l:
+                        _ln = _ln.strip()
+                        if not _ln:
+                            continue
+                        try:
+                            _ev = json.loads(_ln)
+                        except Exception:
+                            continue
+                        _eid = str(_ev.get("id") or _ev.get("question_id") or "").strip()
+                        _ept = str(_ev.get("point") or "").strip()
+                        _target_id = _eid if _eid in n2l_by_id else (_ept if _ept in n2l_by_id else "")
+                        if not _target_id:
+                            continue
+                        _ets = str(_ev.get("ts") or "").strip()
+                        _ech = str(_ev.get("choice") or "").strip()
+                        _dkey = f"{_ets}|{_eid}|{_ept}|{_ech}" if _ets else ""
+                        # Only replay lines ALREADY in _processed_log_ts so apply_practice_logs() won't double-count unprocessed lines
+                        if _dkey and _dkey in _seen_ts_prev:
+                            _ok = str(_ev.get("correct", "")).lower() == "true" or _ev.get("correct") is True
+                            _ag = str(_ev.get("ask_again", "")).lower() == "true" or _ev.get("ask_again") is True
+                            _dtag = _iso_to_day_tag(_ets, study_dt.strftime("%Y%m%d"))
+                            _apply_cross_day_step(n2l_by_id[_target_id], _dtag, _ok, _ag, False)
+                            _replayed_n2l += 1
+                state["_n2l_init_v1"] = True
+                if new_n2l_added or _replayed_n2l:
+                    print(f"[n2l-init] enrolled {new_n2l_added} N2L listening slots, backfilled {_replayed_n2l} historical events.")
+        except Exception as _n2l_err:
+            print(f"[n2l-init] warn: {_n2l_err}")
         try:
             from n2_prep.n2_history_carryover import apply_n2_historical_carryover as _apply_n2_carryover
             _co_res = _apply_n2_carryover(state)
@@ -1661,6 +1735,7 @@ def main():
     if radio_locked:
         print(f"[radio-lock] {study_date_s} episode already in progress/finished; keeping it unchanged.")
 
+    _jpdeep_script = os.path.join(BASE_DIR, "n2_prep", "jp_deep_talk_studio.py")
     if quiz_only:
         subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_neural_audio.py")], check=True)
     elif radio_only:
@@ -1668,6 +1743,8 @@ def main():
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_daily_radio.py")], check=True)
         if os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], check=False)
+        if state["phase"] in ("n2_climb", "n1_sprint") and os.path.exists(_jpdeep_script):
+            subprocess.run([sys.executable, _jpdeep_script, "--ensure-today"], check=False)
         if os.path.exists(os.path.join(BASE_DIR, "sleep_story_builder.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today", "--soft-fail"], check=False)
     elif not sync_only:
@@ -1676,6 +1753,8 @@ def main():
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_daily_radio.py")], check=True)
         if os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], check=False)
+        if state["phase"] in ("n2_climb", "n1_sprint") and os.path.exists(_jpdeep_script):
+            subprocess.run([sys.executable, _jpdeep_script, "--ensure-today"], check=False)
         if os.path.exists(os.path.join(BASE_DIR, "sleep_story_builder.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today", "--soft-fail"], check=False)
 

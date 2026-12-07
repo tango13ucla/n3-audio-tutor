@@ -45,11 +45,27 @@ def today_load(prefs: dict | None = None, day: str | None = None) -> tuple[str, 
     return (lv if lv in DEFAULT_CAPS else "normal"), str(ent.get("why", ""))
 
 
+def _resolve_phase_for_day(cur_day: str) -> dict:
+    try:
+        from n2_prep.n2_curriculum_engine import get_phase_info
+        return get_phase_info(cur_day)
+    except Exception:
+        return {"phase": "n3_sprint", "is_travel_floor": False}
+
+
 def deck_cap(prefs: dict | None = None, day: str | None = None) -> int:
     prefs = load_prefs() if prefs is None else prefs
     cur_day = day or study_date()
     if cur_day <= "2026-11-22":
         return 50
+    pinfo = _resolve_phase_for_day(cur_day)
+    if pinfo.get("phase") in ("n2_climb", "n1_sprint"):
+        day_tag = cur_day.replace("-", "")[:8]
+        if pinfo.get("is_travel_floor"):
+            return 10
+        if ("20270613" <= day_tag <= "20270704") or ("20271115" <= day_tag <= "20271205"):
+            return 24
+        return 15
     lv, _ = today_load(prefs, cur_day)
     caps = dict(DEFAULT_CAPS)
     for k, v in (prefs.get("load_caps") or {}).items():
@@ -66,6 +82,9 @@ def vocab_daily_count(prefs: dict | None = None, day: str | None = None) -> int:
     cur_day = day or study_date()
     if cur_day <= "2026-11-21":
         return 18
+    pinfo = _resolve_phase_for_day(cur_day)
+    if pinfo.get("phase") in ("n2_climb", "n1_sprint"):
+        return 14 if pinfo.get("is_travel_floor") else 20
     lv, why = today_load(prefs, cur_day)
     if lv == "off":
         return 12
@@ -80,6 +99,9 @@ def vocab_daily_count(prefs: dict | None = None, day: str | None = None) -> int:
 def grammar_audit_daily_count(prefs: dict | None = None, day: str | None = None) -> int:
     prefs = load_prefs() if prefs is None else prefs
     cur_day = day or study_date()
+    pinfo = _resolve_phase_for_day(cur_day)
+    if pinfo.get("phase") in ("n2_climb", "n1_sprint"):
+        return 0
     lv, _ = today_load(prefs, cur_day)
     if lv == "off":
         return 0
