@@ -466,6 +466,45 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                         dcs[cid] = cur
                     continue
 
+                # External AI Tutor Diagnosis Bridge ("GPT_OK:<pt>" / "GPT_WEAK:<pt>"):
+                # Syncs ChatGPT / Gemini / Grok / Google Doc sparring outcomes cleanly into the master ledger!
+                if rec_id.startswith(("GPT_OK:", "GPT_WEAK:")):
+                    day_tag_g = _iso_to_day_tag(ts, fallback_day_tag)
+                    ext_log = state.setdefault("external_ai_diagnoses", [])
+                    ext_pt = (pt or rec_id.split(":", 1)[1]).strip()
+                    if ext_pt:
+                        ext_log.append({
+                            "date": day_tag_g,
+                            "kind": "ok" if rec_id.startswith("GPT_OK:") else "weak",
+                            "point": ext_pt,
+                            "note": choice[:64],
+                        })
+                        ext_log[:] = ext_log[-120:]
+                        # Update matching N2 grammar point if present (supports point, name, or id)
+                        raw_key = rec_id.split(":", 1)[1].strip()
+                        ext_core = ext_pt.lstrip("〜～").strip()
+                        for gobj in (state.get("n2_grammar_points") or []):
+                            gname = str(gobj.get("point") or gobj.get("name") or "")
+                            gid = str(gobj.get("id") or "")
+                            if (
+                                (gid and (gid == raw_key or gid == ext_pt))
+                                or gname == ext_pt
+                                or (len(ext_core) >= 2 and ext_core in gname)
+                            ):
+                                if rec_id.startswith("GPT_OK:"):
+                                    prev_d = str(gobj.get("last_ok_date") or "").replace("-", "")[:8]
+                                    if prev_d != day_tag_g:
+                                        gobj["streak"] = min(3, int(gobj.get("streak") or 0) + 1)
+                                        gobj["last_ok_date"] = day_tag_g
+                                        gobj["status"] = "green" if gobj["streak"] >= 3 else "yellow"
+                                else:
+                                    gobj["last_ng_date"] = day_tag_g
+                                    if gobj.get("status") != "green":
+                                        gobj["status"] = "red"
+                                        gobj["streak"] = 0
+                                break
+                    continue
+
                 # Post-Listening 5-Min Contextual Review ("RV:<id>"):
                 # - "听后复盘:过": log episodic verification without falsely inflating cross-day 3/3 true green
                 # - "听后复盘:重学" / "听后复盘:再过": prioritize into tomorrow's Quiz/Vocab + hold podcast pure-JA lock for 1 gentle re-bridge!

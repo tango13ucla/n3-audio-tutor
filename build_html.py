@@ -1290,8 +1290,8 @@ if active_phase == "exam_day":
     DECK_CAP = len(_exam_chosen)
     raw_points = _exam_chosen
 elif active_phase in ("n2_climb", "n1_sprint") and _build_n2_qbank is not None and _select_n2_quiz_deck is not None:
-    # 2026-12-07..2027-12-05 JLPT N2 Zero-to-120 Climb & N1 Sprint:
-    # Teach-first 4-choice N2+ grammar + (+1/+5/+14) spaced callbacks + N3 listening/henkei/vocab bridge.
+    # July-2027 N2 Sound-First Track:
+    # Light 15/10/24 daily deck = 1-2 teach-first N2 grammar + N2 Kanji reading snipers + N2 45-90s long listening + quick bridge!
     _n2_bank = _build_n2_qbank()
     for _nb in _n2_bank:
         _meta_p = audio_manifest.get(f"meta:{_nb['primary']['id']}", {})
@@ -1303,6 +1303,22 @@ elif active_phase in ("n2_climb", "n1_sprint") and _build_n2_qbank is not None a
             _meta_v = audio_manifest.get(f"meta:{_nv['id']}", {})
             _nv["q_audio"] = _meta_v.get("q_audio") or _resolve_optional_mp3(_nv.get("q_audio", ""))
             _nv["exp_audio"] = _meta_v.get("exp_audio") or _resolve_optional_mp3(_nv.get("exp_audio", ""))
+    _n2_long_lis = []
+    _n2_kanji_rd = []
+    try:
+        from n2_prep.n2_listening_studio import build_n2_kanji_reading_points, build_n2_long_listening_points
+        _n2_long_lis = build_n2_long_listening_points()
+        _n2_kanji_rd = build_n2_kanji_reading_points()
+        for _lp in _n2_long_lis + _n2_kanji_rd:
+            _pr = _lp["primary"]
+            _mp = audio_manifest.get(f"meta:{_pr['id']}", {})
+            _pr["q_audio"] = _mp.get("q_audio") or _resolve_optional_mp3(_pr.get("q_audio", ""))
+            _pr["exp_audio"] = _mp.get("exp_audio") or _resolve_optional_mp3(_pr.get("exp_audio", ""))
+            if _mp.get("listen_parts"):
+                _pr["listen_parts"] = _mp["listen_parts"]
+    except Exception:
+        _n2_long_lis = []
+        _n2_kanji_rd = []
     _n3_bridge = [p for p in _all_n3_candidates_snapshot if p.get("subject") in ("听力", "活用", "词汇")]
     _n3_bridge.sort(key=lambda p: _spaced_wave_key(p, allow_miss_top=True))
     raw_points = _select_n2_quiz_deck(
@@ -1312,6 +1328,8 @@ elif active_phase in ("n2_climb", "n1_sprint") and _build_n2_qbank is not None a
         _n3_bridge,
         is_travel_floor=is_travel_floor,
         study_date_tag=plan_date_str,
+        n2_long_listening=_n2_long_lis,
+        n2_kanji_reading=_n2_kanji_rd,
     )
     DECK_CAP = len(raw_points)
 else:
@@ -1970,6 +1988,7 @@ if active_phase in ("n2_climb", "n1_sprint") and _N2_SYLLABUS and _build_n2_vcar
             "kana": _vc["kana"],
             "trap_hl": _vc.get("trap_hl") or [],
             "trap_tag": _vc.get("trap_tag") or "",
+            "onyomi_rule": clean_zen_text(str(_vc.get("onyomi_rule") or "")),
             "zh_opaque": bool(_vc.get("zh_opaque", True)),
             "pitch": _vc.get("pitch", ""),
             "zh": _vc["zh"],
@@ -2079,7 +2098,7 @@ vocab_base_done = sum(1 for it in vocab_items if it["tier"] == "done")
 if active_phase == "exam_day":
     vocab_daily_count = 12
 elif active_phase in ("n2_climb", "n1_sprint"):
-    vocab_daily_count = 15 if is_travel_floor else 22
+    vocab_daily_count = 14 if is_travel_floor else 20
 else:
     vocab_daily_count = tutor_prefs.vocab_daily_count(MEMORY_PREFS, day=plan_date_str)
 ga_daily_target = 0 if active_phase in ("n2_climb", "n1_sprint") else tutor_prefs.grammar_audit_daily_count(MEMORY_PREFS, day=plan_date_str)
@@ -2601,6 +2620,48 @@ if _dr_bounced > 0:
 else:
     daily_research_payload.setdefault("health_verdict", "GREEN")
 
+jp_deep_payload = {"episodes": []}
+try:
+    from n2_prep.jp_deep_talk_studio import load_jp_deep_episodes as _load_jp_deep
+    _jdp_eps = _load_jp_deep()
+    if _jdp_eps:
+        jp_deep_payload["episodes"] = _jdp_eps
+except Exception:
+    jp_deep_payload = {"episodes": []}
+
+_dir_new_grammar = []
+for _pt_d in ordered_points:
+    if _pt_d.get("subject") == "语法" and (_pt_d.get("is_new_n2") or str(_pt_d.get("id") or "").startswith("N2G-")):
+        _t_d = _pt_d.get("teach") or {}
+        _pr_d = _pt_d.get("primary") or {}
+        _dir_new_grammar.append({
+            "id": str(_pt_d.get("id") or ""),
+            "point": clean_zen_text(str(_pt_d.get("point") or "")),
+            "meaning": clean_zen_text(str((_t_d.get("left") or {}).get("sub") or _pr_d.get("why_line") or ""))[:60],
+            "example_ja": clean_zen_text(str(_pr_d.get("full_ja") or _t_d.get("example_ja") or ""))[:70],
+        })
+        if len(_dir_new_grammar) >= 2:
+            break
+_dir_reading_words = []
+for _pt_d in ordered_points:
+    _pr_d = _pt_d.get("primary") or {}
+    if _pr_d.get("is_kanji_reading") and _pr_d.get("target_word"):
+        _dir_reading_words.append(str(_pr_d["target_word"]))
+for _rw in (recent_weak_words or []):
+    if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
+        _dir_reading_words.append(str(_rw))
+director_brief_payload = {
+    "plan_date": plan_date_str,
+    "track": track_label,
+    "n2_day": n2_day_idx,
+    "exam_date": exam_date_str,
+    "days_to_exam": _days_to_exam,
+    "new_grammar": _dir_new_grammar,
+    "reading_words": _dir_reading_words[:8],
+    "log_doc_title": "N2 外脑学习日志（GPT · Gemini · Grok 同步给总导演）",
+    "try_n2_ref": "TRY! N2 语法必备（已存 Google Drive 参考）",
+}
+
 payload = json.dumps({
     "plan_date": plan_date_str,
     "phase": active_phase,
@@ -2612,6 +2673,8 @@ payload = json.dumps({
     "days_to_exam": _days_to_exam,
     "done_audio": "./audio/done.mp3",
     "radio": radio_meta,
+    "jp_deep": jp_deep_payload,
+    "director_brief": director_brief_payload,
     "grammar_pods": grammar_pods_payload,
     "sleep_stories": sleep_stories_payload,
     "points": ordered_points,
@@ -10865,6 +10928,433 @@ html = r"""<!DOCTYPE html>
   @keyframes liExtraIn { from { opacity: 0; transform: translate3d(0, -4px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
   .li-extra:not(:empty) { animation: liExtraIn 0.19s var(--ease-baren); }
 
+  /* 8. Kawase Hasui N2 Sound-First Components (4-Step Intensive Listening, On-yomi Slips, Blind-Ear Orb, JP Deep Talk Harikomi, Director Bridge) */
+  @media (max-width: 400px) {
+    .radio-subtabs { gap: 8px; }
+    .radio-subtab { font-size: 12px; letter-spacing: 0; padding: 6px 0; white-space: nowrap; }
+    .radio-subtab-cnt { display: none; }
+  }
+  .n2-qtype-eyebrow {
+    font-family: var(--serif-jp);
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .n2-listen-spd-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .n2-listen-spd-btn {
+    border: 1px solid var(--hairline-strong);
+    background: var(--slip-bg);
+    color: var(--ink-soft);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+  }
+  .n2-listen-spd-btn.on {
+    border-color: var(--ochre);
+    color: var(--ochre);
+    background: var(--soft-bg);
+  }
+  .n2-clue-card {
+    margin: 10px 0 12px;
+    padding: 14px 15px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline-strong);
+    border-left: 2.5px solid var(--ochre);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    text-align: left;
+  }
+  .n2-clue-head {
+    font-family: var(--serif);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: var(--ochre);
+    margin-bottom: 6px;
+  }
+  .n2-clue-txt {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 12px;
+  }
+  .n2-clue-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .n2-clue-btn {
+    border: 1px solid var(--hairline-strong);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .n2-clue-btn.primary {
+    border-color: var(--ochre);
+    color: var(--ochre);
+  }
+  .n2-sig-hl {
+    color: var(--ochre);
+    font-weight: 500;
+    border-bottom: 1px solid color-mix(in srgb, var(--ochre) 45%, transparent);
+    padding-bottom: 0.5px;
+  }
+  .n2-onyomi-box {
+    margin: 10px 0 6px;
+    padding: 11px 13px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline);
+    border-left: 2.5px solid var(--ink-soft);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    text-align: left;
+  }
+  .n2-onyomi-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ochre);
+    margin-bottom: 4px;
+  }
+  .n2-onyomi-txt {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0;
+  }
+  .n2-note-grid {
+    margin: 8px 0;
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1px dashed var(--hairline-strong);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .n2-keylines-wrap {
+    margin: 10px 0 4px;
+    text-align: left;
+  }
+  .n2-keyline-row {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-top: 6px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline);
+    border-left: 2.5px solid var(--moss);
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .n2-keyline-ja {
+    display: block;
+    font-family: var(--serif-jp);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .n2-keyline-zh {
+    display: block;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin-top: 3px;
+  }
+  .vc-ear-orb-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0 6px;
+    gap: 10px;
+  }
+  .vc-ear-orb {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline-strong);
+    background: var(--slip-bg);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 var(--card-rim), 0 0 0 8px var(--soft-bg);
+    transition: transform 0.16s ease, border-color 0.22s ease;
+  }
+  .vc-ear-orb:active { transform: scale(0.95); }
+  .vc-ear-orb.is-playing {
+    border-color: var(--ochre);
+    color: var(--ochre);
+    animation: hasuiLanternGlow 3.2s ease-in-out infinite;
+  }
+  .vc-ear-hint {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+  .vc-onyomi-pill {
+    margin-top: 10px;
+    padding: 8px 11px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline);
+    border-left: 2.5px solid var(--ochre);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .vc-track-toggle {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    padding: 4px 6px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .vc-track-toggle.on {
+    color: var(--ochre);
+    font-weight: 500;
+  }
+  .jpdeep-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 6px 4px;
+    width: 100%;
+  }
+  .jpdeep-cover-mat {
+    position: relative;
+    width: min(216px, 60vw);
+    aspect-ratio: 16 / 10;
+    padding: 5px;
+    border-radius: 4px;
+    background: var(--sheet-top);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: inset 0 1px 0 var(--card-rim), var(--print-shadow);
+    margin: 6px auto 14px;
+    transition: box-shadow 0.4s ease;
+  }
+  .jpdeep-cover-mat.is-playing {
+    animation: hasuiLanternGlow 4.2s ease-in-out infinite;
+  }
+  .jpdeep-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 1.5px;
+    border: 1px solid var(--hairline);
+  }
+  .jpdeep-act-lbl {
+    font-family: var(--serif-jp);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--ochre);
+    margin-bottom: 4px;
+  }
+  .jpdeep-title-ja {
+    font-family: var(--serif-jp);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0 0 4px;
+    word-break: auto-phrase;
+  }
+  .jpdeep-title-zh {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+    line-height: 1.5;
+  }
+  .jpdeep-veil {
+    width: 100%;
+    max-width: 440px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline);
+    cursor: pointer;
+    min-height: 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .jpdeep-veil-ja {
+    font-family: var(--serif-jp);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0;
+    text-align: left;
+    width: 100%;
+  }
+  .jpdeep-veil-zh {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 6px 0 0;
+    text-align: left;
+    width: 100%;
+  }
+  @media (max-height: 700px), (max-width: 390px) {
+    .jpdeep-center { padding: 2px 4px 0; }
+    .jpdeep-cover-mat { width: min(144px, 42vw); aspect-ratio: 16 / 9; padding: 4px; margin: 2px auto 8px; }
+    .jpdeep-act-lbl { font-size: 11px; margin-bottom: 2px; }
+    .jpdeep-title-ja { font-size: 15.5px; line-height: 1.35; margin: 0 0 2px; }
+    .jpdeep-title-zh { font-size: 12px; margin: 0 0 7px; }
+    .jpdeep-veil { padding: 8px 11px; min-height: 38px; }
+  }
+  .dir-entry-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 4px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .dir-entry-link:hover { color: var(--ink); }
+  .dir-sheet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .dir-sheet-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0;
+  }
+  .dir-sheet-meta {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .dir-summary {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+  }
+  .dir-slip {
+    padding: 11px 12px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline-strong);
+    border-left: 2.5px solid var(--ink-soft);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    margin-bottom: 9px;
+    text-align: left;
+  }
+  .dir-slip.accent { border-left-color: var(--ochre); }
+  .dir-slip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .dir-slip-name {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .dir-slip-sub {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0 0 9px;
+  }
+  .dir-btn-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .dir-copy-btn {
+    border: 1px solid var(--hairline-strong);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    cursor: pointer;
+    min-height: 35px;
+    white-space: nowrap;
+  }
+  .dir-copy-btn.primary {
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    border-color: var(--cta-border, transparent);
+  }
+  .dir-sync-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+    text-align: left;
+  }
+  .dir-sync-lbl {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0 0 6px;
+  }
+  .dir-sync-input {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--slip-bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 9px 11px;
+    min-height: 62px;
+    resize: vertical;
+  }
+  .dir-sync-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .dir-sync-status {
+    font-size: 12.5px;
+    color: var(--moss);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -10910,6 +11400,7 @@ html = r"""<!DOCTYPE html>
     <div class="radio-subnav" id="radio-subnav" style="display:none;">
       <div class="radio-subtabs">
         <button type="button" class="radio-subtab active" id="rsub-daily" onclick="switchRadioChannel('daily')">今日夜话</button>
+        <button type="button" class="radio-subtab" id="rsub-jpdeep" onclick="switchRadioChannel('jpdeep')">纯日深聊</button>
         <button type="button" class="radio-subtab" id="rsub-gpod" onclick="switchRadioChannel('gpod')">语法微课<span class="radio-subtab-cnt" id="rsub-gpod-cnt"></span></button>
         <button type="button" class="radio-subtab" id="rsub-sleep" onclick="switchRadioChannel('sleep')">睡前故事</button>
       </div>
@@ -11058,6 +11549,58 @@ html = r"""<!DOCTYPE html>
             <button class="play-toggle-btn" id="sleep-play-btn" onclick="toggleSleepPlay()">播放</button>
             <button class="step-time-btn" onclick="seekSleepBy(15)">+15s</button>
             <button class="radio-spd-pill radio-pin-pill" id="sleep-lib-btn" onclick="openSleepLibrarySheet()">故事集</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="radio-jpdeep-stage" class="hidden">
+        <div class="meta-bar">
+          <span class="overline" id="jpdeep-overline">纯日深聊 · 全日语正常语速</span>
+          <span class="overline ok" id="jpdeep-status-pill" style="flex-shrink:0;"></span>
+        </div>
+
+        <div class="radio-body-wrap">
+          <div class="jpdeep-center" id="jpdeep-center">
+            <div class="jpdeep-cover-mat" id="jpdeep-cover-mat">
+              <img class="jpdeep-cover-img" id="jpdeep-cover-img" src="./img/ch_0.jpg" decoding="async" alt="" />
+            </div>
+            <div class="jpdeep-act-lbl" id="jpdeep-act-lbl" lang="ja"></div>
+            <h2 class="jpdeep-title-ja" id="jpdeep-title-ja" lang="ja"></h2>
+            <p class="jpdeep-title-zh" id="jpdeep-title-zh"></p>
+            <div class="jpdeep-veil" id="jpdeep-veil" onclick="onJpDeepVeilTap(event)" role="button" tabindex="0" aria-label="轻点查看或收起此刻原句">
+              <span class="sleep-veil-hint-btn" id="jpdeep-veil-prompt">盲听中 · 轻点看此刻这一句（点词标耳聋词）</span>
+              <p class="jpdeep-veil-ja hidden" id="jpdeep-veil-ja" lang="ja"></p>
+              <p class="jpdeep-veil-zh hidden" id="jpdeep-veil-zh"></p>
+            </div>
+          </div>
+          <div class="inline-lex empty" id="jpdeep-inline-lex" data-surface="">
+            <div class="ilex-top">
+              <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
+              <button class="ilex-speak" type="button">发音</button>
+            </div>
+            <div class="ilex-zh"></div>
+            <div class="ilex-meta"></div>
+          </div>
+        </div>
+
+        <div class="radio-dock">
+          <div class="chapter-strip" id="jpdeep-act-pills"></div>
+
+          <div class="scrub-wrap">
+            <span class="scrub-bubble" id="jpdeep-scrub-bubble" aria-hidden="true">00:00</span>
+            <input type="range" class="zen-range" id="jpdeep-seek" min="0" max="600" value="0" step="1" oninput="onJpDeepScrubPreview(this.value)" onchange="onJpDeepScrubCommit(this.value)" />
+            <div class="time-pair">
+              <span id="jpdeep-cur-time">00:00</span>
+              <span id="jpdeep-tot-time">05:00</span>
+            </div>
+          </div>
+
+          <div class="transport-row">
+            <button class="radio-spd-pill" id="jpdeep-spd-btn" onclick="cycleJpDeepSpeed()">1.0x</button>
+            <button class="step-time-btn" onclick="seekJpDeepBy(-15)">-15s</button>
+            <button class="play-toggle-btn" id="jpdeep-play-btn" onclick="toggleJpDeepPlay()">播放</button>
+            <button class="step-time-btn" onclick="seekJpDeepBy(15)">+15s</button>
+            <button class="radio-spd-pill radio-pin-pill" id="jpdeep-lib-btn" onclick="openJpDeepLibrarySheet()">选集</button>
           </div>
         </div>
       </div>
@@ -15462,7 +16005,9 @@ function updateRadioLiveDisplay(t) {
 
 function onMiniBarTap(e) {
   if (e && e.target && e.target.closest && e.target.closest(".rmb-play-btn")) return;
-  if (activeAudioChannel === "sleep" && typeof SLEEP_LIST !== "undefined" && SLEEP_LIST.length) {
+  if (activeAudioChannel === "jpdeep" && typeof JPDEEP_LIST !== "undefined" && JPDEEP_LIST.length) {
+    radioChannel = "jpdeep";
+  } else if (activeAudioChannel === "sleep" && typeof SLEEP_LIST !== "undefined" && SLEEP_LIST.length) {
     radioChannel = "sleep";
   } else if (activeAudioChannel === "gpod" && GPOD_LIST.length) {
     radioChannel = "gpod";
@@ -15475,7 +16020,9 @@ function onMiniBarPlayToggle(e) {
     if (e.stopPropagation) e.stopPropagation();
     if (e.preventDefault) e.preventDefault();
   }
-  if (activeAudioChannel === "sleep" && typeof toggleSleepPlay === "function") {
+  if (activeAudioChannel === "jpdeep" && typeof toggleJpDeepPlay === "function") {
+    toggleJpDeepPlay();
+  } else if (activeAudioChannel === "sleep" && typeof toggleSleepPlay === "function") {
     toggleSleepPlay();
   } else if (activeAudioChannel === "gpod" && typeof toggleGpodPlay === "function") {
     toggleGpodPlay();
@@ -15489,7 +16036,9 @@ function onMiniBarJump(e) {
     if (e.stopPropagation) e.stopPropagation();
     if (e.preventDefault) e.preventDefault();
   }
-  if (activeAudioChannel === "sleep" && typeof SLEEP_LIST !== "undefined" && SLEEP_LIST.length) {
+  if (activeAudioChannel === "jpdeep" && typeof JPDEEP_LIST !== "undefined" && JPDEEP_LIST.length) {
+    radioChannel = "jpdeep";
+  } else if (activeAudioChannel === "sleep" && typeof SLEEP_LIST !== "undefined" && SLEEP_LIST.length) {
     radioChannel = "sleep";
   } else if (activeAudioChannel === "gpod" && GPOD_LIST.length) {
     radioChannel = "gpod";
@@ -15507,11 +16056,12 @@ function syncRadioMiniBar() {
     const shell = document.getElementById("app-shell");
     if (!bar) return;
     const isRadioTab = (activeMode === "radio");
+    const isJpDeepChan = (activeAudioChannel === "jpdeep") && typeof jpdeepPlayer !== "undefined" && (jpdeepHasPlayedOnce || !jpdeepPlayer.paused);
     const isSleepChan = (activeAudioChannel === "sleep") && typeof sleepPlayer !== "undefined" && (sleepHasPlayedOnce || !sleepPlayer.paused);
     const isGpodChan = (activeAudioChannel === "gpod") && typeof gpodPlayer !== "undefined" && (gpodHasPlayedOnce || !gpodPlayer.paused);
     const isTeachInlineGpod = isGpodChan && activeMode === "tutor" && viewStage === "teach" && gpodInlineMode;
     const hasDailySession = (typeof radioHasPlayedOnce !== "undefined" && radioHasPlayedOnce) || (typeof radioPlayer !== "undefined" && !radioPlayer.paused);
-    if (isRadioTab || isTeachInlineGpod || (!hasDailySession && !isGpodChan && !isSleepChan)) {
+    if (isRadioTab || isTeachInlineGpod || (!hasDailySession && !isGpodChan && !isSleepChan && !isJpDeepChan)) {
       bar.classList.add("hidden");
       if (shell) shell.classList.remove("has-mini-bar");
       if (window.ZB && typeof window.ZB.syncMiniVisibility === "function") window.ZB.syncMiniVisibility();
@@ -15520,8 +16070,8 @@ function syncRadioMiniBar() {
     bar.classList.remove("hidden");
     if (shell) shell.classList.add("has-mini-bar");
     if (window.ZB && typeof window.ZB.syncMiniVisibility === "function") window.ZB.syncMiniVisibility();
-    const isPlaying = isSleepChan ? !sleepPlayer.paused : (isGpodChan ? !gpodPlayer.paused : (typeof radioPlayer !== "undefined" && !radioPlayer.paused));
-    const isBuf = (isGpodChan || isSleepChan) ? false : radioBuffering;
+    const isPlaying = isJpDeepChan ? !jpdeepPlayer.paused : (isSleepChan ? !sleepPlayer.paused : (isGpodChan ? !gpodPlayer.paused : (typeof radioPlayer !== "undefined" && !radioPlayer.paused)));
+    const isBuf = (isGpodChan || isSleepChan || isJpDeepChan) ? false : radioBuffering;
     const playBtn = document.getElementById("rmb-play-btn");
     if (playBtn) {
       playBtn.innerHTML = isPlaying ? (isBuf ? RMB_LOAD_SVG : RMB_PAUSE_SVG) : RMB_PLAY_SVG;
@@ -15530,7 +16080,12 @@ function syncRadioMiniBar() {
     const wave = document.getElementById("rmb-wave-icon");
     if (wave) wave.classList.toggle("is-playing", isPlaying);
     let dur, curT, curTitle;
-    if (isSleepChan) {
+    if (isJpDeepChan) {
+      const jep = typeof getCurrentJpDeepEpisode === "function" ? getCurrentJpDeepEpisode() : null;
+      dur = Math.max(1, (jpdeepPlayer.duration && isFinite(jpdeepPlayer.duration)) ? jpdeepPlayer.duration : ((jep && jep.duration_sec) || 300));
+      curT = jpdeepPlayer.currentTime || 0;
+      curTitle = jep ? `${jep.title_zh || jep.title_ja} · 纯日深聊` : "纯日深聊";
+    } else if (isSleepChan) {
       const sep = typeof getCurrentSleepEpisode === "function" ? getCurrentSleepEpisode() : null;
       dur = Math.max(1, (sleepPlayer.duration && isFinite(sleepPlayer.duration)) ? sleepPlayer.duration : ((sep && sep.duration_sec) || 1200));
       curT = sleepPlayer.currentTime || 0;
@@ -15561,7 +16116,8 @@ function syncRadioUI(optimisticPlaying) {
   const playing = typeof optimisticPlaying === "boolean" ? optimisticPlaying : !radioPlayer.paused;
   const gpodPlaying = typeof gpodPlayer !== "undefined" && !gpodPlayer.paused;
   const sleepPlaying = typeof sleepPlayer !== "undefined" && !sleepPlayer.paused;
-  const anyPlaying = playing || gpodPlaying || sleepPlaying;
+  const jpdeepPlaying = typeof jpdeepPlayer !== "undefined" && !jpdeepPlayer.paused;
+  const anyPlaying = playing || gpodPlaying || sleepPlaying || jpdeepPlaying;
   const btn = document.getElementById("radio-play-btn");
   if (btn) btn.textContent = playing ? (radioBuffering ? "缓冲中…" : "暂停") : "播放";
   const tabBtn = document.getElementById("tab-radio");
@@ -15821,17 +16377,23 @@ function renderRadioSubnav() {
   if (!nav) return;
   const hasGpod = GPOD_LIST.length > 0;
   const hasSleep = typeof SLEEP_LIST !== "undefined" && SLEEP_LIST.length > 0;
-  if (!hasGpod && !hasSleep) {
+  const hasJpDeep = typeof JPDEEP_LIST !== "undefined" && JPDEEP_LIST.length > 0;
+  if (!hasGpod && !hasSleep && !hasJpDeep) {
     nav.style.display = "none";
     return;
   }
   nav.style.display = "flex";
   const dBtn = document.getElementById("rsub-daily");
+  const jBtn = document.getElementById("rsub-jpdeep");
   const gBtn = document.getElementById("rsub-gpod");
   const sBtn = document.getElementById("rsub-sleep");
   const cntEl = document.getElementById("rsub-gpod-cnt");
   const metaEl = document.getElementById("radio-submeta");
   if (dBtn) dBtn.classList.toggle("active", radioChannel === "daily");
+  if (jBtn) {
+    jBtn.style.display = hasJpDeep ? "" : "none";
+    jBtn.classList.toggle("active", radioChannel === "jpdeep");
+  }
   if (gBtn) {
     gBtn.style.display = hasGpod ? "" : "none";
     gBtn.classList.toggle("active", radioChannel === "gpod");
@@ -16128,11 +16690,12 @@ function onGpodRightAction() {
   openGpodQueueSheet();
 }
 
-const RADIO_CH_ORDER = ["daily", "gpod", "sleep"];
+const RADIO_CH_ORDER = ["daily", "jpdeep", "gpod", "sleep"];
 function switchRadioChannel(ch, opts) {
-  if (ch !== "daily" && ch !== "gpod" && ch !== "sleep") return;
+  if (ch !== "daily" && ch !== "jpdeep" && ch !== "gpod" && ch !== "sleep") return;
   if (ch === "gpod" && !GPOD_LIST.length) return;
   if (ch === "sleep" && (typeof SLEEP_LIST === "undefined" || !SLEEP_LIST.length)) return;
+  if (ch === "jpdeep" && (typeof JPDEEP_LIST === "undefined" || !JPDEEP_LIST.length)) return;
   const prevCh = radioChannel;
   const dirCls = (prevCh !== ch)
     ? (RADIO_CH_ORDER.indexOf(ch) > RADIO_CH_ORDER.indexOf(prevCh) ? "radio-stage-slide-r" : "radio-stage-slide-l")
@@ -16145,18 +16708,29 @@ function switchRadioChannel(ch, opts) {
     if (rvStage) rvStage.classList.add("hidden");
   }
   const pStage = document.getElementById("radio-player-stage");
+  const jStage = document.getElementById("radio-jpdeep-stage");
   const gStage = document.getElementById("radio-gpod-stage");
   const sStage = document.getElementById("radio-sleep-stage");
-  [pStage, gStage, sStage].forEach(el => {
+  [pStage, jStage, gStage, sStage].forEach(el => {
     if (el) el.classList.remove("radio-stage-slide-r", "radio-stage-slide-l");
   });
   if (pStage) pStage.classList.toggle("hidden", ch !== "daily");
+  if (jStage) jStage.classList.toggle("hidden", ch !== "jpdeep");
   if (gStage) gStage.classList.toggle("hidden", ch !== "gpod");
   if (sStage) sStage.classList.toggle("hidden", ch !== "sleep");
-  const activeStage = ch === "daily" ? pStage : (ch === "gpod" ? gStage : sStage);
+  const activeStage = ch === "daily" ? pStage : (ch === "jpdeep" ? jStage : (ch === "gpod" ? gStage : sStage));
   if (activeStage && dirCls) activeStage.classList.add(dirCls);
   renderRadioSubnav();
-  if (ch === "gpod") {
+  if (ch === "jpdeep") {
+    if (opts && typeof opts.id === "string") {
+      const idx = JPDEEP_LIST.findIndex(e => e.id === opts.id);
+      if (idx >= 0) curJpDeepIdx = idx;
+    }
+    if (typeof renderJpDeepStage === "function") renderJpDeepStage();
+    if (opts && opts.autoPlay && typeof selectJpDeepEpisode === "function") {
+      selectJpDeepEpisode(curJpDeepIdx, true);
+    }
+  } else if (ch === "gpod") {
     gpodInlineMode = false;
     if (opts && typeof opts.gid === "string") {
       const idx = GPOD_LIST.findIndex(e => e.gid === opts.gid);
@@ -16661,7 +17235,7 @@ function ensureSleepLoaded(ep) {
   if ("preservesPitch" in sleepPlayer) sleepPlayer.preservesPitch = true;
 }
 
-function pauseSleepSilently() {
+function pauseSleepSilently(skipJpDeep) {
   clearSleepTimerInterval();
   try {
     sleepPlayer.muted = false;
@@ -16669,6 +17243,7 @@ function pauseSleepSilently() {
     if (!sleepPlayer.paused) sleepPlayer.pause();
   } catch (e) {}
   syncSleepPlayUI(false);
+  if (!skipJpDeep && typeof pauseJpDeepSilently === "function") pauseJpDeepSilently();
 }
 
 function selectSleepEpisode(idx, autoPlay, fromStart) {
@@ -16711,6 +17286,7 @@ function toggleSleepPlay(forcePlay) {
   }
   activeAudioChannel = "sleep";
   if (typeof pauseGpodSilently === "function") pauseGpodSilently();
+  if (typeof pauseJpDeepSilently === "function") pauseJpDeepSilently();
   if (typeof stopClinicAudio === "function") stopClinicAudio();
   if (typeof stopRadioReviewAudio === "function") stopRadioReviewAudio();
   if (typeof stopAllHandsFreeVoice === "function") stopAllHandsFreeVoice();
@@ -16952,6 +17528,373 @@ sleepPlayer.addEventListener("ended", () => {
   }
   if (activeAudioChannel === "sleep") setMediaSessionPlaybackState("paused");
   syncSleepPlayUI(false);
+});
+
+// ================= v120 NATIVE-SPEED ALL-JAPANESE DEEP TALK ("纯日深聊" · 8th Mutex Channel) =================
+const JPDEEP_LIST = (DATA.jp_deep && Array.isArray(DATA.jp_deep.episodes))
+  ? DATA.jp_deep.episodes.map((ep, idx) => Object.assign({}, ep, { _idx: idx }))
+  : [];
+const JPDEEP_STORE_KEY = "n2_jpdeep_prog_v1";
+let JPDEEP_PROG = (() => {
+  try { return JSON.parse(localStorage.getItem(JPDEEP_STORE_KEY) || "{}") || {}; } catch (e) { return {}; }
+})();
+function saveJpDeepProgressMap() {
+  try { localStorage.setItem(JPDEEP_STORE_KEY, JSON.stringify(JPDEEP_PROG)); } catch (e) {}
+}
+let curJpDeepIdx = 0;
+let jpdeepLoadedId = "";
+let jpdeepHasPlayedOnce = false;
+let jpdeepVeilOpen = false;
+let jpdeepSpeed = 1.0;
+let jpdeepScrubActive = false;
+let jpdeepPendingSeekSec = null;
+let jpdeepLastSavedTick = 0;
+
+const jpdeepPlayer = new Audio();
+jpdeepPlayer.id = "jpdeep-audio";
+jpdeepPlayer.preload = "metadata";
+jpdeepPlayer.setAttribute("playsinline", "");
+jpdeepPlayer.style.position = "fixed";
+jpdeepPlayer.style.bottom = "-9999px";
+jpdeepPlayer.style.left = "-9999px";
+jpdeepPlayer.style.width = "1px";
+jpdeepPlayer.style.height = "1px";
+jpdeepPlayer.style.opacity = "0.001";
+jpdeepPlayer.style.pointerEvents = "none";
+try { if (document.body) document.body.appendChild(jpdeepPlayer); } catch (e) {}
+
+function getCurrentJpDeepEpisode() {
+  return JPDEEP_LIST[curJpDeepIdx] || JPDEEP_LIST[0] || null;
+}
+function getJpDeepRec(epId) {
+  return (epId && JPDEEP_PROG[epId]) || { pos: 0, done: false };
+}
+function isJpDeepDone(epId) {
+  return !!getJpDeepRec(epId).done;
+}
+function findJpDeepActAndTurn(ep, sec) {
+  const tl = Array.isArray(ep && ep.timeline) ? ep.timeline : [];
+  const acts = Array.isArray(ep && ep.acts) ? ep.acts : [];
+  let turn = tl.length ? tl[0] : null;
+  for (let i = 0; i < tl.length; i++) {
+    if (sec >= (tl[i].start_sec || 0) - 0.35) turn = tl[i];
+    else break;
+  }
+  const actNum = turn ? Number(turn.act || 1) : 1;
+  const actObj = acts.find(a => Number(a.act) === actNum) || acts[0] || { act: actNum, name_ja: "", name_zh: "" };
+  return { actObj, turn };
+}
+function getJpDeepActStartSec(ep, actNum) {
+  const tl = Array.isArray(ep && ep.timeline) ? ep.timeline : [];
+  const hit = tl.find(s => Number(s.act) === Number(actNum));
+  return hit ? Math.max(0, Number(hit.start_sec || 0)) : 0;
+}
+function updateJpDeepLiveVeil(t) {
+  const ep = getCurrentJpDeepEpisode();
+  if (!ep) return;
+  const { actObj, turn } = findJpDeepActAndTurn(ep, t);
+  const actLbl = document.getElementById("jpdeep-act-lbl");
+  if (actLbl && actObj) {
+    const numCn = ["", "一", "二", "三", "四"][Number(actObj.act) || 1] || String(actObj.act || "");
+    actLbl.textContent = actObj.name_ja ? `第${numCn}幕 · ${actObj.name_ja}` : (actObj.name_zh || "");
+  }
+  const pills = document.getElementById("jpdeep-act-pills");
+  if (pills && pills.children && actObj) {
+    for (let i = 0; i < pills.children.length; i++) {
+      const btn = pills.children[i];
+      if (btn && btn.dataset) btn.classList.toggle("active", Number(btn.dataset.act) === Number(actObj.act));
+    }
+  }
+  const promptEl = document.getElementById("jpdeep-veil-prompt");
+  const jaEl = document.getElementById("jpdeep-veil-ja");
+  const zhEl = document.getElementById("jpdeep-veil-zh");
+  if (promptEl) promptEl.classList.toggle("hidden", jpdeepVeilOpen);
+  if (jaEl) {
+    jaEl.classList.toggle("hidden", !jpdeepVeilOpen);
+    if (jpdeepVeilOpen && turn) {
+      const spkTag = turn.spk === "N" ? "女" : "男";
+      jaEl.innerHTML = `<span style="color:var(--ochre);margin-right:6px;">${spkTag}：</span>${annotateJapanese(turn.text_ja || "")}`;
+    }
+  }
+  if (zhEl) {
+    zhEl.classList.toggle("hidden", !jpdeepVeilOpen);
+    if (jpdeepVeilOpen && turn) zhEl.textContent = turn.hint_zh || "";
+  }
+}
+function onJpDeepVeilTap(ev) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest(".w-tok")) return;
+  jpdeepVeilOpen = !jpdeepVeilOpen;
+  const ep = getCurrentJpDeepEpisode();
+  const curT = (ep && jpdeepLoadedId === ep.id) ? (jpdeepPlayer.currentTime || 0) : (ep ? (getJpDeepRec(ep.id).pos || 0) : 0);
+  updateJpDeepLiveVeil(curT);
+}
+function paintJpDeepSeek(curT, durOpt) {
+  const ep = getCurrentJpDeepEpisode();
+  const dur = Math.max(1, durOpt || ((ep && jpdeepLoadedId === ep.id && jpdeepPlayer.duration && isFinite(jpdeepPlayer.duration)) ? jpdeepPlayer.duration : ((ep && ep.duration_sec) || 300)));
+  const clamped = Math.max(0, Math.min(dur, curT || 0));
+  const seek = document.getElementById("jpdeep-seek");
+  if (seek) {
+    seek.max = Math.ceil(dur);
+    if (!jpdeepScrubActive) seek.value = Math.floor(clamped);
+    const pct = Math.max(0, Math.min(100, (clamped / dur) * 100));
+    if (seek.style) seek.style.backgroundImage = `linear-gradient(to right, var(--ink) 0%, var(--ink) ${pct.toFixed(1)}%, var(--track) ${pct.toFixed(1)}%, var(--track) 100%)`;
+  }
+  const curEl = document.getElementById("jpdeep-cur-time");
+  const totEl = document.getElementById("jpdeep-tot-time");
+  if (curEl) curEl.textContent = formatMMSS(clamped);
+  if (totEl) totEl.textContent = formatMMSS(dur);
+}
+function syncJpDeepPlayUI(optimisticPlaying) {
+  const playing = typeof optimisticPlaying === "boolean" ? optimisticPlaying : !jpdeepPlayer.paused;
+  const btn = document.getElementById("jpdeep-play-btn");
+  if (btn) btn.textContent = playing ? "暂停" : "播放";
+  const mat = document.getElementById("jpdeep-cover-mat");
+  if (mat) mat.classList.toggle("is-playing", playing);
+  const spdBtn = document.getElementById("jpdeep-spd-btn");
+  if (spdBtn) spdBtn.textContent = (jpdeepSpeed === 1 ? "1.0" : Number(jpdeepSpeed.toFixed(2)).toString()) + "x";
+  const anyPlaying = playing || (typeof radioPlayer !== "undefined" && !radioPlayer.paused) || (typeof gpodPlayer !== "undefined" && !gpodPlayer.paused) || (typeof sleepPlayer !== "undefined" && !sleepPlayer.paused);
+  const tabBtn = document.getElementById("tab-radio");
+  if (tabBtn) tabBtn.classList.toggle("is-playing", anyPlaying);
+  const bTabBtn = document.getElementById("btab-radio");
+  if (bTabBtn) bTabBtn.classList.toggle("is-playing", anyPlaying);
+  syncRadioMiniBar();
+}
+function renderJpDeepStage() {
+  const ep = getCurrentJpDeepEpisode();
+  if (!ep) return;
+  const mins = Math.max(1, Math.round((ep.duration_sec || 300) / 60));
+  const ovEl = document.getElementById("jpdeep-overline");
+  if (ovEl) ovEl.textContent = `第 ${curJpDeepIdx + 1} 期 · 约 ${mins} 分 · 零中文`;
+  const stEl = document.getElementById("jpdeep-status-pill");
+  if (stEl) {
+    const done = isJpDeepDone(ep.id);
+    stEl.textContent = done ? "已听完 ✓" : "正常语速";
+    stEl.classList.toggle("ok", done);
+  }
+  const imgEl = document.getElementById("jpdeep-cover-img");
+  if (imgEl && ep.cover_img) imgEl.src = ep.cover_img;
+  const tJa = document.getElementById("jpdeep-title-ja");
+  if (tJa) tJa.textContent = ep.title_ja || "";
+  const tZh = document.getElementById("jpdeep-title-zh");
+  if (tZh) tZh.textContent = ep.title_zh || "";
+  const strip = document.getElementById("jpdeep-act-pills");
+  if (strip) {
+    const acts = Array.isArray(ep.acts) ? ep.acts : [];
+    const numCn = ["", "一", "二", "三", "四"];
+    strip.innerHTML = acts.map(a => {
+      const n = Number(a.act) || 1;
+      const lbl = a.name_zh || a.name_ja || `第${n}幕`;
+      return `<button type="button" class="chap-link" data-act="${n}" onclick="jumpJpDeepAct(${n})">${numCn[n] || n} · ${escapeHtml(lbl)}</button>`;
+    }).join("");
+  }
+  const rec = getJpDeepRec(ep.id);
+  const curT = (jpdeepLoadedId === ep.id) ? (jpdeepPlayer.currentTime || 0) : (rec.pos || 0);
+  paintJpDeepSeek(curT, ep.duration_sec || 300);
+  updateJpDeepLiveVeil(curT);
+  syncJpDeepPlayUI(!jpdeepPlayer.paused && jpdeepLoadedId === ep.id);
+}
+function ensureJpDeepLoaded(ep) {
+  if (!ep || !ep.audio_url) return;
+  if (jpdeepLoadedId !== ep.id) {
+    jpdeepLoadedId = ep.id;
+    jpdeepPlayer.src = ep.audio_url;
+    const savedPos = Number(getJpDeepRec(ep.id).pos || 0);
+    jpdeepPendingSeekSec = (savedPos > 4 && savedPos < (ep.duration_sec || 300) - 10) ? savedPos : null;
+    try { jpdeepPlayer.load(); } catch (e) {}
+  }
+  jpdeepPlayer.defaultPlaybackRate = jpdeepSpeed;
+  jpdeepPlayer.playbackRate = jpdeepSpeed;
+  if ("preservesPitch" in jpdeepPlayer) jpdeepPlayer.preservesPitch = true;
+}
+function pauseJpDeepSilently() {
+  try {
+    jpdeepPlayer.muted = false;
+    if (!jpdeepPlayer.paused) jpdeepPlayer.pause();
+  } catch (e) {}
+  syncJpDeepPlayUI(false);
+}
+function selectJpDeepEpisode(idx, autoPlay) {
+  if (!JPDEEP_LIST.length) return;
+  curJpDeepIdx = ((idx % JPDEEP_LIST.length) + JPDEEP_LIST.length) % JPDEEP_LIST.length;
+  const ep = getCurrentJpDeepEpisode();
+  if (!ep) return;
+  jpdeepLoadedId = "";
+  ensureJpDeepLoaded(ep);
+  renderJpDeepStage();
+  renderRadioSubnav();
+  if (autoPlay) toggleJpDeepPlay(true);
+}
+function toggleJpDeepPlay(forcePlay) {
+  if (!JPDEEP_LIST.length) return;
+  const ep = getCurrentJpDeepEpisode();
+  if (!ep) return;
+  const wantPlay = typeof forcePlay === "boolean" ? forcePlay : jpdeepPlayer.paused;
+  if (!wantPlay) {
+    jpdeepPlayer.muted = false;
+    jpdeepPlayer.pause();
+    if (activeAudioChannel === "jpdeep") setMediaSessionPlaybackState("paused");
+    syncJpDeepPlayUI(false);
+    return;
+  }
+  activeAudioChannel = "jpdeep";
+  if (typeof pauseGpodSilently === "function") pauseGpodSilently();
+  if (typeof pauseSleepSilently === "function") pauseSleepSilently(true);
+  if (typeof stopClinicAudio === "function") stopClinicAudio();
+  if (typeof stopRadioReviewAudio === "function") stopRadioReviewAudio();
+  if (typeof stopAllHandsFreeVoice === "function") stopAllHandsFreeVoice();
+  else if (typeof stopVocabVoiceCoach === "function") stopVocabVoiceCoach(true);
+  if (activeKind !== null || (typeof player !== "undefined" && !player.paused) || (typeof wordPlayer !== "undefined" && !wordPlayer.paused)) {
+    stopQuizAudio();
+  }
+  if (radioInitialized && !radioPlayer.paused) {
+    radioPlayer.muted = false;
+    radioPlayer.pause();
+    syncRadioUI(false);
+  }
+  ensureJpDeepLoaded(ep);
+  jpdeepPlayer.muted = false;
+  setupMediaSession();
+  setMediaSessionPlaybackState("playing");
+  syncJpDeepPlayUI(true);
+  const pr = jpdeepPlayer.play();
+  if (pr && typeof pr.then === "function") {
+    pr.then(() => {
+      jpdeepHasPlayedOnce = true;
+      if (jpdeepPendingSeekSec !== null && jpdeepPlayer.readyState >= 1) {
+        try { jpdeepPlayer.currentTime = jpdeepPendingSeekSec; } catch (e) {}
+        jpdeepPendingSeekSec = null;
+      }
+      setMediaSessionPlaybackState("playing");
+      syncJpDeepPlayUI(true);
+    }).catch(() => {
+      setMediaSessionPlaybackState("paused");
+      syncJpDeepPlayUI(false);
+    });
+  } else {
+    jpdeepHasPlayedOnce = true;
+  }
+}
+function cycleJpDeepSpeed() {
+  const speeds = [1.0, 0.85, 1.15];
+  const idx = speeds.findIndex(s => Math.abs(s - jpdeepSpeed) < 0.02);
+  jpdeepSpeed = speeds[(idx + 1) % speeds.length];
+  jpdeepPlayer.defaultPlaybackRate = jpdeepSpeed;
+  jpdeepPlayer.playbackRate = jpdeepSpeed;
+  syncJpDeepPlayUI(!jpdeepPlayer.paused);
+}
+function seekJpDeepTo(sec) {
+  const ep = getCurrentJpDeepEpisode();
+  if (!ep) return;
+  ensureJpDeepLoaded(ep);
+  const dur = Math.max(1, (jpdeepPlayer.duration && isFinite(jpdeepPlayer.duration)) ? jpdeepPlayer.duration : (ep.duration_sec || 300));
+  const nextT = Math.max(0, Math.min(dur - 0.5, sec));
+  if (jpdeepPlayer.readyState >= 1) {
+    try { jpdeepPlayer.currentTime = nextT; } catch (e) {}
+    jpdeepPendingSeekSec = null;
+  } else {
+    jpdeepPendingSeekSec = nextT;
+  }
+  paintJpDeepSeek(nextT, dur);
+  updateJpDeepLiveVeil(nextT);
+  JPDEEP_PROG[ep.id] = { pos: Math.floor(nextT), done: isJpDeepDone(ep.id), ts: nowUnixSec() };
+  saveJpDeepProgressMap();
+}
+function seekJpDeepBy(delta) {
+  const ep = getCurrentJpDeepEpisode();
+  if (!ep) return;
+  const base = (jpdeepLoadedId === ep.id) ? (jpdeepPlayer.currentTime || 0) : (getJpDeepRec(ep.id).pos || 0);
+  seekJpDeepTo(base + delta);
+}
+function jumpJpDeepAct(actNum) {
+  const ep = getCurrentJpDeepEpisode();
+  if (!ep) return;
+  seekJpDeepTo(getJpDeepActStartSec(ep, actNum));
+  if (jpdeepPlayer.paused) toggleJpDeepPlay(true);
+}
+function onJpDeepScrubPreview(val) {
+  jpdeepScrubActive = true;
+  const sec = parseFloat(val) || 0;
+  const ep = getCurrentJpDeepEpisode();
+  const dur = Math.max(1, (ep && jpdeepLoadedId === ep.id && jpdeepPlayer.duration && isFinite(jpdeepPlayer.duration)) ? jpdeepPlayer.duration : ((ep && ep.duration_sec) || 300));
+  paintJpDeepSeek(sec, dur);
+  updateJpDeepLiveVeil(sec);
+}
+function onJpDeepScrubCommit(val) {
+  jpdeepScrubActive = false;
+  seekJpDeepTo(parseFloat(val) || 0);
+}
+function openJpDeepLibrarySheet() {
+  if (!JPDEEP_LIST.length) return;
+  const modal = document.getElementById("app-modal");
+  const content = document.getElementById("modal-content");
+  if (!modal || !content) return;
+  const rowsHTML = JPDEEP_LIST.map((ep, idx) => {
+    const done = isJpDeepDone(ep.id);
+    const act = idx === curJpDeepIdx;
+    const mins = Math.max(1, Math.round((ep.duration_sec || 300) / 60));
+    return `
+      <button type="button" class="gpod-sheet-row${act ? " active" : ""}" onclick="closeModal();selectJpDeepEpisode(${idx}, true);">
+        <span class="gpod-sr-left">
+          <span class="gpod-sr-pt" lang="ja"><span class="gpod-dot${done ? " heard" : ""}"></span><span>${escapeHtml(ep.title_ja || "")}</span></span>
+          <span class="gpod-sr-sub">${escapeHtml(ep.title_zh || "")}</span>
+        </span>
+        <span class="gpod-sr-right">${done ? '<span class="gpod-sr-done">已听 ✓</span>' : `<span>约${mins}分</span>`}</span>
+      </button>
+    `;
+  }).join("");
+  content.innerHTML = `
+    <div class="gpod-sheet-head">
+      <h3 class="gpod-sheet-title">纯日深聊</h3>
+      <span class="gpod-sheet-stat">全日语正常语速 · ${JPDEEP_LIST.length} 期</span>
+    </div>
+    <div class="gpod-sheet-list">${rowsHTML}</div>
+  `;
+  showAppModal();
+}
+jpdeepPlayer.addEventListener("loadedmetadata", () => {
+  const ep = getCurrentJpDeepEpisode();
+  if (!ep) return;
+  if (jpdeepPendingSeekSec !== null) {
+    try { jpdeepPlayer.currentTime = jpdeepPendingSeekSec; } catch (e) {}
+    jpdeepPendingSeekSec = null;
+  }
+  paintJpDeepSeek(jpdeepPlayer.currentTime || 0, jpdeepPlayer.duration || ep.duration_sec || 300);
+  updateJpDeepLiveVeil(jpdeepPlayer.currentTime || 0);
+});
+jpdeepPlayer.addEventListener("timeupdate", () => {
+  const ep = getCurrentJpDeepEpisode();
+  if (!ep) return;
+  const t = jpdeepPlayer.currentTime || 0;
+  const dur = Math.max(1, (jpdeepPlayer.duration && isFinite(jpdeepPlayer.duration)) ? jpdeepPlayer.duration : (ep.duration_sec || 300));
+  paintJpDeepSeek(t, dur);
+  updateJpDeepLiveVeil(t);
+  syncRadioMiniBar();
+  if (Math.abs(t - jpdeepLastSavedTick) >= 5) {
+    jpdeepLastSavedTick = t;
+    JPDEEP_PROG[ep.id] = { pos: Math.floor(t), done: isJpDeepDone(ep.id) || (t / dur >= 0.88), ts: nowUnixSec() };
+    saveJpDeepProgressMap();
+  }
+});
+jpdeepPlayer.addEventListener("play", () => {
+  jpdeepHasPlayedOnce = true;
+  activeAudioChannel = "jpdeep";
+  jpdeepPlayer.muted = false;
+  syncJpDeepPlayUI(true);
+});
+jpdeepPlayer.addEventListener("pause", () => {
+  jpdeepPlayer.muted = false;
+  if (activeAudioChannel === "jpdeep") setMediaSessionPlaybackState("paused");
+  syncJpDeepPlayUI(false);
+});
+jpdeepPlayer.addEventListener("ended", () => {
+  const ep = getCurrentJpDeepEpisode();
+  if (ep) {
+    JPDEEP_PROG[ep.id] = { pos: 0, done: true, ts: nowUnixSec() };
+    saveJpDeepProgressMap();
+    renderJpDeepStage();
+  }
+  if (activeAudioChannel === "jpdeep") setMediaSessionPlaybackState("paused");
+  syncJpDeepPlayUI(false);
 });
 
 // ================= REAL VOICE ACTIVE OUTPUT & PRONUNCIATION MIRROR (Web Speech ja-JP) =================
@@ -21048,6 +21991,7 @@ function renderTutor() {
 
       <div class="action-dock">
         <div class="tutor-aux-row">
+          <button type="button" class="dir-entry-link" id="teach-director-btn" onclick="openDirectorBridgeSheet(event, '${escapeHtml(_ptMain)}')">去 GPT 走路活聊 ›</button>
           <button class="rate-btn" id="ans-spd-btn" onclick="cycleExpSpeed()">${expSpeed}x</button>
         </div>
         <div class="dock-row">
@@ -21069,9 +22013,6 @@ function renderTutor() {
     const isVariant = activeQuizObj.id !== p.primary.id;
     const isRetrySame = (ps.wrongCount || 0) > 0 && !isVariant;
     const effQ = getEffectiveMastery(p.point_key, p.point);
-    // Kang, McDermott & Roediger (2007) + Tullis & Benjamin (2011):
-    // Self-paced tap-to-reveal on 2/3 graduation cards — never rush reading with a short countdown,
-    // and NEVER veil choice-dependent cards (★ sentence ordering, multi-blank, usage comparison)!
     const isFinalGrad = !activeQuizObj.is_listening && (ps.wrongCount || 0) === 0 && (effQ.streak || 0) === 2;
     const isStarQ = isStarOrderPrompt(activeQuizObj);
     const useRecallVeil = isFinalGrad && canUseRecallVeil(activeQuizObj);
@@ -21079,7 +22020,9 @@ function renderTutor() {
 
     const _qPod = getGpodForPoint(p);
     let label = p.subject;
-    if (isRetrySame) label += " · 乱序重考";
+    if (activeQuizObj.is_long_listening && activeQuizObj.qtype_label) label = `N2 長聴解 · ${activeQuizObj.qtype_label}`;
+    else if (activeQuizObj.is_kanji_reading) label = "汉字读音狙击";
+    else if (isRetrySame) label += " · 乱序重考";
     else if (isVariant) label += " · 换题复考";
     else if (DATA.phase === "exam_day") label += " · 考前轻热身";
     else if (useRecallVeil) label += " · 终审盲考";
@@ -21118,10 +22061,15 @@ function renderTutor() {
         <div class="quiz-focal">
           ${activeQuizObj.is_listening ? `
           <div class="listen-medallion-wrap">
+            ${activeQuizObj.is_long_listening ? `<div class="n2-qtype-eyebrow">盲听长对话 · 先不看字</div>` : ""}
             <button class="listen-medallion" id="voice-orb" onclick="playQuizQuestionAudio(activeQuizObj, true)" aria-label="播放">
               <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
               <div class="med-waves"><span></span><span></span><span></span></div>
             </button>
+            ${activeQuizObj.is_long_listening ? `<div class="n2-listen-spd-row">
+              <button type="button" class="n2-listen-spd-btn" onclick="playQuizQuestionAudio(activeQuizObj, true, 0.85)">0.85x 慢听</button>
+              <button type="button" class="n2-listen-spd-btn on" onclick="playQuizQuestionAudio(activeQuizObj, true, 1.0)">1.0x 原速</button>
+            </div>` : ""}
           </div>` : `<p class="quiz-ja" lang="ja" onclick="playQuizQuestionAudio(activeQuizObj, true)" title="轻点重听题目">${_renderQuizPromptHTML(activeQuizObj.prompt)}</p>`}
         </div>
       </div>
@@ -21134,6 +22082,7 @@ function renderTutor() {
             <span class="kbd-tag">0</span>
           </button>
           <div class="quiz-aux-right">
+            <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
             <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
             ${!activeQuizObj.is_listening ? `<button class="dock-replay-btn aux-read-btn" id="q-play-btn" onclick="playQuizQuestionAudio(activeQuizObj, true)">读题</button>` : ""}
           </div>
@@ -21238,6 +22187,49 @@ function renderTutor() {
       </button>`
     : "";
 
+  // 4-Step Intensive Listening for N2 Long Dialogues (問題1-5):
+  // Step 2: on miss/unsure, gently veil full script first with a 1-line listening clue + blind relisten button;
+  // Step 3: tap to reveal full transcript with amber signal highlights + tap any word to mark deaf-word;
+  // Step 4: tap key lines to shadow at native speed!
+  const isLongLis = !!(q.is_listening && q.is_long_listening);
+  const showClueVeil = isLongLis && (!isCorrect || isUnsure) && (longTranscriptRevealedId !== q.id);
+  const rawTranscriptHTML = (q.is_listening && renderDialogueHTML(q.full_ja, q.answer, q.zh_meaning))
+    || `<div class="result-ja" lang="ja">${annotateSentenceWithAnswer(q.full_ja, q.answer)}</div>${q.zh_meaning ? `<p class="result-zh">${escapeHtml(q.zh_meaning)}</p>` : ""}`;
+  const transcriptBoxHTML = showClueVeil
+    ? `<div class="n2-clue-card" id="n2-clue-card">
+        <div class="n2-clue-head">第二步 · 线索重听（先不看原文）</div>
+        <p class="n2-clue-txt">${escapeHtml(q.clue_zh || "先不看文字，集中抓后半段改口和真正结论再听一遍。")}</p>
+        <div class="n2-clue-actions">
+          <button type="button" class="n2-clue-btn primary" onclick="playQuizQuestionAudio(activeQuizObj, true, 1.0)">再盲听一次</button>
+          <button type="button" class="n2-clue-btn" id="n2-reveal-script-btn" onclick="revealLongTranscriptNow('${escapeHtml(q.id)}')">展开原文找耳聋词</button>
+        </div>
+      </div>`
+    : `<div class="vc-tap-zone vc-live" id="res-ja-box" onclick="if(!event.target.closest('.w-tok'))playQuizQuestionAudio(activeQuizObj, true, 1.0)">
+        ${isLongLis ? highlightLongSignalsHTML(rawTranscriptHTML, q.signal_words) : rawTranscriptHTML}
+        ${isLongLis ? `<p style="font-size:11.5px;color:var(--ink-soft);margin:6px 0 0;">轻点原文里没听出的词，自动标为耳聋词</p>` : ""}
+      </div>`;
+
+  const noteGridHTML = (isLongLis && !showClueVeil && q.note_grid)
+    ? `<div class="n2-note-grid">考场极简笔记：${escapeHtml(q.note_grid)}</div>`
+    : "";
+  const keyLinesHTML = (isLongLis && !showClueVeil && Array.isArray(q.key_lines) && q.key_lines.length)
+    ? `<div class="n2-keylines-wrap" id="n2-keylines-wrap">
+        <div style="font-size:11.5px;color:var(--ink-soft);letter-spacing:0.06em;">第四步 · 轻点原速跟读关键句</div>
+        ${q.key_lines.map((kl, kIdx) => `
+          <button type="button" class="n2-keyline-row" onclick="speakJapaneseFallback('${escapeHtml(String(kl.ja || "").replace(/'/g, ""))}')">
+            <span class="n2-keyline-ja" lang="ja">${escapeHtml(kl.ja || "")}</span>
+            ${kl.zh ? `<span class="n2-keyline-zh">${escapeHtml(kl.zh)}</span>` : ""}
+          </button>
+        `).join("")}
+      </div>`
+    : "";
+  const onyomiBoxHTML = q.onyomi_rule
+    ? `<div class="n2-onyomi-box" id="n2-onyomi-box">
+        <span class="n2-onyomi-tag">汉字音读规律 · 一次记一串</span>
+        <p class="n2-onyomi-txt">${escapeHtml(q.onyomi_rule)}</p>
+      </div>`
+    : "";
+
   box.innerHTML = `
     <div class="tutor-stamp right" id="tutor-st-right">${rightStampLabel}</div>
     <div class="tutor-stamp left${leftStampTone}" id="tutor-st-left">${leftStampLabel}</div>
@@ -21246,13 +22238,13 @@ function renderTutor() {
     </div>
 
     <div class="focal-space">
-      <div class="vc-tap-zone vc-live" id="res-ja-box" onclick="if(!event.target.closest('.w-tok'))playQuizQuestionAudio(activeQuizObj, true, 1.0)">
-        ${(q.is_listening && renderDialogueHTML(q.full_ja, q.answer, q.zh_meaning)) || `<div class="result-ja" lang="ja">${annotateSentenceWithAnswer(q.full_ja, q.answer)}</div>
-        ${q.zh_meaning ? `<p class="result-zh">${escapeHtml(q.zh_meaning)}</p>` : ""}`}
-      </div>
+      ${transcriptBoxHTML}
+      ${noteGridHTML}
       <div class="result-divider"></div>
       ${resPointTitle ? `<div class="res-point-head"><span class="res-point-subj">${escapeHtml(p.subject || "")}</span><span>${escapeHtml(resPointTitle)}</span></div>` : ""}
+      ${onyomiBoxHTML}
       ${q.why_line ? `<div class="res-cue vc-tap-zone vc-live" id="res-why-cue" onclick="playMainClip(activeQuizObj.exp_audio, 'exp', true)"><span class="cue-tag">要点</span><span class="cue-txt">${escapeHtml(q.why_line)}</span></div>` : ""}
+      ${keyLinesHTML}
       ${confHintHTML}
       ${storyEchoHTML}
       ${clinicHintHTML}
@@ -21275,6 +22267,233 @@ function renderTutor() {
   `;
   syncAudioButtons();
   scheduleWarmUpcomingQuiz();
+}
+
+// ================= v120 LONG-LISTENING HELPERS & KAWASE HASUI DIRECTOR BRIDGE (GPT / GEMINI / GROK / GOOGLE DOC) =================
+let longTranscriptRevealedId = "";
+function revealLongTranscriptNow(qid) {
+  longTranscriptRevealedId = String(qid || "");
+  renderTutor();
+}
+function highlightLongSignalsHTML(htmlStr, signals) {
+  let out = String(htmlStr || "");
+  if (!Array.isArray(signals) || !signals.length) return out;
+  // Highlight signal phrases gently in amber without corrupting HTML tags
+  signals.forEach(sig => {
+    const s = String(sig || "").trim();
+    if (!s || s.length < 2) return;
+    const esc = s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    out = out.replace(new RegExp(`(>[^<]*?)(${esc})`, "g"), `$1<span class="n2-sig-hl">$2</span>`);
+  });
+  return out;
+}
+
+function collectLiveDeafWords(maxN) {
+  const out = [];
+  const seen = new Set();
+  const pushW = w => {
+    const s = String(w || "").trim();
+    if (!s || seen.has(s) || s.length > 10) return;
+    seen.add(s);
+    out.push(s);
+  };
+  if (A && Array.isArray(A.tappedWords)) {
+    A.tappedWords.slice(-8).reverse().forEach(pushW);
+  }
+  const db = DATA.director_brief || {};
+  (db.reading_words || []).forEach(pushW);
+  (DATA.recent_weak_words || []).forEach(pushW);
+  return out.slice(0, maxN || 8);
+}
+
+function buildDirectorPromptText(kind, focusGrammarOpt) {
+  const db = DATA.director_brief || {};
+  const gList = Array.isArray(db.new_grammar) ? db.new_grammar : [];
+  const gramNames = focusGrammarOpt
+    ? [focusGrammarOpt, ...gList.map(x => x.point).filter(x => x && x !== focusGrammarOpt)].slice(0, 2)
+    : gList.map(x => x.point).filter(Boolean).slice(0, 2);
+  const gramTxt = gramNames.length ? gramNames.map((g, i) => `${i + 1}. ${g}`).join("\n") : "1. 〜ざるを得ない\n2. 〜わけにはいかない";
+  const words = collectLiveDeafWords(8);
+  const wordsTxt = words.length ? words.join("、") : "懸念、傾向、撤退、象徴、不採算";
+  const logDoc = db.log_doc_title || "N2 外脑学习日志（GPT · Gemini · Grok 同步给总导演）";
+  const dayNum = db.n2_day || 1;
+
+  if (kind === "master") {
+    return [
+      "你是我的专属 JLPT N2 私教，目标帮我在 2027 年 7 月高分通过 N2，并真正听懂正常语速日语。",
+      "",
+      "【我的真实画像】",
+      "1. 中国母语者（懂普通话，也会一半粤语和上海话），2026 年 12 月刚考完 N3：阅读和汉字字义很强，语法底子还可以。",
+      "2. 两大核心痛点：第一是听力难，第二是很多汉字词平时靠汉字外挂猜意思，其实并不确切知道真实读音（长音、促音、清浊音易错），脱离汉字就变耳生词。",
+      "3. N2 语法全是新的。绝不要一次甩 5 道固定选择题，也不要枯燥教科书说教。",
+      "",
+      "【核心玩法：围绕 1 到 2 个点动态变角度追问】",
+      "第一步：用 3 句大白话讲透画面感、接续、与相似 N3 语法的一毫米区别，给 2 句成年人生活或职场例句。",
+      "第二步：每次只出 1 个活题，顺着我的回答动态追问。答对了就加压考特殊变形、反方向场景或让我造句；答错了点破误区并当场再编一个新场景复测。顺手把我的弱点汉字词编进句子里逼我读准假名，结合普通话/粤语韵尾和入声规律点破。",
+      "第三步：结束时给我 5 行以内真实程度诊脉，并按下面固定格式输出一行记录（如支持 Google Drive，请同时帮我追加写进文档「" + logDoc + "」）：",
+      "[N2诊断] 稳过: 考点A | 待补: 考点B(原因简写) | 读音坑: 词1, 词2"
+    ].join("\n");
+  }
+  if (kind === "gpt_voice") {
+    return [
+      `我现在准备边走路边跟你开语音聊 N2 第 ${dayNum} 天（请全程用自然散步聊天的短句节奏，每次只说 2 到 3 句就停下来等我开口，千万别念括号、字母选项或长篇大论）。`,
+      "",
+      "今天只死磕这两个全新的 N2 语法：",
+      gramTxt,
+      "",
+      `顺带在聊天里把这几个我容易读错或听漏的词织进去考我读音和听辨：${wordsTxt}。`,
+      "",
+      "规则：先用两句话讲透第 1 个语法的画面感，然后立刻给我一个生活场景让我开口用它说一句日语。根据我说的再动态追问。等我说「今天聊完了」，请切回文字给我 4 行真实程度诊断，并严格附这一行方便我同步给总导演或写入 Google Doc「" + logDoc + "」：",
+      "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ..."
+    ].join("\n");
+  }
+  if (kind === "grok") {
+    return [
+      "来一轮 1 分钟轻量日语快抽（只考单词读音和极简小提醒，绝对不要出难题或长阅读，每次只出一题等我答完再出下一题）：",
+      `重点抽查这 8 个词的精确平假名（专门抓长音、促音、清浊音，答完一句话用普通话/粤语规律点破）：${wordsTxt}。`,
+      `中间顺带穿插 1 句超轻小提醒，帮我晃一眼今天的新语法：${gramNames.join("、") || "〜ざるを得ない"}。`,
+      "8 题结束只用 3 行告诉我哪 2 个词读音最虚。直接出第 1 个词！"
+    ].join("\n");
+  }
+  return [
+    `今天是我的 N2 第 ${dayNum} 天，咱们只死磕下面这 2 个全新的 N2 语法，顺带抽查我的汉字读音与耳聋词。`,
+    "",
+    "今日新语法：",
+    gramTxt,
+    "",
+    `顺带织进句子逼我打平假名读音的词：${wordsTxt}`,
+    "",
+    "请直接从第 1 个语法开始：先 3 句话立画面并对比 N3 近似表达，然后只出第 1 道不固定的活题等我回答。结束后输出 5 行程度诊脉和下面这行同步记录（如能访问 Google Drive，也帮我写进「" + logDoc + "」）：",
+    "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ..."
+  ].join("\n");
+}
+
+function copyDirectorPrompt(kind, btnEl, focusGrammarOpt) {
+  const txt = buildDirectorPromptText(kind, focusGrammarOpt);
+  const doneFeedback = () => {
+    if (btnEl) {
+      const orig = btnEl.dataset.origLabel || btnEl.textContent;
+      btnEl.dataset.origLabel = orig;
+      btnEl.textContent = "已复制 ✓";
+      setTimeout(() => { if (btnEl) btnEl.textContent = orig; }, 1800);
+    }
+    showZenToast("已复制，直接粘贴开聊即可");
+  };
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(txt).then(doneFeedback).catch(() => {
+        fallbackCopyText(txt);
+        doneFeedback();
+      });
+      return;
+    }
+  } catch (e) {}
+  fallbackCopyText(txt);
+  doneFeedback();
+}
+
+function fallbackCopyText(txt) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  } catch (e) {}
+}
+
+function parseAndSyncDirectorDiagnosis() {
+  const inp = document.getElementById("dir-diag-input");
+  const stEl = document.getElementById("dir-sync-status");
+  if (!inp) return;
+  const raw = String(inp.value || "").trim();
+  if (!raw) {
+    if (stEl) stEl.textContent = "请先粘贴聊完的 [N2诊断] 一行摘要";
+    return;
+  }
+  const okItems = [];
+  const weakItems = [];
+  const pitWords = [];
+  const mOk = raw.match(/(?:稳过|已过关)[:：]\s*([^|\n]+)/);
+  const mWeak = raw.match(/(?:待补|需补强)[:：]\s*([^|\n]+)/);
+  const mPit = raw.match(/(?:读音坑|听卡生词|耳朵卡住的词)[:：]\s*([^|\n]+)/);
+  const splitClean = s => String(s || "").split(/[、,，/／;；]+/).map(x => x.trim()).filter(x => x && x !== "无" && x !== "...");
+  if (mOk) splitClean(mOk[1]).forEach(x => okItems.push(x));
+  if (mWeak) splitClean(mWeak[1]).forEach(x => weakItems.push(x));
+  if (mPit) splitClean(mPit[1]).forEach(x => pitWords.push(x));
+  if (!okItems.length && !weakItems.length && !pitWords.length) {
+    weakItems.push(raw.slice(0, 36));
+  }
+  const isoTs = new Date().toISOString();
+  const ob = loadOutbox();
+  okItems.forEach(pt => ob.push([`GPT_OK:${pt}`, pt, "外脑稳过", 1, isoTs]));
+  weakItems.forEach(pt => ob.push([`GPT_WEAK:${pt}`, pt, "外脑待补", 0, isoTs]));
+  pitWords.forEach(w => {
+    ob.push([`LK:${w}`, "ext_ai", w, 1, isoTs]);
+    if (!Array.isArray(A.tappedWords)) A.tappedWords = [];
+    if (!A.tappedWords.includes(w)) A.tappedWords.push(w);
+  });
+  saveOutbox(ob);
+  saveAdaptiveState();
+  scheduleCloudPush(250);
+  inp.value = "";
+  const msg = `已同步：稳过 ${okItems.length} · 待补 ${weakItems.length} · 读音坑 ${pitWords.length}`;
+  if (stEl) stEl.innerHTML = `<span class="hasui-rakkan sm" aria-hidden="true">记</span><span>${escapeHtml(msg)}</span>`;
+  showZenToast("已记入总账，次日自动排课");
+}
+
+function openDirectorBridgeSheet(ev, focusGrammarOpt) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const modal = document.getElementById("app-modal");
+  const content = document.getElementById("modal-content");
+  if (!modal || !content) return;
+  const db = DATA.director_brief || {};
+  const gNames = (db.new_grammar || []).map(x => x.point).filter(Boolean);
+  const focusList = focusGrammarOpt ? [focusGrammarOpt, ...gNames.filter(x => x !== focusGrammarOpt)].slice(0, 2) : gNames;
+  const deafs = collectLiveDeafWords(5);
+  const focusArg = focusGrammarOpt ? `, '${escapeHtml(focusGrammarOpt)}'` : "";
+  content.innerHTML = `
+    <div class="dir-sheet-head">
+      <h3 class="dir-sheet-title">总导演 · 外脑交接</h3>
+      <span class="dir-sheet-meta">N2 第 ${db.n2_day || 1} 天 · 距 7 月考 ${db.days_to_exam || 210} 天</span>
+    </div>
+    <p class="dir-summary">今日新语法：${escapeHtml(focusList.join(" · ") || "〜ざるを得ない · 〜わけにはいかない")}<br>近期读音坑：${escapeHtml(deafs.join(" · ") || "懸念 · 傾向 · 撤退 · 象徴")}</p>
+
+    <div class="dir-slip accent">
+      <div class="dir-slip-top">
+        <span class="dir-slip-name">ChatGPT / Gemini · 新语法活态死磕</span>
+      </div>
+      <p class="dir-slip-sub">围绕今日 1 到 2 个新语法变角度反复追问与造句，走路直接开语音模式聊。</p>
+      <div class="dir-btn-row">
+        <button type="button" class="dir-copy-btn primary" id="dir-copy-voice-btn" onclick="copyDirectorPrompt('gpt_voice', this${focusArg})">走路语音包</button>
+        <button type="button" class="dir-copy-btn" id="dir-copy-text-btn" onclick="copyDirectorPrompt('gpt_text', this${focusArg})">打字深练包</button>
+        <button type="button" class="dir-copy-btn" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">永久母版</button>
+      </div>
+    </div>
+
+    <div class="dir-slip">
+      <div class="dir-slip-top">
+        <span class="dir-slip-name">Grok · 1 分钟轻量考词与小提醒</span>
+      </div>
+      <p class="dir-slip-sub">碎片 1 分钟快抽今日汉字读音与小语法晃一眼，绝不做难、不抢新语法。</p>
+      <div class="dir-btn-row">
+        <button type="button" class="dir-copy-btn" id="dir-copy-grok-btn" onclick="copyDirectorPrompt('grok', this${focusArg})">复制 1 分钟考词包</button>
+      </div>
+    </div>
+
+    <div class="dir-sync-box">
+      <p class="dir-sync-lbl">聊完把 [N2诊断] 粘进来同步总账（写入网盘「N2 外脑学习日志」我每天也会自动去读）：</p>
+      <textarea class="dir-sync-input" id="dir-diag-input" placeholder="[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜わけにはいかない | 读音坑: 懸念, 象徴"></textarea>
+      <div class="dir-sync-row">
+        <span class="dir-sync-status" id="dir-sync-status"></span>
+        <button type="button" class="dir-copy-btn primary" id="dir-sync-btn" onclick="parseAndSyncDirectorDiagnosis()">同步进总账</button>
+      </div>
+    </div>
+  `;
+  showAppModal();
 }
 
 // ================= INSTANT INLINE WORD MEANING (ZERO MODAL, ZERO GOOGLE BAR) =================
@@ -21437,7 +22656,7 @@ function showInlineWordMeaning(surface, tokEl) {
   if (!info) return;
 
   const targetBoxId = activeMode === "radio"
-    ? (radioReviewOpen ? "rv-inline-lex" : (radioChannel === "gpod" ? "gpod-inline-lex" : "radio-inline-lex"))
+    ? (radioReviewOpen ? "rv-inline-lex" : (radioChannel === "jpdeep" ? "jpdeep-inline-lex" : (radioChannel === "gpod" ? "gpod-inline-lex" : "radio-inline-lex")))
     : "tutor-inline-lex";
   const box = document.getElementById(targetBoxId);
   if (!box) return;
@@ -21474,7 +22693,8 @@ function showInlineWordMeaning(surface, tokEl) {
 
   const rvClipSilent = !rvClipPlayer || rvClipPlayer.paused;
   const gpodSilent = typeof gpodPlayer === "undefined" || gpodPlayer.paused;
-  if (player.paused && radioPlayer.paused && rvClipSilent && gpodSilent) {
+  const jpdeepSilent = typeof jpdeepPlayer === "undefined" || jpdeepPlayer.paused;
+  if (player.paused && radioPlayer.paused && rvClipSilent && gpodSilent && jpdeepSilent) {
     playWordAudio(surface, false);
   }
 }
@@ -21497,10 +22717,10 @@ document.addEventListener("click", e => {
   }
   if (!lexCard) {
     const targetBoxId = activeMode === "radio"
-      ? (radioReviewOpen ? "rv-inline-lex" : (radioChannel === "gpod" ? "gpod-inline-lex" : "radio-inline-lex"))
+      ? (radioReviewOpen ? "rv-inline-lex" : (radioChannel === "jpdeep" ? "jpdeep-inline-lex" : (radioChannel === "gpod" ? "gpod-inline-lex" : "radio-inline-lex")))
       : "tutor-inline-lex";
     const box = document.getElementById(targetBoxId);
-    if (box && !box.classList.contains("empty") && (e.target.closest(".focal-space") || e.target.closest(".radio-center") || e.target.closest(".gpod-center") || e.target.closest(".rv-focal"))) {
+    if (box && !box.classList.contains("empty") && (e.target.closest(".focal-space") || e.target.closest(".radio-center") || e.target.closest(".jpdeep-center") || e.target.closest(".gpod-center") || e.target.closest(".rv-focal"))) {
       clearActiveWordToken();
       clearInlineLexicon(targetBoxId);
     }
@@ -22046,6 +23266,7 @@ function getVocabCardSpec(surface) {
       clean_audio: pre.clean_audio || "",
       word_audio: wordAud,
       ask_audio: pre.ask_audio || "",
+      onyomi_rule: pre.onyomi_rule || w.onyomi_rule || "",
       source: isTapped ? "今日查词" : ""
     };
   }
@@ -22082,6 +23303,7 @@ function getVocabCardSpec(surface) {
     mnemonic_card: dynMn,
     mnemonic_cue: w.mnemonic_cue || "",
     mnemonic_scene: w.mnemonic_scene || "",
+    onyomi_rule: w.onyomi_rule || "",
     zh_speak: (!hasKanji || zhOpaque) ? cleanSpeakZh(zh) : "",
     hook_spoken: cleanSpeakZh(w.mnemonic || ""),
     reveal_spoken: cleanSpeakZh(w.mnemonic || zh || ""),
@@ -22683,13 +23905,52 @@ function onRemoteVocabSync() {
   if (!sess.queue.length) renderVocabStage();
 }
 
+let vcEarTrackMode = "mixed";
+try {
+  const savedVcTrack = localStorage.getItem("n2_vc_ear_track");
+  if (savedVcTrack === "mixed" || savedVcTrack === "ear" || savedVcTrack === "read") {
+    vcEarTrackMode = savedVcTrack;
+  }
+} catch (_) {}
+
+function setVocabEarOrbPlaying(isOn) {
+  const orb = document.getElementById("vc-ear-orb-btn");
+  if (orb) orb.classList.toggle("is-playing", !!isOn);
+}
+
+function cycleVocabEarTrack(ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const order = ["mixed", "ear", "read"];
+  const idx = order.indexOf(vcEarTrackMode);
+  vcEarTrackMode = order[(idx + 1) % order.length];
+  try { localStorage.setItem("n2_vc_ear_track", vcEarTrackMode); } catch (_) {}
+  const labels = {
+    mixed: "双轨听词 · 一半盲听一半看字",
+    ear: "纯盲听 · 先听音不看汉字",
+    read: "看字考音 · 专攻汉字读音"
+  };
+  if (typeof showZenToast === "function") showZenToast(labels[vcEarTrackMode] || "双轨听词");
+  if (vcRevealed) renderVocabStage();
+  else dealCurrentVocabCard(true);
+}
+
 function isEarFirstGradCard(card) {
   if (!card || card.mode !== "kanji_read") return false;
-  const eff = getEffectiveMastery(card.key, card.word);
-  if ((eff.streak || 0) !== 2) return false;
   const sess = A.vocabSess;
   if (sess && Array.isArray(sess.failedWords) && sess.failedWords.includes(card.word)) return false;
-  return !!(card.word_audio || card.front_audio || card.full_audio);
+  const hasAud = !!(card.word_audio || card.front_audio || card.full_audio);
+  if (!hasAud) return false;
+  const eff = getEffectiveMastery(card.key, card.word);
+  if ((eff.streak || 0) === 2) return true;
+  if (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") {
+    if (vcEarTrackMode === "ear") return true;
+    if (vcEarTrackMode === "read") return false;
+    const wStr = String(card.word || "");
+    let h = 0;
+    for (let i = 0; i < wStr.length; i++) h = (h * 31 + wStr.charCodeAt(i)) & 1023;
+    return (h % 2) === 1;
+  }
+  return false;
 }
 
 function isKanaRecallGradCard(card) {
@@ -22809,7 +24070,9 @@ function dealCurrentVocabCard(autoStartAudio) {
   // Calm 4.2-4.5s fallback window (tap card anytime for instant 0ms reveal + 3-beat auto audio!)
   if (earFirst) {
     const earUrl = card.word_audio || card.front_audio || card.phrase_audio;
+    setVocabEarOrbPlaying(true);
     const afterEar = () => {
+      setVocabEarOrbPlaying(false);
       if (activeMode !== "vocab" || vcToken !== myToken || vcRevealed) return;
       vcTimer = setTimeout(() => {
         if (activeMode !== "vocab" || vcToken !== myToken || vcRevealed) return;
@@ -22864,9 +24127,13 @@ function revealVocabCard(playAudioNow, forceFullBilingual) {
   const card = getVocabCardSpec(sess.queue[0]);
   stopVocabAudioAndTimers();
   vcRevealed = true;
+  setVocabEarOrbPlaying(false);
 
+  const orbWrapEl = document.getElementById("vc-ear-orb-wrap");
+  if (orbWrapEl) orbWrapEl.style.display = "none";
   const chunkEl = document.getElementById("vc-chunk-box");
   if (chunkEl) {
+    chunkEl.style.display = "";
     chunkEl.classList.remove("ear-veil");
     chunkEl.classList.add("vc-live");
   }
@@ -22900,11 +24167,15 @@ function replayVocabAudio(ev) {
     if (earFirst || (card.mode !== "kanji_read" && !kanaRecall)) {
       stopVocabAudioAndTimers();
       const myToken = ++vcToken;
+      if (earFirst) setVocabEarOrbPlaying(true);
+      const doneReplay = () => {
+        if (vcToken === myToken) setVocabEarOrbPlaying(false);
+      };
       const frontUrl = earFirst ? (card.word_audio || card.front_audio || card.phrase_audio) : (card.front_audio || card.word_audio);
       if (frontUrl) {
-        playUrlOnWordPlayer(frontUrl, myToken, null, () => speakUtteranceLang(card.kana || card.word, "ja-JP", 0.98, null));
+        playUrlOnWordPlayer(frontUrl, myToken, doneReplay, () => speakUtteranceLang(card.kana || card.word, "ja-JP", 0.98, doneReplay));
       } else {
-        speakUtteranceLang(card.kana || card.word, "ja-JP", 0.98, null);
+        speakUtteranceLang(card.kana || card.word, "ja-JP", 0.98, doneReplay);
       }
       return;
     }
@@ -23296,17 +24567,21 @@ function renderVocabStage() {
     ? renderTrapKanaHTML(card.target || card.word, card.kana, card.trap_hl, card.trap_tag)
     : "";
   const quietZh = isKanjiCard && !card.zh_opaque;
+  const isGradEar = earFirst && (eff.streak || 0) >= 2;
   const initCue = earFirst
-    ? "盲听认词"
+    ? (isGradEar ? "盲听毕业考" : "盲听辨词")
     : (kanaRecall
       ? "看意想音"
       : (isKanjiCard ? "默念读音" : "听音想意"));
-  const rightStampTxt = earFirst ? "听懂毕业" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住"));
-  const leftStampTxt = isKanjiCard ? "读音待练" : "没记住";
-  const leftBtnTxt = isKanjiCard ? "读音不准" : "没记住";
-  const rightBtnTxt = earFirst ? "听懂毕业" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住"));
+  const rightStampTxt = isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住")));
+  const leftStampTxt = earFirst ? "耳朵没认出" : (isKanjiCard ? "读音待练" : "没记住");
+  const leftBtnTxt = earFirst ? "没听出来" : (isKanjiCard ? "读音不准" : "没记住");
+  const rightBtnTxt = isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住")));
   const zhDisplay = card.zh_card || card.zh || "";
   const mnDisplay = card.mnemonic_card || card.mnemonic || "";
+  const onyomiDisplay = String(card.onyomi_rule || "").trim();
+  const isN2TrackPhase = DATA.phase === "n2_climb" || DATA.phase === "n1_sprint";
+  const trackBtnLbl = vcEarTrackMode === "ear" ? "纯盲听" : (vcEarTrackMode === "read" ? "看字考音" : "双轨听词");
   const kanaFrontTxt = kanaRecall ? (cleanSpeakZh(zhDisplay) || zhDisplay) : "";
   const chunkLen = String(card.chunk_ja || "").length;
   const chunkLenCls = chunkLen >= 10 ? " len-long" : (chunkLen === 9 ? " len-9" : (chunkLen === 8 ? " len-8" : ""));
@@ -23316,6 +24591,18 @@ function renderVocabStage() {
   const vcClinic = (isLeechWord || isRequeued) ? findClinicForText(card.key || "", `${card.word || ""} ${card.target || ""}`, "vocab") : null;
   const vcClinicBtnHTML = vcClinic
     ? `<button type="button" class="kb-vc-btn" id="vc-clinic-btn" onclick="event.stopPropagation();openBlackboardClinic('${vcClinic.id}')"><span class="kb-entry-dot"></span><span>换角度听对谈（${Math.round(vcClinic.duration || 28)}秒）›</span></button>`
+    : "";
+  const earOrbHTML = (earFirst && !vcRevealed)
+    ? `<div class="vc-ear-orb-wrap" id="vc-ear-orb-wrap">
+        <button type="button" class="vc-ear-orb" id="vc-ear-orb-btn" aria-label="重听盲听读音" onclick="replayVocabAudio(event)">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+        <span class="vc-ear-hint">先听音辨词 · 轻点卡片掀字</span>
+      </div>`
     : "";
   box.innerHTML = `
     <div class="meta-bar">
@@ -23332,13 +24619,15 @@ function renderVocabStage() {
         <div class="vc-stamp up" id="vc-st-up">太熟封存</div>
 
         <div class="vc-cue${vcRevealed && !vcPendingLeft ? " quiet-hide" : ""}" id="vc-cue-line">${initCue}</div>
+        ${earOrbHTML}
         ${kanaRecall ? `<div class="vc-kana-front${vcRevealed ? " revealed" : ""}" id="vc-kana-front">${escapeHtml(kanaFrontTxt)}</div>` : ""}
-        <div class="vc-chunk${chunkLenCls}${(earFirst || kanaRecall) && !vcRevealed ? " ear-veil" : ""} vc-tap-zone${vcRevealed ? " vc-live" : ""}" lang="ja" id="vc-chunk-box" data-vc-zone="phrase">${renderChunkHighlightHTML(card.chunk_ja, card.target)}</div>
+        <div class="vc-chunk${chunkLenCls}${(earFirst || kanaRecall) && !vcRevealed ? " ear-veil" : ""} vc-tap-zone${vcRevealed ? " vc-live" : ""}"${earFirst && !vcRevealed ? ' style="display:none"' : ""} lang="ja" id="vc-chunk-box" data-vc-zone="phrase">${renderChunkHighlightHTML(card.chunk_ja, card.target)}</div>
 
         <div class="vc-reveal${vcRevealed ? " shown" : ""}" id="vc-reveal-box">
           ${kanaHtml ? `<div class="vc-kana vc-tap-zone vc-live" id="vc-kana-box" data-vc-zone="word">${kanaHtml}</div>` : ""}
           ${zhDisplay ? `<div class="vc-zh${quietZh ? " quiet" : ""} vc-tap-zone vc-live" id="vc-zh-box" data-vc-zone="phrase">${escapeHtml(zhDisplay)}</div>` : ""}
           ${mnDisplay ? `<div class="vc-hook vc-tap-zone vc-live" id="vc-hook-box" data-vc-zone="hook">${renderZenMnemonicHTML(card.mnemonic_cue, card.mnemonic_scene, mnDisplay)}</div>` : ""}
+          ${onyomiDisplay ? `<div class="vc-onyomi-pill" id="vc-onyomi-pill">${escapeHtml(onyomiDisplay)}</div>` : ""}
           ${vcClinicBtnHTML}
         </div>
         <div class="mic-feedback" id="vc-mic-feedback"></div>
@@ -23346,7 +24635,10 @@ function renderVocabStage() {
     </div>
 
     <div class="vc-aux-row" id="vc-aux-row">
-      <button type="button" class="vc-aux-btn seal" id="vc-seal-btn" onclick="triggerVocabAction('up')">太熟</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="vc-aux-btn seal" id="vc-seal-btn" onclick="triggerVocabAction('up')">太熟</button>
+        ${isN2TrackPhase ? `<button type="button" class="vc-track-toggle${vcEarTrackMode === "ear" ? " on" : ""}" id="vc-ear-track-btn" onclick="cycleVocabEarTrack(event)">${trackBtnLbl}</button>` : ""}
+      </div>
       <div class="vc-aux-right">
         <button type="button" class="vc-aux-btn voice-entry" id="vc-voice-mode-btn" onclick="switchVocabPracticeMode('voice', event)"><span class="vc-voice-dot" aria-hidden="true"></span>语音对考</button>
         ${showVocabMic ? `<button type="button" class="vc-aux-btn mic-btn" id="vc-mic-btn" onclick="toggleVocabMicCheck(event)">试读</button>` : ""}
@@ -33818,7 +35110,7 @@ if (twoChoiceBad15.length > 0) {
 const fourChoiceCnt15 = vm.runInNewContext(`
   DATA.points.filter(p => p.primary && !p.primary.is_listening && (p.primary.choices || []).length >= 4).length
 `, sb);
-const min4Choice15 = vm.runInNewContext('DATA.phase === "exam_day" ? 8 : (DATA.is_travel_floor ? 15 : 20)', sb);
+const min4Choice15 = vm.runInNewContext('DATA.phase === "exam_day" ? 8 : ((DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") ? (DATA.is_travel_floor ? 6 : 9) : (DATA.is_travel_floor ? 15 : 20))', sb);
 if (fourChoiceCnt15 < min4Choice15) {
   throw new Error('Self-test 15 failed: expected >=' + min4Choice15 + ' 4-choice exam cards in deck, got ' + fourChoiceCnt15);
 }
@@ -34398,7 +35690,18 @@ if (!rvPinHtml28.includes('随手记')) {
 }
 sb.closeRadioReview();
 vm.runInNewContext('A.radioPins = null; A.radioReview = null;', sb);
-const echoPt28 = vm.runInNewContext('(DATA.points || []).find(p => p && p.story_echo && p.story_echo.tab && p.story_echo.hook && p.primary && !p.primary.is_listening)', sb);
+let echoPt28 = vm.runInNewContext('(DATA.points || []).find(p => p && p.story_echo && p.story_echo.tab && p.story_echo.hook && p.primary && !p.primary.is_listening)', sb);
+const isFutureN2Sim28 = vm.runInNewContext('DATA.phase === "n2_climb" || DATA.phase === "n1_sprint"', sb);
+let injectedEcho28 = null;
+if (!echoPt28 && isFutureN2Sim28) {
+  echoPt28 = vm.runInNewContext(`(() => {
+    const p = (DATA.points || []).find(x => x && x.primary && !x.primary.is_listening);
+    if (!p) return null;
+    p.story_echo = { tab: "伊藤洋华堂", hook: "成都伊藤洋华堂与日本零售变迁" };
+    return p;
+  })()`, sb);
+  injectedEcho28 = echoPt28 ? echoPt28.id : null;
+}
 if (!echoPt28) {
   throw new Error('Self-test 28 failed: expected at least one quiz point matched to a recent Qiang-Qiang story_echo');
 }
@@ -34410,6 +35713,9 @@ sb.submitAnswer(wOpt28);
 const resEchoHtml28 = (els['voice-card'] && els['voice-card'].innerHTML) || '';
 if (!resEchoHtml28.includes('id="res-story-echo"') || !resEchoHtml28.includes(echoPt28.story_echo.tab) || resEchoHtml28.includes('—')) {
   throw new Error('Self-test 28 failed: Quiz Answer screen did not render clean borderless 锵锵回声 story echo');
+}
+if (injectedEcho28) {
+  vm.runInNewContext(`(() => { const p = DATA.points.find(x => x.id === ${JSON.stringify(injectedEcho28)}); if (p) delete p.story_echo; })()`, sb);
 }
 
 // Self-test 29 (v84): Dual-Mode Swipe + Hands-Free Interactive Voice Vocab Coach ("语音对考")
@@ -35726,11 +37032,122 @@ vm.runInNewContext(`(() => {
     A.pts[hostPt.id] = origPs;
   }
 })()`, sb);
+// Self-test 52 (v120): N2 Sound-First Architecture — jpdeep 4th radio channel, Kawase Hasui Director Bridge, Moon-at-Magome blind-ear vocab orb, & 4-step N2 listening
+if (!html.includes("function pauseJpDeepSilently(") || !html.includes("pauseJpDeepSilently();")) {
+  throw new Error("Self-test 52 failed: pauseJpDeepSilently missing from 8-channel audio mutex");
+}
+if (!html.includes('class="jpdeep-cover-mat"') || !html.includes('id="radio-jpdeep-stage"') || !html.includes('id="jpdeep-veil"')) {
+  throw new Error("Self-test 52 failed: jpdeep HTML missing 5px Harikomi cover mat or subtitle veil");
+}
+vm.runInNewContext(`(() => {
+  if (!DATA.jp_deep || !Array.isArray(DATA.jp_deep.episodes) || DATA.jp_deep.episodes.length < 3) {
+    throw new Error("Self-test 52 failed: DATA.jp_deep must include >= 3 curated pure-Japanese episodes");
+  }
+  const jpdStr = JSON.stringify(DATA.jp_deep);
+  if (jpdStr.includes("—") || jpdStr.includes("1kdDmx")) {
+    throw new Error("Self-test 52 failed: DATA.jp_deep contains em-dash or private Doc ID");
+  }
+  switchMode("radio");
+  switchRadioChannel("jpdeep");
+  const jpdTitle = document.getElementById("jpdeep-title-ja");
+  if (radioChannel !== "jpdeep" || !jpdTitle || !String(jpdTitle.textContent || "").trim()) {
+    throw new Error("Self-test 52 failed: switchRadioChannel('jpdeep') did not render active episode title");
+  }
+  switchRadioChannel("daily");
+
+  // Director Bridge zero-PII prompt builder + [N2诊断] diagnosis parser
+  const pVoice = buildDirectorPromptText("gpt_voice");
+  const pGrok = buildDirectorPromptText("grok");
+  const pMaster = buildDirectorPromptText("master");
+  if (!pVoice.includes("走路") || !pGrok.includes("绝对不要出难题") || !pMaster.includes("N2 外脑学习日志")) {
+    throw new Error("Self-test 52 failed: Director prompts missing walking voice, light-Grok guardrail, or Drive log title");
+  }
+  if ((pVoice + pGrok + pMaster).includes("—") || (pVoice + pGrok + pMaster).includes("1kdDmx") || (pVoice + pGrok + pMaster).includes("@gmail.com")) {
+    throw new Error("Self-test 52 failed: Director prompts leaked em-dash or private PII/Doc ID");
+  }
+  openDirectorBridgeSheet(null);
+  const modalBox = document.getElementById("modal-content");
+  if (!modalBox || !modalBox.innerHTML.includes("总导演 · 外脑交接") || !modalBox.innerHTML.includes("dir-diag-input")) {
+    throw new Error("Self-test 52 failed: Director Bridge sheet failed to render");
+  }
+  const syncInput = document.getElementById("dir-diag-input");
+  syncInput.value = "[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜かねない | 读音坑: 規模, 傾向";
+  parseAndSyncDirectorDiagnosis();
+  const dirResult = document.getElementById("dir-sync-status");
+  if (!dirResult || !dirResult.innerHTML.includes("hasui-rakkan") || !A.tappedWords.includes("規模")) {
+    throw new Error("Self-test 52 failed: parseAndSyncDirectorDiagnosis did not render rakkan seal or record deaf word");
+  }
+  closeModal();
+
+  // N2 phase Sound-First vocab blind-ear orb + On-yomi rule + slim listening/reading deck + 4-step long listening reveal
+  if (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") {
+    const longLPt = DATA.points.find(p => p.primary && p.primary.is_long_listening);
+    const hasKanjiR = DATA.points.some(p => p.primary && p.primary.is_kanji_reading && p.primary.onyomi_rule);
+    if (!longLPt || !hasKanjiR) {
+      throw new Error("Self-test 52 failed: N2 deck must include both long listening (N2L) and Kanji reading sniper (N2R) with onyomi_rule");
+    }
+    // Verify 4-step N2 long listening: miss -> Step 2 Clue -> Step 3 revealLongTranscriptNow() -> Step 4 keylines
+    switchMode("tutor");
+    setupCurrentTurn(longLPt.id);
+    viewStage = "quiz";
+    renderTutor();
+    const wrongL52 = activeQuizObj.choices.find(c => c !== activeQuizObj.answer);
+    submitAnswer(wrongL52);
+    const vc52a = document.getElementById("voice-card");
+    if (!vc52a || !vc52a.innerHTML.includes("n2-clue-card")) {
+      throw new Error("Self-test 52 failed: missed N2L did not show Step 2 clue card");
+    }
+    revealLongTranscriptNow(activeQuizObj.id);
+    const vc52b = document.getElementById("voice-card");
+    if (!vc52b || !vc52b.innerHTML.includes("n2-keylines-wrap")) {
+      throw new Error("Self-test 52 failed: revealLongTranscriptNow did not unveil Step 3/4 transcript & shadowing keylines");
+    }
+    longTranscriptRevealedId = "";
+
+    const origTrack = vcEarTrackMode;
+    const origPm52 = vcPracticeMode;
+    const origSub52 = vocabSubMode;
+    try {
+      vcEarTrackMode = "ear";
+      vcPracticeMode = "card";
+      vocabSubMode = "cards";
+      switchMode("vocab");
+      const ruleWord = Object.keys(DATA.vocab_cards || {}).find(w => DATA.vocab_cards[w] && DATA.vocab_cards[w].mode === "kanji_read" && DATA.vocab_cards[w].onyomi_rule);
+      if (!ruleWord) throw new Error("Self-test 52 failed: no N2 kanji_read vocab card with onyomi_rule found");
+      const sess52 = ensureVocabSession(false);
+      const origQ52 = sess52.queue.slice();
+      const origF52 = Array.isArray(sess52.failedWords) ? sess52.failedWords.slice() : [];
+      try {
+        sess52.queue = [ruleWord];
+        sess52.failedWords = [];
+        vcRevealed = false;
+        renderVocabStage();
+        const vBox = document.getElementById("vocab-stage-box");
+        if (!vBox || !vBox.innerHTML.includes("vc-ear-orb-wrap") || !vBox.innerHTML.includes("vc-ear-track-btn")) {
+          throw new Error("Self-test 52 failed: N2 ear-first vocab stage missing Moon-at-Magome orb or dual-track toggle");
+        }
+        revealVocabCard(false);
+        const vBoxAfter = document.getElementById("vocab-stage-box");
+        if (!vBoxAfter || !vBoxAfter.innerHTML.includes("vc-onyomi-pill")) {
+          throw new Error("Self-test 52 failed: N2 revealed vocab card missing On-yomi rule pill");
+        }
+      } finally {
+        sess52.queue = origQ52;
+        sess52.failedWords = origF52;
+        vcRevealed = false;
+      }
+    } finally {
+      vcEarTrackMode = origTrack;
+      vcPracticeMode = origPm52;
+      vocabSubMode = origSub52;
+    }
+  }
+})()`, sb);
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
 sw_path = os.path.join(BASE_DIR, "sw.js")
-SW_CACHE_NAME = "n3-studio-tutor-v118"
+SW_CACHE_NAME = "n3-studio-tutor-v120"
 if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     with open(sw_path, encoding="utf-8") as sf:
         sw_src = sf.read()

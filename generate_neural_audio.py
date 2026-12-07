@@ -210,12 +210,14 @@ async def detect_voice_map() -> dict:
             print(f"[info] list_voices fallback: {e}")
 
     return {
-        "JF": ("ja-JP-NanamiNeural", "+0%"),
-        "JM": ("ja-JP-KeitaNeural", "+0%"),
-        "T": (t_voice, "+8%"),
-        "T_VC": (t_voice, "+5%"),
-        "T_JA": (t_voice, "+0%"),
-        "EXP_F_JA": (f_ja_voice, "+0%"),
+        "JF": ("ja-JP-NanamiNeural", "+0%", "+0Hz"),
+        "JM": ("ja-JP-KeitaNeural", "+0%", "+0Hz"),
+        "JF2": ("ja-JP-NanamiNeural", "-2%", "-5Hz"),
+        "JM2": ("ja-JP-KeitaNeural", "-3%", "-6Hz"),
+        "T": (t_voice, "+8%", "+0Hz"),
+        "T_VC": (t_voice, "+5%", "+0Hz"),
+        "T_JA": (t_voice, "+0%", "+0Hz"),
+        "EXP_F_JA": (f_ja_voice, "+0%", "+0Hz"),
     }
 
 
@@ -328,7 +330,7 @@ def synth_gemini_tts_sync(spk: str, text: str, out_mp3: str) -> bool:
         return False
 
 
-async def synth_raw_clip(spk: str, voice: str, rate: str, text: str, out_path: str, sem: asyncio.Semaphore) -> bool:
+async def synth_raw_clip(spk: str, voice: str, rate: str, text: str, out_path: str, sem: asyncio.Semaphore, pitch: str = "+0Hz") -> bool:
     if os.path.exists(out_path) and os.path.getsize(out_path) > 0:
         return True
     async with sem:
@@ -350,7 +352,7 @@ async def synth_raw_clip(spk: str, voice: str, rate: str, text: str, out_path: s
             use_txt = (speak_txt + "。") if (attempt >= 1 and speak_txt[-1] not in "。！？") else speak_txt
             try:
                 buf = bytearray()
-                comm = edge_tts.Communicate(use_txt, use_voice, rate=rate, **COMM_KWARGS)
+                comm = edge_tts.Communicate(use_txt, use_voice, rate=rate, pitch=pitch, **COMM_KWARGS)
 
                 async def _pull():
                     async for chunk in comm.stream():
@@ -646,6 +648,13 @@ async def main():
     except Exception:
         _n2_active_vocab = {}
 
+    _n2_listening_specs = {}
+    try:
+        from n2_prep.n2_listening_studio import build_n2_listening_audio_specs
+        _n2_listening_specs = build_n2_listening_audio_specs()
+    except Exception:
+        _n2_listening_specs = {}
+
     to_build_q = {}
     to_build_exp = {}
     to_build_lp = {}  # filename -> list of (spk, val) turns for dynamic listening shuffle
@@ -664,6 +673,10 @@ async def main():
                 to_build_lp[n_fn] = [(spk_code, num_ja)]
 
     _all_synth_cards = dict(CARDS_75)
+    for _lid, _lspec in _n2_listening_specs.items():
+        if _lid not in _all_synth_cards:
+            _all_synth_cards[_lid] = _lspec
+            card_meta_lookup[_lid] = _lspec
     for _nid, _nmeta in card_meta_lookup.items():
         if str(_nid).startswith(("N2G-", "N2V-", "VARA-N2-")) and _nid not in _all_synth_cards:
             _prompt_ja = str(_nmeta.get("prompt_display") or "").strip()
@@ -761,6 +774,11 @@ async def main():
     built_e_ok = set()
     built_lp_ok = set()
 
+    if "--register-existing" in sys.argv:
+        to_build_q = {k: v for k, v in to_build_q.items() if not (os.path.exists(os.path.join(AUDIO_DIR, f"{k}_q.mp3")) and os.path.getsize(os.path.join(AUDIO_DIR, f"{k}_q.mp3")) > 800)}
+        to_build_exp = {k: v for k, v in to_build_exp.items() if not (os.path.exists(os.path.join(AUDIO_DIR, f"{k}_exp.mp3")) and os.path.getsize(os.path.join(AUDIO_DIR, f"{k}_exp.mp3")) > 800)}
+        to_build_lp = {k: v for k, v in to_build_lp.items() if not (os.path.exists(os.path.join(AUDIO_DIR, k)) and os.path.getsize(os.path.join(AUDIO_DIR, k)) > 800)}
+
     if can_synth and (not partial_only) and (to_build_q or to_build_exp or to_build_lp):
         existing_v20 = sorted(glob.glob("/tmp/n3_cards_v20_*"))
         tmpdir = existing_v20[-1] if existing_v20 else tempfile.mkdtemp(prefix="n3_cards_v20_")
@@ -787,7 +805,7 @@ async def main():
 
             await asyncio.gather(
                 *(
-                    synth_raw_clip(spk, voice_map[spk][0], voice_map[spk][1], txt, raw_p, sem)
+                    synth_raw_clip(spk, voice_map[spk][0], voice_map[spk][1], txt, raw_p, sem, voice_map[spk][2])
                     for (spk, txt), (raw_p, _) in needed_clips.items()
                 )
             )
@@ -845,13 +863,19 @@ async def main():
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 
+    _reg_existing = "--register-existing" in sys.argv
+    if _reg_existing:
+        to_build_q = {k: v for k, v in to_build_q.items() if not (os.path.exists(os.path.join(AUDIO_DIR, f"{k}_q.mp3")) and os.path.getsize(os.path.join(AUDIO_DIR, f"{k}_q.mp3")) > 800)}
+        to_build_exp = {k: v for k, v in to_build_exp.items() if not (os.path.exists(os.path.join(AUDIO_DIR, f"{k}_exp.mp3")) and os.path.getsize(os.path.join(AUDIO_DIR, f"{k}_exp.mp3")) > 800)}
+        to_build_lp = {k: v for k, v in to_build_lp.items() if not (os.path.exists(os.path.join(AUDIO_DIR, k)) and os.path.getsize(os.path.join(AUDIO_DIR, k)) > 800)}
+
     if not partial_only:
         for lp_fn, lph in hashes_lp.items():
             lp_abs = os.path.join(AUDIO_DIR, lp_fn)
             if os.path.exists(lp_abs):
                 new_manifest[lp_fn] = lph if (lp_fn not in to_build_lp or lp_fn in built_lp_ok) else old_manifest.get(lp_fn, lph)
 
-        for qid, card in CARDS_75.items():
+        for qid, card in _all_synth_cards.items():
             q_file = f"{qid}_q.mp3"
             e_file = f"{qid}_exp.mp3"
             q_abs = os.path.join(AUDIO_DIR, q_file)
@@ -866,10 +890,14 @@ async def main():
 
             q_ver = new_manifest.get(q_file, qh)[:8]
             e_ver = new_manifest.get(e_file, eh)[:8]
+            _cm = card_meta_lookup.get(qid) or {}
+            _zh_m = str(card.get("zh_meaning") or _cm.get("zh_meaning") or "")
+            _why_l = str(card.get("why_line") or _cm.get("why_line") or "")
+            _form_l = str(card.get("form_line") or _cm.get("form_line") or "")
             meta_entry = {
                 "q_audio": f"./audio/{q_file}?v={q_ver}" if os.path.exists(q_abs) else "",
                 "exp_audio": f"./audio/{e_file}?v={e_ver}" if os.path.exists(e_abs) else "",
-                "spoken_text": f"{card['zh_meaning']} {card['why_line']} {card['form_line']}",
+                "spoken_text": f"{_zh_m} {_why_l} {_form_l}".strip(),
             }
             lspec = listen_specs.get(qid)
             if lspec:

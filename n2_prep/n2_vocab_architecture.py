@@ -229,33 +229,117 @@ N2_KANA_ADVERBS_AND_CONJUNCTIONS: list[tuple[str, str, str, str, str]] = [
 ]
 
 
+# ==============================================================================
+# MANDARIN / CANTONESE / WU -> JAPANESE KANJI ON-YOMI PHONETIC FAMILY RULES
+# Unlocks 5-8 N2 words per character instead of rote memorization!
+# ==============================================================================
+EXACT_ONYOMI_RULES: dict[str, str] = {
+    "懸念": "「懸」单拍短音 け（非 けん/けい），独此一例最爱考；念=ねん。",
+    "傾向": "普通话双后鼻音 -ng（倾/向）→ 日语双长音 けい + こう；同族：経営・影響・経済。",
+    "撤退": "粤/沪古入声「撤」遇 t 行出促音 てっ + たい；同族：徹底(てってい)・鉄則。",
+    "徹底": "古入声促音 てっ + 长音 てい 双杀；底 与 低下(ていか) 同音。",
+    "象徴": "普通话双后鼻 -ng → 双拗长清音 しょう + ちょう（象 不浊化，同 現象・印象）。",
+    "不採算": "全清音三连 ふ+さい+さん（採 同 採用 さいよう，绝不浊化成 ざい）。",
+    "普及": "前短 ふ（普通・普遍）+ 后长 きゅう（追及・及第）。",
+    "維持": "双短音 い+じ（維 短音同 繊維；持 永远浊音 じ）。",
+    "経緯": "经(けい) + 纬(い) 清楚连读三拍 けいい，与 敬意 同音。",
+    "妥協": "开头浊音 だ（妥当）+ 拗长 きょう（協力・協会）。",
+    "把握": "清音 は + 古入声 あく（握手 あくしゅ）；意为「摸清掌握」。",
+    "模索": "短音 も（模型）+ 古入声 さく（検索 けんさく）。",
+    "相殺": "财经特例：殺 表抵消固定读 さい（非 さつ）。",
+    "重複": "「重」表叠加/郑重读 ちょう（貴重・慎重），考试标答 ちょうふく。",
+    "貼付": "公文特例：貼(ちょう) + 付(ふ)，区别 添付(てんぷ 邮件附件)。",
+    "雰囲気": "绝不倒置：雰(ふん) + 囲(い) + 気(き) = ふんいき。",
+    "行事": "「行」表仪礼/行业读吴音 ぎょう（銀行・行列），区别 工事(こうじ)。",
+    "出世": "入声促音 しゅっ + 世短音 せ（世界・世間），区别 出生(しゅっせい)。",
+    "工夫": "前短吴音 く（大工 だいく）+ 后长 ふう（夫婦）。",
+    "遠慮": "「慮」永远短音 りょ（考慮・配慮 皆短音，绝不拖长）。",
+    "迷惑": "普通话 -i 韵出长音 めい + 惑固定 わく（困惑・誘惑）。",
+    "物価": "古入声「物」遇 k 行必促音 ぶっ + 清音 か（物件・物質同族）。",
+    "店舗": "拨音 ん 后接 h 行常半浊化为 ぽ（散歩・進歩・担保同规律）。",
+    "基準": "普通话前鼻 -n（准）→ 拨音 じゅん（準備・水準・標準，绝非长音 じゅう）。",
+    "油断": "「油」固定短音 ゆ（石油・醤油）+ 浊音 だん（判断）。",
+    "検討": "前鼻 -n 出 けん + 討长音 とう（討論 とうろん）。",
+    "世間": "人际世俗用吴音 けん（人間 にんげん），配短音 せ。",
+    "愛着": "清音 ちゃく 无促音，与 到着(とうちゃく)・定着(ていちゃく) 同族。",
+    "本音": "音训混读：本(ほん) + 音训读(ね，同 音色 ねいろ)。",
+    "建前": "双训读：建(たて) + 前(まえ)，与 本音 成一对。",
+    "皮肉": "「皮」音读永远清音 ひ（皮膚 ひふ）+ 肉 にく。",
+    "苦労": "前短 く（苦痛 くつう）+ 后长 ろう（労働 ろうどう）。",
+    "実施": "古入声「実(粤语 sat6)」遇 s 行促音 じっ + 清音 し（実践・実現同族）。",
+    "発見": "古入声「発(粤语 faat3)」遇 k 行促音 はっ + けん（発表・発達同族）。",
+    "自慢": "浊音 じ + 前鼻 -n 变 まん（満足 まんぞく）。",
+    "納得": "古入声「納」促音 なっ + とく（納得・納豆 なっとう）。",
+    "常識": "普通话后鼻 -ng → 长音 じょう + 古入声 しき（意識・知識同族）。",
+    "現象": "前鼻 -n 出 げん + 后鼻 -ng 出清音拗长 しょう（印象・象徴同族）。",
+}
+
+KANJI_FAMILY_PATTERNS: list[tuple[str, str]] = [
+    ("映営永衛影経傾景警軽", "普通话 -ng 韵尾 → 日语长音 えい / けい 家族（如 経営・影響・傾向・警戒）。"),
+    ("生政制精清成整星省", "普通话 -ng 韵尾 → 日语长音 せい 家族（如 生活・政策・制度・整理）。"),
+    ("動同道導堂働統投東", "普通话 -ng / -o 韵尾 → 日语长音 どう / とう 家族（如 行動・同様・導入）。"),
+    ("発決実鉄撤徹物出別達", "粤语/沪语古入声字 → 遇清音常发促音 っ（如 発表・決定・実施・撤退・物価）。"),
+    ("準論門間検限減変編", "普通话前鼻音 -n → 日语稳出拨音 ん，绝不拖成长音（如 基準・検討・制限）。"),
+    ("協業強共京境鏡興", "普通话后鼻 -ng → 日语拗长音 きょう / ぎょう 家族（如 妥協・協力・環境）。"),
+    ("象証照省商章障賞", "普通话后鼻 -ng → 日语清音拗长 しょう 家族（如 象徴・現象・印象・商品）。"),
+]
+
+
+def get_kanji_onyomi_rule(word: str, kana: str = "") -> str:
+    """Return a concise Mandarin/Cantonese/Wu -> Japanese phonetic family rule for Kanji words."""
+    w = str(word or "").strip()
+    if w in EXACT_ONYOMI_RULES:
+        return EXACT_ONYOMI_RULES[w]
+    for chars, rule in KANJI_FAMILY_PATTERNS:
+        if any(ch in w for ch in chars):
+            return rule
+    if "っ" in str(kana or ""):
+        return "含促音 っ：多来自古入声字遇清音发生促音化，读时中间必须顿满一拍。"
+    if any(seg in str(kana or "") for seg in ("おう", "えい", "ゅう", "ょう", "うう")):
+        return "含两拍长音：多对应普通话后鼻音 -ng 或双元音，拉满两拍听力才能一秒辨出。"
+    return ""
+
+
+# ==============================================================================
+# N3 UNGRADUATED HIGH-TRAP CARRYOVER WORDS (seamlessly absorbed to retire Anki!)
+# Tuple: (word, kana, red_hint, zh, myth_buster)
+# ==============================================================================
+N3_CARRYOVER_READING_WORDS: list[tuple[str, str, str, str, str]] = [
+    ("象徴", "しょうちょう", "しょう·清音", "象征、标志", "象 读清音 しょう，与 現象・印象 同族"),
+    ("実施", "じっし", "じっ·促音", "实施、推行", "古入声 実 促音 じっ + 清音 し"),
+    ("発見", "はっけん", "はっ·促音", "发现", "古入声 発 促音 はっ + けん"),
+    ("自慢", "じまん", "じ·浊音", "自豪、炫耀", "不是自己慢，是得意自夸 じまん"),
+    ("納得", "なっとく", "なっ·促音", "信服、想通接受", "纳豆(なっとう)同开头促音 なっ + とく"),
+    ("常識", "じょうしき", "じょう·长音", "常识", "常 拉长 じょう + 識 しき"),
+    ("現象", "げんしょう", "しょう·清音", "现象", "前拨音 げん + 清音拗长 しょう"),
+    ("沈む", "しずむ", "しず·浊音", "下沉、情绪低落", "不是沉住，训读 しずむ，太阳落山也用它"),
+    ("囲む", "かこむ", "かこ·训读", "围住、环绕", "大家围坐一桌 みんなでテーブルを囲む"),
+    ("省く", "はぶく", "はぶ·训读", "省去、省略（步骤）", "不是反省！手間を省く = 省去麻烦步骤"),
+]
+
+
 def build_n2_daily_vocab_plan(day: int, travel_mode: bool = False) -> dict:
-    """Calculate the 3-track daily vocab target for Intake Day `day` (1..90) or Sprint Day (91..115)."""
-    if day > 90:
+    """Calculate the light 20-word sound-first daily vocab target (retires separate Anki)."""
+    if day > 180:
         return {
             "day": day,
-            "phase": "march_mock_sprint",
+            "phase": "july_mock_sprint",
             "new_total": 0,
             "tracks": {"hard_bone": 0, "reading_trap": 0, "fast_screen": 0},
-            "due_reviews": 55,
-            "est_minutes": 15,
-            "note": "3月冲刺期停学新词，全火力清空红黄薄弱词与真题阅读高频词。",
+            "due_reviews": 20,
+            "est_minutes": 8,
+            "note": "考前冲刺期停学新词，专清盲听耳聋词与高频读音陷阱。",
         }
-    if travel_mode or (8 <= day <= 34):
-        tracks = {"hard_bone": 8, "reading_trap": 7, "fast_screen": 5}
-        reviews = 28
-        est_min = 13
+    if travel_mode or (9 <= day <= 35):
+        tracks = {"hard_bone": 5, "reading_trap": 6, "fast_screen": 3}
+        reviews = 14
+        est_min = 6
         phase = "travel_steady_floor"
-    elif day >= 35:
-        tracks = {"hard_bone": 14, "reading_trap": 11, "fast_screen": 9}
-        reviews = 42
-        est_min = 19
-        phase = "home_full_speed"
     else:
-        tracks = {"hard_bone": 10, "reading_trap": 9, "fast_screen": 6}
+        tracks = {"hard_bone": 7, "reading_trap": 9, "fast_screen": 4}
         reviews = 20
-        est_min = 15
-        phase = "week1_bridge"
+        est_min = 8
+        phase = "sound_first_steady"
     return {
         "day": day,
         "phase": phase,
@@ -267,9 +351,9 @@ def build_n2_daily_vocab_plan(day: int, travel_mode: bool = False) -> dict:
 
 
 def simulate_90_day_vocab_coverage() -> dict:
-    """Verify exact cumulative vocabulary screened/learned across Days 1..90."""
+    """Verify cumulative vocabulary screened/learned across the 7-month July N2 runway."""
     totals = {"hard_bone": 0, "reading_trap": 0, "fast_screen": 0}
-    for d in range(1, 91):
+    for d in range(1, 151):
         p = build_n2_daily_vocab_plan(d)
         for k, v in p["tracks"].items():
             totals[k] += v
@@ -281,7 +365,8 @@ if __name__ == "__main__":
     cv_count = sum(len(v["items"]) for v in N2_COMPOUND_VERB_FAMILIES.values())
     ff_count = len(N2_FALSE_FRIENDS_AND_TRAPS)
     adv_count = len(N2_KANA_ADVERBS_AND_CONJUNCTIONS)
+    co_count = len(N3_CARRYOVER_READING_WORDS)
     cov = simulate_90_day_vocab_coverage()
-    print(f"N2 Starter Hard-Bone & Trap Core Bank ready: {cv_count} compound verbs ({len(N2_COMPOUND_VERB_FAMILIES)} root families) + {ff_count} false friends/reading traps + {adv_count} kana adverbs/conjunctions = {cv_count + ff_count + adv_count} core entries.")
-    print(f"90-Day Intake Simulation: {cov}")
-    assert cov["grand_total"] >= 2600, f"Expected >= 2600 vocab over 90 days, got {cov['grand_total']}"
+    print(f"N2 Sound-First Core Bank ready: {cv_count} compound verbs + {ff_count} reading traps + {adv_count} kana adverbs + {co_count} N3 carryover traps = {cv_count + ff_count + adv_count + co_count} entries.")
+    print(f"150-Day Intake Simulation: {cov}")
+    assert cov["grand_total"] >= 2600, f"Expected >= 2600 vocab over 150 days, got {cov['grand_total']}"

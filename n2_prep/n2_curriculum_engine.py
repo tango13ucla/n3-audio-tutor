@@ -48,13 +48,26 @@ from n2_vocab_architecture import (
     N2_COMPOUND_VERB_FAMILIES,
     N2_FALSE_FRIENDS_AND_TRAPS,
     N2_KANA_ADVERBS_AND_CONJUNCTIONS,
+    N3_CARRYOVER_READING_WORDS,
     build_n2_daily_vocab_plan,
+    get_kanji_onyomi_rule,
 )
+try:
+    from n2_listening_studio import (
+        build_n2_kanji_reading_points,
+        build_n2_long_listening_points,
+    )
+except Exception:
+    build_n2_long_listening_points = None
+    build_n2_kanji_reading_points = None
 
 N3_EXAM_DATE = datetime.date(2026, 12, 6)
-N2_START_DATE = datetime.date(2026, 12, 7)
-N2_TARGET_DATE = datetime.date(2027, 3, 31)
+# N3 exam completed on 2026-12-06 afternoon PT; enter July-2027 N2 Sound-First Track immediately!
+N2_START_DATE = datetime.date(2026, 12, 6)
+N2_TARGET_DATE = datetime.date(2027, 7, 4)
 N1_TARGET_DATE = datetime.date(2027, 12, 5)
+TRAVEL_START_DATE = datetime.date(2026, 12, 14)
+TRAVEL_END_DATE = datetime.date(2027, 1, 9)
 
 
 def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
@@ -77,17 +90,6 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
             "is_travel_floor": False,
             "target_score": 120,
         }
-    if dt == N3_EXAM_DATE:
-        return {
-            "study_date": dt.isoformat(),
-            "phase": "exam_day",
-            "track_label": "N3",
-            "exam_date": N3_EXAM_DATE.isoformat(),
-            "days_to_exam": 0,
-            "n2_day": 0,
-            "is_travel_floor": False,
-            "target_score": 120,
-        }
     if dt <= N2_TARGET_DATE:
         n2_day = (dt - N2_START_DATE).days + 1
         return {
@@ -97,8 +99,8 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
             "exam_date": N2_TARGET_DATE.isoformat(),
             "days_to_exam": (N2_TARGET_DATE - dt).days,
             "n2_day": n2_day,
-            "is_travel_floor": 8 <= n2_day <= 34,
-            "target_score": 120,
+            "is_travel_floor": TRAVEL_START_DATE <= dt <= TRAVEL_END_DATE,
+            "target_score": 130,
         }
     return {
         "study_date": dt.isoformat(),
@@ -960,9 +962,35 @@ def _make_n2_mnemonic(word: str, kana: str, zh: str, extra: str = "") -> str:
 
 
 def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
-    """Build complete N2 3-Track flashcard dictionary directly compatible with build_html.py DATA.vocab_cards."""
+    """Build complete N2 Sound-First flashcard dictionary (with On-yomi rules + N3 carryover traps)."""
     cards: dict[str, dict[str, Any]] = {}
     day_counter = 0
+
+    # Track B-0: N3 ungraduated high-trap carryover words (retire separate Anki cleanly!)
+    for word, kana, red_hint, zh, myth in N3_CARRYOVER_READING_WORDS:
+        day_counter += 1
+        hl_tok = red_hint.split("·")[0].strip() if "·" in red_hint else kana[:2]
+        hl_tag = red_hint.split("·")[1].strip() if "·" in red_hint else "易错拍"
+        if hl_tok not in kana:
+            hl_tok = kana[:2]
+        cards[word] = {
+            "mode": "kanji_read",
+            "track": "reading_trap",
+            "family": "N3高频读音扫雷",
+            "day_slot": 1,
+            "chunk_ja": word,
+            "target": word,
+            "kana": kana,
+            "trap_hl": [hl_tok],
+            "trap_tag": hl_tag,
+            "onyomi_rule": _clean_text(get_kanji_onyomi_rule(word, kana)),
+            "zh_opaque": True,
+            "pitch": "",
+            "zh": _clean_text(zh),
+            "twin": _clean_text(myth),
+            "mnemonic": _make_n2_mnemonic(word, kana, zh, myth),
+            "audio": f"./audio/words/n2_{word}.mp3",
+        }
 
     # Track C-1: Compound Verb Root Families
     for fam_name, fam_obj in N2_COMPOUND_VERB_FAMILIES.items():
@@ -979,6 +1007,7 @@ def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
                 "kana": kana,
                 "trap_hl": [kana[:2]] if len(kana) >= 2 else [kana],
                 "trap_tag": "复合动词",
+                "onyomi_rule": _clean_text(get_kanji_onyomi_rule(word, kana)),
                 "zh_opaque": True,
                 "pitch": "",
                 "zh": _clean_text(f"{zh} · {chunk_zh}"),
@@ -1004,6 +1033,7 @@ def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
             "kana": kana,
             "trap_hl": [hl_tok],
             "trap_tag": hl_tag,
+            "onyomi_rule": _clean_text(get_kanji_onyomi_rule(word, kana)),
             "zh_opaque": True,
             "pitch": "",
             "zh": _clean_text(zh),
@@ -1026,6 +1056,7 @@ def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
             "kana": kana,
             "trap_hl": [kana[:2]] if len(kana) >= 2 else [kana],
             "trap_tag": "语感核心",
+            "onyomi_rule": _clean_text(get_kanji_onyomi_rule(word, kana)) if has_kanji else "",
             "zh_opaque": True,
             "pitch": "",
             "zh": _clean_text(f"{zh} · {chunk_zh}"),
@@ -1173,17 +1204,16 @@ def select_n2_daily_quiz_deck(
     n3_bridge_candidates: list[dict[str, Any]],
     is_travel_floor: bool = False,
     study_date_tag: str = "",
+    n2_long_listening: list[dict[str, Any]] | None = None,
+    n2_kanji_reading: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """
-    Build the daily N2/N1 quiz deck ("先教后练" + "+1/+5/+14" spaced callbacks + FSRS DSR
-    long-horizon retention scheduler + leech context-variant rotation + listening/henkei/vocab bridge).
-
-    Scientific SLA 3-Tier Pacing (Nation Four Strands: keep deliberate drilling <= 25% of study time
-    so reading, listening, shadowing & 365-day adherence never burn out):
-      - Europe travel floor (Days 8-34, 12/14-01/09): 22 cards/day (~9-10 min)
-      - Steady N2/N1 climb (normal days): 36 cards/day (~15-18 min; 20 grammar + 8 listening + 4 henkei + 4 vocab)
-      - Final 21-day pre-exam sprint (2027-03-11..03-31 before Mar N2 target & 2027-11-15..12-05 before Dec N1):
-        48 cards/day (24 grammar + 10 listening + 8 henkei + 6 vocab) to sharpen speed & exam stamina.
+    Build the light, sound-first July-2027 JLPT N2 daily quiz deck (post-N3 redesign):
+      - Europe travel floor (12/14-01/09): 10 cards/day (~5 min; 2 grammar + 3 Kanji reading + 1 long listening + 2 quick listening + 2 review)
+      - Steady July-N2 climb (normal days): 15 cards/day (~10-12 min; 4 grammar [1-2 brand-new teach-first + due review] + 5 Kanji reading snipers + 2 long N2 listening [問題1-5] + 2 quick listening + 2 vocab/henkei)
+      - Final 21-day pre-exam sprint (2027-06-13..07-04 & 2027-11-15..12-05):
+        24 cards/day (6 grammar + 6 Kanji reading + 4 long listening + 4 quick listening + 4 vocab/henkei).
+    Zero bloated 60-card grind; deep Socratic grammar sparring lives in ChatGPT/Gemini via the One-Tap Director Bridge!
     """
     try:
         from fsrs_engine import is_leech_item, item_retrievability_on_day
@@ -1191,24 +1221,32 @@ def select_n2_daily_quiz_deck(
         item_retrievability_on_day = None
         is_leech_item = None
 
-    clamped_day = max(1, min(90, int(n2_day or 1)))
-    day_tag = str(study_date_tag or "").replace("-", "")[:8] or (N2_START_DATE + datetime.timedelta(days=max(0, clamped_day - 1))).strftime("%Y%m%d")
+    raw_day = max(1, int(n2_day or 1))
+    clamped_day = max(1, min(90, raw_day))
+    day_tag = str(study_date_tag or "").replace("-", "")[:8] or (N2_START_DATE + datetime.timedelta(days=max(0, raw_day - 1))).strftime("%Y%m%d")
     is_final_sprint = (
-        ("20270311" <= day_tag <= "20270331")
+        ("20270613" <= day_tag <= "20270704")
         or ("20271115" <= day_tag <= "20271205")
     )
     if is_travel_floor:
-        cap = 22
-        n2_gram_budget = 12
-        bridge_quotas = {"听力": 4, "活用": 3, "词汇": 3}
+        cap = 10
+        n2_gram_budget = 2
+        long_lis_quota = 1
+        kanji_read_quota = 3
+        bridge_quotas = {"听力": 2, "活用": 1, "词汇": 1}
     elif is_final_sprint:
-        cap = 48
-        n2_gram_budget = 24
-        bridge_quotas = {"听力": 10, "活用": 8, "词汇": 6}
+        cap = 24
+        n2_gram_budget = 6
+        long_lis_quota = 4
+        kanji_read_quota = 6
+        bridge_quotas = {"听力": 4, "活用": 2, "词汇": 2}
     else:
-        cap = 36
-        n2_gram_budget = 20
-        bridge_quotas = {"听力": 8, "活用": 4, "词汇": 4}
+        cap = 15
+        n2_gram_budget = 4
+        long_lis_quota = 2
+        kanji_read_quota = 5
+        bridge_quotas = {"听力": 2, "活用": 1, "词汇": 1}
+
     by_id = {p["id"]: p for p in n2_bank}
     chosen: list[dict[str, Any]] = []
     chosen_ids: set[str] = set()
@@ -1216,7 +1254,6 @@ def select_n2_daily_quiz_deck(
     def _prepare_card(p: dict[str, Any]) -> dict[str, Any]:
         st_obj = n2_status_map.get(p["point_key"]) or {}
         if is_leech_item is not None and st_obj and is_leech_item(st_obj) and p.get("variant"):
-            # Context Variability (Encoding Variability): rotate leech cards to unseen variant sentence!
             c = dict(p)
             c["primary"], c["variant"] = p["variant"], p["primary"]
             c["is_leech_rotated"] = True
@@ -1228,19 +1265,22 @@ def select_n2_daily_quiz_deck(
             chosen.append(_prepare_card(p))
             chosen_ids.add(p["id"])
 
-    # 1. Brand-new N2 grammar points scheduled for today (Teach-First, anti-interference staggered!)
-    for g in get_day_new_grammar(clamped_day):
-        if g["id"] in by_id:
+    # 1. Today's 1-2 brand-new N2 grammar points (Teach-First, capped strictly at 2/day so never overwhelming!)
+    gram_added = 0
+    for g in get_day_new_grammar(clamped_day)[:2]:
+        if g["id"] in by_id and gram_added < n2_gram_budget:
             _add(by_id[g["id"]])
+            gram_added += 1
 
-    # 2. Due spaced callbacks (+1 / +5 / +14 days)
+    # 2. Due spaced callbacks (+1 / +5 / +14 days) up to grammar budget
     for g in get_day_callback_grammar(clamped_day):
-        if g["id"] in by_id:
+        if gram_added >= n2_gram_budget:
+            break
+        if g["id"] in by_id and g["id"] not in chosen_ids:
             _add(by_id[g["id"]])
+            gram_added += 1
 
-    # 3. FSRS DSR Long-Horizon Scheduling across ALL unlocked N2 grammar points (days <= n2_day)
-    # Prevents graduated 3/3 green items from silently decaying over 115+ days while prioritizing
-    # overdue red/yellow items and low-retrievability (R <= 0.88) graduated items!
+    # 3. FSRS DSR review across unlocked N2 grammar points up to n2_gram_budget
     unlocked = [p for p in n2_bank if p["day"] <= clamped_day and p["id"] not in chosen_ids]
 
     def _fsrs_sort_key(p: dict[str, Any]) -> tuple:
@@ -1267,12 +1307,10 @@ def select_n2_daily_quiz_deck(
         if st in ("red", "orange"):
             tier = 0
         elif clean_yesterday and not is_final_sprint:
-            # Never waste tomorrow re-drilling an N2 point passed cleanly yesterday!
             tier = 3
         elif st != "green" and is_fsrs_due:
             tier = 1
         elif st == "green" and is_fsrs_due:
-            # FSRS graduated item actually reached forgetting threshold (R <= 0.88) -> timely review!
             tier = 2
         elif st != "green":
             tier = 3
@@ -1282,19 +1320,41 @@ def select_n2_daily_quiz_deck(
 
     unlocked.sort(key=_fsrs_sort_key)
     for p in unlocked:
-        if len(chosen) >= n2_gram_budget:
+        if gram_added >= n2_gram_budget:
             break
         _add(p)
+        gram_added += 1
 
-    # 4. Preview upcoming days of N2 grammar if early week 1 needs rich deck fill
-    if len(chosen) < min(10, n2_gram_budget):
-        upcoming = [p for p in n2_bank if clamped_day < p["day"] <= clamped_day + 5 and p["id"] not in chosen_ids]
+    # 3b. Early Day 1-2 gentle preview if grammar budget still has room
+    if gram_added < n2_gram_budget:
+        upcoming = [p for p in n2_bank if clamped_day < p["day"] <= clamped_day + 3 and p["id"] not in chosen_ids]
         for p in upcoming:
-            if len(chosen) >= min(10, n2_gram_budget):
+            if gram_added >= n2_gram_budget:
                 break
             _add(p)
+            gram_added += 1
 
-    # 5. Interleave authentic Listening, Henkei & Vocab bridge cards so all 4 exam skills climb together
+    # 4. Priority Pillar #1: N2 Authentic 45-90s Multi-Turn Listening (問題1-5)
+    long_pool = list(n2_long_listening if n2_long_listening is not None else (build_n2_long_listening_points() if build_n2_long_listening_points else []))
+    if long_pool and long_lis_quota > 0:
+        # Rotate deterministically by raw_day so every day serves fresh 問題1-5 scenarios
+        rot = ((raw_day - 1) * long_lis_quota) % len(long_pool)
+        rotated_long = long_pool[rot:] + long_pool[:rot]
+        # Prefer unseen/red/yellow over graduated green
+        rotated_long.sort(key=lambda p: (1 if (n2_status_map.get(p["point_key"]) or {}).get("status") == "green" else 0, 0 if p["day"] == ((raw_day - 1) % 8) + 1 else 1))
+        for p in rotated_long[:long_lis_quota]:
+            _add(p)
+
+    # 5. Priority Pillar #2: Chinese-Speaker Kanji Reading Snipers (zero meaning-guess loophole!)
+    kr_pool = list(n2_kanji_reading if n2_kanji_reading is not None else (build_n2_kanji_reading_points() if build_n2_kanji_reading_points else []))
+    if kr_pool and kanji_read_quota > 0:
+        rot_k = ((raw_day - 1) * kanji_read_quota) % len(kr_pool)
+        rotated_kr = kr_pool[rot_k:] + kr_pool[:rot_k]
+        rotated_kr.sort(key=lambda p: (1 if (n2_status_map.get(p["point_key"]) or {}).get("status") == "green" else 0))
+        for p in rotated_kr[:kanji_read_quota]:
+            _add(p)
+
+    # 6. Priority Pillar #3: N3/N2 Quick Listening Contractions/Keigo + Light Henkei/Vocab Bridge
     for subj, q_need in bridge_quotas.items():
         pool = [p for p in n3_bridge_candidates if p.get("subject") == subj and p["id"] not in chosen_ids]
         added = 0
@@ -1304,15 +1364,15 @@ def select_n2_daily_quiz_deck(
             _add(p)
             added += 1
 
-    # 6. Spillover from unlocked N2 first, then round-robin balanced bridge (活用/词汇/听力) so one pillar never floods the deck
-    for p in unlocked:
+    # 7. Clean spillover if any slot remains
+    for p in kr_pool + long_pool + unlocked:
         if len(chosen) >= cap:
             break
         _add(p)
     if len(chosen) < cap:
         _spill_queues = [
             [p for p in n3_bridge_candidates if p.get("subject") == _s and p["id"] not in chosen_ids]
-            for _s in ("活用", "词汇", "听力")
+            for _s in ("听力", "词汇", "活用")
         ]
         while len(chosen) < cap and any(_spill_queues):
             for _q in _spill_queues:
@@ -1325,7 +1385,7 @@ def select_n2_daily_quiz_deck(
 
 
 if __name__ == "__main__":
-    for d in ("2026-12-05", "2026-12-06", "2026-12-07", "2026-12-20", "2027-04-01"):
+    for d in ("2026-12-05", "2026-12-06", "2026-12-07", "2026-12-20", "2027-07-04", "2027-07-05"):
         info = get_phase_info(d)
         print(f"Phase[{d}]: {info}")
     qbank = build_n2_question_bank()
@@ -1337,10 +1397,10 @@ if __name__ == "__main__":
         assert p["answer"] in p["choices"], f"{item['id']} answer not in choices"
         assert "—" not in (p["prompt"] + p["why_line"] + p["form_line"]), f"{item['id']} em dash!"
     vcards = build_n2_vocab_cards()
-    assert len(vcards) >= 145, f"Expected >=145 N2 vocab cards, got {len(vcards)}"
+    assert len(vcards) >= 150, f"Expected >=150 N2 vocab cards, got {len(vcards)}"
     for w, vc in vcards.items():
         assert vc["mnemonic"], f"Missing mnemonic for {w}"
-        assert "—" not in (vc["mnemonic"] + vc["zh"] + vc["twin"]), f"Em dash in {w}"
+        assert "—" not in (vc["mnemonic"] + vc["zh"] + vc["twin"] + vc.get("onyomi_rule", "")), f"Em dash in {w}"
     day1 = get_n2_radio_stories_for_day(1)
     assert len(day1["stories"]) == 6, f"Expected 6 acts for N2 Day 1, got {len(day1['stories'])}"
-    print(f"N2 Curriculum Engine OK: {len(qbank)} 4-choice N2 grammar points, {len(vcards)} N2 3-track vocab cards, 6-act Day 1 premiere verified!")
+    print(f"N2 Curriculum Engine OK: {len(qbank)} 4-choice N2 grammar points, {len(vcards)} N2 sound-first vocab cards, 6-act Day 1 premiere verified!")

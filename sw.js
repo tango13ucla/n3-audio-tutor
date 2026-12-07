@@ -1,6 +1,6 @@
-const CACHE_NAME = "n3-studio-tutor-v118";
+const CACHE_NAME = "n3-studio-tutor-v120";
 const IMMUTABLE_CACHE = "zen-immutable-v1";
-const BUILD_STAMP = "2026-12-06_95c8d1e652bd69_fe56aa96_5ad983_63ffb25c";
+const BUILD_STAMP = "2026-12-06_95c8d1e652bd69_6baa87c2_5ad983_1f17c2b8";
 const CORE_SHELL = [
   "./",
   "./index.html",
@@ -64,7 +64,7 @@ self.addEventListener("fetch", event => {
   }
 
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes("/api/") || url.pathname.includes("/audio/sleep/") || url.pathname.endsWith("daily_radio.mp3") || url.pathname.endsWith(".mp4") || url.pathname.endsWith("daily_radio_meta.json")) return;
+  if (url.pathname.includes("/api/") || url.pathname.includes("/audio/sleep/") || url.pathname.includes("/audio/jpdeep/") || url.pathname.endsWith("daily_radio.mp3") || url.pathname.endsWith(".mp4") || url.pathname.endsWith("daily_radio_meta.json")) return;
 
   // Network-First with offline fallback for encrypted body_vault.enc (always fresh online, resilient on flights)
   if (url.pathname.endsWith("body_vault.enc")) {

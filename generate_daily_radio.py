@@ -2543,9 +2543,10 @@ async def main():
     days_left = int(_phase_info.get("days_to_exam", max(0, (EXAM_DATE - study_dt).days)))
     day_ord = study_dt.toordinal()
     _n2_radio_bundle = None
-    if _phase_info.get("phase") in ("n2_climb", "n1_sprint") and _get_n2_radio is not None:
+    if _phase_info.get("phase") in ("n2_climb", "n1_sprint") and _get_n2_radio is not None and study_dt >= datetime.date(2026, 12, 7):
+        _radio_n2_day = max(1, (study_dt - datetime.date(2026, 12, 7)).days + 1)
         _n2_radio_bundle = _get_n2_radio(
-            int(_phase_info.get("n2_day") or 1),
+            _radio_n2_day,
             recent_wrong_ids=[str(x) for x in (state.get("radio_relearn_queue") or {}).keys()],
             recent_lookup_ids=[str(x) for x in (state.get("word_lookups") or {}).keys()],
             speaking_slip_points=[str(x) for x in ((state.get("speaking_practice") or {}).get("slips") or {}).keys()],

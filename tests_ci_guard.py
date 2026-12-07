@@ -877,12 +877,12 @@ def test_exam_day_and_n2_zero_to_120_transition_contract() -> None:
         assert fake_state["speaking_practice"]["total_reps"] == 3 and "〜ばかりだ" not in fake_state["speaking_practice"]["slips"], f"Quiet SPK failed: {fake_state['speaking_practice']}"
         assert fake_state["n2_grammar_points"][0]["status"] == "yellow" and fake_state["n2_grammar_points"][0]["streak"] == 1, f"N2G-001 mastery failed: {fake_state['n2_grammar_points'][0]}"
 
-        # 3. Isolated multi-date build_html.py dry-runs (all 22 Node self-tests per date!)
+        # 3. Isolated multi-date build_html.py dry-runs (all 52 Node self-tests per date!)
         for d_str, exp_phase, exp_track, exp_min, exp_max in (
-            ("2026-12-06", "exam_day", "N3", 12, 12),
-            ("2026-12-07", "n2_climb", "N2", 32, 36),
-            ("2026-12-20", "n2_climb", "N2", 18, 22),
-            ("2027-03-20", "n2_climb", "N2", 44, 48),
+            ("2026-12-06", "n2_climb", "N2", 13, 15),
+            ("2026-12-07", "n2_climb", "N2", 13, 15),
+            ("2026-12-20", "n2_climb", "N2", 8, 10),
+            ("2027-06-20", "n2_climb", "N2", 20, 24),
         ):
             out_html = os.path.join(td, f"sim_{d_str}.html")
             env = dict(os.environ, FORCE_STUDY_DATE=d_str, OUTPUT_HTML_PATH=out_html)
@@ -894,19 +894,21 @@ def test_exam_day_and_n2_zero_to_120_transition_contract() -> None:
             d_obj = json.loads(m_d.group(1))
             assert d_obj["phase"] == exp_phase and d_obj["track_label"] == exp_track, f"{d_str}: phase mismatch {d_obj['phase']}/{d_obj['track_label']}"
             assert exp_min <= len(d_obj["points"]) <= exp_max, f"{d_str}: deck size {len(d_obj['points'])} out of [{exp_min},{exp_max}]"
-            if d_str == "2026-12-07":
+            if d_str == "2026-12-06":
                 pids = {p["id"] for p in d_obj["points"]}
-                assert "N2G-001" in pids and "N2G-002" in pids, f"12/07 missing N2G-001/002: {sorted(pids)[:10]}"
+                assert "N2G-001" in pids, f"12/06 missing N2G-001: {sorted(pids)[:10]}"
                 n2g1 = next(p for p in d_obj["points"] if p["id"] == "N2G-001")
-                assert n2g1.get("teach_first") is True, "12/07 N2G-001 must have teach_first=True"
+                assert n2g1.get("teach_first") is True, "12/06 N2G-001 must have teach_first=True"
+                assert any((p.get("primary") or {}).get("is_long_listening") for p in d_obj["points"]), "12/06 N2 deck missing N2L long listening!"
+                assert any((p.get("primary") or {}).get("is_kanji_reading") for p in d_obj["points"]), "12/06 N2 deck missing N2R kanji reading sniper!"
 
-    # 4. N2 Day 1 Radio dry-test
+    # 4. N2 Vol.1 Radio dry-test (launches tomorrow 12/07 at 04:05 PT while 12/06 preserves today's aired episode)
     rad_out = subprocess.run(
         [sys.executable, str(BASE_DIR / "generate_daily_radio.py"), "--dry-test", "--dry-date", "2026-12-07"],
         cwd=str(BASE_DIR), check=True, capture_output=True, text=True,
     ).stdout
     assert "n2_v1_s2a" in rad_out and "n2_v1_s4_world_rare_earth" in rad_out and "phase=n2_climb" in rad_out, f"12/07 radio dry-test failed: {rad_out}"
-    print("[PASS 13/18] Exam-Day (12/06), N2 Day 1 (12/07), Europe Travel (12/20), MOCK/N3_SCORE/quiet-SPK & N2 Radio transitions verified end-to-end")
+    print("[PASS 13/44] N2 Sound-First Day 1 (12/06), Europe Travel (12/20), Sprint (06/20), MOCK/N3_SCORE/quiet-SPK & N2 Radio verified end-to-end")
 
 
 def test_cloud_sync_sandbox_isolation_guard() -> None:
@@ -2852,7 +2854,114 @@ def test_v118_choice_dependent_no_recall_veil_guard() -> None:
         pr = str(c.get("prompt") or "")
         assert "★" in pr and re.search(r"＿\s*＿\s*★\s*＿", pr), f"Malformed ★ star-order prompt in {c.get('id')}: {pr}"
 
-    print(f"[PASS 43/43] v118 choice-dependent no-recall-veil & ★ star-order typography guard ({len(star_cards)} ★ cards) verified!")
+    print(f"[PASS 43/44] v118 choice-dependent no-recall-veil & ★ star-order typography guard ({len(star_cards)} ★ cards) verified!")
+
+
+def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
+    """Gate 44 (v120): Guard July-2027 N2 Sound-First architecture (16 N2 long dialogues, 30 Kanji reading snipers, On-yomi rules, jpdeep 4th radio channel, Director Bridge zero-PII, GPT_OK/GPT_WEAK ingestion)."""
+    import os
+    import tempfile
+    import run_brain_algorithm as rba
+    from n2_prep import n2_listening_studio as n2l
+    from n2_prep import n2_vocab_architecture as n2va
+    from n2_prep import jp_deep_talk_studio as jpds
+
+    # 1. N2 Long-Dialogue Listening (16 dialogues, 問題1-5) + 30 Kanji Reading Snipers (zero em-dash, 100% opt_notes, zero spoiler)
+    l_pts = n2l.build_n2_long_listening_points()
+    r_pts = n2l.build_n2_kanji_reading_points()
+    assert len(l_pts) >= 16, f"Expected >=16 N2 long dialogues, got {len(l_pts)}"
+    assert len(r_pts) >= 30, f"Expected >=30 N2 Kanji reading snipers, got {len(r_pts)}"
+    for raw_item in n2l.N2_LONG_LISTENING_BANK:
+        turns = raw_item.get("turns") or []
+        ja_chars = sum(len(str(t[1])) for t in turns)
+        min_ch = 40 if "問題4" in str(raw_item.get("qtype_label") or "") else 140
+        assert len(turns) >= 1 and ja_chars >= min_ch, f"Bad N2L raw turns/len: {raw_item['id']} ({len(turns)} turns, {ja_chars} chars)"
+    for pt in l_pts:
+        pr = pt["primary"]
+        min_ch = 40 if "問題4" in str(pr.get("qtype_label") or "") else 140
+        assert pr.get("is_long_listening") is True and len(str(pr.get("full_ja") or "")) >= min_ch, f"Bad N2L full_ja: {pt['id']}"
+        assert pr.get("clue_zh") and pr.get("signal_words") and pr.get("key_lines"), f"Missing 4-step fields on {pt['id']}"
+        assert len(pr["choices"]) in (3, 4) and pr["answer"] in pr["choices"], f"Bad choices on {pt['id']}"
+        assert len(pr.get("opt_notes") or {}) == len(pr["choices"]), f"Missing opt_notes on {pt['id']}"
+        assert "—" not in json.dumps(pt, ensure_ascii=False), f"Em dash found in {pt['id']}"
+    for pt in r_pts:
+        pr = pt["primary"]
+        assert pr.get("is_kanji_reading") is True and pr.get("onyomi_rule"), f"Missing onyomi_rule on {pt['id']}"
+        assert len(pr["choices"]) == 4 and pr["answer"] in pr["choices"], f"Bad choices on {pt['id']}"
+        assert len(pr.get("opt_notes") or {}) == 4, f"Missing opt_notes on {pt['id']}"
+        assert "—" not in json.dumps(pt, ensure_ascii=False), f"Em dash found in {pt['id']}"
+
+    # 2. Audio manifest & on-disk MP3 sync for N2L + N2R
+    manifest = json.loads((BASE_DIR / "audio" / "audio_manifest.json").read_text(encoding="utf-8"))
+    for pt in l_pts:
+        pid = pt["id"]
+        n_opts = len(pt["primary"]["choices"])
+        req_suffixes = ["_stem.mp3", "_q.mp3", "_exp.mp3"] + [f"_opt{i}.mp3" for i in range(n_opts)]
+        for suffix in req_suffixes:
+            fname = f"{pid}{suffix}"
+            assert fname in manifest, f"Missing {fname} in audio_manifest.json"
+            fp = BASE_DIR / "audio" / fname
+            assert fp.exists() and fp.stat().st_size > 1200, f"Missing/tiny {fp}"
+    for pt in r_pts:
+        pid = pt["id"]
+        for suffix in ("_q.mp3", "_exp.mp3"):
+            fname = f"{pid}{suffix}"
+            assert fname in manifest, f"Missing {fname} in audio_manifest.json"
+            fp = BASE_DIR / "audio" / fname
+            assert fp.exists() and fp.stat().st_size > 1200, f"Missing/tiny {fp}"
+
+    # 3. jp_deep_talk_studio 3 native-speed stereo episodes & manifest
+    assert len(jpds.JP_DEEP_EPISODES) >= 3
+    jp_man_p = BASE_DIR / "audio" / "jpdeep" / "jpdeep_manifest.json"
+    assert jp_man_p.exists(), "Missing audio/jpdeep/jpdeep_manifest.json"
+    jp_man = json.loads(jp_man_p.read_text(encoding="utf-8"))
+    jp_eps = list(jp_man.values()) if (isinstance(jp_man, dict) and "episodes" not in jp_man) else (jp_man.get("episodes") or [])
+    assert len(jp_eps) >= 3
+    assert "—" not in json.dumps(jp_man, ensure_ascii=False), "Em dash found in jpdeep_manifest.json"
+    for ep in jp_eps:
+        rel = str(ep.get("audio_url") or "").split("?")[0].lstrip("./")
+        fp = BASE_DIR / rel
+        assert rel and fp.exists() and fp.stat().st_size > 50000, f"Missing/tiny jpdeep MP3: {fp}"
+        assert len(ep.get("timeline") or []) >= 8, f"Too few timeline turns in jpdeep ep {ep.get('id')}"
+
+    # 4. N2 Vocab On-yomi rules + N3 carryover traps + sw.js streaming exclusion
+    assert len(n2va.N3_CARRYOVER_READING_WORDS) >= 10
+    assert n2va.get_kanji_onyomi_rule("象徴", "しょうちょう"), "Missing exact On-yomi rule for 象徴"
+    assert n2va.get_kanji_onyomi_rule("懸念", "けねん"), "Missing exact On-yomi rule for 懸念"
+    sw_src = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
+    assert '"/audio/jpdeep/"' in sw_src, "sw.js must bypass /audio/jpdeep/ for HTTP Range streaming!"
+
+    # 5. External AI diagnosis (GPT_OK: / GPT_WEAK:) ingestion in run_brain_algorithm
+    st_ext = {
+        "grammar_points": [],
+        "n2_grammar_points": [
+            {"id": "N2G-001", "point": "〜ざるを得ない", "status": "gray", "streak": 0},
+            {"id": "N2G-002", "point": "〜かねない", "status": "yellow", "streak": 1},
+        ],
+        "_processed_log_ts": [],
+    }
+    orig_log, orig_snap = rba.LOG_PATH, rba.SNAPSHOT_PATH
+    with tempfile.TemporaryDirectory(prefix="v120_ext_") as td:
+        tlog = os.path.join(td, "practice_log.jsonl")
+        with open(tlog, "w", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": "2026-12-06T22:01:00Z", "id": "GPT_OK:N2G-001", "point": "〜ざるを得ない", "choice": "外脑实测过关", "correct": True}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({"ts": "2026-12-06T22:02:00Z", "id": "GPT_WEAK:N2G-002", "point": "〜かねない", "choice": "外脑实测待补", "correct": False}, ensure_ascii=False) + "\n")
+        rba.LOG_PATH = tlog
+        rba.SNAPSHOT_PATH = os.path.join(td, "no_snap.json")
+        try:
+            rba.apply_practice_logs(st_ext, "20261206")
+        finally:
+            rba.LOG_PATH, rba.SNAPSHOT_PATH = orig_log, orig_snap
+    assert st_ext["n2_grammar_points"][0]["status"] == "yellow" and st_ext["n2_grammar_points"][0]["streak"] == 1, f"GPT_OK failed: {st_ext['n2_grammar_points'][0]}"
+    assert st_ext["n2_grammar_points"][1]["status"] == "red" and st_ext["n2_grammar_points"][1]["streak"] == 0, f"GPT_WEAK failed: {st_ext['n2_grammar_points'][1]}"
+    assert len(st_ext.get("external_ai_diagnoses") or []) == 2
+
+    # 6. Zero-PII & Kawase Hasui Director Bridge symbols in build_html.py
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    assert "1kdDmxDwAU8bTm" not in bh_src, "Private Google Doc ID leaked into public build_html.py!"
+    for sym in ("openDirectorBridgeSheet", "buildDirectorPromptText", "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill"):
+        assert sym in bh_src, f"build_html.py missing v120 symbol: {sym}"
+    print(f"[PASS 44/44] v120 July-2027 N2 Sound-First Architecture ({len(l_pts)} N2L + {len(r_pts)} N2R + 3 jpdeep + Director Bridge + GPT_OK/GPT_WEAK) verified!")
 
 
 def main() -> int:
@@ -2899,7 +3008,8 @@ def main() -> int:
     test_v117_wave14_anti_verbatim_repeat_and_listening_freshness()
     test_v118_proactive_2card_safety_runway_guard()
     test_v118_choice_dependent_no_recall_veil_guard()
-    print("[ALL PASS] tests_ci_guard.py 43/43 gates green!")
+    test_v120_n2_sound_first_and_director_bridge_guard()
+    print("[ALL PASS] tests_ci_guard.py 44/44 gates green!")
     return 0
 
 
