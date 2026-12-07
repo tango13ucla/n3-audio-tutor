@@ -2955,12 +2955,26 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     assert st_ext["n2_grammar_points"][1]["status"] == "red" and st_ext["n2_grammar_points"][1]["streak"] == 0, f"GPT_WEAK failed: {st_ext['n2_grammar_points'][1]}"
     assert len(st_ext.get("external_ai_diagnoses") or []) == 2
 
-    # 6. Zero-PII & Kawase Hasui Director Bridge + v123 Visual Ledger + same-day sw.js edition check in build_html.py
+    # 6. Zero-PII & Kawase Hasui Director Bridge + v123 Visual Ledger + v124 ChatGPT Immersion + v125 Intensive Listening Studio + same-day sw.js edition check in build_html.py
     bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
     assert not re.search(r"docs\.google\.com/document/d/[A-Za-z0-9_-]{15,}", bh_src), "Private Google Doc URL leaked into public build_html.py!"
-    for sym in ("openDirectorBridgeSheet", "buildDirectorPromptText", "buildChatGptLaunchUrl", "onDirectAiLaunch", "https://chatgpt.com/?q=", "ingestExternalAiFromParams", "getMergedExtAiContext", "commitExternalAiSync", "dir-pulse-list", "dir-auto-pill", "hasui-dash-vista", "pillar-enso", "hasui-empty-plate", "li-pip", "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill", "sw_cache_ver"):
-        assert sym in bh_src, f"build_html.py missing v124 symbol: {sym}"
+    for sym in (
+        "openDirectorBridgeSheet", "buildDirectorPromptText", "buildChatGptLaunchUrl", "onDirectAiLaunch",
+        "https://chatgpt.com/?q=", "ingestExternalAiFromParams", "getMergedExtAiContext", "commitExternalAiSync",
+        "dir-pulse-list", "dir-auto-pill", "hasui-dash-vista", "pillar-enso", "hasui-empty-plate", "li-pip",
+        "parseAndSyncDirectorDiagnosis", "pauseJpDeepSilently", "vc-ear-orb", "vc-onyomi-pill", "sw_cache_ver",
+        "renderListeningScrubberHTML", "playListeningTurn", "pauseListeningInPlace", "seekListeningTo",
+        "nudgeListeningSec", "toggleListeningLoop", "toggleListeningVeil", "playListeningKeyLine", "playListeningOptionAudio",
+    ):
+        assert sym in bh_src, f"build_html.py missing v126 symbol: {sym}"
     assert "N3〜N5" in bh_src and "?ext=gpt" in bh_src and "待たずに" in bh_src and "Google Drive" in bh_src, "build_html.py missing N3-N5 Japanese immersion or per-turn auto-log Google Drive rule!"
+    assert len(getattr(n2l, "N2_LISTENING_LEXICON", {}) or {}) >= 200, "N2_LISTENING_LEXICON incomplete!"
+    am_path = BASE_DIR / "audio" / "audio_manifest.json"
+    if am_path.exists():
+        am_data = json.loads(am_path.read_text(encoding="utf-8"))
+        for _lid in ("N2L-001", "N2L-002", "N2L-004"):
+            _lp = (am_data.get(f"meta:{_lid}") or {}).get("listen_parts") or {}
+            assert _lp.get("turn_timings") and _lp.get("stem_dur"), f"audio_manifest missing exact turn_timings for {_lid}"
 
     # 7. Grok N2 Light 1-Minute Cloud Brief (schema v2, 4 targets, 8 reading words, non-empty grammar hooks, zero em dashes, zero PII)
     gb_json_p = BASE_DIR / "grok_daily_brief.json"
@@ -2977,7 +2991,7 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
     assert "—" not in gb_md and "——" not in gb_md, "Em dash leaked into grok_daily_brief.md!"
     assert not re.search(r"docs\.google\.com/document/d/[A-Za-z0-9_-]{15,}", gb_md) and "@gmail.com" not in gb_md, "Private Doc URL or email leaked into grok_daily_brief.md!"
     assert "（画面：）" not in gb_md and "3. JLPT 词汇 Bot" in gb_md and "1. JLPT 语法 Bot" in gb_md, "grok_daily_brief.md malformed!"
-    print(f"[PASS 44/44] v124 N2 N3-N5 Japanese ChatGPT Immersion + Bidirectional ChatGPT/Grok Sync + Visual Ledger ({len(l_pts)} N2L + {len(r_pts)} N2R + 3 jpdeep) verified!")
+    print(f"[PASS 44/44] v125 Intensive Listening Studio + ChatGPT Immersion + Visual Ledger ({len(l_pts)} N2L + {len(r_pts)} N2R + {len(n2l.N2_LISTENING_LEXICON)} N2L lex) verified!")
 
 
 def main() -> int:

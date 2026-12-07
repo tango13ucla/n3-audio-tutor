@@ -451,6 +451,161 @@ def stitch_turns(turns: list, clip_lookup: dict, silence_lookup: dict, out_path:
     return os.path.exists(out_path) and os.path.getsize(out_path) > 0
 
 
+def _ja_mora_weight(text: str) -> float:
+    w = 0.0
+    for ch in str(text or ""):
+        if "\u4e00" <= ch <= "\u9fff":
+            w += 1.75
+        elif ch in "。？！?!":
+            w += 4.5
+        elif ch in "、，,":
+            w += 1.8
+        elif ch.strip():
+            w += 1.0
+    return max(w, 4.0)
+
+
+def align_stem_turn_timings(mp3_path: str, stem_turns: list) -> tuple[float, list[list[float]]]:
+    """Extract millisecond-accurate [start, end] timestamps for each speech turn in a stitched listening stem MP3."""
+    if not mp3_path or not os.path.exists(mp3_path) or not shutil.which("ffprobe") or not shutil.which("ffmpeg"):
+        return 0.0, []
+    speech_texts: list[str] = []
+    gap_targets: list[float] = []
+    pending_gap = 0.0
+    for spk, val in (stem_turns or []):
+        if spk == "PAUSE":
+            pending_gap += float(val or 0.0)
+        else:
+            txt = str(val or "").strip()
+            if not txt:
+                continue
+            if speech_texts:
+                gap_targets.append(pending_gap if pending_gap > 0.05 else 0.22)
+            speech_texts.append(txt)
+            pending_gap = 0.0
+    if not speech_texts:
+        return 0.0, []
+    try:
+        dur = float(
+            subprocess.check_output(
+                [
+                    "ffprobe", "-v", "error", "-show_entries", "format=duration",
+                    "-of", "default=noprint_wrappers=1:nokey=1", mp3_path,
+                ],
+                text=True,
+            ).strip()
+        )
+    except Exception:
+        return 0.0, []
+    n = len(speech_texts)
+    if n == 1:
+        return round(dur, 2), [[0.0, round(dur, 2)]]
+    try:
+        proc = subprocess.run(
+            ["ffmpeg", "-i", mp3_path, "-af", "silencedetect=noise=-60dB:d=0.15", "-f", "null", "-"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        gaps: list[tuple[float, float, float]] = []
+        cur_s = None
+        for line in proc.stderr.splitlines():
+            m1 = re.search(r"silence_start:\s*([0-9.]+)", line)
+            m2 = re.search(r"silence_end:\s*([0-9.]+)\s*\|\s*silence_duration:\s*([0-9.]+)", line)
+            if m1:
+                cur_s = float(m1.group(1))
+            if m2 and cur_s is not None:
+                gaps.append((cur_s, float(m2.group(1)), float(m2.group(2))))
+                cur_s = None
+    except Exception:
+        gaps = []
+
+    weights = [_ja_mora_weight(t) for t in speech_texts]
+    tot_w = sum(weights) or 1.0
+    cands = [g for g in gaps if g[0] > 0.35 and g[1] < dur - 0.35]
+    K = n - 1
+    M = len(cands)
+    if M < K:
+        cur = 0.0
+        out = []
+        for w in weights:
+            seg = dur * (w / tot_w)
+            out.append([round(cur, 2), round(min(dur, cur + seg), 2)])
+            cur += seg
+        return round(dur, 2), out
+
+    speech_tot = max(1.0, dur - sum(gap_targets))
+    exp_durs = [speech_tot * (w / tot_w) for w in weights]
+    INF = 1e18
+    dp = [[INF] * M for _ in range(K)]
+    parent = [[-1] * M for _ in range(K)]
+
+    def _gap_pen(gd: float, tgt: float) -> float:
+        return ((abs(gd - tgt)) / 0.08) ** 2 * 1.4
+
+    for j in range(M):
+        actual_d = cands[j][0]
+        if actual_d < 0.30:
+            continue
+        dp[0][j] = ((actual_d - exp_durs[0]) / max(1.1, exp_durs[0] * 0.35)) ** 2 + _gap_pen(cands[j][2], gap_targets[0])
+
+    for k in range(1, K):
+        tgt_g = gap_targets[k] if k < len(gap_targets) else 0.22
+        for j in range(k, M):
+            best_c = INF
+            best_p = -1
+            gp = _gap_pen(cands[j][2], tgt_g)
+            for p_idx in range(k - 1, j):
+                if dp[k - 1][p_idx] >= INF:
+                    continue
+                actual_d = cands[j][0] - cands[p_idx][1]
+                if actual_d < 0.30:
+                    continue
+                cost = dp[k - 1][p_idx] + ((actual_d - exp_durs[k]) / max(1.1, exp_durs[k] * 0.35)) ** 2 + gp
+                if cost < best_c:
+                    best_c = cost
+                    best_p = p_idx
+            dp[k][j] = best_c
+            parent[k][j] = best_p
+
+    best_total = INF
+    best_last = -1
+    for j in range(K - 1, M):
+        if dp[K - 1][j] >= INF:
+            continue
+        actual_d = dur - cands[j][1]
+        if actual_d < 0.30:
+            continue
+        cost = dp[K - 1][j] + ((actual_d - exp_durs[K]) / max(1.1, exp_durs[K] * 0.35)) ** 2
+        if cost < best_total:
+            best_total = cost
+            best_last = j
+
+    if best_last < 0:
+        cur = 0.0
+        out = []
+        for w in weights:
+            seg = dur * (w / tot_w)
+            out.append([round(cur, 2), round(min(dur, cur + seg), 2)])
+            cur += seg
+        return round(dur, 2), out
+
+    chosen = []
+    cur_j = best_last
+    for k in range(K - 1, -1, -1):
+        chosen.append(cands[cur_j])
+        cur_j = parent[k][cur_j]
+    chosen.reverse()
+    timings = []
+    prev_t = 0.0
+    for gs, ge, _ in chosen:
+        timings.append([round(prev_t, 2), round(gs, 2)])
+        prev_t = ge
+    timings.append([round(prev_t, 2), round(dur, 2)])
+    return round(dur, 2), timings
+
+
+
 _Q_BLANK_SPLIT_RE = re.compile(
     r"(?:[（(]\s*　*\s*[）)]|(?:[＿_]\s*)+★(?:\s*[＿_])+|[＿_]{2,})"
 )
@@ -755,7 +910,12 @@ async def main():
                     if old_manifest.get(o_fn) != o_h or not os.path.exists(os.path.join(AUDIO_DIR, o_fn)):
                         to_build_lp[o_fn] = o_turns
                     opt_files.append((c_label, o_fn))
-                listen_specs[qid] = {"stem_fn": stem_fn, "opt_spk": opt_spk, "opt_files": opt_files}
+                listen_specs[qid] = {
+                    "stem_fn": stem_fn,
+                    "opt_spk": opt_spk,
+                    "opt_files": opt_files,
+                    "stem_turns": stem_expanded,
+                }
 
         # Zen v20 Natural Direct-to-Chinese Answer Audio: ZERO robotic filler ("考语法"), natural tutor reasoning!
         direct_turns = build_direct_exp_turns(qid, card, card_meta_lookup.get(qid))
@@ -911,7 +1071,20 @@ async def main():
                 )
                 if all_lp_exist:
                     stem_ver = new_manifest.get(stem_fn, hashes_lp.get(stem_fn, ""))[:8]
-                    meta_entry["listen_parts"] = {
+                    old_lp = (old_manifest.get(f"meta:{qid}") or {}).get("listen_parts") or {}
+                    old_stem_same = (old_lp.get("stem") == f"./audio/{stem_fn}?v={stem_ver}") and (stem_fn not in built_lp_ok)
+                    t_timings = old_lp.get("turn_timings") if old_stem_same else None
+                    s_dur = old_lp.get("stem_dur") if old_stem_same else None
+                    if not t_timings or not s_dur:
+                        s_dur, t_timings = align_stem_turn_timings(
+                            os.path.join(AUDIO_DIR, stem_fn),
+                            lspec.get("stem_turns") or [],
+                        )
+                    speech_only = [str(v).strip() for s, v in (lspec.get("stem_turns") or []) if s != "PAUSE" and str(v).strip()]
+                    q_ja_txt = ""
+                    if len(speech_only) >= 2 and re.search(r"(?:ますか|ですか|でしょうか|いますか|しましたか|りますか)[。？?]?$", speech_only[-1]):
+                        q_ja_txt = speech_only[-1]
+                    lp_obj = {
                         "stem": f"./audio/{stem_fn}?v={stem_ver}",
                         "nums": [f"./audio/{nf}" for nf in num_fns],
                         "opts": {
@@ -919,6 +1092,13 @@ async def main():
                             for c_lbl, ofn in lspec["opt_files"]
                         },
                     }
+                    if s_dur:
+                        lp_obj["stem_dur"] = s_dur
+                    if t_timings:
+                        lp_obj["turn_timings"] = t_timings
+                    if q_ja_txt:
+                        lp_obj["q_ja"] = q_ja_txt
+                    meta_entry["listen_parts"] = lp_obj
             new_manifest[f"meta:{qid}"] = meta_entry
 
     # Word pronunciations across full sentence & phrase lexicon

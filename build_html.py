@@ -146,6 +146,13 @@ for fam in KANA_ADVERBS_36:
                     "zh": ad.get("zh", ""),
                     "tip": ad.get("colloc", ""),
                 }
+try:
+    from n2_prep.n2_listening_studio import N2_LISTENING_LEXICON as _N2L_LEX
+    for _nlw, _nlinfo in _N2L_LEX.items():
+        if _nlw not in merged_raw_words:
+            merged_raw_words[_nlw] = dict(_nlinfo)
+except Exception:
+    pass
 
 _vc_word_audio_early = audio_manifest.get("vocab_cards", {})
 rich_words = {}
@@ -159,8 +166,8 @@ for surf, info in merged_raw_words.items():
         thl, ttag, opq = analyze_kanji_reading_trap(
             surf, kana_val, str(entry.get("zh") or ""), str(entry.get("head") or "")
         )
-        entry["trap_hl"] = thl
-        entry["trap_tag"] = ttag
+        entry["trap_hl"] = thl or entry.get("trap_hl", "")
+        entry["trap_tag"] = ttag or entry.get("trap_tag", "")
         entry["zh_opaque"] = opq
     mn = get_pronunciation_mnemonic(surf, str(entry.get("head") or ""))
     if mn:
@@ -2657,7 +2664,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v125"
+SW_CACHE_NAME = "n3-studio-tutor-v126"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -3980,17 +3987,59 @@ html = r"""<!DOCTYPE html>
   .dlg {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
+  }
+  .dlg.is-long {
+    gap: 5px;
   }
   .dlg-row {
     display: grid;
     grid-template-columns: auto 1fr;
     column-gap: 10px;
     align-items: baseline;
+    padding: 6px 9px 6px 10px;
+    margin: 0;
+    border-radius: 6px;
+    border-left: 2.5px solid transparent;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .dlg-row.is-clickable {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dlg-row.is-clickable:active {
+    background: var(--soft-bg);
+  }
+  .dlg-row.is-speaking {
+    border-left-color: var(--ochre);
+    background: var(--slip-bg);
+  }
+  .dlg-row.is-speaking .dlg-who {
+    color: var(--ochre);
+    border-color: color-mix(in srgb, var(--ochre) 52%, transparent);
+  }
+  .dlg-row.is-looped .dlg-who::after {
+    content: " ↻";
+    font-size: 10px;
+    color: var(--ochre);
+  }
+  .dlg-row.is-q-row {
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+  }
+  .dlg-row.is-q-row .dlg-who {
+    color: var(--moss);
+    border-color: var(--moss-border);
+  }
+  .dlg-row.is-q-row .dlg-ja {
+    font-family: var(--serif-jp);
+    font-size: 16px;
+    color: var(--ink-2);
   }
   .dlg-who {
     font-family: var(--sans);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--ink-3);
     text-align: center;
@@ -4003,14 +4052,32 @@ html = r"""<!DOCTYPE html>
     line-height: 22px;
     height: 22px;
     transform: translateY(-2px);
+    transition: color 0.16s ease, border-color 0.16s ease;
   }
   .dlg-ja {
     font-family: var(--sans-jp);
-    font-size: 18.5px;
+    font-size: 18px;
     font-weight: 400;
-    line-height: 1.62;
+    line-height: 1.58;
     letter-spacing: 0.02em;
     color: var(--sumi);
+    transition: filter 0.22s ease, opacity 0.22s ease;
+  }
+  .dlg.is-long .dlg-ja {
+    font-size: 16.5px;
+    line-height: 1.54;
+  }
+  .dlg.is-veiled .dlg-row:not(.is-peeked) .dlg-ja {
+    filter: blur(5.5px);
+    opacity: 0.36;
+    user-select: none;
+  }
+  .dlg.is-veiled .dlg-row:not(.is-peeked) .w-tok {
+    pointer-events: none;
+  }
+  .dlg.is-veiled .dlg-row.is-peeked .dlg-ja {
+    filter: none;
+    opacity: 1;
   }
   .dlg-row.is-ans .dlg-who {
     color: var(--moss);
@@ -4023,6 +4090,10 @@ html = r"""<!DOCTYPE html>
     color: var(--ink-3);
     line-height: 1.52;
     letter-spacing: 0.01em;
+  }
+  #tutor-view .focal-space.has-more-below {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 26px), transparent 100%);
   }
   .res-point-head {
     display: flex;
@@ -11268,7 +11339,7 @@ html = r"""<!DOCTYPE html>
   .n2-clue-txt {
     font-size: 14px;
     line-height: 1.65;
-    color: var(--ink);
+    color: var(--sumi);
     margin: 0 0 12px;
   }
   .n2-clue-actions {
@@ -11279,7 +11350,7 @@ html = r"""<!DOCTYPE html>
   .n2-clue-btn {
     border: 1px solid var(--hairline-strong);
     background: transparent;
-    color: var(--ink);
+    color: var(--sumi);
     border-radius: 6px;
     padding: 7px 12px;
     font-size: 12.5px;
@@ -11302,7 +11373,7 @@ html = r"""<!DOCTYPE html>
     border-radius: 6px;
     background: var(--slip-bg);
     border: 1px solid var(--hairline);
-    border-left: 2.5px solid var(--ink-soft);
+    border-left: 2.5px solid var(--ink-3);
     box-shadow: inset 0 1px 0 var(--card-rim);
     text-align: left;
   }
@@ -11316,7 +11387,7 @@ html = r"""<!DOCTYPE html>
   .n2-onyomi-txt {
     font-size: 13px;
     line-height: 1.6;
-    color: var(--ink);
+    color: var(--sumi);
     margin: 0;
   }
   .n2-note-grid {
@@ -11326,39 +11397,217 @@ html = r"""<!DOCTYPE html>
     border: 1px dashed var(--hairline-strong);
     font-size: 12.5px;
     line-height: 1.55;
-    color: var(--ink-soft);
+    color: var(--ink-3);
     text-align: left;
   }
   .n2-keylines-wrap {
-    margin: 10px 0 4px;
+    margin: 10px 0 6px;
     text-align: left;
   }
   .n2-keyline-row {
     display: block;
     width: 100%;
     text-align: left;
+    white-space: normal;
+    word-break: auto-phrase;
+    overflow-wrap: break-word;
     margin-top: 6px;
-    padding: 9px 12px;
+    padding: 10px 12px;
     border-radius: 6px;
     background: var(--slip-bg);
     border: 1px solid var(--hairline);
     border-left: 2.5px solid var(--moss);
     cursor: pointer;
-    color: var(--ink);
+    color: var(--sumi);
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .n2-keyline-row.is-speaking {
+    border-left-color: var(--ochre);
+    background: var(--soft-bg);
   }
   .n2-keyline-ja {
     display: block;
     font-family: var(--serif-jp);
     font-size: 13.5px;
-    line-height: 1.55;
-    color: var(--ink);
+    line-height: 1.58;
+    white-space: normal;
+    overflow-wrap: break-word;
+    color: var(--sumi);
   }
   .n2-keyline-zh {
     display: block;
     font-size: 12px;
-    line-height: 1.45;
-    color: var(--ink-soft);
-    margin-top: 3px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: break-word;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+
+  /* v124 Kawase Hasui Intensive Listening Scrubber Console (Zero-Swipe-Conflict) */
+  .lis-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 2px 0 8px;
+    touch-action: pan-y;
+  }
+  .lis-dock.is-inline-blind {
+    width: min(320px, 100%);
+    margin: 14px auto 0;
+    padding: 6px 2px 2px;
+  }
+  .listen-medallion-wrap .lis-dock.is-inline-blind .lis-play-btn {
+    display: none;
+  }
+  .n2-clue-card .lis-dock.is-inline-blind {
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 2px 0 6px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .lis-scrub-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+  }
+  .lis-play-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--slip-bg);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    color: var(--sumi);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 0;
+    transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+  }
+  .lis-play-btn svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+  .lis-play-btn.playing {
+    border-color: color-mix(in srgb, var(--ochre) 55%, transparent);
+    color: var(--ochre);
+  }
+  .lis-scrub-hit {
+    position: relative;
+    flex: 1;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .lis-track {
+    position: relative;
+    width: 100%;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--hairline-strong);
+    overflow: visible;
+  }
+  .lis-tick {
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 7px;
+    background: var(--ink-3);
+    opacity: 0.34;
+    pointer-events: none;
+    transform: translateX(-0.5px);
+  }
+  .lis-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    border-radius: 99px;
+    background: var(--ochre);
+    pointer-events: none;
+  }
+  .lis-thumb {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--ochre);
+    border: 1.5px solid var(--sheet-top);
+    box-shadow: 0 1px 4px rgba(10, 18, 30, 0.28);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: transform 0.12s ease;
+  }
+  .lis-scrub-hit.is-dragging .lis-thumb {
+    transform: translate(-50%, -50%) scale(1.28);
+  }
+  .lis-time {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+    min-width: 68px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .tutor-aux-row.lis-aux {
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px 2px;
+    min-height: 26px;
+  }
+  .lis-aux .rate-btn {
+    padding: 4px 6px;
+    font-size: 13px;
+    color: var(--ink-3);
+    border-radius: 6px;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .lis-aux .rate-btn.is-on,
+  .lis-aux .rate-btn.playing {
+    color: var(--ochre);
+    font-weight: 500;
+  }
+  .opt-row.is-playable {
+    cursor: pointer;
+    padding: 6px 8px 6px 10px;
+    margin: 0;
+    border-radius: 6px;
+    border-left: 2.5px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .opt-row.is-playable:active {
+    background: var(--soft-bg);
+  }
+  .opt-row.is-opt-speaking {
+    border-left-color: var(--ochre);
+    background: var(--slip-bg);
+  }
+  @media (max-height: 700px) {
+    .dlg.is-long .dlg-ja {
+      font-size: 15.5px;
+      line-height: 1.48;
+    }
+    .lis-dock {
+      padding: 0 0 6px;
+      gap: 2px;
+    }
+    .lis-scrub-row {
+      min-height: 32px;
+    }
   }
   .vc-ear-orb-wrap {
     display: flex;
@@ -14682,6 +14931,7 @@ function setupCurrentTurn(forcedId) {
   activeQuizObj = getQuizForPoint(p, ps);
   const attemptSalt = (ps.wrongCount || 0) * 7 + (ps.passStreak || 0) * 3 + 1;
   currentChoices = prepareChoices(activeQuizObj, attemptSalt, ps);
+  if (syncStampReady && typeof resetListeningViewFlags === "function") resetListeningViewFlags();
   if (syncStampReady) saveAdaptiveState();
 }
 setupCurrentTurn((A.cur && A.pts[A.cur] && A.pts[A.cur].status !== "green") ? A.cur : undefined);
@@ -15121,16 +15371,29 @@ function splitSpeakerLines(text) {
   });
 }
 
-function renderDialogueHTML(fullJa, ans, zh) {
+function renderDialogueHTML(fullJa, ans, zh, qObj) {
   const ja = splitSpeakerLines(fullJa);
   if (ja.length < 2 || ja.some(l => !l.who)) return "";
   const zl = splitSpeakerLines(zh);
   const zhOk = zl.length === ja.length && zl.every(l => l.who);
-  return `<div class="dlg">${ja.map((l, i) => {
+  const interactive = !!(qObj && qObj.is_listening);
+  const isLong = ja.length >= 5 || !!(qObj && qObj.is_long_listening);
+  const qJa = interactive ? String(qObj.question_ja || (qObj.listen_parts && qObj.listen_parts.q_ja) || "").trim() : "";
+  const dlgCls = `dlg${isLong ? " is-long" : ""}${interactive && lisVeilOn ? " is-veiled" : ""}`;
+  const rowsHtml = ja.map((l, i) => {
     const isAns = ans && l.text.indexOf(ans) >= 0;
     const zhTxt = zhOk ? zl[i].text.replace(/^「|」$/g, "") : "";
-    return `<div class="dlg-row${isAns ? " is-ans" : ""}"><span class="dlg-who">${escapeHtml(l.who)}</span><div><div class="dlg-ja">${renderJapaneseWithHighlight(l.text, isAns ? ans : "")}</div>${zhTxt ? `<div class="dlg-zh">${escapeHtml(zhTxt)}</div>` : ""}</div></div>`;
-  }).join("")}</div>${!zhOk && zh ? `<p class="result-zh">${escapeHtml(zh)}</p>` : ""}`;
+    const spkCls = (interactive && lisActiveTurn === i) ? " is-speaking" : "";
+    const lpCls = (interactive && lisLoopTurn === i) ? " is-looped" : "";
+    const pkCls = (interactive && lisVeilOn && lisPeekedTurn === i) ? " is-peeked" : "";
+    const clickAttrs = interactive ? ` data-turn-idx="${i}" onclick="playListeningTurn(${i}, event)"` : "";
+    return `<div class="dlg-row${interactive ? " is-clickable" : ""}${isAns ? " is-ans" : ""}${spkCls}${lpCls}${pkCls}"${clickAttrs}><span class="dlg-who">${escapeHtml(l.who)}</span><div><div class="dlg-ja">${renderJapaneseWithHighlight(l.text, isAns ? ans : "")}</div>${zhTxt ? `<div class="dlg-zh">${escapeHtml(zhTxt)}</div>` : ""}</div></div>`;
+  }).join("");
+  const qIdx = ja.length;
+  const qRowHtml = qJa
+    ? `<div class="dlg-row is-clickable is-q-row${lisActiveTurn === qIdx ? " is-speaking" : ""}${lisLoopTurn === qIdx ? " is-looped" : ""}${lisVeilOn && lisPeekedTurn === qIdx ? " is-peeked" : ""}" data-turn-idx="${qIdx}" onclick="playListeningTurn(${qIdx}, event)"><span class="dlg-who">問</span><div><div class="dlg-ja">${annotateJapanese(qJa)}</div></div></div>`
+    : "";
+  return `<div class="${dlgCls}" id="lis-dlg-box">${rowsHtml}${qRowHtml}</div>${!zhOk && zh ? `<p class="result-zh">${escapeHtml(zh)}</p>` : ""}`;
 }
 
 const audioBlobMap = new Map();
@@ -15168,6 +15431,115 @@ function warmAudio(url) {
 
 let qPlaybackRate = 1.0;
 
+// ================= v124 KAWASE HASUI INTENSIVE LISTENING STUDIO ENGINE =================
+const LIS_PLAY_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>`;
+const LIS_PAUSE_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+let lisPosMap = {};
+let lisLoadedQid = "";
+let lisLoadedStemMode = false;
+let lisPendingSeek = null;
+let lisLoopTurn = -1;
+let lisStopAtSec = null;
+let lisLoopTimer = null;
+let lisVeilOn = false;
+let lisPeekedTurn = -1;
+let lisActiveTurn = -1;
+let lisScrubDragging = false;
+let lisLastManualScrollAt = 0;
+let lisPlayingOptIdx = -1;
+let lisPlayingKeyIdx = -1;
+
+function fmtLisTime(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${r < 10 ? "0" : ""}${r}`;
+}
+
+function getListeningStemUrl(qObj) {
+  if (!qObj) return "";
+  return (qObj.listen_parts && qObj.listen_parts.stem) || qObj.q_audio || "";
+}
+
+function isClueVeilActiveFor(qObj) {
+  if (!qObj || !qObj.is_listening || !qObj.is_long_listening) return false;
+  if (viewStage !== "result") return false;
+  const isUns = pickedVal === "__UNSURE__";
+  const isOk = !isUns && pickedVal === qObj.answer;
+  return (!isOk || isUns) && (longTranscriptRevealedId !== qObj.id);
+}
+
+function getListeningDuration(qObj) {
+  if (!qObj) return 15;
+  if (lisLoadedQid === qObj.id && lisLoadedStemMode && player.duration && isFinite(player.duration) && player.duration > 0.5) {
+    return player.duration;
+  }
+  if (qObj.listen_parts && Number(qObj.listen_parts.stem_dur) > 0.5) {
+    return Number(qObj.listen_parts.stem_dur);
+  }
+  const len = String(qObj.full_ja || "").length;
+  return Math.max(8, Math.round(len * 0.17));
+}
+
+function getCurrentListeningTime(qObj) {
+  if (!qObj) return 0;
+  if (lisLoadedQid === qObj.id && lisLoadedStemMode && activeKind === "q") {
+    const t = Number(player.currentTime);
+    if (isFinite(t) && t >= 0) return t;
+  }
+  return Math.max(0, Number(lisPosMap[qObj.id] || 0));
+}
+
+function getListeningTurnTimings(qObj, durHint) {
+  if (!qObj) return [];
+  const lp = qObj.listen_parts;
+  if (lp && Array.isArray(lp.turn_timings) && lp.turn_timings.length) {
+    return lp.turn_timings;
+  }
+  const lines = splitSpeakerLines(qObj.full_ja);
+  const qJa = String(qObj.question_ja || (lp && lp.q_ja) || "").trim();
+  const texts = lines.map(l => l.text);
+  if (qJa) texts.push(qJa);
+  if (!texts.length) return [];
+  const dur = Math.max(2, Number(durHint || getListeningDuration(qObj)));
+  const weights = texts.map(t => Math.max(4, String(t || "").length));
+  const tot = weights.reduce((a, b) => a + b, 0) || 1;
+  let cur = 0;
+  return weights.map(w => {
+    const seg = dur * (w / tot);
+    const out = [Number(cur.toFixed(2)), Number(Math.min(dur, cur + seg).toFixed(2))];
+    cur += seg;
+    return out;
+  });
+}
+
+function findTurnIndexAtTime(qObj, sec) {
+  const timings = getListeningTurnTimings(qObj, getListeningDuration(qObj));
+  if (!timings.length) return -1;
+  const t = Math.max(0, Number(sec) || 0);
+  for (let i = 0; i < timings.length; i++) {
+    if (t >= timings[i][0] - 0.15 && t <= timings[i][1] + 0.18) return i;
+  }
+  for (let i = timings.length - 1; i >= 0; i--) {
+    if (t >= timings[i][0]) return i;
+  }
+  return 0;
+}
+
+function resetListeningViewFlags() {
+  lisLoopTurn = -1;
+  lisStopAtSec = null;
+  lisVeilOn = false;
+  lisPeekedTurn = -1;
+  lisActiveTurn = -1;
+  lisPlayingOptIdx = -1;
+  lisPlayingKeyIdx = -1;
+  if (lisLoopTimer) {
+    clearTimeout(lisLoopTimer);
+    lisLoopTimer = null;
+  }
+}
+
 function applyPlaybackRate(kind) {
   const rate = (kind === "exp" || kind === "teach" || kind === "done")
     ? expSpeed
@@ -15197,29 +15569,67 @@ function cycleExpSpeed() {
 let listenSeqQueue = [];
 let listenSeqTimer = null;
 
+function pauseListeningInPlace() {
+  if (lisLoopTimer) {
+    clearTimeout(lisLoopTimer);
+    lisLoopTimer = null;
+  }
+  if (listenSeqTimer) {
+    clearTimeout(listenSeqTimer);
+    listenSeqTimer = null;
+  }
+  if (lisLoadedQid && lisLoadedStemMode && activeKind === "q") {
+    const t = Number(player.currentTime);
+    if (isFinite(t) && t >= 0) lisPosMap[lisLoadedQid] = t;
+  }
+  try { player.pause(); } catch (e) {}
+  syncAudioButtons();
+  syncListeningStudioUI();
+}
+
 function stopQuizAudio() {
+  if (lisLoadedQid && lisLoadedStemMode && activeKind === "q") {
+    const t = Number(player.currentTime);
+    if (isFinite(t) && t > 0) lisPosMap[lisLoadedQid] = t;
+  }
   playReqSeq += 1;
   listenSeqQueue = [];
-  qPlaybackRate = 1.0;
+  lisStopAtSec = null;
+  lisPendingSeek = null;
+  lisPlayingOptIdx = -1;
+  lisPlayingKeyIdx = -1;
   clearQuizRecallTimer();
   if (listenSeqTimer) {
     clearTimeout(listenSeqTimer);
     listenSeqTimer = null;
   }
+  if (lisLoopTimer) {
+    clearTimeout(lisLoopTimer);
+    lisLoopTimer = null;
+  }
   try {
     player.pause();
-    player.currentTime = 0;
+    if (!lisLoadedStemMode) player.currentTime = 0;
     wordPlayer.pause();
   } catch (e) {}
   activeKind = null;
   syncAudioButtons();
+  syncListeningStudioUI();
 }
 
-function startResolvedClip(srcUrl, kind, seq) {
+function startResolvedClip(srcUrl, kind, seq, startSecOpt) {
   if (seq !== playReqSeq) return;
   activeKind = kind;
-  player.src = srcUrl;
-  player.currentTime = 0;
+  const wantSeek = (typeof startSecOpt === "number" && isFinite(startSecOpt) && startSecOpt > 0.04) ? startSecOpt : 0;
+  const sameSrc = (player.src && (player.src === srcUrl || player.src.endsWith(srcUrl.replace(/^\.\//, "/"))));
+  if (sameSrc && kind === "q" && lisLoadedStemMode && player.readyState >= 1) {
+    lisPendingSeek = null;
+    try { player.currentTime = wantSeek; } catch (e) {}
+  } else {
+    lisPendingSeek = wantSeek > 0 ? wantSeek : null;
+    player.src = srcUrl;
+    try { player.currentTime = wantSeek; } catch (e) {}
+  }
   applyPlaybackRate(kind);
   const pr = player.play();
   if (pr && typeof pr.catch === "function") {
@@ -15228,27 +15638,34 @@ function startResolvedClip(srcUrl, kind, seq) {
         listenSeqQueue = [];
         activeKind = null;
         syncAudioButtons();
+        syncListeningStudioUI();
       }
     });
   }
   syncAudioButtons();
+  syncListeningStudioUI();
 }
 
-function stepListeningSequence(seq) {
+function stepListeningSequence(seq, stemStartSecOpt) {
   if (seq !== playReqSeq) return;
   if (!listenSeqQueue.length) {
     activeKind = null;
+    lisLoadedStemMode = false;
     syncAudioButtons();
+    syncListeningStudioUI();
     return;
   }
   const item = listenSeqQueue.shift();
+  const isStemItem = !!item.isStem;
+  lisLoadedStemMode = isStemItem;
   const runUrl = url => {
     if (seq !== playReqSeq) return;
+    const seekSec = isStemItem ? (stemStartSecOpt || 0) : 0;
     if (audioBlobMap.has(url)) {
-      startResolvedClip(audioBlobMap.get(url), "q", seq);
+      startResolvedClip(audioBlobMap.get(url), "q", seq, seekSec);
     } else {
       warmAudio(url);
-      startResolvedClip(url, "q", seq);
+      startResolvedClip(url, "q", seq, seekSec);
     }
   };
   if (item.waitMs > 0) {
@@ -15261,24 +15678,36 @@ function stepListeningSequence(seq) {
   }
 }
 
-function playQuizQuestionAudio(qObj, toggleIfSame, rateOverride) {
+function startListeningStem(qObj, startSec, opts) {
   if (!qObj) return;
-  const nextRate = (typeof rateOverride === "number" && rateOverride > 0) ? rateOverride : 1.0;
-  const isSameRate = Math.abs((qPlaybackRate || 1.0) - nextRate) < 0.02;
-  if (toggleIfSame && isSameRate && activeKind === "q" && (!player.paused || listenSeqQueue.length > 0 || listenSeqTimer)) {
-    stopQuizAudio();
-    return;
+  const cfg = opts || {};
+  if (!radioPlayer.paused) radioPlayer.pause();
+  try { if (typeof pauseGpodSilently === "function") pauseGpodSilently(); } catch (e) {}
+  try { if (typeof pauseSleepSilently === "function") pauseSleepSilently(); } catch (e) {}
+  try { if (typeof stopClinicAudio === "function") stopClinicAudio(); } catch (e) {}
+  try { if (typeof stopRadioReviewAudio === "function") stopRadioReviewAudio(); } catch (e) {}
+  try { wordPlayer.pause(); } catch (e) {}
+  lisPlayingOptIdx = -1;
+  if (typeof cfg.keyIdx === "number") lisPlayingKeyIdx = cfg.keyIdx;
+  else lisPlayingKeyIdx = -1;
+  if (listenSeqTimer) { clearTimeout(listenSeqTimer); listenSeqTimer = null; }
+  if (lisLoopTimer) { clearTimeout(lisLoopTimer); lisLoopTimer = null; }
+  if (typeof cfg.rateOverride === "number" && cfg.rateOverride > 0) {
+    qPlaybackRate = cfg.rateOverride;
   }
-  qPlaybackRate = nextRate;
-  if (canShuffleListeningCard(qObj) && qObj.is_listening && qObj.listen_parts && currentChoices.length === 3) {
-    if (!radioPlayer.paused) radioPlayer.pause();
-    if (listenSeqTimer) {
-      clearTimeout(listenSeqTimer);
-      listenSeqTimer = null;
-    }
+  const dur = getListeningDuration(qObj);
+  const clamped = Math.max(0, Math.min(Math.max(0, dur - 0.08), Number(startSec) || 0));
+  lisPosMap[qObj.id] = clamped;
+  lisLoadedQid = qObj.id;
+  lisStopAtSec = (typeof cfg.stopAtSec === "number" && cfg.stopAtSec > clamped) ? cfg.stopAtSec : null;
+  const includeOpts = !!(cfg.includeShuffledOpts && canShuffleListeningCard(qObj) && qObj.listen_parts && currentChoices.length === 3);
+  const stemUrl = getListeningStemUrl(qObj);
+  if (!stemUrl) return;
+  const seq = ++playReqSeq;
+  if (includeOpts) {
     const lp = qObj.listen_parts;
     const urls = [
-      { url: lp.stem, waitMs: 0 },
+      { url: lp.stem, waitMs: 0, isStem: true },
       { url: lp.nums[0], waitMs: 460 },
       { url: lp.opts[currentChoices[0]], waitMs: 70 },
       { url: lp.nums[1], waitMs: 380 },
@@ -15287,13 +15716,406 @@ function playQuizQuestionAudio(qObj, toggleIfSame, rateOverride) {
       { url: lp.opts[currentChoices[2]], waitMs: 70 }
     ];
     urls.forEach(u => warmAudio(u.url));
-    const seq = ++playReqSeq;
     listenSeqQueue = urls;
     activeKind = "q";
-    syncAudioButtons();
-    stepListeningSequence(seq);
+    lisLoadedStemMode = true;
+    stepListeningSequence(seq, clamped);
     return;
   }
+  listenSeqQueue = [];
+  lisLoadedStemMode = true;
+  if (cfg.autoPlay === false) {
+    activeKind = "q";
+    lisActiveTurn = findTurnIndexAtTime(qObj, clamped);
+    if (lisLoadedQid === qObj.id && player.readyState >= 1) {
+      try { player.currentTime = clamped; } catch (e) {}
+    } else {
+      lisPendingSeek = clamped;
+    }
+    syncAudioButtons();
+    syncListeningStudioUI();
+    return;
+  }
+  const resolved = audioBlobMap.has(stemUrl) ? audioBlobMap.get(stemUrl) : stemUrl;
+  if (!audioBlobMap.has(stemUrl)) warmAudio(stemUrl);
+  lisActiveTurn = findTurnIndexAtTime(qObj, clamped);
+  startResolvedClip(resolved, "q", seq, clamped);
+}
+
+function toggleListeningPlayPause(qObj, rateOverride) {
+  const q = qObj || activeQuizObj;
+  if (!q) return;
+  if (!q.is_listening) {
+    playQuizQuestionAudio(q, true, rateOverride);
+    return;
+  }
+  const wantRate = (typeof rateOverride === "number" && rateOverride > 0) ? rateOverride : qPlaybackRate;
+  const rateChanged = Math.abs((qPlaybackRate || 1.0) - wantRate) >= 0.02;
+  if (rateChanged) {
+    qPlaybackRate = wantRate;
+    if (activeKind === "q") applyPlaybackRate("q");
+  }
+  const isPlayingQ = activeKind === "q" && (!player.paused || !!listenSeqTimer);
+  if (isPlayingQ && !rateChanged) {
+    pauseListeningInPlace();
+    return;
+  }
+  if (isPlayingQ && rateChanged) {
+    syncAudioButtons();
+    syncListeningStudioUI();
+    return;
+  }
+  const dur = getListeningDuration(q);
+  let startSec = Number(lisPosMap[q.id] || 0);
+  if (!isFinite(startSec) || startSec < 0 || startSec >= dur - 0.35) startSec = 0;
+  const needShuffledOpts = (viewStage === "quiz") || isClueVeilActiveFor(q);
+  startListeningStem(q, startSec, { includeShuffledOpts: needShuffledOpts, autoPlay: true });
+}
+
+function seekListeningTo(sec, autoPlay, qObj) {
+  const q = qObj || activeQuizObj;
+  if (!q || !q.is_listening) return;
+  const dur = getListeningDuration(q);
+  const target = Math.max(0, Math.min(Math.max(0, dur - 0.08), Number(sec) || 0));
+  lisPosMap[q.id] = target;
+  lisStopAtSec = null;
+  const tIdx = findTurnIndexAtTime(q, target);
+  lisActiveTurn = tIdx;
+  if (lisLoopTurn >= 0 && tIdx >= 0) lisLoopTurn = tIdx;
+  const needShuffledOpts = (viewStage === "quiz") || isClueVeilActiveFor(q);
+  const shouldPlay = (autoPlay !== undefined) ? !!autoPlay : (activeKind === "q" && !player.paused);
+  if (shouldPlay) {
+    startListeningStem(q, target, { includeShuffledOpts: needShuffledOpts, autoPlay: true });
+  } else {
+    if (lisLoadedQid === q.id && lisLoadedStemMode && player.readyState >= 1) {
+      try { player.currentTime = target; } catch (e) {}
+    } else {
+      lisPendingSeek = target;
+    }
+    syncListeningStudioUI();
+  }
+}
+
+function nudgeListeningSec(deltaSec) {
+  const q = activeQuizObj;
+  if (!q || !q.is_listening) return;
+  const cur = getCurrentListeningTime(q);
+  const dur = getListeningDuration(q);
+  const target = Math.max(0, Math.min(Math.max(0, dur - 0.12), cur + (Number(deltaSec) || 0)));
+  seekListeningTo(target, true, q);
+}
+
+function playListeningTurn(turnIdx, ev) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest(".w-tok")) return;
+  if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
+  const q = activeQuizObj;
+  if (!q || !q.is_listening) return;
+  const timings = getListeningTurnTimings(q, getListeningDuration(q));
+  const idx = Math.max(0, Math.min(timings.length - 1, Number(turnIdx) || 0));
+  if (!timings[idx]) return;
+  if (lisVeilOn) lisPeekedTurn = idx;
+  if (lisLoopTurn >= 0) lisLoopTurn = idx;
+  lisActiveTurn = idx;
+  startListeningStem(q, timings[idx][0], { includeShuffledOpts: false, autoPlay: true, stopAtSec: null });
+}
+
+function toggleListeningLoop() {
+  const q = activeQuizObj;
+  if (!q || !q.is_listening) return;
+  if (lisLoopTurn >= 0) {
+    lisLoopTurn = -1;
+    if (lisLoopTimer) { clearTimeout(lisLoopTimer); lisLoopTimer = null; }
+    syncListeningStudioUI();
+    return;
+  }
+  const curTurn = lisActiveTurn >= 0 ? lisActiveTurn : findTurnIndexAtTime(q, getCurrentListeningTime(q));
+  lisLoopTurn = Math.max(0, curTurn);
+  const timings = getListeningTurnTimings(q, getListeningDuration(q));
+  if (!(activeKind === "q" && !player.paused) && timings[lisLoopTurn]) {
+    startListeningStem(q, timings[lisLoopTurn][0], { includeShuffledOpts: false, autoPlay: true });
+  } else {
+    syncListeningStudioUI();
+  }
+}
+
+function toggleListeningSpeed(targetRateOpt) {
+  const next = (typeof targetRateOpt === "number" && targetRateOpt > 0)
+    ? targetRateOpt
+    : ((qPlaybackRate < 0.95) ? 1.0 : 0.85);
+  qPlaybackRate = next;
+  if (activeKind === "q") applyPlaybackRate("q");
+  syncAudioButtons();
+  syncListeningStudioUI();
+}
+
+function toggleListeningVeil() {
+  lisVeilOn = !lisVeilOn;
+  lisPeekedTurn = -1;
+  const dlg = document.getElementById("lis-dlg-box");
+  if (dlg) {
+    dlg.classList.toggle("is-veiled", lisVeilOn);
+    dlg.querySelectorAll(".dlg-row.is-peeked").forEach(el => el.classList.remove("is-peeked"));
+  }
+  syncListeningStudioUI();
+}
+
+function playListeningKeyLine(keyIdx, ev) {
+  if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
+  const q = activeQuizObj;
+  if (!q || !Array.isArray(q.key_lines) || !q.key_lines[keyIdx]) return;
+  const kl = q.key_lines[keyIdx];
+  const klJa = String(kl.ja || "").trim();
+  const lines = splitSpeakerLines(q.full_ja);
+  const needle = klJa.slice(0, 14);
+  let matchedIdx = lines.findIndex(l => l.text && (l.text.includes(klJa) || (needle.length >= 6 && l.text.includes(needle))));
+  const timings = getListeningTurnTimings(q, getListeningDuration(q));
+  if (matchedIdx >= 0 && timings[matchedIdx]) {
+    lisActiveTurn = matchedIdx;
+    const stopAt = (lisLoopTurn >= 0) ? null : timings[matchedIdx][1];
+    if (lisLoopTurn >= 0) lisLoopTurn = matchedIdx;
+    startListeningStem(q, timings[matchedIdx][0], {
+      includeShuffledOpts: false,
+      autoPlay: true,
+      stopAtSec: stopAt,
+      keyIdx: keyIdx
+    });
+    return;
+  }
+  speakJapaneseFallback(klJa);
+}
+
+function playListeningOptionAudio(optIdx, ev) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest(".w-tok")) return;
+  if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
+  const q = activeQuizObj;
+  if (!q || !q.is_listening || !q.listen_parts || !q.listen_parts.opts) return;
+  const optTxt = currentChoices[optIdx];
+  const optUrl = optTxt ? q.listen_parts.opts[optTxt] : "";
+  if (!optUrl) return;
+  if (lisPlayingOptIdx === optIdx && !wordPlayer.paused) {
+    try { wordPlayer.pause(); } catch (e) {}
+    lisPlayingOptIdx = -1;
+    syncListeningStudioUI();
+    return;
+  }
+  pauseListeningInPlace();
+  lisPlayingOptIdx = optIdx;
+  syncListeningStudioUI();
+  const myToken = ++vcToken;
+  playUrlOnWordPlayer(optUrl, myToken, () => {
+    lisPlayingOptIdx = -1;
+    syncListeningStudioUI();
+  }, () => {
+    lisPlayingOptIdx = -1;
+    syncListeningStudioUI();
+    speakJapaneseFallback(optTxt);
+  });
+}
+
+function renderListeningScrubberHTML(qObj, isInlineBlind) {
+  if (!qObj || !qObj.is_listening) return "";
+  const dur = getListeningDuration(qObj);
+  const cur = getCurrentListeningTime(qObj);
+  const pct = dur > 0 ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0;
+  const onQ = activeKind === "q" && (!player.paused || !!listenSeqTimer);
+  const timings = getListeningTurnTimings(qObj, dur);
+  const ticksHtml = timings.slice(1).map(pair => {
+    const tp = dur > 0 ? Math.max(1, Math.min(99, (pair[0] / dur) * 100)) : 0;
+    return `<span class="lis-tick" style="left:${tp.toFixed(1)}%"></span>`;
+  }).join("");
+  const playIdAttr = isInlineBlind ? `id="lis-blind-play-btn"` : `id="res-orig-btn"`;
+  const auxRowHtml = isInlineBlind
+    ? `<div class="tutor-aux-row lis-aux">
+        <button type="button" class="rate-btn" id="lis-rew-btn" onclick="nudgeListeningSec(-5)">-5秒</button>
+        <button type="button" class="rate-btn${qPlaybackRate < 0.95 ? " is-on" : ""}" id="q-slow-btn" onclick="toggleListeningSpeed()">${qPlaybackRate < 0.95 ? "0.85x 慢速中" : "0.85x 慢听"}</button>
+      </div>`
+    : `<div class="tutor-aux-row lis-aux">
+        <button type="button" class="rate-btn" id="lis-rew-btn" onclick="nudgeListeningSec(-5)">-5秒</button>
+        <button type="button" class="rate-btn${lisLoopTurn >= 0 ? " is-on" : ""}" id="lis-loop-btn" onclick="toggleListeningLoop()">${lisLoopTurn >= 0 ? "单句循 · 开" : "单句循"}</button>
+        <button type="button" class="rate-btn${qPlaybackRate < 0.95 ? " is-on" : ""}" id="q-slow-btn" onclick="toggleListeningSpeed()">${qPlaybackRate < 0.95 ? "0.85x" : "1.0x"}</button>
+        <button type="button" class="rate-btn${lisVeilOn ? " is-on" : ""}" id="lis-veil-btn" onclick="toggleListeningVeil()">${lisVeilOn ? "亮原文" : "遮字听"}</button>
+      </div>`;
+  return `
+    <div class="lis-dock${isInlineBlind ? " is-inline-blind" : ""}" id="lis-dock" data-no-swipe="1">
+      <div class="lis-scrub-row">
+        <button type="button" class="lis-play-btn${onQ ? " playing" : ""}" ${playIdAttr} onclick="toggleListeningPlayPause(activeQuizObj)" aria-label="${onQ ? "暂停" : "播放"}">${onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG}</button>
+        <div class="lis-scrub-hit" id="lis-scrub-hit" data-no-swipe="1" role="slider" aria-label="听力进度" aria-valuemin="0" aria-valuemax="${Math.round(dur)}" aria-valuenow="${Math.round(cur)}">
+          <div class="lis-track">
+            ${ticksHtml}
+            <div class="lis-fill" id="lis-fill" style="width:${pct.toFixed(1)}%"></div>
+            <div class="lis-thumb" id="lis-thumb" style="left:${pct.toFixed(1)}%"></div>
+          </div>
+        </div>
+        <span class="lis-time" id="lis-time">${fmtLisTime(cur)} / ${fmtLisTime(dur)}</span>
+      </div>
+      ${auxRowHtml}
+    </div>
+  `;
+}
+
+function bindListeningScrubHandlers() {
+  const hit = document.getElementById("lis-scrub-hit");
+  if (!hit || hit.dataset.bound === "1") return;
+  hit.dataset.bound = "1";
+  const ratioFromEv = ev => {
+    const rect = hit.getBoundingClientRect();
+    if (!rect || rect.width <= 0) return 0;
+    const x = (ev.clientX !== undefined) ? ev.clientX : ((ev.touches && ev.touches[0]) ? ev.touches[0].clientX : rect.left);
+    return Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+  };
+  const paintRatio = r => {
+    const q = activeQuizObj;
+    const dur = getListeningDuration(q);
+    const sec = r * dur;
+    const pct = (r * 100).toFixed(1) + "%";
+    const fill = document.getElementById("lis-fill");
+    const thumb = document.getElementById("lis-thumb");
+    const tEl = document.getElementById("lis-time");
+    if (fill) fill.style.width = pct;
+    if (thumb) thumb.style.left = pct;
+    if (tEl) tEl.textContent = `${fmtLisTime(sec)} / ${fmtLisTime(dur)}`;
+    return sec;
+  };
+  let activePtr = null;
+  let lastSec = 0;
+  hit.addEventListener("pointerdown", ev => {
+    if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === "mouse") return;
+    ev.stopPropagation();
+    lisScrubDragging = true;
+    activePtr = ev.pointerId;
+    hit.classList.add("is-dragging");
+    try { hit.setPointerCapture(ev.pointerId); } catch (e) {}
+    lastSec = paintRatio(ratioFromEv(ev));
+  });
+  hit.addEventListener("pointermove", ev => {
+    if (!lisScrubDragging || (activePtr !== null && ev.pointerId !== activePtr)) return;
+    ev.stopPropagation();
+    lastSec = paintRatio(ratioFromEv(ev));
+  });
+  const finish = ev => {
+    if (!lisScrubDragging) return;
+    ev.stopPropagation();
+    lisScrubDragging = false;
+    activePtr = null;
+    hit.classList.remove("is-dragging");
+    try { if (ev && ev.pointerId !== undefined) hit.releasePointerCapture(ev.pointerId); } catch (e) {}
+    seekListeningTo(lastSec, true, activeQuizObj);
+  };
+  hit.addEventListener("pointerup", finish);
+  hit.addEventListener("pointercancel", finish);
+}
+
+function syncTutorScrollFade() {
+  const fs = document.querySelector("#tutor-view .focal-space");
+  if (!fs) return;
+  const more = (fs.scrollHeight - fs.scrollTop - fs.clientHeight) > 14;
+  fs.classList.toggle("has-more-below", more);
+}
+
+function bindTutorScrollFadeListener() {
+  const fs = document.querySelector("#tutor-view .focal-space");
+  if (!fs) return;
+  syncTutorScrollFade();
+  if (fs.dataset.fadeBound === "1") return;
+  fs.dataset.fadeBound = "1";
+  fs.addEventListener("scroll", () => {
+    lisLastManualScrollAt = performance.now();
+    syncTutorScrollFade();
+  }, { passive: true });
+}
+
+function syncListeningStudioUI() {
+  const q = activeQuizObj;
+  if (!q || !q.is_listening) return;
+  const dur = getListeningDuration(q);
+  const cur = getCurrentListeningTime(q);
+  const pct = dur > 0 ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0;
+  const onQ = activeKind === "q" && (!player.paused || !!listenSeqTimer);
+  if (!lisScrubDragging) {
+    const fill = document.getElementById("lis-fill");
+    const thumb = document.getElementById("lis-thumb");
+    const tEl = document.getElementById("lis-time");
+    if (fill) fill.style.width = pct.toFixed(1) + "%";
+    if (thumb) thumb.style.left = pct.toFixed(1) + "%";
+    if (tEl) tEl.textContent = `${fmtLisTime(cur)} / ${fmtLisTime(dur)}`;
+    const hit = document.getElementById("lis-scrub-hit");
+    if (hit) hit.setAttribute("aria-valuenow", String(Math.round(cur)));
+  }
+  const playBtn = document.getElementById("res-orig-btn") || document.getElementById("lis-blind-play-btn");
+  if (playBtn && playBtn.classList && playBtn.classList.contains("lis-play-btn")) {
+    playBtn.classList.toggle("playing", onQ);
+    playBtn.innerHTML = onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG;
+    playBtn.setAttribute("aria-label", onQ ? "暂停" : "播放");
+  }
+  const slowBtn = document.getElementById("q-slow-btn");
+  if (slowBtn) {
+    const isSlow = qPlaybackRate < 0.95;
+    slowBtn.classList.toggle("is-on", isSlow);
+    slowBtn.classList.toggle("playing", onQ && isSlow);
+    if (slowBtn.closest && slowBtn.closest(".is-inline-blind")) {
+      slowBtn.textContent = isSlow ? "0.85x 慢速中" : "0.85x 慢听";
+    } else {
+      slowBtn.textContent = isSlow ? "0.85x" : "1.0x";
+    }
+  }
+  const loopBtn = document.getElementById("lis-loop-btn");
+  if (loopBtn) {
+    loopBtn.classList.toggle("is-on", lisLoopTurn >= 0);
+    loopBtn.textContent = lisLoopTurn >= 0 ? "单句循 · 开" : "单句循";
+  }
+  const veilBtn = document.getElementById("lis-veil-btn");
+  if (veilBtn) {
+    veilBtn.classList.toggle("is-on", lisVeilOn);
+    veilBtn.textContent = lisVeilOn ? "亮原文" : "遮字听";
+  }
+  const dlg = document.getElementById("lis-dlg-box");
+  if (dlg) {
+    const rows = dlg.querySelectorAll(".dlg-row[data-turn-idx]");
+    rows.forEach(row => {
+      const rIdx = Number(row.dataset.turnIdx);
+      const isSpk = (rIdx === lisActiveTurn) && (onQ || cur > 0.05);
+      row.classList.toggle("is-speaking", isSpk);
+      row.classList.toggle("is-looped", lisLoopTurn === rIdx);
+      row.classList.toggle("is-peeked", lisVeilOn && lisPeekedTurn === rIdx);
+      if (isSpk && onQ && performance.now() - lisLastManualScrollAt > 2600) {
+        const fs = document.querySelector("#tutor-view .focal-space");
+        if (fs && typeof row.getBoundingClientRect === "function") {
+          const fr = fs.getBoundingClientRect();
+          const rr = row.getBoundingClientRect();
+          if (rr.top < fr.top + 8 || rr.bottom > fr.bottom - 18) {
+            try { row.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+          }
+        }
+      }
+    });
+  }
+  document.querySelectorAll(".opt-row[data-opt-idx]").forEach(el => {
+    el.classList.toggle("is-opt-speaking", Number(el.dataset.optIdx) === lisPlayingOptIdx);
+  });
+  document.querySelectorAll(".n2-keyline-row[data-key-idx]").forEach(el => {
+    el.classList.toggle("is-speaking", onQ && Number(el.dataset.keyIdx) === lisPlayingKeyIdx);
+  });
+}
+
+function playQuizQuestionAudio(qObj, toggleIfSame, rateOverride) {
+  if (!qObj) return;
+  const nextRate = (typeof rateOverride === "number" && rateOverride > 0) ? rateOverride : (qObj.is_listening ? (qPlaybackRate || 1.0) : 1.0);
+  if (qObj.is_listening) {
+    if (toggleIfSame) {
+      toggleListeningPlayPause(qObj, nextRate);
+      return;
+    }
+    const needShuffledOpts = (viewStage === "quiz") || isClueVeilActiveFor(qObj);
+    startListeningStem(qObj, 0, { includeShuffledOpts: needShuffledOpts, autoPlay: true, rateOverride: nextRate });
+    return;
+  }
+  const isSameRate = Math.abs((qPlaybackRate || 1.0) - nextRate) < 0.02;
+  if (toggleIfSame && isSameRate && activeKind === "q" && (!player.paused || listenSeqQueue.length > 0 || listenSeqTimer)) {
+    stopQuizAudio();
+    return;
+  }
+  qPlaybackRate = nextRate;
+  lisLoadedStemMode = false;
   playMainClip(qObj.q_audio, "q", false);
 }
 
@@ -15308,10 +16130,20 @@ function playMainClip(url, kind, toggleIfSame) {
     stopQuizAudio();
     return;
   }
+  if (lisLoadedQid && lisLoadedStemMode && activeKind === "q") {
+    const t = Number(player.currentTime);
+    if (isFinite(t) && t > 0) lisPosMap[lisLoadedQid] = t;
+  }
+  lisLoadedStemMode = false;
+  lisStopAtSec = null;
   listenSeqQueue = [];
   if (listenSeqTimer) {
     clearTimeout(listenSeqTimer);
     listenSeqTimer = null;
+  }
+  if (lisLoopTimer) {
+    clearTimeout(lisLoopTimer);
+    lisLoopTimer = null;
   }
   const seq = ++playReqSeq;
   if (audioBlobMap.has(url)) {
@@ -15323,18 +16155,89 @@ function playMainClip(url, kind, toggleIfSame) {
   startResolvedClip(url, kind, seq);
 }
 
+player.addEventListener("loadedmetadata", () => {
+  if (activeKind === "q" && lisLoadedStemMode && lisPendingSeek !== null) {
+    const target = lisPendingSeek;
+    lisPendingSeek = null;
+    try {
+      const dur = (player.duration && isFinite(player.duration)) ? player.duration : target + 1;
+      player.currentTime = Math.max(0, Math.min(dur - 0.05, target));
+    } catch (e) {}
+  }
+  syncListeningStudioUI();
+});
+player.addEventListener("timeupdate", () => {
+  if (activeKind !== "q" || !lisLoadedStemMode || !activeQuizObj || !activeQuizObj.is_listening) return;
+  const t = Number(player.currentTime);
+  if (!isFinite(t) || t < 0) return;
+  lisPosMap[activeQuizObj.id] = t;
+  const dur = getListeningDuration(activeQuizObj);
+  const timings = getListeningTurnTimings(activeQuizObj, dur);
+  const nextTurn = findTurnIndexAtTime(activeQuizObj, t);
+  if (nextTurn >= 0) lisActiveTurn = nextTurn;
+  if (!lisScrubDragging && lisLoopTurn >= 0 && timings[lisLoopTurn]) {
+    const [ls, le] = timings[lisLoopTurn];
+    if (t >= le - 0.04 && !player.paused && !lisLoopTimer) {
+      try { player.pause(); } catch (e) {}
+      const seqSnap = playReqSeq;
+      lisLoopTimer = setTimeout(() => {
+        lisLoopTimer = null;
+        if (seqSnap !== playReqSeq || lisLoopTurn < 0) return;
+        try { player.currentTime = ls; } catch (e) {}
+        const pr = player.play();
+        if (pr && typeof pr.catch === "function") pr.catch(() => {});
+        syncListeningStudioUI();
+      }, 380);
+      syncListeningStudioUI();
+      return;
+    }
+  }
+  if (!lisScrubDragging && lisStopAtSec !== null && t >= lisStopAtSec - 0.04 && !player.paused) {
+    lisStopAtSec = null;
+    lisPlayingKeyIdx = -1;
+    pauseListeningInPlace();
+    return;
+  }
+  syncListeningStudioUI();
+});
 player.addEventListener("play", () => {
   applyPlaybackRate(activeKind);
   syncAudioButtons();
+  syncListeningStudioUI();
 });
-player.addEventListener("pause", syncAudioButtons);
+player.addEventListener("pause", () => {
+  syncAudioButtons();
+  syncListeningStudioUI();
+});
 player.addEventListener("ended", () => {
+  if (activeKind === "q" && lisLoadedStemMode && lisLoopTurn >= 0 && activeQuizObj) {
+    const timings = getListeningTurnTimings(activeQuizObj, getListeningDuration(activeQuizObj));
+    if (timings[lisLoopTurn]) {
+      const [ls] = timings[lisLoopTurn];
+      const seqSnap = playReqSeq;
+      lisLoopTimer = setTimeout(() => {
+        lisLoopTimer = null;
+        if (seqSnap !== playReqSeq || lisLoopTurn < 0) return;
+        try { player.currentTime = ls; } catch (e) {}
+        const pr = player.play();
+        if (pr && typeof pr.catch === "function") pr.catch(() => {});
+        syncListeningStudioUI();
+      }, 380);
+      return;
+    }
+  }
   if (activeKind === "q" && listenSeqQueue.length > 0) {
     stepListeningSequence(playReqSeq);
     return;
   }
+  if (activeKind === "q" && lisLoadedQid && lisLoadedStemMode) {
+    lisPosMap[lisLoadedQid] = 0;
+  }
   activeKind = null;
+  lisStopAtSec = null;
+  lisPlayingKeyIdx = -1;
   syncAudioButtons();
+  syncListeningStudioUI();
 });
 
 function syncAudioButtons() {
@@ -15348,11 +16251,16 @@ function syncAudioButtons() {
   }
   const qOrigBtn = document.getElementById("res-orig-btn");
   if (qOrigBtn) {
-    qOrigBtn.classList.toggle("playing", onQ && qPlaybackRate >= 0.95);
-    qOrigBtn.textContent = (onQ && qPlaybackRate >= 0.95) ? "暂停" : "原题";
+    if (qOrigBtn.classList && qOrigBtn.classList.contains("lis-play-btn")) {
+      qOrigBtn.classList.toggle("playing", onQ);
+      qOrigBtn.innerHTML = onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG;
+    } else {
+      qOrigBtn.classList.toggle("playing", onQ && qPlaybackRate >= 0.95);
+      qOrigBtn.textContent = (onQ && qPlaybackRate >= 0.95) ? "暂停" : "原题";
+    }
   }
   const qSlowBtn = document.getElementById("q-slow-btn");
-  if (qSlowBtn) {
+  if (qSlowBtn && (!qSlowBtn.closest || !qSlowBtn.closest(".lis-dock"))) {
     const onSlow = onQ && qPlaybackRate < 0.95;
     qSlowBtn.classList.toggle("playing", onSlow);
     qSlowBtn.textContent = onSlow ? "暂停 0.85x" : "0.85x 慢听";
@@ -22423,10 +23331,7 @@ function renderTutor() {
               <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
               <div class="med-waves"><span></span><span></span><span></span></div>
             </button>
-            ${activeQuizObj.is_long_listening ? `<div class="n2-listen-spd-row">
-              <button type="button" class="n2-listen-spd-btn" onclick="playQuizQuestionAudio(activeQuizObj, true, 0.85)">0.85x 慢听</button>
-              <button type="button" class="n2-listen-spd-btn on" onclick="playQuizQuestionAudio(activeQuizObj, true, 1.0)">1.0x 原速</button>
-            </div>` : ""}
+            ${activeQuizObj.is_long_listening ? renderListeningScrubberHTML(activeQuizObj, true) : ""}
           </div>` : `<p class="quiz-ja" lang="ja" onclick="playQuizQuestionAudio(activeQuizObj, true)" title="轻点重听题目">${_renderQuizPromptHTML(activeQuizObj.prompt)}</p>`}
         </div>
       </div>
@@ -22447,6 +23352,10 @@ function renderTutor() {
       </div>
     `;
     syncAudioButtons();
+    if (activeQuizObj.is_listening) {
+      bindListeningScrubHandlers();
+      syncListeningStudioUI();
+    }
     scheduleWarmUpcomingQuiz();
     return;
   }
@@ -22488,19 +23397,21 @@ function renderTutor() {
 
   const notesMap = q.opt_notes || {};
   const orderedOpts = q.is_listening
-    ? currentChoices.map((opt, idx) => ({ opt, num: idx + 1 }))
+    ? currentChoices.map((opt, idx) => ({ opt, num: idx + 1, cIdx: idx }))
     : [
-        { opt: q.answer, num: 0 },
+        { opt: q.answer, num: 0, cIdx: -1 },
         ...currentChoices
           .filter(o => o !== q.answer)
           .sort((a, b) => (a === pickedVal ? -1 : b === pickedVal ? 1 : 0))
-          .map(opt => ({ opt, num: 0 }))
+          .map(opt => ({ opt, num: 0, cIdx: -1 }))
       ];
 
-  const optRowsHTML = orderedOpts.map(({ opt, num }) => {
+  const hasOptAudio = !!(q.is_listening && q.listen_parts && q.listen_parts.opts);
+  const optRowsHTML = orderedOpts.map(({ opt, num, cIdx }) => {
     const isAns = opt === q.answer;
     const isMis = !isAns && !isUnsure && opt === pickedVal;
-    const rowCls = isAns ? "opt-row ok" : (isMis ? "opt-row ng" : "opt-row dim");
+    const canPlayOpt = hasOptAudio && cIdx >= 0 && !!q.listen_parts.opts[opt];
+    const rowCls = (isAns ? "opt-row ok" : (isMis ? "opt-row ng" : "opt-row dim")) + (canPlayOpt ? " is-playable" : "");
     const markTxt = q.is_listening
       ? (isAns ? `${num} ✓` : (isMis ? `${num} ✕` : `${num} ·`))
       : (isAns ? "✓" : (isMis ? "✕" : "×"));
@@ -22508,7 +23419,8 @@ function renderTutor() {
       ? `<span class="opt-badge ok">正解</span>`
       : (isMis ? `<span class="opt-badge ng">误选</span>` : "");
     const descTxt = notesMap[opt] || (isAns ? (q.form_line || "") : "");
-    return `<div class="${rowCls}">
+    const optAttr = canPlayOpt ? ` data-opt-idx="${cIdx}" onclick="playListeningOptionAudio(${cIdx}, event)"` : "";
+    return `<div class="${rowCls}"${optAttr}>
       <span class="opt-mark">${markTxt}</span>
       <div class="opt-body">
         <div class="opt-head"><span class="opt-ja" lang="ja">${annotateJapanese(opt)}</span>${badgeHTML}</div>
@@ -22545,25 +23457,24 @@ function renderTutor() {
     : "";
 
   // 4-Step Intensive Listening for N2 Long Dialogues (問題1-5):
-  // Step 2: on miss/unsure, gently veil full script first with a 1-line listening clue + blind relisten button;
-  // Step 3: tap to reveal full transcript with amber signal highlights + tap any word to mark deaf-word;
-  // Step 4: tap key lines to shadow at native speed!
+  // Step 2: on miss/unsure, gently veil full script first with a 1-line listening clue + seekable blind scrubber;
+  // Step 3: tap to reveal full transcript with amber signal highlights + tap any line to jump + tap any word to mark deaf-word;
+  // Step 4: tap key lines to hear real Tokyo dialogue stem at native/0.85x speed!
   const isLongLis = !!(q.is_listening && q.is_long_listening);
   const showClueVeil = isLongLis && (!isCorrect || isUnsure) && (longTranscriptRevealedId !== q.id);
-  const rawTranscriptHTML = (q.is_listening && renderDialogueHTML(q.full_ja, q.answer, q.zh_meaning))
+  const rawTranscriptHTML = (q.is_listening && renderDialogueHTML(q.full_ja, q.answer, q.zh_meaning, q))
     || `<div class="result-ja" lang="ja">${annotateSentenceWithAnswer(q.full_ja, q.answer)}</div>${q.zh_meaning ? `<p class="result-zh">${escapeHtml(q.zh_meaning)}</p>` : ""}`;
   const transcriptBoxHTML = showClueVeil
     ? `<div class="n2-clue-card" id="n2-clue-card">
         <div class="n2-clue-head">第二步 · 线索重听（先不看原文）</div>
         <p class="n2-clue-txt">${escapeHtml(q.clue_zh || "先不看文字，集中抓后半段改口和真正结论再听一遍。")}</p>
+        ${renderListeningScrubberHTML(q, true)}
         <div class="n2-clue-actions">
-          <button type="button" class="n2-clue-btn primary" onclick="playQuizQuestionAudio(activeQuizObj, true, 1.0)">再盲听一次</button>
-          <button type="button" class="n2-clue-btn" id="n2-reveal-script-btn" onclick="revealLongTranscriptNow('${escapeHtml(q.id)}')">展开原文找耳聋词</button>
+          <button type="button" class="n2-clue-btn primary" id="n2-reveal-script-btn" onclick="revealLongTranscriptNow('${escapeHtml(q.id)}')">展开原文找耳聋词</button>
         </div>
       </div>`
-    : `<div class="vc-tap-zone vc-live" id="res-ja-box" onclick="if(!event.target.closest('.w-tok'))playQuizQuestionAudio(activeQuizObj, true, 1.0)">
+    : `<div class="vc-tap-zone vc-live" id="res-ja-box" onclick="if(!event.target.closest('.w-tok')&&!event.target.closest('.dlg-row[data-turn-idx]'))toggleListeningPlayPause(activeQuizObj)">
         ${isLongLis ? highlightLongSignalsHTML(rawTranscriptHTML, q.signal_words) : rawTranscriptHTML}
-        ${isLongLis ? `<p style="font-size:11.5px;color:var(--ink-soft);margin:6px 0 0;">轻点原文里没听出的词，自动标为耳聋词</p>` : ""}
       </div>`;
 
   const noteGridHTML = (isLongLis && !showClueVeil && q.note_grid)
@@ -22571,9 +23482,9 @@ function renderTutor() {
     : "";
   const keyLinesHTML = (isLongLis && !showClueVeil && Array.isArray(q.key_lines) && q.key_lines.length)
     ? `<div class="n2-keylines-wrap" id="n2-keylines-wrap">
-        <div style="font-size:11.5px;color:var(--ink-soft);letter-spacing:0.06em;">第四步 · 轻点原速跟读关键句</div>
+        <div style="font-size:11.5px;color:var(--ink-3);letter-spacing:0.06em;">关键句原声跟读</div>
         ${q.key_lines.map((kl, kIdx) => `
-          <button type="button" class="n2-keyline-row" onclick="speakJapaneseFallback('${escapeHtml(String(kl.ja || "").replace(/'/g, ""))}')">
+          <button type="button" class="n2-keyline-row" data-key-idx="${kIdx}" onclick="playListeningKeyLine(${kIdx}, event)">
             <span class="n2-keyline-ja" lang="ja">${escapeHtml(kl.ja || "")}</span>
             ${kl.zh ? `<span class="n2-keyline-zh">${escapeHtml(kl.zh)}</span>` : ""}
           </button>
@@ -22586,6 +23497,12 @@ function renderTutor() {
         <p class="n2-onyomi-txt">${escapeHtml(q.onyomi_rule)}</p>
       </div>`
     : "";
+  const resultAuxHTML = q.is_listening
+    ? (showClueVeil ? "" : renderListeningScrubberHTML(q, false))
+    : `<div class="tutor-aux-row">
+        <button class="rate-btn" id="res-orig-btn" onclick="playQuizQuestionAudio(activeQuizObj, true, 1.0)">原题</button>
+        <button class="rate-btn" id="ans-spd-btn" onclick="cycleExpSpeed()">${expSpeed}x</button>
+      </div>`;
 
   box.innerHTML = `
     <div class="tutor-stamp right" id="tutor-st-right">${rightStampLabel}</div>
@@ -22609,11 +23526,7 @@ function renderTutor() {
     </div>
 
     <div class="action-dock">
-      <div class="tutor-aux-row">
-        ${q.is_listening ? `<button class="rate-btn" id="q-slow-btn" onclick="playQuizQuestionAudio(activeQuizObj, true, 0.85)">0.85x 慢听</button>` : ""}
-        <button class="rate-btn" id="res-orig-btn" onclick="playQuizQuestionAudio(activeQuizObj, true, 1.0)">原题</button>
-        <button class="rate-btn" id="ans-spd-btn" onclick="cycleExpSpeed()">${expSpeed}x</button>
-      </div>
+      ${resultAuxHTML}
       <div class="dock-row">
         <button class="dock-replay-btn" id="dock-exp-btn" onclick="playMainClip(activeQuizObj.exp_audio, 'exp', true)">讲解</button>
         ${fullyPassed ? `<button class="ghost-btn" onclick="advanceNext(true)">再考</button>` : ""}
@@ -22623,6 +23536,11 @@ function renderTutor() {
     ${lexBoxHTML("tutor-inline-lex")}
   `;
   syncAudioButtons();
+  if (q.is_listening) {
+    bindListeningScrubHandlers();
+    syncListeningStudioUI();
+  }
+  bindTutorScrollFadeListener();
   scheduleWarmUpcomingQuiz();
 }
 
@@ -22633,16 +23551,53 @@ function revealLongTranscriptNow(qid) {
   renderTutor();
 }
 function highlightLongSignalsHTML(htmlStr, signals) {
-  let out = String(htmlStr || "");
-  if (!Array.isArray(signals) || !signals.length) return out;
-  // Highlight signal phrases gently in amber without corrupting HTML tags
+  const src = String(htmlStr || "");
+  if (!Array.isArray(signals) || !signals.length) return src;
+  const parts = src.split(/(<[^>]+>)/);
+  let plain = "";
+  const ranges = [];
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 2 === 1) continue;
+    const start = plain.length;
+    plain += parts[i];
+    ranges.push({ idx: i, start, end: plain.length });
+  }
+  const hits = [];
   signals.forEach(sig => {
     const s = String(sig || "").trim();
     if (!s || s.length < 2) return;
-    const esc = s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    out = out.replace(new RegExp(`(>[^<]*?)(${esc})`, "g"), `$1<span class="n2-sig-hl">$2</span>`);
+    let pos = plain.indexOf(s);
+    while (pos >= 0) {
+      hits.push([pos, pos + s.length]);
+      pos = plain.indexOf(s, pos + s.length);
+    }
   });
-  return out;
+  if (!hits.length) return src;
+  hits.sort((a, b) => a[0] - b[0]);
+  const merged = [];
+  for (const h of hits) {
+    if (!merged.length || h[0] > merged[merged.length - 1][1]) merged.push([h[0], h[1]]);
+    else if (h[1] > merged[merged.length - 1][1]) merged[merged.length - 1][1] = h[1];
+  }
+  for (const r of ranges) {
+    const txt = parts[r.idx];
+    if (!txt) continue;
+    let cur = 0;
+    let out = "";
+    for (const [hs, he] of merged) {
+      if (he <= r.start || hs >= r.end) continue;
+      const a = Math.max(r.start, hs) - r.start;
+      const b = Math.min(r.end, he) - r.start;
+      if (a > cur) out += txt.slice(cur, a);
+      out += `<span class="n2-sig-hl">${txt.slice(a, b)}</span>`;
+      cur = b;
+    }
+    if (cur > 0) {
+      if (cur < txt.length) out += txt.slice(cur);
+      parts[r.idx] = out;
+    }
+  }
+  return parts.join("");
 }
 
 function collectLiveDeafWords(maxN) {
@@ -23243,6 +24198,9 @@ function showInlineWordMeaning(surface, tokEl) {
   if (metaEl) metaEl.textContent = metaLine;
   box.classList.remove("empty");
 
+  if (activeMode === "tutor" && activeQuizObj && activeQuizObj.is_listening && activeKind === "q" && !player.paused) {
+    pauseListeningInPlace();
+  }
   const rvClipSilent = !rvClipPlayer || rvClipPlayer.paused;
   const gpodSilent = typeof gpodPlayer === "undefined" || gpodPlayer.paused;
   const jpdeepSilent = typeof jpdeepPlayer === "undefined" || jpdeepPlayer.paused;
@@ -23357,6 +24315,7 @@ window.addEventListener("wheel", e => {
     if (tutorSwipeAnimating || activeMode !== "tutor") return;
     if (viewStage !== "result" && viewStage !== "teach") return;
     if (document.getElementById("app-modal").classList.contains("open")) return;
+    if (e.target && e.target.closest && e.target.closest("[data-no-swipe]")) return;
     if (!e.touches || e.touches.length !== 1) return;
     sx = fpX(e.touches[0]);
     sy = fpY(e.touches[0]);
@@ -23535,7 +24494,12 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (activeMode !== "tutor") return;
-  if (e.key.toLowerCase() === "s") { e.preventDefault(); cycleExpSpeed(); return; }
+  if (e.key.toLowerCase() === "s") {
+    e.preventDefault();
+    if (activeQuizObj && activeQuizObj.is_listening) toggleListeningSpeed();
+    else cycleExpSpeed();
+    return;
+  }
 
   if (viewStage === "teach") {
     const p = getPointById(curPointId);
@@ -23545,6 +24509,7 @@ document.addEventListener("keydown", e => {
   }
   if (viewStage === "quiz" && activeQuizObj) {
     if (e.key === " ") { e.preventDefault(); playQuizQuestionAudio(activeQuizObj, true); }
+    else if (activeQuizObj.is_listening && e.key === "ArrowLeft") { e.preventDefault(); nudgeListeningSec(-5); }
     else if (e.key === "Enter" && !quizChoicesRevealed) { e.preventDefault(); revealQuizChoicesNow(); }
     else if (e.key === "1" && currentChoices[0]) { e.preventDefault(); if (!quizChoicesRevealed) { revealQuizChoicesNow(); return; } submitAnswer(currentChoices[0]); }
     else if (e.key === "2" && currentChoices[1]) { e.preventDefault(); if (!quizChoicesRevealed) { revealQuizChoicesNow(); return; } submitAnswer(currentChoices[1]); }
@@ -23554,6 +24519,12 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (viewStage === "result" && activeQuizObj) {
+    if (activeQuizObj.is_listening) {
+      if (e.key === " ") { e.preventDefault(); toggleListeningPlayPause(activeQuizObj); return; }
+      if (e.key === "ArrowLeft") { e.preventDefault(); nudgeListeningSec(-5); return; }
+      if (e.key.toLowerCase() === "l") { e.preventDefault(); toggleListeningLoop(); return; }
+      if (e.key.toLowerCase() === "v") { e.preventDefault(); toggleListeningVeil(); return; }
+    }
     if (e.key === " ") { e.preventDefault(); playMainClip(activeQuizObj.exp_audio, "exp", true); }
     else if (e.key === "Enter" || e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); advanceNext(false); }
     else if (e.key.toLowerCase() === "r") { e.preventDefault(); advanceNext(true); }
@@ -37757,8 +38728,8 @@ vm.runInNewContext(`(() => {
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v125")) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v125 cache tag");
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v126")) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver missing v126 cache tag");
   }
   // Test 1-tap ChatGPT magic sync link ingestion (?ext=gpt&ok=...&weak=...&pit=...&note=...)
   const fakeExtParams = new URLSearchParams("ext=gpt&ok=〜ざるを得ない&weak=〜わけにはいかない&pit=納得なっとく漏促音,常識じょうしき&note=N3日本語で会話OK");
@@ -37871,6 +38842,86 @@ vm.runInNewContext(`(() => {
       vcPracticeMode = origPm52;
       vocabSubMode = origSub52;
     }
+  }
+
+  // Self-test 53 (v124): Kawase Hasui Intensive Listening Studio (Seekable Scrubber, Pause-in-Place, Tap-Any-Turn, Single-Sentence Loop, Live Speed, Blind Veil & Full N2L Clickable Lexicon)
+  const lisPt53 = DATA.points.find(p => p.primary && p.primary.is_long_listening) || DATA.points.find(p => p.primary && p.primary.is_listening);
+  if (lisPt53) {
+    switchMode("tutor");
+    setupCurrentTurn(lisPt53.id);
+    viewStage = "quiz";
+    renderTutor();
+    const vcQ53 = document.getElementById("voice-card");
+    if (activeQuizObj.is_long_listening && (!vcQ53 || !vcQ53.innerHTML.includes("lis-scrub-hit"))) {
+      throw new Error("Self-test 53 failed: blind N2 long listening quiz missing hairline scrubber");
+    }
+    const wrong53 = activeQuizObj.choices.find(c => c !== activeQuizObj.answer);
+    submitAnswer(wrong53);
+    if (activeQuizObj.is_long_listening) {
+      const vcClue53 = document.getElementById("voice-card");
+      if (!vcClue53 || !vcClue53.innerHTML.includes("lis-scrub-hit")) {
+        throw new Error("Self-test 53 failed: Step 2 clue card missing inline hairline scrubber");
+      }
+      revealLongTranscriptNow(activeQuizObj.id);
+    }
+    const vc53 = document.getElementById("voice-card");
+    const h53 = vc53 ? vc53.innerHTML : "";
+    if (!h53.includes('id="lis-dock"') || !h53.includes('id="lis-scrub-hit"') || !h53.includes('id="lis-rew-btn"') || !h53.includes('id="lis-loop-btn"') || !h53.includes('id="lis-veil-btn"') || !h53.includes('data-turn-idx="0"')) {
+      throw new Error("Self-test 53 failed: listening result missing seekable scrubber dock or interactive turn rows");
+    }
+    if (activeQuizObj.is_long_listening && (h53.includes("speakJapaneseFallback(") || !h53.includes("playListeningKeyLine("))) {
+      throw new Error("Self-test 53 failed: key_lines must play real Tokyo stem audio via playListeningKeyLine instead of speakJapaneseFallback");
+    }
+    if (activeQuizObj.listen_parts && activeQuizObj.listen_parts.opts && !h53.includes("playListeningOptionAudio(")) {
+      throw new Error("Self-test 53 failed: listening option rows must be playable via playListeningOptionAudio");
+    }
+    // Verify N2L clickable lexicon coverage
+    if (activeQuizObj.id === "N2L-001") {
+      for (const mustW of ["手配", "司会", "広報部", "確定", "空き状況", "承知"]) {
+        if (!DATA.words[mustW] || !DATA.words[mustW].kana) {
+          throw new Error("Self-test 53 failed: N2L-001 word missing from DATA.words: " + mustW);
+        }
+      }
+    }
+    // Verify seek, pause-in-place, -5s nudge, turn jump, live speed, single-sentence loop, and blind veil
+    const timings53 = getListeningTurnTimings(activeQuizObj, getListeningDuration(activeQuizObj));
+    if (!timings53.length) throw new Error("Self-test 53 failed: empty turn timings");
+    seekListeningTo(24.0, true, activeQuizObj);
+    if (Math.abs((lisPosMap[activeQuizObj.id] || 0) - 24.0) > 1.5 && getListeningDuration(activeQuizObj) > 25) {
+      throw new Error("Self-test 53 failed: seekListeningTo did not move position to ~24s");
+    }
+    const posBeforePause53 = getCurrentListeningTime(activeQuizObj);
+    pauseListeningInPlace();
+    if (posBeforePause53 > 1 && Math.abs(getCurrentListeningTime(activeQuizObj) - posBeforePause53) > 0.5) {
+      throw new Error("Self-test 53 failed: pauseListeningInPlace reset playback position!");
+    }
+    nudgeListeningSec(-5);
+    if (posBeforePause53 > 6 && getCurrentListeningTime(activeQuizObj) >= posBeforePause53 - 2) {
+      throw new Error("Self-test 53 failed: nudgeListeningSec(-5) did not rewind 5 seconds");
+    }
+    if (timings53.length >= 3) {
+      playListeningTurn(2);
+      if (lisActiveTurn !== 2 || Math.abs((lisPosMap[activeQuizObj.id] || 0) - timings53[2][0]) > 0.25) {
+        throw new Error("Self-test 53 failed: playListeningTurn(2) did not jump to exact turn 2 start");
+      }
+    }
+    const posBeforeSpd53 = lisPosMap[activeQuizObj.id] || 0;
+    toggleListeningSpeed();
+    if (qPlaybackRate >= 0.95 || Math.abs((lisPosMap[activeQuizObj.id] || 0) - posBeforeSpd53) > 0.2) {
+      throw new Error("Self-test 53 failed: toggleListeningSpeed did not switch to 0.85x in place");
+    }
+    toggleListeningSpeed(1.0);
+    toggleListeningLoop();
+    if (lisLoopTurn < 0) throw new Error("Self-test 53 failed: toggleListeningLoop did not activate single-sentence loop");
+    toggleListeningLoop();
+    if (lisLoopTurn !== -1) throw new Error("Self-test 53 failed: toggleListeningLoop did not deactivate");
+    toggleListeningVeil();
+    if (!lisVeilOn) throw new Error("Self-test 53 failed: toggleListeningVeil did not enable blind mist veil");
+    toggleListeningVeil();
+    if (lisVeilOn) throw new Error("Self-test 53 failed: toggleListeningVeil did not disable blind mist veil");
+    longTranscriptRevealedId = "";
+    resetListeningViewFlags();
+    stopQuizAudio();
   }
 })()`, sb);
 """
