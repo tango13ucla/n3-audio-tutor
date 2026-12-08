@@ -1146,6 +1146,20 @@ def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
     # Dynamic Cloud-Relayed N2 Vocab Runway Expansion (auto_n2_vocab_bank.json, grows smoothly toward 2,000 N2 words)
     auto_vocab_path = os.path.join(_THIS_DIR, "auto_n2_vocab_bank.json")
     if os.path.exists(auto_vocab_path):
+        _protected_auto_words: set[str] = {
+            "にとって", "について", "によって", "において", "に対して", "に関して",
+            "をめぐって", "を通じて", "にわたって", "をもとに", "を中心に", "をはじめ",
+            "閉める", "開ける", "未確認", "復習", "確認", "結果", "答え", "意味",
+        }
+        try:
+            from vocab_cards import VOCAB_CARDS as _N3_VC
+            _protected_auto_words.update(str(k).strip() for k in _N3_VC.keys() if str(k).strip())
+        except Exception:
+            pass
+        for _g in N2_GRAMMAR_SYLLABUS:
+            _gp = re.sub(r"[〜～・\s/／（）()①②③]+", "", str(_g.get("point") or ""))
+            if _gp:
+                _protected_auto_words.add(_gp)
         try:
             with open(auto_vocab_path, encoding="utf-8") as _avf:
                 raw_auto = json.load(_avf)
@@ -1156,7 +1170,15 @@ def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
                     word = str(entry.get("word") or "").strip()
                     kana = str(entry.get("kana") or "").strip()
                     zh = _clean_text(str(entry.get("zh") or ""))
-                    if not word or not kana or not zh or word in cards or len(word) > 10:
+                    if (
+                        not word
+                        or not kana
+                        or not zh
+                        or word in cards
+                        or word in _protected_auto_words
+                        or word.startswith(("〜", "～"))
+                        or len(word) > 10
+                    ):
                         continue
                     track = str(entry.get("track") or "reading_trap").strip()
                     if track not in ("fast_screen", "reading_trap", "hard_bone"):
@@ -1176,6 +1198,7 @@ def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
                     cards[word] = {
                         "mode": "kanji_read" if has_kanji else "kana_meaning",
                         "track": track,
+                        "is_auto": True,
                         "family": _clean_text(str(entry.get("family") or fam_default)),
                         "day_slot": ((day_counter - 1) % 30) + 1,
                         "chunk_ja": chunk_ja,

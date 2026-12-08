@@ -161,8 +161,8 @@ jobs:
           elif [ "$ACTION_MODE" = "night_summary" ]; then
             python auto_author_daily_content.py --mode night-summary
           elif [ "$ACTION_MODE" = "full" ]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk
+            sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+            DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg fonts-noto-cjk
             pip install --quiet -U numpy scipy pillow edge-tts certifi google-genai pykakasi jieba
             python auto_author_daily_content.py --mode morning-prepare
             for try_i in 1 2; do
@@ -187,6 +187,7 @@ jobs:
           cp -a audio "$STAGE_DIR/"
           [ -d video ] && cp -a video "$STAGE_DIR/" || true
           [ -d img ] && cp -a img "$STAGE_DIR/" || true
+          [ -f n2_prep/auto_n2_vocab_bank.json ] && mkdir -p "$STAGE_DIR/n2_prep" && cp -a n2_prep/auto_n2_vocab_bank.json "$STAGE_DIR/n2_prep/" || true
           for f in n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json night_summary.json daily_study_research.json daily_study_research.md lookup_weakness_ledger.md qq_corpus_knowledge.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json; do
             [ -f "$f" ] && cp -a "$f" "$STAGE_DIR/" || true
           done
@@ -196,16 +197,17 @@ jobs:
             cp -a "$STAGE_DIR/audio/." audio/
             if [ -d "$STAGE_DIR/video" ]; then rm -rf video && cp -a "$STAGE_DIR/video" ./; fi
             if [ -d "$STAGE_DIR/img" ]; then mkdir -p img && cp -a "$STAGE_DIR/img/." img/; fi
+            if [ -f "$STAGE_DIR/n2_prep/auto_n2_vocab_bank.json" ]; then mkdir -p n2_prep && cp -a "$STAGE_DIR/n2_prep/auto_n2_vocab_bank.json" n2_prep/; fi
             for sf in "$STAGE_DIR"/*.json "$STAGE_DIR"/*.jsonl "$STAGE_DIR"/*.md; do
               [ -f "$sf" ] && cp -a "$sf" ./ || true
             done
             if [ "$ACTION_MODE" = "full" ]; then
               python daily_progress_researcher.py --mode pre-deck
-              python build_html.py
-              python daily_progress_researcher.py --mode post-deck --strict
-              if ! python tests_ci_guard.py; then
-                echo "[fault-isolation] tests_ci_guard failed; rolling back optional audio/sleep/ so core N3 study pack never stalls..."
-                git checkout origin/main -- audio/sleep/ || true
+              if ! (python build_html.py && python daily_progress_researcher.py --mode post-deck --strict && python tests_ci_guard.py); then
+                echo "[fault-isolation] build_html/tests_ci_guard failed; rolling back optional sidecars (audio/sleep + auto_n2_*) so core study pack never stalls..."
+                for opt_p in audio/sleep n2_prep/auto_n2_vocab_bank.json audio/auto_generated_n2_variants.json audio/auto_generated_n2_listening.json audio/auto_generated_n2_reading.json audio/jpdeep/auto_jpdeep_scripts.json; do
+                  git checkout origin/main -- "$opt_p" 2>/dev/null || rm -rf "$opt_p"
+                done
                 git clean -fd audio/sleep/ || true
                 python build_html.py
                 python daily_progress_researcher.py --mode post-deck --strict
@@ -213,6 +215,7 @@ jobs:
               fi
             fi
             git add n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json index.html sw.js audio/
+            [ -f n2_prep/auto_n2_vocab_bank.json ] && git add n2_prep/auto_n2_vocab_bank.json || true
             [ -d video ] && git add -A video/ || true
             [ -d img ] && git add -A img/ || true
             [ -f night_summary.json ] && git add night_summary.json || true
@@ -302,8 +305,8 @@ jobs:
             echo "[relay-bridge] Today's morning refresh is already live; exiting cleanly."
             exit 0
           fi
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk
+          sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+          DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg fonts-noto-cjk
           pip install --quiet -U numpy scipy pillow edge-tts certifi google-genai pykakasi jieba
           python auto_author_daily_content.py --mode morning-prepare
           for try_i in 1 2; do
@@ -321,6 +324,7 @@ jobs:
           cp -a audio "$STAGE_DIR/"
           [ -d video ] && cp -a video "$STAGE_DIR/" || true
           [ -d img ] && cp -a img "$STAGE_DIR/" || true
+          [ -f n2_prep/auto_n2_vocab_bank.json ] && mkdir -p "$STAGE_DIR/n2_prep" && cp -a n2_prep/auto_n2_vocab_bank.json "$STAGE_DIR/n2_prep/" || true
           for f in n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json night_summary.json daily_study_research.json daily_study_research.md lookup_weakness_ledger.md qq_corpus_knowledge.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json; do
             [ -f "$f" ] && cp -a "$f" "$STAGE_DIR/" || true
           done
@@ -330,21 +334,23 @@ jobs:
             cp -a "$STAGE_DIR/audio/." audio/
             if [ -d "$STAGE_DIR/video" ]; then rm -rf video && cp -a "$STAGE_DIR/video" ./; fi
             if [ -d "$STAGE_DIR/img" ]; then mkdir -p img && cp -a "$STAGE_DIR/img/." img/; fi
+            if [ -f "$STAGE_DIR/n2_prep/auto_n2_vocab_bank.json" ]; then mkdir -p n2_prep && cp -a "$STAGE_DIR/n2_prep/auto_n2_vocab_bank.json" n2_prep/; fi
             for sf in "$STAGE_DIR"/*.json "$STAGE_DIR"/*.jsonl "$STAGE_DIR"/*.md; do
               [ -f "$sf" ] && cp -a "$sf" ./ || true
             done
             python daily_progress_researcher.py --mode pre-deck
-            python build_html.py
-            python daily_progress_researcher.py --mode post-deck --strict
-            if ! python tests_ci_guard.py; then
-              echo "[fault-isolation] tests_ci_guard failed in morning-handoff; rolling back optional audio/sleep/ so core N3 study pack never stalls..."
-              git checkout origin/main -- audio/sleep/ || true
+            if ! (python build_html.py && python daily_progress_researcher.py --mode post-deck --strict && python tests_ci_guard.py); then
+              echo "[fault-isolation] build_html/tests_ci_guard failed in morning-handoff; rolling back optional sidecars (audio/sleep + auto_n2_*) so core study pack never stalls..."
+              for opt_p in audio/sleep n2_prep/auto_n2_vocab_bank.json audio/auto_generated_n2_variants.json audio/auto_generated_n2_listening.json audio/auto_generated_n2_reading.json audio/jpdeep/auto_jpdeep_scripts.json; do
+                git checkout origin/main -- "$opt_p" 2>/dev/null || rm -rf "$opt_p"
+              done
               git clean -fd audio/sleep/ || true
               python build_html.py
               python daily_progress_researcher.py --mode post-deck --strict
               python tests_ci_guard.py
             fi
             git add n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json index.html sw.js audio/
+            [ -f n2_prep/auto_n2_vocab_bank.json ] && git add n2_prep/auto_n2_vocab_bank.json || true
             [ -d video ] && git add -A video/ || true
             [ -d img ] && git add -A img/ || true
             [ -f night_summary.json ] && git add night_summary.json || true

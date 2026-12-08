@@ -2078,37 +2078,44 @@ if active_phase in ("n2_climb", "n1_sprint") and _N2_SYLLABUS and _build_n2_vcar
         })
         _phrase_aud = _vc_aud.get("phrase") or _clean_aud or _w_aud
         _ask_aud = _vc_aud.get("ask") or ""
-        vocab_cards_payload[_vw] = {
-            "mode": _vc["mode"],
-            "track": _v_track,
-            "chunk_ja": _vc["chunk_ja"],
-            "target": _vc["target"],
-            "kana": _vc["kana"],
-            "trap_hl": _vc.get("trap_hl") or [],
-            "trap_tag": _vc.get("trap_tag") or "",
-            "onyomi_rule": clean_zen_text(str(_vc.get("onyomi_rule") or "")),
-            "zh_opaque": bool(_vc.get("zh_opaque", True)),
-            "pitch": _vc.get("pitch", ""),
-            "zh": _vc["zh"],
-            "zh_card": distill_card_zh(_vc["zh"], _vc["chunk_ja"], _vc["target"]),
-            "twin": _tw_txt,
-            "mnemonic": _mn_distilled,
-            "mnemonic_card": _mn_distilled,
-            "mnemonic_cue": _mn_cue,
-            "mnemonic_scene": _mn_scene,
-            "zh_speak": _vc.get("zh_speak", ""),
-            "hook_spoken": _n2_aspec.get("hook_spoken") or _mn_distilled or _vc["kana"],
-            "reveal_spoken": _n2_aspec.get("reveal_spoken") or _vc["zh"],
-            "ask_spoken": _n2_aspec.get("ask_spoken") or "",
-            "front_audio": _front_aud,
-            "rev_audio": _rev_aud,
-            "full_audio": _full_aud,
-            "hook_audio": _hook_aud,
-            "phrase_audio": _phrase_aud,
-            "clean_audio": _clean_aud,
-            "word_audio": _w_aud,
-            "ask_audio": _ask_aud,
-        }
+        if _vc.get("is_auto") and _vw in vocab_cards_payload and str(vocab_cards_payload[_vw].get("zh_card") or vocab_cards_payload[_vw].get("zh") or "").strip():
+            vocab_cards_payload[_vw].setdefault("track", _v_track)
+            if not vocab_cards_payload[_vw].get("onyomi_rule") and _vc.get("onyomi_rule"):
+                vocab_cards_payload[_vw]["onyomi_rule"] = clean_zen_text(str(_vc.get("onyomi_rule") or ""))
+            if not vocab_cards_payload[_vw].get("word_audio") and _w_aud:
+                vocab_cards_payload[_vw]["word_audio"] = _w_aud
+        else:
+            vocab_cards_payload[_vw] = {
+                "mode": _vc["mode"],
+                "track": _v_track,
+                "chunk_ja": _vc["chunk_ja"],
+                "target": _vc["target"],
+                "kana": _vc["kana"],
+                "trap_hl": _vc.get("trap_hl") or [],
+                "trap_tag": _vc.get("trap_tag") or "",
+                "onyomi_rule": clean_zen_text(str(_vc.get("onyomi_rule") or "")),
+                "zh_opaque": bool(_vc.get("zh_opaque", True)),
+                "pitch": _vc.get("pitch", ""),
+                "zh": _vc["zh"],
+                "zh_card": distill_card_zh(_vc["zh"], _vc["chunk_ja"], _vc["target"]),
+                "twin": _tw_txt,
+                "mnemonic": _mn_distilled,
+                "mnemonic_card": _mn_distilled,
+                "mnemonic_cue": _mn_cue,
+                "mnemonic_scene": _mn_scene,
+                "zh_speak": _vc.get("zh_speak", ""),
+                "hook_spoken": _n2_aspec.get("hook_spoken") or _mn_distilled or _vc["kana"],
+                "reveal_spoken": _n2_aspec.get("reveal_spoken") or _vc["zh"],
+                "ask_spoken": _n2_aspec.get("ask_spoken") or "",
+                "front_audio": _front_aud,
+                "rev_audio": _rev_aud,
+                "full_audio": _full_aud,
+                "hook_audio": _hook_aud,
+                "phrase_audio": _phrase_aud,
+                "clean_audio": _clean_aud,
+                "word_audio": _w_aud,
+                "ask_audio": _ask_aud,
+            }
         rich_words.setdefault(_vw, {
             "head": _vw,
             "kana": _vc["kana"],

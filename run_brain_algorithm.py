@@ -1836,7 +1836,41 @@ def main():
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today", "--soft-fail"], check=False)
 
     if not sync_only:
-        subprocess.run([sys.executable, os.path.join(BASE_DIR, "build_html.py")], check=True)
+        _build_cmd = [sys.executable, os.path.join(BASE_DIR, "build_html.py")]
+        try:
+            subprocess.run(_build_cmd, check=True)
+        except subprocess.CalledProcessError:
+            # v145 Permanent Fault Isolation (Playbook #61/#74): never let an optional newly-relayed sidecar
+            # (auto_n2_vocab_bank.json, auto_generated_n2_*.json, auto_jpdeep_scripts.json, audio/sleep/)
+            # stall today's core radio/quiz/vocab launch. Roll back optional sidecars and retry cleanly!
+            _optional_sidecars = [
+                "n2_prep/auto_n2_vocab_bank.json",
+                "audio/auto_generated_n2_variants.json",
+                "audio/auto_generated_n2_listening.json",
+                "audio/auto_generated_n2_reading.json",
+                "audio/jpdeep/auto_jpdeep_scripts.json",
+                "audio/sleep",
+            ]
+            _reverted = []
+            for _rel_p in _optional_sidecars:
+                _abs_p = os.path.join(BASE_DIR, _rel_p)
+                if not os.path.exists(_abs_p):
+                    continue
+                _chk = subprocess.run(["git", "ls-files", "--error-unmatch", _rel_p], cwd=BASE_DIR, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                if _chk.returncode == 0:
+                    subprocess.run(["git", "checkout", "HEAD", "--", _rel_p], cwd=BASE_DIR, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+                else:
+                    if os.path.isdir(_abs_p):
+                        import shutil as _sh_iso
+                        _sh_iso.rmtree(_abs_p, ignore_errors=True)
+                    else:
+                        try:
+                            os.remove(_abs_p)
+                        except OSError:
+                            pass
+                _reverted.append(_rel_p)
+            print(f"[fault-isolation] build_html.py failed; rolled back optional sidecars {_reverted} and retrying core daily build...", flush=True)
+            subprocess.run(_build_cmd, check=True)
     print(f"Brain algorithm v7 synced {count} records (phase={state['phase']}, track={state['track_label']}, sync_only={sync_only}, quiz_only={quiz_only}, radio_only={radio_only}); days_left={days_left}.")
 
 

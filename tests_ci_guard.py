@@ -3632,6 +3632,56 @@ def test_v143_zero_gaslight_asr_and_n2_tap_tts_guard() -> None:
     print(f"[PASS 54/54] v143 Zero-Gaslight ASR ({len(kr_data)} kanji) + N2 Tap-Lexicon/Tokenizer Guards + Zero-Mandarin Bilingual TTS verified!")
 
 
+def test_v145_auto_n2_vocab_collision_and_fault_isolation_guard() -> None:
+    """Gate 55 (v145): Permanently guard against auto_n2_vocab_bank overwriting hand-crafted N3 carryover cards (e.g. さっと), reject grammar/N5 noise, and enforce optional-sidecar fault isolation & n2_prep staging across all 3 workflows."""
+    import auto_author_daily_content as aadc
+    from n2_prep import n2_curriculum_engine as n2ce
+
+    # 1. Validator MUST reject hand-crafted N3 carryover words, N2 grammar patterns, and basic N5/meta noise
+    for bad_w, bad_k, bad_z in (
+        ("さっと", "さっと", "迅速地"),
+        ("都合", "つごう", "方便"),
+        ("にとって", "にとって", "对于而言"),
+        ("閉める", "しめる", "关闭"),
+        ("未確認", "みかくにん", "未确认"),
+    ):
+        assert not aadc._validate_auto_n2_vocab(
+            {"word": bad_w, "kana": bad_k, "zh": bad_z, "track": "hard_bone", "chunk_ja": bad_w},
+            existing_words=set(),
+        ), f"Gate 55 failed: _validate_auto_n2_vocab must reject protected/noise word {bad_w!r}"
+
+    # 2. Even if auto_n2_vocab_bank.json temporarily contained さっと or にとって, build_n2_vocab_cards() MUST ignore them
+    auto_path = BASE_DIR / "n2_prep" / "auto_n2_vocab_bank.json"
+    orig_bytes = auto_path.read_bytes() if auto_path.exists() else None
+    try:
+        test_entries = [
+            {"word": "さっと", "kana": "さっと", "zh": "迅速地", "track": "hard_bone", "chunk_ja": "さっと拭き取る"},
+            {"word": "にとって", "kana": "にとって", "zh": "对于而言", "track": "hard_bone", "chunk_ja": "私にとって"},
+            {"word": "新規事業", "kana": "しんきじぎょう", "zh": "新业务", "track": "fast_screen", "chunk_ja": "新規事業"},
+        ]
+        auto_path.write_text(json.dumps(test_entries, ensure_ascii=False), encoding="utf-8")
+        vcards = n2ce.build_n2_vocab_cards()
+        assert "さっと" not in vcards, "Gate 55 failed: build_n2_vocab_cards() allowed auto_n2_vocab_bank to collide with hand-crafted さっと!"
+        assert "にとって" not in vcards, "Gate 55 failed: build_n2_vocab_cards() allowed grammar particle にとって into vocab!"
+        assert "新規事業" in vcards and vcards["新規事業"].get("is_auto") is True, "Gate 55 failed: valid auto N2 vocab card did not load with is_auto=True!"
+    finally:
+        if orig_bytes is None:
+            auto_path.unlink(missing_ok=True)
+        else:
+            auto_path.write_bytes(orig_bytes)
+
+    # 3. Verify run_brain_algorithm.py and all 3 workflows enforce optional-sidecar fault isolation & n2_prep/auto_n2_vocab_bank.json staging
+    rba_src = (BASE_DIR / "run_brain_algorithm.py").read_text(encoding="utf-8")
+    assert "[fault-isolation]" in rba_src and "auto_n2_vocab_bank.json" in rba_src, "run_brain_algorithm.py missing optional-sidecar fault isolation!"
+
+    for wf_name in ("daily-n3-brain.yml", "morning-refresh-alarm.yml", "night-owl-relay.yml"):
+        wf_src = (BASE_DIR / ".github" / "workflows" / wf_name).read_text(encoding="utf-8")
+        assert wf_src.count("n2_prep/auto_n2_vocab_bank.json") >= 6, f"{wf_name} must stage, restore, fault-isolate, and git-add n2_prep/auto_n2_vocab_bank.json in both primary and handoff jobs!"
+        assert "Acquire::http::Timeout=20" in wf_src, f"{wf_name} missing apt-get HTTP timeout guard!"
+
+    print("[PASS 55/55] v145 Auto-N2-Vocab Collision Immunity + Optional-Sidecar Fault Isolation + 3-Workflow Staging Guard verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -3687,7 +3737,8 @@ def main() -> int:
     test_v140_n2_three_track_fsrs_vocab_and_fast_screen_guard()
     test_v139_retire_gpod_and_historical_footage_first_guard()
     test_v143_zero_gaslight_asr_and_n2_tap_tts_guard()
-    print("[ALL PASS] tests_ci_guard.py 54/54 gates green!")
+    test_v145_auto_n2_vocab_collision_and_fault_isolation_guard()
+    print("[ALL PASS] tests_ci_guard.py 55/55 gates green!")
     return 0
 
 

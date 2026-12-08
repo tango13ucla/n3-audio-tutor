@@ -636,6 +636,44 @@ def _validate_auto_jpdeep_episode(ep: dict, existing_ids: set[str]) -> bool:
     return True
 
 
+_N2_VOCAB_BLOCKED_NOISE = {
+    # Grammar particles/expressions that belong in N2 grammar, never vocab cards
+    "にとって", "について", "によって", "において", "に対して", "に関して",
+    "をめぐって", "を通じて", "にわたって", "をもとに", "を中心に", "をはじめ",
+    "わけにはいかない", "ざるを得ない", "ほかない", "ことから", "ところに", "に伴って",
+    # Basic N5/N4 words or ChatGPT meta-log nouns that must not pollute the N2 bank
+    "閉める", "開ける", "食べる", "飲む", "行く", "来る", "見る", "聞く", "言う", "買う",
+    "する", "ある", "いる", "なる", "ない", "こと", "もの", "ため", "よう",
+    "未確認", "確認", "復習", "結果", "答え", "意味", "動詞", "昨日", "今夜", "友達", "先生", "仕事",
+}
+
+
+_PROTECTED_N2_VOCAB_CACHE: set[str] | None = None
+
+
+def _get_protected_n2_vocab_exclusions() -> set[str]:
+    """Return words that auto-generated N2 vocab MUST never duplicate or overwrite (hand-crafted N3 carryover + N2 grammar + noise)."""
+    global _PROTECTED_N2_VOCAB_CACHE
+    if _PROTECTED_N2_VOCAB_CACHE is not None:
+        return _PROTECTED_N2_VOCAB_CACHE
+    blocked: set[str] = set(_N2_VOCAB_BLOCKED_NOISE)
+    try:
+        from vocab_cards import VOCAB_CARDS
+        blocked.update(str(k).strip() for k in VOCAB_CARDS.keys() if str(k).strip())
+    except Exception:
+        pass
+    try:
+        from n2_prep.n2_grammar_syllabus import N2_GRAMMAR_SYLLABUS
+        for _g in N2_GRAMMAR_SYLLABUS:
+            _raw = re.sub(r"[〜～・\s/／（）()①②③]+", "", str(_g.get("point") or ""))
+            if _raw:
+                blocked.add(_raw)
+    except Exception:
+        pass
+    _PROTECTED_N2_VOCAB_CACHE = blocked
+    return blocked
+
+
 def _validate_auto_n2_vocab(item: dict, existing_words: set[str]) -> bool:
     if not isinstance(item, dict):
         return False
@@ -643,6 +681,10 @@ def _validate_auto_n2_vocab(item: dict, existing_words: set[str]) -> bool:
     kana = str(item.get("kana") or "").strip()
     zh = str(item.get("zh") or "").strip()
     if not word or word in existing_words or len(word) > 10:
+        return False
+    if word.startswith(("〜", "～")) or word in _get_protected_n2_vocab_exclusions():
+        return False
+    if len(word) < 2 and not re.search(r"[\u4e00-\u9fff]", word):
         return False
     if not kana or not re.fullmatch(r"[ぁ-んー]+", kana):
         return False
@@ -1465,14 +1507,22 @@ def run_morning_prepare() -> int:
             print(f"[morning-prepare] Pulled +{pulled_jp} validated Pure-Japanese Deep Talk episodes into {AUTO_JPDEEP_JSON.name}")
 
     if relayed_assets.get("n2_vocab"):
+        _protected_n2v = _get_protected_n2_vocab_exclusions()
         try:
             from n2_prep.n2_curriculum_engine import build_n2_vocab_cards
-            exist_n2v_words = set(build_n2_vocab_cards().keys())
+            exist_n2v_words = set(build_n2_vocab_cards().keys()) | _protected_n2v
         except Exception:
-            exist_n2v_words = set()
+            exist_n2v_words = set(_protected_n2v)
         auto_n2v = json.loads(AUTO_N2_VOCAB_JSON.read_text(encoding="utf-8")) if AUTO_N2_VOCAB_JSON.exists() else []
         if not isinstance(auto_n2v, list):
             auto_n2v = []
+        # Scrub any pre-existing entries that collide with hand-crafted N3 carryover cards or N2 grammar noise
+        orig_auto_len = len(auto_n2v)
+        auto_n2v = [
+            exv for exv in auto_n2v
+            if isinstance(exv, dict) and str(exv.get("word") or "").strip() not in _protected_n2v
+        ]
+        scrubbed_n2v = orig_auto_len - len(auto_n2v)
         for exv in auto_n2v:
             if isinstance(exv, dict) and exv.get("word"):
                 exist_n2v_words.add(str(exv["word"]).strip())
@@ -1482,10 +1532,10 @@ def run_morning_prepare() -> int:
                 auto_n2v.append(vit)
                 exist_n2v_words.add(str(vit["word"]).strip())
                 pulled_n2v += 1
-        if pulled_n2v > 0:
+        if pulled_n2v > 0 or scrubbed_n2v > 0:
             AUTO_N2_VOCAB_JSON.parent.mkdir(parents=True, exist_ok=True)
             AUTO_N2_VOCAB_JSON.write_text(json.dumps(auto_n2v, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            print(f"[morning-prepare] Pulled +{pulled_n2v} validated N2 3-track vocab cards into {AUTO_N2_VOCAB_JSON.name}")
+            print(f"[morning-prepare] Pulled +{pulled_n2v} validated N2 3-track vocab cards (scrubbed {scrubbed_n2v} collisions) into {AUTO_N2_VOCAB_JSON.name}")
 
     # Priority B: Direct local LLM fallback (only during pre-N3 sprint when API key is configured locally)
     low_runway_bases = []

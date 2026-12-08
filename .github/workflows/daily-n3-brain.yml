@@ -300,29 +300,29 @@ jobs:
           sys.exit(0 if missing else 1)
           PY
             then
-              sudo apt-get update -qq
-              sudo apt-get install -y -qq --no-install-recommends ffmpeg
+              sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+              DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg
               pip install --quiet -U edge-tts certifi pykakasi
               python generate_neural_audio.py
             fi
           elif [ "$ACTION_MODE" = "prebake_cards" ]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+            sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+            DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg
             pip install --quiet -U edge-tts certifi pykakasi
             python generate_neural_audio.py
           elif [ "$ACTION_MODE" = "quiz_only" ]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+            sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+            DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg
             pip install --quiet -U edge-tts certifi pykakasi
             python run_brain_algorithm.py --quiz-only
           elif [ "$ACTION_MODE" = "radio_only" ]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk
+            sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+            DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg fonts-noto-cjk
             pip install --quiet -U numpy scipy pillow edge-tts certifi google-genai pykakasi jieba
             python run_brain_algorithm.py --radio-only
           elif [ "$ACTION_MODE" = "full" ]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk
+            sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+            DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg fonts-noto-cjk
             pip install --quiet -U numpy scipy pillow edge-tts certifi google-genai pykakasi jieba
             python auto_author_daily_content.py --mode morning-prepare
             for try_i in 1 2; do
@@ -356,8 +356,8 @@ jobs:
           sys.exit(1)
           PY
             then
-              sudo apt-get update -qq
-              sudo apt-get install -y -qq --no-install-recommends ffmpeg
+              sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+              DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg
               pip install --quiet -U edge-tts certifi pykakasi
               python generate_neural_audio.py
             fi
@@ -374,16 +374,16 @@ jobs:
           sys.exit(0 if due else 1)
           PY
             then
-              sudo apt-get update -qq
-              sudo apt-get install -y -qq --no-install-recommends ffmpeg
+              sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+              DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg
               pip install --quiet -U edge-tts certifi
               python n2_prep/jp_deep_talk_studio.py --ensure-today || true
               touch "$RUNNER_TEMP/sleep_story_new"
             fi
             # Ensure today's beat-by-beat everyday bedtime story exists (self-healing if morning skipped)
             if python -c 'import datetime,json,os,sys; from zoneinfo import ZoneInfo; d=datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat(); eps=(json.load(open("audio/sleep/manifest.json")) if os.path.exists("audio/sleep/manifest.json") else {}).get("episodes") or []; ok=any(str(e.get("date",""))[:10]==d and str(e.get("voice_engine","")).startswith("edge-silk/") for e in eps); sys.exit(1 if ok else 0)'; then
-              sudo apt-get update -qq
-              sudo apt-get install -y -qq --no-install-recommends ffmpeg
+              sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+              DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg
               pip install --quiet -U numpy scipy edge-tts certifi pykakasi
               python sleep_story_builder.py --ensure-today --soft-fail
               touch "$RUNNER_TEMP/sleep_story_new"
@@ -402,6 +402,7 @@ jobs:
           cp -a audio "$STAGE_DIR/"
           [ -d video ] && cp -a video "$STAGE_DIR/" || true
           [ -d img ] && cp -a img "$STAGE_DIR/" || true
+          [ -f n2_prep/auto_n2_vocab_bank.json ] && mkdir -p "$STAGE_DIR/n2_prep" && cp -a n2_prep/auto_n2_vocab_bank.json "$STAGE_DIR/n2_prep/" || true
           for f in n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json night_summary.json daily_study_research.json daily_study_research.md lookup_weakness_ledger.md qq_corpus_knowledge.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json; do
             [ -f "$f" ] && cp -a "$f" "$STAGE_DIR/" || true
           done
@@ -411,16 +412,17 @@ jobs:
             cp -a "$STAGE_DIR/audio/." audio/
             if [ -d "$STAGE_DIR/video" ]; then rm -rf video && cp -a "$STAGE_DIR/video" ./; fi
             if [ -d "$STAGE_DIR/img" ]; then mkdir -p img && cp -a "$STAGE_DIR/img/." img/; fi
+            if [ -f "$STAGE_DIR/n2_prep/auto_n2_vocab_bank.json" ]; then mkdir -p n2_prep && cp -a "$STAGE_DIR/n2_prep/auto_n2_vocab_bank.json" n2_prep/; fi
             for sf in "$STAGE_DIR"/*.json "$STAGE_DIR"/*.jsonl "$STAGE_DIR"/*.md; do
               [ -f "$sf" ] && cp -a "$sf" ./ || true
             done
             if [ "$ACTION_MODE" = "full" ] || [ "$ACTION_MODE" = "quiz_only" ] || [ "$ACTION_MODE" = "radio_only" ] || [ -f "$RUNNER_TEMP/sleep_story_new" ]; then
               python daily_progress_researcher.py --mode pre-deck
-              python build_html.py
-              python daily_progress_researcher.py --mode post-deck --strict
-              if ! python tests_ci_guard.py; then
-                echo "[fault-isolation] tests_ci_guard failed; rolling back optional audio/sleep/ so core N3 study pack never stalls..."
-                git checkout origin/main -- audio/sleep/ || true
+              if ! (python build_html.py && python daily_progress_researcher.py --mode post-deck --strict && python tests_ci_guard.py); then
+                echo "[fault-isolation] build_html/tests_ci_guard failed; rolling back optional sidecars (audio/sleep + auto_n2_*) so core study pack never stalls..."
+                for opt_p in audio/sleep n2_prep/auto_n2_vocab_bank.json audio/auto_generated_n2_variants.json audio/auto_generated_n2_listening.json audio/auto_generated_n2_reading.json audio/jpdeep/auto_jpdeep_scripts.json; do
+                  git checkout origin/main -- "$opt_p" 2>/dev/null || rm -rf "$opt_p"
+                done
                 git clean -fd audio/sleep/ || true
                 python build_html.py
                 python daily_progress_researcher.py --mode post-deck --strict
@@ -428,6 +430,7 @@ jobs:
               fi
             fi
             git add n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json index.html sw.js audio/
+            [ -f n2_prep/auto_n2_vocab_bank.json ] && git add n2_prep/auto_n2_vocab_bank.json || true
             [ -d video ] && git add -A video/ || true
             [ -d img ] && git add -A img/ || true
             [ -f night_summary.json ] && git add night_summary.json || true
@@ -517,8 +520,8 @@ jobs:
             echo "[bridge] Today's morning refresh is already live; exiting cleanly."
             exit 0
           fi
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk
+          sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+          DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg fonts-noto-cjk
           pip install --quiet -U numpy scipy pillow edge-tts certifi google-genai pykakasi jieba
           python auto_author_daily_content.py --mode morning-prepare
           for try_i in 1 2; do
@@ -536,6 +539,7 @@ jobs:
           cp -a audio "$STAGE_DIR/"
           [ -d video ] && cp -a video "$STAGE_DIR/" || true
           [ -d img ] && cp -a img "$STAGE_DIR/" || true
+          [ -f n2_prep/auto_n2_vocab_bank.json ] && mkdir -p "$STAGE_DIR/n2_prep" && cp -a n2_prep/auto_n2_vocab_bank.json "$STAGE_DIR/n2_prep/" || true
           for f in n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json night_summary.json daily_study_research.json daily_study_research.md lookup_weakness_ledger.md qq_corpus_knowledge.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json; do
             [ -f "$f" ] && cp -a "$f" "$STAGE_DIR/" || true
           done
@@ -545,21 +549,23 @@ jobs:
             cp -a "$STAGE_DIR/audio/." audio/
             if [ -d "$STAGE_DIR/video" ]; then rm -rf video && cp -a "$STAGE_DIR/video" ./; fi
             if [ -d "$STAGE_DIR/img" ]; then mkdir -p img && cp -a "$STAGE_DIR/img/." img/; fi
+            if [ -f "$STAGE_DIR/n2_prep/auto_n2_vocab_bank.json" ]; then mkdir -p n2_prep && cp -a "$STAGE_DIR/n2_prep/auto_n2_vocab_bank.json" n2_prep/; fi
             for sf in "$STAGE_DIR"/*.json "$STAGE_DIR"/*.jsonl "$STAGE_DIR"/*.md; do
               [ -f "$sf" ] && cp -a "$sf" ./ || true
             done
             python daily_progress_researcher.py --mode pre-deck
-            python build_html.py
-            python daily_progress_researcher.py --mode post-deck --strict
-            if ! python tests_ci_guard.py; then
-              echo "[fault-isolation] tests_ci_guard failed in morning-handoff; rolling back optional audio/sleep/ so core N3 study pack never stalls..."
-              git checkout origin/main -- audio/sleep/ || true
+            if ! (python build_html.py && python daily_progress_researcher.py --mode post-deck --strict && python tests_ci_guard.py); then
+              echo "[fault-isolation] build_html/tests_ci_guard failed in morning-handoff; rolling back optional sidecars (audio/sleep + auto_n2_*) so core study pack never stalls..."
+              for opt_p in audio/sleep n2_prep/auto_n2_vocab_bank.json audio/auto_generated_n2_variants.json audio/auto_generated_n2_listening.json audio/auto_generated_n2_reading.json audio/jpdeep/auto_jpdeep_scripts.json; do
+                git checkout origin/main -- "$opt_p" 2>/dev/null || rm -rf "$opt_p"
+              done
               git clean -fd audio/sleep/ || true
               python build_html.py
               python daily_progress_researcher.py --mode post-deck --strict
               python tests_ci_guard.py
             fi
             git add n3_live_state.json practice_log.jsonl cloud_sync_config.json cloud_state_snapshot.json tutor_prefs.json grok_daily_brief.md grok_daily_brief.json brain_plan_*.json index.html sw.js audio/
+            [ -f n2_prep/auto_n2_vocab_bank.json ] && git add n2_prep/auto_n2_vocab_bank.json || true
             [ -d video ] && git add -A video/ || true
             [ -d img ] && git add -A img/ || true
             [ -f night_summary.json ] && git add night_summary.json || true
