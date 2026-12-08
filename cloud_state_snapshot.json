@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796713892,
+  "updatedAt": 1796746450,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -6841,8 +6841,8 @@
       "resetAt": 0,
       "radioMaxSec": 2324,
       "radioPos": [
-        0,
-        1796713150
+        1560,
+        1796742979
       ],
       "radioSig": "f2c74406",
       "greenAt": {
@@ -7018,7 +7018,7 @@
         ]
       },
       "cursor": [
-        "",
+        "N2R-006",
         41,
         "N3-L48",
         "",
@@ -7042,8 +7042,8 @@
       "flashProg": [
         20,
         20,
-        1796711203,
-        1796711203
+        1796742971,
+        1796742971
       ],
       "radioReview": [
         1,
@@ -7051,7 +7051,7 @@
         1796711046
       ],
       "radioDone": 1796707373,
-      "radioChapEng": "0:0:0:0:0:10,0:0:0:0:0:10,3:100:711:1:0:10,3:100:445:0:0:10,3:100:249:0:0:10,3:100:185:0:0:10,3:100:345:0:0:10",
+      "radioChapEng": "0:0:0:0:0:10,0:0:0:0:0:10,3:100:1401:2:0:10,3:100:882:0:0:10,3:100:249:0:0:10,3:100:185:0:0:10,3:100:345:0:0:10",
       "mediaEng": {
         "v": [
           3,
@@ -7060,8 +7060,8 @@
         ],
         "s": [
           2,
-          9,
-          45
+          56,
+          300
         ],
         "d": [
           "jpdeep_ep02",
@@ -7073,16 +7073,44 @@
     },
     "2026-12-08": {
       "resetAt": 0,
-      "radioMaxSec": 0,
+      "radioMaxSec": 1677,
       "radioPos": [
-        0,
-        0
+        1677,
+        1796746415
       ],
-      "radioSig": "",
+      "radioSig": "bb7b5ec9",
       "greenAt": {},
       "retestAt": {},
       "learning": {},
-      "sched": {}
+      "sched": {
+        "N2G-003": [
+          0,
+          1,
+          0,
+          0,
+          1796745123743
+        ],
+        "N2G-004": [
+          0,
+          1,
+          0,
+          0,
+          1796745123743
+        ],
+        "N2G-001": [
+          0,
+          1,
+          0,
+          0,
+          1796745123743
+        ]
+      },
+      "speeds": [
+        1.15,
+        1.0,
+        1
+      ],
+      "radioChapEng": "3:100:396:0:0:10,3:100:449:0:0:10,3:100:384:0:0:10,3:100:300:0:0:10,2:39:148:0:0:10,0:0:0:0:0:10"
     }
   },
   "masteryOverrides": {
@@ -10825,78 +10853,6 @@
   },
   "records": [
     {
-      "id": "N3-L14",
-      "point": "N3L-009",
-      "choice": "今から一緒に食べる",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:56:03.000Z"
-    },
-    {
-      "id": "N3-G128",
-      "point": "〜と同時に",
-      "choice": "と同時に",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:56:09.000Z"
-    },
-    {
-      "id": "N3-G142",
-      "point": "〜ばかりか",
-      "choice": "だけでなくても",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:56:14.000Z"
-    },
-    {
-      "id": "VAR-L14",
-      "point": "N3L-009",
-      "choice": "近くのカフェでお茶を飲む",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:56:35.000Z"
-    },
-    {
-      "id": "VAR11-13",
-      "point": "〜きる／〜きれない",
-      "choice": "走りかけた",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:56:53.000Z"
-    },
-    {
-      "id": "HES:VAR13-04",
-      "point": "〜ばかりか",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:57:13.000Z"
-    },
-    {
-      "id": "VAR13-04",
-      "point": "〜ばかりか",
-      "choice": "デザイン",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:57:13.000Z"
-    },
-    {
-      "id": "VAR-L14",
-      "point": "N3L-009",
-      "choice": "今のうちに片付けを終わらせる",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:58:05.000Z"
-    },
-    {
-      "id": "N3-G81",
-      "point": "〜きる／〜きれない",
-      "choice": "やすい",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:58:13.000Z"
-    },
-    {
       "id": "VAR14-L13",
       "point": "N3L-368",
       "choice": "火曜日の午前中",
@@ -13223,6 +13179,78 @@
       "correct": "false",
       "ask_again": "false",
       "ts": "2026-12-08T07:11:07.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2cd_s1_news_fallback",
+      "point": "春熙告别",
+      "choice": "略听(8%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T15:46:03.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2cd_s1_news_fallback",
+      "point": "春熙告别",
+      "choice": "认真听(73%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T15:50:18.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2cd_s2a",
+      "point": "豆沙革命",
+      "choice": "略听(7%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T15:52:39.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2cd_s2a",
+      "point": "豆沙革命",
+      "choice": "认真听(73%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T15:57:35.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2cd_s2b",
+      "point": "闭店泪目",
+      "choice": "略听(8%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T16:00:09.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2cd_s2b",
+      "point": "闭店泪目",
+      "choice": "认真听(72%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T16:04:14.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2cd_s3a",
+      "point": "小新圣地",
+      "choice": "略听(10%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T16:06:33.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2cd_s3a",
+      "point": "小新圣地",
+      "choice": "认真听(73%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T16:09:38.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2cd_s3b",
+      "point": "泪别鸽标",
+      "choice": "略听(8%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T16:11:32.000Z"
     }
   ]
 }

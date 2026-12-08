@@ -4408,3 +4408,12 @@
 {"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:29-08:00", "choice": "既存のユーザー原句「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」への返事を追加する。先生の例は「明"}
 {"id": "GPT_WEAK:〜ざるを得ない", "point": "〜ざるを得ない", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "ChatGPT待补"}
 {"id": "LK:", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:04-08:00"}
+{"id": "ENG:RADIO:n2_v2cd_s1_news_fallback", "point": "春熙告别", "choice": "略听(8%,1.0x)", "correct": "false", "ask_again": "false", "ts": "2026-12-08T15:46:03.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s1_news_fallback", "point": "春熙告别", "choice": "认真听(73%,1.0x)", "correct": "true", "ask_again": "false", "ts": "2026-12-08T15:50:18.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s2a", "point": "豆沙革命", "choice": "略听(7%,1.0x)", "correct": "false", "ask_again": "false", "ts": "2026-12-08T15:52:39.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s2a", "point": "豆沙革命", "choice": "认真听(73%,1.0x)", "correct": "true", "ask_again": "false", "ts": "2026-12-08T15:57:35.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s2b", "point": "闭店泪目", "choice": "略听(8%,1.0x)", "correct": "false", "ask_again": "false", "ts": "2026-12-08T16:00:09.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s2b", "point": "闭店泪目", "choice": "认真听(72%,1.0x)", "correct": "true", "ask_again": "false", "ts": "2026-12-08T16:04:14.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s3a", "point": "小新圣地", "choice": "略听(10%,1.0x)", "correct": "false", "ask_again": "false", "ts": "2026-12-08T16:06:33.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s3a", "point": "小新圣地", "choice": "认真听(73%,1.0x)", "correct": "true", "ask_again": "false", "ts": "2026-12-08T16:09:38.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s3b", "point": "泪别鸽标", "choice": "略听(8%,1.0x)", "correct": "false", "ask_again": "false", "ts": "2026-12-08T16:11:32.000Z"}
