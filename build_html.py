@@ -2719,7 +2719,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v136"
+SW_CACHE_NAME = "n3-studio-tutor-v137"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -12231,6 +12231,9 @@ html = r"""<!DOCTYPE html>
   }
   .dir-minor-link {
     display: inline-block;
+    max-width: 100%;
+    text-align: left;
+    line-height: 1.45;
     margin-top: 8px;
     padding: 2px 0;
     border: 0;
@@ -24554,7 +24557,7 @@ function renderTutor() {
 
       <div class="action-dock">
         <div class="tutor-aux-row">
-          <a class="dir-entry-link" id="teach-director-btn" style="text-decoration:none" href="${escapeHtml(buildChatGptLaunchUrl('gpt_voice', _ptMain))}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this, '${escapeHtml(_ptMain)}')">打开 ChatGPT 走路聊 ›</a>
+          <a class="dir-entry-link" id="teach-director-btn" style="text-decoration:none" href="${escapeHtml(buildChatGptLaunchUrl('gpt_text', _ptMain))}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this, '${escapeHtml(_ptMain)}')">打开 ChatGPT 互动练 ›</a>
           <button class="rate-btn" id="ans-spd-btn" onclick="cycleExpSpeed()">${expSpeed}x</button>
         </div>
         <div class="dock-row">
@@ -25022,29 +25025,52 @@ function splitExtItems(rawStr) {
   return out;
 }
 
+function cleanExtStudyToken(raw) {
+  let s = String(raw || "").trim();
+  if (/^「[^「」]+」$/.test(s)) s = s.slice(1, -1).trim();
+  else if (/^『[^『』]+』$/.test(s)) s = s.slice(1, -1).trim();
+  s = s.replace(/^[。、\s]+|[。、\s]+$/g, "").trim();
+  if (!s || s.length > 14 || /[「」『』]/.test(s)) return "";
+  if (/(未確認|確認する|先生|返答|説明|復習の結果|元の会話|音声原本|転写|原句|正解です|理解と復習|前の問題|文字だけ|を入れる|を分ける|を使う|の前に|のない形)/.test(s)) return "";
+  if (["无", "無", "なし", "-", "—", "...", "none", "null"].includes(s.toLowerCase())) return "";
+  return s;
+}
+
 function getMergedExtAiContext() {
   const db = DATA.director_brief || {};
   const baked = db.external_ai || {};
-  const gptOk = [...((baked.chatgpt && baked.chatgpt.ok) || [])];
-  const gptWeak = [...((baked.chatgpt && baked.chatgpt.weak) || [])];
+  const gptOk = [];
+  const gptWeak = [];
   const gptNotes = [...((baked.chatgpt && baked.chatgpt.notes) || [])];
-  const grokOk = [...((baked.grok && baked.grok.ok) || [])];
-  const grokWeak = [...((baked.grok && baked.grok.weak) || [])];
-  const pitWords = [...(baked.pit_words || [])];
-  const pushUniq = (arr, v) => {
+  const grokOk = [];
+  const grokWeak = [];
+  const pitWords = [];
+  const pushClean = (arr, v) => {
+    const c = cleanExtStudyToken(v);
+    if (!c) return;
+    const ix = arr.indexOf(c);
+    if (ix >= 0) arr.splice(ix, 1);
+    arr.push(c);
+  };
+  const pushNote = (arr, v) => {
     if (!v) return;
     const ix = arr.indexOf(v);
     if (ix >= 0) arr.splice(ix, 1);
     arr.push(v);
   };
+  ((baked.chatgpt && baked.chatgpt.ok) || []).forEach(x => pushClean(gptOk, x));
+  ((baked.chatgpt && baked.chatgpt.weak) || []).forEach(x => pushClean(gptWeak, x));
+  ((baked.grok && baked.grok.ok) || []).forEach(x => pushClean(grokOk, x));
+  ((baked.grok && baked.grok.weak) || []).forEach(x => pushClean(grokWeak, x));
+  (baked.pit_words || []).forEach(x => pushClean(pitWords, x));
   const localLog = (A && Array.isArray(A.extSyncLog)) ? A.extSyncLog : [];
   localLog.forEach(entry => {
     if (!entry || typeof entry !== "object") return;
     const isGrok = entry.source === "grok";
-    (entry.ok || []).forEach(x => pushUniq(isGrok ? grokOk : gptOk, x));
-    (entry.weak || []).forEach(x => pushUniq(isGrok ? grokWeak : gptWeak, x));
-    (entry.pit || []).forEach(x => pushUniq(pitWords, x));
-    if (!isGrok && entry.note) pushUniq(gptNotes, entry.note);
+    (entry.ok || []).forEach(x => pushClean(isGrok ? grokOk : gptOk, x));
+    (entry.weak || []).forEach(x => pushClean(isGrok ? grokWeak : gptWeak, x));
+    (entry.pit || []).forEach(x => pushClean(pitWords, x));
+    if (!isGrok && entry.note) pushNote(gptNotes, entry.note);
   });
   return {
     gptOk: gptOk.slice(-16),
@@ -25091,30 +25117,35 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
       "2. 中国語は絶対に使わないこと。私がはっきり「中国語で」「中文」と言ったときだけ、短く中国語で補足して、すぐ日本語に戻ること。",
       "3. 漢字の意味は分かるが、聞き取りと漢字の正確な読み方（長音・促音・濁音）が弱点。教科書みたいな長い説明や、一度に5問出すクイズは禁止。",
       "",
-      "【絶対ルール2：「終わり」「聊完了」を待たずに毎ターン自動でGoogle Driveへ記録】",
-      "1. 日本語学習に関係するすべての会話（文法・単語・読み方・聴解・作文・添削・日本語雑談）で、私が「終わり」「聊完了」と言うのを絶対に待たないこと。",
-      "2. 私が1回答えるたび（新しい表現・できた点・直した点・読み方の弱点が出たターンごと）に、毎回すぐ自動でGoogle Driveの「" + logDoc + "」末尾へ次の形式で追記すること：",
+      "【絶対ルール2：インタラクティブUI優先・通常モデル＋Medium thinking level】",
+      "1. チャット画面で練習するときは、長い文章だけにせず、ChatGPTのインタラクティブUI（Intelligent UI：タップできる問題カード・選択ボタン・N3との比較カード・読み方チェックカード・ミニ進捗リストなど）をできる限り積極的に使って教えること。",
+      "2. 最上位モデル（Pro / Astra）や重すぎる深い思考は使わず、通常モデル（GPT-6 / GPT-6.2 Sol）の Medium thinking level 前提でテンポよく進めること。もし現在Pro（UI非対応）や高すぎる思考レベルになっている場合は、開始時に短く1文だけ「Medium thinking levelの通常モデルに切り替えるとUIで軽快に練習できます」と案内すること。",
+      "3. 散歩などの音声モード中は画面UI・記号・URLを絶対に声に出して読まず、短い会話2〜3文で止めて返事を待つこと。",
+      "",
+      "【絶対ルール3：途中ではGoogle Driveに書かない・全部終わってからまとめて1回だけ記録】",
+      "1. 練習の途中・1ターンごとには絶対にGoogle Driveへ書き込まないこと（以前の「毎ターン自動記録」ルールは廃止・上書きすること）。",
+      "2. 私が「終わり」「おわり」「ここまで」「聊完了」「今日はここまで」と終了の合図を出したとき、またはその日の練習がすべて終わったときにだけ、全やり取りをまとめて1回だけGoogle Drive「" + logDoc + "」末尾へ次の形式で簡潔に追記すること：",
       "[YYYY-MM-DD HH:MM | ChatGPT]",
       "[N2诊断] 稳过: できた点 | 待补: 苦手な点 | 读音坑: 読みや聞き取りが弱かった語",
-      "要点: 私が話した文・直した点・新しく出た表現を短くメモ",
-      "3. 音声モードなどで一時的にGoogle Driveへ書き込めないときも、書き込み可能になった瞬間すぐ全やり取りを追記すること。記録作業・カッコ・URLは絶対に声に出して読まないこと。",
-      "4. 書き込みできない環境での予備として、区切りに下の同期リンクも静かに添えること（URL内にスペース・カッコ禁止、複数は半角カンマ）：",
+      "要点: 今日できるようになった点と次回優先したい弱点を1〜2文で要約",
+      "3. 音声モードなどで終了時にGoogle Driveへ書き込めないときだけ、最後に予備リンクを静かに1回だけ添えること（URL内にスペース・カッコ禁止、複数は半角カンマ、声に出して読まない）：",
       `[私教Appに同期する](${syncBase}&ok=できた点&weak=苦手な点&pit=弱かった語&note=短いメモ)`,
       "",
       "【レッスンの進め方】",
-      "1. 今日のN2新文法1〜2個について、やさしい日本語2〜3文で気持ち・場面・N3文法との違いを伝え、自然な例文を1つ出す。",
-      "2. 1回1問だけ会話の中で問いかけ、私の答えに合わせて角度を変えて深掘りする。弱点の漢字語も会話に混ぜて読み方を自然に確認する。"
+      "1. 今日のN2新文法1〜2個について、やさしい日本語2〜3文（チャット時は比較カードなどのインタラクティブUI付き）で気持ち・場面・N3文法との違いを伝え、自然な例文を1つ出す。",
+      "2. 1回1問だけ問いかけ、私の答えに合わせて角度を変えて深掘りする。弱点の漢字語も会話やミニUIカードに混ぜて読み方を自然に確認する。"
     ].join("\n");
   }
   if (kind === "gpt_voice") {
     return [
-      `N2第${dayNum}日・散歩音声レッスン。`,
-      "【絶対ルール】",
-      "1. 原則100%日本語だけで教えて（N3〜N5のやさしい日本語のみ）。私がはっきり「中国語で」「中文」と言うまで中国語禁止。1回2〜3文で止めて返事を待つ（記号・記録作業は絶対に読まない）。",
-      `2. 「終わり」「聊完了」を待たずに、日本語のやり取りがあるたび毎ターン自動でGoogle Drive「${logDoc}」末尾へ静かに追記して（[YYYY-MM-DD HH:MM | ChatGPT] / [N2诊断] 稳过:... | 待补:... | 读音坑:... / 要点:...）。書き込み不可のときだけ予備リンク[私教Appに同期する](${syncBase}&ok=...&weak=...&pit=...&note=...)を添えて（スペース禁止）。`,
-      `今日の文法：${gramJoin}。混ぜたい弱点語：${wordsTxt}。`,
+      `N2第${dayNum}日・散歩レッスン。`,
+      "【ルール】",
+      "1. 原則100%日本語（N3〜N5のみ）。私が「中国語で」「中文」と言うまで中国語禁止。音声中は2〜3文で止めて待つ（記号・記録は読まない）。",
+      "2. 最上位Pro不要・Medium thinking level前提。画面を見る時はインタラクティブUI（問題カード等）を優先。",
+      `3. 途中・毎ターンはGoogle Driveに絶対に書かないこと。全部終わった時（「終わり」「聊完了」等）だけまとめて1回Google Drive「${logDoc}」末尾へ追記（[YYYY-MM-DD HH:MM | ChatGPT] / [N2诊断] 稳过:... | 待补:... | 读音坑:... / 要点:...）。不可時のみ最後に[私教Appに同期する](${syncBase}&ok=...&weak=...&pit=...&note=...)。`,
+      `今日：${gramJoin}。弱点語：${wordsTxt}。`,
       progLine,
-      "まず1つ目をやさしい日本語2文で説明し、すぐ身近な場面で1文作らせて。"
+      "まず1つ目をやさしい日本語2文で説明し、身近な場面で1文作らせて。"
     ].filter(Boolean).join("\n");
   }
   if (kind === "grok") {
@@ -25164,18 +25195,19 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
     ].join("\n");
   }
   return [
-    `N2第${dayNum}日・チャット練習。`,
-    "【絶対ルール】",
-    "1. 原則100%日本語だけで教えて（N3〜N5のやさしい日本語のみ）。私がはっきり「中国語で」「中文」と言うまで中国語禁止。",
-    `2. 「終わり」「聊完了」を待たずに、日本語のやり取りがあるたび毎ターン自動でGoogle Drive「${logDoc}」末尾へ追記して（[YYYY-MM-DD HH:MM | ChatGPT] / [N2诊断] 稳过:... | 待补:... | 读音坑:... / 要点:...）。書き込み不可のときだけ予備リンク[私教Appに同期する](${syncBase}&ok=...&weak=...&pit=...&note=...)を添えて（スペース禁止）。`,
-    `今日の文法：${gramJoin}。混ぜたい弱点語：${wordsTxt}。`,
+    `N2第${dayNum}日・UI練習。`,
+    "【ルール】",
+    "1. 原則100%日本語（N3〜N5のみ）。私が「中国語で」「中文」と言うまで中国語禁止。",
+    "2. できる限りインタラクティブUI（問題カード・選択ボタン・N3比較カード等）で教えて。最上位Pro不要、Medium thinking level前提（Pro等でUI不可なら最初に一言案内）。",
+    `3. 途中・毎ターンはGoogle Driveに絶対に書かないこと。全部終わった時（「終わり」「聊完了」等）だけまとめて1回Google Drive「${logDoc}」末尾へ追記（[YYYY-MM-DD HH:MM | ChatGPT] / [N2诊断] 稳过:... | 待补:... | 读音坑:... / 要点:...）。不可時のみ最後に[私教Appに同期する](${syncBase}&ok=...&weak=...&pit=...&note=...)。`,
+    `今日：${gramJoin}。弱点語：${wordsTxt}。`,
     progLine,
-    "まず1つ目をやさしい日本語3文でN3との違いまで説明し、1問だけ出して答えに合わせて深掘りして。"
+    "1つ目をUIカード＋やさしい日本語2文で説明し、1問ずつ出題して。"
   ].filter(Boolean).join("\n");
 }
 
 function buildChatGptLaunchUrl(kind, focusGrammarOpt) {
-  let txt = buildDirectorPromptText(kind || "gpt_voice", focusGrammarOpt);
+  let txt = buildDirectorPromptText(kind || "gpt_text", focusGrammarOpt);
   let url = "https://chatgpt.com/?q=" + encodeURIComponent(txt);
   if (url.length > 4100) {
     txt = txt.replace(/\n最近の進捗\([^\n]*\)も踏まえて進めて。/, "");
@@ -25195,7 +25227,7 @@ function tryCopyQuietly(txt) {
 }
 
 function onDirectAiLaunch(kind, btnEl, focusGrammarOpt, toastMsgOpt) {
-  const txt = buildDirectorPromptText(kind || "gpt_voice", focusGrammarOpt);
+  const txt = buildDirectorPromptText(kind || "gpt_text", focusGrammarOpt);
   tryCopyQuietly(txt);
   if (btnEl) {
     const orig = btnEl.dataset.origLabel || btnEl.textContent;
@@ -25203,7 +25235,7 @@ function onDirectAiLaunch(kind, btnEl, focusGrammarOpt, toastMsgOpt) {
     btnEl.textContent = "已带题打开 ✓";
     setTimeout(() => { if (btnEl) btnEl.textContent = orig; }, 1800);
   }
-  showZenToast(toastMsgOpt || "已带入全日语指令并打开 ChatGPT（剪贴板已备份）");
+  showZenToast(toastMsgOpt || "已带入指令并打开 ChatGPT（建议选普通模型 + Medium 思考）");
 }
 
 function copyDirectorPrompt(kind, btnEl, focusGrammarOpt) {
@@ -25358,15 +25390,15 @@ function openDirectorBridgeSheet(ev, focusGrammarOpt) {
 
     <div class="dir-slip accent">
       <div class="dir-slip-top">
-        <span class="dir-slip-name">ChatGPT · 全程 N3〜N5 简单日语聊</span>
+        <span class="dir-slip-name">ChatGPT · 交互 UI + 简单日语</span>
       </div>
-      <p class="dir-slip-sub">一键带题打开，默认全程 N3〜N5 简单日语教学（除非你主动要中文），不等你说「聊完了」，每练一轮自动静默写入网盘《N2 外脑学习日志》回流总账。</p>
+      <p class="dir-slip-sub">建议用普通模型 + Medium 思考档位（不用 Pro），默认全程 N3〜N5 简单日语并尽量用交互式 UI 卡片练；途中不写网盘，全部练完后再统一写入一次《N2 外脑学习日志》。</p>
       <div class="dir-btn-row">
-        <a class="dir-copy-btn primary" id="dir-open-gpt-voice-btn" href="${escapeHtml(gptVoiceUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg})">打开 ChatGPT 走路聊</a>
-        <a class="dir-copy-btn" id="dir-open-gpt-text-btn" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg})">打字练</a>
-        <a class="dir-copy-btn" id="dir-open-gemini-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg}, '已复制全日语指令并打开 Gemini，直接粘贴即可')">Gemini</a>
+        <a class="dir-copy-btn primary" id="dir-open-gpt-text-btn" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg})">UI 互动练</a>
+        <a class="dir-copy-btn" id="dir-open-gpt-voice-btn" href="${escapeHtml(gptVoiceUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg})">走路语音聊</a>
+        <a class="dir-copy-btn" id="dir-open-gemini-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg}, '已复制全日语指令并打开 Gemini，直接粘贴即可')">Gemini</a>
       </div>
-      <button type="button" class="dir-minor-link" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">复制永久记忆指令（存一次，以后所有日语聊都自动记网盘）</button>
+      <button type="button" class="dir-minor-link" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">复制永久记忆指令（发一次覆盖旧规则）</button>
     </div>
 
     <div class="dir-slip">
@@ -40576,15 +40608,18 @@ vm.runInNewContext(`(() => {
   if (!uVoice.startsWith("https://chatgpt.com/?q=") || !uText.startsWith("https://chatgpt.com/?q=") || uVoice.length > 4200 || uText.length > 4200) {
     throw new Error("Self-test 52 failed: bad ChatGPT launch URL (len=" + uVoice.length + "/" + uText.length + ")");
   }
-  if (!pVoice.includes("N3〜N5") || !pVoice.includes("中国語禁止") || !pVoice.includes("待たずに") || !pVoice.includes("Google Drive") || !pVoice.includes("?ext=gpt") || !pGrok.includes("绝对不要出难题") || !pMaster.includes("N2 外脑学习日志") || !pMaster.includes("100%日本語") || !pMaster.includes("待たないこと")) {
-    throw new Error("Self-test 52 failed: Director prompts missing N3-N5 Japanese immersion rule, per-turn Google Drive auto-log, 1-tap ?ext=gpt fallback, light-Grok guardrail, or Drive log title");
+  if (!pText.includes("N3〜N5") || !pText.includes("中国語禁止") || !pText.includes("インタラクティブUI") || !pText.includes("Medium thinking level") || !pText.includes("絶対に書かない") || !pText.includes("全部終わった") || !pText.includes("Google Drive") || !pText.includes("?ext=gpt") || !pVoice.includes("Medium thinking level") || !pVoice.includes("絶対に書かない") || !pVoice.includes("全部終わった") || !pGrok.includes("绝对不要出难题") || !pMaster.includes("N2 外脑学习日志") || !pMaster.includes("100%日本語") || !pMaster.includes("インタラクティブUI") || !pMaster.includes("Medium thinking level") || !pMaster.includes("書き込まない")) {
+    throw new Error("Self-test 52 failed: Director prompts missing N3-N5 immersion, Interactive UI + Medium thinking rule, end-of-session Google Drive write rule, 1-tap ?ext=gpt fallback, light-Grok guardrail, or Drive log title");
+  }
+  if ((pVoice + pText + pMaster).includes("待たずに") || (pVoice + pText + pMaster).includes("毎ターン自動で")) {
+    throw new Error("Self-test 52 failed: Director prompts still contain obsolete per-turn Google Drive write rule");
   }
   if (!pGrokPlan.includes("grok_daily_brief.md") || !pGrokPlan.includes("600+") || !pGrokPlan.includes("绝对不要出易混四选一长难题")) {
     throw new Error("Self-test 52 failed: grok_plan prompt missing live URL, 4 targets, or anti-hard-quiz guardrail");
   }
   const swVerNum52 = parseInt(String(DATA.sw_cache_ver || "").split("-v")[1] || "0", 10);
-  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v") || swVerNum52 < 132) {
-    throw new Error("Self-test 52 failed: DATA.sw_cache_ver must be >= v132, got " + DATA.sw_cache_ver);
+  if (!String(DATA.sw_cache_ver || "").startsWith("n3-studio-tutor-v") || swVerNum52 < 137) {
+    throw new Error("Self-test 52 failed: DATA.sw_cache_ver must be >= v137, got " + DATA.sw_cache_ver);
   }
   if (JPDEEP_LIST.length >= 2) {
     const curEp = getCurrentJpDeepEpisode();
@@ -40599,7 +40634,7 @@ vm.runInNewContext(`(() => {
   if (!ingestExternalAiFromParams(fakeExtParams) || !A.tappedWords.includes("納得") || !A.tappedWords.includes("常識")) {
     throw new Error("Self-test 52 failed: ingestExternalAiFromParams did not parse 1-tap ChatGPT sync URL cleanly");
   }
-  const nextGptP52 = buildDirectorPromptText("gpt_voice");
+  const nextGptP52 = buildDirectorPromptText("gpt_text");
   const segGptOk52 = (nextGptP52.split("ChatGPT通過:")[1] || "").split(")")[0].split("/")[0];
   if (!segGptOk52.includes("〜ざるを得ない")) {
     throw new Error("Self-test 52 failed: next ChatGPT prompt did not reflect newly synced ChatGPT progress");
@@ -40633,8 +40668,8 @@ vm.runInNewContext(`(() => {
   }
   openDirectorBridgeSheet(null);
   const modalBox = document.getElementById("modal-content");
-  if (!modalBox || !modalBox.innerHTML.includes("dir-open-gpt-voice-btn") || !modalBox.innerHTML.includes("https://chatgpt.com/?q=") || !modalBox.innerHTML.includes("dir-auto-pill")) {
-    throw new Error("Self-test 52 failed: Director Bridge sheet missing 1-tap ChatGPT direct link or Grok auto-sync pill");
+  if (!modalBox || !modalBox.innerHTML.includes("dir-open-gpt-text-btn") || !modalBox.innerHTML.includes("dir-open-gpt-voice-btn") || !modalBox.innerHTML.includes("https://chatgpt.com/?q=") || !modalBox.innerHTML.includes("dir-auto-pill")) {
+    throw new Error("Self-test 52 failed: Director Bridge sheet missing 1-tap ChatGPT UI/voice links or Grok auto-sync pill");
   }
   const syncInput = document.getElementById("dir-diag-input");
   syncInput.value = "[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜かねない | 读音坑: 規模, 傾向";

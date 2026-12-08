@@ -2969,7 +2969,7 @@ def test_v120_n2_sound_first_and_director_bridge_guard() -> None:
         "renderMicroChunkNavHTML", "renderChunkDialogueHTML",
     ):
         assert sym in bh_src, f"build_html.py missing v128 symbol: {sym}"
-    assert "N3〜N5" in bh_src and "?ext=gpt" in bh_src and "待たずに" in bh_src and "Google Drive" in bh_src, "build_html.py missing N3-N5 Japanese immersion or per-turn auto-log Google Drive rule!"
+    assert "N3〜N5" in bh_src and "?ext=gpt" in bh_src and "Medium thinking level" in bh_src and "インタラクティブUI" in bh_src and "Google Drive" in bh_src and "毎ターン自動でGoogle Drive" not in bh_src, "build_html.py missing N3-N5 immersion, Interactive UI + Medium thinking rule, or end-of-session Google Drive rule!"
     assert len(getattr(n2l, "N2_LISTENING_LEXICON", {}) or {}) >= 200, "N2_LISTENING_LEXICON incomplete!"
     assert len(getattr(n2l, "N2_TURNS_ZH", {}) or {}) >= 16, "N2_TURNS_ZH incomplete!"
     for pt in l_pts:
