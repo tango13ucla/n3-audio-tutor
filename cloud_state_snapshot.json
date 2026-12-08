@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796709920,
+  "updatedAt": 1796711496,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -6841,14 +6841,23 @@
       "resetAt": 0,
       "radioMaxSec": 2324,
       "radioPos": [
-        2319,
-        1796709791
+        2315,
+        1796711496
       ],
       "radioSig": "f2c74406",
-      "greenAt": {},
+      "greenAt": {
+        "N2G-003": 1796711451,
+        "N3-H27": 1796711461,
+        "N2R-018": 1796711465,
+        "N2R-001": 1796711478
+      },
       "retestAt": {
         "N3-H27": 1796709613,
-        "N2R-018": 1796709738
+        "N2R-018": 1796710657,
+        "N2R-004": 1796711488,
+        "N2R-002": 1796711482,
+        "N2R-001": 1796710869,
+        "N2L-002": 1796711430
       },
       "learning": {
         "N3-H27": [
@@ -6856,6 +6865,18 @@
           0
         ],
         "N2R-018": [
+          1,
+          0
+        ],
+        "N2L-002": [
+          1,
+          0
+        ],
+        "N2R-002": [
+          1,
+          0
+        ],
+        "N2R-004": [
           1,
           0
         ]
@@ -6881,23 +6902,74 @@
           1,
           0,
           1796709738286
+        ],
+        "N2R-004": [
+          12,
+          0,
+          1,
+          0,
+          1796711488188
+        ],
+        "N2R-002": [
+          11,
+          0,
+          1,
+          0,
+          1796711482699
+        ],
+        "N2R-001": [
+          5,
+          0,
+          0,
+          0,
+          1796710835870
+        ],
+        "N2G-001": [
+          0,
+          1,
+          0,
+          0,
+          1796711010564
+        ],
+        "N2L-002": [
+          6,
+          0,
+          1,
+          0,
+          1796711430282
         ]
       },
       "cursor": [
         "N2L-002",
-        3,
-        "N2R-018",
+        10,
+        "N2R-004",
         "",
-        1796709750954
+        1796711489178
       ],
       "speeds": [
         1.15,
         1.0,
         1
       ],
+      "flashProg": [
+        20,
+        20,
+        1796711203,
+        1796711203
+      ],
+      "radioReview": [
+        1,
+        0,
+        1796711046
+      ],
       "radioDone": 1796707373,
       "radioChapEng": "0:0:0:0:0:10,0:0:0:0:0:10,3:100:711:1:0:10,3:100:445:0:0:10,3:100:249:0:0:10,3:100:185:0:0:10,3:100:327:0:0:10",
       "mediaEng": {
+        "v": [
+          3,
+          96,
+          108
+        ],
         "d": [
           "jpdeep_ep02",
           2,
@@ -7310,7 +7382,7 @@
     ],
     "うっかり": [
       "todo:20261207",
-      1796709909
+      1796710828
     ],
     "ぴったり": [
       "wip2:20261201",
@@ -7510,7 +7582,7 @@
     ],
     "ぐっすり": [
       "todo:20261207",
-      1796709920
+      1796709943
     ],
     "やり直す": [
       "done",
@@ -7542,11 +7614,11 @@
     ],
     "V-041": [
       "todo:20261207",
-      1796709613
+      1796711461
     ],
     "五段动词使役受身（待つ → 待たされる）": [
       "todo:20261207",
-      1796709613
+      1796711461
     ],
     "V-046": [
       "wip2:20261128",
@@ -8453,8 +8525,8 @@
       1795562155
     ],
     "象徴": [
-      "todo:20261206",
-      1796627112
+      "todo:20261207",
+      1796711488
     ],
     "予算": [
       "done",
@@ -8470,7 +8542,7 @@
     ],
     "工夫": [
       "todo:20261207",
-      1796709738
+      1796711465
     ],
     "納得": [
       "wip1:20261206",
@@ -8917,12 +8989,12 @@
       1795940238
     ],
     "記憶": [
-      "todo:20261206",
-      1796626721
+      "todo:20261207",
+      1796710919
     ],
     "常識": [
-      "todo:20261206",
-      1796626729
+      "todo:20261207",
+      1796709955
     ],
     "K-022": [
       "wip1:20261129",
@@ -9077,8 +9149,8 @@
       1796106625
     ],
     "さっと": [
-      "todo:20261206",
-      1796628011
+      "wip1:20261207",
+      1796710881
     ],
     "ざっと": [
       "wip1:20261201",
@@ -9337,8 +9409,8 @@
       1796197127
     ],
     "しっかり": [
-      "wip2:20261201",
-      1796198890
+      "done",
+      1796710912
     ],
     "わくわく": [
       "wip1:20261201",
@@ -9357,16 +9429,16 @@
       1796198898
     ],
     "減る": [
-      "wip2:20261201",
-      1796198892
+      "todo:20261207",
+      1796710927
     ],
     "疑う": [
       "wip1:20261201",
       1796198899
     ],
     "省く": [
-      "todo:20261201",
-      1796198904
+      "todo:20261207",
+      1796710830
     ],
     "諦める": [
       "todo:20261206",
@@ -9381,16 +9453,16 @@
       1796198853
     ],
     "象徴（读音狙击）": [
-      "todo:20261206",
-      1796627112
+      "todo:20261207",
+      1796711488
     ],
     "懸念": [
-      "todo:20261206",
-      1796625368
+      "todo:20261207",
+      1796711478
     ],
     "懸念（读音狙击）": [
-      "todo:20261206",
-      1796625368
+      "todo:20261207",
+      1796711478
     ],
     "〜ざるを得ない": [
       "wip1:20261206",
@@ -9405,24 +9477,60 @@
       1796627163
     ],
     "傾向": [
-      "todo:20261206",
-      1796628016
+      "todo:20261207",
+      1796711482
     ],
     "傾向（读音狙击）": [
-      "todo:20261206",
-      1796628016
+      "todo:20261207",
+      1796711482
     ],
     "N2L-002": [
-      "todo:20261206",
-      1796627207
+      "todo:20261207",
+      1796711430
     ],
     "ポイント理解 · 抓决策背后的真正原因": [
-      "todo:20261206",
-      1796627207
+      "todo:20261207",
+      1796711430
     ],
     "工夫（读音狙击）": [
       "todo:20261207",
-      1796709738
+      1796711465
+    ],
+    "落ち着く": [
+      "todo:20261207",
+      1796710891
+    ],
+    "徹底": [
+      "todo:20261207",
+      1796710917
+    ],
+    "我慢": [
+      "wip1:20261207",
+      1796710848
+    ],
+    "わざと": [
+      "todo:20261207",
+      1796711199
+    ],
+    "いきなり": [
+      "todo:20261207",
+      1796711202
+    ],
+    "いっそ": [
+      "todo:20261207",
+      1796711193
+    ],
+    "いつの間にか": [
+      "todo:20261207",
+      1796711197
+    ],
+    "おまけに": [
+      "todo:20261207",
+      1796711203
+    ],
+    "〜ほかない / 〜ほかはない": [
+      "wip1:20261207",
+      1796711451
     ]
   },
   "grammarAudit": {
@@ -10538,814 +10646,6 @@
     }
   },
   "records": [
-    {
-      "id": "VC-発見",
-      "point": "発見",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:18.000Z"
-    },
-    {
-      "id": "VC-沈む",
-      "point": "沈む",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:19.000Z"
-    },
-    {
-      "id": "VC-備える",
-      "point": "備える",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:21.000Z"
-    },
-    {
-      "id": "VC-ぎっしり",
-      "point": "ぎっしり",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:22.000Z"
-    },
-    {
-      "id": "VC-囲む",
-      "point": "囲む",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:24.000Z"
-    },
-    {
-      "id": "VC-ぐっと",
-      "point": "ぐっと",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:25.000Z"
-    },
-    {
-      "id": "VC-沈む",
-      "point": "沈む",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:26.000Z"
-    },
-    {
-      "id": "VC-備える",
-      "point": "備える",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:29.000Z"
-    },
-    {
-      "id": "VC-はっきり",
-      "point": "はっきり",
-      "choice": "记词:太熟",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:33.000Z"
-    },
-    {
-      "id": "VC-世間",
-      "point": "世間",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:36.000Z"
-    },
-    {
-      "id": "VC-実際",
-      "point": "実際",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:37.000Z"
-    },
-    {
-      "id": "VC-慰める",
-      "point": "慰める",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:40.000Z"
-    },
-    {
-      "id": "VC-都合",
-      "point": "都合",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:41.000Z"
-    },
-    {
-      "id": "VC-代表",
-      "point": "代表",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:46.000Z"
-    },
-    {
-      "id": "VC-そっと",
-      "point": "そっと",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:49.000Z"
-    },
-    {
-      "id": "VC-なまける",
-      "point": "なまける",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:52.000Z"
-    },
-    {
-      "id": "VC-にこにこ",
-      "point": "にこにこ",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:54.000Z"
-    },
-    {
-      "id": "VC-ふざける",
-      "point": "ふざける",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:31:03.000Z"
-    },
-    {
-      "id": "VC-ふと",
-      "point": "ふと",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:31:04.000Z"
-    },
-    {
-      "id": "VC-そっと",
-      "point": "そっと",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:31:06.000Z"
-    },
-    {
-      "id": "VC-なまける",
-      "point": "なまける",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:31:08.000Z"
-    },
-    {
-      "id": "VC-ほっとする",
-      "point": "ほっとする",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:31:09.000Z"
-    },
-    {
-      "id": "VC-ふざける",
-      "point": "ふざける",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:31:11.000Z"
-    },
-    {
-      "id": "VC-なまける",
-      "point": "なまける",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:31:12.000Z"
-    },
-    {
-      "id": "N3-H50",
-      "point": "T-028",
-      "choice": "集められる",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:33:36.000Z"
-    },
-    {
-      "id": "VAR9-24",
-      "point": "貯める",
-      "choice": "ためた",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:33:50.000Z"
-    },
-    {
-      "id": "N3-H50",
-      "point": "T-028",
-      "choice": "集める",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:33:55.000Z"
-    },
-    {
-      "id": "VAR9-06",
-      "point": "〜ことはない",
-      "choice": "はずがない",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:34:05.000Z"
-    },
-    {
-      "id": "VAR12-05",
-      "point": "〜にちがいない",
-      "choice": "はずがない",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:42:36.000Z"
-    },
-    {
-      "id": "HES:N3-G67",
-      "point": "〜一方で",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:42:52.000Z"
-    },
-    {
-      "id": "N3-G67",
-      "point": "〜一方で",
-      "choice": "一方で",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:42:52.000Z"
-    },
-    {
-      "id": "HES:N3-G21",
-      "point": "〜ことはない",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:43:16.000Z"
-    },
-    {
-      "id": "N3-G21",
-      "point": "〜ことはない",
-      "choice": "ことはない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:43:16.000Z"
-    },
-    {
-      "id": "HES:N3-G141",
-      "point": "〜にちがいない",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:43:34.000Z"
-    },
-    {
-      "id": "N3-G141",
-      "point": "〜にちがいない",
-      "choice": "にちがいない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:43:34.000Z"
-    },
-    {
-      "id": "HES:N3-G71",
-      "point": "〜として",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:44:16.000Z"
-    },
-    {
-      "id": "N3-G71",
-      "point": "〜として",
-      "choice": "として",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:44:16.000Z"
-    },
-    {
-      "id": "HES:N3-V37",
-      "point": "めったに",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:44:33.000Z"
-    },
-    {
-      "id": "N3-V37",
-      "point": "めったに",
-      "choice": "めったに",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:44:33.000Z"
-    },
-    {
-      "id": "N3-G23",
-      "point": "〜わりに",
-      "choice": "わりに",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:44:44.000Z"
-    },
-    {
-      "id": "N3-L28",
-      "point": "N3L-284",
-      "choice": "えっ、もう終わっちゃったの？行きたかったのに。",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:44:57.000Z"
-    },
-    {
-      "id": "VAR6-08",
-      "point": "〜ように言う",
-      "choice": "ものに",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:45:17.000Z"
-    },
-    {
-      "id": "N3-G109",
-      "point": "〜ておく",
-      "choice": "しまおう",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:45:38.000Z"
-    },
-    {
-      "id": "HES:N3-G148",
-      "point": "〜ないことはない",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:45:57.000Z"
-    },
-    {
-      "id": "N3-G148",
-      "point": "〜ないことはない",
-      "choice": "ないこともない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:45:57.000Z"
-    },
-    {
-      "id": "GQ-20261114-02",
-      "point": "〜ように言う",
-      "choice": "被医生叮嘱要吃药",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:46:04.000Z"
-    },
-    {
-      "id": "HES:N3-G109",
-      "point": "〜ておく",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:46:18.000Z"
-    },
-    {
-      "id": "N3-G109",
-      "point": "〜ておく",
-      "choice": "おこう",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:46:18.000Z"
-    },
-    {
-      "id": "N3-G115",
-      "point": "〜までに",
-      "choice": "まで",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:46:25.000Z"
-    },
-    {
-      "id": "N3-G115",
-      "point": "〜までに",
-      "choice": "までに",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:46:29.000Z"
-    },
-    {
-      "id": "VAR8-01",
-      "point": "〜うちに",
-      "choice": "うちに",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T22:34:55.000Z"
-    },
-    {
-      "id": "VAR11-25",
-      "point": "〜とともに",
-      "choice": "重ねるにとって",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T22:35:05.000Z"
-    },
-    {
-      "id": "N3-G61",
-      "point": "〜ごとに",
-      "choice": "うちに",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T22:35:13.000Z"
-    },
-    {
-      "id": "N3-G72",
-      "point": "〜とともに",
-      "choice": "とともに",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T23:09:11.000Z"
-    },
-    {
-      "id": "N3-G61",
-      "point": "〜ごとに",
-      "choice": "ごとに",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T23:09:16.000Z"
-    },
-    {
-      "id": "VAR11-24",
-      "point": "〜ということだ",
-      "choice": "ということだ",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T23:09:22.000Z"
-    },
-    {
-      "id": "VAR4-G22",
-      "point": "〜てたまらない",
-      "choice": "ことはない",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T23:09:43.000Z"
-    },
-    {
-      "id": "HES:VAR11-22",
-      "point": "〜てばかりいる",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:40:25.000Z"
-    },
-    {
-      "id": "VAR11-22",
-      "point": "〜てばかりいる",
-      "choice": "飲んでばかりいる",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:40:25.000Z"
-    },
-    {
-      "id": "HES:N3-H55",
-      "point": "V-086",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:40:44.000Z"
-    },
-    {
-      "id": "N3-H55",
-      "point": "V-086",
-      "choice": "開かない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:40:44.000Z"
-    },
-    {
-      "id": "HES:N3-G22",
-      "point": "〜てたまらない",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:55:07.000Z"
-    },
-    {
-      "id": "N3-G22",
-      "point": "〜てたまらない",
-      "choice": "たまらない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:55:07.000Z"
-    },
-    {
-      "id": "N3-L42",
-      "point": "N3L-169",
-      "choice": "窓側の席に変えてほしいと頼んでいる",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:55:30.000Z"
-    },
-    {
-      "id": "N3-L49",
-      "point": "N3L-212",
-      "choice": "あと十五分で閉まってしまう",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:57:18.000Z"
-    },
-    {
-      "id": "N3-H49",
-      "point": "T-013",
-      "choice": "割って",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:57:32.000Z"
-    },
-    {
-      "id": "VAR12-09",
-      "point": "〜てもかまわない",
-      "choice": "てたまらない",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:58:55.000Z"
-    },
-    {
-      "id": "N3-L49",
-      "point": "N3L-212",
-      "choice": "十五分あれば十分着く",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:59:04.000Z"
-    },
-    {
-      "id": "N3-H49",
-      "point": "T-013",
-      "choice": "割れて",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:59:10.000Z"
-    },
-    {
-      "id": "N3-G59",
-      "point": "〜てもかまわない",
-      "choice": "てたまらない",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:59:26.000Z"
-    },
-    {
-      "id": "HES:N3-H54",
-      "point": "V-065",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:59:51.000Z"
-    },
-    {
-      "id": "N3-H54",
-      "point": "V-065",
-      "choice": "疲れにくい",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T06:59:51.000Z"
-    },
-    {
-      "id": "N3-L18",
-      "point": "N3L-021",
-      "choice": "総務の林さんに使い方を聞きに行く",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:00:12.000Z"
-    },
-    {
-      "id": "VAR11-01",
-      "point": "〜てもかまわない",
-      "choice": "てもかまわない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:06:44.000Z"
-    },
-    {
-      "id": "N3-L23",
-      "point": "N3L-020",
-      "choice": "そのまま家へ帰る",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:06:49.000Z"
-    },
-    {
-      "id": "N3-H50",
-      "point": "T-028",
-      "choice": "集める",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:06:58.000Z"
-    },
-    {
-      "id": "N3-L23",
-      "point": "N3L-020",
-      "choice": "コンビニでコーヒーを買って戻ってくる",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:07:29.000Z"
-    },
-    {
-      "id": "HES:VAR9-05",
-      "point": "〜めったに〜ない",
-      "choice": "犹豫过关",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:07:44.000Z"
-    },
-    {
-      "id": "VAR9-05",
-      "point": "〜めったに〜ない",
-      "choice": "めったに",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:07:44.000Z"
-    },
-    {
-      "id": "VAR11-50",
-      "point": "〜ぶりに",
-      "choice": "ごとに",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:07:59.000Z"
-    },
-    {
-      "id": "VAR12-11",
-      "point": "〜ような気がする",
-      "choice": "ことにしている",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:08:15.000Z"
-    },
-    {
-      "id": "N3-G86",
-      "point": "〜だらけ",
-      "choice": "だらけ",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:08:27.000Z"
-    },
-    {
-      "id": "N3-G35",
-      "point": "〜ぶりに",
-      "choice": "ぶりに",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:08:32.000Z"
-    },
-    {
-      "id": "N3-G94",
-      "point": "〜ような気がする",
-      "choice": "ような気がする",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:08:42.000Z"
-    },
-    {
-      "id": "N3-H36",
-      "point": "K-009",
-      "choice": "お召しになっています",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:11:39.000Z"
-    },
-    {
-      "id": "N3-L53",
-      "point": "N3L-119",
-      "choice": "お茶を用意しなくていいと遠慮している",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:11:56.000Z"
-    },
-    {
-      "id": "N3-G84",
-      "point": "〜いくら〜ても",
-      "choice": "ても",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:12:08.000Z"
-    },
-    {
-      "id": "VAR11-56",
-      "point": "〜からこそ",
-      "choice": "ばかりに",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:15:41.000Z"
-    },
-    {
-      "id": "N3-L36",
-      "point": "N3L-391",
-      "choice": "すみません、こちらの写真を撮ってもよろしいでしょうか。",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:16:27.000Z"
-    },
-    {
-      "id": "N3-L38",
-      "point": "N3L-281",
-      "choice": "不确定",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:17:03.000Z"
-    },
-    {
-      "id": "G-20261114-03",
-      "point": "〜からこそ",
-      "choice": "からこそ",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:17:22.000Z"
-    },
-    {
-      "id": "N3-L39",
-      "point": "N3L-282",
-      "choice": "不确定",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:17:41.000Z"
-    },
-    {
-      "id": "N3-L38",
-      "point": "N3L-281",
-      "choice": "あ、それは私が相談したいんです。",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:20:25.000Z"
-    },
-    {
-      "id": "N3-G15",
-      "point": "〜ば〜ほど",
-      "choice": "読めば",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:20:41.000Z"
-    },
-    {
-      "id": "N3-L39",
-      "point": "N3L-282",
-      "choice": "ええ、雨になるかもしれませんね。",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:20:49.000Z"
-    },
-    {
-      "id": "N3-L38",
-      "point": "N3L-281",
-      "choice": "ええ、私でよければいつでもどうぞ。",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:21:00.000Z"
-    },
-    {
-      "id": "N3-L46",
-      "point": "N3L-190",
-      "choice": "今すぐここで眼鏡を受け取る",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:24:55.000Z"
-    },
-    {
-      "id": "N3-G101",
-      "point": "〜くらい／ぐらい",
-      "choice": "なんか",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:25:07.000Z"
-    },
-    {
-      "id": "G-20261114-08",
-      "point": "〜さえ〜ば",
-      "choice": "さえ",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:25:12.000Z"
-    },
-    {
-      "id": "N3-L46",
-      "point": "N3L-190",
-      "choice": "今日の夜に眼鏡を郵送してもらう",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:25:36.000Z"
-    },
-    {
-      "id": "N3-G101",
-      "point": "〜くらい／ぐらい",
-      "choice": "くらい",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:25:47.000Z"
-    },
     {
       "id": "N3-G105",
       "point": "〜ために（原因）",
@@ -12937,6 +12237,814 @@
       "correct": "false",
       "ask_again": "false",
       "ts": "2026-12-08T06:05:20.000Z"
+    },
+    {
+      "id": "VC-工夫",
+      "point": "工夫",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:05:27.000Z"
+    },
+    {
+      "id": "VC-常識",
+      "point": "常識",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:05:31.000Z"
+    },
+    {
+      "id": "VC-象徴",
+      "point": "象徴",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:05:35.000Z"
+    },
+    {
+      "id": "VC-うっかり",
+      "point": "うっかり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:05:41.000Z"
+    },
+    {
+      "id": "VC-ぐっすり",
+      "point": "ぐっすり",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:05:43.000Z"
+    },
+    {
+      "id": "VC-工夫",
+      "point": "工夫",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:05:51.000Z"
+    },
+    {
+      "id": "VC-常識",
+      "point": "常識",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:05:55.000Z"
+    },
+    {
+      "id": "VC-象徴",
+      "point": "象徴",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:06:01.000Z"
+    },
+    {
+      "id": "VC-うっかり",
+      "point": "うっかり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:06:04.000Z"
+    },
+    {
+      "id": "VC-省く",
+      "point": "省く",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:15:27.000Z"
+    },
+    {
+      "id": "VC-工夫",
+      "point": "工夫",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:15:33.000Z"
+    },
+    {
+      "id": "VC-傾向",
+      "point": "傾向",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:15:38.000Z"
+    },
+    {
+      "id": "VC-象徴",
+      "point": "象徴",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:15:42.000Z"
+    },
+    {
+      "id": "VC-うっかり",
+      "point": "うっかり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:15:47.000Z"
+    },
+    {
+      "id": "VC-省く",
+      "point": "省く",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:15:49.000Z"
+    },
+    {
+      "id": "VC-工夫",
+      "point": "工夫",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:15:57.000Z"
+    },
+    {
+      "id": "VC-傾向",
+      "point": "傾向",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:16:10.000Z"
+    },
+    {
+      "id": "VC-象徴",
+      "point": "象徴",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:16:24.000Z"
+    },
+    {
+      "id": "SPK:W-象徴",
+      "point": "象徴",
+      "choice": "试读:和「しょうちょう」有点偏，听示范跟读",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:16:24.000Z"
+    },
+    {
+      "id": "VC-うっかり",
+      "point": "うっかり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:16:51.000Z"
+    },
+    {
+      "id": "SPK:W-うっかり",
+      "point": "うっかり",
+      "choice": "试读:和「うっかり」有点偏，听示范跟读一遍",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:16:51.000Z"
+    },
+    {
+      "id": "VC-省く",
+      "point": "省く",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:17:13.000Z"
+    },
+    {
+      "id": "SPK:W-省く",
+      "point": "省く",
+      "choice": "试读:没事，先听口诀记一遍",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:17:13.000Z"
+    },
+    {
+      "id": "VC-工夫",
+      "point": "工夫",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:17:37.000Z"
+    },
+    {
+      "id": "SPK:W-工夫",
+      "point": "工夫",
+      "choice": "试读:先听一遍口诀与读音",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:17:37.000Z"
+    },
+    {
+      "id": "VC-傾向",
+      "point": "傾向",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:17:55.000Z"
+    },
+    {
+      "id": "SPK:W-傾向",
+      "point": "傾向",
+      "choice": "试读:和「けいこう」有点偏，听示范跟读一遍",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:17:55.000Z"
+    },
+    {
+      "id": "VC-象徴",
+      "point": "象徴",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:18:07.000Z"
+    },
+    {
+      "id": "SPK:W-象徴",
+      "point": "象徴",
+      "choice": "试读:和「しょうちょう」有点偏，听示范跟读",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:18:07.000Z"
+    },
+    {
+      "id": "VC-うっかり",
+      "point": "うっかり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:00.000Z"
+    },
+    {
+      "id": "SPK:W-うっかり",
+      "point": "うっかり",
+      "choice": "试读:和「うっかり」有点偏，听示范跟读一遍",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:00.000Z"
+    },
+    {
+      "id": "VC-省く",
+      "point": "省く",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:18.000Z"
+    },
+    {
+      "id": "VC-工夫",
+      "point": "工夫",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:22.000Z"
+    },
+    {
+      "id": "VC-傾向",
+      "point": "傾向",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:25.000Z"
+    },
+    {
+      "id": "VC-象徴",
+      "point": "象徴",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:27.000Z"
+    },
+    {
+      "id": "VC-うっかり",
+      "point": "うっかり",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:28.000Z"
+    },
+    {
+      "id": "VC-省く",
+      "point": "省く",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:30.000Z"
+    },
+    {
+      "id": "VC-懸念",
+      "point": "懸念",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:35.000Z"
+    },
+    {
+      "id": "VC-落ち着く",
+      "point": "落ち着く",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:43.000Z"
+    },
+    {
+      "id": "VC-徹底",
+      "point": "徹底",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:46.000Z"
+    },
+    {
+      "id": "VC-我慢",
+      "point": "我慢",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:20:48.000Z"
+    },
+    {
+      "id": "VC-わざと",
+      "point": "わざと",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:03.000Z"
+    },
+    {
+      "id": "VC-懸念",
+      "point": "懸念",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:09.000Z"
+    },
+    {
+      "id": "VC-落ち着く",
+      "point": "落ち着く",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:13.000Z"
+    },
+    {
+      "id": "VC-徹底",
+      "point": "徹底",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:17.000Z"
+    },
+    {
+      "id": "VC-さっと",
+      "point": "さっと",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:21.000Z"
+    },
+    {
+      "id": "VC-わざと",
+      "point": "わざと",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:23.000Z"
+    },
+    {
+      "id": "VC-懸念",
+      "point": "懸念",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:28.000Z"
+    },
+    {
+      "id": "VC-落ち着く",
+      "point": "落ち着く",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:31.000Z"
+    },
+    {
+      "id": "VC-徹底",
+      "point": "徹底",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:37.000Z"
+    },
+    {
+      "id": "VC-記憶",
+      "point": "記憶",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:44.000Z"
+    },
+    {
+      "id": "VC-わざと",
+      "point": "わざと",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:47.000Z"
+    },
+    {
+      "id": "VC-しっかり",
+      "point": "しっかり",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:52.000Z"
+    },
+    {
+      "id": "VC-減る",
+      "point": "減る",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:55.000Z"
+    },
+    {
+      "id": "VC-徹底",
+      "point": "徹底",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:57.000Z"
+    },
+    {
+      "id": "VC-記憶",
+      "point": "記憶",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:21:59.000Z"
+    },
+    {
+      "id": "VC-わざと",
+      "point": "わざと",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:02.000Z"
+    },
+    {
+      "id": "VC-いきなり",
+      "point": "いきなり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:05.000Z"
+    },
+    {
+      "id": "VC-減る",
+      "point": "減る",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:07.000Z"
+    },
+    {
+      "id": "VC-いっそ",
+      "point": "いっそ",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:10.000Z"
+    },
+    {
+      "id": "VC-いつの間にか",
+      "point": "いつの間にか",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:14.000Z"
+    },
+    {
+      "id": "VC-わざと",
+      "point": "わざと",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:17.000Z"
+    },
+    {
+      "id": "VC-いきなり",
+      "point": "いきなり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:19.000Z"
+    },
+    {
+      "id": "VC-おまけに",
+      "point": "おまけに",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:24.000Z"
+    },
+    {
+      "id": "VC-いっそ",
+      "point": "いっそ",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:27.000Z"
+    },
+    {
+      "id": "VC-いつの間にか",
+      "point": "いつの間にか",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:30.000Z"
+    },
+    {
+      "id": "VC-わざと",
+      "point": "わざと",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:32.000Z"
+    },
+    {
+      "id": "VC-いきなり",
+      "point": "いきなり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:34.000Z"
+    },
+    {
+      "id": "VC-おまけに",
+      "point": "おまけに",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:36.000Z"
+    },
+    {
+      "id": "VC-いっそ",
+      "point": "いっそ",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:38.000Z"
+    },
+    {
+      "id": "VC-いつの間にか",
+      "point": "いつの間にか",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:42.000Z"
+    },
+    {
+      "id": "VC-わざと",
+      "point": "わざと",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:44.000Z"
+    },
+    {
+      "id": "VC-いきなり",
+      "point": "いきなり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:46.000Z"
+    },
+    {
+      "id": "VC-おまけに",
+      "point": "おまけに",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:48.000Z"
+    },
+    {
+      "id": "VC-いっそ",
+      "point": "いっそ",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:51.000Z"
+    },
+    {
+      "id": "VC-いつの間にか",
+      "point": "いつの間にか",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:22:53.000Z"
+    },
+    {
+      "id": "VC-わざと",
+      "point": "わざと",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:23:20.000Z"
+    },
+    {
+      "id": "VC-いきなり",
+      "point": "いきなり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:23:22.000Z"
+    },
+    {
+      "id": "VC-おまけに",
+      "point": "おまけに",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:23:27.000Z"
+    },
+    {
+      "id": "SPK:SPK-N2G-002",
+      "point": "〜わけにはいかない",
+      "choice": "开口:自然达标",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:23:52.000Z"
+    },
+    {
+      "id": "SPK:SPK-SLIP-3",
+      "point": "〜からこそ",
+      "choice": "开口:自然达标",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:24:05.000Z"
+    },
+    {
+      "id": "ENG:JPV:2026-12-07",
+      "point": "2026-12-07",
+      "choice": "略听(20%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:24:30.000Z"
+    },
+    {
+      "id": "ENG:JPV:2026-12-07",
+      "point": "2026-12-07",
+      "choice": "认真听(72%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:25:34.000Z"
+    },
+    {
+      "id": "VC-いっそ",
+      "point": "いっそ",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:26:14.000Z"
+    },
+    {
+      "id": "VC-いつの間にか",
+      "point": "いつの間にか",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:26:24.000Z"
+    },
+    {
+      "id": "VC-わざと",
+      "point": "わざと",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:26:28.000Z"
+    },
+    {
+      "id": "VC-いきなり",
+      "point": "いきなり",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:26:30.000Z"
+    },
+    {
+      "id": "VC-おまけに",
+      "point": "おまけに",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:26:31.000Z"
+    },
+    {
+      "id": "VC-いっそ",
+      "point": "いっそ",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:26:33.000Z"
+    },
+    {
+      "id": "VC-いつの間にか",
+      "point": "いつの間にか",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:26:37.000Z"
+    },
+    {
+      "id": "VC-わざと",
+      "point": "わざと",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:26:39.000Z"
+    },
+    {
+      "id": "VC-いきなり",
+      "point": "いきなり",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:26:42.000Z"
+    },
+    {
+      "id": "VC-おまけに",
+      "point": "おまけに",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:26:43.000Z"
+    },
+    {
+      "id": "N2L-002",
+      "point": "N2L-002",
+      "choice": "深刻な人手不足でシフトを組めなくなったから",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:30:30.000Z"
+    },
+    {
+      "id": "HES:N2G-003",
+      "point": "〜ほかない / 〜ほかはない",
+      "choice": "犹豫过关",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:30:51.000Z"
+    },
+    {
+      "id": "N2G-003",
+      "point": "〜ほかない / 〜ほかはない",
+      "choice": "ほかない",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:30:51.000Z"
+    },
+    {
+      "id": "N3-H27",
+      "point": "V-041",
+      "choice": "待たされた",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:31:01.000Z"
+    },
+    {
+      "id": "N2R-018",
+      "point": "工夫",
+      "choice": "くふう",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:31:05.000Z"
+    },
+    {
+      "id": "N2R-001",
+      "point": "懸念",
+      "choice": "けねん",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:31:18.000Z"
+    },
+    {
+      "id": "N2R-002",
+      "point": "傾向",
+      "choice": "けこう",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:31:22.000Z"
+    },
+    {
+      "id": "N2R-004",
+      "point": "象徴",
+      "choice": "しょちょう",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T06:31:28.000Z"
     }
   ]
 }
