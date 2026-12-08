@@ -155,6 +155,16 @@ try:
             merged_raw_words[_nlw] = dict(_nlinfo)
 except Exception:
     pass
+try:
+    from n2_prep.n2_lexicon_builder import build_n2_tap_lexicon as _build_n2_tap_lex
+    for _n2w, _n2info in _build_n2_tap_lex().items():
+        _n2l_priority_words.add(_n2w)
+        if _n2w not in merged_raw_words:
+            merged_raw_words[_n2w] = dict(_n2info)
+        elif not merged_raw_words[_n2w].get("kana") and _n2info.get("kana"):
+            merged_raw_words[_n2w]["kana"] = _n2info["kana"]
+except Exception:
+    pass
 
 _vc_word_audio_early = audio_manifest.get("vocab_cards", {})
 rich_words = {}
@@ -2206,6 +2216,25 @@ asr_kana_map = {
     "譲ります": "ゆずります", "省きます": "はぶきます", "奪います": "うばいます",
     "疑います": "うたがいます", "慣れます": "なれます", "守ります": "まもります",
     "増えます": "ふえます", "遅れます": "おくれます", "払います": "はらいます",
+    # v139: High-frequency ASR homophones, okurigana/numeral/inflection variants (e.g. 象徴->小腸, 実施->実子, 貼付->調布, 相殺->総裁, 合図->会津, うなずく->頷く)
+    "小腸": "しょうちょう", "昇張": "しょうちょう", "照聴": "しょうちょう", "社長": "しゃちょう",
+    "実子": "じっし", "十指": "じっし", "実視": "じっし",
+    "調布": "ちょうふ", "貼布": "ちょうふ", "総裁": "そうさい", "会津": "あいず",
+    "敬意": "けいい", "意地": "いじ", "医事": "いじ", "遺児": "いじ",
+    "健闘": "けんとう", "拳闘": "けんとう", "決行": "けっこう", "血行": "けっこう",
+    "規準": "きじゅん", "不朽": "ふきゅう", "不急": "ふきゅう", "行司": "ぎょうじ",
+    "発券": "はっけん", "結石": "けっせき", "氷上": "ひょうじょう", "優良": "ゆうりょう",
+    "無量": "むりょう", "定式": "じょうしき", "常式": "じょうしき",
+    "蛍光": "けいこう", "携行": "けいこう", "経口": "けいこう", "師事": "しじ",
+    "頷く": "うなずく", "溜める": "ためる", "鎮む": "しずむ", "静む": "しずむ",
+    "供える": "そなえる", "護る": "まもる", "赦す": "ゆるす", "汲む": "くむ",
+    "殖える": "ふえる", "祓う": "はらう", "畏ろしい": "おそろしい",
+    "追いつく": "おいつく", "当て嵌まる": "あてはまる", "受けとめる": "うけとめる", "かけ直す": "かけなおす",
+    "奪われ": "うばわれ", "奪われる": "うばわれる", "諦め": "あきらめ", "諦めない": "あきらめない",
+    "颯と": "さっと", "1日中": "いちにちじゅう", "10歳": "じっさい", "十歳": "じっさい",
+    "4時": "しじ", "四時": "しじ", "8票": "はっぴょう", "八票": "はっぴょう",
+    "雑踏": "ざっとう", "殺到": "さっとう", "佐藤": "さとう", "浮かり": "うかり", "受かり": "うかり",
+    "風呂": "ふろ", "薬": "くすり", "外": "そと",
 }
 for _vw, _vc in vocab_cards_payload.items():
     if isinstance(_vc, dict) and _vc.get("kana"):
@@ -2219,6 +2248,17 @@ try:
             asr_kana_map.setdefault(str(_ie["kanji"]), str(_ie["kana"]))
 except Exception:
     pass
+
+kanji_readings_map = {}
+_kr_path = os.path.join(BASE_DIR, "kanji_readings_compact.json")
+if os.path.exists(_kr_path):
+    try:
+        with open(_kr_path, encoding="utf-8") as _krf:
+            _kr_raw = json.load(_krf)
+        if isinstance(_kr_raw, dict):
+            kanji_readings_map = _kr_raw
+    except Exception:
+        kanji_readings_map = {}
 
 # v83/v93 Episodic-to-Semantic Memory Bridge ("锵锵回声"): attach matched podcast story echoes cleanly (twin-variant aware!)
 _TWIN_KEY_OVERRIDE = {
@@ -2736,7 +2776,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v142"
+SW_CACHE_NAME = "n3-studio-tutor-v143"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -2783,6 +2823,7 @@ payload = json.dumps({
     "points": ordered_points,
     "words": rich_words,
     "asr_kana": asr_kana_map,
+    "kanji_readings": kanji_readings_map,
     "vocab_cards": vocab_cards_payload,
     "vocab_twins": vocab_twins_map,
     "voice_coach": audio_manifest.get("voice_coach", {}),
@@ -9449,7 +9490,23 @@ html = r"""<!DOCTYPE html>
     font-weight: 500;
   }
 
+  .vc-btn.rescue {
+    flex: 0.92;
+    border: 1px solid var(--moss-border);
+    color: var(--moss);
+    background: var(--moss-soft);
+    font-weight: 500;
+    font-size: 14.5px;
+    letter-spacing: 0.06em;
+  }
+  .vc-btn.rescue:active { opacity: 0.82; transform: scale(0.985); }
+
   /* v104 Hands-Free Interactive Voice Studio (Kawase Hasui Shin-Hanga × Kyoto Zen) */
+  .vc-aux-btn.rescue {
+    color: var(--moss);
+    font-weight: 500;
+    padding: 0 12px;
+  }
   .vc-aux-btn.voice-entry {
     gap: 6px;
     padding: 0 11px;
@@ -16746,6 +16803,13 @@ function renderTrapKanaHTML(surface, kana, trapHl, trapTag) {
   return html;
 }
 
+const SHORT_DEFER_TO_NEXT = new Set([
+  "しか", "なら", "って", "んだ", "もの", "こと", "して", "した", "ない",
+  "ある", "いる", "なる", "きた", "まず", "つい", "から", "まで", "より",
+  "ほど", "だけ", "でも", "のに", "けど", "じゃ"
+]);
+const TTE_TE_AUX_AFTER_RE = /^(?:い[るたてっなま]|おり|おら|しま|く[るだ]|き[たて]|も[らっ]|あ[げ]|や[るっ]|ほし|たま|なら|ばか)/;
+
 // Tokenize full sentence first using O(1) first-char indexed buckets so multi-character words never split!
 function renderJapaneseWithHighlight(text, highlightTarget) {
   const src = String(text || "");
@@ -16755,6 +16819,7 @@ function renderJapaneseWithHighlight(text, highlightTarget) {
 
   let out = "";
   let i = 0;
+  let prevTok = "";
   while (i < src.length) {
     let matched = null;
     const bucket = DICT_BY_CH.get(src[i]);
@@ -16765,7 +16830,34 @@ function renderJapaneseWithHighlight(text, highlightTarget) {
         if (INTERJECTION_SET.has(w) && i > 0 && !"「『（(、。！？!? \n\t：:".includes(src[i - 1])) {
           continue;
         }
-        if (w.length === 2 && PARTICLE_FALLBACK[w] && hasLongerContentWordAt(src, i + 1)) {
+        // Defer 2-char particles/auxiliaries when a 3+ char content word starts at i+1 (e.g. 起こしかねない -> かねない, not しか!)
+        if (w.length === 2 && (PARTICLE_FALLBACK[w] || SHORT_DEFER_TO_NEXT.has(w)) && hasLongerContentWordAt(src, i + 1)) {
+          continue;
+        }
+        // Guard colloquial quoting/topic って from hijacking godan verb te-forms (に伴って/に限って/をめぐって/待って/残って/変わって)!
+        if (w === "って") {
+          const prevCh = i > 0 ? src[i - 1] : "";
+          const afterStr = src.slice(i + 2);
+          if (
+            i === 0 ||
+            (!prevTok && !"」』）)".includes(prevCh)) ||
+            (prevTok && PARTICLE_FALLBACK[prevTok]) ||
+            (prevTok && prevTok.length === 1 && /[\u4e00-\u9faf]/.test(prevTok)) ||
+            TTE_TE_AUX_AFTER_RE.test(afterStr)
+          ) {
+            continue;
+          }
+        }
+        // Guard colloquial んだ from hijacking verb past tense after Kanji (進んだ/沈んだ/遊んだ/申し込んだ)
+        if (w === "んだ" && !prevTok && i > 0 && /[\u4e00-\u9faf]/.test(src[i - 1])) {
+          continue;
+        }
+        // Guard まず/きた/なる from hijacking Kanji verb okurigana (休まず/焼きたて/異なる)
+        if ((w === "まず" || w === "きた" || w === "なる") && i > 0 && /[\u4e00-\u9faf]/.test(src[i - 1])) {
+          continue;
+        }
+        // Guard adverb つい from hijacking mid-verb strings (思いついた/追いついた/気づいた)
+        if (w === "つい" && i > 0 && /[\u4e00-\u9faf\u3040-\u309f]/.test(src[i - 1]) && !(prevTok && PARTICLE_FALLBACK[prevTok])) {
           continue;
         }
         matched = w;
@@ -16789,6 +16881,7 @@ function renderJapaneseWithHighlight(text, highlightTarget) {
       }
       const mkCls = isWordMarkedForReading(matched) ? " marked-tok" : "";
       out += `<span class="w-tok${mkCls}" data-w="${escW}">${innerHtml}</span>`;
+      prevTok = matched;
       i = tEnd;
     } else {
       const ch = escapeHtml(src[i]);
@@ -16797,6 +16890,7 @@ function renderJapaneseWithHighlight(text, highlightTarget) {
       } else {
         out += ch;
       }
+      prevTok = "";
       i += 1;
     }
   }
@@ -22250,6 +22344,48 @@ const JA_ASR = (() => {
     return out;
   }
 
+  function normPhonetic(raw) {
+    let s = toHira(raw);
+    if (!s) return "";
+    // Expand Katakana long-vowel bar ー to standard Hiragana long vowel (e.g. ショーチョー -> しょうちょう)
+    s = s.replace(/([ぁ-ん])ー/g, (_, prev) => {
+      if ("あかさたなはまやらわがざだばぱぁゃ".includes(prev)) return prev + "あ";
+      if ("いきしちにひみりぎじぢびぴぃ".includes(prev)) return prev + "い";
+      if ("うくすつぬふむゆるぐずづぶぷぅゅ".includes(prev)) return prev + "う";
+      if ("えけせてねへめれげぜでべぺぇ".includes(prev)) return prev + "い";
+      if ("おこそとのほもよろをごぞどぼぽぉょ".includes(prev)) return prev + "う";
+      return prev;
+    }).replace(/ー/g, "");
+    // Modern standard Japanese Yotsugana equivalence: じ=ぢ, ず=づ (e.g. うなづく === うなずく, あいづ === あいず)
+    s = s.replace(/ぢ/g, "じ").replace(/づ/g, "ず");
+    // Phonetically identical long vowel spellings: おお->おう, ええ->えい (preserves mora count!)
+    s = s.replace(/([おこそとのほもよろをごぞどぼぽぉょ])お/g, "$1う");
+    s = s.replace(/([えけせてねへめれげぜでべぺぇ])え/g, "$1い");
+    return s;
+  }
+
+  function normalizeDigitsToKanji(raw) {
+    let s = String(raw || "").replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+    s = s.replace(/10/g, "十");
+    const dm = { "0":"零", "1":"一", "2":"二", "3":"三", "4":"四", "5":"五", "6":"六", "7":"七", "8":"八", "9":"九" };
+    return s.replace(/[0-9]/g, ch => dm[ch] || ch);
+  }
+
+  const RENDAKU_MAP = {
+    "か":"が","き":"ぎ","く":"ぐ","け":"げ","こ":"ご",
+    "さ":"ざ","し":"じ","す":"ず","せ":"ぜ","そ":"ぞ",
+    "た":"だ","ち":"じ","つ":"ず","て":"で","と":"ど",
+    "は":"ば","ひ":"び","ふ":"ぶ","へ":"べ","ほ":"ぼ"
+  };
+  const HANDAKU_MAP = { "は":"ぱ","ひ":"ぴ","ふ":"ぷ","へ":"ぺ","ほ":"ぽ" };
+  const DUAL_READINGS = {
+    "重複": ["ちょうふく", "じゅうふく"],
+    "一段落": ["いちだんらく", "ひとだんらく"],
+    "早急": ["さっきゅう", "そうきゅう"],
+    "代替": ["だいたい", "だいがえ"],
+    "一日中": ["いちにちじゅう", "いちにちぢゅう"]
+  };
+
   function stripDakuten(hira) {
     return String(hira || "").split("").map(ch => DAKUTEN_MAP[ch] || ch).join("");
   }
@@ -22259,7 +22395,7 @@ const JA_ASR = (() => {
   }
 
   function collapseLongVowels(hira) {
-    let s = String(hira || "").replace(/ー/g, "");
+    let s = normPhonetic(hira);
     s = s.replace(/([あかさたなはまやらわがざだばぱぁゃ])あ/g, "$1");
     s = s.replace(/([いきしちにひみりぎじぢびぴぃ])い/g, "$1");
     s = s.replace(/([うくすつぬふむゆるぐずづぶぷぅゅ])う/g, "$1");
@@ -22270,6 +22406,95 @@ const JA_ASR = (() => {
 
   let silenceTimer = null;
   let commitFn = null;
+
+  function isKanjiChar(ch) {
+    if (!ch) return false;
+    const c = ch.charCodeAt(0);
+    return (c >= 0x4e00 && c <= 0x9faf) || (c >= 0x3400 && c <= 0x4dbf);
+  }
+
+  function getKanjiReadingsMap() {
+    try {
+      if (typeof DATA !== "undefined" && DATA && DATA.kanji_readings) return DATA.kanji_readings;
+    } catch (e) {}
+    return null;
+  }
+
+  function getKanjiCharOptions(ch, idx, chars, prevTail) {
+    const kr = getKanjiReadingsMap();
+    if (!kr) return [];
+    let rawRds = kr[ch] || "";
+    if (ch === "々" && idx > 0 && isKanjiChar(chars[idx - 1])) {
+      rawRds = kr[chars[idx - 1]] || "";
+    }
+    if (!rawRds) return [];
+    const base = rawRds.split("/").map(r => normPhonetic(r)).filter(Boolean);
+    const opts = [];
+    const add = (v) => { if (v && !opts.includes(v)) opts.push(v); };
+    const nextIsKanji = (idx + 1 < chars.length) && (isKanjiChar(chars[idx + 1]) || chars[idx + 1] === "々");
+    const prevCh = idx > 0 ? chars[idx - 1] : "";
+    const allowRendaku = idx > 0 && (isKanjiChar(prevCh) || (prevCh >= "\u3041" && prevCh <= "\u3096"));
+    for (let i = 0; i < base.length; i++) {
+      const r = base[i];
+      add(r);
+      const lastCh = r[r.length - 1];
+      if (nextIsKanji && r.length >= 2 && (lastCh === "つ" || lastCh === "ち" || lastCh === "く" || lastCh === "き")) {
+        add(r.slice(0, -1) + "っ");
+      }
+      if (allowRendaku && RENDAKU_MAP[r[0]]) {
+        const rv = RENDAKU_MAP[r[0]] + r.slice(1);
+        add(rv);
+        if (nextIsKanji && r.length >= 2 && (lastCh === "つ" || lastCh === "ち" || lastCh === "く" || lastCh === "き")) {
+          add(rv.slice(0, -1) + "っ");
+        }
+      }
+      if (allowRendaku && (prevTail === "っ" || prevTail === "ん") && HANDAKU_MAP[r[0]]) {
+        add(HANDAKU_MAP[r[0]] + r.slice(1));
+      }
+    }
+    return opts;
+  }
+
+  // Target-guided Jōyō + Hyōgaiji Kanji reading path verifier (eliminates homophone false rejections like 象徴->小腸, 貼付->調布, 相殺->総裁, 合図->会津 while keeping 100% precision on real errors like 所長/主張/柿!)
+  function canKanjiMatchKana(rawSurface, targetKana) {
+    const tgt = normPhonetic(targetKana);
+    if (!tgt) return false;
+    const normSurf = normPhonetic(normalizeDigitsToKanji(rawSurface));
+    if (!normSurf) return false;
+    if (normSurf === tgt || (tgt.length >= 2 && normSurf.includes(tgt))) return true;
+    if (!/[\u4e00-\u9faf\u3400-\u4dbf々]/.test(normSurf)) return false;
+    const kr = getKanjiReadingsMap();
+    if (!kr) return false;
+    const chars = Array.from(normSurf);
+    const n = chars.length;
+    for (let start = 0; start < n; start++) {
+      const memo = Object.create(null);
+      const dfs = (ci, ki, tail) => {
+        if (ki === tgt.length) return true;
+        if (ci >= n) return false;
+        const key = ci + "|" + ki + "|" + tail;
+        if (key in memo) return memo[key];
+        const ch = chars[ci];
+        let ok = false;
+        if (isKanjiChar(ch) || ch === "々") {
+          const opts = getKanjiCharOptions(ch, ci, chars, tail);
+          for (let j = 0; j < opts.length; j++) {
+            const rd = opts[j];
+            if (tgt.startsWith(rd, ki) && dfs(ci + 1, ki + rd.length, rd[rd.length - 1])) {
+              ok = true;
+              break;
+            }
+          }
+        } else if (tgt.startsWith(ch, ki) && dfs(ci + 1, ki + ch.length, ch[ch.length - 1])) {
+          ok = true;
+        }
+        memo[key] = ok;
+        return ok;
+      };
+      if (dfs(start, 0, "")) return true;
+    }
+    return false;
+  }
 
   function lookupKanaToken(tok) {
     if (!tok) return "";
@@ -22285,7 +22510,7 @@ const JA_ASR = (() => {
   }
 
   function resolveKana(raw) {
-    const clean = String(raw || "").replace(/[、。！？.,!?・「」『』（）()【】\s〜~～…・]/g, "");
+    const clean = normalizeDigitsToKanji(String(raw || "").replace(/[、。！？.,!?・「」『』（）()【】\s〜~～…・]/g, ""));
     if (!clean) return "";
     if (!/[\u4e00-\u9faf\u3400-\u4dbf]/.test(clean)) return toHira(clean);
     const direct = lookupKanaToken(clean);
@@ -22311,6 +22536,37 @@ const JA_ASR = (() => {
       if (!matched) {
         out += toHira(clean[i]);
         i += 1;
+      }
+    }
+    return toHira(out);
+  }
+
+  // Fallback per-Kanji reading resolver when resolveKana leaves unknown Kanji (gives accurate diagnostics for ANY Japanese word!)
+  function resolveKanjiFallbackKana(raw, targetKana) {
+    const base = resolveKana(raw);
+    if (!base || !/[\u4e00-\u9faf\u3400-\u4dbf々]/.test(base)) return base;
+    const kr = getKanjiReadingsMap();
+    if (!kr) return base;
+    const chars = Array.from(base);
+    const tgtN = normPhonetic(targetKana || "");
+    let out = "";
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (isKanjiChar(ch) || ch === "々") {
+        const opts = getKanjiCharOptions(ch, i, chars, out ? out[out.length - 1] : "");
+        if (opts.length) {
+          let pick = opts[0];
+          if (tgtN && opts.length > 1) {
+            for (let j = 0; j < opts.length; j++) {
+              if (tgtN.includes(opts[j])) { pick = opts[j]; break; }
+            }
+          }
+          out += pick;
+        } else {
+          out += ch;
+        }
+      } else {
+        out += ch;
       }
     }
     return toHira(out);
@@ -22380,30 +22636,73 @@ const JA_ASR = (() => {
     return tips;
   }
 
-  function buildPoliteKanaVariants(kanaH) {
-    const k = String(kanaH || "").trim();
+  function buildPoliteKanaVariants(kanaH, targetWord) {
+    const k = normPhonetic(kanaH || "");
     if (k.length < 3) return [];
+    const tw = String(targetWord || "").trim();
+    const out = [];
+    const push = (v) => { const n = normPhonetic(v); if (n && !out.includes(n)) out.push(n); };
+    // Adverbs ending in に (e.g. 次々に -> つぎつぎ)
+    if (k.endsWith("に") && k.length >= 5 && tw.endsWith("に")) {
+      push(k.slice(0, -1));
+    }
+    // ～する phrases (e.g. ほっとする -> ほっと / ほっとした / ほっとします)
+    if (k.endsWith("する") && k.length >= 4 && (!tw || tw.endsWith("する"))) {
+      const b = k.slice(0, -2);
+      push(b);
+      ["します", "した", "して", "しない"].forEach(suf => push(b + suf));
+      return out;
+    }
+    // Only expand verb inflections when targetWord actually ends in a Hiragana verb okurigana (never on Kanji nouns like 出張/象徴/苦労!)
+    const lastTw = tw ? tw[tw.length - 1] : "";
+    const isVerbSurface = !tw || "うくぐすつぬぶむる".includes(lastTw);
+    if (!isVerbSurface) return out;
     const last = k[k.length - 1];
     const stem = k.slice(0, -1);
-    const out = [];
     if (last === "る") {
-      out.push(stem + "ます", stem + "ります");
+      ["ます", "ります", "た", "った", "て", "って", "ない", "らない", "れる", "られる"].forEach(s => push(stem + s));
+      if (stem.length >= 3) push(stem);
     } else if (last === "む") {
-      out.push(stem + "みます");
+      ["みます", "んだ", "んで", "まない"].forEach(s => push(stem + s));
     } else if (last === "す") {
-      out.push(stem + "します");
+      ["します", "した", "して", "さない", "せない"].forEach(s => push(stem + s));
     } else if (last === "く") {
-      out.push(stem + "きます");
+      ["きます", "いた", "いて", "かない"].forEach(s => push(stem + s));
     } else if (last === "ぐ") {
-      out.push(stem + "ぎます");
+      ["ぎます", "いだ", "いで", "がない"].forEach(s => push(stem + s));
     } else if (last === "う") {
-      out.push(stem + "います");
+      ["います", "った", "って", "わない", "われ", "われる"].forEach(s => push(stem + s));
     } else if (last === "ぶ") {
-      out.push(stem + "びます");
+      ["びます", "んだ", "んで", "ばない"].forEach(s => push(stem + s));
     } else if (last === "つ") {
-      out.push(stem + "ちます");
+      ["ちます", "った", "って", "たない"].forEach(s => push(stem + s));
+    } else if (last === "ぬ") {
+      ["にます", "んだ", "んで", "なない"].forEach(s => push(stem + s));
     }
     return out;
+  }
+
+  function detectOverrideCommand(rawAlts, targetKana) {
+    const alts = (Array.isArray(rawAlts) ? rawAlts : [rawAlts])
+      .map(x => String(x || "").trim())
+      .filter(Boolean);
+    const tgtH = normPhonetic(targetKana || "");
+    for (let i = 0; i < alts.length; i++) {
+      const raw = alts[i];
+      const norm = raw.replace(/[\s。、？！.,!?「」『』]+/g, "").toLowerCase();
+      const h = normPhonetic(norm);
+      const k = normPhonetic(resolveKana(norm));
+      if (tgtH && (h === tgtH || k === tgtH || (tgtH.length >= 2 && (h.includes(tgtH) || k.includes(tgtH))))) continue;
+      if (
+        /(?:あってる|あっていた|合ってる|合っていた|せいかい|正解|おっけい|おっけー|だいじょうぶ|大丈夫|よめた|読めた|いえた|言えた)/.test(h) ||
+        /(?:あってる|せいかい|おっけい|だいじょうぶ|よめた)/.test(k) ||
+        /(?:我读对了|读对了|念对了|说对了|算过|算我过|听错了|识别错了|没错|是对的)/.test(norm) ||
+        /^(?:ok|okay)$/.test(norm)
+      ) {
+        return true;
+      }
+    }
+    return false;
   }
 
   function detectVoiceCommand(rawAlts, targetKana) {
@@ -22551,9 +22850,9 @@ const JA_ASR = (() => {
       return { ok: false, kind: "empty", subkind: "empty", heard: "", verdict: "没听清，再说一遍" };
     }
     const acceptList = Array.isArray(drill.accept_kana) && drill.accept_kana.length
-      ? drill.accept_kana.map(x => toHira(x))
-      : [toHira(drill.target_kana || "")];
-    const tgtJaH = toHira(drill.target_ja || "");
+      ? drill.accept_kana.map(x => normPhonetic(x))
+      : [normPhonetic(drill.target_kana || "")];
+    const tgtJaH = normPhonetic(drill.target_ja || "");
     const tgtKanaH = toHira(drill.target_kana || "");
     const traps = (drill.traps && typeof drill.traps === "object") ? drill.traps : {};
 
@@ -22561,11 +22860,11 @@ const JA_ASR = (() => {
 
     for (let i = 0; i < alts.length; i++) {
       const a = alts[i];
-      const aH = cleanTail(toHira(a));
-      const aK = cleanTail(resolveKana(a));
+      const aH = cleanTail(normPhonetic(a));
+      const aK = cleanTail(normPhonetic(resolveKana(a)));
       if (
         (tgtJaH && (aH === tgtJaH || aH.endsWith(tgtJaH))) ||
-        acceptList.some(acc => acc && (aH === acc || aK === acc || aK.endsWith(acc)))
+        acceptList.some(acc => acc && (aH === acc || aK === acc || aK.endsWith(acc) || canKanjiMatchKana(a, acc)))
       ) {
         return { ok: true, kind: "exact", subkind: "exact", heard: a, verdict: "变形准确" };
       }
@@ -22575,11 +22874,11 @@ const JA_ASR = (() => {
     const trapKeys = Object.keys(traps);
     for (let i = 0; i < alts.length; i++) {
       const a = alts[i];
-      const aH = cleanTail(toHira(a));
-      const aK = cleanTail(resolveKana(a));
+      const aH = cleanTail(normPhonetic(a));
+      const aK = cleanTail(normPhonetic(resolveKana(a)));
       for (let t = 0; t < trapKeys.length; t++) {
         const tk = trapKeys[t];
-        const tkH = toHira(tk);
+        const tkH = normPhonetic(tk);
         if (aH === tkH || aK === tkH || (tkH.length >= 3 && (aH.includes(tkH) || aK.includes(tkH)))) {
           const entry = traps[tk];
           const cueKey = Array.isArray(entry) ? entry[0] : "miss";
@@ -22606,61 +22905,81 @@ const JA_ASR = (() => {
     if (!alts.length) {
       return { ok: false, kind: "empty", subkind: "empty", heard: "", verdict: "没听清，靠近一点再试一次" };
     }
-    const tgtWordH = toHira(targetWord || "");
-    const tgtKanaH = toHira(targetKana || resolveKana(targetWord || ""));
-    const tgtChunkH = toHira(targetChunk || "");
-    const tgtChunkK = resolveKana(targetChunk || "");
-    const politeKanas = buildPoliteKanaVariants(tgtKanaH);
+    const tgtWordStr = String(targetWord || "").trim();
+    const tgtWordN = normPhonetic(tgtWordStr);
+    const tgtKanaH = toHira(targetKana || resolveKana(tgtWordStr));
+    const tgtKanaN = normPhonetic(tgtKanaH);
+    const tgtChunkN = normPhonetic(targetChunk || "");
+    const tgtChunkK = normPhonetic(resolveKana(targetChunk || ""));
+    const acceptableKanas = [];
+    const pushAcc = (v) => { const n = normPhonetic(v); if (n && !acceptableKanas.includes(n)) acceptableKanas.push(n); };
+    if (tgtKanaN) pushAcc(tgtKanaN);
+    if (tgtWordStr && DUAL_READINGS[tgtWordStr]) {
+      DUAL_READINGS[tgtWordStr].forEach(pushAcc);
+    }
+    // If card surface target differs from dictionary headword (e.g. 奪われ for 奪う, 諦め for 諦める), also accept the shown surface reading!
+    if (tgtWordStr) {
+      const surfK = resolveKana(tgtWordStr);
+      if (surfK && !/[\u4e00-\u9faf\u3400-\u4dbf]/.test(surfK)) pushAcc(surfK);
+    }
+    buildPoliteKanaVariants(tgtKanaN, tgtWordStr).forEach(pushAcc);
     const bestRaw = alts[0];
 
     for (let i = 0; i < alts.length; i++) {
       const a = alts[i];
-      const aH = toHira(a);
-      const aK = resolveKana(a);
-      const hitPolite = politeKanas.length > 0 && politeKanas.some(pk => aH === pk || aK === pk || aH.includes(pk) || aK.includes(pk));
+      const aN = normPhonetic(a);
+      const aK = normPhonetic(resolveKana(a));
+      const hitAcc = acceptableKanas.some(cand =>
+        aN === cand ||
+        aK === cand ||
+        (cand.length >= 2 && (aN.includes(cand) || aK.includes(cand))) ||
+        canKanjiMatchKana(a, cand)
+      );
       if (
-        (tgtWordH && (aH === tgtWordH || aH.includes(tgtWordH))) ||
-        (tgtKanaH && (aH === tgtKanaH || aK === tgtKanaH || (tgtKanaH.length >= 2 && (aH.includes(tgtKanaH) || aK.includes(tgtKanaH))))) ||
-        hitPolite ||
-        (tgtChunkH && tgtChunkH.length >= 3 && (aH === tgtChunkH || aH.includes(tgtChunkH))) ||
-        (tgtChunkK && tgtChunkK.length >= 3 && (aK === tgtChunkK || aK.includes(tgtChunkK)))
+        (tgtWordN && (aN === tgtWordN || aN.includes(tgtWordN))) ||
+        hitAcc ||
+        (tgtChunkN && tgtChunkN.length >= 3 && (aN === tgtChunkN || aN.includes(tgtChunkN))) ||
+        (tgtChunkK && tgtChunkK.length >= 3 && (aK === tgtChunkK || aK.includes(tgtChunkK) || canKanjiMatchKana(a, tgtChunkK)))
       ) {
+        // When ASR returned an unrelated homophone Kanji (e.g. 小腸 for 象徴, 結石 for 欠席), show clean kana instead of awkward Kanji!
+        const isHomophoneKanji = /[\u4e00-\u9faf\u3400-\u4dbf]/.test(a) && tgtWordStr && !a.includes(tgtWordStr) && tgtKanaH;
         return {
           ok: true,
           kind: "exact",
           subkind: "exact",
-          heard: a,
+          heard: isHomophoneKanji ? tgtKanaH : a,
           verdict: "读准了"
         };
       }
     }
 
-    const heardKana = resolveKana(bestRaw);
-    const dispHeard = (heardKana && heardKana !== toHira(bestRaw) && /[\u4e00-\u9faf]/.test(bestRaw))
-      ? `${bestRaw}（${heardKana}）`
+    const heardKanaRaw = resolveKanjiFallbackKana(bestRaw, tgtKanaH);
+    const heardKana = normPhonetic(heardKanaRaw);
+    const dispHeard = (heardKanaRaw && heardKanaRaw !== toHira(bestRaw) && /[\u4e00-\u9faf]/.test(bestRaw))
+      ? `${bestRaw}（${heardKanaRaw}）`
       : bestRaw;
 
-    if (tgtKanaH && heardKana && !/[\u4e00-\u9faf]/.test(heardKana)) {
-      if (stripDakuten(heardKana) === stripDakuten(tgtKanaH)) {
+    if (tgtKanaN && heardKana && !/[\u4e00-\u9faf\u3400-\u4dbf]/.test(heardKana)) {
+      if (stripDakuten(heardKana) === stripDakuten(tgtKanaN)) {
         return { ok: false, kind: "voicing", subkind: "voicing", heard: dispHeard, verdict: `清浊音差了一拍，目标「${tgtKanaH}」` };
       }
-      if (stripSokuon(heardKana) === stripSokuon(tgtKanaH)) {
-        const isMiss = tgtKanaH.includes("っ") && !heardKana.includes("っ");
+      if (stripSokuon(heardKana) === stripSokuon(tgtKanaN)) {
+        const isMiss = tgtKanaN.includes("っ") && !heardKana.includes("っ");
         const msg = isMiss
           ? `漏了促音「っ」停顿，目标「${tgtKanaH}」`
           : `多出了促音「っ」，目标「${tgtKanaH}」`;
         return { ok: false, kind: "sokuon", subkind: isMiss ? "sokuon_miss" : "sokuon_extra", heard: dispHeard, verdict: msg };
       }
-      if (collapseLongVowels(heardKana) === collapseLongVowels(tgtKanaH)) {
-        const isTooShort = heardKana.length < tgtKanaH.length;
+      if (collapseLongVowels(heardKana) === collapseLongVowels(tgtKanaN)) {
+        const isTooShort = heardKana.length < tgtKanaN.length;
         const msg = isTooShort
           ? `长音读短了一拍，目标「${tgtKanaH}」`
           : `短音拖长了一拍，目标「${tgtKanaH}」`;
         return { ok: false, kind: "length", subkind: isTooShort ? "length_short" : "length_long", heard: dispHeard, verdict: msg };
       }
       const deepA = stripDakuten(collapseLongVowels(stripSokuon(heardKana)));
-      const deepT = stripDakuten(collapseLongVowels(stripSokuon(tgtKanaH)));
-      if (deepA === deepT || levenshtein(heardKana, tgtKanaH) <= 2) {
+      const deepT = stripDakuten(collapseLongVowels(stripSokuon(tgtKanaN)));
+      if (deepA === deepT || levenshtein(heardKana, tgtKanaN) <= 2) {
         return { ok: false, kind: "near", subkind: "near", heard: dispHeard, verdict: `很接近，再核对一拍「${tgtKanaH}」` };
       }
     }
@@ -22670,7 +22989,7 @@ const JA_ASR = (() => {
       kind: "miss",
       subkind: "miss",
       heard: dispHeard,
-      verdict: tgtKanaH ? `和「${tgtKanaH}」有点偏，听示范跟读一遍` : "读音有点偏，再试一次"
+      verdict: tgtKanaH ? `没完全识别稳，核对「${tgtKanaH}」` : "没完全识别稳，核对一下读音"
     };
   }
 
@@ -22858,6 +23177,8 @@ const JA_ASR = (() => {
     activeTag = String(tag || "");
     let committed = false;
     let latestAlts = [];
+    let seenInterimAlts = [];
+    let hasFinalResult = false;
     let carriedPrefix = "";
     const startedAt = Date.now();
     let rearmCount = 0;
@@ -22890,6 +23211,13 @@ const JA_ASR = (() => {
       const emptyCb = handlers && handlers.onEmpty;
       const endCb = handlers && handlers.onEnd;
       const captured = latestAlts.length ? latestAlts.slice() : (carriedPrefix ? [carriedPrefix] : []);
+      // Retain Japanese interim hypotheses behind finalized N-best so end-of-speech LM over-correction (e.g. うっかり -> 受かり) never erases a clean interim hit
+      if (reqLang.startsWith("ja") && seenInterimAlts.length && captured.length) {
+        for (let i = 0; i < seenInterimAlts.length; i++) {
+          const s = seenInterimAlts[i];
+          if (s && !captured.includes(s)) captured.push(s);
+        }
+      }
       stop();
       if (captured.length && doneCb) {
         doneCb(captured);
@@ -22912,6 +23240,7 @@ const JA_ASR = (() => {
         if (!res || !res.length) continue;
         const primary = String((res[0] && res[0].transcript) || "").trim();
         if (res.isFinal) {
+          hasFinalResult = true;
           if (primary) {
             const joinedSoFar = finalPieces.join("");
             if (joinedSoFar && primary.startsWith(joinedSoFar)) {
@@ -22930,6 +23259,9 @@ const JA_ASR = (() => {
           for (let j = 0; j < res.length; j++) {
             const tr = String((res[j] && res[j].transcript) || "").trim();
             if (tr && !interimAlts.includes(tr)) interimAlts.push(tr);
+            if (tr && reqLang.startsWith("ja") && seenInterimAlts.length < 8 && !seenInterimAlts.includes(tr)) {
+              seenInterimAlts.push(tr);
+            }
           }
         }
       }
@@ -22945,18 +23277,18 @@ const JA_ASR = (() => {
         if (carriedPrefix && !v.startsWith(carriedPrefix)) pushUnique(carriedPrefix + v);
         pushUnique(v);
       };
-      if (interimAlts.length) {
-        interimAlts.forEach(t => {
-          if (prefixFinal && t.startsWith(prefixFinal)) pushWithCarry(t);
-          else pushWithCarry(prefixFinal + t);
-          pushWithCarry(t);
-        });
-      }
       if (lastFinalAlts.length) {
         const headWithoutLast = finalPieces.slice(0, -1).join("");
         lastFinalAlts.forEach(t => {
           if (headWithoutLast && t.startsWith(headWithoutLast)) pushWithCarry(t);
           else pushWithCarry(headWithoutLast + t);
+          pushWithCarry(t);
+        });
+      }
+      if (interimAlts.length) {
+        interimAlts.forEach(t => {
+          if (prefixFinal && t.startsWith(prefixFinal)) pushWithCarry(t);
+          else pushWithCarry(prefixFinal + t);
           pushWithCarry(t);
         });
       }
@@ -22967,7 +23299,7 @@ const JA_ASR = (() => {
         handlers.onInterim(combined[0], combined);
       }
       // Early snap-settle when user clearly spoke a valid command or choice keyword
-      let waitMs = silenceMs;
+      let waitMs = hasFinalResult ? silenceMs : Math.max(silenceMs, 1500);
       const isPrefixOnly = reqLang.startsWith("zh") && combined.every(t => SHORT_ZH_PREFIX_RE.test(t.replace(/[\s，。！？,.!?]+/g, "")));
       if (isPrefixOnly) {
         waitMs = Math.max(waitMs, 1700);
@@ -23082,6 +23414,10 @@ const JA_ASR = (() => {
     stop,
     finishNow,
     toHira,
+    normPhonetic,
+    normalizeDigitsToKanji,
+    canKanjiMatchKana,
+    resolveKanjiFallbackKana,
     stripDakuten,
     stripSokuon,
     collapseLongVowels,
@@ -23089,6 +23425,7 @@ const JA_ASR = (() => {
     expandGrammarStems,
     detectSpokenTraps,
     detectVoiceCommand,
+    detectOverrideCommand,
     parseListeningChoice,
     analyzeConjugation,
     analyzePronunciation,
@@ -27521,6 +27858,8 @@ function recordTappedWord(surface) {
 
 function buildSubwordBreakdown(surface) {
   if (!surface || surface.length < 4) return "";
+  const selfInfo = DATA.words[surface];
+  if (selfInfo && /语法|句型/.test(String(selfInfo.pos || ""))) return "";
   const subs = [];
   const seen = new Set();
   for (let i = 0; i < surface.length; ) {
@@ -27529,7 +27868,7 @@ function buildSubwordBreakdown(surface) {
     if (bucket) {
       for (let k = 0; k < bucket.length; k++) {
         const w = bucket[k];
-        if (w.length < 2 || w === surface || PARTICLE_FALLBACK[w] || TRIVIAL_TAP_WORDS.has(w)) continue;
+        if (w.length < 2 || w === surface || PARTICLE_FALLBACK[w] || TRIVIAL_TAP_WORDS.has(w) || SHORT_DEFER_TO_NEXT.has(w)) continue;
         if (surface.startsWith(w, i) && DATA.words[w] && DATA.words[w].zh) {
           hit = w;
           break;
@@ -30077,9 +30416,16 @@ function toggleVocabMicCheck(ev) {
     ? (chunkSurface ? `请读「${targetSurface}」或「${chunkSurface}」…` : `请读「${targetSurface}」…`)
     : "请读出这个词的日语读音…";
   if (btn) { btn.classList.add("listening"); btn.innerHTML = `<span class="mic-dot"></span>聆听中`; }
-  if (fb) { fb.className = "mic-feedback"; fb.textContent = waitPrompt; }
+  if (fb) { fb.className = "mic-feedback"; fb.textContent = "麦克风准备中…"; }
   JA_ASR.start("vc_word", {
+    lang: "ja-JP",
     sentenceMode: false,
+    onReady: () => {
+      const f = document.getElementById("vc-mic-feedback");
+      if (f && f.textContent === "麦克风准备中…") f.textContent = waitPrompt;
+      playZenVoiceChime("listen");
+    },
+    canEarlySettle: (alts) => !!(JA_ASR.analyzePronunciation(alts, targetSurface, card.kana, card.chunk_ja).ok),
     onInterim: (txt) => {
       const f = document.getElementById("vc-mic-feedback");
       if (f) { f.className = "mic-feedback"; f.textContent = `听到：${txt}`; }
@@ -30094,7 +30440,7 @@ function toggleVocabMicCheck(ev) {
         f.className = "mic-feedback " + (res.ok ? "ok" : "ng");
         f.textContent = res.ok
           ? `✓ 读准了 · ${res.heard}`
-          : `听到「${res.heard}」· ${res.verdict}`;
+          : `识别成「${res.heard}」· ${res.verdict}`;
       }
       if (!res.ok) {
         // Immediately play crisp native pronunciation once on miss so he hears the exact beat & accent
@@ -30116,12 +30462,12 @@ function toggleVocabMicCheck(ev) {
       const b = document.getElementById("vc-mic-btn");
       const f = document.getElementById("vc-mic-feedback");
       if (b) { b.classList.remove("listening"); b.innerHTML = "试读"; }
-      if (f && f.textContent === waitPrompt) f.textContent = "";
+      if (f && (f.textContent === waitPrompt || f.textContent === "麦克风准备中…")) f.textContent = "";
     }
   });
 }
 
-// ================= v84 HANDS-FREE INTERACTIVE VOICE VOCAB COACH ("语音对考") =================
+// ================= v84/v139 HANDS-FREE INTERACTIVE VOICE VOCAB COACH ("语音对考") =================
 let vcVoiceToken = 0;
 let vcVoiceTimer = null;
 let vcVoiceWakeLock = null;
@@ -30132,12 +30478,17 @@ let vcVoiceState = {
   phase: "idle",
   audioOnly: false,
   revealed: false,
+  cardWord: "",
+  asrRetries: 0,
   statusText: "开车或走路时免看屏对考",
   heardText: "",
   verdictTone: "",
   silentStreak: 0,
   pendingRequeueWord: "",
   pendingPopWord: "",
+  pendingMissCard: null,
+  pendingMissLabel: "",
+  canOverridePass: false,
   everStarted: false
 };
 
@@ -30151,7 +30502,9 @@ const VC_COACH_FALLBACK_TEXT = {
   length_long: "短音拖长了，收紧别拖拍。你要这样想：",
   voicing: "清浊音差了一拍，注意听清浊。你要这样想：",
   near: "很接近了，再核对一下细节。你要这样想：",
-  miss: "这个音发偏了，别急，你要这样想：",
+  miss: "没完全识别稳，来核对一下读音和口诀：",
+  asr_retry: "没听清，再说一遍。",
+  override_ok: "收到，按读对记过。",
   blank: "没事，我带你记一遍。你要这样想：",
   shadow_ask: "来，照着再跟读一遍。",
   shadow_ok: "对了，这遍稳了，过几个词我再抽考你。",
@@ -30192,14 +30545,30 @@ function resetVocabVoiceState(phaseName) {
     phase: phaseName || "idle",
     audioOnly: !JA_ASR.supported(),
     revealed: false,
+    cardWord: "",
+    asrRetries: 0,
     statusText: !JA_ASR.supported() ? "当前浏览器切为免看屏听答模式" : "开车或走路时免看屏对考",
     heardText: "",
     verdictTone: "",
     silentStreak: 0,
     pendingRequeueWord: "",
     pendingPopWord: "",
+    pendingMissCard: null,
+    pendingMissLabel: "",
+    canOverridePass: false,
     everStarted: false
   };
+}
+
+function clearVocabVoiceCardTransient() {
+  vcVoiceState.revealed = false;
+  vcVoiceState.cardWord = "";
+  vcVoiceState.asrRetries = 0;
+  vcVoiceState.heardText = "";
+  vcVoiceState.verdictTone = "";
+  vcVoiceState.canOverridePass = false;
+  vcVoiceState.pendingMissCard = null;
+  vcVoiceState.pendingMissLabel = "";
 }
 
 function playZenVoiceChime(kind) {
@@ -30267,8 +30636,13 @@ function flushVoicePendingQueue() {
   const sess = A.vocabSess;
   const popW = vcVoiceState.pendingPopWord;
   const reqW = vcVoiceState.pendingRequeueWord;
+  const missCard = vcVoiceState.pendingMissCard;
+  const missLabel = vcVoiceState.pendingMissLabel;
   vcVoiceState.pendingPopWord = "";
   vcVoiceState.pendingRequeueWord = "";
+  vcVoiceState.pendingMissCard = null;
+  vcVoiceState.pendingMissLabel = "";
+  vcVoiceState.canOverridePass = false;
   if (!sess || !Array.isArray(sess.queue)) return;
   let dirty = false;
   if (popW && sess.queue[0] === popW) {
@@ -30276,10 +30650,19 @@ function flushVoicePendingQueue() {
     sess.done = sess.queue.length === 0;
     dirty = true;
   } else if (reqW && sess.queue[0] === reqW) {
-    requeueCurrentFailedCard(sess);
-    dirty = true;
+    // Commit deferred fail only when actually moving on (so tapping 我读对了 never polluted streak or cloud!)
+    if (missCard && missCard.word === reqW) {
+      commitVocabVoiceOutcome(missCard, false, missLabel || "试读:待巩固", false);
+      dirty = true;
+    } else {
+      requeueCurrentFailedCard(sess);
+      dirty = true;
+    }
   }
-  if (dirty) saveAdaptiveState();
+  if (dirty) {
+    clearVocabVoiceCardTransient();
+    saveAdaptiveState();
+  }
 }
 
 function stopVocabVoiceCoach(keepPracticeMode) {
@@ -30296,10 +30679,17 @@ function stopVocabVoiceCoach(keepPracticeMode) {
   } catch (e) {}
   safeCancelSpeechSynthesis();
   releaseVoiceWakeLock();
-  flushVoicePendingQueue();
+  // v139: Only flush pending advance when LEAVING voice mode (never advance card underneath the user on Pause, which caused previous card's heardText to bleed onto the next card!)
+  if (!keepPracticeMode) {
+    flushVoicePendingQueue();
+  } else if (vcVoiceState.pendingPopWord) {
+    // If paused right after a completed green pass, advance cleanly and clear previous card state
+    flushVoicePendingQueue();
+  }
   vcVoiceState.running = false;
   if (vcVoiceState.phase !== "idle" && vcVoiceState.phase !== "done") {
     vcVoiceState.phase = "paused";
+    vcVoiceState.verdictTone = "";
     vcVoiceState.statusText = "已暂停";
   }
   if (!keepPracticeMode) {
@@ -30468,18 +30858,77 @@ function advanceVoiceCoachToNext(runTok, delayMs) {
   }, Math.max(120, delayMs || 650));
 }
 
+function voiceCoachOverridePass(ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const sess = ensureVocabSession(false);
+  if (!sess.queue.length) return;
+  const word = sess.queue[0];
+  const card = getVocabCardSpec(word);
+  const wasRunning = vcVoiceState.running;
+  if (vcVoiceTimer) { clearTimeout(vcVoiceTimer); vcVoiceTimer = null; }
+  if (JA_ASR.isActive("vc_coach")) JA_ASR.stop();
+  try { wordPlayer.onended = null; wordPlayer.onerror = null; wordPlayer.pause(); } catch (e) {}
+  safeCancelSpeechSynthesis();
+  vcVoiceToken += 1;
+  const runTok = vcVoiceToken;
+
+  // Cancel deferred miss cleanly without touching prior mastery streak, then commit honest PASS!
+  vcVoiceState.pendingRequeueWord = "";
+  vcVoiceState.pendingMissCard = null;
+  vcVoiceState.pendingMissLabel = "";
+  vcVoiceState.canOverridePass = false;
+  vcVoiceState.asrRetries = 0;
+
+  if (wasRunning) {
+    vcVoiceState.cardWord = word;
+    vcVoiceState.revealed = true;
+    vcVoiceState.phase = "correct";
+    vcVoiceState.verdictTone = "ok";
+    vcVoiceState.statusText = "已按读对记过";
+    vcVoiceState.heardText = `✓ ${card.kana || card.target || card.word}`;
+    playZenVoiceChime("ok");
+    commitVocabVoiceOutcome(card, true, "试读:自判准确", true);
+    renderVocabStage();
+    playVoiceCoachCue("override_ok", runTok, () => {
+      if (vcVoiceToken === runTok && vcVoiceState.running) {
+        advanceVoiceCoachToNext(runTok, 420);
+      }
+    });
+  } else {
+    commitVocabVoiceOutcome(card, true, "试读:自判准确", false);
+    clearVocabVoiceCardTransient();
+    playZenVoiceChime("ok");
+    if (!sess.queue.length) {
+      vcVoiceState.running = false;
+      vcVoiceState.phase = "done";
+      vcVoiceState.statusText = "这组词全部对考过关";
+      releaseVoiceWakeLock();
+    } else {
+      vcVoiceState.phase = "paused";
+      vcVoiceState.verdictTone = "ok";
+      vcVoiceState.statusText = "上一词已按读对记过";
+    }
+    if (typeof showToast === "function") showToast("✓ 已按读对记过");
+    renderVocabStage();
+  }
+}
+
 function runVoiceCoachTeachingBranch(card, subkind, verdictLine, heardTxt, allowShadow, runTok) {
   if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
+  vcVoiceState.cardWord = card.word;
   vcVoiceState.revealed = true;
   vcVoiceState.phase = "coaching";
   vcVoiceState.verdictTone = "ng";
-  vcVoiceState.heardText = heardTxt ? `听到「${heardTxt}」` : "";
+  vcVoiceState.heardText = heardTxt ? `识别成了「${heardTxt}」` : "";
   vcVoiceState.statusText = verdictLine || "听口诀再记一遍";
+  vcVoiceState.canOverridePass = true;
   playZenVoiceChime("coach");
 
-  // Record honest miss once for this card (deferred requeue so the revealed card stays visible during coaching & shadowing!)
+  // v139: Defer committing miss until moving to the next card so tapping 「我读对了」 rescues cleanly without zeroing multi-day streak!
   if (vcVoiceState.pendingRequeueWord !== card.word) {
-    commitVocabVoiceOutcome(card, false, `试读:${String(verdictLine || subkind || "待练").slice(0, 18)}`, true);
+    vcVoiceState.pendingRequeueWord = card.word;
+    vcVoiceState.pendingMissCard = card;
+    vcVoiceState.pendingMissLabel = `试读:${String(verdictLine || subkind || "待练").slice(0, 18)}`;
   }
   renderVocabStage();
 
@@ -30506,7 +30955,7 @@ function runVoiceCoachTeachingBranch(card, subkind, verdictLine, heardTxt, allow
           advanceVoiceCoachToNext(runTok, 900);
           return;
         }
-        // Interactive consolidation: invite ONE quick shadowing repeat!
+        // Interactive consolidation: invite ONE quick shadowing repeat (mic-first onReady so first syllable is never clipped!)
         vcVoiceState.phase = "shadowing";
         vcVoiceState.verdictTone = "";
         vcVoiceState.statusText = "来，照着跟读一遍";
@@ -30516,12 +30965,8 @@ function runVoiceCoachTeachingBranch(card, subkind, verdictLine, heardTxt, allow
           if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
           vcVoiceTimer = setTimeout(() => {
             if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
-            playZenVoiceChime("listen");
-            vcVoiceTimer = setTimeout(() => {
-              if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
-              openVoiceCoachShadowMic(card, runTok);
-            }, 340);
-          }, 260);
+            openVoiceCoachShadowMic(card, runTok);
+          }, 120);
         });
       };
       if (revUrl) {
@@ -30536,13 +30981,26 @@ function runVoiceCoachTeachingBranch(card, subkind, verdictLine, heardTxt, allow
 function openVoiceCoachShadowMic(card, runTok) {
   if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
   const targetSurface = card.target || card.word;
+  vcVoiceState.statusText = "麦克风准备中";
+  renderVocabStage();
   JA_ASR.start("vc_coach", {
     lang: "ja-JP",
     sentenceMode: false,
     skipStopVocab: true,
-    silenceMs: 1150,
+    silenceMs: 1100,
     maxCapMs: 5600,
-    canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, card.kana) || JA_ASR.analyzePronunciation(alts, targetSurface, card.kana, card.chunk_ja).ok),
+    onReady: () => {
+      if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
+      vcVoiceState.statusText = "来，照着跟读一遍";
+      const stEl = document.getElementById("vc-voice-status");
+      if (stEl) stEl.textContent = vcVoiceState.statusText;
+      playZenVoiceChime("listen");
+    },
+    canEarlySettle: (alts) => !!(
+      JA_ASR.detectVoiceCommand(alts, card.kana) ||
+      JA_ASR.detectOverrideCommand(alts, card.kana) ||
+      JA_ASR.analyzePronunciation(alts, targetSurface, card.kana, card.chunk_ja).ok
+    ),
     onInterim: (txt) => {
       if (vcVoiceToken !== runTok) return;
       const hEl = document.getElementById("vc-voice-heard");
@@ -30553,6 +31011,10 @@ function openVoiceCoachShadowMic(card, runTok) {
       const cmd = JA_ASR.detectVoiceCommand(alts, card.kana);
       if (cmd === "pause") {
         pauseVocabVoiceCoach("已暂停");
+        return;
+      }
+      if (vcVoiceState.canOverridePass && JA_ASR.detectOverrideCommand(alts, card.kana)) {
+        voiceCoachOverridePass();
         return;
       }
       const shRes = JA_ASR.analyzePronunciation(alts, targetSurface, card.kana, card.chunk_ja);
@@ -30567,7 +31029,7 @@ function openVoiceCoachShadowMic(card, runTok) {
       } else {
         vcVoiceState.verdictTone = "";
         vcVoiceState.statusText = "稍后回炉再考";
-        vcVoiceState.heardText = shRes.heard ? `听到「${shRes.heard}」` : "";
+        vcVoiceState.heardText = shRes.heard ? `识别成了「${shRes.heard}」` : "";
         renderVocabStage();
         playVoiceCoachCue("shadow_close", runTok, () => advanceVoiceCoachToNext(runTok, 550));
       }
@@ -30593,9 +31055,77 @@ function openVoiceCoachShadowMic(card, runTok) {
   });
 }
 
+function openVoiceCoachListenMic(card, runTok, livePromptTxt) {
+  if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
+  const targetSurface = card.target || card.word;
+  const promptText = livePromptTxt || "请直接用日语回答";
+  vcVoiceState.cardWord = card.word;
+  vcVoiceState.phase = "listening";
+  vcVoiceState.statusText = "麦克风准备中";
+  renderVocabStage();
+  JA_ASR.start("vc_coach", {
+    lang: "ja-JP",
+    sentenceMode: false,
+    skipStopVocab: true,
+    silenceMs: 1200,
+    maxCapMs: 6800,
+    onReady: () => {
+      if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
+      vcVoiceState.statusText = promptText;
+      const stEl = document.getElementById("vc-voice-status");
+      if (stEl) stEl.textContent = promptText;
+      playZenVoiceChime("listen");
+    },
+    canEarlySettle: (alts) => !!(
+      JA_ASR.detectVoiceCommand(alts, card.kana) ||
+      JA_ASR.analyzePronunciation(alts, targetSurface, card.kana, card.chunk_ja).ok
+    ),
+    onInterim: (txt) => {
+      if (vcVoiceToken !== runTok) return;
+      const hEl = document.getElementById("vc-voice-heard");
+      if (hEl) { hEl.className = "vc-voice-heard"; hEl.textContent = `听到：${txt}`; }
+    },
+    onFinal: (alts) => {
+      handleVocabVoiceResponse(card, alts, runTok);
+    },
+    onEmpty: () => {
+      if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
+      vcVoiceState.silentStreak = (vcVoiceState.silentStreak || 0) + 1;
+      if (vcVoiceState.silentStreak >= 2) {
+        vcVoiceState.running = false;
+        vcVoiceState.phase = "paused";
+        vcVoiceState.verdictTone = "";
+        vcVoiceState.statusText = "暂时没听到声音，已自动暂停";
+        releaseVoiceWakeLock();
+        renderVocabStage();
+        playVoiceCoachCue("auto_pause", runTok, () => {});
+        return;
+      }
+      runVoiceCoachTeachingBranch(card, "blank", "先听一遍口诀与读音", "", false, runTok);
+    },
+    onError: (msg, code) => {
+      if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
+      if (code === "not-allowed" || code === "service-not-allowed") {
+        vcVoiceState.audioOnly = true;
+        vcVoiceState.statusText = "麦克风未开 · 已切为免看屏听答";
+        renderVocabStage();
+        vcVoiceTimer = setTimeout(() => askCurrentVoiceCard(runTok), 900);
+        return;
+      }
+      vcVoiceState.running = false;
+      vcVoiceState.phase = "paused";
+      vcVoiceState.verdictTone = "";
+      vcVoiceState.statusText = msg || "已暂停，轻点继续";
+      releaseVoiceWakeLock();
+      renderVocabStage();
+    }
+  });
+}
+
 function handleVocabVoiceResponse(card, alts, runTok) {
   if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
   vcVoiceState.silentStreak = 0;
+  vcVoiceState.cardWord = card.word;
   const cmd = JA_ASR.detectVoiceCommand(alts, card.kana);
   if (cmd === "pause") {
     pauseVocabVoiceCoach("已暂停");
@@ -30623,6 +31153,8 @@ function handleVocabVoiceResponse(card, alts, runTok) {
     vcVoiceState.verdictTone = "ok";
     vcVoiceState.statusText = "读准了";
     vcVoiceState.heardText = `✓ ${res.heard}`;
+    vcVoiceState.canOverridePass = false;
+    vcVoiceState.asrRetries = 0;
     playZenVoiceChime("ok");
     commitVocabVoiceOutcome(card, true, "试读:准确", true);
     renderVocabStage();
@@ -30646,6 +31178,24 @@ function handleVocabVoiceResponse(card, alts, runTok) {
     return;
   }
 
+  // v139: On a wild unrelated ASR hallucination on attempt #1, give 1 calm retry before blaming or revealing!
+  if ((res.subkind || res.kind) === "miss" && (vcVoiceState.asrRetries || 0) < 1) {
+    vcVoiceState.asrRetries = 1;
+    vcVoiceState.phase = "retrying";
+    vcVoiceState.verdictTone = "";
+    vcVoiceState.statusText = "没听清，再说一遍";
+    vcVoiceState.heardText = res.heard ? `刚识别成「${res.heard}」` : "";
+    renderVocabStage();
+    playVoiceCoachCue("asr_retry", runTok, () => {
+      if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
+      vcVoiceTimer = setTimeout(() => {
+        if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
+        openVoiceCoachListenMic(card, runTok, "再说一遍日语");
+      }, 120);
+    });
+    return;
+  }
+
   runVoiceCoachTeachingBranch(card, res.subkind || res.kind, res.verdict, res.heard, true, runTok);
 }
 
@@ -30660,7 +31210,10 @@ function askCurrentVoiceCard(runTok) {
   warmUpcomingVocabCards();
   const word = sess.queue[0];
   const card = getVocabCardSpec(word);
+  vcVoiceState.cardWord = word;
   vcVoiceState.revealed = false;
+  vcVoiceState.asrRetries = 0;
+  vcVoiceState.canOverridePass = false;
   vcVoiceState.phase = "asking";
   vcVoiceState.verdictTone = "";
   vcVoiceState.heardText = "";
@@ -30698,64 +31251,11 @@ function askCurrentVoiceCard(runTok) {
       return;
     }
 
-    // 280ms Bluetooth A2DP->HFP settle buffer + Kyoto listen chime + 340ms echo guard -> open mic hands-free!
+    // v139: Mic-first onReady chime gating (identical to Quiz/Radio Voice v109 — never clips the first syllable on Pixel/Bluetooth!)
     vcVoiceTimer = setTimeout(() => {
       if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
-      vcVoiceState.phase = "listening";
-      vcVoiceState.statusText = "请直接用日语回答";
-      vcVoiceState.heardText = "";
-      renderVocabStage();
-      playZenVoiceChime("listen");
-      vcVoiceTimer = setTimeout(() => {
-        if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
-        const targetSurface = card.target || card.word;
-        JA_ASR.start("vc_coach", {
-          lang: "ja-JP",
-          sentenceMode: false,
-          skipStopVocab: true,
-          silenceMs: 1250,
-          maxCapMs: 6800,
-          canEarlySettle: (alts) => !!(JA_ASR.detectVoiceCommand(alts, card.kana) || JA_ASR.analyzePronunciation(alts, targetSurface, card.kana, card.chunk_ja).ok),
-          onInterim: (txt) => {
-            if (vcVoiceToken !== runTok) return;
-            const hEl = document.getElementById("vc-voice-heard");
-            if (hEl) { hEl.className = "vc-voice-heard"; hEl.textContent = `听到：${txt}`; }
-          },
-          onFinal: (alts) => {
-            handleVocabVoiceResponse(card, alts, runTok);
-          },
-          onEmpty: () => {
-            if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
-            vcVoiceState.silentStreak = (vcVoiceState.silentStreak || 0) + 1;
-            if (vcVoiceState.silentStreak >= 2) {
-              vcVoiceState.running = false;
-              vcVoiceState.phase = "paused";
-              vcVoiceState.statusText = "暂时没听到声音，已自动暂停";
-              releaseVoiceWakeLock();
-              renderVocabStage();
-              playVoiceCoachCue("auto_pause", runTok, () => {});
-              return;
-            }
-            runVoiceCoachTeachingBranch(card, "blank", "先听一遍口诀与读音", "", false, runTok);
-          },
-          onError: (msg, code) => {
-            if (vcVoiceToken !== runTok || !vcVoiceState.running) return;
-            if (code === "not-allowed" || code === "service-not-allowed") {
-              vcVoiceState.audioOnly = true;
-              vcVoiceState.statusText = "麦克风未开 · 已切为免看屏听答";
-              renderVocabStage();
-              vcVoiceTimer = setTimeout(() => askCurrentVoiceCard(runTok), 900);
-              return;
-            }
-            vcVoiceState.running = false;
-            vcVoiceState.phase = "paused";
-            vcVoiceState.statusText = msg || "已暂停，轻点继续";
-            releaseVoiceWakeLock();
-            renderVocabStage();
-          }
-        });
-      }, 340);
-    }, 280);
+      openVoiceCoachListenMic(card, runTok, "请直接用日语回答");
+    }, 120);
   });
 }
 
@@ -30783,6 +31283,7 @@ function pauseVocabVoiceCoach(labelTxt, ev) {
   if (ev && ev.stopPropagation) ev.stopPropagation();
   stopVocabVoiceCoach(true);
   vcVoiceState.phase = "paused";
+  vcVoiceState.verdictTone = "";
   vcVoiceState.statusText = labelTxt || "已暂停";
   renderVocabStage();
 }
@@ -30809,7 +31310,7 @@ function voiceCoachSkipToExplain(ev) {
     startVocabVoiceCoach();
     return;
   }
-  if (vcVoiceState.phase === "listening" || vcVoiceState.phase === "asking") {
+  if (vcVoiceState.phase === "listening" || vcVoiceState.phase === "asking" || vcVoiceState.phase === "retrying") {
     if (vcVoiceTimer) { clearTimeout(vcVoiceTimer); vcVoiceTimer = null; }
     if (JA_ASR.isActive("vc_coach")) JA_ASR.stop();
     try { wordPlayer.onended = null; wordPlayer.onerror = null; wordPlayer.pause(); } catch (e) {}
@@ -30834,6 +31335,12 @@ function voiceCoachRepeatCurrent(ev) {
   if (vcVoiceTimer) { clearTimeout(vcVoiceTimer); vcVoiceTimer = null; }
   if (JA_ASR.isActive("vc_coach")) JA_ASR.stop();
   try { wordPlayer.onended = null; wordPlayer.onerror = null; wordPlayer.pause(); } catch (e) {}
+  // Cancel pending miss on this card so 重问 re-tests THIS exact card fresh without penalizing first!
+  vcVoiceState.pendingRequeueWord = "";
+  vcVoiceState.pendingMissCard = null;
+  vcVoiceState.pendingMissLabel = "";
+  vcVoiceState.canOverridePass = false;
+  vcVoiceState.asrRetries = 0;
   vcVoiceToken += 1;
   const runTok = vcVoiceToken;
   vcVoiceState.running = true;
@@ -30856,6 +31363,9 @@ function voiceCoachSealCurrent(ev) {
   try { wordPlayer.onended = null; wordPlayer.onerror = null; wordPlayer.pause(); } catch (e) {}
   vcVoiceState.pendingRequeueWord = "";
   vcVoiceState.pendingPopWord = "";
+  vcVoiceState.pendingMissCard = null;
+  vcVoiceState.pendingMissLabel = "";
+  clearVocabVoiceCardTransient();
   if (Array.isArray(sess.refreshWords)) sess.refreshWords = sess.refreshWords.filter(w => w !== word);
   applyMasteryAction(card.key, card.word, "seal", stamp);
   if (card.pointId && A.pts[card.pointId]) {
@@ -30927,6 +31437,11 @@ function renderVocabVoiceStage(box, sess) {
     : `语音对考 · ${posNum} / ${sess.total}`;
 
   const st = vcVoiceState;
+  // Hard guard: never let a previous card's transcript/revealed state bleed onto a different card!
+  if (st.cardWord && st.cardWord !== word) {
+    clearVocabVoiceCardTransient();
+  }
+  const canRescue = !!(st.revealed && st.canOverridePass && st.pendingRequeueWord === word);
   const isKanjiCard = card.mode === "kanji_read";
   const hasTargetKanji = /[\u4e00-\u9faf\u3400-\u4dbf]/.test(card.target || card.word);
   const kanaHtml = (hasTargetKanji && card.kana)
@@ -30941,7 +31456,7 @@ function renderVocabVoiceStage(box, sess) {
   let orbSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>`;
   if (st.phase === "listening" || st.phase === "shadowing") {
     orbCls += " is-listening";
-  } else if (st.phase === "asking") {
+  } else if (st.phase === "asking" || st.phase === "retrying") {
     orbCls += " is-speaking";
     orbSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>`;
   } else if (st.phase === "correct" || (st.phase === "shadow_feedback" && st.verdictTone === "ok")) {
@@ -30975,7 +31490,7 @@ function renderVocabVoiceStage(box, sess) {
       ${isKanjiCard ? `<div class="vc-voice-cue-kanji" lang="ja">${escapeHtml(card.target || card.word)}</div>` : ""}
       <div class="vc-voice-cue-zh${isKanjiCard ? " sub" : ""}">${escapeHtml(zhDisplay || card.ask_spoken || "")}</div>
       <div class="${heardCls}" id="vc-voice-heard">${escapeHtml(st.heardText || "")}</div>
-      ${(!st.audioOnly && (st.phase === "listening" || st.phase === "idle"))
+      ${(!st.audioOnly && (st.phase === "listening" || st.phase === "idle" || st.phase === "retrying"))
         ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>もういちど</b>重问</span><span class="voice-kw-chip"><b>わからない</b>听讲</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>`
         : ""}
     `;
@@ -30983,7 +31498,7 @@ function renderVocabVoiceStage(box, sess) {
 
   let dockHTML = "";
   if (st.running) {
-    const rightLbl = (st.phase === "listening" || st.phase === "asking") ? "不会 · 听讲解" : "下一词";
+    const rightLbl = (st.phase === "listening" || st.phase === "asking" || st.phase === "retrying") ? "不会 · 听讲解" : "下一词";
     dockHTML = `
       <button type="button" class="vc-btn mid" id="vc-voice-pause-btn" onclick="pauseVocabVoiceCoach('已暂停', event)">暂停</button>
       <button type="button" class="vc-btn voice-exhale" id="vc-voice-skip-btn" onclick="voiceCoachSkipToExplain(event)">${rightLbl}</button>
@@ -30992,10 +31507,19 @@ function renderVocabVoiceStage(box, sess) {
     const startLbl = st.audioOnly
       ? (st.everStarted ? "继续听答" : "开始免看屏听答")
       : (st.everStarted ? "继续语音对考" : "开始语音对考");
-    dockHTML = `
-      <button type="button" class="vc-btn ok" id="vc-voice-start-btn" onclick="startVocabVoiceCoach(event)">${startLbl}</button>
-    `;
+    dockHTML = canRescue
+      ? `
+        <button type="button" class="vc-btn rescue" id="vc-voice-override-btn" onclick="voiceCoachOverridePass(event)">我读对了</button>
+        <button type="button" class="vc-btn ok" id="vc-voice-start-btn" onclick="startVocabVoiceCoach(event)">${startLbl}</button>
+      `
+      : `
+        <button type="button" class="vc-btn ok" id="vc-voice-start-btn" onclick="startVocabVoiceCoach(event)">${startLbl}</button>
+      `;
   }
+
+  const auxRightPrimaryHTML = (st.running && canRescue)
+    ? `<button type="button" class="vc-aux-btn rescue" id="vc-voice-override-btn" onclick="voiceCoachOverridePass(event)">我读对了</button>`
+    : `<button type="button" class="vc-aux-btn" id="vc-voice-seal-btn" onclick="voiceCoachSealCurrent(event)">太熟</button>`;
 
   box.innerHTML = `
     <div class="meta-bar">
@@ -31014,7 +31538,7 @@ function renderVocabVoiceStage(box, sess) {
     <div class="vc-aux-row" id="vc-aux-row">
       <button type="button" class="vc-aux-btn seal" id="vc-back-card-btn" onclick="switchVocabPracticeMode('card', event)">切回刷卡</button>
       <div class="vc-aux-right">
-        <button type="button" class="vc-aux-btn" id="vc-voice-seal-btn" onclick="voiceCoachSealCurrent(event)">太熟</button>
+        ${auxRightPrimaryHTML}
         <button type="button" class="vc-aux-btn replay" id="vc-voice-repeat-btn" onclick="voiceCoachRepeatCurrent(event)">重问</button>
       </div>
     </div>
@@ -32075,7 +32599,7 @@ function normSlipJa(raw) {
     const k = keys[i];
     if (k && s.includes(k)) s = s.split(k).join(map[k]);
   }
-  return s;
+  return (typeof JA_ASR !== "undefined" && JA_ASR.normPhonetic) ? JA_ASR.normPhonetic(s) : s;
 }
 
 function analyzeFossilSlip(alts, drill) {
@@ -32089,7 +32613,7 @@ function analyzeFossilSlip(alts, drill) {
     const k = normSlipJa(arr[i]);
     if (!k) continue;
     for (let j = 0; j < accepts.length; j++) {
-      if (k === accepts[j] || k.includes(accepts[j])) {
+      if (k === accepts[j] || k.includes(accepts[j]) || (typeof JA_ASR !== "undefined" && JA_ASR.canKanjiMatchKana && JA_ASR.canKanjiMatchKana(arr[i], accepts[j]))) {
         return { ok: true, heard: arr[i], tip: "", hitTrap: false };
       }
     }
@@ -41370,16 +41894,22 @@ const voiceMeta29 = voiceIdleHtml29.split('vc-voice-stage')[0] || '';
 if (!voiceIdleHtml29.includes('id="vc-voice-orb"') || !voiceIdleHtml29.includes('切回刷卡') || !voiceIdleHtml29.includes('开始语音对考') || voiceMeta29.includes('<button') || voiceIdleHtml29.includes('—')) {
   throw new Error('Self-test 29 failed: Voice Coach idle sanctuary broken, violates 上看下点, or contains em dash');
 }
-// Simulate live voice response -> miss (honest coaching + deferred requeue) & pass (honest green + deferred pop)
+// Simulate live voice response -> try #1 wild miss (calm auto-retry) -> try #2 miss (coaching + deferred requeue + rescue) & pass (honest green + deferred pop)
 const firstW29 = vm.runInNewContext('A.vocabSess.queue[0]', sb);
 const firstCard29 = sb.getVocabCardSpec(firstW29);
-vm.runInNewContext('vcVoiceToken += 1; vcVoiceState.running = true; vcVoiceState.everStarted = true;', sb);
+vm.runInNewContext('vcVoiceToken += 1; vcVoiceState.running = true; vcVoiceState.everStarted = true; vcVoiceState.asrRetries = 0;', sb);
 const runTok29 = vm.runInNewContext('vcVoiceToken', sb);
+sb.handleVocabVoiceResponse(firstCard29, ['まったくちがう'], runTok29);
+const retryPhase29 = vm.runInNewContext('vcVoiceState.phase', sb);
+const retryPend29 = vm.runInNewContext('vcVoiceState.pendingRequeueWord', sb);
+if (retryPhase29 !== 'retrying' || retryPend29 !== '') {
+  throw new Error('Self-test 29 failed: first wild ASR miss must calmly retry without immediately failing card: ' + JSON.stringify({ retryPhase29, retryPend29 }));
+}
 sb.handleVocabVoiceResponse(firstCard29, ['まったくちがう'], runTok29);
 const coachMissHtml29 = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
 const pendReq29 = vm.runInNewContext('vcVoiceState.pendingRequeueWord', sb);
-if (!coachMissHtml29.includes('vc-voice-reveal') || pendReq29 !== firstW29 || coachMissHtml29.includes('—')) {
-  throw new Error('Self-test 29 failed: voice miss did not reveal mnemonic/kana or defer requeue cleanly');
+if (!coachMissHtml29.includes('vc-voice-reveal') || !coachMissHtml29.includes('id="vc-voice-override-btn"') || pendReq29 !== firstW29 || coachMissHtml29.includes('—')) {
+  throw new Error('Self-test 29 failed: second voice miss did not reveal mnemonic/kana, show 我读对了 rescue, or defer requeue cleanly');
 }
 sb.flushVoicePendingQueue();
 const secondW29 = vm.runInNewContext('A.vocabSess.queue[0]', sb);
@@ -43392,6 +43922,159 @@ vm.runInNewContext(`(() => {
     }
   }
 })()`, sb);
+// Self-test 63 (v143): Zero-Gaslight Japanese ASR (Jōyō Kanji Homophones + Yotsugana + Chōonpu + Digits + Inflections + Pause Bleed Guard + 我读对了 Rescue + Mic-First onReady) + N2 Tap-Word Lexicon & Tokenizer Boundary Guards
+const kr63 = vm.runInNewContext('DATA.kanji_readings || {}', sb);
+if (Object.keys(kr63).length < 2000) {
+  throw new Error('Self-test 63 failed: expected >=2000 Jōyō+Hyōgaiji entries in DATA.kanji_readings, got ' + Object.keys(kr63).length);
+}
+const vcCoach63 = vm.runInNewContext('DATA.voice_coach || {}', sb);
+for (const k63 of ['asr_retry', 'override_ok', 'miss']) {
+  if (!vcCoach63[k63] || !String(vcCoach63[k63]).includes('.mp3')) {
+    throw new Error('Self-test 63 failed: missing studio clip for ' + k63);
+  }
+}
+const asr63 = sb.window.JA_ASR;
+const mustPass63 = [
+  [['小腸'], '象徴', 'しょうちょう', '象徴'],
+  [['省庁'], '象徴', 'しょうちょう', '象徴'],
+  [['ショーチョー'], '象徴', 'しょうちょう', '象徴'],
+  [['実子'], '実施', 'じっし', '実施'],
+  [['十指'], '実施', 'じっし', '実施'],
+  [['調布'], '貼付', 'ちょうふ', '貼付'],
+  [['総裁'], '相殺', 'そうさい', '相殺'],
+  [['会津'], '合図', 'あいず', '合図'],
+  [['敬意'], '経緯', 'けいい', '経緯'],
+  [['意地'], '維持', 'いじ', '維持'],
+  [['健闘'], '見当', 'けんとう', '見当'],
+  [['決行'], '結構', 'けっこう', '結構'],
+  [['規準'], '基準', 'きじゅん', '基準'],
+  [['不朽'], '普及', 'ふきゅう', '普及'],
+  [['行司'], '行事', 'ぎょうじ', '行事'],
+  [['発券'], '発見', 'はっけん', '発見'],
+  [['結石'], '欠席', 'けっせき', '欠席'],
+  [['氷上'], '表情', 'ひょうじょう', '表情'],
+  [['優良'], '有料', 'ゆうりょう', '有料'],
+  [['1日中'], '一日中', 'いちにちじゅう', '一日中雨が降る'],
+  [['10歳'], '実際', 'じっさい', '実際に行ってみる'],
+  [['4時'], '指示', 'しじ', '指示に従う'],
+  [['8票'], '発表', 'はっぴょう', '結果を発表する'],
+  [['追いつく'], '追い付く', 'おいつく', 'ライバルに追い付く'],
+  [['溜める'], '貯める', 'ためる', 'お金を貯める'],
+  [['鎮む'], '沈む', 'しずむ', '沈む'],
+  [['静む'], '沈む', 'しずむ', '沈む'],
+  [['頷く'], 'うなずく', 'うなずく', '深くうなずく'],
+  [['うなづく'], 'うなずく', 'うなずく', '深くうなずく'],
+  [['颯と'], 'さっと', 'さっと', 'さっと片付ける'],
+  [['奪われ'], '奪われ', 'うばう', '自由を奪われる'],
+  [['うばわれる'], '奪われ', 'うばう', '自由を奪われる'],
+  [['諦め'], '諦め', 'あきらめる', '途中で諦めない'],
+  [['あきらめない'], '諦め', 'あきらめる', '途中で諦めない'],
+  [['ほっと'], 'ほっとする', 'ほっとする', '聞いてほっとする'],
+  [['つぎつぎ'], '次々に', 'つぎつぎに', '次々に質問が出る'],
+  [['じゅうふく'], '重複', 'ちょうふく', '重複'],
+];
+for (const [alts, w, k, ch] of mustPass63) {
+  const r = asr63.analyzePronunciation(alts, w, k, ch);
+  if (!r.ok) {
+    throw new Error('Self-test 63 failed: true homophone/variant must pass: ' + JSON.stringify({ alts, w, k, r }));
+  }
+}
+const pHomoDisplay63 = asr63.analyzePronunciation(['小腸'], '象徴', 'しょうちょう', '象徴');
+if (pHomoDisplay63.heard.includes('小腸')) {
+  throw new Error('Self-test 63 failed: awkward homophone Kanji 小腸 should display clean kana instead: ' + pHomoDisplay63.heard);
+}
+const mustCatch63 = [
+  [['所長'], '象徴', 'しょうちょう', 'length_short'],
+  [['主張'], '出張', 'しゅっちょう', 'sokuon_miss'],
+  [['柿'], '鍵', 'かぎ', 'voicing'],
+  [['洋三'], '予算', 'よさん', 'length_long'],
+  [['転倒'], '伝統', 'でんとう', 'voicing'],
+  [['降格'], '合格', 'ごうかく', 'voicing'],
+];
+for (const [alts, w, k, expectedSub] of mustCatch63) {
+  const r = asr63.analyzePronunciation(alts, w, k, w);
+  if (r.ok || r.subkind !== expectedSub) {
+    throw new Error('Self-test 63 failed: real phonetic slip must still catch ' + expectedSub + ': ' + JSON.stringify({ alts, w, k, r }));
+  }
+}
+if (!asr63.detectOverrideCommand(['合ってる'], 'しょうちょう') || !asr63.detectOverrideCommand(['我读对了'], 'うっかり') || !asr63.detectOverrideCommand(['正解'], 'じっし') || asr63.detectOverrideCommand(['だいじょうぶ'], 'だいじょうぶ')) {
+  throw new Error('Self-test 63 failed: hands-free override command or collision guard mismatch');
+}
+// Verify pause-during-miss NEVER bleeds previous card heardText onto next card AND 我读对了 rescues cleanly!
+sb.window.webkitSpeechRecognition = function() {};
+sb.switchMode('vocab');
+sb.switchVocabSubMode('vocab');
+sb.switchVocabPracticeMode('voice', null, false);
+const qHead63 = vm.runInNewContext('A.vocabSess.queue[0]', sb);
+const qCard63 = sb.getVocabCardSpec(qHead63);
+vm.runInNewContext('vcVoiceToken += 1; vcVoiceState.running = true; vcVoiceState.everStarted = true; vcVoiceState.asrRetries = 1;', sb);
+const tok63 = vm.runInNewContext('vcVoiceToken', sb);
+sb.handleVocabVoiceResponse(qCard63, ['まったくちがう'], tok63);
+sb.pauseVocabVoiceCoach('已暂停');
+const qAfterPause63 = vm.runInNewContext('A.vocabSess.queue[0]', sb);
+const pausedHtml63 = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
+if (qAfterPause63 !== qHead63 || !pausedHtml63.includes('id="vc-voice-override-btn"') || !pausedHtml63.includes('我读对了')) {
+  throw new Error('Self-test 63 failed: pausing on a missed card must stay on that card (zero cross-card bleed) and offer 我读对了 rescue');
+}
+const failedBefore63 = vm.runInNewContext('(A.vocabSess.failedWords || []).includes(A.vocabSess.queue[0])', sb);
+if (failedBefore63) {
+  throw new Error('Self-test 63 failed: deferred miss must not commit failedWords before moving on');
+}
+sb.voiceCoachOverridePass();
+const qAfterRescue63 = vm.runInNewContext('A.vocabSess.queue[0]', sb);
+const afterRescueHtml63 = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
+const heardAfterRescue63 = vm.runInNewContext('vcVoiceState.heardText', sb);
+if (qAfterRescue63 === qHead63 || heardAfterRescue63 !== '' || afterRescueHtml63.includes('まったくちがう')) {
+  throw new Error('Self-test 63 failed: 我读对了 override did not cleanly pass card and clear stale transcript');
+}
+sb.switchVocabPracticeMode('card');
+// Verify mic-first onReady gating across ALL vocab voice mic entry points
+for (const fn63 of ['openVoiceCoachListenMic', 'openVoiceCoachShadowMic', 'toggleVocabMicCheck']) {
+  const m63 = html.match(new RegExp('function ' + fn63 + '[\\s\\S]{0,2200}'));
+  if (!m63 || !m63[0].includes('onReady:')) {
+    throw new Error('Self-test 63 failed: ' + fn63 + ' missing mic-first onReady chime gating');
+  }
+}
+// Verify v143 Tap-to-Lookup N2 Grammar Lexicon & Tokenizer Boundary Guards (zero って/しか/んだ/まず/つい mid-word hijacks!)
+const n2TapChecks63 = [
+  ['に伴って', 'にともなって'],
+  ['に伴い', 'にともない'],
+  ['に限って', 'にかぎって'],
+  ['をめぐって', 'をめぐって'],
+  ['に基づいて', 'にもとづいて'],
+  ['ざるを得ない', 'ざるをえない'],
+  ['高齢化', 'こうれいか'],
+  ['社会保障費', 'しゃかいほしょうひ'],
+];
+const words63 = vm.runInNewContext('DATA.words || {}', sb);
+for (const [w63, k63] of n2TapChecks63) {
+  const entry63 = words63[w63];
+  if (!entry63 || entry63.kana !== k63 || !String(entry63.audio || '').includes('.mp3')) {
+    throw new Error('Self-test 63 failed: DATA.words missing/invalid N2 entry for ' + w63 + ': ' + JSON.stringify(entry63));
+  }
+}
+const tokN2G005_63 = sb.annotateSentenceWithAnswer('高齢化に伴って、医療や介護の社会保障費が年々増えている。', 'に伴って');
+if (!tokN2G005_63.includes('data-w="に伴って"') || !tokN2G005_63.includes('data-w="高齢化"') || !tokN2G005_63.includes('data-w="社会保障費"') || tokN2G005_63.includes('data-w="って"')) {
+  throw new Error('Self-test 63 failed: N2G-005 sentence tokenization broken or hijacked by って: ' + tokN2G005_63);
+}
+for (const [probeJa, mustHave, mustNotHave] of [
+  ['に限って', 'data-w="に限って"', 'data-w="って"'],
+  ['をめぐって', 'data-w="をめぐって"', 'data-w="って"'],
+  ['待ってください', '', 'data-w="って"'],
+  ['大きな事故を起こしかねない。', 'かねない', 'data-w="しか"'],
+  ['うっかり言いかねない。', 'data-w="かねない"', 'data-w="しか"'],
+  ['一回も休まず最後までやり抜く。', '', 'data-w="まず"'],
+  ['毎日川で遊んだものだ。', '', 'data-w="んだ"'],
+  ['講座の会場って、何階？', 'data-w="って"', ''],
+]) {
+  const out63 = sb.annotateJapanese(probeJa);
+  if (mustHave && !out63.includes(mustHave)) {
+    throw new Error('Self-test 63 failed: expected ' + mustHave + ' in ' + probeJa + ' -> ' + out63);
+  }
+  if (mustNotHave && out63.includes(mustNotHave)) {
+    throw new Error('Self-test 63 failed: forbidden hijack ' + mustNotHave + ' in ' + probeJa + ' -> ' + out63);
+  }
+}
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 

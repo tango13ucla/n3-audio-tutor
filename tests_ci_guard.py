@@ -3510,6 +3510,70 @@ def test_v140_n2_three_track_fsrs_vocab_and_fast_screen_guard() -> None:
     print(f"[PASS 52/52] v140 N2 3-Track FSRS Vocab ({len(vcards)} words: {fs_cnt} fast-screen / {tr_cnt} traps / {hb_cnt} hard-bone, 1-tap fast-screen + miss demotion + cloud relay) verified!")
 
 
+def test_v143_zero_gaslight_asr_and_n2_tap_tts_guard() -> None:
+    """Gate 54 (v143): Guard 2200+ Jōyō+Hyōgaiji ASR index, non-blaming retry/override studio MP3s, N2 tap-word lexicon/tokenizer guards, and zero Mandarin Kanji-splits in N2 explanation audio."""
+    kr_path = BASE_DIR / "kanji_readings_compact.json"
+    assert kr_path.exists(), "Missing kanji_readings_compact.json!"
+    kr_data = json.loads(kr_path.read_text(encoding="utf-8"))
+    assert isinstance(kr_data, dict) and len(kr_data) >= 2000, f"Expected >=2000 kanji reading entries, got {len(kr_data)}"
+    for req_k in ("小", "腸", "実", "子", "調", "布", "総", "裁", "会", "津", "敬", "意", "頷", "溜", "鎮", "静", "颯"):
+        assert req_k in kr_data and kr_data[req_k], f"kanji_readings_compact.json missing key {req_k}"
+
+    manifest = json.loads((BASE_DIR / "audio" / "audio_manifest.json").read_text(encoding="utf-8"))
+    vc_coach = manifest.get("voice_coach") or {}
+    for ck in ("asr_retry", "override_ok", "miss"):
+        rel = str(vc_coach.get(ck) or "").split("?")[0].lstrip("./")
+        fp = BASE_DIR / rel
+        assert rel and fp.exists() and fp.stat().st_size > 1000, f"Missing/empty studio clip for voice_coach.{ck}: {rel!r}"
+
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    for sym in (
+        "function normPhonetic(",
+        "function canKanjiMatchKana(",
+        "function detectOverrideCommand(",
+        "function voiceCoachOverridePass(",
+        "function openVoiceCoachListenMic(",
+        "SHORT_DEFER_TO_NEXT",
+        "TTE_TE_AUX_AFTER_RE",
+        "Self-test 63 (v143)",
+    ):
+        assert sym in bh_src, f"build_html.py missing v143 symbol: {sym}"
+
+    words_man = manifest.get("words") or {}
+    for w_req in ("に伴って", "に伴い", "に限って", "をめぐって", "に基づいて", "ざるを得ない", "高齢化", "社会保障費"):
+        w_rel = str(words_man.get(w_req) or "").split("?")[0].lstrip("./")
+        w_fp = BASE_DIR / w_rel
+        assert w_rel and w_fp.exists() and w_fp.stat().st_size > 800, f"Missing/empty N2 word audio for {w_req}: {w_rel!r}"
+
+    import generate_neural_audio as gna
+    from n2_prep.n2_curriculum_engine import build_n2_question_bank
+    qbank_v143 = build_n2_question_bank()
+    n2g005_checked = False
+    for pt_obj in qbank_v143[:25]:
+        for card in [pt_obj["primary"]] + list(pt_obj.get("variants") or []):
+            raw_exp = gna._clean_n2_spoken_zh(f"{card['why_line']} {card['form_line']}")
+            turns = gna.expand_exp_turn("T", raw_exp, False)
+            if card["id"] == "N2G-005":
+                n2g005_checked = True
+                t_ja_vals = [v for spk, v in turns if spk == "T_JA"]
+                t_zh_vals = [v for spk, v in turns if spk == "T"]
+                assert any("にともなって" in v for v in t_ja_vals), f"N2G-005 exp missing pure Kana にともなって: {turns}"
+                assert any("にともない" in v for v in t_ja_vals), f"N2G-005 exp missing pure Kana にともない: {turns}"
+                assert not any(v.strip() == "伴" for v in t_zh_vals), f"N2G-005 exp STILL splits 伴 into Mandarin!: {turns}"
+            for i_t in range(1, len(turns) - 1):
+                if turns[i_t][0] == "T" and re.fullmatch(r"[\u4e00-\u9fff]", turns[i_t][1].strip()):
+                    k_ch = turns[i_t][1].strip()
+                    if k_ch in ("伴", "得", "限", "際", "基", "応", "当", "除", "問", "抜", "閉", "投", "出", "起", "招", "進", "続", "許", "吹", "沈", "遅", "見", "聞", "調", "乗", "立", "思", "転", "落", "裏"):
+                        prev_t = next((turns[j] for j in range(i_t - 1, -1, -1) if turns[j][0] != "PAUSE"), None)
+                        next_t = next((turns[j] for j in range(i_t + 1, len(turns)) if turns[j][0] != "PAUSE"), None)
+                        if prev_t and next_t and prev_t[0] == "T_JA" and next_t[0] == "T_JA":
+                            raise AssertionError(f"Mandarin Kanji split detected in {card['id']}: {prev_t} -> {turns[i_t]} -> {next_t}")
+    assert n2g005_checked, "N2G-005 card not found in N2 question bank!"
+    assert (BASE_DIR / "audio" / "N2G-005_exp.mp3").exists(), "Missing audio/N2G-005_exp.mp3"
+
+    print(f"[PASS 54/54] v143 Zero-Gaslight ASR ({len(kr_data)} kanji) + N2 Tap-Lexicon/Tokenizer Guards + Zero-Mandarin Bilingual TTS verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -3564,7 +3628,8 @@ def main() -> int:
     test_v138_kawase_hasui_micro_dictation_guard()
     test_v140_n2_three_track_fsrs_vocab_and_fast_screen_guard()
     test_v139_retire_gpod_and_historical_footage_first_guard()
-    print("[ALL PASS] tests_ci_guard.py 53/53 gates green!")
+    test_v143_zero_gaslight_asr_and_n2_tap_tts_guard()
+    print("[ALL PASS] tests_ci_guard.py 54/54 gates green!")
     return 0
 
 

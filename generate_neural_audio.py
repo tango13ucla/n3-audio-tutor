@@ -242,6 +242,13 @@ def expand_exp_turn(spk: str, val, two_speaker_dialogue: bool) -> list:
         return [(target_spk, kana_txt)]
 
     # Teacher bilingual turn ("T"): brisk +5% Mandarin + natural +0% inline Japanese in the SAME voice!
+    # Protect ALL Japanese Kanji+Kana phrases (e.g. に伴って -> にともなって, ざるを得ない -> ざるをえない)
+    # BEFORE JA_SPAN_RE splits so multilingual voice NEVER pronounces Japanese Kanji as Mandarin!
+    try:
+        from n2_prep.n2_lexicon_builder import normalize_bilingual_ja_to_kana as _norm_bilingual_ja
+        txt = _norm_bilingual_ja(txt)
+    except Exception:
+        pass
     if JA_SPAN_RE.search(txt):
         parts = JA_SPAN_RE.split(txt)
         out = []
@@ -694,31 +701,13 @@ def sanitize_q_turns_no_spoiler(
 
 
 def _clean_n2_spoken_zh(raw_s: str) -> str:
-    """Convert N2 grammar formula shorthand into smooth natural spoken Chinese + clean kana spaces."""
-    s = str(raw_s or "").strip()
-    for src, dst in (
-        ("Vない形去ない", "动词否定形去掉ない"),
-        ("Vない形", "动词否定形"),
-        ("Vます形去ます", "动词礼貌形词干"),
-        ("Vます形", "动词礼貌形词干"),
-        ("V辞书形", "动词原形"),
-        ("V辞書形", "动词原形"),
-        ("Vた形", "动词过去形"),
-        ("Nの", "名词加の"),
-        ("N1", "前项名词"),
-        ("N2", "后项名词"),
-        (" + ", " 接 "),
-        ("＋", " 接 "),
-        ("→", " 变成 "),
-        (" / ", " 或者 "),
-        ("/", "或者"),
-    ):
-        s = s.replace(src, dst)
-    s = re.sub(r"\bN\b", "名词", s)
-    s = re.sub(r"\bV\b", "动词", s)
-    s = re.sub(r"([\u4e00-\u9fff])([\u3040-\u30ff])", r"\1 \2", s)
-    s = re.sub(r"([\u3040-\u30ff])([\u4e00-\u9fff])", r"\1 \2", s)
-    return re.sub(r"\s{2,}", " ", s).strip()
+    """Convert N2 grammar formula shorthand into smooth natural spoken Chinese without splitting Japanese Kanji+Kana."""
+    try:
+        from n2_prep.n2_lexicon_builder import clean_n2_spoken_zh
+        return clean_n2_spoken_zh(raw_s)
+    except Exception:
+        s = str(raw_s or "").strip()
+        return re.sub(r"\s{2,}", " ", s).strip()
 
 
 async def main():
@@ -1139,6 +1128,18 @@ async def main():
                 merged_words[_lw] = {"kana": str(_linfo.get("kana") or _lw)}
     except Exception:
         pass
+    _n2_exact_force_kana = set()
+    try:
+        from n2_prep.n2_lexicon_builder import (
+            JA_EXACT_KANJI_KANA_READINGS as _N2_EXACT_KK,
+            build_n2_tap_lexicon as _build_n2_tap_lex_na,
+        )
+        _n2_exact_force_kana.update(_N2_EXACT_KK.keys())
+        for _n2w, _n2info in _build_n2_tap_lex_na().items():
+            if _n2w and _n2w not in merged_words:
+                merged_words[_n2w] = {"kana": str(_n2info.get("kana") or _n2w), "n2_force_kana": True}
+    except Exception:
+        pass
 
     if not partial_only:
         word_sem = asyncio.Semaphore(8)
@@ -1163,7 +1164,7 @@ async def main():
             clean_kana = re.split(r"[／/・、\s]", raw_kana)[0].strip() if raw_kana else ""
             if speak_str in _SINGLE_KANJI_PRIMARY_KANA:
                 speak_str = _SINGLE_KANJI_PRIMARY_KANA[speak_str]
-            elif (_SINGLE_KANJI_RE.match(speak_str) or surface in KANJI_FORCE_KANA) and clean_kana:
+            elif (_SINGLE_KANJI_RE.match(speak_str) or surface in KANJI_FORCE_KANA or surface in _n2_exact_force_kana or info.get("n2_force_kana")) and clean_kana:
                 speak_str = clean_kana
             w_hash = hashlib.sha256(speak_str.encode("utf-8")).hexdigest()[:10]
             w_file = f"w_{w_hash}.mp3"

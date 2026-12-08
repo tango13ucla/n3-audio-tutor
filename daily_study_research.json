@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-07",
-  "generated_at_pt": "2026-12-07 23:00 PT",
+  "generated_at_pt": "2026-12-07 23:32 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -261,7 +261,7 @@
     ]
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-07 23:00 PT",
+    "updated_at_pt": "2026-12-07 23:32 PT",
     "deep_chapters_7d": 19,
     "skimmed_chapters_7d": 2,
     "skipped_chapters_7d": 0,
@@ -484,7 +484,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-07T23:00-0800"
+    "updated_at_pt": "2026-12-07T23:32-0800"
   },
   "daily_ledger": [
     {
