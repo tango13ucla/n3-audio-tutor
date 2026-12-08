@@ -512,8 +512,11 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                         dcs[cid] = cur
                     elif rec_id.startswith("DICT:"):
                         d_word = (pt or rec_id.split(":", 1)[1]).strip()
-                        dst = sla_st.setdefault("dictation", {"total": 0, "ok": 0, "missed": {}, "days": [], "last_date": ""})
+                        dst = sla_st.setdefault("dictation", {"total": 0, "ok": 0, "recent": [], "missed": {}, "days": [], "last_date": ""})
                         dst["total"] = int(dst.get("total") or 0) + 1
+                        rec_list = list(dst.get("recent") or [])
+                        rec_list.append(1 if is_correct else 0)
+                        dst["recent"] = rec_list[-20:]
                         if is_correct:
                             dst["ok"] = int(dst.get("ok") or 0) + 1
                         elif d_word:

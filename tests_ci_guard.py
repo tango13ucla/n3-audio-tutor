@@ -898,8 +898,13 @@ def test_exam_day_and_n2_zero_to_120_transition_contract() -> None:
                 pids = {p["id"] for p in d_obj["points"]}
                 assert "N2G-001" in pids, f"12/06 missing N2G-001: {sorted(pids)[:10]}"
                 assert any(p.get("teach_first") is True for p in d_obj["points"] if str(p.get("id", "")).startswith("N2G-")), "12/06 N2 deck must have teach_first=True on unseen N2G grammar!"
-                assert any((p.get("primary") or {}).get("is_long_listening") for p in d_obj["points"]), "12/06 N2 deck missing N2L long listening!"
+                assert (d_obj.get("listening_ladder") or {}).get("stage") == 1, f"12/06 expected Stage 1 listening ladder, got {d_obj.get('listening_ladder')}"
+                assert sum(1 for p in d_obj["points"] if (p.get("primary") or {}).get("listening_task") == "intensive_dictation") >= 2, "12/06 Stage-1 N2 deck must include >=2 short intensive_dictation units!"
+                assert not any((p.get("primary") or {}).get("is_long_listening") for p in d_obj["points"]), "12/06 Stage-1 N2 deck must NOT force 60-90s N2L long listening!"
                 assert any((p.get("primary") or {}).get("is_kanji_reading") for p in d_obj["points"]), "12/06 N2 deck missing N2R kanji reading sniper!"
+            if d_str == "2027-06-20":
+                assert (d_obj.get("listening_ladder") or {}).get("stage") == 3, f"2027-06-20 sprint must auto-unlock Stage 3 listening ladder, got {d_obj.get('listening_ladder')}"
+                assert any((p.get("primary") or {}).get("is_long_listening") for p in d_obj["points"]), "2027-06-20 sprint deck must unlock N2L long listening!"
 
     # 4. N2 Vol.1 Radio dry-test (launches tomorrow 12/07 at 04:05 PT while 12/06 preserves today's aired episode)
     rad_out = subprocess.run(
@@ -3390,7 +3395,7 @@ def test_v139_retire_gpod_and_historical_footage_first_guard() -> None:
 
 
 def test_v138_kawase_hasui_micro_dictation_guard() -> None:
-    """Gate 51 (v138): Guard Kawase Hasui Micro-Dictation (mora tiles, live romaji->hira, okurigana boundary safety, DICT: telemetry isolation, and zero-PII/zero-dash hygiene)."""
+    """Gate 51 (v138->v140): Guard Kawase Hasui Sentence-by-Sentence Intensive Listening, Mandatory Micro-Dictation, 3-Stage Listening Ladder, Pure-JP Deep Talk 逐句停 & DICT: telemetry isolation."""
     html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
     for tok in (
         "function splitJapaneseMoras(",
@@ -3402,18 +3407,31 @@ def test_v138_kawase_hasui_micro_dictation_guard() -> None:
         "function toggleListeningDictation(",
         "function setShortListeningDictMode(",
         "function openJpDeepDictationSheet(",
+        "function getIntensiveListeningPlan(",
+        "function renderIntensiveStepNavHTML(",
+        "function completeIntensiveListeningUnit(",
+        "function submitDictationGrade(",
+        "function renderListeningLadderStripHTML(",
+        "function toggleJpDeepStepMode(",
         ".dict-tile",
         ".dict-blank",
+        ".int-nav",
+        ".lis-ladder-strip",
         "jpdeep-dict-btn",
+        "jpdeep-step-btn",
     ):
-        assert tok in html, f"Gate 51 failed: compiled index.html missing v138 Micro-Dictation token {tok!r}"
+        assert tok in html, f"Gate 51 failed: compiled index.html missing v140 Intensive Dictation token {tok!r}"
+
+    sw_src = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
+    m_sw51 = re.search(r'n3-studio-tutor-v(\d+)', sw_src)
+    assert m_sw51 and int(m_sw51.group(1)) >= 140, f"Gate 51 failed: sw.js cache must be >= v140, got {m_sw51}"
 
     # Verify DICT: telemetry is cleanly isolated from quiz stats across all backend pipelines
     for fname in ("run_brain_algorithm.py", "sync_cloud_store.py", "daily_progress_researcher.py", "auto_author_daily_content.py"):
         src_t = (BASE_DIR / fname).read_text(encoding="utf-8")
         assert '"DICT:"' in src_t, f"Gate 51 failed: {fname} must explicitly isolate DICT: telemetry from quiz accuracy!"
 
-    # Verify DICT: ingestion updates sla_telemetry.dictation & elevates missed words to word_lookups without mutating quiz streaks
+    # Verify DICT: ingestion updates sla_telemetry.dictation (including rolling recent) & elevates missed words without mutating quiz streaks
     import copy as _copy
     import os as _os
     import tempfile as _tmp
@@ -3435,9 +3453,49 @@ def test_v138_kawase_hasui_micro_dictation_guard() -> None:
             rba.LOG_PATH, rba.SNAPSHOT_PATH = orig_log, orig_snap
     dst = (st0.get("sla_telemetry") or {}).get("dictation") or {}
     assert int(dst.get("total") or 0) >= 2 and int(dst.get("ok") or 0) >= 1, f"Gate 51 failed: DICT telemetry not recorded: {dst}"
+    assert isinstance(dst.get("recent"), list) and len(dst.get("recent")) >= 2 and dst["recent"][-2:] == [0, 1], f"Gate 51 failed: rolling recent outcomes missing: {dst}"
     assert "老朽化" in (dst.get("missed") or {}), f"Gate 51 failed: missed dictation word missing: {dst}"
     assert "老朽化" in (st0.get("word_lookups") or {}), "Gate 51 failed: missed dictation word not fed into word_lookups!"
     assert st0.get("n2_grammar_points") == before_gram, "Gate 51 failed: DICT telemetry must NOT mutate grammar mastery!"
+
+    # Verify 3-Stage Listening Ladder transitions & exact deck composition across Stage 1, Stage 2, and Stage 3
+    from n2_prep.n2_curriculum_engine import (
+        build_n2_question_bank,
+        compute_listening_ladder_stage,
+        select_n2_daily_quiz_deck,
+    )
+    l1 = compute_listening_ladder_stage({"dictation": {"ok": 0, "total": 0, "recent": []}}, "2026-12-07")
+    l2 = compute_listening_ladder_stage({"dictation": {"ok": 24, "total": 30, "recent": [1] * 16 + [0] * 4}}, "2026-12-07")
+    l2_low = compute_listening_ladder_stage({"dictation": {"ok": 24, "total": 45, "recent": [1] * 10 + [0] * 10}}, "2026-12-07")
+    l3 = compute_listening_ladder_stage({"dictation": {"ok": 80, "total": 100, "recent": [1] * 16 + [0] * 4}}, "2026-12-07")
+    l3_spr = compute_listening_ladder_stage({"dictation": {"ok": 0, "total": 0, "recent": []}}, "2027-06-20")
+    assert l1["stage"] == 1 and l2["stage"] == 2 and l2_low["stage"] == 1 and l3["stage"] == 3 and l3_spr["stage"] == 3, (
+        f"Gate 51 failed: listening ladder stage transitions wrong: {l1}, {l2}, {l2_low}, {l3}, {l3_spr}"
+    )
+    qbank51 = build_n2_question_bank()
+    synth_bridge = [
+        {"id": f"SH-L{i}", "point_key": f"SH-L{i}", "subject": "听力", "primary": {"id": f"SH-L{i}", "is_listening": True}}
+        for i in range(1, 5)
+    ] + [
+        {"id": f"SH-H{i}", "point_key": f"SH-H{i}", "subject": "活用", "primary": {"id": f"SH-H{i}"}}
+        for i in range(1, 4)
+    ] + [
+        {"id": f"SH-V{i}", "point_key": f"SH-V{i}", "subject": "词汇", "primary": {"id": f"SH-V{i}"}}
+        for i in range(1, 4)
+    ]
+    d_s1 = select_n2_daily_quiz_deck(2, qbank51, {}, synth_bridge, is_travel_floor=False, study_date_tag="2026-12-07", sla_telemetry={"dictation": {"ok": 0, "total": 0, "recent": []}})
+    d_s1_tr = select_n2_daily_quiz_deck(2, qbank51, {}, synth_bridge, is_travel_floor=True, study_date_tag="2026-12-20", sla_telemetry={"dictation": {"ok": 0, "total": 0, "recent": []}})
+    d_s2 = select_n2_daily_quiz_deck(2, qbank51, {}, synth_bridge, is_travel_floor=False, study_date_tag="2026-12-07", sla_telemetry={"dictation": {"ok": 24, "total": 30, "recent": [1] * 16 + [0] * 4}})
+    d_s3 = select_n2_daily_quiz_deck(2, qbank51, {}, synth_bridge, is_travel_floor=False, study_date_tag="2026-12-07", sla_telemetry={"dictation": {"ok": 80, "total": 100, "recent": [1] * 16 + [0] * 4}})
+    assert len(d_s1) == 13 and len(d_s1_tr) == 9, f"Gate 51 failed: Stage 1 caps expected 13/9, got {len(d_s1)}/{len(d_s1_tr)}"
+    assert not any((p.get("primary") or {}).get("is_long_listening") for p in d_s1), "Gate 51 failed: Stage 1 leaked N2L long listening!"
+    assert sum(1 for p in d_s1 if (p.get("primary") or {}).get("listening_task") == "intensive_dictation") == 2, "Gate 51 failed: Stage 1 must schedule exactly 2 intensive_dictation short units!"
+    s2_lis = [p for p in d_s2 if p.get("subject") == "听力"]
+    assert len(d_s2) == 13 and len(s2_lis) == 2 and (s2_lis[0].get("primary") or {}).get("listening_task") == "intensive_dictation" and (s2_lis[1].get("primary") or {}).get("is_long_listening"), (
+        f"Gate 51 failed: Stage 2 must put 1 intensive_dictation BEFORE 1 N2L: {[p['id'] for p in s2_lis]}"
+    )
+    s3_n2l = [p for p in d_s3 if (p.get("primary") or {}).get("is_long_listening")]
+    assert len(d_s3) == 14 and len(s3_n2l) == 2, f"Gate 51 failed: Stage 3 normal expected 14 cards with 2 N2L, got {len(d_s3)} / {len(s3_n2l)}"
 
     # Verify N2_LISTENING_LEXICON contains 日当たり & all 12 jpdeep focus words with zero em dashes
     from n2_prep.n2_listening_studio import N2_LISTENING_LEXICON
@@ -3445,7 +3503,7 @@ def test_v138_kawase_hasui_micro_dictation_guard() -> None:
         assert req_w in N2_LISTENING_LEXICON and N2_LISTENING_LEXICON[req_w].get("kana"), f"Gate 51 failed: missing {req_w} in N2_LISTENING_LEXICON"
         assert "—" not in json.dumps(N2_LISTENING_LEXICON[req_w], ensure_ascii=False), f"Gate 51 failed: em dash in {req_w}"
 
-    print("[PASS 51/52] v138 Kawase Hasui Micro-Dictation (Mora Tiles, Romaji Input, Okurigana Guard, JPDeep Sheet & DICT: Isolation) verified!")
+    print("[PASS 51/52] v143 Sentence-by-Sentence Intensive Listening, Mandatory Micro-Dictation, 3-Stage Ladder, JPDeep 逐句停 & DICT: Isolation verified!")
 
 
 def test_v140_n2_three_track_fsrs_vocab_and_fast_screen_guard() -> None:

@@ -694,7 +694,7 @@ def _deterministic_coach_synthesis(fact_sheet: dict) -> dict:
     if repairs:
         findings[-1] = f"每日自检已自动追回 {len(repairs)} 项被误压的真实连胜进度，确保每一道做对的题都如实算数。"
 
-    _qcap = int(fact_sheet.get("deck_cap") or (15 if phase in ("n2_climb", "n1_sprint") else 60))
+    _qcap = int(fact_sheet.get("deck_cap") or (13 if phase in ("n2_climb", "n1_sprint") else 60))
     _vcap = int(fact_sheet.get("vocab_daily_count") or (28 if phase in ("n2_climb", "n1_sprint") else 24))
     _vfast = int(fact_sheet.get("vocab_fast_screen_quota") or 0)
     _vdeep = max(1, _vcap - _vfast)
@@ -702,8 +702,14 @@ def _deterministic_coach_synthesis(fact_sheet: dict) -> dict:
         f"{_vdeep} 张 FSRS 精磨 + {_vfast} 张规律汉字快筛（读准一次直过，读错转精磨）"
         if _vfast > 0 else f"{_vcap} 张记词同步压低隔日重复并优先补齐耳聋词与外脑读音坑"
     )
+    _lad = fact_sheet.get("listening_ladder") or {}
+    _lis_desc = (
+        "2 篇短对话逐句精听与必做听写"
+        if int(_lad.get("stage") or 0) == 1
+        else "逐句精听与 N2 长对话分段听辨"
+    )
     today_focus = (
-        f"今日 {_qcap} 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、长对话听辨与 2/3 到期收割题；"
+        f"今日 {_qcap} 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、{_lis_desc}与 2/3 到期收割题；"
         f"{_vdesc}。"
     )
     radio_top = quiz_bns[0] if quiz_bns else (bns[0] if bns else None)
@@ -1063,6 +1069,16 @@ def _render_markdown(doc: dict) -> str:
             lines.append(
                 f"- 题库安全跑道自检（≥2 题未见过底线）：状态 `{runway.get('status', 'GREEN')}` · N3 全科 0 余量 `{runway.get('n3_exhausted_0_unseen', 0)}` 项 · N3 听力 <2 余量 `{runway.get('n3_listening_under2', 0)}` 项 · N3 低连胜活用 <2 余量 `{runway.get('n3_henkei_low_streak_under2', 0)}` 项 · N2 未来窗口（≤Day {runway.get('n2_upcoming_window_max_day', 25)}）<2 余量 `{runway.get('n2_upcoming_under2', 0)}` 项"
             )
+    lad = doc.get("listening_ladder") or {}
+    if lad:
+        _lad_acc = round(float(lad.get("dict_acc") or 0) * 100)
+        _lad_goal = int(lad.get("next_goal_ok") or 0)
+        _lad_prog = (
+            f"已听准 `{lad.get('dict_ok', 0)}/{_lad_goal}` 词（近正确率 `{_lad_acc}%`）"
+            if _lad_goal > 0
+            else f"已听准 `{lad.get('dict_ok', 0)}` 词（近正确率 `{_lad_acc}%` · 全阶解锁）"
+        )
+        lines.append(f"- 听力三阶晋级梯：**{lad.get('label', '一阶 · 短句逐句精听')}** · {_lad_prog}")
     eng = doc.get("listening_engagement") or {}
     if eng:
         lines.append(
@@ -1120,6 +1136,17 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
     except Exception as _eng_exc:
         print(f"[progress-researcher] listening_engagement warning: {_eng_exc}")
 
+    listening_ladder: dict = {}
+    if phase in ("n2_climb", "n1_sprint"):
+        try:
+            from n2_prep.n2_curriculum_engine import compute_listening_ladder_stage
+            listening_ladder = compute_listening_ladder_stage(
+                sla_telemetry=state.get("sla_telemetry"),
+                study_date_tag=plan_date,
+            )
+        except Exception as _lad_exc:
+            print(f"[progress-researcher] listening_ladder warning: {_lad_exc}")
+
     prev_doc = {}
     if OUT_JSON.exists():
         try:
@@ -1133,9 +1160,11 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         _vocab_cap_fs = int(_tp_fs.vocab_daily_count(day=plan_date))
         _vocab_fast_fs = int(_tp_fs.vocab_fast_screen_quota(day=plan_date))
     except Exception:
-        _deck_cap_fs = 15 if phase in ("n2_climb", "n1_sprint") else 60
+        _deck_cap_fs = 13 if phase in ("n2_climb", "n1_sprint") else 60
         _vocab_cap_fs = 28 if phase in ("n2_climb", "n1_sprint") else 24
         _vocab_fast_fs = 8 if phase in ("n2_climb", "n1_sprint") else 0
+    if phase in ("n2_climb", "n1_sprint") and int(listening_ladder.get("stage") or 0) in (1, 2):
+        _deck_cap_fs = 9 if _deck_cap_fs <= 10 else 13
 
     ext_ai_snap = state.get("external_ai_summary") or {}
     fact_sheet = {
@@ -1153,6 +1182,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         "auto_repairs": repairs,
         "daily_ledger": ledger,
         "external_ai": ext_ai_snap,
+        "listening_ladder": listening_ladder,
         "listening_engagement": eng_summary,
     }
 
@@ -1201,6 +1231,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         "harvestable_wip2": harvestable[:6],
         "auto_repairs": repairs,
         "external_ai": ext_ai_snap,
+        "listening_ladder": listening_ladder,
         "listening_engagement": eng_summary,
         "steering_directives": directives,
         "daily_ledger": ledger,

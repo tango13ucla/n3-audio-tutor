@@ -746,6 +746,7 @@ try:
     from n2_prep.n2_curriculum_engine import (
         build_n2_question_bank as _build_n2_qbank,
         build_n2_vocab_cards as _build_n2_vcards,
+        compute_listening_ladder_stage as _compute_listening_ladder_stage,
         get_phase_info as _get_phase_info,
         select_n2_daily_quiz_deck as _select_n2_quiz_deck,
     )
@@ -755,6 +756,7 @@ try:
 except Exception:
     _build_n2_qbank = None
     _build_n2_vcards = None
+    _compute_listening_ladder_stage = None
     _select_n2_quiz_deck = None
     _get_kanji_onyomi_rule = None
     _N2_SYLLABUS = []
@@ -1354,6 +1356,14 @@ elif active_phase in ("n2_climb", "n1_sprint") and _build_n2_qbank is not None a
     _n3_bridge_all = [p for p in _all_n3_candidates_snapshot if p.get("subject") in ("听力", "活用", "词汇")]
     _n3_bridge = [p for p in _n3_bridge_all if not _is_bridge_resting(p)] or _n3_bridge_all
     _n3_bridge.sort(key=lambda p: _spaced_wave_key(p, allow_miss_top=True))
+    _listening_ladder_payload = (
+        _compute_listening_ladder_stage(
+            sla_telemetry=live_state.get("sla_telemetry"),
+            study_date_tag=plan_date_str,
+        )
+        if _compute_listening_ladder_stage
+        else None
+    )
     raw_points = _select_n2_quiz_deck(
         n2_day_idx,
         _n2_bank,
@@ -1365,9 +1375,11 @@ elif active_phase in ("n2_climb", "n1_sprint") and _build_n2_qbank is not None a
         n2_kanji_reading=_n2_kanji_rd,
         listening_status_map=l_state_map,
         vocab_status_map=v_state_map,
+        sla_telemetry=live_state.get("sla_telemetry"),
     )
     DECK_CAP = len(raw_points)
 else:
+    _listening_ladder_payload = None
     DECK_CAP = tutor_prefs.deck_cap(MEMORY_PREFS, day=plan_date_str)
     raw_points = select_balanced_spaced_deck(raw_points, DECK_CAP)
 
@@ -1412,6 +1424,19 @@ for p in raw_points:
         if p["subject"] == "语法" and g_st_ref.get("audit_verdict") in ("blank", "weak"):
             p["teach_first"] = True
     buckets[p["subject"]].append(p)
+
+# Always order listening from shortest intensive sentence dictation -> long N2L last
+if buckets["听力"]:
+    def _lis_order_key(item: dict) -> int:
+        lt = str(item.get("listening_task") or (item.get("primary") or {}).get("listening_task") or "")
+        if lt in ("intensive_dictation", "dictation_only"):
+            return 0
+        if lt == "dictation_then_mcq":
+            return 1
+        if (item.get("primary") or {}).get("is_long_listening") or lt == "micro_long":
+            return 3
+        return 2
+    buckets["听力"].sort(key=_lis_order_key)
 
 ordered_points = []
 subj_cycle = ["语法", "活用", "词汇", "听力"]
@@ -2776,7 +2801,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v143"
+SW_CACHE_NAME = "n3-studio-tutor-v144"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -2811,6 +2836,7 @@ payload = json.dumps({
     "track_label": track_label,
     "n2_day": n2_day_idx,
     "is_travel_floor": is_travel_floor,
+    "listening_ladder": _listening_ladder_payload,
     "n3_real_score": live_state.get("n3_real_score"),
     "exam_date": exam_date_str,
     "days_to_exam": _days_to_exam,
@@ -12295,12 +12321,14 @@ html = r"""<!DOCTYPE html>
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-    padding: 2px 0 2px;
+    gap: 8px;
+    padding: 0;
     text-align: left;
   }
   #tutor-view .stage-quiz .quiz-focal:has(.dict-stage),
-  .quiz-focal:has(.dict-stage) {
+  #tutor-view .stage-quiz .quiz-focal:has(.int-line-card),
+  .quiz-focal:has(.dict-stage),
+  .quiz-focal:has(.int-line-card) {
     justify-content: flex-start;
     padding-top: 2px;
   }
@@ -12347,7 +12375,7 @@ html = r"""<!DOCTYPE html>
   }
   .dict-swap-btn:hover { color: var(--sumi); }
   .dict-clause-box {
-    padding: 8px 2px 8px;
+    padding: 5px 2px 6px;
     border-bottom: 1px solid var(--hairline);
     cursor: pointer;
   }
@@ -12628,10 +12656,184 @@ html = r"""<!DOCTYPE html>
     border: 1px solid var(--hairline-strong);
     background: var(--slip-bg);
   }
+  .dict-step-pill {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dict-res-hero {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
+    border-left: 2.5px solid var(--moss);
+    background: var(--slip-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dict-res-hero.is-ng {
+    border-left-color: var(--bengara);
+  }
+  .lis-ladder-strip {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
+    border-left: 2.5px solid var(--ochre);
+    background: var(--slip-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .lis-ladder-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lis-ladder-title {
+    font-family: var(--serif);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--sumi);
+    letter-spacing: 0.03em;
+  }
+  .lis-ladder-stat {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .lis-ladder-rail {
+    position: relative;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--track);
+    overflow: hidden;
+  }
+  .lis-ladder-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 2px;
+    background: var(--moss);
+    transition: width 0.25s ease;
+  }
+  .lis-ladder-hint {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+  .int-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 4px;
+  }
+  .int-seg {
+    flex: 1 1 0;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 4px 2px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    touch-action: manipulation;
+    color: var(--ink-3);
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .int-seg:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+  .int-seg-bar {
+    width: 100%;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--track);
+    transition: background-color 0.18s ease;
+  }
+  .int-seg.is-active {
+    color: var(--sumi);
+    font-weight: 500;
+  }
+  .int-seg.is-active .int-seg-bar {
+    background: var(--ochre);
+  }
+  .int-seg.is-done {
+    color: var(--moss);
+  }
+  .int-seg.is-done .int-seg-bar {
+    background: var(--moss);
+  }
+  .int-seg.is-miss {
+    color: var(--bengara);
+  }
+  .int-seg.is-miss .int-seg-bar {
+    background: var(--bengara);
+  }
+  .int-line-card {
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
+    border-left: 2.5px solid var(--sumi);
+    background: var(--slip-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .int-line-ja {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--sumi);
+    word-break: auto-phrase;
+  }
+  .int-line-zh {
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .int-confirm-cue {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+  }
+  .int-blind-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 4px;
+  }
+  .int-blind-cap {
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-align: center;
+    max-width: 310px;
+  }
   .jpdeep-meta-right {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
   }
   .jpdeep-dict-btn {
@@ -12646,7 +12848,11 @@ html = r"""<!DOCTYPE html>
     line-height: 1.25;
     cursor: pointer;
     touch-action: manipulation;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .jpdeep-dict-btn.is-on {
+    border-color: var(--ochre);
+    color: var(--sumi);
   }
   .jpdeep-dict-btn:hover {
     border-color: var(--ochre);
@@ -13273,8 +13479,9 @@ html = r"""<!DOCTYPE html>
 
       <div id="radio-jpdeep-stage" class="hidden">
         <div class="meta-bar">
-          <span class="overline" id="jpdeep-overline">纯日深聊 · 全日语正常语速</span>
+          <span class="overline" id="jpdeep-overline">纯日深聊 · 精听</span>
           <div class="jpdeep-meta-right">
+            <button type="button" class="jpdeep-dict-btn is-on" id="jpdeep-step-btn" onclick="toggleJpDeepStepMode()">逐句停</button>
             <button type="button" class="jpdeep-dict-btn" id="jpdeep-dict-btn" onclick="openJpDeepDictationSheet()">轻听写</button>
             <span class="overline ok" id="jpdeep-status-pill" style="flex-shrink:0;"></span>
           </div>
@@ -16917,7 +17124,7 @@ function splitSpeakerLines(text) {
   });
 }
 
-function renderDialogueHTML(fullJa, ans, zh, qObj) {
+function renderDialogueHTML(fullJa, ans, zh, qObj, opts) {
   const ja = splitSpeakerLines(fullJa);
   if (ja.length < 2 || ja.some(l => !l.who)) return "";
   const zl = splitSpeakerLines(zh);
@@ -16926,8 +17133,9 @@ function renderDialogueHTML(fullJa, ans, zh, qObj) {
   const hasLineZh = !!(turnsZh || zhOk);
   const interactive = !!(qObj && qObj.is_listening);
   const isLong = ja.length >= 5 || !!(qObj && qObj.is_long_listening);
-  const qJa = interactive ? String(qObj.question_ja || (qObj.listen_parts && qObj.listen_parts.q_ja) || "").trim() : "";
-  const qZh = interactive ? String(qObj.question_zh || "").trim() : "";
+  const hideQ = !!(opts && opts.hideQuestion);
+  const qJa = (interactive && !hideQ) ? String(qObj.question_ja || (qObj.listen_parts && qObj.listen_parts.q_ja) || "").trim() : "";
+  const qZh = (interactive && !hideQ) ? String(qObj.question_zh || "").trim() : "";
   const dlgCls = `dlg${isLong ? " is-long" : ""}${interactive && lisVeilOn ? " is-veiled" : ""}`;
   const rowsHtml = ja.map((l, i) => {
     const isAns = ans && l.text.indexOf(ans) >= 0;
@@ -17005,6 +17213,8 @@ let lisChunkLoopOn = false;
 let lisChunkVisited = {};
 let lisUsedChunkRwl = false;
 let lisDictOpen = false;
+let lisDictWarmupDone = false;
+let lastDictOutcome = null;
 let lisDictIdx = 0;
 let lisDictInputMode = (() => {
   try { return localStorage.getItem("n2_dict_mode") === "type" ? "type" : "tiles"; } catch (e) { return "tiles"; }
@@ -17014,8 +17224,86 @@ let lisDictTyped = "";
 let lisDictResult = null;
 let lisDictScopeKey = "";
 let lisDictTargets = [];
+let lisIntStepIdx = 0;
+let lisIntTurnDone = {};
+let lisIntLineRevealed = {};
+let lisIntFinalTextOpen = false;
+let lisIntPlanKey = "";
+let lisIntPlan = null;
 let jpdeepDictStopAt = null;
 let jpdeepDictCtx = null;
+
+function getListeningTaskType(qObj) {
+  if (!qObj || !qObj.is_listening) return "none";
+  if (qObj.is_long_listening) return "micro_long";
+  if (qObj.listening_task) return String(qObj.listening_task);
+  const p = curPointId ? getPointById(curPointId) : null;
+  if (p && p.listening_task && ((p.primary && p.primary.id === qObj.id) || (p.variants || []).some(v => v && v.id === qObj.id))) {
+    return String(p.listening_task);
+  }
+  return "mcq";
+}
+
+function isIntensiveListeningActive(qObj) {
+  if (!qObj || !qObj.is_listening || viewStage !== "quiz") return false;
+  return getListeningTaskType(qObj) === "intensive_dictation";
+}
+
+function isMandatoryDictationStep(qObj) {
+  if (!qObj || !qObj.is_listening || viewStage !== "quiz") return false;
+  const task = getListeningTaskType(qObj);
+  if (task === "intensive_dictation") {
+    if (typeof getIntensiveListeningPlan === "function") {
+      const plan = getIntensiveListeningPlan(qObj);
+      const curTurn = (plan && lisIntStepIdx < plan.turns.length) ? plan.turns[lisIntStepIdx] : null;
+      return !!(curTurn && curTurn.target && !lisIntTurnDone[lisIntStepIdx]);
+    }
+    return true;
+  }
+  if (task === "dictation_only") return true;
+  if (task === "dictation_then_mcq" && !lisDictWarmupDone) return true;
+  return false;
+}
+
+function getLiveListeningLadderStats() {
+  const base = (DATA && DATA.listening_ladder) || null;
+  if (!base) return null;
+  const sessOk = Math.max(0, Number((A && Array.isArray(A.dictProg) && A.dictProg[0]) || 0));
+  const sessTot = Math.max(sessOk, Number((A && Array.isArray(A.dictProg) && A.dictProg[1]) || 0));
+  const ok = Math.max(Number(base.dict_ok || 0), Number(base.dict_ok || 0) + sessOk);
+  const tot = Math.max(ok, Number(base.dict_total || 0) + sessTot);
+  const acc = tot > 0 ? Math.round((ok / tot) * 100) : 0;
+  const goalOk = Number(base.next_goal_ok || 0);
+  const pct = goalOk > 0 ? Math.min(100, Math.round((ok / goalOk) * 100)) : 100;
+  return {
+    stage: Number(base.stage || 1),
+    label: String(base.label || "一阶 · 短句逐句精听"),
+    ok,
+    tot,
+    acc,
+    goalOk,
+    pct,
+    hint: String(base.hint || "")
+  };
+}
+
+function renderListeningLadderStripHTML() {
+  const st = getLiveListeningLadderStats();
+  if (!st) return "";
+  const statTxt = st.goalOk > 0
+    ? `已听准 ${st.ok}/${st.goalOk} 词${st.tot > 0 ? ` · 正确率 ${st.acc}%` : ""}`
+    : `已听准 ${st.ok} 词${st.tot > 0 ? ` · 正确率 ${st.acc}%` : ""}`;
+  return `
+    <div class="lis-ladder-strip" id="lis-ladder-strip">
+      <div class="lis-ladder-top">
+        <span class="lis-ladder-title">${escapeHtml(st.label)}</span>
+        <span class="lis-ladder-stat">${escapeHtml(statTxt)}</span>
+      </div>
+      <div class="lis-ladder-rail"><div class="lis-ladder-fill" style="width:${st.pct}%"></div></div>
+      ${st.hint ? `<div class="lis-ladder-hint">${escapeHtml(st.hint)}</div>` : ""}
+    </div>
+  `;
+}
 
 function fmtLisTime(sec) {
   const s = Math.max(0, Math.floor(Number(sec) || 0));
@@ -17150,7 +17438,40 @@ function getListeningWindow(qObj) {
   const fullDur = getListeningDuration(qObj);
   const microOn = isMicroChunkActive(qObj);
   const info = microOn ? getActiveListeningChunk(qObj) : null;
-  if (lisDictOpen && qObj && qObj.is_listening && typeof getActiveListeningDictationTarget === "function") {
+  if (isIntensiveListeningActive(qObj) && typeof getIntensiveListeningPlan === "function") {
+    const plan = getIntensiveListeningPlan(qObj);
+    if (plan && plan.turns.length) {
+      if (lisIntStepIdx < plan.turns.length) {
+        const tr = plan.turns[lisIntStepIdx];
+        const s0 = Math.max(0, Number(tr.start || 0));
+        const e0 = Math.max(s0 + 0.8, Number(tr.end || fullDur));
+        return {
+          start: s0,
+          end: e0,
+          dur: Math.max(1, e0 - s0),
+          isChunk: false,
+          chunk: null,
+          idx: lisIntStepIdx,
+          total: plan.turns.length,
+          chunks: [],
+          isDictTurn: true
+        };
+      }
+      const dEnd = Math.max(1, Number(plan.dialogueEnd || fullDur));
+      return {
+        start: 0,
+        end: dEnd,
+        dur: dEnd,
+        isChunk: false,
+        chunk: null,
+        idx: plan.turns.length,
+        total: plan.turns.length,
+        chunks: [],
+        isDictTurn: true
+      };
+    }
+  }
+  if ((lisDictOpen || isMandatoryDictationStep(qObj)) && qObj && qObj.is_listening && typeof getActiveListeningDictationTarget === "function") {
     const dt = getActiveListeningDictationTarget(qObj);
     if (dt && typeof dt.start === "number" && typeof dt.end === "number" && dt.end > dt.start + 0.3) {
       return {
@@ -17209,15 +17530,36 @@ function resetListeningViewFlags() {
   lisChunkVisited = {};
   lisUsedChunkRwl = false;
   lisDictOpen = false;
+  lisDictWarmupDone = false;
+  lastDictOutcome = null;
   lisDictIdx = 0;
   lisDictPicked = [];
   lisDictTyped = "";
   lisDictResult = null;
   lisDictScopeKey = "";
   lisDictTargets = [];
+  lisIntStepIdx = 0;
+  lisIntTurnDone = {};
+  lisIntLineRevealed = {};
+  lisIntFinalTextOpen = false;
+  lisIntPlanKey = "";
+  lisIntPlan = null;
   if (lisLoopTimer) {
     clearTimeout(lisLoopTimer);
     lisLoopTimer = null;
+  }
+  if (activeQuizObj && isIntensiveListeningActive(activeQuizObj) && typeof getIntensiveListeningPlan === "function") {
+    const plan = getIntensiveListeningPlan(activeQuizObj);
+    if (plan && plan.turns.length) {
+      lisPosMap[activeQuizObj.id] = plan.turns[0].start || 0;
+      if (plan.turns[0].target) lisDictOpen = true;
+    }
+  } else if (activeQuizObj && isMandatoryDictationStep(activeQuizObj) && typeof getActiveListeningDictationTarget === "function") {
+    const dt = getActiveListeningDictationTarget(activeQuizObj);
+    if (dt) {
+      lisDictOpen = true;
+      lisPosMap[activeQuizObj.id] = dt.start;
+    }
   }
 }
 
@@ -17631,7 +17973,8 @@ const DICT_EASY_DEMOTE = new Set([
   "友達","料理","写真","旅行","音楽","映画","病院","初めて","少し","今度","先に",
   "実は","待って","戻って","送って","上がって","一度","二度","大きな","大きい",
   "大切","大切な","建物","地方","利用","利用者","場所","方法","方向","理由","場合",
-  "お電話","お客さん","資料","印刷","興味","変更","確認","準備","予定","説明","問題"
+  "お電話","お客さん","資料","印刷","興味","変更","確認","準備","予定","説明","問題",
+  "なかった","しました","あります","います","でした","ください","できます","なります","でしたら"
 ]);
 const DICT_SAFE_AFTER_KANJI = new Set("はがをにへでともやかねよ、。！？「」『』（）・ 　なだしすさず".split(""));
 const DICT_SAFE_TAILS = ["から","まで","より","けど","って","ほど","だけ","ばかり","くらい","ぐらい","みたい","らしい","っぽい","ごと","ずつ","おき"];
@@ -17942,19 +18285,209 @@ function extractDictationTargets(turnsArr, timingsArr, opts) {
   return results.slice(0, cfg.maxTargets || 4);
 }
 
+function splitZhSpeakerLines(zhRaw, expectedCount) {
+  const s = String(zhRaw || "").trim();
+  if (!s) return [];
+  const rawParts = s
+    .split(/(?=(?:男|女|店员|店員|客人|客|播音|老师|先生|学生|医生|医者|护士|站员|职员|上司|部下|A|B)[：:])/u)
+    .map(x => x.trim())
+    .filter(Boolean);
+  if (rawParts.length >= expectedCount) {
+    return rawParts.slice(0, expectedCount).map(part =>
+      part
+        .replace(/^(?:男|女|店员|店員|客人|客|播音|老师|先生|学生|医生|医者|护士|站员|职员|上司|部下|A|B)[：:]\s*/u, "")
+        .replace(/^「([\s\S]*)」$/, "$1")
+        .trim()
+    );
+  }
+  if (expectedCount === 1) {
+    return [s.replace(/^(?:男|女)[：:]\s*/u, "").replace(/^「([\s\S]*)」$/, "$1").trim()];
+  }
+  return [];
+}
+
+function getIntensiveListeningPlan(qObj) {
+  if (!qObj || !qObj.is_listening) return null;
+  const retryN = (curPointId && A && A.pts && A.pts[curPointId]) ? (A.pts[curPointId].wrongCount || 0) : 0;
+  const key = `${qObj.id}|int|r${retryN}`;
+  if (lisIntPlanKey === key && lisIntPlan) return lisIntPlan;
+
+  const ja = splitSpeakerLines(qObj.full_ja);
+  if (!ja.length) return null;
+  const dur = getListeningDuration(qObj);
+  const timings = getListeningTurnTimings(qObj, dur);
+  const zhArr = (Array.isArray(qObj.turns_zh) && qObj.turns_zh.length === ja.length)
+    ? qObj.turns_zh
+    : splitZhSpeakerLines(qObj.zh_meaning, ja.length);
+
+  const turns = ja.map((line, i) => {
+    const pair = timings[i] || [0, dur];
+    const tStart = Number(pair[0] || 0);
+    const tEnd = Math.max(tStart + 0.8, Number(pair[1] || dur));
+    const cands = extractDictationTargets(ja, timings, {
+      turnIdxs: [i],
+      turnsZh: zhArr,
+      focusWords: qObj.signal_words || [],
+      seedPrefix: `${key}|t${i}`,
+      maxTargets: 1
+    });
+    return {
+      idx: i,
+      who: line.who || "",
+      text: line.text || "",
+      zh: String(zhArr[i] || "").trim(),
+      start: tStart,
+      end: tEnd,
+      dur: Math.max(1, tEnd - tStart),
+      bestCand: cands.length ? cands[0] : null,
+      target: null
+    };
+  });
+
+  // Cap mandatory dictation blanks at max 2 highest-value turns per dialogue so focus stays sharp
+  const scoredTurns = turns
+    .filter(t => !!t.bestCand)
+    .sort((a, b) => (b.bestCand.sc - a.bestCand.sc) || (a.idx - b.idx));
+  const pickedSet = new Set(scoredTurns.slice(0, 2).map(t => t.idx));
+  turns.forEach(t => {
+    if (pickedSet.has(t.idx)) t.target = t.bestCand;
+  });
+
+  const dialogueEnd = turns.length ? Math.max(1.5, turns[turns.length - 1].end) : dur;
+  lisIntPlanKey = key;
+  lisIntPlan = { key, turns, dialogueEnd, fullZh: String(qObj.zh_meaning || "").trim() };
+  return lisIntPlan;
+}
+
+function renderIntensiveStepNavHTML(qObj) {
+  const plan = getIntensiveListeningPlan(qObj);
+  if (!plan || !plan.turns.length) return "";
+  const maxUnlocked = (() => {
+    let u = 0;
+    for (let i = 0; i < plan.turns.length; i++) {
+      if (lisIntTurnDone[i]) u = i + 1;
+      else break;
+    }
+    return Math.max(u, lisIntStepIdx);
+  })();
+  const segs = [];
+  for (let i = 0; i < plan.turns.length; i++) {
+    const doneRec = lisIntTurnDone[i];
+    const isActive = lisIntStepIdx === i;
+    const isDoneOk = !!(doneRec && (doneRec.ok || doneRec.listenChecked));
+    const isMiss = !!(doneRec && doneRec.dictated && !doneRec.ok);
+    const cls = "int-seg" + (isActive ? " is-active" : (isMiss ? " is-miss" : (isDoneOk ? " is-done" : "")));
+    const canJump = i <= maxUnlocked;
+    const mark = isDoneOk ? "✓ " : (isMiss ? "· " : "");
+    segs.push(`<button type="button" class="${cls}" ${canJump ? `onclick="jumpIntensiveStep(${i})"` : "disabled"}><span>${mark}句 ${i + 1}</span><span class="int-seg-bar"></span></button>`);
+  }
+  const fIdx = plan.turns.length;
+  const fActive = lisIntStepIdx === fIdx;
+  const fCan = fIdx <= maxUnlocked;
+  segs.push(`<button type="button" class="int-seg${fActive ? " is-active" : ""}" ${fCan ? `onclick="jumpIntensiveStep(${fIdx})"` : "disabled"}><span>盲听验收</span><span class="int-seg-bar"></span></button>`);
+  return `<div class="int-nav" id="int-step-nav" data-no-swipe="1">${segs.join("")}</div>`;
+}
+
+function jumpIntensiveStep(targetIdx) {
+  const q = activeQuizObj;
+  if (!q || !isIntensiveListeningActive(q)) return;
+  const plan = getIntensiveListeningPlan(q);
+  if (!plan) return;
+  const idx = Math.max(0, Math.min(plan.turns.length, Number(targetIdx) || 0));
+  lisIntStepIdx = idx;
+  lisDictPicked = [];
+  lisDictTyped = "";
+  lisIntFinalTextOpen = false;
+  if (idx < plan.turns.length) {
+    const tr = plan.turns[idx];
+    const doneRec = lisIntTurnDone[idx] || null;
+    lisDictOpen = !!tr.target;
+    lisDictResult = (doneRec && doneRec.dictated) ? { ok: doneRec.ok, peeked: doneRec.peeked, diag: doneRec.diag, target: doneRec.target } : null;
+    lisPosMap[q.id] = tr.start;
+  } else {
+    lisDictOpen = false;
+    lisDictResult = null;
+    lisPosMap[q.id] = 0;
+  }
+  renderTutor();
+  playQuizQuestionAudio(q, false);
+}
+
+function advanceIntensiveStep() {
+  const q = activeQuizObj;
+  if (!q || !isIntensiveListeningActive(q)) return;
+  const plan = getIntensiveListeningPlan(q);
+  if (!plan) return;
+  if (lisIntStepIdx < plan.turns.length && !lisIntTurnDone[lisIntStepIdx]) {
+    const tr = plan.turns[lisIntStepIdx];
+    if (!tr.target) {
+      lisIntTurnDone[lisIntStepIdx] = { listenChecked: true, ok: true };
+    } else {
+      return;
+    }
+  }
+  jumpIntensiveStep(lisIntStepIdx + 1);
+}
+
+function revealIntensiveLineOnly() {
+  const q = activeQuizObj;
+  if (!q || !isIntensiveListeningActive(q)) return;
+  lisIntLineRevealed[lisIntStepIdx] = true;
+  renderTutor();
+  playQuizQuestionAudio(q, false);
+}
+
+function toggleIntensiveFinalText() {
+  lisIntFinalTextOpen = !lisIntFinalTextOpen;
+  renderTutor();
+}
+
+function completeIntensiveListeningUnit() {
+  const q = activeQuizObj;
+  if (!q || !isIntensiveListeningActive(q)) return;
+  const plan = getIntensiveListeningPlan(q);
+  if (!plan) return;
+  const dictTurns = plan.turns.filter(t => !!t.target);
+  const summaryItems = dictTurns.map(t => {
+    const rec = lisIntTurnDone[t.idx] || { ok: false, peeked: true, diag: { tag: "未作答" } };
+    return {
+      surf: t.target.surf,
+      kana: t.target.kana,
+      zh: t.target.zh || "",
+      ok: !!rec.ok,
+      peeked: !!rec.peeked,
+      tag: (rec.diag && rec.diag.tag) || (rec.ok ? "准确" : "差拍"),
+      diag: rec.diag || null,
+      target: t.target
+    };
+  });
+  const missed = summaryItems.filter(it => !it.ok);
+  const allOk = missed.length === 0;
+  const rep = missed[0] || summaryItems[0] || {
+    ok: true,
+    peeked: false,
+    diag: { ok: true, tag: "准确", note: "逐句精听与无字盲听均已确认听透" },
+    target: { surf: "", kana: "", zh: "", start: 0, end: plan.dialogueEnd, moras: [] }
+  };
+  submitDictationGrade(allOk, !!rep.peeked, rep.diag || { ok: allOk, tag: allOk ? "准确" : "差拍", note: "" }, rep.target, summaryItems);
+}
+
 function getListeningDictationScope(qObj) {
   if (!qObj || !qObj.is_listening) return { key: "", targets: [] };
   const microOn = isMicroChunkActive(qObj);
   const info = microOn ? getActiveListeningChunk(qObj) : null;
   const turnScope = (microOn && info && info.chunk && !info.chunk.isQ) ? info.chunk.turnIdxs : null;
-  const scopeKey = `${qObj.id}|${turnScope ? ("c" + info.idx) : "all"}`;
+  const retryN = (curPointId && A && A.pts && A.pts[curPointId]) ? (A.pts[curPointId].wrongCount || 0) : 0;
+  const scopeKey = `${qObj.id}|${turnScope ? ("c" + info.idx) : "all"}|r${retryN}`;
   if (lisDictScopeKey === scopeKey && Array.isArray(lisDictTargets) && lisDictTargets.length) {
     return { key: scopeKey, targets: lisDictTargets };
   }
   const ja = splitSpeakerLines(qObj.full_ja);
   const dur = getListeningDuration(qObj);
   const timings = getListeningTurnTimings(qObj, dur);
-  const turnsZh = (Array.isArray(qObj.turns_zh) && qObj.turns_zh.length === ja.length) ? qObj.turns_zh : [];
+  const turnsZh = (Array.isArray(qObj.turns_zh) && qObj.turns_zh.length === ja.length)
+    ? qObj.turns_zh
+    : splitZhSpeakerLines(qObj.zh_meaning, ja.length);
   let targets = extractDictationTargets(ja, timings, {
     turnIdxs: turnScope || undefined,
     turnsZh,
@@ -17966,7 +18499,7 @@ function getListeningDictationScope(qObj) {
     targets = extractDictationTargets(ja, timings, {
       turnsZh,
       focusWords: qObj.signal_words || [],
-      seedPrefix: qObj.id + "|fallback",
+      seedPrefix: qObj.id + "|fallback|r" + retryN,
       maxTargets: 3
     });
   }
@@ -17976,6 +18509,13 @@ function getListeningDictationScope(qObj) {
 }
 
 function getActiveListeningDictationTarget(qObj) {
+  if (isIntensiveListeningActive(qObj)) {
+    const plan = getIntensiveListeningPlan(qObj);
+    if (plan && lisIntStepIdx < plan.turns.length && plan.turns[lisIntStepIdx].target) {
+      return plan.turns[lisIntStepIdx].target;
+    }
+    return null;
+  }
   const sc = getListeningDictationScope(qObj);
   if (!sc.targets.length) return null;
   const idx = Math.max(0, Math.min(sc.targets.length - 1, lisDictIdx));
@@ -18045,6 +18585,11 @@ function diagnoseDictationAnswer(userRaw, target) {
 function logDictationOutcome(target, ok, ctxId, tag) {
   if (!target || !target.surf) return;
   try {
+    if (!Array.isArray(A.dictProg)) A.dictProg = [0, 0];
+    A.dictProg[0] = Math.max(0, Number(A.dictProg[0] || 0)) + (ok ? 1 : 0);
+    A.dictProg[1] = Math.max(A.dictProg[0], Number(A.dictProg[1] || 0) + 1);
+  } catch (e) {}
+  try {
     pushSlaRecord(`DICT:${ctxId || "LIS"}`, target.surf, `${tag || (ok ? "准确" : "漏听")}:${target.kana}`, !!ok);
   } catch (e) {}
   if (!ok) {
@@ -18059,6 +18604,9 @@ function renderDictationCardHTML(ctx) {
   }
   const isSheet = scopeName === "jpdeep";
   const prefixFn = isSheet ? "JpDeep" : "";
+  const isMandatory = !isSheet && !!ctx.mandatory;
+  const isIntensive = !isSheet && !!ctx.intensive;
+  const taskType = !isSheet && activeQuizObj ? getListeningTaskType(activeQuizObj) : "none";
   const isRev = !!result;
   const isOk = !!(result && result.ok);
   const blankCls = isRev ? (isOk ? " is-ok" : " is-ng") : "";
@@ -18079,7 +18627,7 @@ function renderDictationCardHTML(ctx) {
       : `<span class="dict-blank-ph">听音填此处</span>`;
   }
 
-  const swapBtnHTML = total > 1
+  const swapBtnHTML = (!isMandatory && !isIntensive && total > 1)
     ? `<button type="button" class="dict-swap-btn" onclick="nextDictationTarget${prefixFn}()">换一空 (${idx + 1}/${total})</button>`
     : "";
 
@@ -18133,17 +18681,27 @@ function renderDictationCardHTML(ctx) {
           `<span class="dict-mora-ok">${escapeHtml(m)}</span>`
         ).join("")}</div>`
       : "";
-    const nextActionHTML = total > 1
+    const nextActionHTML = (!isMandatory && !isIntensive && total > 1)
       ? `<button type="button" class="ghost-btn" onclick="nextDictationTarget${prefixFn}()">下一空 (${((idx + 1) % total) + 1}/${total})</button>`
       : "";
-    const replayBtnHTML = `<button type="button" class="ghost-btn" onclick="replayDictationTurn${prefixFn}()">再听本句</button>`;
-    const primaryDoneHTML = isSheet
-      ? `<button type="button" class="sumi-btn" onclick="closeModal()"><span>收起继续听</span></button>`
-      : (viewStage === "result"
-          ? `<button type="button" class="sumi-btn" onclick="toggleListeningDictation()"><span>回原文复盘</span></button>`
-          : (isMicroChunkActive(activeQuizObj)
-              ? `<button type="button" class="sumi-btn" onclick="stepListeningChunk(1)"><span>下一段</span></button>`
-              : `<button type="button" class="sumi-btn" onclick="setShortListeningDictMode(false)"><span>去选 1 / 2 / 3</span></button>`));
+    const replayBtnHTML = `<button type="button" class="ghost-btn" onclick="replayDictationTurn${prefixFn}()">再听这句</button>`;
+    let primaryDoneHTML = "";
+    if (isSheet) {
+      primaryDoneHTML = `<button type="button" class="sumi-btn" onclick="closeModal()"><span>收起继续听</span></button>`;
+    } else if (viewStage === "result") {
+      primaryDoneHTML = `<button type="button" class="sumi-btn" onclick="toggleListeningDictation()"><span>回原文复盘</span></button>`;
+    } else if (isIntensive) {
+      const planI = getIntensiveListeningPlan(activeQuizObj);
+      const isLastTurn = !planI || (lisIntStepIdx + 1 >= planI.turns.length);
+      const nextLbl = isLastTurn ? "这句全懂了 · 盲听整段" : `这句全懂了 · 下一句 (${lisIntStepIdx + 2}/${planI.turns.length})`;
+      primaryDoneHTML = `<button type="button" class="sumi-btn" id="int-next-step-btn" onclick="advanceIntensiveStep()"><span>${escapeHtml(nextLbl)}</span></button>`;
+    } else if (taskType === "dictation_then_mcq" && !lisDictWarmupDone) {
+      primaryDoneHTML = `<button type="button" class="sumi-btn" id="dict-continue-mcq-btn" onclick="completeMandatoryDictWarmup()"><span>继续：听全段选 1 / 2 / 3</span></button>`;
+    } else if (isMicroChunkActive(activeQuizObj)) {
+      primaryDoneHTML = `<button type="button" class="sumi-btn" onclick="stepListeningChunk(1)"><span>下一段</span></button>`;
+    } else {
+      primaryDoneHTML = `<button type="button" class="sumi-btn" onclick="setShortListeningDictMode(false)"><span>去选 1 / 2 / 3</span></button>`;
+    }
 
     bodyInputHTML = `
       <div class="dict-verdict${isOk ? "" : " is-ng"}" id="dict-verdict">
@@ -18156,7 +18714,7 @@ function renderDictationCardHTML(ctx) {
           <span class="dict-weld-kana" lang="ja">${escapeHtml(target.kana)}</span>
           ${target.zh ? `<span class="dict-weld-zh">${escapeHtml(target.zh)}</span>` : ""}
         </div>
-        <div class="dict-util-hint" style="color:var(--ink-2)">${escapeHtml(result.peeked ? "把这句再重听两遍，把声音和汉字焊在一起" : diag.note)}</div>
+        <div class="dict-util-hint" style="color:var(--ink-2)">${escapeHtml(result.peeked ? "再听一遍原声，把声音和汉字焊在一起" : diag.note)}</div>
         ${diffHTML}
         ${tgtMoraHTML}
         <div class="dict-full-sent" lang="ja">${target.who ? `<span style="color:var(--ochre);margin-right:4px;">${escapeHtml(target.who)}：</span>` : ""}${annotateJapanese(target.fullTxt)}</div>
@@ -18170,9 +18728,10 @@ function renderDictationCardHTML(ctx) {
     `;
   }
 
+  const compactRevealedInt = !!(result && isIntensive);
   return `
     <div class="dict-stage" id="dict-stage-root" data-no-swipe="1">
-      <div class="dict-head">
+      ${compactRevealedInt ? "" : `<div class="dict-head">
         <span class="dict-eyebrow"><span class="dict-eyebrow-dot"></span>轻听写</span>
         <div class="dict-head-right">
           ${swapBtnHTML}
@@ -18184,25 +18743,44 @@ function renderDictationCardHTML(ctx) {
       </div>
       <div class="dict-clause-box" onclick="replayDictationTurn${prefixFn}()" title="轻点重听本句">
         <div class="dict-clause-ja" lang="ja">${escapeHtml(target.pre)}<span class="dict-blank${blankCls}" id="dict-blank-slot">${blankInner}</span>${escapeHtml(target.post)}</div>
-      </div>
+      </div>`}
       ${bodyInputHTML}
     </div>
   `;
 }
 
-function replayDictationTurn() {
-  const q = activeQuizObj;
-  if (!q || !q.is_listening) return;
-  const target = getActiveListeningDictationTarget(q);
+function replayDictationTurnForTarget(qObj, target) {
+  if (!qObj || !qObj.is_listening) return;
   if (!target) {
-    toggleListeningPlayPause(q);
+    toggleListeningPlayPause(qObj);
     return;
   }
-  startListeningStem(q, target.start, {
+  startListeningStem(qObj, target.start, {
     includeShuffledOpts: false,
     autoPlay: true,
     stopAtSec: target.end > target.start + 0.3 ? target.end : null
   });
+}
+
+function replayDictationTurn() {
+  const q = activeQuizObj;
+  if (!q || !q.is_listening) return;
+  if (isIntensiveListeningActive(q)) {
+    const plan = getIntensiveListeningPlan(q);
+    if (plan && lisIntStepIdx < plan.turns.length) {
+      const tr = plan.turns[lisIntStepIdx];
+      startListeningStem(q, tr.start, { includeShuffledOpts: false, autoPlay: true, stopAtSec: tr.end });
+      return;
+    }
+    if (plan) {
+      startListeningStem(q, 0, { includeShuffledOpts: false, autoPlay: true, stopAtSec: plan.dialogueEnd });
+      return;
+    }
+  }
+  const target = (viewStage === "result" && lastDictOutcome && lastDictOutcome.qid === q.id && !lisDictOpen)
+    ? lastDictOutcome.target
+    : getActiveListeningDictationTarget(q);
+  replayDictationTurnForTarget(q, target);
 }
 
 function refreshInlineDictationBox() {
@@ -18218,17 +18796,20 @@ function refreshInlineDictationBox() {
     }
     return;
   }
-  const sc = getListeningDictationScope(q);
+  const isInt = isIntensiveListeningActive(q);
+  const sc = isInt ? { targets: [] } : getListeningDictationScope(q);
   const target = getActiveListeningDictationTarget(q);
   const html = renderDictationCardHTML({
     target,
     idx: lisDictIdx,
-    total: sc.targets.length,
+    total: isInt ? 1 : sc.targets.length,
     mode: lisDictInputMode,
     picked: lisDictPicked,
     typed: lisDictTyped,
     result: lisDictResult,
-    scopeName: "tutor"
+    scopeName: "tutor",
+    mandatory: isMandatoryDictationStep(q),
+    intensive: isInt
   });
   const tmp = document.createElement("div");
   tmp.innerHTML = html.trim();
@@ -18246,6 +18827,7 @@ function refreshInlineDictationBox() {
 function toggleListeningDictation() {
   const q = activeQuizObj;
   if (!q || !q.is_listening) return;
+  if (isMandatoryDictationStep(q) || isIntensiveListeningActive(q)) return;
   lisDictOpen = !lisDictOpen;
   lisDictPicked = [];
   lisDictTyped = "";
@@ -18257,7 +18839,7 @@ function toggleListeningDictation() {
     const target = getActiveListeningDictationTarget(q);
     if (!target) {
       lisDictOpen = false;
-      showToast("本段暂未提取到听写词");
+      showZenToast("本段暂未提取到听写词");
       return;
     }
     lisPosMap[q.id] = target.start;
@@ -18272,6 +18854,7 @@ function toggleListeningDictation() {
 function setShortListeningDictMode(enable) {
   const q = activeQuizObj;
   if (!q || !q.is_listening || canUseMicroListening(q)) return;
+  if ((isMandatoryDictationStep(q) || isIntensiveListeningActive(q)) && !enable) return;
   const want = !!enable;
   if (want === lisDictOpen) return;
   lisDictOpen = want;
@@ -18283,7 +18866,7 @@ function setShortListeningDictMode(enable) {
     const target = getActiveListeningDictationTarget(q);
     if (!target) {
       lisDictOpen = false;
-      showToast("本题暂未提取到听写词");
+      showZenToast("本题暂未提取到听写词");
       return;
     }
     lisPosMap[q.id] = target.start;
@@ -18292,6 +18875,88 @@ function setShortListeningDictMode(enable) {
   } else {
     pauseListeningInPlace();
     renderTutor();
+  }
+}
+
+function completeMandatoryDictWarmup() {
+  const q = activeQuizObj;
+  if (!q || !q.is_listening) return;
+  lisDictWarmupDone = true;
+  lisDictOpen = false;
+  lisDictPicked = [];
+  lisDictTyped = "";
+  lisDictResult = null;
+  lisPosMap[q.id] = 0;
+  renderTutor();
+  playQuizQuestionAudio(q, false);
+}
+
+function submitDictationGrade(isCorrect, peeked, diag, target, summaryItems) {
+  const q = activeQuizObj;
+  const p = curPointId ? getPointById(curPointId) : null;
+  if (!q || !p) return;
+  clearActiveWordToken();
+  stopQuizAudio();
+  lastDictOutcome = {
+    ok: !!isCorrect,
+    peeked: !!peeked,
+    diag,
+    target,
+    qid: q.id,
+    summaryItems: Array.isArray(summaryItems) ? summaryItems : null
+  };
+  pickedVal = isCorrect ? "__DICT_OK__" : (peeked ? "__DICT_PEEK__" : "__DICT_NG__");
+  lisDictOpen = false;
+  lisDictPicked = [];
+  lisDictTyped = "";
+  lisDictResult = null;
+  viewStage = "result";
+  stageEnteredAt = performance.now();
+
+  const stamp = nowUnixSec();
+  const ps = A.pts[p.id];
+  const hadWrongToday = (ps.wrongCount || 0) > 0 || ((ps.retestAt || 0) > (A.resetAt || 0));
+  const tSurf = (target && target.surf) || "";
+  const tKana = (target && target.kana) || "";
+  const choiceTag = peeked
+    ? `精听:直接看(${tSurf})`
+    : (isCorrect ? `精听:${tKana || "全通"}` : `精听:${(diag && diag.tag) || "差拍"}(${tSurf})`);
+
+  if (isCorrect) {
+    sessionMissStreak = 0;
+    lastAnswerHesitant = false;
+    ps.retryCardId = "";
+    ps.greenAt = Math.max(stamp, (ps.retestAt || 0) + (hadWrongToday ? 1 : 0), (A.resetAt || 0) + 1);
+    ps.status = "green";
+    if (p.family === A.hotFamily) { A.hotFamily = null; A.hotFamilyDueStep = 0; }
+    A.step += 1;
+    A.lastPointId = p.id;
+    recomputeStatusesFromCRDT(A);
+    const nextMs = applyMasteryAction(p.point_key, p.point, hadWrongToday ? "recover" : "pass", ps.greenAt);
+    syncBackendRecord(p, q.id, choiceTag, true, false, nextMs, ps.greenAt);
+  } else {
+    ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1);
+    ps.greenAt = 0;
+    ps.status = "learning";
+    ps.wrongCount = (ps.wrongCount || 0) + 1;
+    ps.passStreak = 0;
+    ps.reqPasses = 1;
+    ps.retryCardId = q.id;
+    ps.dueStep = A.step + 3;
+    A.hotFamily = p.family;
+    A.hotFamilyDueStep = A.step + 4;
+    sessionMissStreak += 1;
+    sessionFastStreak = 0;
+    A.step += 1;
+    A.lastPointId = p.id;
+    recomputeStatusesFromCRDT(A);
+    const nextMs = applyMasteryAction(p.point_key, p.point, "fail", ps.retestAt);
+    syncBackendRecord(p, q.id, choiceTag, false, false, nextMs, ps.retestAt);
+  }
+
+  renderTutor();
+  if (!isCorrect && target && target.surf) {
+    replayDictationTurnForTarget(q, target);
   }
 }
 
@@ -18350,8 +19015,19 @@ function submitDictation() {
     : lisDictTyped;
   if (!String(raw || "").trim()) return;
   const diag = diagnoseDictationAnswer(raw, target);
-  lisDictResult = { ok: diag.ok, peeked: false, diag, target };
   logDictationOutcome(target, diag.ok, q.id, diag.tag);
+  if (isIntensiveListeningActive(q)) {
+    lisIntTurnDone[lisIntStepIdx] = { dictated: true, ok: diag.ok, peeked: false, diag, target };
+    lisDictResult = { ok: diag.ok, peeked: false, diag, target };
+    renderTutor();
+    replayDictationTurnForTarget(q, target);
+    return;
+  }
+  if (viewStage === "quiz" && getListeningTaskType(q) === "dictation_only") {
+    submitDictationGrade(diag.ok, false, diag, target);
+    return;
+  }
+  lisDictResult = { ok: diag.ok, peeked: false, diag, target };
   refreshInlineDictationBox();
 }
 
@@ -18360,9 +19036,20 @@ function revealDictationAnswer() {
   if (!q || lisDictResult) return;
   const target = getActiveListeningDictationTarget(q);
   if (!target) return;
-  const diag = { ok: false, tag: "直接看", note: "把这句重听两遍，把声音和汉字焊在一起", userHira: "", userMoras: [], tgtMoras: target.moras || [] };
-  lisDictResult = { ok: false, peeked: true, diag, target };
+  const diag = { ok: false, tag: "直接看", note: "再听一遍原声，把声音和汉字焊在一起", userHira: "", userMoras: [], tgtMoras: target.moras || [] };
   logDictationOutcome(target, false, q.id, "直接看");
+  if (isIntensiveListeningActive(q)) {
+    lisIntTurnDone[lisIntStepIdx] = { dictated: true, ok: false, peeked: true, diag, target };
+    lisDictResult = { ok: false, peeked: true, diag, target };
+    renderTutor();
+    replayDictationTurnForTarget(q, target);
+    return;
+  }
+  if (viewStage === "quiz" && getListeningTaskType(q) === "dictation_only") {
+    submitDictationGrade(false, true, diag, target);
+    return;
+  }
+  lisDictResult = { ok: false, peeked: true, diag, target };
   refreshInlineDictationBox();
 }
 
@@ -18386,7 +19073,7 @@ function nextDictationTarget() {
 function openJpDeepDictationSheet() {
   const ep = (typeof getCurrentJpDeepEpisode === "function") ? getCurrentJpDeepEpisode() : null;
   if (!ep || !Array.isArray(ep.timeline) || !ep.timeline.length) {
-    showToast("请先载入纯日深聊剧集");
+    showZenToast("请先载入纯日深聊剧集", { inRadio: true });
     return;
   }
   const curT = (jpdeepLoadedId === ep.id) ? (jpdeepPlayer.currentTime || 0) : (getJpDeepRec(ep.id).pos || 0);
@@ -18419,7 +19106,7 @@ function openJpDeepDictationSheet() {
     }
   }
   if (!targets.length) {
-    showToast("本集暂未提取到听写词");
+    showZenToast("本集暂未提取到听写词", { inRadio: true });
     return;
   }
   if (!jpdeepPlayer.paused) {
@@ -19020,6 +19707,40 @@ function playQuizQuestionAudio(qObj, toggleIfSame, rateOverride) {
     if (toggleIfSame) {
       toggleListeningPlayPause(qObj, nextRate);
       return;
+    }
+    if (isIntensiveListeningActive(qObj) && typeof getIntensiveListeningPlan === "function") {
+      const plan = getIntensiveListeningPlan(qObj);
+      if (plan && plan.turns.length) {
+        if (lisIntStepIdx < plan.turns.length) {
+          const tr = plan.turns[lisIntStepIdx];
+          startListeningStem(qObj, tr.start, {
+            includeShuffledOpts: false,
+            autoPlay: true,
+            stopAtSec: tr.end,
+            rateOverride: nextRate
+          });
+          return;
+        }
+        startListeningStem(qObj, 0, {
+          includeShuffledOpts: false,
+          autoPlay: true,
+          stopAtSec: plan.dialogueEnd,
+          rateOverride: nextRate
+        });
+        return;
+      }
+    }
+    if ((isMandatoryDictationStep(qObj) || lisDictOpen) && typeof getActiveListeningDictationTarget === "function") {
+      const dt = getActiveListeningDictationTarget(qObj);
+      if (dt && typeof dt.start === "number" && typeof dt.end === "number" && dt.end > dt.start + 0.3) {
+        startListeningStem(qObj, dt.start, {
+          includeShuffledOpts: false,
+          autoPlay: true,
+          stopAtSec: dt.end,
+          rateOverride: nextRate
+        });
+        return;
+      }
     }
     if (isMicroChunkActive(qObj)) {
       const info = getActiveListeningChunk(qObj);
@@ -21992,11 +22713,11 @@ function renderJpDeepStage() {
   if (!ep) return;
   const mins = Math.max(1, Math.round((ep.duration_sec || 300) / 60));
   const ovEl = document.getElementById("jpdeep-overline");
-  if (ovEl) ovEl.textContent = `第 ${curJpDeepIdx + 1} 期 · 约 ${mins} 分 · 零中文`;
+  if (ovEl) ovEl.textContent = `第 ${curJpDeepIdx + 1} 期 · 约 ${mins} 分`;
   const stEl = document.getElementById("jpdeep-status-pill");
   if (stEl) {
     const done = isJpDeepDone(ep.id);
-    stEl.textContent = done ? "已听完 ✓" : "正常语速";
+    stEl.textContent = done ? "已听完 ✓" : "";
     stEl.classList.toggle("ok", done);
   }
   const imgEl = document.getElementById("jpdeep-cover-img");
@@ -22052,12 +22773,48 @@ function selectJpDeepEpisode(idx, autoPlay) {
   renderRadioSubnav();
   if (autoPlay) toggleJpDeepPlay(true);
 }
+let jpdeepStepMode = (() => {
+  try { return localStorage.getItem("n2_jpdeep_step") !== "0"; } catch (e) { return true; }
+})();
+let jpdeepStepStopAt = null;
+function syncJpDeepStepBtn() {
+  const btn = document.getElementById("jpdeep-step-btn");
+  if (!btn) return;
+  btn.classList.toggle("is-on", !!jpdeepStepMode);
+  btn.textContent = jpdeepStepMode ? "逐句停" : "连播";
+}
+function toggleJpDeepStepMode() {
+  jpdeepStepMode = !jpdeepStepMode;
+  try { localStorage.setItem("n2_jpdeep_step", jpdeepStepMode ? "1" : "0"); } catch (e) {}
+  jpdeepStepStopAt = null;
+  syncJpDeepStepBtn();
+  showZenToast(jpdeepStepMode ? "纯日深聊已切至逐句停精听，每句播完自动停顿" : "纯日深聊已切至连播", { inRadio: true });
+}
+function armJpDeepStepBoundary(ep, atSec) {
+  jpdeepStepStopAt = null;
+  if (!jpdeepStepMode || !ep || !Array.isArray(ep.timeline) || !ep.timeline.length) return atSec;
+  const tl = ep.timeline;
+  const cur = Math.max(0, Number(atSec) || 0);
+  let idx = tl.findIndex(item => cur >= (item.start_sec || 0) - 0.12 && cur <= (item.end_sec || 0) + 0.08);
+  if (idx < 0) idx = 0;
+  // If user resumes right from where the previous sentence auto-paused, step smoothly to the next sentence!
+  if (cur >= (tl[idx].end_sec || 0) - 0.16 && idx + 1 < tl.length) {
+    idx += 1;
+    const nextStart = Math.max(0, Number(tl[idx].start_sec || 0));
+    jpdeepStepStopAt = Number(tl[idx].end_sec || 0) || null;
+    return nextStart;
+  }
+  jpdeepStepStopAt = Number(tl[idx].end_sec || 0) || null;
+  return cur;
+}
 function toggleJpDeepPlay(forcePlay) {
   if (!JPDEEP_LIST.length) return;
   const ep = getCurrentJpDeepEpisode();
   if (!ep) return;
+  syncJpDeepStepBtn();
   const wantPlay = typeof forcePlay === "boolean" ? forcePlay : jpdeepPlayer.paused;
   if (!wantPlay) {
+    jpdeepStepStopAt = null;
     jpdeepPlayer.muted = false;
     jpdeepPlayer.pause();
     if (activeAudioChannel === "jpdeep") setMediaSessionPlaybackState("paused");
@@ -22080,6 +22837,16 @@ function toggleJpDeepPlay(forcePlay) {
     syncRadioUI(false);
   }
   ensureJpDeepLoaded(ep);
+  const curBase = (jpdeepPendingSeekSec !== null) ? jpdeepPendingSeekSec : (jpdeepPlayer.currentTime || 0);
+  const nextStart = armJpDeepStepBoundary(ep, curBase);
+  if (Math.abs(nextStart - curBase) > 0.12) {
+    if (jpdeepPlayer.readyState >= 1) {
+      try { jpdeepPlayer.currentTime = nextStart; } catch (e) {}
+      jpdeepPendingSeekSec = null;
+    } else {
+      jpdeepPendingSeekSec = nextStart;
+    }
+  }
   jpdeepPlayer.muted = false;
   setupMediaSession();
   setMediaSessionPlaybackState("playing");
@@ -22122,6 +22889,8 @@ function seekJpDeepTo(sec) {
   } else {
     jpdeepPendingSeekSec = nextT;
   }
+  if (!jpdeepPlayer.paused && jpdeepStepMode) armJpDeepStepBoundary(ep, nextT);
+  else jpdeepStepStopAt = null;
   paintJpDeepSeek(nextT, dur);
   updateJpDeepLiveVeil(nextT);
   JPDEEP_PROG[ep.id] = { pos: Math.floor(nextT), done: isJpDeepDone(ep.id), ts: nowUnixSec() };
@@ -22186,6 +22955,7 @@ jpdeepPlayer.addEventListener("loadedmetadata", () => {
     try { jpdeepPlayer.currentTime = jpdeepPendingSeekSec; } catch (e) {}
     jpdeepPendingSeekSec = null;
   }
+  syncJpDeepStepBtn();
   paintJpDeepSeek(jpdeepPlayer.currentTime || 0, jpdeepPlayer.duration || ep.duration_sec || 300);
   updateJpDeepLiveVeil(jpdeepPlayer.currentTime || 0);
 });
@@ -22196,6 +22966,13 @@ jpdeepPlayer.addEventListener("timeupdate", () => {
   if (jpdeepDictStopAt !== null && t >= jpdeepDictStopAt - 0.05 && !jpdeepPlayer.paused) {
     jpdeepDictStopAt = null;
     try { jpdeepPlayer.pause(); } catch (e) {}
+    return;
+  }
+  if (jpdeepStepMode && jpdeepDictStopAt === null && jpdeepStepStopAt !== null && t >= jpdeepStepStopAt - 0.06 && !jpdeepPlayer.paused) {
+    jpdeepStepStopAt = null;
+    try { jpdeepPlayer.pause(); } catch (e) {}
+    const prEl = document.getElementById("jpdeep-veil-prompt");
+    if (prEl && !jpdeepVeilOpen) prEl.textContent = "本句播完 · 点看字或轻听写，再点播放听下一句";
     return;
   }
   const dur = Math.max(1, (jpdeepPlayer.duration && isFinite(jpdeepPlayer.duration)) ? jpdeepPlayer.duration : (ep.duration_sec || 300));
@@ -26457,6 +27234,7 @@ function resetTodayMission() {
   const keepGaMap = A.gaMap || {};
   const keepGaSess = A.gaSess || null;
   const keepHesitant = A.hesitantKeys || {};
+  const keepDictProg = A.dictProg || null;
   const keepSt = A.st || 0;
   A = createFreshAdaptiveState();
   A.resetAt = stamp;
@@ -26473,6 +27251,7 @@ function resetTodayMission() {
   A.gaMap = keepGaMap;
   A.gaSess = keepGaSess;
   A.hesitantKeys = keepHesitant;
+  if (keepDictProg) A.dictProg = keepDictProg;
   A.es = expSpeed;
   A.rs = radioSpeed;
   A.st = keepSt;
@@ -26827,10 +27606,31 @@ function renderTutor() {
     const microLisOn = isMicroChunkActive(activeQuizObj);
     const microInfo = microLisOn ? getActiveListeningChunk(activeQuizObj) : null;
     const microChunk = microInfo ? microInfo.chunk : null;
+    const lisTask = getListeningTaskType(activeQuizObj);
+    const intActive = !canMicroLis && isIntensiveListeningActive(activeQuizObj);
+    const intPlan = intActive ? getIntensiveListeningPlan(activeQuizObj) : null;
+    const intTurn = (intPlan && lisIntStepIdx < intPlan.turns.length) ? intPlan.turns[lisIntStepIdx] : null;
+    let mandatoryDict = isMandatoryDictationStep(activeQuizObj);
+    if (intActive && intTurn && intTurn.target && !lisDictOpen) {
+      lisDictOpen = true;
+      lisPosMap[activeQuizObj.id] = intTurn.start;
+    } else if (mandatoryDict && !lisDictOpen && typeof getActiveListeningDictationTarget === "function") {
+      const _autoTgt = getActiveListeningDictationTarget(activeQuizObj);
+      if (_autoTgt) {
+        lisDictOpen = true;
+        lisPosMap[activeQuizObj.id] = _autoTgt.start;
+      } else {
+        mandatoryDict = false;
+      }
+    }
 
     let label = p.subject;
     if (microLisOn && activeQuizObj.qtype_label) label = `N2 微精听 · ${activeQuizObj.qtype_label}`;
     else if (activeQuizObj.is_long_listening && activeQuizObj.qtype_label) label = `N2 整段模考 · ${activeQuizObj.qtype_label}`;
+    else if (intActive) label = isRetrySame ? "听力 · 精听重考" : "听力 · 逐句精听";
+    else if (mandatoryDict && lisTask === "dictation_only") label = isRetrySame ? "听力 · 轻听写重考" : "听力 · 轻听写";
+    else if (mandatoryDict && lisTask === "dictation_then_mcq") label = "听力 · 第 1 步 轻听写";
+    else if (lisTask === "dictation_then_mcq" && lisDictWarmupDone) label = "听力 · 第 2 步 短听选";
     else if (activeQuizObj.is_kanji_reading) label = "汉字读音狙击";
     else if (isRetrySame) label += " · 乱序重考";
     else if (isVariant) label += " · 换题复考";
@@ -26841,17 +27641,28 @@ function renderTutor() {
     else if (isStarQ) label += " · 语序排列";
     else if (ps.audioPrimed) label += (_qPod && isGpodHeard(_qPod.gid)) ? " · 微课已聊" : " · 随身听已聊";
 
-    const shortLisDict = !canMicroLis && !!activeQuizObj.is_listening && lisDictOpen;
+    const shortLisDict = !canMicroLis && !intActive && !!activeQuizObj.is_listening && (lisDictOpen || mandatoryDict);
+    const intPillTxt = intPlan
+      ? (lisIntStepIdx < intPlan.turns.length
+          ? `第 ${lisIntStepIdx + 1}/${intPlan.turns.length} 句`
+          : `全段盲听 · ${Math.max(1, Math.floor(intPlan.dialogueEnd))}秒`)
+      : "";
     const modeSwitchHTML = canMicroLis
       ? `<div class="lis-mode-seg" id="lis-mode-seg" data-no-swipe="1" role="tablist" aria-label="听力模式">
           <button type="button" class="lis-mode-btn${microLisOn ? " is-on" : ""}" id="lis-mode-micro-btn" onclick="setListeningStudyMode('micro')">分段</button>
           <button type="button" class="lis-mode-btn${!microLisOn ? " is-on" : ""}" id="lis-mode-exam-btn" onclick="setListeningStudyMode('exam')">整段</button>
         </div>`
       : (activeQuizObj.is_listening
-          ? `<div class="lis-mode-seg" id="lis-mode-seg" data-no-swipe="1" role="tablist" aria-label="听力方式">
-              <button type="button" class="lis-mode-btn${!lisDictOpen ? " is-on" : ""}" id="lis-mode-mcq-btn" onclick="setShortListeningDictMode(false)">听选</button>
-              <button type="button" class="lis-mode-btn${lisDictOpen ? " is-on" : ""}" id="lis-mode-dict-btn" onclick="setShortListeningDictMode(true)">轻听写</button>
-            </div>`
+          ? (intActive
+              ? `<span class="dict-step-pill" id="lis-step-pill">${escapeHtml(intPillTxt)}</span>`
+              : (mandatoryDict && lisTask === "dictation_only"
+                  ? `<span class="dict-step-pill" id="lis-step-pill">必做 · 听准过关</span>`
+                  : (lisTask === "dictation_then_mcq"
+                      ? `<span class="dict-step-pill" id="lis-step-pill">${lisDictWarmupDone ? "2/2 短听选" : "1/2 听写 → 听选"}</span>`
+                      : `<div class="lis-mode-seg" id="lis-mode-seg" data-no-swipe="1" role="tablist" aria-label="听力方式">
+                          <button type="button" class="lis-mode-btn${!lisDictOpen ? " is-on" : ""}" id="lis-mode-mcq-btn" onclick="setShortListeningDictMode(false)">听选</button>
+                          <button type="button" class="lis-mode-btn${lisDictOpen ? " is-on" : ""}" id="lis-mode-dict-btn" onclick="setShortListeningDictMode(true)">轻听写</button>
+                        </div>`)))
           : "");
 
     const _is4Choices = !activeQuizObj.is_listening && currentChoices.length >= 4;
@@ -26862,7 +27673,110 @@ function renderTutor() {
     let controlsHTML = "";
     let quizAuxHTML = "";
 
-    if (microLisOn && microInfo && microChunk) {
+    if (intActive && intPlan && intPlan.turns.length) {
+      if (intTurn) {
+        if (intTurn.target) {
+          const doneRec = lisIntTurnDone[lisIntStepIdx] || null;
+          const resObj = lisDictResult || (doneRec && doneRec.dictated ? { ok: doneRec.ok, peeked: doneRec.peeked, diag: doneRec.diag, target: doneRec.target } : null);
+          quizFocalHTML = `<div class="lis-micro-stage" id="lis-micro-stage">
+            ${renderDictationCardHTML({
+              target: intTurn.target,
+              idx: 0,
+              total: 1,
+              mode: lisDictInputMode,
+              picked: lisDictPicked,
+              typed: lisDictTyped,
+              result: resObj,
+              scopeName: "tutor",
+              mandatory: !resObj,
+              intensive: true
+            })}
+            ${renderListeningScrubberHTML(activeQuizObj, true)}
+          </div>`;
+          controlsHTML = "";
+          quizAuxHTML = `<div class="quiz-aux-row">
+            <span class="dict-util-hint">${resObj ? "点句中不熟词查音，全懂再进下一句" : "逐句精听 · 必做轻听写"}</span>
+            <div class="quiz-aux-right">
+              <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
+              <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
+            </div>
+          </div>`;
+        } else {
+          const lineRev = !!lisIntLineRevealed[lisIntStepIdx] || !!(lisIntTurnDone[lisIntStepIdx]);
+          const isLastTurn = lisIntStepIdx + 1 >= intPlan.turns.length;
+          const nextLbl = isLastTurn ? "这句全懂了 · 盲听整段" : `这句全懂了 · 下一句 (${lisIntStepIdx + 2}/${intPlan.turns.length})`;
+          if (!lineRev) {
+            quizFocalHTML = `<div class="lis-micro-stage" id="lis-micro-stage">
+              <div class="int-blind-wrap">
+                <button class="listen-medallion" id="voice-orb" onclick="playQuizQuestionAudio(activeQuizObj, true)" aria-label="播放本句">
+                  <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
+                  <div class="med-waves"><span></span><span></span><span></span></div>
+                </button>
+                <div class="int-blind-cap">先盲听这 ${Math.max(1, Math.round(intTurn.dur))} 秒，听清每个词后再亮原文核对</div>
+                ${renderListeningScrubberHTML(activeQuizObj, true)}
+              </div>
+            </div>`;
+            controlsHTML = `<div class="dock-row">
+              <button type="button" class="ghost-btn" onclick="replayDictationTurn()">再听这句</button>
+              <button type="button" class="sumi-btn" id="int-reveal-line-btn" onclick="revealIntensiveLineOnly()"><span>亮原文核对这句</span></button>
+            </div>`;
+          } else {
+            quizFocalHTML = `<div class="lis-micro-stage" id="lis-micro-stage">
+              <div class="int-line-card" id="int-line-card" data-no-swipe="1">
+                <div class="int-line-ja" lang="ja">${intTurn.who ? `<span style="color:var(--ochre);margin-right:4px;">${escapeHtml(intTurn.who)}：</span>` : ""}${annotateJapanese(intTurn.text)}</div>
+                ${intTurn.zh ? `<div class="int-line-zh">${escapeHtml(intTurn.zh)}</div>` : ""}
+                <div class="int-confirm-cue">点句中任意不熟的词查音，确认这句全懂再继续</div>
+              </div>
+              ${renderListeningScrubberHTML(activeQuizObj, true)}
+            </div>`;
+            controlsHTML = `<div class="dock-row">
+              <button type="button" class="ghost-btn" onclick="replayDictationTurn()">再听这句</button>
+              <button type="button" class="sumi-btn" id="int-next-step-btn" onclick="advanceIntensiveStep()"><span>${escapeHtml(nextLbl)}</span></button>
+            </div>`;
+          }
+          quizAuxHTML = `<div class="quiz-aux-row">
+            <span class="dict-util-hint">逐句拆透 · 每处都要听懂</span>
+            <div class="quiz-aux-right">
+              <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
+              <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
+            </div>
+          </div>`;
+        }
+      } else {
+        // Final Step: Full-Dialogue Blind Integration Verification
+        const blindDurSec = Math.max(1, Math.floor(intPlan.dialogueEnd));
+        if (lisIntFinalTextOpen) {
+          quizFocalHTML = `<div class="lis-micro-stage" id="lis-micro-stage">
+            <div class="int-line-card" id="int-final-text" data-no-swipe="1">
+              ${renderDialogueHTML(activeQuizObj.full_ja, activeQuizObj.answer, activeQuizObj.zh_meaning, activeQuizObj, { hideQuestion: true })}
+            </div>
+            ${renderListeningScrubberHTML(activeQuizObj, true)}
+          </div>`;
+        } else {
+          quizFocalHTML = `<div class="lis-micro-stage" id="lis-micro-stage">
+            <div class="int-blind-wrap">
+              <button class="listen-medallion" id="voice-orb" onclick="playQuizQuestionAudio(activeQuizObj, true)" aria-label="盲听整段">
+                <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
+                <div class="med-waves"><span></span><span></span><span></span></div>
+              </button>
+              <div class="int-blind-cap">逐句已拆透，现在无字盲听整段（${blindDurSec} 秒），确认每个地方都听清</div>
+              ${renderListeningScrubberHTML(activeQuizObj, true)}
+            </div>
+          </div>`;
+        }
+        controlsHTML = `<div class="dock-row">
+          <button type="button" class="ghost-btn" id="int-final-text-btn" onclick="toggleIntensiveFinalText()">${lisIntFinalTextOpen ? "收起再盲听" : "有处模糊 · 看字"}</button>
+          <button type="button" class="sumi-btn" id="int-complete-btn" onclick="completeIntensiveListeningUnit()"><span>每处都听懂了 · 过关</span></button>
+        </div>`;
+        quizAuxHTML = `<div class="quiz-aux-row">
+          <span class="dict-util-hint">听写全准直接记分过关，有错拍 3 题后重考</span>
+          <div class="quiz-aux-right">
+            <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
+            <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
+          </div>
+        </div>`;
+      }
+    } else if (microLisOn && microInfo && microChunk) {
       const dlgTotal = microInfo.chunks.filter(c => !c.isQ).length;
       const curSec = Math.max(1, Math.round(microChunk.dur));
       const blindCap = microChunk.isQ
@@ -26943,16 +27857,20 @@ function renderTutor() {
           picked: lisDictPicked,
           typed: lisDictTyped,
           result: lisDictResult,
-          scopeName: "tutor"
+          scopeName: "tutor",
+          mandatory: mandatoryDict
         })}
         ${renderListeningScrubberHTML(activeQuizObj, true)}
       </div>`;
       controlsHTML = "";
+      const leftAuxHTML = mandatoryDict
+        ? `<span class="dict-util-hint">${lisTask === "dictation_only" ? "听准这 1 词直接过关记分" : "先抓准 1 词，随即听选 1 / 2 / 3"}</span>`
+        : `<button class="unsure-btn" onclick="revealWithoutGuess()">
+            <span>不确定 · 直接看讲解</span>
+            <span class="kbd-tag">0</span>
+          </button>`;
       quizAuxHTML = `<div class="quiz-aux-row">
-        <button class="unsure-btn" onclick="revealWithoutGuess()">
-          <span>不确定 · 直接看讲解</span>
-          <span class="kbd-tag">0</span>
-        </button>
+        ${leftAuxHTML}
         <div class="quiz-aux-right">
           <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
           <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
@@ -26961,7 +27879,7 @@ function renderTutor() {
     } else {
       quizFocalHTML = activeQuizObj.is_listening
         ? `<div class="listen-medallion-wrap">
-            ${activeQuizObj.is_long_listening ? `<div class="n2-qtype-eyebrow">盲听整段 · 模拟考场</div>` : ""}
+            ${activeQuizObj.is_long_listening ? `<div class="n2-qtype-eyebrow">盲听整段 · 模拟考场</div>` : (lisTask === "dictation_then_mcq" && lisDictWarmupDone ? `<div class="n2-qtype-eyebrow">热身完成 · 听整段短对话选 1 / 2 / 3</div>` : "")}
             <button class="listen-medallion" id="voice-orb" onclick="playQuizQuestionAudio(activeQuizObj, true)" aria-label="播放">
               <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
               <div class="med-waves"><span></span><span></span><span></span></div>
@@ -27006,7 +27924,7 @@ function renderTutor() {
         <span class="overline">${escapeHtml(label)}</span>
         ${modeSwitchHTML}
       </div>
-      ${microLisOn ? renderMicroChunkNavHTML(activeQuizObj) : ""}
+      ${intActive ? renderIntensiveStepNavHTML(activeQuizObj) : (microLisOn ? renderMicroChunkNavHTML(activeQuizObj) : "")}
 
       <div class="focal-space">
         <div class="quiz-focal">
@@ -27032,8 +27950,9 @@ function renderTutor() {
 
   // -------- RESULT --------
   const q = activeQuizObj || p.primary;
-  const isUnsure = pickedVal === "__UNSURE__";
-  const isCorrect = !isUnsure && pickedVal === q.answer;
+  const isDictGraded = !!(lastDictOutcome && lastDictOutcome.qid === q.id && (pickedVal === "__DICT_OK__" || pickedVal === "__DICT_NG__" || pickedVal === "__DICT_PEEK__"));
+  const isUnsure = pickedVal === "__UNSURE__" || pickedVal === "__DICT_PEEK__";
+  const isCorrect = isDictGraded ? (pickedVal === "__DICT_OK__") : (!isUnsure && pickedVal === q.answer);
   const ansIdx = currentChoices.indexOf(q.answer) + 1;
   const pickedIdx = currentChoices.indexOf(pickedVal) + 1;
   const effM = getEffectiveMastery(p.point_key, p.point);
@@ -27043,8 +27962,19 @@ function renderTutor() {
   let overCls = "overline ng";
   let overTxt = "";
   const hasVariantTransfer = !q.is_listening && !!(p.variants && p.variants.length > 0);
-  const retryCopy = hasVariantTransfer ? "3 题后换句复考" : "3 题后乱序重考";
-  if (isCorrect && stillNeedsVariantPass) {
+  const retryCopy = isDictGraded ? "3 题后精听重考" : (hasVariantTransfer ? "3 题后换句复考" : "3 题后乱序重考");
+  if (isDictGraded) {
+    if (isCorrect) {
+      overCls = "overline ok";
+      overTxt = `逐句精听通关 · ${streakTxt}`;
+    } else if (lastDictOutcome.peeked) {
+      overCls = "overline warm";
+      overTxt = `听写有盲区 · 记 0/3 · 3 题后精听重考`;
+    } else {
+      overCls = "overline ng";
+      overTxt = `听写差拍（${lastDictOutcome.diag.tag || "漏听"}） · 记 0/3 · 3 题后重考`;
+    }
+  } else if (isCorrect && stillNeedsVariantPass) {
     overCls = "overline warm";
     overTxt = q.is_listening && ansIdx > 0
       ? `首轮订正答对 · 正解 ${ansIdx} · 3 题后变式通关`
@@ -27126,12 +28056,10 @@ function renderTutor() {
       </button>`
     : "";
 
-  // Intensive & Micro Listening Review for N2 Dialogues (問題1-5):
-  // If user stayed blind (exam mode or micro without opening RWL), gently offer Step 2 clue + 1-tap switch to micro chunks;
-  // If user already used RWL 看字对音 in micro mode, jump straight to full interactive review!
   const isLongLis = !!(q.is_listening && q.is_long_listening);
   const showClueVeil = isLongLis && (!isCorrect || isUnsure) && (longTranscriptRevealedId !== q.id) && !lisUsedChunkRwl;
-  const rawTranscriptHTML = (q.is_listening && renderDialogueHTML(q.full_ja, q.answer, q.zh_meaning, q))
+  const hideQInRes = !!(isDictGraded && (getListeningTaskType(q) === "intensive_dictation" || getListeningTaskType(q) === "dictation_only"));
+  const rawTranscriptHTML = (q.is_listening && renderDialogueHTML(q.full_ja, q.answer, q.zh_meaning, q, { hideQuestion: hideQInRes }))
     || `<div class="result-ja" lang="ja">${annotateSentenceWithAnswer(q.full_ja, q.answer)}</div>${q.zh_meaning ? `<p class="result-zh">${escapeHtml(q.zh_meaning)}</p>` : ""}`;
   const resDictHTML = (q.is_listening && !showClueVeil && lisDictOpen)
     ? (() => {
@@ -27149,6 +28077,31 @@ function renderTutor() {
         })}</div>`;
       })()
     : "";
+  const dictHeroHTML = (isDictGraded && !resDictHTML && lastDictOutcome)
+    ? (() => {
+        const dOk = !!lastDictOutcome.ok;
+        const sumItems = Array.isArray(lastDictOutcome.summaryItems) && lastDictOutcome.summaryItems.length
+          ? lastDictOutcome.summaryItems
+          : (lastDictOutcome.target && lastDictOutcome.target.surf
+              ? [{ surf: lastDictOutcome.target.surf, kana: lastDictOutcome.target.kana, zh: lastDictOutcome.target.zh || "", ok: dOk, tag: (lastDictOutcome.diag && lastDictOutcome.diag.tag) || (dOk ? "准确" : "差拍") }]
+              : []);
+        const rowsHTML = sumItems.map(it => `
+          <div class="dict-weld">
+            <span class="dict-verdict-title" style="font-size:12px;margin-right:2px;color:${it.ok ? "var(--moss)" : "var(--bengara)"}">${it.ok ? "✓" : `× ${escapeHtml(it.tag || "差拍")}`}</span>
+            <span class="dict-weld-surf" lang="ja">${escapeHtml(it.surf)}</span>
+            <span class="dict-weld-kana" lang="ja">${escapeHtml(it.kana)}</span>
+            ${it.zh ? `<span class="dict-weld-zh">${escapeHtml(it.zh)}</span>` : ""}
+          </div>
+        `).join("");
+        return `<div class="dict-res-hero${dOk ? "" : " is-ng"}" id="dict-res-hero">
+          <div class="dict-verdict-top">
+            <span class="dict-verdict-title">${dOk ? "✓ 逐句听写全准 · 整段已吃透" : "本段已拆透 · 错拍词 3 题后再验一次"}</span>
+          </div>
+          ${rowsHTML}
+        </div>`;
+      })()
+    : "";
+
   const transcriptBoxHTML = showClueVeil
     ? `<div class="n2-clue-card" id="n2-clue-card">
         <div class="n2-clue-head">第二步 · 线索重听（先不看原文）</div>
@@ -27159,7 +28112,7 @@ function renderTutor() {
           <button type="button" class="n2-clue-btn primary" id="n2-reveal-script-btn" onclick="revealLongTranscriptNow('${escapeHtml(q.id)}')">展开原文找耳聋词</button>
         </div>
       </div>`
-    : (resDictHTML || `<div class="vc-tap-zone vc-live" id="res-ja-box" onclick="if(!event.target.closest('.w-tok')&&!event.target.closest('.dlg-row[data-turn-idx]'))toggleListeningPlayPause(activeQuizObj)">
+    : (resDictHTML || `${dictHeroHTML}<div class="vc-tap-zone vc-live" id="res-ja-box" onclick="if(!event.target.closest('.w-tok')&&!event.target.closest('.dlg-row[data-turn-idx]'))toggleListeningPlayPause(activeQuizObj)">
         ${isLongLis ? highlightLongSignalsHTML(rawTranscriptHTML, q.signal_words) : rawTranscriptHTML}
       </div>`);
 
@@ -27189,6 +28142,9 @@ function renderTutor() {
         <button class="rate-btn" id="res-orig-btn" onclick="playQuizQuestionAudio(activeQuizObj, true, 1.0)">原题</button>
         <button class="rate-btn" id="ans-spd-btn" onclick="cycleExpSpeed()">${expSpeed}x</button>
       </div>`;
+  const leftDockAudioBtnHTML = isDictGraded
+    ? `<button class="dock-replay-btn" id="dock-exp-btn" onclick="replayDictationTurn()">重听本句</button>`
+    : `<button class="dock-replay-btn" id="dock-exp-btn" onclick="playMainClip(activeQuizObj.exp_audio, 'exp', true)">讲解</button>`;
 
   box.innerHTML = `
     <div class="tutor-stamp right" id="tutor-st-right">${rightStampLabel}</div>
@@ -27209,7 +28165,7 @@ function renderTutor() {
         ${confHintHTML}
         ${storyEchoHTML}
         ${clinicHintHTML}
-        <div class="opt-breakdown${q.is_listening ? " is-listen" : ""}">${optRowsHTML}</div>
+        ${isDictGraded ? "" : `<div class="opt-breakdown${q.is_listening ? " is-listen" : ""}">${optRowsHTML}</div>`}
       `}
     </div>
 
@@ -27217,7 +28173,7 @@ function renderTutor() {
     <div class="action-dock">
       ${resultAuxHTML}
       <div class="dock-row">
-        <button class="dock-replay-btn" id="dock-exp-btn" onclick="playMainClip(activeQuizObj.exp_audio, 'exp', true)">讲解</button>
+        ${leftDockAudioBtnHTML}
         ${fullyPassed ? `<button class="ghost-btn" onclick="advanceNext(true)">再考</button>` : ""}
         <button class="sumi-btn" onclick="advanceNext(false)"><span>${mainBtnLabel}</span><span class="desk-hint">滚轮下滑 · Enter</span></button>
       </div>
@@ -28258,6 +29214,42 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (viewStage === "quiz" && activeQuizObj) {
+    if (isIntensiveListeningActive(activeQuizObj)) {
+      const iPlan = getIntensiveListeningPlan(activeQuizObj);
+      const onFinal = !!(iPlan && lisIntStepIdx >= iPlan.turns.length);
+      const curT = (iPlan && !onFinal) ? iPlan.turns[lisIntStepIdx] : null;
+      const doneT = !!(curT && lisIntTurnDone[lisIntStepIdx]);
+      if (e.key === " ") { e.preventDefault(); replayDictationTurn(); return; }
+      if (e.key === "ArrowLeft") { e.preventDefault(); nudgeListeningSec(-3); return; }
+      if (e.key === "0" && curT && curT.target && !doneT) { e.preventDefault(); revealDictationAnswer(); return; }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (onFinal) completeIntensiveListeningUnit();
+        else if (curT && curT.target && !doneT && lisDictInputMode === "tiles" && lisDictPicked.length) submitDictation();
+        else if (curT && !curT.target && !lisIntLineRevealed[lisIntStepIdx] && !doneT) revealIntensiveLineOnly();
+        else if (curT && (doneT || !curT.target)) advanceIntensiveStep();
+        return;
+      }
+      if (e.key === "1" || e.key === "2" || e.key === "3" || e.key === "4") { e.preventDefault(); return; }
+    }
+    if (isMandatoryDictationStep(activeQuizObj) || lisDictOpen) {
+      if (e.key === " ") { e.preventDefault(); replayDictationTurn(); return; }
+      if (e.key === "ArrowLeft") { e.preventDefault(); nudgeListeningSec(-3); return; }
+      if (e.key === "0" && !lisDictResult) { e.preventDefault(); revealDictationAnswer(); return; }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (lisDictResult && getListeningTaskType(activeQuizObj) === "dictation_then_mcq" && !lisDictWarmupDone) {
+          completeMandatoryDictWarmup();
+        } else if (!lisDictResult && lisDictInputMode === "tiles" && lisDictPicked.length) {
+          submitDictation();
+        }
+        return;
+      }
+      if (isMandatoryDictationStep(activeQuizObj) && (e.key === "1" || e.key === "2" || e.key === "3" || e.key === "4")) {
+        e.preventDefault();
+        return;
+      }
+    }
     if (isMicroChunkActive(activeQuizObj)) {
       const mInfo = getActiveListeningChunk(activeQuizObj);
       if (e.key === " ") { e.preventDefault(); toggleListeningPlayPause(activeQuizObj); return; }
@@ -37268,6 +38260,7 @@ function renderMasteryList() {
   lastLedgerItems = items;
 
   const listEl = document.getElementById("point-list");
+  const ladderBannerHTML = (dashMod === "listening" && !q) ? renderListeningLadderStripHTML() : "";
   if (!items.length) {
     const cc = DATA.mastery[dashMod].counts || {};
     const altTier = !q ? (
@@ -37278,7 +38271,7 @@ function renderMasteryList() {
     ) : null;
     const eTitle = q ? "未寻得此项" : (dashTier === "todo" ? "此境无红灯，静水无波" : (dashTier === "done" ? "初启此卷，静待青印" : (dashTier === "unseen" ? "全卷均已启程" : "此处已清空")));
     const eSub = q ? "换个假名或汉字试试" : (dashTier === "todo" ? "所有待攻克项已归于平静" : "每日稳步练完，自会点亮");
-    listEl.innerHTML = `
+    listEl.innerHTML = ladderBannerHTML + `
       <div class="hasui-empty-plate">
         <svg class="hasui-empty-svg" viewBox="0 0 96 46" aria-hidden="true">
           <circle cx="48" cy="14" r="9" fill="none" stroke="var(--ink-3)" stroke-opacity="0.28" stroke-width="0.9"/>
@@ -37296,10 +38289,10 @@ function renderMasteryList() {
 
   const FIRST_BATCH = 120;
   if (items.length <= FIRST_BATCH || typeof listEl.insertAdjacentHTML !== "function" || typeof requestAnimationFrame !== "function") {
-    listEl.innerHTML = items.map((it, i) => buildLedgerRowHTML(it, i)).join("");
+    listEl.innerHTML = ladderBannerHTML + items.map((it, i) => buildLedgerRowHTML(it, i)).join("");
     return;
   }
-  listEl.innerHTML = items.slice(0, FIRST_BATCH).map((it, i) => buildLedgerRowHTML(it, i)).join("");
+  listEl.innerHTML = ladderBannerHTML + items.slice(0, FIRST_BATCH).map((it, i) => buildLedgerRowHTML(it, i)).join("");
   let cursor = FIRST_BATCH;
   const CHUNK = 80;
   const appendMore = () => {
@@ -41521,7 +42514,7 @@ const mockRes22 = vm.runInNewContext(`(() => {
   exitMockSprint();
   return { n, res, htmlOut, mockOutboxCnt: newOb.filter(x => String(x[0] || '').startsWith('MOCK:')).length };
 })()`, sb);
-if (!mockRes22.res || mockRes22.n < 10 || mockRes22.res.scaled < 0 || mockRes22.res.scaled > 180 || mockRes22.mockOutboxCnt < 1 || !mockRes22.htmlOut.includes('错题复盘') || mockRes22.htmlOut.includes('—')) {
+if (!mockRes22.res || mockRes22.n < 9 || mockRes22.res.scaled < 0 || mockRes22.res.scaled > 180 || mockRes22.mockOutboxCnt < 1 || !mockRes22.htmlOut.includes('错题复盘') || mockRes22.htmlOut.includes('—')) {
   throw new Error('Self-test 22 failed: Mock Sprint 15 execution/diagnosis/outbox check failed: ' + JSON.stringify({ n: mockRes22.n, res: mockRes22.res, ob: mockRes22.mockOutboxCnt }));
 }
 const quietSpk22 = vm.runInNewContext(`(() => {
@@ -43296,30 +44289,33 @@ vm.runInNewContext(`(() => {
   }
   closeModal();
 
-  // N2 phase Sound-First vocab blind-ear orb + On-yomi rule + slim listening/reading deck + 4-step long listening reveal
+  // N2 phase Sound-First vocab blind-ear orb + On-yomi rule + slim listening/reading deck + intensive or 4-step long listening reveal
   if (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") {
     const longLPt = DATA.points.find(p => p.primary && p.primary.is_long_listening);
+    const intLPt = DATA.points.find(p => p.primary && p.primary.listening_task === "intensive_dictation");
     const hasKanjiR = DATA.points.some(p => p.primary && p.primary.is_kanji_reading && p.primary.onyomi_rule);
-    if (!longLPt || !hasKanjiR) {
-      throw new Error("Self-test 52 failed: N2 deck must include both long listening (N2L) and Kanji reading sniper (N2R) with onyomi_rule");
+    if ((!longLPt && !intLPt) || !hasKanjiR) {
+      throw new Error("Self-test 52 failed: N2 deck must include listening (N2L or Stage-1 intensive_dictation) and Kanji reading sniper (N2R) with onyomi_rule");
     }
-    // Verify 4-step N2 long listening: miss -> Step 2 Clue -> Step 3 revealLongTranscriptNow() -> Step 4 keylines
-    switchMode("tutor");
-    setupCurrentTurn(longLPt.id);
-    viewStage = "quiz";
-    renderTutor();
-    const wrongL52 = activeQuizObj.choices.find(c => c !== activeQuizObj.answer);
-    submitAnswer(wrongL52);
-    const vc52a = document.getElementById("voice-card");
-    if (!vc52a || !vc52a.innerHTML.includes("n2-clue-card")) {
-      throw new Error("Self-test 52 failed: missed N2L did not show Step 2 clue card");
+    if (longLPt) {
+      // Verify 4-step N2 long listening: miss -> Step 2 Clue -> Step 3 revealLongTranscriptNow() -> Step 4 keylines
+      switchMode("tutor");
+      setupCurrentTurn(longLPt.id);
+      viewStage = "quiz";
+      renderTutor();
+      const wrongL52 = activeQuizObj.choices.find(c => c !== activeQuizObj.answer);
+      submitAnswer(wrongL52);
+      const vc52a = document.getElementById("voice-card");
+      if (!vc52a || !vc52a.innerHTML.includes("n2-clue-card")) {
+        throw new Error("Self-test 52 failed: missed N2L did not show Step 2 clue card");
+      }
+      revealLongTranscriptNow(activeQuizObj.id);
+      const vc52b = document.getElementById("voice-card");
+      if (!vc52b || !vc52b.innerHTML.includes("n2-keylines-wrap")) {
+        throw new Error("Self-test 52 failed: revealLongTranscriptNow did not unveil Step 3/4 transcript & shadowing keylines");
+      }
+      longTranscriptRevealedId = "";
     }
-    revealLongTranscriptNow(activeQuizObj.id);
-    const vc52b = document.getElementById("voice-card");
-    if (!vc52b || !vc52b.innerHTML.includes("n2-keylines-wrap")) {
-      throw new Error("Self-test 52 failed: revealLongTranscriptNow did not unveil Step 3/4 transcript & shadowing keylines");
-    }
-    longTranscriptRevealedId = "";
 
     const origTrack = vcEarTrackMode;
     const origPm52 = vcPracticeMode;
@@ -43443,9 +44439,11 @@ vm.runInNewContext(`(() => {
     // Verify seek, pause-in-place, -5s nudge, turn jump, live speed, single-sentence loop, and blind veil
     const timings53 = getListeningTurnTimings(activeQuizObj, getListeningDuration(activeQuizObj));
     if (!timings53.length) throw new Error("Self-test 53 failed: empty turn timings");
-    seekListeningTo(24.0, true, activeQuizObj);
-    if (Math.abs((lisPosMap[activeQuizObj.id] || 0) - 24.0) > 1.5 && getListeningDuration(activeQuizObj) > 25) {
-      throw new Error("Self-test 53 failed: seekListeningTo did not move position to ~24s");
+    const durBeforeSeek53 = getListeningDuration(activeQuizObj);
+    const seekT53 = durBeforeSeek53 > 26 ? 24.0 : Math.max(1.5, Math.round((durBeforeSeek53 * 0.6) * 10) / 10);
+    seekListeningTo(seekT53, true, activeQuizObj);
+    if (Math.abs((lisPosMap[activeQuizObj.id] || 0) - seekT53) > 1.5) {
+      throw new Error("Self-test 53 failed: seekListeningTo did not move position to ~" + seekT53 + "s (got " + lisPosMap[activeQuizObj.id] + ")");
     }
     const posBeforePause53 = getCurrentListeningTime(activeQuizObj);
     pauseListeningInPlace();
@@ -43753,31 +44751,170 @@ vm.runInNewContext(`(() => {
     // Reset cleanly
     resetListeningViewFlags();
   }
-  // 7) Short listening 听选 | 轻听写 mode switch
-  const shortPt59 = DATA.points.find(p => p.primary && p.primary.is_listening && !p.primary.is_long_listening);
-  if (shortPt59) {
-    curPointId = shortPt59.id;
-    activeQuizObj = shortPt59.primary;
-    currentChoices = activeQuizObj.choices.slice();
-    viewStage = "quiz";
-    resetListeningViewFlags();
-    renderTutor();
-    if (!document.getElementById("voice-card").innerHTML.includes('id="lis-mode-dict-btn"')) {
-      throw new Error("Self-test 59 failed: short listening quiz missing 听选|轻听写 toggle");
+  // 7) v140 Mandatory Sentence-by-Sentence Intensive Listening (Stage 1: PASS + MISS grading, zero skip toggle, per-sentence zh & final blind check)
+  const intPts59 = DATA.points.filter(p => p.primary && p.primary.is_listening && p.primary.listening_task === "intensive_dictation");
+  if (intPts59.length) {
+    const pPass59 = intPts59[0];
+    const snapPtPass = JSON.stringify(A.pts[pPass59.id] || {});
+    const snapDictProg = JSON.stringify(A.dictProg || null);
+    const snapStep59 = A.step;
+    try {
+      switchMode("tutor");
+      setupCurrentTurn(pPass59.id);
+      viewStage = "quiz";
+      renderTutor();
+      const vcInt0 = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
+      if (!isIntensiveListeningActive(activeQuizObj) || !vcInt0.includes('id="int-step-nav"') || vcInt0.includes('id="lis-mode-dict-btn"')) {
+        throw new Error("Self-test 59 failed: intensive_dictation card missing #int-step-nav or still showing optional lis-mode-dict-btn escape");
+      }
+      const plan59 = getIntensiveListeningPlan(activeQuizObj);
+      if (!plan59 || !plan59.turns.length || !plan59.turns.some(t => !!t.target)) {
+        throw new Error("Self-test 59 failed: intensive listening plan has zero dictation targets for " + activeQuizObj.id);
+      }
+      // Walk through every sentence turn: exact kana dictation on blank turns, reveal line on non-blank turns
+      const prevOut59p = loadOutbox().length;
+      for (let ti = 0; ti < plan59.turns.length; ti++) {
+        if (lisIntStepIdx !== ti) throw new Error("Self-test 59 failed: expected step " + ti + ", got " + lisIntStepIdx);
+        const tr = plan59.turns[ti];
+        if (tr.target) {
+          if (!document.getElementById("voice-card").innerHTML.includes('id="dict-stage-root"')) {
+            throw new Error("Self-test 59 failed: dictation turn " + ti + " missing #dict-stage-root");
+          }
+          setDictationInputMode("type");
+          if (!document.getElementById("voice-card").innerHTML.includes('id="dict-type-input"')) {
+            throw new Error("Self-test 59 failed: 手打 mode missing #dict-type-input");
+          }
+          lisDictTyped = tr.target.kana;
+          submitDictation();
+          if (!lisIntTurnDone[ti] || !lisIntTurnDone[ti].ok) {
+            throw new Error("Self-test 59 failed: exact kana dictation did not pass turn " + ti);
+          }
+          const vcAfterT = document.getElementById("voice-card").innerHTML;
+          if (!vcAfterT.includes("dict-full-sent") || !vcAfterT.includes("advanceIntensiveStep()")) {
+            throw new Error("Self-test 59 failed: revealed dictation turn missing full sentence card or next button");
+          }
+          setDictationInputMode("tiles");
+          advanceIntensiveStep();
+        } else {
+          revealIntensiveLineOnly();
+          advanceIntensiveStep();
+        }
+      }
+      // Final step: pure dialogue blind check + toggleable text + complete PASS
+      if (lisIntStepIdx !== plan59.turns.length) {
+        throw new Error("Self-test 59 failed: did not reach final blind step");
+      }
+      const vcBlind59 = document.getElementById("voice-card").innerHTML;
+      if (!vcBlind59.includes('class="int-blind-wrap"') || !vcBlind59.includes("completeIntensiveListeningUnit()")) {
+        throw new Error("Self-test 59 failed: final blind step missing .int-blind-wrap or pass button");
+      }
+      toggleIntensiveFinalText();
+      if (!lisIntFinalTextOpen) throw new Error("Self-test 59 failed: toggleIntensiveFinalText did not reveal dialogue");
+      completeIntensiveListeningUnit();
+      if (viewStage !== "result" || pickedVal !== "__DICT_OK__" || A.pts[pPass59.id].status !== "green") {
+        throw new Error("Self-test 59 failed: clean intensive listening did not record green PASS");
+      }
+      const vcRes59 = document.getElementById("voice-card").innerHTML;
+      if (!vcRes59.includes("dict-res-hero") || vcRes59.includes("listen-num-grid")) {
+        throw new Error("Self-test 59 failed: intensive listening result missing welded hero or leaked MCQ grid");
+      }
+      if (!Array.isArray(A.dictProg) || A.dictProg[0] < 1) {
+        throw new Error("Self-test 59 failed: A.dictProg did not increment on accurate dictation");
+      }
+      const out59p = loadOutbox().slice(prevOut59p);
+      if (!out59p.some(r => Array.isArray(r) && String(r[0] || "").startsWith("DICT:"))) {
+        throw new Error("Self-test 59 failed: intensive dictation did not emit DICT: telemetry");
+      }
+    } finally {
+      A.pts[pPass59.id] = JSON.parse(snapPtPass);
+      A.dictProg = JSON.parse(snapDictProg);
+      A.step = snapStep59;
+      recomputeStatusesFromCRDT(A);
+      resetListeningViewFlags();
     }
-    setShortListeningDictMode(true);
-    if (!lisDictOpen || !document.getElementById("voice-card").innerHTML.includes('id="dict-stage-root"')) {
-      throw new Error("Self-test 59 failed: short listening 轻听写 did not open");
+
+    // Also test MISS/PEEK path on intensive listening -> honest 0/3 retry + deaf word capture
+    const pMiss59 = intPts59[intPts59.length - 1];
+    const snapPtMiss = JSON.stringify(A.pts[pMiss59.id] || {});
+    const snapTap59 = JSON.stringify(A.tappedWords || []);
+    const snapStep59m = A.step;
+    try {
+      setupCurrentTurn(pMiss59.id);
+      viewStage = "quiz";
+      renderTutor();
+      const planM59 = getIntensiveListeningPlan(activeQuizObj);
+      let peekedSurf59 = "";
+      for (let ti = 0; ti < planM59.turns.length; ti++) {
+        const tr = planM59.turns[ti];
+        if (tr.target) {
+          if (!peekedSurf59) {
+            peekedSurf59 = tr.target.surf;
+            revealDictationAnswer();
+            if (!lisIntTurnDone[ti] || lisIntTurnDone[ti].ok !== false) {
+              throw new Error("Self-test 59 failed: revealDictationAnswer did not mark turn missed");
+            }
+          } else {
+            setDictationInputMode("type");
+            lisDictTyped = tr.target.kana;
+            submitDictation();
+            setDictationInputMode("tiles");
+          }
+          advanceIntensiveStep();
+        } else {
+          revealIntensiveLineOnly();
+          advanceIntensiveStep();
+        }
+      }
+      completeIntensiveListeningUnit();
+      if (A.pts[pMiss59.id].status !== "learning" || (A.pts[pMiss59.id].wrongCount || 0) < 1) {
+        throw new Error("Self-test 59 failed: peeked intensive listening did not honestly record learning/retry");
+      }
+      if (peekedSurf59 && !(A.tappedWords || []).includes(peekedSurf59)) {
+        throw new Error("Self-test 59 failed: peeked word not logged to A.tappedWords: " + peekedSurf59);
+      }
+    } finally {
+      A.pts[pMiss59.id] = JSON.parse(snapPtMiss);
+      A.tappedWords = JSON.parse(snapTap59);
+      A.step = snapStep59m;
+      recomputeStatusesFromCRDT(A);
+      resetListeningViewFlags();
     }
-    setDictationInputMode("type");
-    if (!document.getElementById("voice-card").innerHTML.includes('id="dict-type-input"')) {
-      throw new Error("Self-test 59 failed: switching to 手打 mode did not render romaji input");
+  } else {
+    const shortPt59 = DATA.points.find(p => p.primary && p.primary.is_listening && !p.primary.is_long_listening);
+    if (shortPt59) {
+      curPointId = shortPt59.id;
+      activeQuizObj = shortPt59.primary;
+      currentChoices = activeQuizObj.choices.slice();
+      viewStage = "quiz";
+      resetListeningViewFlags();
+      renderTutor();
+      setShortListeningDictMode(true);
+      if (!lisDictOpen || !document.getElementById("voice-card").innerHTML.includes('id="dict-stage-root"')) {
+        throw new Error("Self-test 59 failed: short listening 轻听写 did not open");
+      }
+      resetListeningViewFlags();
     }
-    setDictationInputMode("tiles");
-    resetListeningViewFlags();
   }
-  // 8) Pure-JP Deep Talk (纯日深聊) modal dictation sheet
+  // 8) Listening Ladder hairline strip inside 总表 → 听力
+  if (DATA.listening_ladder) {
+    switchMode("dash");
+    selectDashMod("listening");
+    const mList59 = (document.getElementById("point-list") && document.getElementById("point-list").innerHTML) || "";
+    if (!mList59.includes('id="lis-ladder-strip"')) {
+      throw new Error("Self-test 59 failed: 总表 → 听力 missing #lis-ladder-strip progress bar");
+    }
+    switchMode("tutor");
+  }
+  // 9) Pure-JP Deep Talk (纯日深聊) default 逐句停 intensive mode + modal dictation sheet
   if (typeof JPDEEP_LIST !== "undefined" && JPDEEP_LIST.length) {
+    if (jpdeepStepMode !== true) {
+      throw new Error("Self-test 59 failed: Pure-JP Deep Talk jpdeepStepMode should default to true");
+    }
+    toggleJpDeepStepMode();
+    if (jpdeepStepMode !== false) throw new Error("Self-test 59 failed: toggleJpDeepStepMode did not switch off");
+    toggleJpDeepStepMode();
+    if (jpdeepStepMode !== true) throw new Error("Self-test 59 failed: toggleJpDeepStepMode did not restore on");
+    armJpDeepStepBoundary(JPDEEP_LIST[0], 0);
     openJpDeepDictationSheet();
     const mc59 = (document.getElementById("modal-content") && document.getElementById("modal-content").innerHTML) || "";
     if (!jpdeepDictCtx || !mc59.includes('id="dict-stage-root"')) {

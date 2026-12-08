@@ -1329,6 +1329,89 @@ def get_n2_radio_stories_for_day(
     }
 
 
+def compute_listening_ladder_stage(
+    sla_telemetry: dict[str, Any] | None = None,
+    study_date_tag: str = "",
+    is_final_sprint: bool = False,
+) -> dict[str, Any]:
+    """
+    Evidence-based 3-stage Listening Decoding Ladder (Matthews & Cheng 2015; Vandergrift & Goh 2012):
+      - Stage 1 (dictation_foundation): Short mandatory micro-dictation first, ZERO forced 60-90s N2L long dialogues!
+        Auto-unlocks Stage 2 once cumulative dictation ok >= 24 with >= 70% rolling accuracy (or >= 36 ok).
+      - Stage 2 (bridge_unlock): Short mandatory dictation + 1 N2L segmented micro-listening placed LAST.
+        Auto-unlocks Stage 3 once cumulative dictation ok >= 80 with >= 75% rolling accuracy (or >= 110 ok / final sprint).
+      - Stage 3 (n2_exam_ready): Short dictation ear-sharpener + 2-4 N2L authentic long dialogues for JLPT exam stamina.
+    """
+    day_tag = str(study_date_tag or "").replace("-", "")[:8]
+    sprint_flag = bool(
+        is_final_sprint
+        or ("20270613" <= day_tag <= "20270704")
+        or ("20271115" <= day_tag <= "20271205")
+    )
+    dst = (sla_telemetry or {}).get("dictation") if isinstance(sla_telemetry, dict) else {}
+    dst = dst if isinstance(dst, dict) else {}
+    dict_ok = max(0, int(dst.get("ok") or 0))
+    dict_total = max(dict_ok, int(dst.get("total") or 0))
+    recent = [1 if x else 0 for x in (dst.get("recent") or []) if x in (0, 1, True, False)][-20:]
+    if len(recent) >= 6:
+        dict_acc = round(sum(recent) / len(recent), 3)
+    elif dict_total > 0:
+        dict_acc = round(dict_ok / dict_total, 3)
+    else:
+        dict_acc = 0.0
+
+    if sprint_flag or (dict_ok >= 80 and dict_acc >= 0.75) or dict_ok >= 110:
+        stage = 3
+        code = "n2_exam_ready"
+        label = "三阶 · N2 长听实战"
+        next_goal_ok = 0
+        next_goal_acc = 0.0
+        hint = "短对话逐句精听保锐度 + N2 长对话冲刺考场耐力"
+    elif (dict_ok >= 24 and dict_acc >= 0.70) or dict_ok >= 36:
+        stage = 2
+        code = "bridge_unlock"
+        label = "二阶 · 逐句精听 + N2 分段"
+        next_goal_ok = 80
+        next_goal_acc = 0.75
+        hint = "每天 1 篇短对话逐句精听热身后，压轴 1 篇 N2 分段微精听"
+    else:
+        stage = 1
+        code = "dictation_foundation"
+        label = "一阶 · 短句逐句精听"
+        next_goal_ok = 24
+        next_goal_acc = 0.70
+        hint = "每天只精听 2 篇 10 到 15 秒短对话（逐句必做听写 + 盲听验收），听准 24 词且正确率 ≥70% 自动解锁 N2 分段精听"
+
+    return {
+        "stage": stage,
+        "code": code,
+        "label": label,
+        "dict_ok": dict_ok,
+        "dict_total": dict_total,
+        "dict_acc": dict_acc,
+        "recent_n": len(recent),
+        "next_goal_ok": next_goal_ok,
+        "next_goal_acc": next_goal_acc,
+        "hint": hint,
+    }
+
+
+def _tag_listening_task(p: dict[str, Any], task_type: str) -> dict[str, Any]:
+    """Attach listening_task ('intensive_dictation' | 'micro_long') cleanly without mutating bank."""
+    c = dict(p)
+    c["listening_task"] = task_type
+    if isinstance(c.get("primary"), dict):
+        pr = dict(c["primary"])
+        pr["listening_task"] = task_type
+        c["primary"] = pr
+    if isinstance(c.get("variants"), list) and c["variants"]:
+        c["variants"] = [
+            ({**v, "listening_task": task_type} if isinstance(v, dict) else v)
+            for v in c["variants"]
+        ]
+    return c
+
+
 def select_n2_daily_quiz_deck(
     n2_day: int,
     n2_bank: list[dict[str, Any]],
@@ -1340,14 +1423,19 @@ def select_n2_daily_quiz_deck(
     n2_kanji_reading: list[dict[str, Any]] | None = None,
     listening_status_map: dict[str, dict[str, Any]] | None = None,
     vocab_status_map: dict[str, dict[str, Any]] | None = None,
+    sla_telemetry: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """
-    Build the light, sound-first July-2027 JLPT N2 daily quiz deck (post-N3 redesign):
-      - Europe travel floor (12/14-01/09): 10 cards/day (~5 min; 2 grammar + 3 Kanji reading + 1 long listening + 2 quick listening + 2 review)
-      - Steady July-N2 climb (normal days): 15 cards/day (~10-12 min; 4 grammar [1-2 brand-new teach-first + due review] + 5 Kanji reading snipers + 2 long N2 listening [問題1-5] + 2 quick listening + 2 vocab/henkei)
-      - Final 21-day pre-exam sprint (2027-06-13..07-04 & 2027-11-15..12-05):
-        24 cards/day (6 grammar + 6 Kanji reading + 4 long listening + 4 quick listening + 4 vocab/henkei).
-    Zero bloated 60-card grind; deep Socratic grammar sparring lives in ChatGPT/Gemini via the One-Tap Director Bridge!
+    Build the ultra-focused July-2027 JLPT N2 daily quiz deck with 3-Stage Intensive Listening & Mandatory Dictation:
+      - Stage 1 (dictation_foundation, default until 24 accurate sentence dictations @ >=70%):
+          Normal (13 cards): 4 grammar + 5 Kanji reading + 2 ultra-focused 10-15s intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
+          Travel (9 cards): 2 grammar + 3 Kanji reading + 2 intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
+      - Stage 2 (bridge_unlock, auto-unlocked once dict_ok >= 24 @ >=70%):
+          Normal (13 cards): 4 grammar + 5 Kanji reading + 1 short intensive_dictation + 1 N2L segmented micro-listening (last) + 1 henkei + 1 vocab.
+          Travel (9 cards): 2 grammar + 3 Kanji reading + 1 short intensive_dictation + 1 N2L segmented (last) + 1 henkei + 1 vocab.
+      - Stage 3 (n2_exam_ready / Final 21-day sprint):
+          Normal (14 cards): 4 grammar + 5 Kanji reading + 1 short intensive_dictation + 2 N2L + 1 henkei + 1 vocab.
+          Sprint (22 cards): 6 grammar + 6 Kanji reading + 2 short intensive_dictation + 4 N2L + 2 henkei + 2 vocab.
     """
     try:
         from fsrs_engine import is_leech_item, item_retrievability_on_day
@@ -1362,24 +1450,47 @@ def select_n2_daily_quiz_deck(
         ("20270613" <= day_tag <= "20270704")
         or ("20271115" <= day_tag <= "20271205")
     )
+    ladder = compute_listening_ladder_stage(
+        sla_telemetry=sla_telemetry,
+        study_date_tag=day_tag,
+        is_final_sprint=is_final_sprint,
+    )
+    ladder_stage = int(ladder["stage"])
+
     if is_travel_floor:
-        cap = 10
+        cap = 9
         n2_gram_budget = 2
-        long_lis_quota = 1
         kanji_read_quota = 3
-        bridge_quotas = {"听力": 2, "活用": 1, "词汇": 1}
+        if ladder_stage == 1:
+            long_lis_quota = 0
+            short_int_quota = 2
+        else:
+            long_lis_quota = 1
+            short_int_quota = 1
+        bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
     elif is_final_sprint:
-        cap = 24
+        cap = 22
         n2_gram_budget = 6
-        long_lis_quota = 4
         kanji_read_quota = 6
-        bridge_quotas = {"听力": 4, "活用": 2, "词汇": 2}
+        long_lis_quota = 4
+        short_int_quota = 2
+        bridge_quotas = {"听力": short_int_quota, "活用": 2, "词汇": 2}
     else:
-        cap = 15
         n2_gram_budget = 4
-        long_lis_quota = 1
         kanji_read_quota = 5
-        bridge_quotas = {"听力": 3, "活用": 1, "词汇": 1}
+        if ladder_stage == 1:
+            cap = 13
+            long_lis_quota = 0
+            short_int_quota = 2
+        elif ladder_stage == 2:
+            cap = 13
+            long_lis_quota = 1
+            short_int_quota = 1
+        else:
+            cap = 14
+            long_lis_quota = 2
+            short_int_quota = 1
+        bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
 
     lis_map = listening_status_map if listening_status_map is not None else n2_status_map
     voc_map = vocab_status_map if vocab_status_map is not None else n2_status_map
@@ -1525,8 +1636,33 @@ def select_n2_daily_quiz_deck(
             _add(p)
             gram_added += 1
 
-    # 4. Priority Pillar #1: N2 Authentic 45-90s Multi-Turn Listening (問題1-5)
-    # Uses real listening_status_map so missed N2L items return immediately, while cleanly passed yesterday & 3/3 green rest!
+    # 4. Priority Pillar #1: Chinese-Speaker Kanji Reading Snipers (zero meaning-guess loophole!)
+    kr_pool = list(n2_kanji_reading if n2_kanji_reading is not None else (build_n2_kanji_reading_points() if build_n2_kanji_reading_points else []))
+    if kr_pool and kanji_read_quota > 0:
+        rot_k = ((raw_day - 1) * kanji_read_quota) % len(kr_pool)
+        rotated_kr = kr_pool[rot_k:] + kr_pool[:rot_k]
+        rotated_kr.sort(
+            key=lambda p: _status_priority_tier(voc_map.get(p["point_key"]) or voc_map.get(p["id"]))
+        )
+        _eligible_kr = [p for p in rotated_kr if _status_priority_tier(voc_map.get(p["point_key"]) or voc_map.get(p["id"])) != 3]
+        for p in (_eligible_kr or rotated_kr)[:kanji_read_quota]:
+            _add(p)
+
+    # 5. Priority Pillar #2: Short Listening Intensive Sentence-by-Sentence Dictation First
+    # Always added BEFORE N2L long listening so the ear decodes short 10-15s dialogues cleanly first!
+    for subj, q_need in bridge_quotas.items():
+        pool = [p for p in n3_bridge_candidates if p.get("subject") == subj and p["id"] not in chosen_ids]
+        added = 0
+        for p in pool:
+            if added >= q_need or len(chosen) >= cap:
+                break
+            if subj == "听力":
+                _add(_tag_listening_task(p, "intensive_dictation"))
+            else:
+                _add(p)
+            added += 1
+
+    # 6. Priority Pillar #3: N2 Authentic 45-90s Multi-Turn Listening (Stage 2 & 3 ONLY; always AFTER short intensive listening!)
     long_pool = list(n2_long_listening if n2_long_listening is not None else (build_n2_long_listening_points() if build_n2_long_listening_points else []))
     if long_pool and long_lis_quota > 0:
         rot = ((raw_day - 1) * long_lis_quota) % len(long_pool)
@@ -1540,42 +1676,20 @@ def select_n2_daily_quiz_deck(
         )
         _eligible_long = [p for p in rotated_long if _status_priority_tier(lis_map.get(p["point_key"]) or lis_map.get(p["id"])) != 3]
         for p in (_eligible_long or rotated_long)[:long_lis_quota]:
-            _add(p)
+            _add(_tag_listening_task(p, "micro_long"))
 
-    # 5. Priority Pillar #2: Chinese-Speaker Kanji Reading Snipers (zero meaning-guess loophole!)
-    # Uses real vocab_status_map so missed N2R words return first, while cleanly passed yesterday & 3/3 green rest!
-    kr_pool = list(n2_kanji_reading if n2_kanji_reading is not None else (build_n2_kanji_reading_points() if build_n2_kanji_reading_points else []))
-    if kr_pool and kanji_read_quota > 0:
-        rot_k = ((raw_day - 1) * kanji_read_quota) % len(kr_pool)
-        rotated_kr = kr_pool[rot_k:] + kr_pool[:rot_k]
-        rotated_kr.sort(
-            key=lambda p: _status_priority_tier(voc_map.get(p["point_key"]) or voc_map.get(p["id"]))
-        )
-        _eligible_kr = [p for p in rotated_kr if _status_priority_tier(voc_map.get(p["point_key"]) or voc_map.get(p["id"])) != 3]
-        for p in (_eligible_kr or rotated_kr)[:kanji_read_quota]:
-            _add(p)
-
-    # 6. Priority Pillar #3: N3/N2 Quick Listening Contractions/Keigo + Light Henkei/Vocab Bridge
-    for subj, q_need in bridge_quotas.items():
-        pool = [p for p in n3_bridge_candidates if p.get("subject") == subj and p["id"] not in chosen_ids]
-        added = 0
-        for p in pool:
-            if added >= q_need or len(chosen) >= cap:
-                break
-            _add(p)
-            added += 1
-
-    # 7. Clean spillover if any slot remains (strictly avoid bouncing clean_yesterday items!)
+    # 7. Clean spillover if any slot remains (strictly avoid bouncing clean_yesterday items; never sneak N2L into Stage 1!)
     for p in kr_pool:
         if len(chosen) >= cap:
             break
         if _status_priority_tier(voc_map.get(p["point_key"]) or voc_map.get(p["id"])) not in (3, 4):
             _add(p)
-    for p in long_pool:
-        if len(chosen) >= cap:
-            break
-        if _status_priority_tier(lis_map.get(p["point_key"]) or lis_map.get(p["id"])) not in (3, 4):
-            _add(p)
+    if ladder_stage >= 2:
+        for p in long_pool:
+            if len(chosen) >= cap:
+                break
+            if _status_priority_tier(lis_map.get(p["point_key"]) or lis_map.get(p["id"])) not in (3, 4):
+                _add(_tag_listening_task(p, "micro_long"))
     for p in unlocked:
         if len(chosen) >= cap:
             break
@@ -1591,7 +1705,10 @@ def select_n2_daily_quiz_deck(
                 if len(chosen) >= cap:
                     break
                 if _q:
-                    _add(_q.pop(0))
+                    _cand_sp = _q.pop(0)
+                    if _cand_sp.get("subject") == "听力":
+                        _cand_sp = _tag_listening_task(_cand_sp, "intensive_dictation")
+                    _add(_cand_sp)
 
     return chosen[:cap]
 
