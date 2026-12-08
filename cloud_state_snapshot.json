@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796699404,
+  "updatedAt": 1796708419,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -6839,10 +6839,10 @@
     },
     "2026-12-07": {
       "resetAt": 0,
-      "radioMaxSec": 1570,
+      "radioMaxSec": 2324,
       "radioPos": [
-        1570,
-        1796699404
+        2315,
+        1796707602
       ],
       "radioSig": "f2c74406",
       "greenAt": {},
@@ -6854,7 +6854,16 @@
         1.0,
         1
       ],
-      "radioChapEng": "0:0:0:0:0:10,0:0:0:0:0:10,3:100:711:1:0:10,3:100:445:0:0:10,0:8:3:0:0:10,0:0:0:0:0:10,0:0:0:0:0:10"
+      "radioDone": 1796707373,
+      "radioChapEng": "0:0:0:0:0:10,0:0:0:0:0:10,3:100:711:1:0:10,3:100:445:0:0:10,3:100:249:0:0:10,3:100:185:0:0:10,3:100:323:0:0:10",
+      "mediaEng": {
+        "d": [
+          "jpdeep_ep02",
+          2,
+          20,
+          20
+        ]
+      }
     }
   },
   "masteryOverrides": {
@@ -10474,65 +10483,16 @@
       "contexts": [
         "N2L-001"
       ]
+    },
+    "未確認": {
+      "count": 21,
+      "last_ts": "2026-12-07T19:07:59-08:00",
+      "contexts": [
+        "chatgpt_pit"
+      ]
     }
   },
   "records": [
-    {
-      "id": "RV:RVR-N3-G93",
-      "point": "〜らしく",
-      "choice": "听后复盘:快过存疑",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:29:53.000Z"
-    },
-    {
-      "id": "RV:RVW-てってい",
-      "point": "徹底",
-      "choice": "听后复盘:快过存疑",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:29:55.000Z"
-    },
-    {
-      "id": "RV:RVR-N3-G87",
-      "point": "〜にしても",
-      "choice": "听后复盘:快过存疑",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:29:56.000Z"
-    },
-    {
-      "id": "RV:RVR-N3-G61",
-      "point": "〜ごとに",
-      "choice": "听后复盘:快过存疑",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:29:57.000Z"
-    },
-    {
-      "id": "RV:RVR-N3-G75",
-      "point": "〜ということだ",
-      "choice": "听后复盘:快过存疑",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:29:58.000Z"
-    },
-    {
-      "id": "VC-さっと",
-      "point": "さっと",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:08.000Z"
-    },
-    {
-      "id": "VC-記憶",
-      "point": "記憶",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:30:10.000Z"
-    },
     {
       "id": "VC-沈む",
       "point": "沈む",
@@ -12876,6 +12836,62 @@
       "correct": "true",
       "ask_again": "false",
       "ts": "2026-12-08T03:07:56.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v1_s3a",
+      "point": "秘鲁日裔",
+      "choice": "略听(12%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T05:14:30.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v1_s3a",
+      "point": "秘鲁日裔",
+      "choice": "认真听(72%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T05:16:58.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v1_s3b",
+      "point": "日系秘鲁菜",
+      "choice": "略听(16%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T05:18:34.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v1_s3b",
+      "point": "日系秘鲁菜",
+      "choice": "认真听(74%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T05:20:24.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v1_s4_world_rare_earth",
+      "point": "深海稀土",
+      "choice": "略听(9%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T05:21:43.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v1_s4_world_rare_earth",
+      "point": "深海稀土",
+      "choice": "认真听(73%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T05:25:09.000Z"
+    },
+    {
+      "id": "ENG:JPDEEP:jpdeep_ep02",
+      "point": "jpdeep_ep02",
+      "choice": "略听(20%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T05:32:14.000Z"
     }
   ]
 }
