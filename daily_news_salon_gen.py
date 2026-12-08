@@ -598,6 +598,14 @@ def decode_ntfy_news_chunks(messages: list[str], today_str: str) -> dict | None:
             story = json.loads(raw.decode("utf-8"))
             if isinstance(story, dict) and isinstance(story.get("turns"), list):
                 story["turns"] = _sanitize_generated_turns(story["turns"])
+                try:
+                    import n2_radio_listening_engine as _n2le
+                    if story.get("n2_echo_beats"):
+                        story["n2_echo_beats"] = _n2le.sanitize_n2_echo_beats(story.get("n2_echo_beats"))
+                    if story.get("n2_quote_anchors"):
+                        story["n2_quote_anchors"] = _n2le.sanitize_n2_quote_anchors(story.get("n2_quote_anchors"))
+                except Exception:
+                    pass
                 return story
         except Exception:
             continue

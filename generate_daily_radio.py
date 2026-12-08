@@ -68,6 +68,7 @@ from adaptive_bank import EXTRA_PRIMARY_CARDS, POINT_META
 from compose_qq_music import ensure_qq_music_assets
 from daily_news_salon_gen import maybe_generate_live_news_story, maybe_generate_live_world_finale_story
 import immersion_vocab_engine as ive
+import n2_radio_listening_engine as n2le
 from radio_dialogue_bank import MODALITY_MAP, SALON_STORIES
 import tutor_prefs
 from tutor_data import TUTOR_ITEMS
@@ -1013,6 +1014,7 @@ async def detect_voice_map(ja_sentence_rate: str = "-12%") -> dict:
     d_voice = "zh-CN-YunyangNeural"
     x_voice = "zh-CN-YunjianNeural"
     ja_voice = "ja-JP-KeitaNeural"
+    ja_f_voice = "ja-JP-NanamiNeural"
     ann_voice = "zh-CN-YunyangNeural"
 
     try:
@@ -1043,17 +1045,23 @@ async def detect_voice_map(ja_sentence_rate: str = "-12%") -> dict:
                 if cand_ja in short_names:
                     ja_voice = cand_ja
                     break
+            for cand_jaf in ("ja-JP-NanamiNeural", "ja-JP-KeitaNeural"):
+                if cand_jaf in short_names:
+                    ja_f_voice = cand_jaf
+                    break
             for cand_ann in ("zh-CN-YunyangNeural", "zh-CN-YunjianNeural", "zh-CN-YunxiNeural"):
                 if cand_ann in short_names:
                     ann_voice = cand_ann
                     break
             print(
                 f"Qiang-Qiang v47 real-pace native voices: W(文涛)={w_voice}, D(文道)={d_voice}, "
-                f"X(子东)={x_voice}, JA={ja_voice}, ANN={ann_voice}, ja_rate={w_ja_rate}"
+                f"X(子东)={x_voice}, JA={ja_voice}/{ja_f_voice}, ANN={ann_voice}, ja_rate={w_ja_rate}"
             )
         except Exception as e:
             print(f"[info] list_voices fallback to default native trio voices: {e}")
 
+    slow_ja_rate = n2le.SLOW_JA_RATE
+    nat_ja_rate = n2le.NAT_JA_RATE
     vmap = {
         # W (窦文涛): 真实演播室松弛北方口语 — 抢白(-4%) / 铺陈(-9%) / 沉吟(-14%) / 落锤(-11%)
         "W":             (w_voice, "-9%", "-1Hz"),
@@ -1065,6 +1073,8 @@ async def detect_voice_map(ja_sentence_rate: str = "-12%") -> dict:
         "W_LAND":        (w_voice, "-11%", "-1Hz"),
         "W_JA_INLINE":   (ja_voice, "-3%", "-1Hz"),
         "W_JA":          (ja_voice, w_ja_rate, "-1Hz"),
+        "W_JA_SLOW":     (ja_voice, slow_ja_rate, "-1Hz"),
+        "W_JA_NAT":      (ja_voice, nat_ja_rate, "-1Hz"),
         # D (梁文道): 温厚醇和书卷男中音 — 应答(-3%) / 从容铺陈(-8%) / 思想沉吟(-13%) / 收束落定(-10%)
         "D":             (d_voice, "-8%", "-5Hz"),
         "D_MID":         (d_voice, "-8%", "-5Hz"),
@@ -1075,6 +1085,8 @@ async def detect_voice_map(ja_sentence_rate: str = "-12%") -> dict:
         "D_LAND":        (d_voice, "-10%", "-5Hz"),
         "D_JA_INLINE":   (ja_voice, "-5%", "-4Hz"),
         "D_JA":          (ja_voice, d_ja_rate, "-4Hz"),
+        "D_JA_SLOW":     (ja_voice, slow_ja_rate, "-4Hz"),
+        "D_JA_NAT":      (ja_voice, nat_ja_rate, "-4Hz"),
         # X (许子东): 干练犀利中年学者(真实F0最高) — 短刀拆台(+0%) / 文本细读(-5%) / 反讽沉吟(-10%) / 一针见血(-7%)
         "X":             (x_voice, "-5%", "+3Hz"),
         "X_MID":         (x_voice, "-5%", "+3Hz"),
@@ -1085,11 +1097,20 @@ async def detect_voice_map(ja_sentence_rate: str = "-12%") -> dict:
         "X_LAND":        (x_voice, "-7%", "+3Hz"),
         "X_JA_INLINE":   (ja_voice, "-3%", "+2Hz"),
         "X_JA":          (ja_voice, x_ja_rate, "+2Hz"),
+        "X_JA_SLOW":     (ja_voice, slow_ja_rate, "+2Hz"),
+        "X_JA_NAT":      (ja_voice, nat_ja_rate, "+2Hz"),
+        # N2 Triple-Listening Echo voices (pure Tokyo Nanami + Keita + warm unhurried Mandarin cues)
+        "ECHO_JA_F_SLOW": (ja_f_voice, slow_ja_rate, "-1Hz"),
+        "ECHO_JA_F_NAT":  (ja_f_voice, nat_ja_rate, "+0Hz"),
+        "ECHO_JA_M_SLOW": (ja_voice, slow_ja_rate, "-1Hz"),
+        "ECHO_JA_M_NAT":  (ja_voice, nat_ja_rate, "-1Hz"),
+        "ECHO_ZH_D":      (d_voice, "-11%", "-5Hz"),
+        "ECHO_ZH_W":      (w_voice, "-11%", "-1Hz"),
         # ANN (凤凰卫视中文台导视 · 张妙阳节奏校准): 引语稳重(+0%, -2Hz) + 0.42s 招牌停顿 + 节目名醇厚落地(-5%, -3Hz)
         "ANN":           (ann_voice, "+0%", "-2Hz"),
         "ANN_SHOW":      (ann_voice, "-5%", "-3Hz"),
     }
-    for g in ("", "_MID", "_JAB", "_FAST", "_SLOW", "_LOW", "_LAND", "_JA_INLINE", "_JA"):
+    for g in ("", "_MID", "_JAB", "_FAST", "_SLOW", "_LOW", "_LAND", "_JA_INLINE", "_JA", "_JA_SLOW", "_JA_NAT"):
         vmap[f"M{g}"] = vmap[f"W{g}"]
         vmap[f"F{g}"] = vmap[f"X{g}"]
     return vmap
@@ -1219,16 +1240,16 @@ def split_mandarin_natural(
     return events
 
 
-def expand_turn_events(spk: str, val) -> list:
+def expand_turn_events(spk: str, val, enable_n2_slow_dual: bool = False) -> list:
     """
-    v40 Seamless Bilingual Co-Articulation Event Planner:
+    v40/v49 Seamless Bilingual Co-Articulation Event Planner:
     - Keeps every Mandarin sentence containing inline Japanese words (both pre-existing N5/N4
       words and newly promoted N3/N2 words) 100% INTACT as ONE unbroken `{{carrier|kana}}`
       sentence event so the Calibrated Carrier-Swap Synthesizer splices Japanese words seamlessly
       inside a single human Mandarin breath with ZERO awkward gaps or prosody drops!
-    - Only splits out genuine standalone Full Japanese demonstration sentences (e.g. after `：`
-      or containing Japanese clause punctuation `、。？！`) into dedicated `_JA` study clips
-      with a brisk, natural 0.13s breath pause.
+    - Standalone Full Japanese demonstration sentences split cleanly into `_JA` clips; when
+      `enable_n2_slow_dual=True` (2026-12-09+ N2 Triple-Listening), substantial standalone N2
+      sentences play slow (-18%) -> 0.85s -> natural N2 speed (-2%) with 0.55s breaths!
     """
     if spk in ("PAUSE", "LATCH"):
         return [(spk, float(val))]
@@ -1308,11 +1329,20 @@ def expand_turn_events(spk: str, val) -> list:
     n_segs = len(segments)
     for s_idx, (kind, seg_txt) in enumerate(segments):
         if kind == "JA_FULL":
-            if out:
-                # 0.24s cognitive mode-switch priming breath before standalone full Japanese sentence
-                out.append(("PAUSE", round(max(pending_pause, 0.24), 3)))
-            out.append((ja_full_spk, seg_txt))
-            pending_pause = 0.22 if seg_txt.endswith(("。", "！", "？")) else 0.14
+            ja_core_len = len(re.sub(r"[、。！？\s]", "", seg_txt))
+            if enable_n2_slow_dual and ja_core_len >= 11:
+                if out:
+                    out.append(("PAUSE", round(max(pending_pause, n2le.PAUSE_DUAL_LEAD), 3)))
+                out.append((f"{spk}_JA_SLOW", seg_txt))
+                out.append(("PAUSE", n2le.PAUSE_DUAL_MID))
+                out.append((f"{spk}_JA_NAT", seg_txt))
+                pending_pause = n2le.PAUSE_DUAL_TAIL
+            else:
+                if out:
+                    # 0.24s cognitive mode-switch priming breath before standalone full Japanese sentence
+                    out.append(("PAUSE", round(max(pending_pause, 0.24), 3)))
+                out.append((ja_full_spk, seg_txt))
+                pending_pause = 0.22 if seg_txt.endswith(("。", "！", "？")) else 0.14
         else:
             lead_m = re.match(r"^[\s』」）“”]*([。！？；，、：…]+)[\s『「（“”]*", seg_txt)
             if lead_m:
@@ -1435,9 +1465,14 @@ def synth_gemini_turn_sync(spk: str, text: str, out_mp3: str) -> bool:
 
 async def synth_turn(spk: str, voice_cfg: tuple, text: str, out_path: str, sem: asyncio.Semaphore) -> bool:
     voice, rate, pitch = voice_cfg[0], voice_cfg[1], (voice_cfg[2] if len(voice_cfg) > 2 else "+0Hz")
-    base_spk = spk.split("_")[0]
+    if spk == "ECHO_ZH_D":
+        base_spk = "D"
+    elif spk == "ECHO_ZH_W":
+        base_spk = "W"
+    else:
+        base_spk = spk.split("_")[0]
     async with sem:
-        if base_spk != "ANN" and GEMINI_API_KEY and genai is not None:
+        if base_spk != "ANN" and not spk.startswith("ECHO_JA_") and GEMINI_API_KEY and genai is not None:
             ok = await asyncio.to_thread(synth_gemini_turn_sync, spk, text, out_path)
             if ok:
                 return True
@@ -1446,7 +1481,7 @@ async def synth_turn(spk: str, voice_cfg: tuple, text: str, out_path: str, sem: 
         speak_txt = text.rstrip("，、：:； ")
         if not speak_txt:
             speak_txt = text.strip()
-        is_ja_clip = spk.endswith(("_JA", "_JA_INLINE"))
+        is_ja_clip = spk.endswith(("_JA", "_JA_INLINE", "_JA_SLOW", "_JA_NAT")) or spk.startswith("ECHO_JA_")
         if not is_ja_clip:
             speak_txt = apply_tts_pronunciation_fixes(speak_txt)
             speak_txt = protect_mandarin_word_boundaries(speak_txt)
@@ -1459,7 +1494,7 @@ async def synth_turn(spk: str, voice_cfg: tuple, text: str, out_path: str, sem: 
         bare_no_punct = (no_quotes.replace("\u200c", "").rstrip("。！？、 ") or no_quotes_period.replace("\u200c", ""))
         # Keep every speaker strictly on native-language fallback voices (never fall back Chinese to English or Japanese to Chinese!)
         if is_ja_clip:
-            alt_voice = "en-US-BrianMultilingualNeural"
+            alt_voice = "ja-JP-KeitaNeural" if "Nanami" in str(voice) else "ja-JP-NanamiNeural"
             alt_pitch = pitch
         elif base_spk == "ANN":
             alt_voice = "zh-CN-YunjianNeural"
@@ -1570,7 +1605,14 @@ def apply_host_vocal_timbre(arr: np.ndarray, spk_key: str) -> np.ndarray:
     """
     if np is None or len(arr) < 320:
         return arr
-    base = spk_key.split("_")[0]
+    if spk_key == "ECHO_ZH_D":
+        base = "D"
+    elif spk_key == "ECHO_ZH_W":
+        base = "W"
+    elif spk_key.startswith("ECHO_JA_"):
+        base = "ECHO_JA"
+    else:
+        base = spk_key.split("_")[0]
     spec = np.fft.rfft(arr)
     freqs = np.fft.rfftfreq(len(arr), d=1.0 / SR).astype(np.float32)
     hp = np.clip((freqs - 45.0) / 36.0, 0.0, 1.0)
@@ -1591,6 +1633,11 @@ def apply_host_vocal_timbre(arr: np.ndarray, spk_key: str) -> np.ndarray:
             _smooth_band_db(freqs, 85.0, 205.0, -1.20, 50.0)
             + _smooth_band_db(freqs, 1200.0, 2600.0, 1.55, 260.0)
             + _smooth_band_db(freqs, 3200.0, 5200.0, 0.45, 380.0)
+        )
+    elif base == "ECHO_JA":
+        eq_db = (
+            _smooth_band_db(freqs, 1900.0, 4200.0, 0.85, 360.0)
+            + _smooth_band_db(freqs, 5000.0, 7400.0, 0.35, 480.0)
         )
     elif base == "ANN":
         eq_db = (
@@ -2123,7 +2170,12 @@ async def fallback_tight_stitch_mixed(
 
 
 def host_pan_for(spk_key: str) -> float:
-    base = str(spk_key or "").split("_")[0]
+    sk = str(spk_key or "")
+    if sk == "ECHO_ZH_D":
+        return -0.14
+    if sk == "ECHO_ZH_W" or sk.startswith("ECHO_JA_"):
+        return 0.0
+    base = sk.split("_")[0]
     return float(HOST_PAN_MAP.get(base, 0.0))
 
 
@@ -2490,6 +2542,62 @@ def turns_to_expanded_events(turns: list[tuple[str, object]]) -> list[tuple[str,
     for spk, val in raw_evs:
         expanded.extend(expand_turn_events(spk, val))
     return expanded
+
+
+def expand_story_turns_with_n2(
+    turns: list[tuple[str, object]],
+    enable_n2_slow_dual: bool = False,
+    quote_anchors: list[dict[str, str]] | None = None,
+    max_dual_reads_per_act: int = 4,
+) -> tuple[list[tuple[str, object]], list[list[tuple[str, object]]], int]:
+    """
+    Expand a chapter's raw turns into:
+      1) `flat_events`: complete event list for Stage-2 TTS synthesis & signature hashing
+      2) `per_turn_events`: 1-to-1 expanded event list per raw turn (used by `_append_turns_tracked`
+         so every clip key matches Stage-2 synthesis 100% with zero timing drift)
+      3) `quote_hits`: count of matched real-person Japanese original quote anchors
+    """
+    anchors = n2le.sanitize_n2_quote_anchors(quote_anchors or []) if enable_n2_slow_dual else []
+    used_anchors: set[int] = set()
+    dual_used = 0
+    quote_hits = 0
+    per_turn_events: list[list[tuple[str, object]]] = []
+    flat_events: list[tuple[str, object]] = []
+
+    for idx, (spk, val) in enumerate(turns):
+        if spk in ("PAUSE", "LATCH"):
+            evs = [(spk, float(val))]
+            per_turn_events.append(evs)
+            flat_events.extend(evs)
+            continue
+
+        txt = str(val)
+        allow_dual = enable_n2_slow_dual and (dual_used < max_dual_reads_per_act)
+        evs = expand_turn_events(spk, txt, enable_n2_slow_dual=allow_dual)
+        if allow_dual and any(isinstance(k, str) and k.endswith("_JA_SLOW") for k, _ in evs):
+            dual_used += 1
+
+        # Feature #2b: splice iconic real-person original Japanese quote right after the matching turn
+        if anchors:
+            for a_i, anc in enumerate(anchors):
+                if a_i in used_anchors:
+                    continue
+                if anc["after_turn_contains"] in txt:
+                    used_anchors.add(a_i)
+                    q_evs = n2le.build_quote_anchor_events(anc)
+                    if q_evs:
+                        evs.extend(q_evs)
+                        quote_hits += 1
+                    break
+
+        per_turn_events.append(evs)
+        flat_events.extend(evs)
+        if idx + 1 < len(turns) and turns[idx + 1][0] not in ("PAUSE", "LATCH"):
+            next_spk, next_val = turns[idx + 1]
+            tr_kind, tr_sec = turn_switch_transition(spk, txt, next_spk, str(next_val))
+            flat_events.append((tr_kind, tr_sec))
+
+    return flat_events, per_turn_events, quote_hits
 
 
 def should_play_qq_theme_music(play_date: datetime.date) -> bool:
@@ -2944,14 +3052,25 @@ async def main():
         ad2_out_turns, ad2_in_turns = AD_BREAK_2_POOL[(day_ord + 1) % len(AD_BREAK_2_POOL)]
         closing_turns = []  # Authentic Qiangqiang: zero artificial sign-off, ends naturally on final story turn!
 
+    n2_triple_active = n2le.is_n2_triple_enabled(today_str, imm_profile)
+    yesterday_echo_evs: list[tuple[str, object]] = []
+    yesterday_echo_meta: dict = {}
+    if n2_triple_active and not opening_turns:
+        yesterday_echo_evs, yesterday_echo_meta = n2le.build_yesterday_echo_events(today_str)
+
     story_blocks = []
     for ch_idx, st in enumerate(selected_stories):
         pids = list(st.get("point_ids") or [])
         st_turns = list(st["turns"])
         # Authentic 98.3% Dou Wentao Cold-Open: Story 0 Turn 0 starts directly with "《锵锵三人行》，..." (zero templated roll-call!)
-        if ch_idx == 0 and not opening_turns and st_turns:
+        # When Feature #3 yesterday_echo_evs already opens with "《锵锵三人行》。", strip any duplicate show title on Story 0 Turn 0!
+        if ch_idx == 0 and st_turns:
             spk0, txt0 = st_turns[0][0], str(st_turns[0][1]).strip()
-            if "锵锵三人行" not in txt0[:18]:
+            if yesterday_echo_evs:
+                txt0_clean = re.sub(r"^《锵锵三人行》[！!，、：。\s]*", "", txt0).strip()
+                if txt0_clean:
+                    st_turns[0] = (spk0, txt0_clean)
+            elif not opening_turns and "锵锵三人行" not in txt0[:18]:
                 st_turns[0] = (spk0, f"《锵锵三人行》，{txt0}")
         elif ch_idx > 0 and st_turns:
             spk0, txt0 = st_turns[0][0], str(st_turns[0][1]).strip()
@@ -2963,7 +3082,7 @@ async def main():
                     st_turns[0] = (spk0, txt0)
                 else:
                     st_turns[0] = (spk0, f"哎，再说回眼跟前儿这笔账，{txt0_clean}")
-        story_blocks.append({
+        blk_obj = {
             "id": str(st.get("id") or ""),
             "chapter": ch_idx,
             "short_tab": st["short_tab"],
@@ -2977,7 +3096,11 @@ async def main():
             "encore_of": st.get("encore_of") or [],
             "raw_turns": st_turns,
             "events": [],
-        })
+        }
+        if n2_triple_active:
+            blk_obj["n2_echo_beats"] = n2le.sanitize_n2_echo_beats(st.get("n2_echo_beats") or [])
+            blk_obj["n2_quote_anchors"] = n2le.sanitize_n2_quote_anchors(st.get("n2_quote_anchors") or [])
+        story_blocks.append(blk_obj)
 
     # v43 Storycraft De-Chop (2026-11-26+): restore isolated elementary N5 pepper-shaker tokens
     # (e.g. `两个平行 せかい `, `五分之一 じかん `, `刚去过 にほん 旅游`) sprinkled inside Mandarin clauses
@@ -3055,8 +3178,28 @@ async def main():
             mandarin_boundary_re=MANDARIN_BOUNDARY_RE,
             commit_ledger=False,
         )
+    n2_act_echo_count = 0
+    n2_quote_anchor_count = 0
     for b in story_blocks:
-        b["events"] = turns_to_expanded_events(b["raw_turns"])
+        if n2_triple_active:
+            flat_evs, per_t_evs, q_hits = expand_story_turns_with_n2(
+                b["raw_turns"],
+                enable_n2_slow_dual=True,
+                quote_anchors=b.get("n2_quote_anchors") or [],
+            )
+            echo_evs = n2le.build_act_n2_echo_events(
+                b.get("n2_echo_beats") or [],
+                ch_idx=int(b.get("chapter") or 0),
+                is_world_finale=bool(b.get("is_world_finale")),
+            )
+            b["per_turn_events"] = per_t_evs
+            b["n2_echo_events"] = echo_evs
+            b["events"] = flat_evs + echo_evs
+            if echo_evs:
+                n2_act_echo_count += 1
+            n2_quote_anchor_count += q_hits
+        else:
+            b["events"] = turns_to_expanded_events(b["raw_turns"])
 
     # Compute exact ad-break positions upfront (never splitting pair_part=1 from pair_part=2;
     # for 6-scene [Act1, S1a, S1b, S2a, S2b, World] breaks land after ch 0 and ch 2;
@@ -3285,6 +3428,8 @@ async def main():
         ad2_out_turns, ad2_in_turns = [], []
 
     opening_evs = turns_to_expanded_events(opening_turns) if opening_turns else []
+    if yesterday_echo_evs:
+        opening_evs = list(yesterday_echo_evs) + opening_evs
     ad1_out_evs = turns_to_expanded_events(ad1_out_turns) if ad1_out_turns else []
     ad1_in_evs = turns_to_expanded_events(ad1_in_turns) if ad1_in_turns else []
     ad2_out_evs = turns_to_expanded_events(ad2_out_turns) if ad2_out_turns else []
@@ -3322,6 +3467,15 @@ async def main():
         radio_ver_tag = "v36_qq_real_public_memory"
     else:
         radio_ver_tag = "v34_3182_short_banter_latch"
+    _sig_skip_keys = (
+        "raw_turns",
+        "pair_part",
+        "is_world_finale",
+        "per_turn_events",
+        "n2_echo_beats",
+        "n2_quote_anchors",
+        "n2_echo_events",
+    )
     sig_obj = {
         "ver": radio_ver_tag,
         "engine": engine_tag,
@@ -3331,8 +3485,10 @@ async def main():
         "ad1": [ad1_out_evs, ad1_in_evs],
         "ad2": [ad2_out_evs, ad2_in_evs],
         "closing": closing_evs,
-        "stories": [{k: v for k, v in b.items() if k not in ("raw_turns", "pair_part", "is_world_finale")} for b in story_blocks],
+        "stories": [{k: v for k, v in b.items() if k not in _sig_skip_keys} for b in story_blocks],
     }
+    if n2_triple_active:
+        sig_obj["n2_listening_triple"] = "v1"
     if next_program:
         sig_obj["next_program"] = next_program["line"]
         sig_obj["next_program_source"] = next_program.get("source", "")
@@ -3341,9 +3497,9 @@ async def main():
     if not dry_test and os.path.exists(RADIO_MP3_PATH) and os.path.exists(RADIO_META_PATH):
         try:
             old_meta = json.load(open(RADIO_META_PATH, encoding="utf-8"))
-            # Never overwrite already-published <= 2026-11-26 episodes mid-day; v47 real-pace starts on 2026-11-27!
+            # Never overwrite already-published <= 2026-12-08 episodes mid-day; N2 Triple-Listening starts cleanly on 2026-12-09!
             if old_meta.get("date") == today_str and (
-                old_meta.get("script_sig") == script_sig or today_str <= "2026-11-26"
+                old_meta.get("script_sig") == script_sig or today_str <= "2026-12-08"
             ) and os.path.getsize(RADIO_MP3_PATH) > 1_000_000:
                 if today_str > "2026-11-18":
                     save_today_stories(today_str, [st["id"] for st in selected_stories])
@@ -3357,6 +3513,13 @@ async def main():
     if np is None or (not dry_test and (edge_tts is None or shutil.which("ffmpeg") is None)):
         _sids = [str(b.get("id") or "") for b in story_blocks]
         print(f"[local-skip] Verified {len(story_blocks)} Qiang-Qiang stories (phase={_phase_info.get('phase')}, sig={script_sig}, ids={_sids}); full PCM/TTS synthesis runs in cloud CI.")
+        if n2_triple_active:
+            print(
+                f"[dry-test] N2 Triple-Listening: act_echoes={n2_act_echo_count}, "
+                f"quote_anchors={n2_quote_anchor_count}, "
+                f"yesterday_echo={yesterday_echo_meta.get('from_date', 'none')} "
+                f"({yesterday_echo_meta.get('beat_count', 0)} beats)"
+            )
         return
 
     all_event_lists = [
@@ -3580,7 +3743,7 @@ async def main():
                             gain=gear_gain_linear(k),
                             crossfade_sec=pending_latch,
                             pan=host_pan_for(k),
-                            room_glue=(mixer.stereo and base_s in ("W", "M", "D", "X", "F")),
+                            room_glue=(mixer.stereo and base_s in ("W", "M", "D", "X", "F", "ECHO")),
                         )
                     pending_latch = 0.0
 
@@ -3676,6 +3839,7 @@ async def main():
             turns_sub: list[tuple[str, object]],
             base_t_idx: int = 0,
             is_last_ch: bool = False,
+            per_turn_evs: list[list[tuple[str, object]]] | None = None,
         ) -> None:
             n_sub = len(turns_sub)
             for rel_i, (spk, val) in enumerate(turns_sub):
@@ -3684,10 +3848,14 @@ async def main():
                     continue
                 t0 = mixer.sec
                 raw_s = str(val)
-                _append_events(expand_turn_events(spk, raw_s))
+                t_idx = base_t_idx + rel_i
+                if per_turn_evs is not None and 0 <= t_idx < len(per_turn_evs):
+                    _append_events(per_turn_evs[t_idx])
+                else:
+                    _append_events(expand_turn_events(spk, raw_s))
                 t1 = mixer.sec
-                turn_timings[(ch_i, base_t_idx + rel_i)] = (round(t0, 1), round(t1, 1))
-                _maybe_layer_backchannel(ch_i, base_t_idx + rel_i, n_sub, is_last_ch, spk, raw_s, t0, t1)
+                turn_timings[(ch_i, t_idx)] = (round(t0, 1), round(t1, 1))
+                _maybe_layer_backchannel(ch_i, t_idx, n_sub, is_last_ch, spk, raw_s, t0, t1)
                 if rel_i + 1 < n_sub and turns_sub[rel_i + 1][0] not in ("PAUSE", "LATCH"):
                     next_spk, next_val = turns_sub[rel_i + 1]
                     tr_kind, tr_sec = turn_switch_transition(spk, raw_s, next_spk, str(next_val))
@@ -3712,12 +3880,37 @@ async def main():
 
             # Main Salon Story Dialogue
             is_last_story = (ch_idx == total_stories - 1)
+            b_per_evs = b.get("per_turn_events")
+            b_echo_evs = b.get("n2_echo_events") or []
             if is_last_story and use_v42_ending:
-                _append_turns_tracked(ch_idx, b["raw_turns"], base_t_idx=0, is_last_ch=True)
+                world_echo_end = seg_start
+                if b_echo_evs and len(b["raw_turns"]) >= 8:
+                    split_i = n2le.find_world_finale_echo_split_index(b["raw_turns"])
+                    _append_turns_tracked(
+                        ch_idx,
+                        b["raw_turns"][:split_i],
+                        base_t_idx=0,
+                        is_last_ch=True,
+                        per_turn_evs=b_per_evs,
+                    )
+                    _append_events(b_echo_evs)
+                    world_echo_end = round(mixer.sec, 1)
+                    _append_turns_tracked(
+                        ch_idx,
+                        b["raw_turns"][split_i:],
+                        base_t_idx=split_i,
+                        is_last_ch=True,
+                        per_turn_evs=b_per_evs,
+                    )
+                else:
+                    _append_turns_tracked(ch_idx, b["raw_turns"], base_t_idx=0, is_last_ch=True, per_turn_evs=b_per_evs)
+                    if b_echo_evs:
+                        _append_events(b_echo_evs)
+                        world_echo_end = round(mixer.sec, 1)
                 if closing_turns:
                     mixer.advance(0.30)
                     _append_events(closing_evs)
-                last_ja_end = seg_start
+                last_ja_end = max(seg_start, world_echo_end)
                 for t_i, (_spk_t, _txt_t) in enumerate(b["raw_turns"]):
                     if _spk_t in ("PAUSE", "LATCH"):
                         continue
@@ -3756,10 +3949,18 @@ async def main():
                 else:
                     mixer.advance(1.5)
             elif is_last_story and not closing_turns and len(b["raw_turns"]) >= 2:
-                _append_turns_tracked(ch_idx, b["raw_turns"][:-1], base_t_idx=0, is_last_ch=True)
+                _append_turns_tracked(ch_idx, b["raw_turns"][:-1], base_t_idx=0, is_last_ch=True, per_turn_evs=b_per_evs)
+                if b_echo_evs:
+                    _append_events(b_echo_evs)
                 mixer.advance(0.18)
                 w_start_sec = mixer.sec
-                _append_turns_tracked(ch_idx, [b["raw_turns"][-1]], base_t_idx=len(b["raw_turns"]) - 1, is_last_ch=True)
+                _append_turns_tracked(
+                    ch_idx,
+                    [b["raw_turns"][-1]],
+                    base_t_idx=len(b["raw_turns"]) - 1,
+                    is_last_ch=True,
+                    per_turn_evs=b_per_evs,
+                )
                 w_end_sec = mixer.sec
                 if use_theme_music:
                     w_dur = max(0.8, w_end_sec - w_start_sec)
@@ -3771,7 +3972,9 @@ async def main():
                 else:
                     mixer.advance(1.5)
             else:
-                _append_turns_tracked(ch_idx, b["raw_turns"], base_t_idx=0, is_last_ch=False)
+                _append_turns_tracked(ch_idx, b["raw_turns"], base_t_idx=0, is_last_ch=False, per_turn_evs=b_per_evs)
+                if b_echo_evs:
+                    _append_events(b_echo_evs)
 
             # End-of-Story Transitions (Starting 2026-12-01: ZERO mid-episode ad-break music bumpers!)
             if use_ad_bumpers and ch_idx == ad1_after:
@@ -3822,6 +4025,13 @@ async def main():
             dur = mixer.render_mp3(test_mp3)
             print(f"[dry-test] Rendered full broadcast timeline MP3: {dur:.1f}s ({dur/60.0:.2f} min, {os.path.getsize(test_mp3)} bytes)")
             print(f"[dry-test] Act breaks after ch {ad1_after} & {ad2_after}; Chapters: {chapter_starts}; tracked_turns={len(turn_timings)}")
+            if n2_triple_active:
+                print(
+                    f"[dry-test] N2 Triple-Listening: act_echoes={n2_act_echo_count}, "
+                    f"quote_anchors={n2_quote_anchor_count}, "
+                    f"yesterday_echo={yesterday_echo_meta.get('from_date', 'none')} "
+                    f"({yesterday_echo_meta.get('beat_count', 0)} beats)"
+                )
             if next_program:
                 print(
                     f"[dry-test] v45 Next Program: {next_program['line']} "
@@ -4039,6 +4249,15 @@ async def main():
         }
         if _n2_radio_bundle and _n2_radio_bundle.get("pedagogy"):
             meta_obj["n2_pedagogy"] = _n2_radio_bundle["pedagogy"]
+        if n2_triple_active:
+            meta_obj["n2_listening_triple"] = {
+                "enabled": True,
+                "mode": "n2_triple_echo_v1",
+                "act_echo_count": n2_act_echo_count,
+                "quote_anchor_count": n2_quote_anchor_count,
+                "slow_dual_read": True,
+                "yesterday_echo": yesterday_echo_meta or None,
+            }
         if next_program:
             meta_obj["next_program"] = next_program
         if prev_art_url:
@@ -4050,6 +4269,15 @@ async def main():
         with open(RADIO_META_PATH, "w", encoding="utf-8") as f:
             json.dump(meta_obj, f, ensure_ascii=False, indent=2)
         save_today_stories(today_str, [st["id"] for st in selected_stories])
+        if n2_triple_active:
+            try:
+                _arch_ent = n2le.save_episode_echo_archive(today_str, story_blocks)
+                if _arch_ent:
+                    print(
+                        f"[n2-echo] Archived {len(_arch_ent.get('beats') or [])} N2 beats for tomorrow's 40s opener ({_arch_ent.get('topic_zh')})."
+                    )
+            except Exception as _arch_exc:
+                print(f"[warn] radio_n2_echo_archive update skipped: {_arch_exc}")
         try:
             _smi = update_story_memory_index(today_str, story_blocks, imm_vocab_report)
             print(f"[v46-bridge] Updated episodic story memory index ({len(_smi.get('entries') or {})} active recall hooks).")

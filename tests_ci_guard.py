@@ -3746,7 +3746,99 @@ def test_v147_adversarial_sre_resilience_guard() -> None:
                 if "jp_deep_talk_studio" in wf_src and "edge-tts" in ln:
                     assert "pykakasi" in ln, f"{wf_name} pip install missing pykakasi parity: {ln.strip()}"
 
-    print("[PASS 57/57] v147 Adversarial SRE Resilience (TTS/sidecar timeouts, non-fatal morning-prepare, auto-vocab audio guard, Self-test 60 pool cap, sleep 180s floor) verified!")
+    print("[PASS 57/58] v147 Adversarial SRE Resilience (TTS/sidecar timeouts, non-fatal morning-prepare, auto-vocab audio guard, Self-test 60 pool cap, sleep 180s floor) verified!")
+
+
+def test_v49_n2_triple_listening_echo_and_dual_read_guard() -> None:
+    """Gate 58 (v49): Permanently guard 《锵锵三人行》 N2 Triple-Listening (end-of-act 1-min N2 echo, slow-then-natural dual read & real quotes, next-day 40s pure-JA opener) starting 2026-12-09 while keeping 2026-12-08 locked."""
+    import asyncio
+    import subprocess
+    import generate_daily_radio as gdr
+    import n2_radio_listening_engine as n2le
+    from n2_prep.n2_radio_vol2_3 import SALON_STORIES_N2_VOL2, SALON_STORIES_N2_VOL3
+
+    # 1. Start date guard: 2026-12-08 MUST stay locked off; 2026-12-09+ MUST activate cleanly
+    assert not n2le.is_n2_triple_enabled("2026-12-08"), "N2 Triple-Listening must NOT alter locked 2026-12-08!"
+    assert n2le.is_n2_triple_enabled("2026-12-09"), "N2 Triple-Listening must activate on 2026-12-09!"
+    assert n2le.is_n2_triple_enabled("2026-12-10"), "N2 Triple-Listening must activate on 2026-12-10!"
+
+    # 2. Pure Tokyo native voices (-18% slow / -2% natural) with zero Mandarin crossover
+    orig_et = gdr.edge_tts
+    gdr.edge_tts = None
+    try:
+        vmap = asyncio.run(gdr.detect_voice_map("-10%"))
+    finally:
+        gdr.edge_tts = orig_et
+
+    for vk in ("W_JA_SLOW", "D_JA_SLOW", "X_JA_SLOW", "ECHO_JA_F_SLOW", "ECHO_JA_M_SLOW"):
+        assert vk in vmap, f"Missing slow N2 voice key: {vk}"
+        assert vmap[vk][0].startswith("ja-JP-"), f"{vk} must use pure Tokyo ja-JP voice, got {vmap[vk]}"
+        assert vmap[vk][1] == "-18%", f"{vk} slow rate must be -18%, got {vmap[vk]}"
+    for vk in ("W_JA_NAT", "D_JA_NAT", "X_JA_NAT", "ECHO_JA_F_NAT", "ECHO_JA_M_NAT"):
+        assert vk in vmap, f"Missing natural N2 voice key: {vk}"
+        assert vmap[vk][0].startswith("ja-JP-"), f"{vk} must use pure Tokyo ja-JP voice, got {vmap[vk]}"
+        assert vmap[vk][1] == "-2%", f"{vk} natural N2 rate must be -2%, got {vmap[vk]}"
+    assert vmap["ECHO_JA_F_SLOW"][0] != vmap["ECHO_JA_M_SLOW"][0], "Echo voices must preserve Tokyo female/male HVPT contrast"
+
+    # 3. Verify all 12 curated acts (2026-12-09 Vol.2 & 2026-12-10 Vol.3) carry valid N2 echo beats & matched real-person quotes
+    for st in SALON_STORIES_N2_VOL2 + SALON_STORIES_N2_VOL3:
+        sid = st["id"]
+        beats = n2le.sanitize_n2_echo_beats(st.get("n2_echo_beats") or [])
+        assert len(beats) >= 5, f"{sid} missing curated N2 echo beats (got {len(beats)})"
+        act_evs = n2le.build_act_n2_echo_events(beats, ch_idx=0, is_world_finale=bool(st.get("is_world_finale")))
+        assert any(k in ("ECHO_JA_F_SLOW", "ECHO_JA_M_SLOW") for k, _ in act_evs), f"{sid} missing slow pass in Feature #1"
+        assert any(k in ("ECHO_JA_F_NAT", "ECHO_JA_M_NAT") for k, _ in act_evs), f"{sid} missing pure-JA natural pass in Feature #1"
+
+        anchors = n2le.sanitize_n2_quote_anchors(st.get("n2_quote_anchors") or [])
+        assert len(anchors) >= 1, f"{sid} missing real-person Japanese quote anchor"
+        turns_blob = "\n".join(str(t[1]) for t in st["turns"])
+        for anc in anchors:
+            assert anc["after_turn_contains"] in turns_blob, f"{sid} quote anchor `{anc['after_turn_contains']}` not found in turns!"
+
+        if st.get("is_world_finale"):
+            split_i = n2le.find_world_finale_echo_split_index(st["turns"])
+            assert 4 <= split_i <= len(st["turns"]) - 6, f"{sid} world finale echo split_i={split_i} would intrude on pure-Chinese fade-out!"
+
+    # 4. Verify Feature #2a dual-read expansion on standalone N2 sentences
+    evs_dual = gdr.expand_turn_events(
+        "D",
+        "夕张只好申请财政重建： ざいせいさいけんだんたいになるほかない 。",
+        enable_n2_slow_dual=True,
+    )
+    keys_dual = [k for k, _ in evs_dual]
+    assert "D_JA_SLOW" in keys_dual and "D_JA_NAT" in keys_dual, f"Feature #2a slow+natural dual read failed: {evs_dual}"
+
+    # 5. Verify Feature #3 yesterday echo archive is seeded for 2026-12-08 so 2026-12-09 fires immediately
+    y_evs, y_meta = n2le.build_yesterday_echo_events("2026-12-09")
+    assert y_evs and y_meta.get("from_date") == "2026-12-08" and y_meta.get("beat_count", 0) >= 5, (
+        f"2026-12-09 Feature #3 yesterday echo missing 2026-12-08 seed: {y_meta}"
+    )
+    assert all(k in ("W_JAB", "W_MID", "PAUSE", "ECHO_JA_F_NAT", "ECHO_JA_M_NAT") for k, _ in y_evs), (
+        "Feature #3 yesterday echo must stay pure natural-speed Japanese with only Wentao's brief intro/outro"
+    )
+
+    # 6. End-to-end dry-test verification on 2026-12-09 & 2026-12-10
+    for test_d in ("2026-12-09", "2026-12-10"):
+        res = subprocess.run(
+            [sys.executable, str(BASE_DIR / "generate_daily_radio.py"), "--dry-test", "--dry-date", test_d],
+            cwd=str(BASE_DIR),
+            capture_output=True,
+            text=True,
+            timeout=90,
+        )
+        assert res.returncode == 0, f"generate_daily_radio --dry-test {test_d} failed:\n{res.stdout}\n{res.stderr}"
+        assert "N2 Triple-Listening: act_echoes=6" in res.stdout, (
+            f"Expected 6 act echoes on {test_d}, got:\n{res.stdout}"
+        )
+        assert "quote_anchors=" in res.stdout and "quote_anchors=0" not in res.stdout, (
+            f"Expected matched real-person quote anchors on {test_d}, got:\n{res.stdout}"
+        )
+        if test_d == "2026-12-09":
+            assert "yesterday_echo=2026-12-08 (6 beats)" in res.stdout, (
+                f"Expected 2026-12-08 yesterday echo on 2026-12-09, got:\n{res.stdout}"
+            )
+
+    print("[PASS 58/58] v49 《锵锵三人行》 N2 Triple-Listening (6 act echoes/day + slow-natural dual read & real quotes + 40s yesterday pure-JA opener + 2026-12-08 lock) verified!")
 
 
 def main() -> int:
@@ -3807,7 +3899,8 @@ def main() -> int:
     test_v145_auto_n2_vocab_collision_and_fault_isolation_guard()
     test_v146_zero_miss_tap_to_lookup_and_morph_engine_guard()
     test_v147_adversarial_sre_resilience_guard()
-    print("[ALL PASS] tests_ci_guard.py 57/57 gates green!")
+    test_v49_n2_triple_listening_echo_and_dual_read_guard()
+    print("[ALL PASS] tests_ci_guard.py 58/58 gates green!")
     return 0
 
 

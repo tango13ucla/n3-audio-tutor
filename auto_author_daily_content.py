@@ -1186,6 +1186,14 @@ def run_morning_prepare() -> int:
             if not rcid or rcid in existing_ids:
                 continue
             rst["turns"] = _sanitize_generated_turns(rst.get("turns") or [])
+            try:
+                import n2_radio_listening_engine as _n2le
+                if rst.get("n2_echo_beats"):
+                    rst["n2_echo_beats"] = _n2le.sanitize_n2_echo_beats(rst.get("n2_echo_beats"))
+                if rst.get("n2_quote_anchors"):
+                    rst["n2_quote_anchors"] = _n2le.sanitize_n2_quote_anchors(rst.get("n2_quote_anchors"))
+            except Exception:
+                pass
             if validate_generated_story(rst, require_light_explain=(ja_pct < 45), min_chars=650) and not contains_pii(json.dumps(rst, ensure_ascii=False)):
                 existing_auto.insert(0, rst)
                 existing_ids.add(rcid)
