@@ -47,7 +47,7 @@ HTML_PATH = BASE_DIR / "index.html"
 OUT_JSON = BASE_DIR / "daily_study_research.json"
 OUT_MD = BASE_DIR / "daily_study_research.md"
 
-NON_QUIZ_PREFIXES = ("VC-", "GA-", "HES:", "LK:", "SPK:", "RV:", "RADIO_FB:", "ENG:", "MOCK:", "N3_SCORE:", "CLINIC:", "FLASH-", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")
+NON_QUIZ_PREFIXES = ("VC-", "GA-", "HES:", "LK:", "SPK:", "RV:", "RADIO_FB:", "ENG:", "MOCK:", "N3_SCORE:", "CLINIC:", "DICT:", "FLASH-", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")
 
 
 def _clean_cn(text: str) -> str:
@@ -202,7 +202,7 @@ def _parse_practice_log() -> tuple[dict[str, list[dict]], dict[str, dict[str, di
                 elif choice == "盘点:看懂":
                     outcomes[pt][ymd]["ga_cap2"] = 1
             continue
-        if cid.startswith(("LK:", "SPK:", "RV:", "RADIO_FB:", "ENG:", "N3_SCORE:", "CLINIC:", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
+        if cid.startswith(("LK:", "SPK:", "RV:", "RADIO_FB:", "ENG:", "N3_SCORE:", "CLINIC:", "DICT:", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
             continue
         if cid.startswith("VC-") or cid.startswith("FLASH-"):
             w = (pt or cid.split("-", 1)[1]).strip()
@@ -463,7 +463,7 @@ def _analyze_clusters_and_steering(
                         if k not in recent_hes_keys:
                             recent_hes_keys.append(k)
                 continue
-            if cid.startswith(("LK:", "GA-", "RV:", "RADIO_FB:", "N3_SCORE:", "CLINIC:")):
+            if cid.startswith(("LK:", "GA-", "RV:", "RADIO_FB:", "N3_SCORE:", "CLINIC:", "DICT:")):
                 continue
             if not ok or choice == "不确定":
                 k = pt or (cid[3:] if cid.startswith("VC-") else cid)

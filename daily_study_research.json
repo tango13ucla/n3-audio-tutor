@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-07",
-  "generated_at_pt": "2026-12-07 15:16 PT",
+  "generated_at_pt": "2026-12-07 22:31 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -34,9 +34,9 @@
       "label": "语法",
       "total": 190,
       "green": 15,
-      "wip": 49,
+      "wip": 48,
       "wip2": 14,
-      "todo": 13,
+      "todo": 14,
       "gray": 113,
       "graduated_yesterday": 0
     },
@@ -63,10 +63,10 @@
     "vocab": {
       "label": "词汇",
       "total": 139,
-      "green": 74,
+      "green": 72,
       "wip": 51,
       "wip2": 12,
-      "todo": 14,
+      "todo": 16,
       "gray": 0,
       "graduated_yesterday": 9
     }
@@ -160,17 +160,43 @@
   "auto_repairs": [],
   "external_ai": {
     "chatgpt": {
-      "days": 4,
-      "ok": [],
-      "weak": [],
-      "notes": [
-        "N2わけにはいかない逐轮时间补充摘要",
-        "N3学习记录查询与讲解摘要",
-        "日语比较句提问与订正摘要",
-        "日语旅行服装问句订正摘要",
-        "わけにはいかない历史逐轮摘要补充"
+      "days": 5,
+      "ok": [
+        "この一文の「行くわけにはいかない」は正しい",
+        "未確認",
+        "意味の答えに先生は「そうです」と返答",
+        "「寝ざるを得ない」の形に先生は「正解です」と返答",
+        "「飲むわけにはいかない」は正しいと先生が説明",
+        "「飲む」",
+        "「しないわけにはいかない」は正しいと先生が説明",
+        "意味は正しいと先生が説明"
       ],
-      "last_date": "20261206"
+      "weak": [
+        "「帰らないわけにはいかない」の意味を確認する",
+        "復習の結果は未確認",
+        "先生の例では「仕事が忙しいけど」「結婚式だから」を使う",
+        "「する」",
+        "「ざるを得ない」の前に動詞を入れる",
+        "「昨日の夜」と「今夜」を分ける",
+        "当時の先生の返事を確認する",
+        "「食べなざる」",
+        "「帰る」「勉強する」のない形",
+        "前の問題は「起きる」",
+        "答えと説明は「寝る」。元の会話を確認する",
+        "勉強の「復習」と「レビュー」を分ける",
+        "「するわけにはない」",
+        "理解と復習の結果は未確認",
+        "「大切な会議」「行かない」",
+        "〜ざるを得ない"
+      ],
+      "notes": [
+        "ユーザー転写「日曜日。日曜日は uh...テストがあり...あるから uh...昨日のよ、今日の、今夜は、uh...レビューが",
+        "ユーザー転写「明日はテストがありますから、今日は uh...バスケットを uh...し、わ、するわけにはない」。先生の例「明日は",
+        "ユーザー原句「用n3 到 n5的水平能看懂的日文来教我 日文」。「ざるを得ない」は、ほかに方法がないときに使う。",
+        "ユーザー原句「再来讲讲 这个不是n3学过吗」。「行けない」と「行くわけにはいかない」の違いを質問した。",
+        "既存のユーザー原句「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」への返事を追加する。先生の例は「明"
+      ],
+      "last_date": "20261207"
     },
     "grok": {
       "days": 1,
@@ -213,16 +239,19 @@
       "常識",
       "断る",
       "省く",
-      "奪う"
+      "奪う",
+      "「閉める」",
+      "「する」",
+      "「食べなざる」"
     ]
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-07 15:16 PT",
+    "updated_at_pt": "2026-12-07 22:31 PT",
     "deep_chapters_7d": 19,
-    "skimmed_chapters_7d": 1,
+    "skimmed_chapters_7d": 2,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 23,
-    "real_listened_min_7d": 150.6,
+    "unheard_chapters_7d": 22,
+    "real_listened_min_7d": 154.6,
     "encore_queue_top5": [
       {
         "mode": "full_encore",
@@ -291,14 +320,14 @@
       }
     ],
     "deep_favorites": [
+      "成都伊藤",
+      "北京华堂",
+      "秘鲁日裔",
+      "日系秘鲁菜",
+      "深海稀土",
       "浅间山庄",
       "三亿悬案",
-      "时效成谜",
-      "巅峰隐退",
-      "常盘庄梦",
-      "松叶拉面",
-      "泡沫狂潮",
-      "新干线赌局"
+      "时效成谜"
     ],
     "skipped_topics": []
   },
@@ -319,7 +348,8 @@
       "〜てばかりいる",
       "〜ていく／〜てくる",
       "〜からこそ",
-      "T-032"
+      "T-032",
+      "〜ざるを得ない"
     ],
     "vocab_spotlight": [
       "囲む",
@@ -328,8 +358,8 @@
       "ぎっしり",
       "いらいら",
       "うなずく",
-      "慰める",
-      "都合"
+      "「する」",
+      "「食べなざる」"
     ],
     "top_confusions": [
       {
@@ -345,15 +375,15 @@
         "count": 7
       },
       {
-        "point": "届く ↔ 届ける",
-        "key": "T-034",
-        "wrong_choice": "届って",
+        "point": "五段动词 使役受身（あ段＋せられる／される）",
+        "key": "V-041",
+        "wrong_choice": "歩かせた",
         "count": 6
       },
       {
-        "point": "〜とともに",
-        "key": "〜とともに",
-        "wrong_choice": "かわりに",
+        "point": "届く ↔ 届ける",
+        "key": "T-034",
+        "wrong_choice": "届って",
         "count": 6
       }
     ],
@@ -427,18 +457,18 @@
     ],
     "listening_taste": {
       "deep_favorites": [
+        "成都伊藤",
+        "北京华堂",
+        "秘鲁日裔",
+        "日系秘鲁菜",
+        "深海稀土",
         "浅间山庄",
         "三亿悬案",
-        "时效成谜",
-        "巅峰隐退",
-        "常盘庄梦",
-        "松叶拉面",
-        "泡沫狂潮",
-        "新干线赌局"
+        "时效成谜"
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-07T15:16-0800"
+    "updated_at_pt": "2026-12-07T22:31-0800"
   },
   "daily_ledger": [
     {
@@ -543,14 +573,14 @@
       "词汇": 6,
       "听力": 4
     },
-    "overlap_vs_yesterday": 4,
-    "fresh_total_pct": 73,
+    "overlap_vs_yesterday": 5,
+    "fresh_total_pct": 67,
     "grammar_count": 4,
-    "grammar_fresh_count": 4,
-    "grammar_fresh_pct": 100,
+    "grammar_fresh_count": 3,
+    "grammar_fresh_pct": 75,
     "bounced_clean_count": 0,
     "bounced_clean": [],
-    "untouched_verbatim_repeat_count": 4,
+    "untouched_verbatim_repeat_count": 5,
     "untouched_listening_repeat_count": 1,
     "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",
@@ -559,13 +589,13 @@
   "variant_runway": {
     "verified": true,
     "safety_runway_target": 2,
-    "n3_exhausted_0_unseen": 9,
+    "n3_exhausted_0_unseen": 11,
     "n3_listening_under2": 1,
     "n3_henkei_low_streak_under2": 4,
     "n2_upcoming_window_max_day": 25,
     "n2_upcoming_under2": 0,
     "n2_long_listening_unseen": 14,
-    "n2_kanji_reading_unseen": 23,
+    "n2_kanji_reading_unseen": 22,
     "jpdeep_runway_days": 6,
     "status": "GREEN"
   }

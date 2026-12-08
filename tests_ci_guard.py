@@ -3340,6 +3340,65 @@ def test_v135_listening_depth_and_editorial_encore_guard() -> None:
     print("[PASS 50/50] v135 Multi-Channel Listening Depth, Cloud rc/me CRDT, ENG: Quiz Isolation & Editorial Encore Engine verified!")
 
 
+def test_v138_kawase_hasui_micro_dictation_guard() -> None:
+    """Gate 51 (v138): Guard Kawase Hasui Micro-Dictation (mora tiles, live romaji->hira, okurigana boundary safety, DICT: telemetry isolation, and zero-PII/zero-dash hygiene)."""
+    html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    for tok in (
+        "function splitJapaneseMoras(",
+        "function romajiToHiraganaLive(",
+        "function isValidDictBoundary(",
+        "function buildDictationTileRack(",
+        "function extractDictationTargets(",
+        "function diagnoseDictationAnswer(",
+        "function toggleListeningDictation(",
+        "function setShortListeningDictMode(",
+        "function openJpDeepDictationSheet(",
+        ".dict-tile",
+        ".dict-blank",
+        "jpdeep-dict-btn",
+    ):
+        assert tok in html, f"Gate 51 failed: compiled index.html missing v138 Micro-Dictation token {tok!r}"
+
+    # Verify DICT: telemetry is cleanly isolated from quiz stats across all backend pipelines
+    for fname in ("run_brain_algorithm.py", "sync_cloud_store.py", "daily_progress_researcher.py", "auto_author_daily_content.py"):
+        src_t = (BASE_DIR / fname).read_text(encoding="utf-8")
+        assert '"DICT:"' in src_t, f"Gate 51 failed: {fname} must explicitly isolate DICT: telemetry from quiz accuracy!"
+
+    # Verify DICT: ingestion updates sla_telemetry.dictation & elevates missed words to word_lookups without mutating quiz streaks
+    import copy as _copy
+    import os as _os
+    import tempfile as _tmp
+    import run_brain_algorithm as rba
+
+    st0 = _copy.deepcopy(json.loads((BASE_DIR / "n3_live_state.json").read_text(encoding="utf-8")))
+    before_gram = _copy.deepcopy(st0.get("n2_grammar_points"))
+    orig_log, orig_snap = rba.LOG_PATH, rba.SNAPSHOT_PATH
+    with _tmp.TemporaryDirectory(prefix="dict_gate51_") as td:
+        tlog = _os.path.join(td, "practice_log.jsonl")
+        with open(tlog, "w", encoding="utf-8") as tf:
+            tf.write(json.dumps({"id": "DICT:N2L-002", "point": "老朽化", "choice": "漏长音:ろうきゅうか", "correct": "false", "ts": "2026-12-07T22:15:00Z"}, ensure_ascii=False) + "\n")
+            tf.write(json.dumps({"id": "DICT:N2L-002", "point": "採算", "choice": "准确:さいさん", "correct": "true", "ts": "2026-12-07T22:16:00Z"}, ensure_ascii=False) + "\n")
+        rba.LOG_PATH = tlog
+        rba.SNAPSHOT_PATH = _os.path.join(td, "no_snap.json")
+        try:
+            rba.apply_practice_logs(st0, "20261207")
+        finally:
+            rba.LOG_PATH, rba.SNAPSHOT_PATH = orig_log, orig_snap
+    dst = (st0.get("sla_telemetry") or {}).get("dictation") or {}
+    assert int(dst.get("total") or 0) >= 2 and int(dst.get("ok") or 0) >= 1, f"Gate 51 failed: DICT telemetry not recorded: {dst}"
+    assert "老朽化" in (dst.get("missed") or {}), f"Gate 51 failed: missed dictation word missing: {dst}"
+    assert "老朽化" in (st0.get("word_lookups") or {}), "Gate 51 failed: missed dictation word not fed into word_lookups!"
+    assert st0.get("n2_grammar_points") == before_gram, "Gate 51 failed: DICT telemetry must NOT mutate grammar mastery!"
+
+    # Verify N2_LISTENING_LEXICON contains 日当たり & all 12 jpdeep focus words with zero em dashes
+    from n2_prep.n2_listening_studio import N2_LISTENING_LEXICON
+    for req_w in ("日当たり", "お目にかかれ", "完走", "小説家", "加工", "下請け", "手数料", "停電", "導入", "構造", "林業", "循環", "団体", "廃業", "連携"):
+        assert req_w in N2_LISTENING_LEXICON and N2_LISTENING_LEXICON[req_w].get("kana"), f"Gate 51 failed: missing {req_w} in N2_LISTENING_LEXICON"
+        assert "—" not in json.dumps(N2_LISTENING_LEXICON[req_w], ensure_ascii=False), f"Gate 51 failed: em dash in {req_w}"
+
+    print("[PASS 51/51] v138 Kawase Hasui Micro-Dictation (Mora Tiles, Romaji Input, Okurigana Guard, JPDeep Sheet & DICT: Isolation) verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -3391,7 +3450,8 @@ def main() -> int:
     test_v132_n2_youtube_archives_and_self_test41_decoupling()
     test_v133_silky_vocab_two_card_swipe_guard()
     test_v135_listening_depth_and_editorial_encore_guard()
-    print("[ALL PASS] tests_ci_guard.py 50/50 gates green!")
+    test_v138_kawase_hasui_micro_dictation_guard()
+    print("[ALL PASS] tests_ci_guard.py 51/51 gates green!")
     return 0
 
 

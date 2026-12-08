@@ -155,6 +155,13 @@ def collect_study_history(cutoff_study_day: str | None = None) -> tuple[
             if cid.startswith("N3_SCORE:") or choice.startswith("N3实考:") or cid.startswith("RADIO_FB:") or cid.startswith("ENG:") or choice.startswith("评本期:"):
                 continue
 
+            if cid.startswith("DICT:"):
+                if pt and not ok and not contains_pii(pt):
+                    pts = missed_by_day.setdefault(sday, [])
+                    if pt not in pts:
+                        pts.append(pt)
+                continue
+
             if cid.startswith("MOCK:"):
                 if pt and not ok and not contains_pii(pt):
                     pts = missed_by_day.setdefault(sday, [])

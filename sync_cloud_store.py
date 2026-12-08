@@ -774,6 +774,7 @@ def seed_from_practice_log(state: dict, plan_date: str) -> tuple[dict, list[dict
                 or raw_qid.startswith("VC-")
                 or raw_qid.startswith("RADIO_FB:")
                 or raw_qid.startswith("ENG:")
+                or raw_qid.startswith("DICT:")
                 or raw_qid.startswith("N3_SCORE:")
                 or raw_qid.startswith("MOCK:")
             ):

@@ -443,8 +443,9 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
 
                 # SLA v86+ Telemetry: Anti-Fossilization Slips (SLIP:), Minimal Pairs (MP:),
                 # Shadowing (SHAD:), 4/3/2 Fluency Retell (RET432:), N2 Micro-Reading (READ:),
-                # Weekend Real-Tutor Mission checkoff (TUTOR_USE:), and v92 Blackboard Clinic (CLINIC:).
-                if rec_id.startswith(("SLIP:", "MP:", "SHAD:", "RET432:", "READ:", "TUTOR_USE:", "CLINIC:")):
+                # Weekend Real-Tutor Mission checkoff (TUTOR_USE:), v92 Blackboard Clinic (CLINIC:),
+                # and v138 Micro-Dictation (DICT:).
+                if rec_id.startswith(("SLIP:", "MP:", "SHAD:", "RET432:", "READ:", "TUTOR_USE:", "CLINIC:", "DICT:")):
                     day_tag_sla = _iso_to_day_tag(ts, fallback_day_tag)
                     sla_st = state.setdefault("sla_telemetry", {
                         "fossil_slips": {},
@@ -454,6 +455,7 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                         "micro_readings": {},
                         "tutor_used": {},
                         "dialogue_clinics": {},
+                        "dictation": {},
                     })
                     if rec_id.startswith("SLIP:"):
                         sid = rec_id.split(":", 1)[1]
@@ -501,6 +503,29 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                         cur["plays"] = int(cur.get("plays") or 0) + 1
                         cur["last_date"] = max(str(cur.get("last_date") or ""), day_tag_sla)
                         dcs[cid] = cur
+                    elif rec_id.startswith("DICT:"):
+                        d_word = (pt or rec_id.split(":", 1)[1]).strip()
+                        dst = sla_st.setdefault("dictation", {"total": 0, "ok": 0, "missed": {}, "days": [], "last_date": ""})
+                        dst["total"] = int(dst.get("total") or 0) + 1
+                        if is_correct:
+                            dst["ok"] = int(dst.get("ok") or 0) + 1
+                        elif d_word:
+                            mm = dst.setdefault("missed", {})
+                            mm[d_word] = int(mm.get(d_word) or 0) + 1
+                            wl = state.setdefault("word_lookups", {})
+                            wrec = wl.get(d_word) or {"count": 0, "last_date": "", "sources": []}
+                            wrec["count"] = int(wrec.get("count") or 0) + 1
+                            wrec["last_date"] = max(str(wrec.get("last_date") or ""), day_tag_sla)
+                            srcs = list(wrec.get("sources") or [])
+                            if "dictation" not in srcs:
+                                srcs.append("dictation")
+                            wrec["sources"] = srcs[-6:]
+                            wl[d_word] = wrec
+                        ddays = dst.setdefault("days", [])
+                        if day_tag_sla and day_tag_sla not in ddays:
+                            ddays.append(day_tag_sla)
+                            ddays[:] = sorted(ddays)[-60:]
+                        dst["last_date"] = max(str(dst.get("last_date") or ""), day_tag_sla)
                     continue
 
                 # External AI Tutor Diagnosis Bridge ("GPT_OK:<pt>" / "GPT_WEAK:<pt>" / "GROK_OK:<pt>" / "GROK_WEAK:<pt>" / "GPT_LOG:<meta>"):
@@ -877,7 +902,7 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                             except Exception:
                                 continue
                             _rid_c = str(_rec_c.get("id") or "")
-                            if not _rid_c or _rid_c.startswith(("LK:", "HES:", "SPK:", "SLIP:", "MP:", "SHAD:", "RET432:", "READ:", "TUTOR_USE:", "CLINIC:", "RADIO_FB:", "ENG:", "N3_SCORE:", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
+                            if not _rid_c or _rid_c.startswith(("LK:", "HES:", "SPK:", "SLIP:", "MP:", "SHAD:", "RET432:", "READ:", "TUTOR_USE:", "CLINIC:", "DICT:", "RADIO_FB:", "ENG:", "N3_SCORE:", "GPT_OK:", "GPT_WEAK:", "GROK_OK:", "GROK_WEAK:", "GPT_LOG:")):
                                 continue
                             _ts_c = str(_rec_c.get("ts") or "")
                             if not _ts_c or not _ts_c[0].isdigit():
@@ -1159,7 +1184,7 @@ def reconcile_adaptive_telemetry(state: dict, fallback_day_tag: str = "") -> Non
                     except Exception:
                         continue
                     rec_id = str(rec.get("id") or rec.get("question_id") or "").strip()
-                    if not rec_id or rec_id.startswith(("LK:", "HES:", "SPK:", "RV:", "GPOD:", "RADIO_FB:", "ENG:", "N3_SCORE:", "GA-", "VC-", "FLASH-", "GROK-", "N3L-", "N3-L", "L-", "CLINIC:", "MP:", "SL:", "CD:", "MR:", "R432:")):
+                    if not rec_id or rec_id.startswith(("LK:", "HES:", "SPK:", "RV:", "GPOD:", "RADIO_FB:", "ENG:", "N3_SCORE:", "GA-", "VC-", "FLASH-", "GROK-", "N3L-", "N3-L", "L-", "CLINIC:", "DICT:", "MP:", "SL:", "CD:", "MR:", "R432:")):
                         continue
                     inner_id = rec_id[5:].strip() if rec_id.startswith("MOCK:") else rec_id
                     if inner_id.startswith(("N3L-", "N3-L", "L-")) or inner_id in _star_qids:
