@@ -7,7 +7,7 @@
   "n2_stage": "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）",
   "is_travel_light": false,
   "study_date": "2026-12-07",
-  "updated_at": "2026-12-07 21:57 PT",
+  "updated_at": "2026-12-07 22:01 PT",
   "days_left": 209,
   "grok_cloud_ingest_url": "https://ntfy.sh/n3grok_9c71e4b2a85f13d06e24ab891f03",
   "n2_grok_plan": {
@@ -471,6 +471,11 @@
       "count": 6
     },
     {
+      "point": "V-041",
+      "wrong_choice": "歩かせた",
+      "count": 6
+    },
+    {
       "point": "〜とともに",
       "wrong_choice": "かわりに",
       "count": 6
@@ -478,11 +483,6 @@
     {
       "point": "T-001",
       "wrong_choice": "開けて",
-      "count": 5
-    },
-    {
-      "point": "V-041",
-      "wrong_choice": "歩かせた",
       "count": 5
     },
     {
