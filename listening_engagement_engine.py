@@ -269,6 +269,13 @@ def load_story_catalog() -> dict[str, dict]:
     except Exception:
         pass
     try:
+        from n2_prep.n2_radio_vol2_chengdu_special import SALON_STORIES_N2_VOL2_CHENGDU
+        for st in SALON_STORIES_N2_VOL2_CHENGDU:
+            if isinstance(st, dict) and st.get("id"):
+                cat[str(st["id"])] = st
+    except Exception:
+        pass
+    try:
         from n2_prep.n2_radio_vol2_3 import SALON_STORIES_N2_VOL2, SALON_STORIES_N2_VOL3
         for st in list(SALON_STORIES_N2_VOL2) + list(SALON_STORIES_N2_VOL3):
             if isinstance(st, dict) and st.get("id"):

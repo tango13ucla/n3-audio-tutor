@@ -1525,6 +1525,29 @@ CURATED_YOUTUBE_ARCHIVES: dict[str, list[dict[str, Any]]] = {
             "dur": "04:20",
         },
     ],
+    "n2_v2cd_s2a": [
+        {
+            "vid": "jwsgqOroLmk",
+            "title": "五十二年老店谢幕：《蜡笔小新》原型伊藤洋华堂春日部店闭店现场直击",
+            "source": "TBS NEWS DIG 官方",
+            "start": 8,
+            "dur": "03:45",
+        },
+        {
+            "vid": "_hh2znyELxU",
+            "title": "北海道半世纪鸽子标告别：最后门店札幌爱丽丝店闭店与市民含泪致谢",
+            "source": "北海道 UHB 新闻",
+            "start": 6,
+            "dur": "04:10",
+        },
+        {
+            "vid": "0IARiK9mu5I",
+            "title": "七十年代「津田沼战争」最后幸存者：千叶伊藤洋华堂津田沼店四十六年谢幕",
+            "source": "ANN 朝日电视新闻",
+            "start": 10,
+            "dur": "05:20",
+        },
+    ],
     "n2_v2_s2a": [
         {
             "vid": "_cU1uxP-Zl0",
@@ -1799,6 +1822,9 @@ VERIFIED_ARCHIVAL_FOOTAGE_V4: dict[str, list[dict[str, Any]]] = {
     ],
     "n2_v1_s1_news_fallback": [
         {"src": "wm", "id": "File:Shibuya Crossing, Tokyo, Japan (video).webm", "ss": 6, "label": "Tokyo Commercial District"},
+    ],
+    "n2_v2cd_s1_news_fallback": [
+        {"src": "wm", "id": "File:Shibuya Crossing, Tokyo, Japan (video).webm", "ss": 6, "label": "Japanese Retail District"},
     ],
     "n2_v2_s2a": [
         {"src": "wm", "id": "File:Japan, Tokyo - Rainbow bridge 2014.webm", "ss": 25, "label": "Tokyo Night"},

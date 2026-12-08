@@ -17,18 +17,18 @@ Cinema-grade v46 scripts with:
 from __future__ import annotations
 
 N2_VOL2_METADATA = {
-    "volume": "N2-Vol.2",
-    "target_date": "2026-12-08",
-    "day_index": 2,
+    "volume": "N2-Vol.3-Yubari",
+    "target_date": "2026-12-09",
+    "day_index": 3,
     "new_grammar_ids": ["N2G-003", "N2G-004"],
     "new_hard_words": ["立ち止まる", "乗り越える", "受け止める", "わざわざ", "さすがに", "慎重"],
     "spaced_callbacks": ["N2G-001", "N2G-002"],
 }
 
 N2_VOL3_METADATA = {
-    "volume": "N2-Vol.3",
-    "target_date": "2026-12-09",
-    "day_index": 3,
+    "volume": "N2-Vol.4-Dejima",
+    "target_date": "2026-12-10",
+    "day_index": 4,
     "new_grammar_ids": ["N2G-005", "N2G-006"],
     "new_hard_words": ["組み込む", "追い付く", "見落とす", "たちまち", "やがて", "根拠"],
     "spaced_callbacks": ["N2G-003", "N2G-004"],

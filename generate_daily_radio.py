@@ -2794,7 +2794,8 @@ async def main():
 
     if _n2_radio_bundle and _n2_radio_bundle.get("stories") and not pinned_today_ids:
         _n2_acts = list(_n2_radio_bundle["stories"])
-        if live_news_story:
+        _is_dedicated_special = bool((_n2_radio_bundle.get("metadata") or {}).get("dedicated_special"))
+        if live_news_story and not _is_dedicated_special:
             if today_str >= "2026-11-28":
                 _n2_acts = [live_news_story] + _n2_acts
             elif any(st.get("is_news_slot") for st in _n2_acts):
