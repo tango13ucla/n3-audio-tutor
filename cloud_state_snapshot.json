@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796684322,
+  "updatedAt": 1796699404,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -6839,12 +6839,12 @@
     },
     "2026-12-07": {
       "resetAt": 0,
-      "radioMaxSec": 1039,
+      "radioMaxSec": 1570,
       "radioPos": [
-        1039,
-        1796679573
+        1570,
+        1796699404
       ],
-      "radioSig": "cb166ed6",
+      "radioSig": "f2c74406",
       "greenAt": {},
       "retestAt": {},
       "learning": {},
@@ -6853,7 +6853,8 @@
         1.15,
         1.0,
         1
-      ]
+      ],
+      "radioChapEng": "0:0:0:0:0:10,0:0:0:0:0:10,3:100:711:1:0:10,3:100:445:0:0:10,0:8:3:0:0:10,0:0:0:0:0:10,0:0:0:0:0:10"
     }
   },
   "masteryOverrides": {
@@ -10477,38 +10478,6 @@
   },
   "records": [
     {
-      "id": "N3-H54",
-      "point": "V-065",
-      "choice": "疲れにくい",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:29:32.000Z"
-    },
-    {
-      "id": "RV:RVW-じしょ",
-      "point": "辞書",
-      "choice": "听后复盘:过",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:29:48.000Z"
-    },
-    {
-      "id": "RV:RVR-N3-G14",
-      "point": "〜ていく／〜てくる",
-      "choice": "听后复盘:过",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:29:50.000Z"
-    },
-    {
-      "id": "RV:RVR-N3-G19",
-      "point": "〜がちだ",
-      "choice": "听后复盘:过",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-01T06:29:52.000Z"
-    },
-    {
       "id": "RV:RVR-N3-G93",
       "point": "〜らしく",
       "choice": "听后复盘:快过存疑",
@@ -12875,6 +12844,38 @@
       "correct": "false",
       "ask_again": "false",
       "ts": "2026-12-07T07:20:16.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v1_s2a",
+      "point": "成都伊藤",
+      "choice": "略听(6%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T02:51:11.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v1_s2a",
+      "point": "成都伊藤",
+      "choice": "认真听(73%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T02:58:56.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v1_s2b",
+      "point": "北京华堂",
+      "choice": "略听(7%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T03:03:01.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v1_s2b",
+      "point": "北京华堂",
+      "choice": "认真听(73%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-08T03:07:56.000Z"
     }
   ]
 }

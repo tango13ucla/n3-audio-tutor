@@ -1,11 +1,12 @@
 # Cloud Lookup & Weakness Telemetry Ledger
 
-- Updated: `2026-12-07 15:18 PT`
+- Updated: `2026-12-07 19:42 PT`
 - Study Date: `2026-12-07`
-- Total Looked-Up Words/Phrases: `32`
+- Total Looked-Up Words/Phrases: `33`
 
 | Word / Phrase | Lookups | Last Seen | Contexts |
 | :--- | :---: | :--- | :--- |
+| `未確認` | 21 | `2026-12-07 19:07` | chatgpt_pit |
 | `こっそり` | 2 | `2026-11-23 01:21` | N3-V11 |
 | `ところ` | 2 | `2026-11-28 05:16` | VAR8-09, VAR8-11 |
 | `し` | 2 | `2026-12-07 06:38` | VAR14-L04, N2L-001 |
