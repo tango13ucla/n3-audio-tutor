@@ -2719,7 +2719,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v137"
+SW_CACHE_NAME = "n3-studio-tutor-v138"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -25130,6 +25130,7 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
       "要点: 今日できるようになった点と次回優先したい弱点を1〜2文で要約",
       "3. 音声モードなどで終了時にGoogle Driveへ書き込めないときだけ、最後に予備リンクを静かに1回だけ添えること（URL内にスペース・カッコ禁止、複数は半角カンマ、声に出して読まない）：",
       `[私教Appに同期する](${syncBase}&ok=できた点&weak=苦手な点&pit=弱かった語&note=短いメモ)`,
+      "4. 私が終了を言わずにそのまま離れた場合（20分以上動きがない場合）は、別の定期タスク（Scheduled task）が後から自動でまとめて1回だけ記録する運用なので、通常チャット中に途中書き込みや毎ターンの確認ツールを動かさないこと。",
       "",
       "【レッスンの進め方】",
       "1. 今日のN2新文法1〜2個について、やさしい日本語2〜3文（チャット時は比較カードなどのインタラクティブUI付き）で気持ち・場面・N3文法との違いを伝え、自然な例文を1つ出す。",
