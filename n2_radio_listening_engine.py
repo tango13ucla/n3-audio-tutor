@@ -8,14 +8,15 @@ Yangfan (`2026-12-08 08:24 PT`: "123 都可以，都用N2的听力水平") into 
 starting `2026-12-09`, while keeping 100% of the authentic 3-host roundtable banter
 and pure-Chinese unfinished Phoenix fade-out ending completely intact:
 
-  1. End-of-Act 1-Minute N2 Listening Echo (`每幕收尾 1 分钟 N2 日文留声`):
+  1. End-of-Act Extended N2 Listening Echo (`每幕收尾加长版 N2 日文留声 · 日→中→日`):
      After each act's lively banter finishes (or right before the final pure-Chinese
-     fade-out banter in the World Finale), replay 4-6 vivid, story-anchored JLPT N2
+     fade-out banter in the World Finale), replay 6-9 vivid, story-anchored JLPT N2
      listening-level sentences in two effortless passes:
-       - Pass 1 (逐句慢引): Short plain Mandarin cue -> 0.72s -> crystal-clear slow
-         Tokyo native Japanese (-18%, alternating Nanami & Keita) -> 1.25s breath.
-       - Pass 2 (纯日文自然连播): Zero Chinese, continuous natural N2 listening speed
-         (-2%, 0.82s inter-sentence breath).
+       - Pass 1 (逐句日→中→日): Crystal-clear slow Tokyo native Japanese (-18%, alternating
+         Nanami & Keita) -> 0.88s blind-ear breath -> warm plain Mandarin confirmation (-11%)
+         -> 0.68s -> natural N2 listening speed (-2%, same Tokyo speaker) -> 1.32s breath.
+       - Pass 2 (整段纯日文自然连播): Zero Chinese, continuous natural N2 listening speed
+         (-2%, 0.82s inter-sentence breath) so the entire mini-story plays through smoothly.
   2. Mid-Banter Real-Person Original Quotes & N2 Sentence Slow-then-Natural Dual Read
      (`正片真实原话与核心 N2 例句慢拍双读`):
      - Standalone N2 example sentences inside banter slow-read (-18%) -> 0.85s ->
@@ -51,8 +52,9 @@ N2_TRIPLE_START_DATE = "2026-12-09"
 SLOW_JA_RATE = "-18%"
 NAT_JA_RATE = "-2%"
 
-PAUSE_AFTER_ZH_CUE = 0.72
-PAUSE_AFTER_SLOW_BEAT = 1.25
+PAUSE_AFTER_FIRST_JA = 0.88
+PAUSE_AFTER_ZH_CUE = 0.68
+PAUSE_AFTER_SECOND_JA = 1.32
 PAUSE_BETWEEN_NAT_BEATS = 0.82
 PAUSE_BETWEEN_YESTERDAY_BEATS = 0.86
 PAUSE_DUAL_LEAD = 0.55
@@ -61,23 +63,23 @@ PAUSE_DUAL_TAIL = 0.55
 
 # Rotating warm host intros & Pass-2 cues (zero Azure word-split seams, zero em-dashes)
 _ACT_ECHO_INTROS: tuple[tuple[str, str], ...] = (
-    ("ECHO_ZH_D", "这一段画面感太强了，咱们趁热，把刚才最动人的几句日语，慢慢过一遍耳朵。"),
-    ("ECHO_ZH_W", "聊完这一幕，咱们顺手停一分钟，把刚才那几个关键画面用日语一句一句听透。"),
-    ("ECHO_ZH_D", "趁刚才的故事还热乎，咱们把这幕里最戳心的几句日语，放慢节奏过一遍。"),
-    ("ECHO_ZH_W", "切进下一段之前，咱们照例趁热，用慢慢的日语把这几个瞬间留进耳朵里。"),
-    ("ECHO_ZH_D", "这一段的细节真耐嚼，咱们花一分钟，把最关键的几句日语慢慢听一遍。"),
+    ("ECHO_ZH_D", "这一段画面感太强了，咱们趁热，把刚才的故事用日语慢慢过一遍耳朵。每句先听日语，再听中文，最后按正常语速再听一遍。"),
+    ("ECHO_ZH_W", "聊完这一幕，咱们趁热放慢节奏，一句一句先听日语，再对中文，再按正常语速重听一遍，把这几个画面彻底留进耳朵里。"),
+    ("ECHO_ZH_D", "趁刚才的故事还热乎，咱们把这幕里最耐嚼的几句日语，按一遍日语、一遍中文、再一遍日语的节奏，慢慢听透。"),
+    ("ECHO_ZH_W", "切进下一段之前，咱们照例留一段日文回味。每句先盲听日语，再听中文印证，最后正常语速顺一遍。"),
+    ("ECHO_ZH_D", "这一段的细节真耐嚼，咱们趁热用日语把整个脉络再走一遍。先听日语，再对中文，最后听一遍原速日语。"),
 )
 
 _WORLD_ECHO_INTRO: tuple[str, str] = (
     "ECHO_ZH_D",
-    "临收尾闲聊前，咱们趁热把刚才这盘全球大棋里最关键的几句日语，慢慢过一遍耳朵。",
+    "临收尾闲聊前，咱们趁热把刚才这盘全球大棋用日语慢慢过一遍耳朵。每句先听日语，再对中文，再按正常语速听一遍。",
 )
 
 _PASS2_CUES: tuple[tuple[str, str], ...] = (
-    ("ECHO_ZH_D", "好，现在去掉中文，用正常语速把刚才这几句纯日语连着听一遍。"),
-    ("ECHO_ZH_W", "接下来不加中文，咱们用正常语速，把这几句纯日语顺一遍。"),
-    ("ECHO_ZH_D", "现在去掉中文，闭着眼听一遍正常语速的纯日语连播。"),
-    ("ECHO_ZH_W", "好，刚才每一句都对齐了，现在正常语速纯日语再过一遍。"),
+    ("ECHO_ZH_D", "好，现在去掉中文，把刚才这一整段用正常语速连着纯听一遍。"),
+    ("ECHO_ZH_W", "接下来不加中文，咱们把这几句连成一整段，正常语速纯日语再听一遍。"),
+    ("ECHO_ZH_D", "现在去掉中文，闭着眼把刚才这一段纯日语从头到尾顺一遍。"),
+    ("ECHO_ZH_W", "好，每一句都听透了，现在不插中文，正常语速连着走完这一段。"),
 )
 
 _PII_RE = re.compile(
@@ -134,7 +136,7 @@ def sanitize_n2_echo_beats(raw_beats: Any) -> list[dict[str, str]]:
         if gender not in ("F", "M"):
             gender = "F" if idx % 2 == 0 else "M"
         out.append({"zh": zh, "ja": ja, "gender": gender})
-    return out[:6]
+    return out[:10]
 
 
 def sanitize_n2_quote_anchors(raw_anchors: Any) -> list[dict[str, str]]:
@@ -170,9 +172,13 @@ def build_act_n2_echo_events(
     is_world_finale: bool = False,
 ) -> list[tuple[str, object]]:
     """
-    Feature #1: Build end-of-act 1-minute N2 listening echo events:
-      - Pass 1: Mandarin cue -> 0.72s -> Slow crystal-clear N2 Tokyo Japanese (-18%) -> 1.25s
-      - Pass 2: Zero-Chinese continuous natural N2 listening speed (-2%, 0.82s between beats)
+    Feature #1: Build extended end-of-act N2 listening echo events (`一遍日文 → 一遍中文 → 一遍日文`):
+      - Pass 1 (逐句日→中→日):
+          Slow clear N2 Tokyo Japanese (-18%) -> 0.88s blind-ear breath
+          -> Warm plain Mandarin (-11%) -> 0.68s
+          -> Natural N2 Tokyo Japanese (-2%, same speaker) -> 1.32s breath
+      - Pass 2 (整段去中文纯日文自然连播):
+          Zero-Chinese continuous natural N2 listening speed (-2%, 0.82s between beats)
     """
     clean_beats = sanitize_n2_echo_beats(beats)
     if len(clean_beats) < 2:
@@ -181,25 +187,27 @@ def build_act_n2_echo_events(
     evs: list[tuple[str, object]] = [("PAUSE", 0.65)]
     intro_spk, intro_txt = _WORLD_ECHO_INTRO if is_world_finale else _ACT_ECHO_INTROS[ch_idx % len(_ACT_ECHO_INTROS)]
     evs.append((intro_spk, intro_txt))
-    evs.append(("PAUSE", 0.65))
+    evs.append(("PAUSE", 0.70))
 
     zh_spk = "ECHO_ZH_D" if (ch_idx % 2 == 0 or is_world_finale) else "ECHO_ZH_W"
-    # Pass 1: Beat-by-beat slow N2 mapping
+    # Pass 1: Beat-by-beat JA slow (-18%) -> ZH (-11%) -> JA natural (-2%)
     for b in clean_beats:
         g = b["gender"]
+        evs.append((f"ECHO_JA_{g}_SLOW", b["ja"]))
+        evs.append(("PAUSE", PAUSE_AFTER_FIRST_JA))
         evs.append((zh_spk, b["zh"]))
         evs.append(("PAUSE", PAUSE_AFTER_ZH_CUE))
-        evs.append((f"ECHO_JA_{g}_SLOW", b["ja"]))
-        evs.append(("PAUSE", PAUSE_AFTER_SLOW_BEAT))
+        evs.append((f"ECHO_JA_{g}_NAT", b["ja"]))
+        evs.append(("PAUSE", PAUSE_AFTER_SECOND_JA))
 
     # Pass 2: Immediate pure-Japanese continuous N2 listening pass (zero Chinese!)
     p2_spk, p2_txt = _PASS2_CUES[ch_idx % len(_PASS2_CUES)]
     evs.append((p2_spk, p2_txt))
-    evs.append(("PAUSE", 0.60))
+    evs.append(("PAUSE", 0.62))
     for i, b in enumerate(clean_beats):
         g = b["gender"]
         evs.append((f"ECHO_JA_{g}_NAT", b["ja"]))
-        evs.append(("PAUSE", PAUSE_BETWEEN_NAT_BEATS if i + 1 < len(clean_beats) else 0.75))
+        evs.append(("PAUSE", PAUSE_BETWEEN_NAT_BEATS if i + 1 < len(clean_beats) else 0.78))
 
     return evs
 

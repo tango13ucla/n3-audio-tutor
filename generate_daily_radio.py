@@ -2370,7 +2370,8 @@ class StudioTimelineMixer:
                 wf.setframerate(SR)
                 wf.writeframes(pcm16.tobytes())
             ffmpeg_ac = "2" if self.stereo else "1"
-            ffmpeg_br = "96k" if self.stereo else "64k"
+            dur_sec_est = total_n / float(SR)
+            ffmpeg_br = ("80k" if dur_sec_est >= 3900.0 else "96k") if self.stereo else "64k"
             subprocess.run(
                 [
                     "ffmpeg", "-y", "-loglevel", "error",
@@ -3488,7 +3489,7 @@ async def main():
         "stories": [{k: v for k, v in b.items() if k not in _sig_skip_keys} for b in story_blocks],
     }
     if n2_triple_active:
-        sig_obj["n2_listening_triple"] = "v1"
+        sig_obj["n2_listening_triple"] = "v2_ja_zh_ja"
     if next_program:
         sig_obj["next_program"] = next_program["line"]
         sig_obj["next_program_source"] = next_program.get("source", "")
@@ -4252,7 +4253,8 @@ async def main():
         if n2_triple_active:
             meta_obj["n2_listening_triple"] = {
                 "enabled": True,
-                "mode": "n2_triple_echo_v1",
+                "mode": "n2_triple_echo_v2_ja_zh_ja",
+                "act_echo_cadence": "ja_slow_zh_ja_nat_plus_pure_ja",
                 "act_echo_count": n2_act_echo_count,
                 "quote_anchor_count": n2_quote_anchor_count,
                 "slow_dual_read": True,

@@ -3780,14 +3780,28 @@ def test_v49_n2_triple_listening_echo_and_dual_read_guard() -> None:
         assert vmap[vk][1] == "-2%", f"{vk} natural N2 rate must be -2%, got {vmap[vk]}"
     assert vmap["ECHO_JA_F_SLOW"][0] != vmap["ECHO_JA_M_SLOW"][0], "Echo voices must preserve Tokyo female/male HVPT contrast"
 
-    # 3. Verify all 12 curated acts (2026-12-09 Vol.2 & 2026-12-10 Vol.3) carry valid N2 echo beats & matched real-person quotes
+    # 3. Verify all 12 curated acts (2026-12-09 Vol.2 & 2026-12-10 Vol.3) carry >=8 N2 echo beats in JA->ZH->JA cadence & matched real-person quotes
     for st in SALON_STORIES_N2_VOL2 + SALON_STORIES_N2_VOL3:
         sid = st["id"]
         beats = n2le.sanitize_n2_echo_beats(st.get("n2_echo_beats") or [])
-        assert len(beats) >= 5, f"{sid} missing curated N2 echo beats (got {len(beats)})"
+        assert len(beats) >= 8, f"{sid} must carry >=8 curated N2 echo beats for extended ending (got {len(beats)})"
         act_evs = n2le.build_act_n2_echo_events(beats, ch_idx=0, is_world_finale=bool(st.get("is_world_finale")))
-        assert any(k in ("ECHO_JA_F_SLOW", "ECHO_JA_M_SLOW") for k, _ in act_evs), f"{sid} missing slow pass in Feature #1"
-        assert any(k in ("ECHO_JA_F_NAT", "ECHO_JA_M_NAT") for k, _ in act_evs), f"{sid} missing pure-JA natural pass in Feature #1"
+        speech_keys = [k for k, _ in act_evs if k != "PAUSE"]
+        # speech_keys[0] is host intro; then Pass 1 has len(beats) triples of (JA_SLOW, ZH, JA_NAT)
+        assert speech_keys[0].startswith("ECHO_ZH_"), f"{sid} echo must open with warm host cue, got {speech_keys[0]}"
+        for bi in range(len(beats)):
+            k1, k2, k3 = speech_keys[1 + bi * 3 : 1 + (bi + 1) * 3]
+            assert k1 in ("ECHO_JA_F_SLOW", "ECHO_JA_M_SLOW"), f"{sid} beat {bi} must start with slow JA, got {k1}"
+            assert k2 in ("ECHO_ZH_D", "ECHO_ZH_W"), f"{sid} beat {bi} must follow with ZH, got {k2}"
+            assert k3 in ("ECHO_JA_F_NAT", "ECHO_JA_M_NAT"), f"{sid} beat {bi} must close with natural JA, got {k3}"
+            assert k1[8] == k3[8], f"{sid} beat {bi} slow/natural speaker gender mismatch: {k1} vs {k3}"
+        # Pass 2 follows with pure-JA cue + len(beats) continuous natural-speed JA beats
+        p2_start = 1 + len(beats) * 3
+        assert speech_keys[p2_start].startswith("ECHO_ZH_"), f"{sid} missing Pass-2 transition cue"
+        p2_tail = speech_keys[p2_start + 1 :]
+        assert len(p2_tail) == len(beats) and all(k in ("ECHO_JA_F_NAT", "ECHO_JA_M_NAT") for k in p2_tail), (
+            f"{sid} Pass-2 must be pure continuous natural JA ({len(beats)} beats), got {p2_tail}"
+        )
 
         anchors = n2le.sanitize_n2_quote_anchors(st.get("n2_quote_anchors") or [])
         assert len(anchors) >= 1, f"{sid} missing real-person Japanese quote anchor"
@@ -3838,7 +3852,7 @@ def test_v49_n2_triple_listening_echo_and_dual_read_guard() -> None:
                 f"Expected 2026-12-08 yesterday echo on 2026-12-09, got:\n{res.stdout}"
             )
 
-    print("[PASS 58/58] v49 《锵锵三人行》 N2 Triple-Listening (6 act echoes/day + slow-natural dual read & real quotes + 40s yesterday pure-JA opener + 2026-12-08 lock) verified!")
+    print("[PASS 58/58] v50 《锵锵三人行》 N2 Triple-Listening (6 extended JA->ZH->JA act echoes x 8 beats + slow-natural quotes + 40s yesterday opener + 2026-12-08 lock) verified!")
 
 
 def main() -> int:
