@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796713150,
+  "updatedAt": 1796713892,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -7058,6 +7058,11 @@
           96,
           108
         ],
+        "s": [
+          2,
+          9,
+          45
+        ],
         "d": [
           "jpdeep_ep02",
           2,
@@ -10807,14 +10812,6 @@
   },
   "records": [
     {
-      "id": "VAR13-04",
-      "point": "〜ばかりか",
-      "choice": "優れている",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-02T07:55:45.000Z"
-    },
-    {
       "id": "N3-L14",
       "point": "N3L-009",
       "choice": "今から一緒に食べる",
@@ -13205,6 +13202,14 @@
       "correct": "true",
       "ask_again": "false",
       "ts": "2026-12-08T06:58:53.000Z"
+    },
+    {
+      "id": "ENG:SLEEP:2026-12-07",
+      "point": "2026-12-07",
+      "choice": "略听(5%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-08T07:11:07.000Z"
     }
   ]
 }
