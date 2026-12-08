@@ -302,7 +302,9 @@ async def _synth_turn(voice: str, rate: str, pitch: str, text: str, out_mp3: str
     import edge_tts
 
     comm = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch)
-    await comm.save(out_mp3)
+    await asyncio.wait_for(comm.save(out_mp3), timeout=45.0)
+    if not os.path.exists(out_mp3) or os.path.getsize(out_mp3) < 300:
+        raise RuntimeError(f"Empty/truncated TTS clip for {out_mp3}")
 
 
 def _probe_duration(path: str) -> float:

@@ -3716,6 +3716,39 @@ def test_v146_zero_miss_tap_to_lookup_and_morph_engine_guard() -> None:
     print(f"[PASS 56/56] v146 Zero-Miss N2 Tap-to-Lookup ({len(N2_FULL_LEXICON)} curated N2 entries + dynamic morphological de-conjugator + counter guard + zero-spoiler quiz tap + modal/sleep routing) verified!")
 
 
+def test_v147_adversarial_sre_resilience_guard() -> None:
+    """Gate 57 (v147): Lock in end-to-end daily auto-update resilience against hung TTS sockets, optional sidecar hangs, transient morning-prepare/pip errors, audio-less auto vocab blips, stale bedtime duration floors, and future fast_screen exhaustion."""
+    # 1. All audio studios must enforce asyncio.wait_for timeouts on edge-tts
+    jpd_src = (BASE_DIR / "n2_prep" / "jp_deep_talk_studio.py").read_text(encoding="utf-8")
+    assert "asyncio.wait_for(" in jpd_src and "timeout=45.0" in jpd_src, "jp_deep_talk_studio.py missing 45s asyncio.wait_for TTS timeout!"
+
+    slp_src = (BASE_DIR / "sleep_story_builder.py").read_text(encoding="utf-8")
+    assert "asyncio.wait_for(" in slp_src and "timeout=45.0" in slp_src, "sleep_story_builder.py missing 45s asyncio.wait_for TTS timeout!"
+    assert ">= 900.0" not in slp_src and ">= 180.0" in slp_src, "sleep_story_builder.py must use >= 180.0 anti-corruption floor (not stale 900.0)!"
+
+    # 2. run_brain_algorithm.py must isolate optional sidecars with explicit subprocess timeouts
+    rba_src = (BASE_DIR / "run_brain_algorithm.py").read_text(encoding="utf-8")
+    assert "def _run_optional_sidecar(" in rba_src and "subprocess.TimeoutExpired" in rba_src, "run_brain_algorithm.py missing sidecar timeout isolation!"
+
+    # 3. build_html.py must defer audio-less auto N2 vocab cards & scale Self-test 60 by remaining fast_screen pool
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    assert 'if _vc.get("is_auto") and not _w_aud:' in bh_src, "build_html.py must defer audio-less auto N2 vocab cards until studio MP3 exists!"
+    assert "availFast60" in bh_src and "minFastReq60" in bh_src, "build_html.py Self-test 60 must cap fast_screen expectation by availFast60!"
+
+    # 4. All 3 workflows must wrap morning-prepare non-fatally and enforce pip --timeout 30 --retries 3
+    for wf_name in ("daily-n3-brain.yml", "morning-refresh-alarm.yml", "night-owl-relay.yml"):
+        wf_src = (BASE_DIR / ".github" / "workflows" / wf_name).read_text(encoding="utf-8")
+        assert wf_src.count("morning-prepare skipped after retry") == 2, f"{wf_name} must wrap both primary and handoff morning-prepare calls non-fatally!"
+        assert "night-summary || (sleep 10" in wf_src, f"{wf_name} must retry night-summary on transient relay error!"
+        for ln in wf_src.splitlines():
+            if "pip install " in ln:
+                assert "--timeout 30 --retries 3" in ln, f"{wf_name} pip install line missing network timeout/retry: {ln.strip()}"
+                if "jp_deep_talk_studio" in wf_src and "edge-tts" in ln:
+                    assert "pykakasi" in ln, f"{wf_name} pip install missing pykakasi parity: {ln.strip()}"
+
+    print("[PASS 57/57] v147 Adversarial SRE Resilience (TTS/sidecar timeouts, non-fatal morning-prepare, auto-vocab audio guard, Self-test 60 pool cap, sleep 180s floor) verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -3773,7 +3806,8 @@ def main() -> int:
     test_v143_zero_gaslight_asr_and_n2_tap_tts_guard()
     test_v145_auto_n2_vocab_collision_and_fault_isolation_guard()
     test_v146_zero_miss_tap_to_lookup_and_morph_engine_guard()
-    print("[ALL PASS] tests_ci_guard.py 56/56 gates green!")
+    test_v147_adversarial_sre_resilience_guard()
+    print("[ALL PASS] tests_ci_guard.py 57/57 gates green!")
     return 0
 
 

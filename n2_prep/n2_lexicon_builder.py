@@ -802,7 +802,8 @@ def normalize_bilingual_ja_to_kana(text: str) -> str:
                 if part.startswith(("（", "(")) and not _SC_ONLY_RE.search(part):
                     p_inner = part[1:-1]
                     if _HAS_KANJI_RE.search(p_inner) and _HAS_KANA_RE.search(p_inner) and not any(w in p_inner for w in ("或者", "对比", "等于", "变成", "去掉", "动词", "名词", "形容词", "词干", "原形", "表示", "强调", "容易", "规定", "不用", "不能", "一定", "只要", "因为", "所以", "就是", "不是", "偏偏", "仅限", "暂缓", "扭亏", "短期", "看漏", "反驳", "结论", "目标", "原则")):
-                        rebuilt.append(f"（ {_to_hiragana_exact(p_inner)} ）")
+                        _h_paren = re.sub(r"\s+", "", _to_hiragana_exact(p_inner))
+                        rebuilt.append(f"（ {_h_paren} ）")
                         continue
                 rebuilt.append(part)
             else:
@@ -813,7 +814,8 @@ def normalize_bilingual_ja_to_kana(text: str) -> str:
                     and not _SC_ONLY_RE.search(seg)
                     and not any(w in seg for w in ("动词", "名词", "形容词", "词干", "原形", "辞书形", "否定形", "礼貌形", "过去形", "普通形", "不能", "一定", "只要", "因为", "所以", "就是", "不是", "表示", "目标", "原则", "氛围", "规定", "必须", "不用", "感情", "心理", "状态", "常理", "感慨", "书面", "口语"))
                 ):
-                    rebuilt.append(f" {_to_hiragana_exact(seg)} ")
+                    _h_seg = re.sub(r"\s+", "", _to_hiragana_exact(seg))
+                    rebuilt.append(f" {_h_seg} ")
                 else:
                     rebuilt.append(part)
         return "「" + "".join(rebuilt) + "」"

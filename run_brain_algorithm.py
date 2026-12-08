@@ -1810,6 +1810,14 @@ def main():
     if radio_locked:
         print(f"[radio-lock] {study_date_s} episode already in progress/finished; keeping it unchanged.")
 
+    def _run_optional_sidecar(cmd: list[str], label: str, timeout_sec: int = 420) -> None:
+        try:
+            subprocess.run(cmd, check=False, timeout=timeout_sec)
+        except subprocess.TimeoutExpired:
+            print(f"[fault-isolation] Optional sidecar {label} exceeded {timeout_sec}s timeout; continuing core build cleanly.", flush=True)
+        except Exception as _side_err:
+            print(f"[fault-isolation] Optional sidecar {label} warn ({_side_err}); continuing core build cleanly.", flush=True)
+
     _jpdeep_script = os.path.join(BASE_DIR, "n2_prep", "jp_deep_talk_studio.py")
     # v139 (2026-12-07): 语法微课 retired from active N2+ UI per user feedback (all 59 episodes were legacy N3; skip daily batch).
     RETIRE_GRAMMAR_PODS = True
@@ -1819,21 +1827,21 @@ def main():
         if not radio_locked:
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_daily_radio.py")], check=True)
         if not RETIRE_GRAMMAR_PODS and os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
-            subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], check=False)
+            _run_optional_sidecar([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], "grammar-pods")
         if state["phase"] in ("n2_climb", "n1_sprint") and os.path.exists(_jpdeep_script):
-            subprocess.run([sys.executable, _jpdeep_script, "--ensure-today"], check=False)
+            _run_optional_sidecar([sys.executable, _jpdeep_script, "--ensure-today"], "jp-deep-talk")
         if os.path.exists(os.path.join(BASE_DIR, "sleep_story_builder.py")):
-            subprocess.run([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today", "--soft-fail"], check=False)
+            _run_optional_sidecar([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today", "--soft-fail"], "sleep-story")
     elif not sync_only:
         subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_neural_audio.py")], check=True)
         if not radio_locked:
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_daily_radio.py")], check=True)
         if not RETIRE_GRAMMAR_PODS and os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
-            subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], check=False)
+            _run_optional_sidecar([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], "grammar-pods")
         if state["phase"] in ("n2_climb", "n1_sprint") and os.path.exists(_jpdeep_script):
-            subprocess.run([sys.executable, _jpdeep_script, "--ensure-today"], check=False)
+            _run_optional_sidecar([sys.executable, _jpdeep_script, "--ensure-today"], "jp-deep-talk")
         if os.path.exists(os.path.join(BASE_DIR, "sleep_story_builder.py")):
-            subprocess.run([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today", "--soft-fail"], check=False)
+            _run_optional_sidecar([sys.executable, os.path.join(BASE_DIR, "sleep_story_builder.py"), "--ensure-today", "--soft-fail"], "sleep-story")
 
     if not sync_only:
         _build_cmd = [sys.executable, os.path.join(BASE_DIR, "build_html.py")]

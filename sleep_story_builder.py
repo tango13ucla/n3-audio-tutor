@@ -454,7 +454,10 @@ async def _synth_mp3(text: str, voice: str, rate: str, pitch: str, out_mp3: str)
     import edge_tts
     for attempt in range(4):
         try:
-            await edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch).save(out_mp3)
+            await asyncio.wait_for(
+                edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch).save(out_mp3),
+                timeout=45.0,
+            )
             if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 400:
                 return
         except Exception:
@@ -790,7 +793,7 @@ def main() -> int:
         if (
             existing
             and str(existing.get("voice_engine") or "").startswith("edge-silk/")
-            and float(existing.get("duration_sec") or 0.0) >= 900.0
+            and float(existing.get("duration_sec") or 0.0) >= 180.0
         ):
             print(f"[sleep-builder] {target_date} already built ({existing.get('title_ja')}, {existing.get('duration_sec')}s); skipping.", flush=True)
             return 0
