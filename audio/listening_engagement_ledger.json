@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-07 23:39 PT",
+  "updated_at_pt": "2026-12-08 02:02 PT",
   "study_date": "2026-12-07",
   "days_tracked": 24,
   "summary_7d": {
@@ -690,11 +690,11 @@
         "deep": 0
       },
       "sleep": {
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
+        "status": "skimmed",
+        "pct": 9,
+        "sec": 45
       },
-      "eng_events": 5
+      "eng_events": 6
     }
   },
   "stories": {
