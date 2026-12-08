@@ -2550,9 +2550,10 @@ leech_words_payload = [str(x.get("word") or "") for x in (_leeches_info.get("voc
 from dialogue_blackboard_clinic import build_clinics_payload as _build_clinics_payload
 dialogue_clinics_payload = _build_clinics_payload(audio_manifest, plan_date_str)
 
-grammar_pods_payload = {"hosts": "文涛 · 文道 · 子东", "episodes": [], "heard": dict(live_state.get("gpod_heard") or {})}
+RETIRE_GPOD_UI = True
+grammar_pods_payload = {"hosts": "文涛 · 文道 · 子东", "episodes": [], "heard": dict(live_state.get("gpod_heard") or {}), "retired": RETIRE_GPOD_UI}
 _gpod_mf_path = os.path.join(BASE_DIR, "audio", "grammar_pods", "manifest.json")
-if os.path.exists(_gpod_mf_path):
+if (not RETIRE_GPOD_UI) and os.path.exists(_gpod_mf_path):
     try:
         _gmf = json.loads(open(_gpod_mf_path, encoding="utf-8").read())
         if isinstance(_gmf, dict) and isinstance(_gmf.get("episodes"), list):
@@ -2735,7 +2736,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v141"
+SW_CACHE_NAME = "n3-studio-tutor-v142"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -6242,6 +6243,248 @@ html = r"""<!DOCTYPE html>
     .jpv-thumb-bar { margin-bottom: 4px; padding-top: 2px; }
     .jpv-primary-dock { padding-bottom: 10px; }
     .jpv-primary-cta { height: 44px; font-size: 14.5px; }
+  }
+
+  /* v139 Kawase Hasui Real Historical Footage Theater ("今日历史影像" · 5px Harikomi Mat + 6px Tanzaku Reels) */
+  .jpv-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .jpv-mode-tab {
+    border: none;
+    background: transparent;
+    padding: 2px 0 4px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.16s ease;
+  }
+  .jpv-mode-tab.is-active {
+    color: var(--sumi);
+    font-weight: 500;
+  }
+  .jpv-mode-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--ochre);
+    border-radius: 1px;
+  }
+  .jpv-arch-stage {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    overflow-y: auto;
+    scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px 0 8px;
+  }
+  .jpv-arch-stage::-webkit-scrollbar { display: none; }
+  .jpv-arch-frame {
+    position: relative;
+    width: 100%;
+    padding: 5px;
+    border-radius: 4px;
+    background: var(--sheet-top);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: inset 0 1px 0 var(--card-rim), var(--print-shadow);
+    flex-shrink: 0;
+  }
+  .jpv-arch-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #0B121D;
+    border: 1px solid var(--hairline);
+    cursor: pointer;
+  }
+  .jpv-arch-screen.is-playing { cursor: default; }
+  .jpv-arch-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.36s var(--ease-baren), opacity 0.2s ease;
+  }
+  .jpv-arch-screen:active .jpv-arch-poster { transform: scale(1.015); }
+  .jpv-arch-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11,18,29,0.08) 0%, rgba(11,18,29,0.18) 55%, rgba(11,18,29,0.62) 100%);
+    pointer-events: none;
+  }
+  .jpv-arch-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(15, 25, 40, 0.68);
+    color: #F6F1E7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    pointer-events: none;
+    transition: transform 0.16s ease, background 0.16s ease;
+  }
+  .jpv-arch-screen:active .jpv-arch-play { transform: translate(-50%, -50%) scale(0.93); }
+  .jpv-arch-badge {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(12, 20, 32, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(246, 241, 231, 0.94);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+  .jpv-arch-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background: #000;
+  }
+  .jpv-arch-caption {
+    padding: 0 2px;
+    flex-shrink: 0;
+  }
+  .jpv-arch-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 500;
+    line-height: 1.44;
+    color: var(--sumi);
+    word-break: auto-phrase;
+  }
+  .jpv-arch-note {
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.52;
+    color: var(--ink-2);
+  }
+  .jpv-arch-meta {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .jpv-arch-ext {
+    color: var(--ochre);
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .jpv-arch-reels {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 2px;
+  }
+  .jpv-arch-slip {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px 7px 8px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline);
+    border-left: 2.5px solid transparent;
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .jpv-arch-slip:active { opacity: 0.82; }
+  .jpv-arch-slip.is-active {
+    background: var(--sheet-top);
+    border-color: var(--hairline-strong);
+    border-left-color: var(--ochre);
+  }
+  .jpv-arch-thumb-wrap {
+    position: relative;
+    width: 74px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #0B121D;
+    border: 1px solid var(--hairline);
+  }
+  .jpv-arch-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .jpv-arch-slip-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .jpv-arch-slip-title {
+    display: block;
+    width: 100%;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.38;
+    color: var(--sumi);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .jpv-arch-slip-sub {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .jpv-arch-slip.is-active .jpv-arch-slip-sub { color: var(--ochre); }
+  @media (min-width: 720px) {
+    .jpv-arch-frame { max-width: 452px; margin: 0 auto; }
+  }
+  @media (max-height: 700px) {
+    .jpv-arch-stage { gap: 8px; padding: 2px 0 4px; }
+    .jpv-arch-frame { padding: 4px; }
+    .jpv-arch-title { font-size: 15px; line-height: 1.38; }
+    .jpv-arch-note { font-size: 12px; margin-top: 3px; line-height: 1.44; }
+    .jpv-arch-play { width: 46px; height: 46px; }
+    .jpv-arch-slip { padding: 6px 8px 6px 7px; gap: 8px; }
+    .jpv-arch-thumb-wrap { width: 64px; height: 36px; }
+    .jpv-arch-slip-title { font-size: 12.5px; }
   }
 
   /* Kyoto Zen Cinema Bottom Sheet (Speed + Shadowing + Vocab Jump + YouTube Historical Archives) */
@@ -12814,13 +13057,12 @@ html = r"""<!DOCTYPE html>
     <div class="stage-wrap" id="voice-card"></div>
   </main>
 
-  <!-- 3B. THREE-HOST CULTURAL SALON SANCTUARY ("随身听" · 今日夜话 / 语法微课 / 睡前故事) -->
+  <!-- 3B. THREE-HOST CULTURAL SALON SANCTUARY ("随身听" · 今日夜话 / 纯日深聊 / 睡前故事) -->
   <section class="zen-panel hidden" id="radio-view">
     <div class="radio-subnav" id="radio-subnav" style="display:none;">
       <div class="radio-subtabs">
         <button type="button" class="radio-subtab active" id="rsub-daily" onclick="switchRadioChannel('daily')">今日夜话</button>
         <button type="button" class="radio-subtab" id="rsub-jpdeep" onclick="switchRadioChannel('jpdeep')">纯日深聊</button>
-        <button type="button" class="radio-subtab" id="rsub-gpod" onclick="switchRadioChannel('gpod')">语法微课<span class="radio-subtab-cnt" id="rsub-gpod-cnt"></span></button>
         <button type="button" class="radio-subtab" id="rsub-sleep" onclick="switchRadioChannel('sleep')">睡前故事</button>
       </div>
       <div class="radio-submeta" id="radio-submeta"></div>
@@ -19805,7 +20047,8 @@ function renderRadioChapters(activeChapIdx) {
     const prevScroll = strip.scrollLeft || 0;
     const tailBtns = [];
     if (jpVid) {
-      tailBtns.push(`<button type="button" class="chap-link chap-jpv${rvMeta && rvMeta.needsClose ? " is-ready" : ""}" id="radio-jpv-chap" onclick="openRadioJpVideo()">日语短片</button>`);
+      const _jpvChapLbl = (Array.isArray(jpVid.archival_youtube) && jpVid.archival_youtube.length) ? "历史影像" : "日语短片";
+      tailBtns.push(`<button type="button" class="chap-link chap-jpv${rvMeta && rvMeta.needsClose ? " is-ready" : ""}" id="radio-jpv-chap" onclick="openRadioJpVideo()">${_jpvChapLbl}</button>`);
     }
     if (rvMeta) {
       tailBtns.push(`<button type="button" class="chap-link chap-review${rvMeta.cls}" id="radio-review-chap" onclick="openRadioReview()">${escapeHtml(rvMeta.label)}</button>`);
@@ -23176,6 +23419,9 @@ let jpvLastTapAt = 0;
 let jpvLastTapSide = "";
 let jpvSeekToastTimer = null;
 let jpvFsBound = false;
+let jpvViewMode = "archive";
+let jpvArchIdx = 0;
+let jpvArchInlinePlaying = false;
 
 function startJpVideoRaf() {
   if (jpvRafId || typeof requestAnimationFrame !== "function") return;
@@ -23554,6 +23800,10 @@ function toggleJpVideoShadowMode(ev) {
   if (ev && ev.stopPropagation) ev.stopPropagation();
   jpvShadowMode = !jpvShadowMode;
   if (!jpvShadowMode) jpvShadowLoop = false;
+  else {
+    jpvViewMode = "summary";
+    jpvArchInlinePlaying = false;
+  }
   const mm = document.getElementById("app-modal");
   if (mm && mm.classList.contains("open")) closeModal();
   const host = document.getElementById("radio-review-stage");
@@ -23842,6 +24092,63 @@ function openJpVideoLandscape(ev) {
   syncJpVideoCue(v ? (v.currentTime || 0) : 0);
 }
 
+function buildYtEmbedUrl(yt) {
+  const stSec = Math.max(0, Number((yt && yt.start) || 0));
+  return `https://www.youtube.com/embed/${encodeURIComponent(yt.vid)}?start=${stSec}&autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+}
+
+function buildYtWatchUrl(yt) {
+  const stSec = Math.max(0, Number((yt && yt.start) || 0));
+  return `https://www.youtube.com/watch?v=${encodeURIComponent(yt.vid)}${stSec > 0 ? `&t=${stSec}s` : ""}`;
+}
+
+function switchJpVideoViewMode(mode) {
+  const jpv = getRadioJpVideo();
+  if (!jpv) return;
+  const ytList = Array.isArray(jpv.archival_youtube) ? jpv.archival_youtube : [];
+  const nextMode = (mode === "archive" && ytList.length > 0) ? "archive" : "summary";
+  if (jpvViewMode === nextMode) return;
+  if (jpvVideoEl && !jpvVideoEl.paused) {
+    try { jpvVideoEl.pause(); } catch (e) {}
+  }
+  jpvArchInlinePlaying = false;
+  jpvViewMode = nextMode;
+  const host = document.getElementById("radio-review-stage");
+  if (host) renderRadioJpVideoStage(host);
+}
+
+function selectYtArchivalClip(idx, autoPlay) {
+  const jpv = getRadioJpVideo();
+  const ytList = (jpv && Array.isArray(jpv.archival_youtube)) ? jpv.archival_youtube : [];
+  if (!ytList.length) return;
+  const nextIdx = Math.max(0, Math.min(ytList.length - 1, Number(idx || 0)));
+  if (jpvVideoEl && !jpvVideoEl.paused) {
+    try { jpvVideoEl.pause(); } catch (e) {}
+  }
+  if (typeof pauseSleepSilently === "function") pauseSleepSilently();
+  if (typeof pauseJpDeepSilently === "function") pauseJpDeepSilently();
+  jpvViewMode = "archive";
+  jpvArchIdx = nextIdx;
+  jpvArchInlinePlaying = !!autoPlay;
+  const host = document.getElementById("radio-review-stage");
+  if (host) renderRadioJpVideoStage(host);
+}
+
+function startYtArchivalInline(ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const jpv = getRadioJpVideo();
+  const ytList = (jpv && Array.isArray(jpv.archival_youtube)) ? jpv.archival_youtube : [];
+  if (!ytList.length) return;
+  if (jpvVideoEl && !jpvVideoEl.paused) {
+    try { jpvVideoEl.pause(); } catch (e) {}
+  }
+  if (typeof pauseSleepSilently === "function") pauseSleepSilently();
+  if (typeof pauseJpDeepSilently === "function") pauseJpDeepSilently();
+  jpvArchInlinePlaying = true;
+  const host = document.getElementById("radio-review-stage");
+  if (host) renderRadioJpVideoStage(host);
+}
+
 function openYtArchivalViewer(idx) {
   const jpv = getRadioJpVideo();
   const ytList = (jpv && Array.isArray(jpv.archival_youtube)) ? jpv.archival_youtube : [];
@@ -23854,20 +24161,28 @@ function openYtArchivalViewer(idx) {
     try { jpvVideoEl.pause(); } catch (e) {}
   }
   if (typeof pauseSleepSilently === "function") pauseSleepSilently();
+  // Stop any inline archive iframe before opening fullscreen so audio never doubles
+  if (jpvArchInlinePlaying) {
+    jpvArchInlinePlaying = false;
+    const inlineScreen = document.getElementById("jpv-arch-screen");
+    if (inlineScreen && inlineScreen.querySelector && inlineScreen.querySelector("iframe")) {
+      const host = document.getElementById("radio-review-stage");
+      if (host && rvMode === "video") renderRadioJpVideoStage(host);
+    }
+  }
   jpvLandscapeOpen = true;
   document._jpvNativeFsEntered = false;
   applyPortraitGuard();
 
-  const stSec = Math.max(0, Number(yt.start || 0));
-  const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.vid)}?start=${stSec}&autoplay=1&rel=0&playsinline=1&modestbranding=1`;
-  const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(yt.vid)}${stSec > 0 ? `&t=${stSec}s` : ""}`;
+  const embedUrl = buildYtEmbedUrl(yt);
+  const watchUrl = buildYtWatchUrl(yt);
   overlay.classList.add("is-yt");
   overlay.classList.remove("hud-hidden", "is-rot90");
   overlay.innerHTML = `
     <div class="jpv-fs-viewport" id="jpv-fs-viewport">
       <div class="jpv-fs-stage">
         <div class="jpv-fs-video-box">
-          <iframe src="${embedUrl}" title="${escapeHtml(yt.title || "历史影像")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <iframe src="${embedUrl}" title="${escapeHtml(yt.title || "历史影像")}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
         </div>
       </div>
       <div class="jpv-fs-hud">
@@ -23954,6 +24269,7 @@ function openRadioJpVideo() {
   if (!jpv) return;
   if (typeof stopRadioVoiceCoach === "function") stopRadioVoiceCoach(false);
   if (typeof pauseSleepSilently === "function") pauseSleepSilently();
+  if (typeof pauseJpDeepSilently === "function") pauseJpDeepSilently();
   if (radioInitialized && !radioPlayer.paused) {
     radioPlayer.pause();
     syncRadioUI(false);
@@ -23965,6 +24281,10 @@ function openRadioJpVideo() {
   rvPendingLeft = false;
   rvMode = "video";
   jpvLastCueIdx = -2;
+  const ytList = Array.isArray(jpv.archival_youtube) ? jpv.archival_youtube : [];
+  jpvViewMode = ytList.length > 0 ? "archive" : "summary";
+  jpvArchIdx = 0;
+  jpvArchInlinePlaying = false;
   setRadioImmersiveChrome(true);
   const pStage = document.getElementById("radio-player-stage");
   const sStage = document.getElementById("radio-sleep-stage");
@@ -23987,6 +24307,90 @@ function renderRadioJpVideoStage(host) {
   const initCue = cues[Math.max(0, jpvLastCueIdx)] || cues[0] || { ja: jpv.title_ja || "", zh: jpv.title_zh || "", hits: [] };
   const words = Array.isArray(jpv.target_words) ? jpv.target_words : [];
   const ytList = Array.isArray(jpv.archival_youtube) ? jpv.archival_youtube : [];
+  const hasSummaryVid = !!jpv.video_url;
+  if (jpvViewMode === "archive" && !ytList.length) jpvViewMode = "summary";
+  const ctaAction = st.done ? "openRadioSpeaking(0)" : "openRadioReview(false)";
+  const ctaLabel = st.done ? "开口跟读 2 句" : "去重点过点";
+
+  const modeSwitchHTML = (ytList.length > 0 && hasSummaryVid)
+    ? `<div class="jpv-mode-switch" role="tablist" aria-label="影像切换">
+         <button type="button" class="jpv-mode-tab${jpvViewMode === "archive" ? " is-active" : ""}" id="jpv-tab-archive" onclick="switchJpVideoViewMode('archive')">历史原片 ${ytList.length}</button>
+         <button type="button" class="jpv-mode-tab${jpvViewMode === "summary" ? " is-active" : ""}" id="jpv-tab-summary" onclick="switchJpVideoViewMode('summary')">日语梗概</button>
+       </div>`
+    : "";
+
+  // REAL HISTORICAL FOOTAGE FIRST (v139 · Kawase Hasui 5px Harikomi Theater + 6px Tanzaku Archival Reels)
+  if (jpvViewMode === "archive" && ytList.length > 0) {
+    const safeIdx = Math.max(0, Math.min(ytList.length - 1, Number(jpvArchIdx || 0)));
+    jpvArchIdx = safeIdx;
+    const curYt = ytList[safeIdx];
+    const posterUrl = `https://i.ytimg.com/vi/${encodeURIComponent(curYt.vid)}/hqdefault.jpg`;
+    const watchUrl = buildYtWatchUrl(curYt);
+    const embedUrl = buildYtEmbedUrl(curYt);
+    const metaText = `${escapeHtml(curYt.source || "历史档案")}${curYt.dur ? ` · ${escapeHtml(curYt.dur)}` : ""}`;
+
+    const screenInnerHTML = jpvArchInlinePlaying
+      ? `<iframe class="jpv-arch-iframe" src="${embedUrl}" title="${escapeHtml(curYt.title || "历史影像")}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>`
+      : `<img class="jpv-arch-poster" src="${posterUrl}" alt="${escapeHtml(curYt.title || "历史影像")}" />
+         <div class="jpv-arch-scrim" aria-hidden="true"></div>
+         <div class="jpv-arch-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><path d="M8 5.2v13.6L19 12 8 5.2z"/></svg></div>
+         <span class="jpv-arch-badge">${metaText}</span>
+         <button type="button" class="jpv-frame-fs" id="jpv-fs-btn" onclick="event.stopPropagation(); openYtArchivalViewer(${safeIdx})" aria-label="横屏全屏">
+           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6V3.5C2.5 2.95 2.95 2.5 3.5 2.5H6M10 2.5H12.5C13.05 2.5 13.5 2.95 13.5 3.5V6M13.5 10V12.5C13.5 13.05 13.05 13.5 12.5 13.5H10M6 13.5H3.5C2.95 13.5 2.5 13.05 2.5 12.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+           <span>横屏</span>
+         </button>`;
+
+    const reelsHTML = ytList.map((yt, idx) => {
+      const isAct = idx === safeIdx;
+      const thUrl = `https://i.ytimg.com/vi/${encodeURIComponent(yt.vid)}/mqdefault.jpg`;
+      return `
+        <button type="button" class="jpv-arch-slip${isAct ? " is-active" : ""}" data-yt-idx="${idx}" onclick="selectYtArchivalClip(${idx}, ${isAct ? "true" : "false"})">
+          <span class="jpv-arch-thumb-wrap"><img class="jpv-arch-thumb" src="${thUrl}" loading="lazy" decoding="async" alt="" /></span>
+          <span class="jpv-arch-slip-body">
+            <span class="jpv-arch-slip-title">${escapeHtml(yt.title || "历史影像档案")}</span>
+            <span class="jpv-arch-slip-sub">${isAct && jpvArchInlinePlaying ? "播放中 · " : ""}${escapeHtml(yt.source || "历史档案")}${yt.dur ? ` · ${escapeHtml(yt.dur)}` : ""}</span>
+          </span>
+        </button>`;
+    }).join("");
+
+    host.innerHTML = `
+      <div class="meta-bar">
+        <span class="overline ok" id="jpv-ch-overline">今日历史影像 · 真实档案</span>
+        ${modeSwitchHTML}
+      </div>
+
+      <div class="jpv-arch-stage" id="jpv-arch-stage">
+        <div class="jpv-arch-frame">
+          <div class="jpv-arch-screen${jpvArchInlinePlaying ? " is-playing" : ""}" id="jpv-arch-screen"${jpvArchInlinePlaying ? "" : ' onclick="startYtArchivalInline(event)"'}>
+            ${screenInnerHTML}
+          </div>
+        </div>
+
+        <div class="jpv-arch-caption">
+          <h2 class="jpv-arch-title">${escapeHtml(curYt.title || "今日历史影像")}</h2>
+          ${curYt.note ? `<p class="jpv-arch-note">${escapeHtml(curYt.note)}</p>` : ""}
+        </div>
+
+        <div class="jpv-arch-reels" id="jpv-arch-reels">
+          ${reelsHTML}
+        </div>
+      </div>
+
+      <div class="jpv-thumb-bar">
+        <button type="button" class="jpv-back-link" onclick="closeRadioReview()">‹ 随身听</button>
+        <div class="jpv-thumb-right">
+          <button type="button" class="jpv-lite-btn" onclick="openYtArchivalViewer(${safeIdx})">横屏观看</button>
+          <a class="jpv-lite-btn" href="${watchUrl}" target="_blank" rel="noopener" style="text-decoration:none;">YouTube ↗</a>
+        </div>
+      </div>
+
+      <div class="jpv-primary-dock">
+        <button type="button" class="jpv-primary-cta" onclick="${ctaAction}">${ctaLabel}</button>
+      </div>
+    `;
+    return;
+  }
+
   const subLabel = jpvSubMode === "bi" ? "日中字幕" : (jpvSubMode === "ja" ? "纯日字幕" : "无字幕");
   const subStageCls = (jpvShadowMode ? " shadow-blind" : "") + (jpvSubMode === "ja" ? " ja-only" : (jpvSubMode === "off" ? " sub-hidden" : ""));
   const shadDone = isJpVideoShadowDoneToday();
@@ -24012,13 +24416,11 @@ function renderRadioJpVideoStage(host) {
   const sheetLbl = ytList.length
     ? "词汇与原片"
     : (words.length ? `词汇 ${words.length}` : "更多");
-  const ctaAction = st.done ? "openRadioSpeaking(0)" : "openRadioReview(false)";
-  const ctaLabel = st.done ? "开口跟读 2 句" : "去重点过点";
 
   host.innerHTML = `
     <div class="meta-bar">
-      <span class="overline ok" id="jpv-ch-overline">${jpvShadowMode ? `影子跟读 · ${jpvSpeed}x` : "今日日语短片 · 全日语"}</span>
-      <span class="overline" id="jpv-spd-tag">${jpvSpeed !== 1.0 ? `${jpvSpeed}x` : ""}</span>
+      <span class="overline ok" id="jpv-ch-overline">${jpvShadowMode ? `影子跟读 · ${jpvSpeed}x` : "日语精听梗概 · 全日语"}</span>
+      ${modeSwitchHTML || `<span class="overline" id="jpv-spd-tag">${jpvSpeed !== 1.0 ? `${jpvSpeed}x` : ""}</span>`}
     </div>
 
     <div class="jpv-stage">
@@ -24396,6 +24798,9 @@ function closeRadioReview() {
   if (typeof stopRadioVoiceCoach === "function") stopRadioVoiceCoach(false);
   JA_ASR.stop();
   stopRadioReviewAudio();
+  jpvArchInlinePlaying = false;
+  const _archScr = document.getElementById("jpv-arch-screen");
+  if (_archScr && _archScr.querySelector && _archScr.querySelector("iframe")) _archScr.innerHTML = "";
   clearActiveWordToken();
   radioReviewOpen = false;
   rvPendingLeft = false;
@@ -25209,7 +25614,7 @@ function renderRadioReviewStage() {
       <div class="vc-dock">
         <button type="button" class="vc-btn mid" onclick="closeRadioReview()">回到随身听</button>
         ${jpVid
-          ? `<button type="button" class="vc-btn ok" onclick="openRadioJpVideo()">看今日日语短片</button>`
+          ? `<button type="button" class="vc-btn ok" onclick="openRadioJpVideo()">${(Array.isArray(jpVid.archival_youtube) && jpVid.archival_youtube.length) ? "看今日历史影像" : "看今日日语短片"}</button>`
           : `<button type="button" class="vc-btn ok" onclick="openRadioReview(true)">重过一遍</button>`}
       </div>
     `;
@@ -25282,7 +25687,7 @@ function renderRadioReviewStage() {
     ${lexBoxHTML("rv-inline-lex")}
 
     <div class="vc-aux-row">
-      <button type="button" class="vc-aux-btn seal" onclick="${jpVid ? "openRadioJpVideo()" : "closeRadioReview()"}">${jpVid ? `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2.2" stroke="currentColor" stroke-width="1.35"/><path d="M6.8 6.1L10.4 8L6.8 9.9V6.1Z" fill="currentColor"/></svg><span>日语短片</span>` : "随身听"}</button>
+      <button type="button" class="vc-aux-btn seal" onclick="${jpVid ? "openRadioJpVideo()" : "closeRadioReview()"}">${jpVid ? `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2.2" stroke="currentColor" stroke-width="1.35"/><path d="M6.8 6.1L10.4 8L6.8 9.9V6.1Z" fill="currentColor"/></svg><span>${(Array.isArray(jpVid.archival_youtube) && jpVid.archival_youtube.length) ? "历史影像" : "日语短片"}</span>` : "随身听"}</button>
       <div class="vc-aux-right">
         <button type="button" class="vc-aux-btn voice-entry" id="rv-voice-entry-btn" onclick="openRadioVoiceWrapUp(event)"><span class="vc-voice-dot" aria-hidden="true"></span>语音收尾</button>
         ${showMic ? `<button type="button" class="vc-aux-btn mic-btn" id="rv-mic-btn" onclick="toggleReviewMicCheck()">试读</button>` : ""}
@@ -40214,10 +40619,11 @@ if (!jpv || !jpv.video_url || !jpv.vtt_url || !Array.isArray(jpv.cues) || jpv.cu
 }
 sb.renderRadioChapters(0);
 const chapHtml13 = (els['radio-chap-pills'] && els['radio-chap-pills'].innerHTML) || '';
-if (!chapHtml13.includes('id="radio-jpv-chap"') || !chapHtml13.includes('日语短片')) {
-  throw new Error('Self-test 13 failed: chapter bar missing decoupled 日语短片 tab!');
+if (!chapHtml13.includes('id="radio-jpv-chap"') || (!chapHtml13.includes('历史影像') && !chapHtml13.includes('日语短片'))) {
+  throw new Error('Self-test 13 failed: chapter bar missing decoupled 历史影像 / 日语短片 tab!');
 }
 sb.openRadioJpVideo();
+sb.switchJpVideoViewMode('summary');
 const jpvHtml = (els['radio-review-stage'] && els['radio-review-stage'].innerHTML) || '';
 if (!jpvHtml.includes('jpv-frame') || !jpvHtml.includes('jpv-sub-ja') || !jpvHtml.includes('jpv-scrub-rail') || !jpvHtml.includes('jpv-thumb-bar') || !jpvHtml.includes('日中字幕') || jpvHtml.includes('—')) {
   throw new Error('Self-test 13 failed: All-Japanese Short Video Theater missing core controls or contains em dash!');
@@ -40243,7 +40649,7 @@ if (els['jpv-sub-stage'].classList.contains('ja-only') || els['jpv-sub-stage'].c
 }
 // Speed toggle 1x -> 0.85x -> 1.1x -> 1x & word-jump seek
 sb.toggleJpVideoSpeed();
-if (els['jpv-spd-tag'].textContent !== '0.85x') {
+if (els['jpv-spd-btn'].textContent !== '0.85x') {
   throw new Error('Self-test 13 failed: toggleJpVideoSpeed did not switch to 0.85x!');
 }
 sb.toggleJpVideoSpeed();
@@ -41648,15 +42054,17 @@ if (gpods37.length > 0) {
     }
   }
 
-  // 38.7 GPOD G-116f (ご存じだ) precision: must match N3-H19 (K-008) & G-116f, NEVER hijack N3-G121 (いらっしゃる) or split parent G-116
-  const gpodN3G121 = vm.runInNewContext('getGpodForPoint({ id: "N3-G121", point: "尊敬语特殊动词（いらっしゃる／召し上がる等）", point_key: "尊敬語特殊動詞组" })', sb);
-  const gpodG116Parent = vm.runInNewContext('getGpodForPoint({ gid: "G-116", name: "尊敬語特殊動詞组" })', sb);
-  const gpodN3H19 = vm.runInNewContext('getGpodForPoint({ id: "N3-H19", point: "知る → ご存じだ（尊敬）", point_key: "K-008" })', sb);
-  if (gpodN3G121 || gpodG116Parent) {
-    throw new Error('Self-test 38 failed: GPOD G-116f (ご存じだ) leaked onto N3-G121/G-116 parent');
-  }
-  if (!gpodN3H19 || gpodN3H19.gid !== 'G-116f') {
-    throw new Error('Self-test 38 failed: N3-H19 (ご存じだ / K-008) failed to match GPOD G-116f');
+  // 38.7 GPOD G-116f (ご存じだ) precision (only active when legacy GPOD_LIST is enabled)
+  if ((vm.runInNewContext('GPOD_LIST || []', sb)).length > 0) {
+    const gpodN3G121 = vm.runInNewContext('getGpodForPoint({ id: "N3-G121", point: "尊敬语特殊动词（いらっしゃる／召し上がる等）", point_key: "尊敬語特殊動詞组" })', sb);
+    const gpodG116Parent = vm.runInNewContext('getGpodForPoint({ gid: "G-116", name: "尊敬語特殊動詞组" })', sb);
+    const gpodN3H19 = vm.runInNewContext('getGpodForPoint({ id: "N3-H19", point: "知る → ご存じだ（尊敬）", point_key: "K-008" })', sb);
+    if (gpodN3G121 || gpodG116Parent) {
+      throw new Error('Self-test 38 failed: GPOD G-116f (ご存じだ) leaked onto N3-G121/G-116 parent');
+    }
+    if (!gpodN3H19 || gpodN3H19.gid !== 'G-116f') {
+      throw new Error('Self-test 38 failed: N3-H19 (ご存じだ / K-008) failed to match GPOD G-116f');
+    }
   }
 
   // 38.8 Zero double-correct synonym choices & zero leaked cross-card scenario notes on VAR-G22
@@ -41734,14 +42142,14 @@ if (gpods37.length > 0) {
     throw new Error('Self-test 40 failed: Dashboard must use single-row .dash-zen-head + #dash-tools-btn and keep main ledger free of stacked tool rows');
   }
   sb.switchMode('radio', false);
-  sb.switchRadioChannel('gpod');
+  sb.switchRadioChannel('sleep');
   sb.openRadioJpVideo();
-  if (!els['radio-gpod-stage'].classList.contains('hidden') || els['radio-subnav'].style.display !== 'none') {
-    throw new Error('Self-test 40 failed: entering JP Video from gpod channel leaked #radio-gpod-stage or #radio-subnav');
+  if (!els['radio-sleep-stage'].classList.contains('hidden') || els['radio-subnav'].style.display !== 'none') {
+    throw new Error('Self-test 40 failed: entering JP Video from sleep channel leaked #radio-sleep-stage or #radio-subnav');
   }
   sb.closeRadioReview();
-  if (els['radio-subnav'].style.display === 'none' || els['radio-gpod-stage'].classList.contains('hidden')) {
-    throw new Error('Self-test 40 failed: closeRadioReview did not restore #radio-subnav and active #radio-gpod-stage');
+  if (els['radio-subnav'].style.display === 'none' || els['radio-sleep-stage'].classList.contains('hidden')) {
+    throw new Error('Self-test 40 failed: closeRadioReview did not restore #radio-subnav and active #radio-sleep-stage');
   }
   sb.switchRadioChannel('daily');
   sb.ZB.openBandGuide();
@@ -41763,7 +42171,7 @@ if (gpods37.length > 0) {
   sb.closeModal();
 }
 
-// Self-test 41 (v99 + v132 decoupled): Jobs x Kyoto Zen Video Theater + Historical YouTube Archives + True Landscape Mode
+// Self-test 41 (v99 + v132 + v139 real-historical-footage-first): Kawase Hasui Real Historical Footage Theater + Summary Switch + True Landscape Mode
 {
   sb.switchMode('radio', false);
   sb.openRadioJpVideo();
@@ -41773,6 +42181,13 @@ if (gpods37.length > 0) {
   }
   const jpv41 = sb.getRadioJpVideo();
   const hasRealYt41 = !!(jpv41 && Array.isArray(jpv41.archival_youtube) && jpv41.archival_youtube.length > 0);
+  if (hasRealYt41) {
+    if (!jpvStage41.includes('jpv-arch-stage') || !jpvStage41.includes('jpv-arch-slip')) {
+      throw new Error('Self-test 41 failed: openRadioJpVideo must showcase real historical footage first (.jpv-arch-stage + .jpv-arch-slip) when archival_youtube exists');
+    }
+    sb.switchJpVideoViewMode('summary');
+  }
+  const jpvSumHtml41 = (els['radio-review-stage'] && els['radio-review-stage'].innerHTML) || '';
   sb.openJpVideoSheet();
   const sheetHtml41 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
   if (!sheetHtml41.includes('jpv-chip') || sheetHtml41.includes('—') || (hasRealYt41 && !sheetHtml41.includes('历史原片'))) {
@@ -41784,7 +42199,7 @@ if (gpods37.length > 0) {
   if (!vm.runInNewContext('jpvLandscapeOpen', sb) || !els['jpv-fs-overlay'].classList.contains('open') || !jpvFsHtml41.includes('jpv-fs-viewport')) {
     throw new Error('Self-test 41 failed: openJpVideoLandscape did not unlock portrait guard or mount inner .jpv-fs-viewport');
   }
-  if (jpvStage41.includes('onclick="scrubJpVideoRail') || jpvFsHtml41.includes('onclick="scrubJpVideoRail')) {
+  if (jpvSumHtml41.includes('onclick="scrubJpVideoRail') || jpvFsHtml41.includes('onclick="scrubJpVideoRail')) {
     throw new Error('Self-test 41 failed: duplicate onclick=scrubJpVideoRail regressed on scrub rails');
   }
   sb.closeJpVideoLandscape();
@@ -41804,7 +42219,7 @@ if (gpods37.length > 0) {
     }
     sb.openYtArchivalViewer(0);
     const ytFsHtml41 = (els['jpv-fs-overlay'] && els['jpv-fs-overlay'].innerHTML) || '';
-    if (!vm.runInNewContext('jpvLandscapeOpen', sb) || !ytFsHtml41.includes('youtube-nocookie.com/embed/') || !ytFsHtml41.includes('jpv-fs-viewport')) {
+    if (!vm.runInNewContext('jpvLandscapeOpen', sb) || !ytFsHtml41.includes('youtube.com/embed/') || !ytFsHtml41.includes('strict-origin-when-cross-origin') || !ytFsHtml41.includes('jpv-fs-viewport')) {
       throw new Error('Self-test 41 failed: openYtArchivalViewer(0) did not open landscape YouTube archival embed inside .jpv-fs-viewport');
     }
     sb.closeJpVideoLandscape();
@@ -42933,6 +43348,48 @@ vm.runInNewContext(`(() => {
   const dockIdx = h61.indexOf('class="action-dock"');
   if (lexIdx < 0 || dockIdx < 0 || lexIdx > dockIdx) {
     throw new Error("Self-test 61 failed: tutor-inline-lex must be rendered before .action-dock in result stage");
+  }
+})()`, sb);
+
+// Self-test 62 (v142): Retire 语法微课 UI + Real Historical Footage First ("历史影像" Theater)
+if (html.includes('id="rsub-gpod"')) {
+  throw new Error('Self-test 62 failed: retired #rsub-gpod tab must not appear in #radio-subnav');
+}
+vm.runInNewContext(`(() => {
+  if (Array.isArray(GPOD_LIST) && GPOD_LIST.length !== 0) {
+    throw new Error('Self-test 62 failed: GPOD_LIST must be empty when RETIRE_GPOD_UI is enabled');
+  }
+  const jpv62 = getRadioJpVideo();
+  if (jpv62 && Array.isArray(jpv62.archival_youtube) && jpv62.archival_youtube.length > 0) {
+    switchMode('radio', false);
+    openRadioJpVideo();
+    if (jpvViewMode !== 'archive') {
+      throw new Error('Self-test 62 failed: openRadioJpVideo must default to archive mode when archival_youtube is populated');
+    }
+    const stageEl = document.getElementById('radio-review-stage');
+    const h62 = (stageEl && stageEl.innerHTML) || '';
+    if (!h62.includes('jpv-arch-frame') || !h62.includes('jpv-arch-reels') || !h62.includes('今日历史影像')) {
+      throw new Error('Self-test 62 failed: historical archive stage missing Harikomi frame or Tanzaku reel selector');
+    }
+    startYtArchivalInline();
+    const hPlay = (stageEl && stageEl.innerHTML) || '';
+    if (!hPlay.includes('youtube.com/embed/') || !hPlay.includes('strict-origin-when-cross-origin')) {
+      throw new Error('Self-test 62 failed: startYtArchivalInline did not mount inline YouTube embed');
+    }
+    if (jpv62.archival_youtube.length > 1) {
+      selectYtArchivalClip(1, false);
+      if (jpvArchIdx !== 1 || jpvArchInlinePlaying !== false) {
+        throw new Error('Self-test 62 failed: selectYtArchivalClip(1, false) did not switch active archival reel cleanly');
+      }
+    }
+    switchJpVideoViewMode('summary');
+    if (jpvViewMode !== 'summary') {
+      throw new Error('Self-test 62 failed: switchJpVideoViewMode(summary) did not toggle to Japanese summary');
+    }
+    closeRadioReview();
+    if (jpvArchInlinePlaying) {
+      throw new Error('Self-test 62 failed: closeRadioReview did not reset jpvArchInlinePlaying');
+    }
   }
 })()`, sb);
 """

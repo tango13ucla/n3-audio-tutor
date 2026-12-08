@@ -1808,12 +1808,14 @@ def main():
         print(f"[radio-lock] {study_date_s} episode already in progress/finished; keeping it unchanged.")
 
     _jpdeep_script = os.path.join(BASE_DIR, "n2_prep", "jp_deep_talk_studio.py")
+    # v139 (2026-12-07): 语法微课 retired from active N2+ UI per user feedback (all 59 episodes were legacy N3; skip daily batch).
+    RETIRE_GRAMMAR_PODS = True
     if quiz_only:
         subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_neural_audio.py")], check=True)
     elif radio_only:
         if not radio_locked:
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_daily_radio.py")], check=True)
-        if os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
+        if not RETIRE_GRAMMAR_PODS and os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], check=False)
         if state["phase"] in ("n2_climb", "n1_sprint") and os.path.exists(_jpdeep_script):
             subprocess.run([sys.executable, _jpdeep_script, "--ensure-today"], check=False)
@@ -1823,7 +1825,7 @@ def main():
         subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_neural_audio.py")], check=True)
         if not radio_locked:
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_daily_radio.py")], check=True)
-        if os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
+        if not RETIRE_GRAMMAR_PODS and os.path.exists(os.path.join(BASE_DIR, "generate_grammar_pods.py")):
             subprocess.run([sys.executable, os.path.join(BASE_DIR, "generate_grammar_pods.py"), "--daily-batch", "4"], check=False)
         if state["phase"] in ("n2_climb", "n1_sprint") and os.path.exists(_jpdeep_script):
             subprocess.run([sys.executable, _jpdeep_script, "--ensure-today"], check=False)

@@ -3339,7 +3339,54 @@ def test_v135_listening_depth_and_editorial_encore_guard() -> None:
     dr_obj = json.loads((BASE_DIR / "daily_study_research.json").read_text(encoding="utf-8"))
     assert isinstance(dr_obj.get("listening_engagement"), dict), "daily_study_research.json missing listening_engagement!"
 
-    print("[PASS 50/50] v135 Multi-Channel Listening Depth, Cloud rc/me CRDT, ENG: Quiz Isolation & Editorial Encore Engine verified!")
+    print("[PASS 50/51] v135 Multi-Channel Listening Depth, Cloud rc/me CRDT, ENG: Quiz Isolation & Editorial Encore Engine verified!")
+
+
+def test_v139_retire_gpod_and_historical_footage_first_guard() -> None:
+    """Gate 53 (v142): Guard retirement of legacy N3 语法微课 UI, real-historical-footage-first 历史影像 theater, N2 curated chapter posters, and Day 5+ YouTube archive auto-discovery."""
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    idx_html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    rba_src = (BASE_DIR / "run_brain_algorithm.py").read_text(encoding="utf-8")
+    rvs_src = (BASE_DIR / "radio_visual_studio.py").read_text(encoding="utf-8")
+
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 142, f"build_html.py SW_CACHE_NAME must be >= v142, got {m_sw}"
+
+    # 1. Legacy 语法微课 cleanly retired from active N2+ UI and daily batch
+    assert "RETIRE_GPOD_UI = True" in bh_src, "build_html.py must set RETIRE_GPOD_UI = True"
+    assert "RETIRE_GRAMMAR_PODS = True" in rba_src, "run_brain_algorithm.py must set RETIRE_GRAMMAR_PODS = True"
+    assert 'id="rsub-gpod"' not in idx_html, "Compiled index.html must not render retired #rsub-gpod subtab"
+
+    # 2. Real-historical-footage-first Kawase Hasui theater symbols + Self-test 62
+    for sym in (
+        "jpv-arch-stage",
+        "jpv-arch-frame",
+        "jpv-arch-reels",
+        "jpv-arch-slip",
+        "startYtArchivalInline",
+        "selectYtArchivalClip",
+        "switchJpVideoViewMode",
+        "strict-origin-when-cross-origin",
+        "Self-test 62 (v142)",
+    ):
+        assert sym in bh_src, f"build_html.py missing v142 historical theater symbol: {sym}"
+
+    # 3. Backend Day 5+ auto-discovery + N2 curated posters + off-topic airline blocklist
+    for sym in ("discover_verified_youtube_archives", "CURATED_CHAPTER_POSTERS.get(yt_archive_id)", "algerie"):
+        assert sym in rvs_src, f"radio_visual_studio.py missing v142 guard symbol: {sym}"
+
+    import visual_storyboards_vault as vsv
+    for sid in ("n2_v1_s2a", "n2_v2cd_s2a", "n2_v2_s2a", "n2_v3_s2a"):
+        clips = vsv.CURATED_YOUTUBE_ARCHIVES.get(sid) or []
+        assert len(clips) >= 3, f"{sid} must have >=3 curated YouTube historical clips"
+        for c in clips:
+            assert c.get("vid") and c.get("title") and c.get("note"), f"Clip missing vid/title/note in {sid}: {c}"
+            assert "—" not in str(c.get("title")) and "—" not in str(c.get("note")), f"Em dash leaked in {sid}: {c}"
+    assert "n2_v1_s2a" in vsv.CURATED_CHAPTER_POSTERS and "n2_v2cd_s2a" in vsv.CURATED_CHAPTER_POSTERS, (
+        "CURATED_CHAPTER_POSTERS missing visually-verified N2 Vol 1 & Vol 2 Chengdu Special posters"
+    )
+
+    print("[PASS 53/53] v142 Retired 语法微课 UI, Real-Historical-Footage-First 历史影像 Theater, N2 Curated Posters & Day 5+ YouTube Auto-Discovery verified!")
 
 
 def test_v138_kawase_hasui_micro_dictation_guard() -> None:
@@ -3516,7 +3563,8 @@ def main() -> int:
     test_v135_listening_depth_and_editorial_encore_guard()
     test_v138_kawase_hasui_micro_dictation_guard()
     test_v140_n2_three_track_fsrs_vocab_and_fast_screen_guard()
-    print("[ALL PASS] tests_ci_guard.py 52/52 gates green!")
+    test_v139_retire_gpod_and_historical_footage_first_guard()
+    print("[ALL PASS] tests_ci_guard.py 53/53 gates green!")
     return 0
 
 

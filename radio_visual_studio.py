@@ -70,6 +70,7 @@ BAD_MEDIA_RE = re.compile(
     r"question_book|edit-clear|ambox|padlock|locator|blank|signature|autograph|"
     r"screenshot|cover_art|wordmark|in-game_logo|controller.*isolated|location_map|"
     r"relief_map|topographic_map|manhole|説明板|看板|"
+    r"air[_ -]?algerie|algerie|airline|airways|subway[_ -]?exit|metro[_ -]?exit|"
     r"anatomy|basal_ganglia|coronal|sagittal|schematic|illustration|drawings?|cartoon|ventricle|thalamus|hippocampus_)",
     re.I,
 )
@@ -2647,6 +2648,165 @@ def _resolve_storyboard_beat_media(
     return "", "", ""
 
 
+_YT_OFFICIAL_CH_RE = re.compile(
+    r"(NHK|ANNnews|TBS\s*NEWS|FNN|日テレ|テレ東|テレビ東京|中日映画社|JICA|"
+    r"日本経済新聞|読売|朝日新聞|毎日新聞|UHB|カンテレ|ytv|tvk|HTB|STV|MBS|CBC|KBS|"
+    r"BBC|DW\s*Documentary|Reuters|AP\s*Archive|British\s*Path|National\s*Archives|福岡県庁|東京都|アーカイブ)",
+    re.I,
+)
+_YT_SPAM_RE = re.compile(
+    r"(#shorts|reaction|reacts|asmr|minecraft|gameplay|cover|karaoke|bgm|作业用|作業用|ゆっくり|ずんだもん|切り抜き|エンターテイメント|お笑い|芸人|ドッキリ|カウボーイ|prank)",
+    re.I,
+)
+
+
+def _parse_yt_dur_sec(dur_text: str) -> int:
+    parts = [int(p) for p in re.findall(r"\d+", str(dur_text or ""))]
+    if len(parts) == 2:
+        return parts[0] * 60 + parts[1]
+    if len(parts) == 3:
+        return parts[0] * 3600 + parts[1] * 60 + parts[2]
+    return 0
+
+
+_YT_BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36"
+
+
+def _verify_yt_oembed(vid: str, timeout: float = 6.0) -> dict[str, Any] | None:
+    if not re.match(r"^[A-Za-z0-9_-]{11}$", str(vid or "")):
+        return None
+    url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": _YT_BROWSER_UA})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if getattr(resp, "status", 200) != 200:
+                return None
+            return json.loads(resp.read().decode("utf-8", errors="replace"))
+    except Exception:
+        return None
+
+
+def _search_yt_archive_candidates(query: str, limit: int = 8) -> list[dict[str, Any]]:
+    url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(query)
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": _YT_BROWSER_UA,
+            "Accept-Language": "ja,zh-CN;q=0.8,en;q=0.6",
+        },
+    )
+    try:
+        html = urllib.request.urlopen(req, timeout=9.0).read().decode("utf-8", errors="replace")
+        m = re.search(r"var ytInitialData = (\{.*?\});</script>", html)
+        if not m:
+            return []
+        data = json.loads(m.group(1))
+    except Exception:
+        return []
+    found: list[dict[str, Any]] = []
+    seen: set[str] = set()
+
+    def _walk(obj: Any) -> None:
+        if len(found) >= limit * 2:
+            return
+        if isinstance(obj, dict):
+            vr = obj.get("videoRenderer")
+            if isinstance(vr, dict):
+                vid = str(vr.get("videoId") or "")
+                title = "".join(r.get("text", "") for r in ((vr.get("title") or {}).get("runs") or []))
+                ch = "".join(r.get("text", "") for r in ((vr.get("ownerText") or {}).get("runs") or []))
+                dur = str((vr.get("lengthText") or {}).get("simpleText") or "")
+                sec = _parse_yt_dur_sec(dur)
+                if (
+                    vid and vid not in seen and title and dur
+                    and 65 <= sec <= 2700
+                    and not _YT_SPAM_RE.search(title)
+                    and not _YT_SPAM_RE.search(ch)
+                ):
+                    seen.add(vid)
+                    score = 0
+                    if _YT_OFFICIAL_CH_RE.search(ch):
+                        score += 50
+                    if re.search(r"(ドキュメンタリー|アーカイブ|歴史|昭和|記録|ニュース|密着|証言|実録|特集|纪录片|历史|档案|新闻)", title):
+                        score += 22
+                    if 150 <= sec <= 900:
+                        score += 12
+                    found.append({"vid": vid, "title": title, "source": ch or "历史影像", "dur": dur, "sec": sec, "score": score})
+            for v in obj.values():
+                _walk(v)
+        elif isinstance(obj, list):
+            for it in obj:
+                _walk(it)
+
+    _walk(data)
+    found.sort(key=lambda x: x["score"], reverse=True)
+    return found[:limit]
+
+
+def discover_verified_youtube_archives(
+    story_blocks: list[dict[str, Any]] | None,
+    max_clips: int = 4,
+) -> list[dict[str, Any]]:
+    """
+    Auto-discover and oEmbed-verify real Japanese TV news & historical documentary
+    YouTube clips for future dynamic Day 5+ episodes when no hand-curated entry exists.
+    """
+    if not story_blocks:
+        return []
+    queries: list[tuple[list[str], str]] = []
+    for blk in story_blocks:
+        if not isinstance(blk, dict):
+            continue
+        sid = str(blk.get("id") or "")
+        if sid.startswith("live_nhk_news_") or blk.get("is_news_slot"):
+            continue
+        short_tab = str(blk.get("short_tab") or "").strip()
+        raw_title = str(blk.get("title") or short_tab).strip()
+        custom_qs = blk.get("youtube_queries")
+        if isinstance(custom_qs, list) and custom_qs:
+            q_list = [str(cq or "").strip() for cq in custom_qs[:2] if str(cq or "").strip()]
+            if q_list:
+                queries.append((q_list, short_tab or raw_title[:16]))
+            continue
+        clean_t = re.sub(r"[《》「」『』（）()：:？?！!—\-·・]+", " ", raw_title).strip()
+        base_kw = short_tab if len(short_tab) >= 2 else clean_t[:18]
+        if base_kw:
+            queries.append(([f"{base_kw} ドキュメンタリー", f"{base_kw} 纪录片 历史"], short_tab or base_kw))
+
+    results: list[dict[str, Any]] = []
+    seen_vids: set[str] = set()
+    for q_variants, topic_lbl in queries:
+        if len(results) >= max_clips:
+            break
+        picked = False
+        for q_str in q_variants:
+            if picked or len(results) >= max_clips:
+                break
+            cands = _search_yt_archive_candidates(q_str, limit=6)
+            for cand in cands:
+                vid = cand["vid"]
+                if vid in seen_vids:
+                    continue
+                oe = _verify_yt_oembed(vid)
+                if not oe:
+                    continue
+                seen_vids.add(vid)
+                clean_title = re.sub(r"[—―]+", " ", str(oe.get("title") or cand["title"])).strip()
+                clean_title = re.sub(r"\s+", " ", clean_title)[:68]
+                src_name = re.sub(r"[—―]+", " ", str(oe.get("author_name") or cand["source"])).strip()[:24]
+                results.append({
+                    "vid": vid,
+                    "title": clean_title,
+                    "source": src_name or "历史档案",
+                    "note": f"对应本期「{topic_lbl}」真实纪录与新闻影像",
+                    "start": 0,
+                    "dur": cand["dur"],
+                })
+                picked = True
+                break
+    return results
+
+
 async def _build_jp_documentary_video(
     script: dict[str, Any],
     chapter_shots: dict[int, list[str]],
@@ -2661,6 +2821,7 @@ async def _build_jp_documentary_video(
     storyboard_id: str = "",
     chapters_meta: list[dict[str, Any]] | None = None,
     yt_archive_id: str = "",
+    story_blocks: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     """
     v4.0 NHK Cinema Studio Pipeline:
@@ -3066,6 +3227,11 @@ async def _build_jp_documentary_video(
     poster_url = chapter_posters.get(0) or chapter_posters.get(1) or ""
 
     yt_archives = [dict(x) for x in (CURATED_YOUTUBE_ARCHIVES.get(yt_archive_id or storyboard_id) or [])]
+    if not yt_archives and story_blocks and os.path.basename(ffmpeg_bin) != "true":
+        try:
+            yt_archives = discover_verified_youtube_archives(story_blocks, max_clips=4)
+        except Exception:
+            yt_archives = []
 
     return {
         "title_ja": str(script.get("title_ja") or "今日の日本ストーリー"),
@@ -3150,7 +3316,7 @@ async def build_episode_visuals_async(
                 yt_archive_id = sid
         if storyboard_id and not yt_archive_id and storyboard_id in CURATED_YOUTUBE_ARCHIVES:
             yt_archive_id = storyboard_id
-    raw_curated_posters = CURATED_CHAPTER_POSTERS.get(storyboard_id) or {}
+    raw_curated_posters = CURATED_CHAPTER_POSTERS.get(storyboard_id) or CURATED_CHAPTER_POSTERS.get(yt_archive_id) or {}
     if len(story_blocks) >= 7 and str(story_blocks[0].get("id") or "").startswith("live_nhk_news_"):
         curated_posters = {int(k) + 1: v for k, v in raw_curated_posters.items()}
     else:
@@ -3246,6 +3412,7 @@ async def build_episode_visuals_async(
             storyboard_id=storyboard_id,
             chapters_meta=chapters_meta,
             yt_archive_id=yt_archive_id,
+            story_blocks=story_blocks,
         )
 
         # 5. Build `story_arts` gallery for main player cover & chapter posters
