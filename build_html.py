@@ -2735,7 +2735,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v140"
+SW_CACHE_NAME = "n3-studio-tutor-v141"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -4359,75 +4359,76 @@ html = r"""<!DOCTYPE html>
   }
 
   .inline-lex {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 6px;
-    z-index: 25;
-    min-height: 88px;
-    max-height: 124px;
-    padding: 12px 15px;
-    border-radius: 12px;
-    background: linear-gradient(180deg, var(--sheet-top) 0%, var(--sheet) 100%);
+    position: relative;
+    flex-shrink: 0;
+    z-index: 6;
+    min-height: 0;
+    margin: 4px 0 6px;
+    padding: 7px 10px 7px 11px;
+    border-radius: 6px;
+    background: var(--slip-bg);
     border: 1px solid var(--hairline-strong);
-    box-shadow: var(--sheet-shadow);
+    border-left: 2.5px solid var(--moss);
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 3px;
+    gap: 2px;
     overflow: hidden;
     cursor: pointer;
     opacity: 1;
-    transform: translate3d(0, 0, 0);
-    transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    transition: opacity 0.14s ease, background-color 0.14s ease;
   }
   .inline-lex:active {
     background: var(--soft-bg);
   }
   #radio-inline-lex,
-  #gpod-inline-lex {
-    bottom: 0;
-    box-shadow: var(--sheet-shadow);
+  #gpod-inline-lex,
+  #jpdeep-inline-lex {
+    margin: 6px 0 4px;
+    box-shadow: none;
   }
   @media (min-width: 860px) and (min-height: 521px) {
     #tutor-inline-lex {
-      position: static;
-      margin-top: 18px;
+      position: relative;
+      margin: 12px 0 0;
       box-shadow: none;
     }
   }
   .inline-lex.empty {
-    visibility: hidden;
-    opacity: 0;
-    transform: translate3d(0, 6px, 0);
-    pointer-events: none;
-    transition: opacity 0.12s ease, transform 0.12s ease, visibility 0s linear 0.12s;
+    display: none;
   }
   .ilex-top {
-    height: 26px;
+    min-height: 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
   .ilex-head {
     min-width: 0;
     display: flex;
     align-items: baseline;
-    gap: 8px;
+    gap: 7px;
     overflow: hidden;
     white-space: nowrap;
   }
+  .ilex-acts {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
   .ilex-surf {
-    font-family: var(--sans-jp);
-    font-size: 18px;
+    font-family: var(--serif-jp);
+    font-size: 15.5px;
     font-weight: 500;
     letter-spacing: 0.02em;
     color: var(--sumi);
     flex-shrink: 0;
   }
   .ilex-kana {
-    font-size: 14.5px;
+    font-size: 13px;
     color: var(--ink-2);
     font-weight: 400;
     overflow: hidden;
@@ -4438,42 +4439,65 @@ html = r"""<!DOCTYPE html>
     font-weight: 600;
   }
   .kana-tag {
-    font-size: 0.82em;
+    font-size: 0.84em;
     color: var(--ink-3);
     font-weight: 400;
     letter-spacing: 0.02em;
     margin-left: 4px;
   }
   .ilex-zh {
-    height: 22px;
-    line-height: 22px;
-    font-size: 15.5px;
+    line-height: 1.42;
+    font-size: 13.5px;
     font-weight: 400;
-    color: var(--sumi);
+    color: var(--ink-2);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .ilex-zh:empty {
+    display: none;
+  }
   .ilex-meta {
-    min-height: 36px;
-    max-height: 36px;
-    line-height: 18px;
-    font-size: 13px;
+    line-height: 1.38;
+    font-size: 11.5px;
     color: var(--ink-3);
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
+  }
+  .ilex-meta:empty {
+    display: none;
   }
   .ilex-speak {
     flex-shrink: 0;
-    height: 26px;
-    font-size: 13px;
+    height: 24px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--moss);
-    padding: 0 10px;
-    border-radius: 7px;
+    padding: 0 9px;
+    border-radius: 6px;
     border: 1px solid var(--moss-border);
+    background: transparent;
+  }
+  .ilex-close {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    line-height: 1;
+    color: var(--ink-3);
+    border-radius: 6px;
+    border: 1px solid var(--hairline);
+    background: transparent;
+    padding: 0;
+  }
+  .ilex-close:active {
+    color: var(--sumi);
+    background: var(--soft-bg);
   }
 
   .result-divider {
@@ -11311,7 +11335,6 @@ html = r"""<!DOCTYPE html>
   .radio-spd-pill {
     background: transparent;
   }
-  .inline-lex,
   .teach-gpod-strip,
   .sync-box,
   .kb-slate,
@@ -12821,7 +12844,7 @@ html = r"""<!DOCTYPE html>
           <div class="inline-lex empty" id="radio-inline-lex" data-surface="">
             <div class="ilex-top">
               <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
-              <button class="ilex-speak" type="button">发音</button>
+              <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
             </div>
             <div class="ilex-zh"></div>
             <div class="ilex-meta"></div>
@@ -12874,7 +12897,7 @@ html = r"""<!DOCTYPE html>
           <div class="inline-lex empty" id="gpod-inline-lex" data-surface="">
             <div class="ilex-top">
               <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
-              <button class="ilex-speak" type="button">发音</button>
+              <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
             </div>
             <div class="ilex-zh"></div>
             <div class="ilex-meta"></div>
@@ -12975,7 +12998,7 @@ html = r"""<!DOCTYPE html>
           <div class="inline-lex empty" id="jpdeep-inline-lex" data-surface="">
             <div class="ilex-top">
               <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
-              <button class="ilex-speak" type="button">发音</button>
+              <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
             </div>
             <div class="ilex-zh"></div>
             <div class="ilex-meta"></div>
@@ -25919,7 +25942,7 @@ function lexBoxHTML(id) {
     <div class="inline-lex empty" id="${id}" data-surface="">
       <div class="ilex-top">
         <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
-        <button class="ilex-speak" type="button">发音</button>
+        <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
       </div>
       <div class="ilex-zh"></div>
       <div class="ilex-meta"></div>
@@ -26028,6 +26051,7 @@ function renderTutor() {
         ${(!_teachPodHTML && p.story_echo && p.story_echo.tab && p.story_echo.hook) ? `<div class="res-cue res-echo" style="margin-top:12px;"><span class="cue-tag">锵锵</span><span class="cue-txt">「${escapeHtml(p.story_echo.tab)}」${escapeHtml(p.story_echo.hook)}</span></div>` : ""}
       </div>
 
+      ${lexBoxHTML("tutor-inline-lex")}
       <div class="action-dock">
         <div class="tutor-aux-row">
           <a class="dir-entry-link" id="teach-director-btn" style="text-decoration:none" href="${escapeHtml(buildChatGptLaunchUrl('gpt_text', _ptMain))}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this, '${escapeHtml(_ptMain)}')">打开 ChatGPT 互动练 ›</a>
@@ -26038,7 +26062,6 @@ function renderTutor() {
           <button class="sumi-btn" onclick="completeTeachCard()"><span>开始做题</span><span class="desk-hint">滚轮下滑 · Enter</span></button>
         </div>
       </div>
-      ${lexBoxHTML("tutor-inline-lex")}
     `;
     syncAudioButtons();
     syncTeachGpodStrip();
@@ -26249,11 +26272,11 @@ function renderTutor() {
         </div>
       </div>
 
+      ${activeQuizObj.is_listening ? lexBoxHTML("tutor-inline-lex") : ""}
       <div class="action-dock">
         ${controlsHTML}
         ${quizAuxHTML}
       </div>
-      ${activeQuizObj.is_listening ? lexBoxHTML("tutor-inline-lex") : ""}
     `;
     syncAudioButtons();
     if (activeQuizObj.is_listening) {
@@ -26448,6 +26471,7 @@ function renderTutor() {
       `}
     </div>
 
+    ${lexBoxHTML("tutor-inline-lex")}
     <div class="action-dock">
       ${resultAuxHTML}
       <div class="dock-row">
@@ -26456,7 +26480,6 @@ function renderTutor() {
         <button class="sumi-btn" onclick="advanceNext(false)"><span>${mainBtnLabel}</span><span class="desk-hint">滚轮下滑 · Enter</span></button>
       </div>
     </div>
-    ${lexBoxHTML("tutor-inline-lex")}
   `;
   syncAudioButtons();
   if (q.is_listening) {
@@ -27122,13 +27145,21 @@ function buildSubwordBreakdown(surface) {
   return subs.length >= 1 ? `词素：${subs.slice(0, 3).join("＋")}` : "";
 }
 
+function getActiveInlineLexBoxId() {
+  const modalEl = document.getElementById("app-modal");
+  if (modalEl && modalEl.classList.contains("open") && document.getElementById("mr-inline-lex")) {
+    return "mr-inline-lex";
+  }
+  return activeMode === "radio"
+    ? (radioReviewOpen ? "rv-inline-lex" : (radioChannel === "jpdeep" ? "jpdeep-inline-lex" : (radioChannel === "gpod" ? "gpod-inline-lex" : "radio-inline-lex")))
+    : "tutor-inline-lex";
+}
+
 function showInlineWordMeaning(surface, tokEl) {
   const info = DATA.words[surface];
   if (!info) return;
 
-  const targetBoxId = activeMode === "radio"
-    ? (radioReviewOpen ? "rv-inline-lex" : (radioChannel === "jpdeep" ? "jpdeep-inline-lex" : (radioChannel === "gpod" ? "gpod-inline-lex" : "radio-inline-lex")))
-    : "tutor-inline-lex";
+  const targetBoxId = getActiveInlineLexBoxId();
   const box = document.getElementById(targetBoxId);
   if (!box) return;
 
@@ -27148,7 +27179,11 @@ function showInlineWordMeaning(surface, tokEl) {
   const headDiff = info.head && info.head !== surface ? `原形 ${info.head}` : "";
   const mnLine = info.mnemonic ? String(info.mnemonic) : "";
   const subBreak = buildSubwordBreakdown(surface);
-  const metaLine = [headDiff, mnLine, info.pos, info.tip, subBreak].filter(Boolean).join(" · ");
+  const extraMeta = [headDiff, mnLine, info.tip, subBreak].filter(Boolean);
+  const posStr = String(info.pos || "").trim();
+  const zhRaw = String(info.zh || "").trim();
+  const zhLine = (!extraMeta.length && posStr && zhRaw) ? `${zhRaw} · ${posStr}` : zhRaw;
+  const metaLine = extraMeta.length ? [headDiff, mnLine, posStr, info.tip, subBreak].filter(Boolean).join(" · ") : (zhRaw ? "" : posStr);
   const kanaHtml = renderTrapKanaHTML(surface, info.kana || "", info.trap_hl, info.trap_tag);
 
   box.dataset.surface = surface;
@@ -27158,7 +27193,7 @@ function showInlineWordMeaning(surface, tokEl) {
   const metaEl = box.querySelector(".ilex-meta");
   if (surfEl) surfEl.textContent = surface;
   if (kanaEl) kanaEl.innerHTML = kanaHtml;
-  if (zhEl) zhEl.textContent = info.zh || "";
+  if (zhEl) zhEl.textContent = zhLine;
   if (metaEl) metaEl.textContent = metaLine;
   box.classList.remove("empty");
   if (activeMode === "radio" && radioChannel === "daily" && !radioReviewOpen && typeof recordRadioChapterTap === "function") {
@@ -27182,6 +27217,11 @@ document.addEventListener("click", e => {
   if (lexCard && !lexCard.classList.contains("empty")) {
     e.preventDefault();
     e.stopPropagation();
+    if (e.target.closest && e.target.closest(".ilex-close")) {
+      clearActiveWordToken();
+      clearInlineLexicon(lexCard.id);
+      return;
+    }
     if (lexCard.dataset.surface) playWordAudio(lexCard.dataset.surface, true);
     return;
   }
@@ -27194,11 +27234,9 @@ document.addEventListener("click", e => {
     return;
   }
   if (!lexCard) {
-    const targetBoxId = activeMode === "radio"
-      ? (radioReviewOpen ? "rv-inline-lex" : (radioChannel === "jpdeep" ? "jpdeep-inline-lex" : (radioChannel === "gpod" ? "gpod-inline-lex" : "radio-inline-lex")))
-      : "tutor-inline-lex";
+    const targetBoxId = getActiveInlineLexBoxId();
     const box = document.getElementById(targetBoxId);
-    if (box && !box.classList.contains("empty") && (e.target.closest(".focal-space") || e.target.closest(".radio-center") || e.target.closest(".jpdeep-center") || e.target.closest(".gpod-center") || e.target.closest(".rv-focal"))) {
+    if (box && !box.classList.contains("empty") && (e.target.closest(".focal-space") || e.target.closest(".radio-center") || e.target.closest(".jpdeep-center") || e.target.closest(".gpod-center") || e.target.closest(".rv-focal") || e.target.closest(".mr-passage"))) {
       clearActiveWordToken();
       clearInlineLexicon(targetBoxId);
     }
@@ -42871,6 +42909,30 @@ vm.runInNewContext(`(() => {
         applyMasteryOverrides();
       }
     }
+  }
+})()`, sb);
+
+// Self-test 61 (v141): Slim in-flow Kawase Hasui .inline-lex reading bar (zero floating overlay over .action-dock)
+if (/\.inline-lex\s*\{[^}]*position:\s*absolute/.test(html)) {
+  throw new Error('Self-test 61 failed: .inline-lex regressed to position:absolute floating overlay covering .action-dock');
+}
+if (!html.includes('class="ilex-close"')) {
+  throw new Error('Self-test 61 failed: .inline-lex missing .ilex-close button');
+}
+vm.runInNewContext(`(() => {
+  const shortPt61 = DATA.points.find(p => p.primary && p.primary.is_listening);
+  if (!shortPt61) return;
+  curPointId = shortPt61.id;
+  activeQuizObj = shortPt61.primary;
+  currentChoices = activeQuizObj.choices.slice();
+  viewStage = "result";
+  lastPick = activeQuizObj.answer;
+  renderTutor();
+  const h61 = document.getElementById("voice-card").innerHTML;
+  const lexIdx = h61.indexOf('id="tutor-inline-lex"');
+  const dockIdx = h61.indexOf('class="action-dock"');
+  if (lexIdx < 0 || dockIdx < 0 || lexIdx > dockIdx) {
+    throw new Error("Self-test 61 failed: tutor-inline-lex must be rendered before .action-dock in result stage");
   }
 })()`, sb);
 """
