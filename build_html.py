@@ -25031,7 +25031,12 @@ function getMergedExtAiContext() {
   const grokOk = [...((baked.grok && baked.grok.ok) || [])];
   const grokWeak = [...((baked.grok && baked.grok.weak) || [])];
   const pitWords = [...(baked.pit_words || [])];
-  const pushUniq = (arr, v) => { if (v && !arr.includes(v)) arr.push(v); };
+  const pushUniq = (arr, v) => {
+    if (!v) return;
+    const ix = arr.indexOf(v);
+    if (ix >= 0) arr.splice(ix, 1);
+    arr.push(v);
+  };
   const localLog = (A && Array.isArray(A.extSyncLog)) ? A.extSyncLog : [];
   localLog.forEach(entry => {
     if (!entry || typeof entry !== "object") return;
@@ -25070,10 +25075,11 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
   const dayNum = db.n2_day || 1;
   const syncBase = "https://tango13ucla.github.io/n3-audio-tutor/?ext=gpt";
 
+  const _capExt = (arr, n) => arr.slice(n).map(s => String(s || "").trim().slice(0, 16)).filter(Boolean);
   const progParts = [];
-  if (extCtx.gptOk.length) progParts.push(`ChatGPT通過:${extCtx.gptOk.slice(-3).join(",")}`);
-  if (extCtx.gptWeak.length) progParts.push(`ChatGPT要復習:${extCtx.gptWeak.slice(-3).join(",")}`);
-  if (extCtx.grokWeak.length) progParts.push(`Grok弱点語:${extCtx.grokWeak.slice(0, 4).join(",")}`);
+  if (extCtx.gptOk.length) progParts.push(`ChatGPT通過:${_capExt(extCtx.gptOk, -2).join(",")}`);
+  if (extCtx.gptWeak.length) progParts.push(`ChatGPT要復習:${_capExt(extCtx.gptWeak, -2).join(",")}`);
+  if (extCtx.grokWeak.length) progParts.push(`Grok弱点語:${extCtx.grokWeak.slice(0, 3).map(s => String(s || "").trim().slice(0, 10)).filter(Boolean).join(",")}`);
   const progLine = progParts.length ? `最近の進捗(${progParts.join(" / ")})も踏まえて進めて。` : "";
 
   if (kind === "master") {
@@ -25169,8 +25175,13 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
 }
 
 function buildChatGptLaunchUrl(kind, focusGrammarOpt) {
-  const txt = buildDirectorPromptText(kind || "gpt_voice", focusGrammarOpt);
-  return "https://chatgpt.com/?q=" + encodeURIComponent(txt);
+  let txt = buildDirectorPromptText(kind || "gpt_voice", focusGrammarOpt);
+  let url = "https://chatgpt.com/?q=" + encodeURIComponent(txt);
+  if (url.length > 4100) {
+    txt = txt.replace(/\n最近の進捗\([^\n]*\)も踏まえて進めて。/, "");
+    url = "https://chatgpt.com/?q=" + encodeURIComponent(txt);
+  }
+  return url;
 }
 
 function tryCopyQuietly(txt) {
@@ -40588,7 +40599,9 @@ vm.runInNewContext(`(() => {
   if (!ingestExternalAiFromParams(fakeExtParams) || !A.tappedWords.includes("納得") || !A.tappedWords.includes("常識")) {
     throw new Error("Self-test 52 failed: ingestExternalAiFromParams did not parse 1-tap ChatGPT sync URL cleanly");
   }
-  if (!buildDirectorPromptText("gpt_voice").includes("ChatGPT通過:〜ざるを得ない")) {
+  const nextGptP52 = buildDirectorPromptText("gpt_voice");
+  const segGptOk52 = (nextGptP52.split("ChatGPT通過:")[1] || "").split(")")[0].split("/")[0];
+  if (!segGptOk52.includes("〜ざるを得ない")) {
     throw new Error("Self-test 52 failed: next ChatGPT prompt did not reflect newly synced ChatGPT progress");
   }
   const allP = pVoice + pText + pGrok + pGrokPlan + pMaster;
