@@ -4417,3 +4417,9 @@
 {"id": "ENG:RADIO:n2_v2cd_s3a", "point": "小新圣地", "choice": "略听(10%,1.0x)", "correct": "false", "ask_again": "false", "ts": "2026-12-08T16:06:33.000Z"}
 {"id": "ENG:RADIO:n2_v2cd_s3a", "point": "小新圣地", "choice": "认真听(73%,1.0x)", "correct": "true", "ask_again": "false", "ts": "2026-12-08T16:09:38.000Z"}
 {"id": "ENG:RADIO:n2_v2cd_s3b", "point": "泪别鸽标", "choice": "略听(8%,1.0x)", "correct": "false", "ask_again": "false", "ts": "2026-12-08T16:11:32.000Z"}
+{"id": "N2G-006", "point": "〜にしたがって / 〜にしたがい", "choice": "に伴って", "correct": "false", "ask_again": "false", "ts": "2026-12-08T16:59:21.000Z"}
+{"id": "HES:VAR14-H13", "point": "V-041", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-12-08T16:59:49.000Z"}
+{"id": "VAR14-H13", "point": "V-041", "choice": "働かされて", "correct": "true", "ask_again": "false", "ts": "2026-12-08T16:59:49.000Z"}
+{"id": "N2R-018", "point": "工夫", "choice": "くふう", "correct": "true", "ask_again": "false", "ts": "2026-12-08T16:59:53.000Z"}
+{"id": "HES:N2V-006", "point": "〜にしたがって / 〜にしたがい", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-12-08T17:00:07.000Z"}
+{"id": "N2V-006", "point": "〜にしたがって / 〜にしたがい", "choice": "にしたがって", "correct": "true", "ask_again": "false", "ts": "2026-12-08T17:00:07.000Z"}
