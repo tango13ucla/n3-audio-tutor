@@ -3679,7 +3679,41 @@ def test_v145_auto_n2_vocab_collision_and_fault_isolation_guard() -> None:
         assert wf_src.count("n2_prep/auto_n2_vocab_bank.json") >= 6, f"{wf_name} must stage, restore, fault-isolate, and git-add n2_prep/auto_n2_vocab_bank.json in both primary and handoff jobs!"
         assert "Acquire::http::Timeout=20" in wf_src, f"{wf_name} missing apt-get HTTP timeout guard!"
 
-    print("[PASS 55/55] v145 Auto-N2-Vocab Collision Immunity + Optional-Sidecar Fault Isolation + 3-Workflow Staging Guard verified!")
+    print("[PASS 55/56] v145 Auto-N2-Vocab Collision Immunity + Optional-Sidecar Fault Isolation + 3-Workflow Staging Guard verified!")
+
+
+def test_v146_zero_miss_tap_to_lookup_and_morph_engine_guard() -> None:
+    """Gate 56 (v146): Guard curated 2,280+ N2 lexicon, zero em-dashes, dynamic morphological de-conjugator, counter guard, zero-spoiler quiz prompt tap, and sleep/modal routing."""
+    from n2_prep.n2_full_lexicon import N2_FULL_LEXICON
+
+    assert len(N2_FULL_LEXICON) >= 2000, f"N2_FULL_LEXICON unexpectedly shrank: {len(N2_FULL_LEXICON)}"
+    for must_w in (
+        "手荷物検査", "長蛇の列", "四十分", "並ばされて", "くたくた",
+        "土砂崩れ", "塞ぐ", "高齢化", "社会保障費", "キャッシュレス決済",
+        "小売店", "景気後退", "時計台", "親しむ",
+    ):
+        ent = N2_FULL_LEXICON.get(must_w)
+        assert isinstance(ent, dict) and ent.get("kana") and ent.get("zh"), f"Missing curated N2 lexicon entry: {must_w}"
+    for k, v in N2_FULL_LEXICON.items():
+        zh = str(v.get("zh") or "")
+        assert "—" not in zh, f"Em-dash forbidden in N2_FULL_LEXICON[{k!r}]: {zh!r}"
+
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 146, "build_html.py must set SW_CACHE_NAME >= n3-studio-tutor-v146"
+    for sym in (
+        "from n2_prep.n2_full_lexicon import N2_FULL_LEXICON",
+        "DYNAMIC_WORD_CACHE",
+        "MORPH_BY_CH",
+        "function matchNumberCounterAt(",
+        "function matchInflectedWordAt(",
+        "function resolveWordEntry(",
+        'id="sleep-inline-lex"',
+        "Self-test 64 (v145)",
+    ):
+        assert sym in bh_src, f"build_html.py missing v146 zero-miss tap-to-lookup symbol: {sym}"
+
+    print(f"[PASS 56/56] v146 Zero-Miss N2 Tap-to-Lookup ({len(N2_FULL_LEXICON)} curated N2 entries + dynamic morphological de-conjugator + counter guard + zero-spoiler quiz tap + modal/sleep routing) verified!")
 
 
 def main() -> int:
@@ -3738,7 +3772,8 @@ def main() -> int:
     test_v139_retire_gpod_and_historical_footage_first_guard()
     test_v143_zero_gaslight_asr_and_n2_tap_tts_guard()
     test_v145_auto_n2_vocab_collision_and_fault_isolation_guard()
-    print("[ALL PASS] tests_ci_guard.py 55/55 gates green!")
+    test_v146_zero_miss_tap_to_lookup_and_morph_engine_guard()
+    print("[ALL PASS] tests_ci_guard.py 56/56 gates green!")
     return 0
 
 

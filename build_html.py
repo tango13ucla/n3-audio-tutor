@@ -165,6 +165,65 @@ try:
             merged_raw_words[_n2w]["kana"] = _n2info["kana"]
 except Exception:
     pass
+try:
+    from n2_prep.n2_full_lexicon import N2_FULL_LEXICON as _N2_FULL_LEX
+    for _fw, _finfo in _N2_FULL_LEX.items():
+        if not isinstance(_finfo, dict) or not _finfo.get("zh"):
+            continue
+        _n2l_priority_words.add(_fw)
+        if _fw not in merged_raw_words:
+            merged_raw_words[_fw] = {
+                "head": _finfo.get("head") or _fw,
+                "kana": _finfo.get("kana") or _fw,
+                "pos": _finfo.get("pos") or "",
+                "zh": str(_finfo.get("zh") or "").replace("——", "：").replace("—", "："),
+            }
+        else:
+            _ex = merged_raw_words[_fw]
+            _new_pos = str(_finfo.get("pos") or "")
+            _old_pos = str(_ex.get("pos") or "")
+            if _new_pos and (not _old_pos or ("五段" in _new_pos and "五段" not in _old_pos) or ("一段" in _new_pos and "一段" not in _old_pos) or ("サ変" in _new_pos and "サ変" not in _old_pos and "サ变" not in _old_pos)):
+                _ex["pos"] = _new_pos
+            if not _ex.get("kana") and _finfo.get("kana"):
+                _ex["kana"] = _finfo["kana"]
+            if not _ex.get("zh") and _finfo.get("zh"):
+                _ex["zh"] = str(_finfo["zh"]).replace("——", "：").replace("—", "：")
+except Exception:
+    pass
+# Auto-ingest per-item "lexicon" glosses from any nightly cloud-generated N2/N1 relay JSON
+try:
+    import glob as _lex_glob
+    for _auto_fp in sorted(_lex_glob.glob(os.path.join(BASE_DIR, "audio", "auto_generated_*.json"))):
+        with open(_auto_fp, encoding="utf-8") as _af:
+            _auto_doc = json.load(_af)
+        _auto_items = _auto_doc if isinstance(_auto_doc, list) else (_auto_doc.get("items") or _auto_doc.get("episodes") or _auto_doc.get("cards") or [])
+        if isinstance(_auto_doc, dict) and isinstance(_auto_doc.get("lexicon"), dict):
+            _auto_items = [{"lexicon": _auto_doc["lexicon"]}] + list(_auto_items)
+        for _ait in _auto_items:
+            if not isinstance(_ait, dict):
+                continue
+            _alex = _ait.get("lexicon")
+            if isinstance(_alex, dict):
+                for _ak, _av in _alex.items():
+                    _aks = str(_ak or "").strip()
+                    if not _aks or _aks in merged_raw_words:
+                        continue
+                    if isinstance(_av, dict) and _av.get("zh"):
+                        merged_raw_words[_aks] = {
+                            "head": _av.get("head") or _aks,
+                            "kana": _av.get("kana") or _aks,
+                            "pos": _av.get("pos") or "N2词汇",
+                            "zh": str(_av["zh"]).replace("——", "：").replace("—", "："),
+                        }
+                    elif isinstance(_av, str) and _av.strip():
+                        merged_raw_words[_aks] = {
+                            "head": _aks,
+                            "kana": _aks,
+                            "pos": "N2词汇",
+                            "zh": _av.strip().replace("——", "：").replace("—", "："),
+                        }
+except Exception:
+    pass
 
 _vc_word_audio_early = audio_manifest.get("vocab_cards", {})
 rich_words = {}
@@ -2808,7 +2867,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v144"
+SW_CACHE_NAME = "n3-studio-tutor-v146"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -4459,7 +4518,8 @@ html = r"""<!DOCTYPE html>
   }
   #radio-inline-lex,
   #gpod-inline-lex,
-  #jpdeep-inline-lex {
+  #jpdeep-inline-lex,
+  #sleep-inline-lex {
     margin: 6px 0 4px;
     box-shadow: none;
   }
@@ -13454,11 +13514,19 @@ html = r"""<!DOCTYPE html>
             <div class="sleep-act-lbl" id="sleep-act-lbl" lang="ja"></div>
             <h2 class="sleep-title-ja" id="sleep-title-ja" lang="ja"></h2>
             <p class="sleep-title-zh" id="sleep-title-zh"></p>
-            <div class="sleep-veil-wrap" id="sleep-veil-wrap" onclick="toggleSleepVeil()" role="button" tabindex="0" aria-label="轻点查看或收起此刻字幕">
+            <div class="sleep-veil-wrap" id="sleep-veil-wrap" onclick="if(!event.target.closest('.w-tok'))toggleSleepVeil()" role="button" tabindex="0" aria-label="轻点查看或收起此刻字幕">
               <span class="sleep-veil-hint-btn" id="sleep-veil-prompt">轻点看此刻这一句</span>
               <p class="sleep-veil-ja hidden" id="sleep-veil-ja" lang="ja"></p>
               <p class="sleep-veil-zh hidden" id="sleep-veil-zh"></p>
             </div>
+          </div>
+          <div class="inline-lex empty" id="sleep-inline-lex" data-surface="">
+            <div class="ilex-top">
+              <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
+              <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
+            </div>
+            <div class="ilex-zh"></div>
+            <div class="ilex-meta"></div>
           </div>
         </div>
 
@@ -16466,7 +16534,7 @@ function canUseRecallVeil(qObj) {
   return true;
 }
 
-function formatQuizPromptHTML(rawPrompt) {
+function formatQuizPromptHTML(rawPrompt, quizObj) {
   let raw = String(rawPrompt || "").trim();
   const isStar = /[★☆]/.test(raw) || /语序|語順|排列|並べ替え/.test(raw);
   let noteTxt = "";
@@ -16478,9 +16546,40 @@ function formatQuizPromptHTML(rawPrompt) {
     }
     noteTxt = "排好语序，选出 ★ 处的词块";
   }
-  let esc = escapeHtml(raw);
+
+  // Build strict zero-spoiler exclusion list when annotating quiz prompts before answering
+  const enableWordTap = !!(quizObj && typeof renderJapaneseWithHighlight === "function");
+  const noTapList = [];
+  if (enableWordTap) {
+    const isReadingQ = !!(quizObj.is_kanji_reading || /(?:「[^」]+」|【[^】]+】)\s*の読み方/.test(raw));
+    if (isReadingQ) {
+      if (quizObj.target_word) noTapList.push(String(quizObj.target_word));
+      for (const kmRe of [/「([^」]+)」/g, /【([^】]+)】/g]) {
+        let km;
+        while ((km = kmRe.exec(raw)) !== null) {
+          if (km[1]) noTapList.push(km[1]);
+        }
+      }
+    }
+    if (quizObj.answer && String(quizObj.answer).trim().length >= 2) {
+      noTapList.push(String(quizObj.answer).trim());
+    }
+  }
+  const renderSeg = (seg) => {
+    if (!seg) return "";
+    return enableWordTap ? renderJapaneseWithHighlight(seg, "", noTapList) : escapeHtml(seg);
+  };
+
+  // Replace blank/star slots using placeholders so word tokenization never breaks HTML tags
+  const slotHolders = [];
+  const putSlot = (html) => {
+    const idx = slotHolders.length;
+    slotHolders.push(html);
+    return `\uE000${idx}\uE001`;
+  };
+  let work = raw;
   if (isStar) {
-    esc = esc.replace(/((?:(?:[＿_]+|★)\s*){2,})([。、？！）」』…]*)/g, (full, seq, punct) => {
+    work = work.replace(/((?:(?:[＿_]+|★)\s*){2,})([。、？！）」』…]*)/g, (full, seq, punct) => {
       if (!seq.includes("★")) return full;
       const toks = seq.trim().split(/\s+/).filter(Boolean);
       const inner = toks.map(t =>
@@ -16489,14 +16588,27 @@ function formatQuizPromptHTML(rawPrompt) {
           : '<span class="quiz-star-slot" aria-hidden="true"></span>'
       ).join("");
       const slots = `<span class="quiz-star-slots" aria-label="语序空栏">${inner}</span>`;
-      return punct ? `<span class="quiz-blank-unit">${slots}${punct}</span>` : slots;
+      return putSlot(punct ? `<span class="quiz-blank-unit">${slots}${escapeHtml(punct)}</span>` : slots);
     });
   }
-  esc = esc.replace(/(?:（[\s\u3000]*）|\([\s\u3000]{2,}\))([。、？！）」』…]*)/g, (_, punct) =>
-    punct
-      ? `<span class="quiz-blank-unit"><span class="quiz-blank" aria-label="空栏"></span>${punct}</span>`
-      : '<span class="quiz-blank" aria-label="空栏"></span>'
+  work = work.replace(/(?:（[\s\u3000]*）|\([\s\u3000]{2,}\))([。、？！）」』…]*)/g, (_, punct) =>
+    putSlot(punct
+      ? `<span class="quiz-blank-unit"><span class="quiz-blank" aria-label="空栏"></span>${escapeHtml(punct)}</span>`
+      : '<span class="quiz-blank" aria-label="空栏"></span>')
   );
+
+  // Split around placeholders, annotate each plain Japanese segment cleanly, then reassemble
+  let esc = "";
+  let lastIdx = 0;
+  const phRe = /\uE000(\d+)\uE001/g;
+  let pm;
+  while ((pm = phRe.exec(work)) !== null) {
+    if (pm.index > lastIdx) esc += renderSeg(work.slice(lastIdx, pm.index));
+    esc += slotHolders[Number(pm[1])] || "";
+    lastIdx = phRe.lastIndex;
+  }
+  if (lastIdx < work.length) esc += renderSeg(work.slice(lastIdx));
+
   if (noteTxt) {
     esc += `<span class="quiz-prompt-note" lang="zh-Hans">${escapeHtml(noteTxt)}</span>`;
   }
@@ -17024,18 +17136,363 @@ const SHORT_DEFER_TO_NEXT = new Set([
 ]);
 const TTE_TE_AUX_AFTER_RE = /^(?:い[るたてっなま]|おり|おら|しま|く[るだ]|き[たて]|も[らっ]|あ[げ]|や[るっ]|ほし|たま|なら|ばか)/;
 
-// Tokenize full sentence first using O(1) first-char indexed buckets so multi-character words never split!
-function renderJapaneseWithHighlight(text, highlightTarget) {
+// ================= ZERO-MISS MORPHOLOGICAL DE-CONJUGATOR & NUMBER-COUNTER ENGINE (v145) =================
+const DYNAMIC_WORD_CACHE = new Map();
+const GODAN_CONJ_MAP = {
+  "う": { a: "わ", i: "い", e: "え", o: "お", te: "って", ta: "った", tc: "っちゃ" },
+  "く": { a: "か", i: "き", e: "け", o: "こ", te: "いて", ta: "いた", tc: "いちゃ" },
+  "ぐ": { a: "が", i: "ぎ", e: "げ", o: "ご", te: "いで", ta: "いだ", tc: "いじゃ" },
+  "す": { a: "さ", i: "し", e: "せ", o: "そ", te: "して", ta: "した", tc: "しちゃ" },
+  "つ": { a: "た", i: "ち", e: "て", o: "と", te: "って", ta: "った", tc: "っちゃ" },
+  "ぬ": { a: "な", i: "に", e: "ね", o: "の", te: "んで", ta: "んだ", tc: "んじゃ" },
+  "ぶ": { a: "ば", i: "び", e: "べ", o: "ぼ", te: "んで", ta: "んだ", tc: "んじゃ" },
+  "む": { a: "ま", i: "み", e: "め", o: "も", te: "んで", ta: "んだ", tc: "んじゃ" },
+  "る": { a: "ら", i: "り", e: "れ", o: "ろ", te: "って", ta: "った", tc: "っちゃ" },
+};
+const GODAN_IRU_ERU_EXCEPTIONS = new Set([
+  "帰る", "走る", "切る", "知る", "入る", "要る", "減る", "滑る", "喋る", "焦る",
+  "限る", "握る", "混じる", "散る", "照る", "練る", "蹴る", "参る", "覆る", "裏切る",
+  "乗り切る", "割り切る", "遮る", "甦る", "茂る", "湿る", "しゃべる", "かえる", "はしる",
+  "きる", "しる", "はいる", "いる", "へる", "すべる", "あせる", "かぎる", "にぎる",
+]);
+const ICHIDAN_PREV_KANA = new Set("いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ".split(""));
+
+const ICHIDAN_SUF_LIST = [
+  ["させられて", "させられて", "使役受身・て形"], ["させられた", "させられた", "使役受身・た形"],
+  ["させられる", "させられる", "使役受身形"], ["ざるを得なくなる", "ざるをえなくなる", "不得不（变化）"],
+  ["ざるを得なかった", "ざるをえなかった", "不得不（过去）"], ["ざるを得ません", "ざるをえません", "不得不（礼貌）"],
+  ["ざるを得ない", "ざるをえない", "不得不"], ["てしまいました", "てしまいました", "完结/遗憾"],
+  ["てしまった", "てしまった", "完结/遗憾"], ["てしまう", "てしまう", "完结/遗憾"],
+  ["ていました", "ていました", "过去进行"], ["ております", "ております", "郑重进行"],
+  ["ています", "ています", "正在进行"], ["ませんでした", "ませんでした", "礼貌过去否定"],
+  ["られていました", "られていました", "受身过去进行"], ["られています", "られています", "受身进行"],
+  ["られている", "られている", "受身/状态持续"], ["られない", "られない", "可能/受身否定"],
+  ["られました", "られました", "受身礼貌过去"], ["られます", "られます", "受身/可能礼貌"],
+  ["られて", "られて", "受身・て形"], ["られた", "られた", "受身・た形"], ["られる", "られる", "受身/可能形"],
+  ["られず", "られず", "未能……"], ["させて", "させて", "使役・て形"], ["させた", "させた", "使役・た形"],
+  ["させる", "させる", "使役形"], ["ておいた", "ておいた", "提前做好"], ["ておく", "ておく", "提前做好"],
+  ["ていた", "ていた", "过去进行"], ["ている", "ている", "正在进行/持续"], ["ており", "ており", "书面持续"],
+  ["てきた", "てきた", "渐渐……过来"], ["てくる", "てくる", "……过来"], ["ていった", "ていった", "渐渐……下去"],
+  ["ていく", "ていく", "……下去"], ["てみた", "てみた", "试着做了"], ["てみる", "てみる", "试着做"],
+  ["ちゃいけない", "ちゃいけない", "不可以……"], ["ちゃおう", "ちゃおう", "干脆……吧"],
+  ["ちゃった", "ちゃった", "不小心/彻底……了"], ["ちゃって", "ちゃって", "不小心/彻底……（て形）"],
+  ["ちゃう", "ちゃう", "干脆/彻底……"], ["っぱなし", "っぱなし", "一直放任……不管"],
+  ["つつある", "つつある", "正在逐渐……"], ["つつ", "つつ", "一边……一边……"],
+  ["かねます", "かねます", "不便/难以……"], ["かねない", "かねない", "说不定会……"],
+  ["なかった", "なかった", "过去否定"], ["なければ", "なければ", "如果不……"],
+  ["なくて", "なくて", "否定・て形"], ["ません", "ません", "礼貌否定"], ["ました", "ました", "礼貌过去"],
+  ["ましょう", "ましょう", "提议（……吧）"], ["たかった", "たかった", "曾经想……"],
+  ["ながら", "ながら", "一边……一边"], ["やすい", "やすい", "容易……"], ["にくい", "にくい", "难以……"],
+  ["すぎる", "すぎる", "过于……"], ["すぎた", "すぎた", "过于……了"],
+  ["ない", "ない", "否定形"], ["ます", "ます", "礼貌形"], ["てる", "てる", "口语进行"],
+  ["てた", "てた", "口语过去进行"], ["とく", "とく", "提前……（口语）"], ["といた", "といた", "提前……了"],
+  ["ても", "ても", "即使……也"], ["ては", "ては", "如果……的话"], ["たら", "たら", "如果/……之后"],
+  ["たり", "たり", "又……又……"], ["れば", "れば", "假定条件形"], ["たい", "たい", "想……"],
+  ["そう", "そう", "看起来……"], ["ずに", "ずに", "没有……就"], ["よう", "よう", "意志形"],
+  ["られ", "られ", "受身/可能连用"], ["せ", "せ", "使役连用"],
+  ["て", "て", "て形"], ["た", "た", "た形"], ["ず", "ず", "书面否定"], ["", "", "连用形"],
+];
+
+const SURU_SUF_LIST = [
+  ["せざるを得なくなる", "せざるをえなくなる", "不得不（变化）"],
+  ["せざるを得なかった", "せざるをえなかった", "不得不（过去）"],
+  ["せざるを得ませんでした", "せざるをえませんでした", "不得不（礼貌过去）"],
+  ["せざるを得ない", "せざるをえない", "不得不"],
+  ["されてきました", "されてきました", "一直被……"], ["されてきた", "されてきた", "一直被……"],
+  ["されています", "されています", "正被……（礼貌）"], ["されている", "されている", "正被……"],
+  ["されない", "されない", "不被……"], ["されました", "されました", "被……了（礼貌）"],
+  ["されます", "されます", "被……（礼貌）"], ["されて", "されて", "被动・て形"],
+  ["された", "された", "被动・た形"], ["される", "される", "被动形"],
+  ["しています", "しています", "正在进行"], ["していた", "していた", "过去进行"],
+  ["している", "している", "正在进行"], ["してる", "してる", "口语进行"],
+  ["しました", "しました", "礼貌过去"], ["します", "します", "礼貌形"],
+  ["しない", "しない", "否定形"], ["できる", "できる", "能够……"],
+  ["できた", "できた", "做到了"], ["できず", "できず", "没能……"],
+  ["する", "する", "サ变动词"], ["した", "した", "过去形"], ["して", "して", "て形"], ["せず", "せず", "没有……"],
+];
+
+const IADJ_SUF_LIST = [
+  ["くなかった", "くなかった", "过去否定"], ["くなければ", "くなければ", "如果不……"],
+  ["くても", "くても", "即使……也"], ["かったら", "かったら", "如果……的话"],
+  ["すぎる", "すぎる", "过于……"], ["すぎて", "すぎて", "太……以至于"], ["すぎた", "すぎた", "太……了"],
+  ["かった", "かった", "过去形"], ["くない", "くない", "否定形"], ["ければ", "ければ", "条件形"],
+  ["くて", "くて", "て形并列"], ["そう", "そう", "看起来……"], ["く", "く", "副词/连用形"], ["さ", "さ", "名词化"],
+];
+
+function buildGodanSuffixes(row, isIku) {
+  const te = isIku ? "って" : row.te;
+  const ta = isIku ? "った" : row.ta;
+  const tc = isIku ? "っちゃ" : row.tc;
+  const a = row.a, i = row.i, e = row.e, o = row.o;
+  const td = te.endsWith("で") ? "ど" : "と";
+  return [
+    [a + "せられて", a + "せられて", "使役受身・て形"], [a + "せられた", a + "せられた", "使役受身・た形"],
+    [a + "せられる", a + "せられる", "使役受身形"], [a + "されて", a + "されて", "使役受身缩约・て形"],
+    [a + "された", a + "された", "使役受身缩约・た形"], [a + "される", a + "される", "使役受身缩约"],
+    [a + "ざるを得なくなる", a + "ざるをえなくなる", "不得不（变化）"],
+    [a + "ざるを得なかった", a + "ざるをえなかった", "不得不（过去）"],
+    [a + "ざるを得ません", a + "ざるをえません", "不得不（礼貌）"],
+    [a + "ざるを得ない", a + "ざるをえない", "不得不"],
+    [a + "れています", a + "れています", "受身进行（礼貌）"], [a + "れている", a + "れている", "受身进行"],
+    [a + "れない", a + "れない", "受身否定"], [a + "れました", a + "れました", "受身礼貌过去"],
+    [a + "れます", a + "れます", "受身礼貌"], [a + "れて", a + "れて", "受身・て形"],
+    [a + "れた", a + "れた", "受身・た形"], [a + "れる", a + "れる", "受身形"], [a + "れず", a + "れず", "没被……"],
+    [a + "せて", a + "せて", "使役・て形"], [a + "せた", a + "せた", "使役・た形"], [a + "せる", a + "せる", "使役形"],
+    [a + "なかった", a + "なかった", "过去否定"], [a + "なければ", a + "なければ", "如果不……"],
+    [a + "なくて", a + "なくて", "否定・て形"], [a + "ない", a + "ない", "否定形"],
+    [a + "ずに", a + "ずに", "没有……就"], [a + "ず", a + "ず", "书面否定"],
+    [i + "ませんでした", i + "ませんでした", "礼貌过去否定"], [i + "ました", i + "ました", "礼貌过去"],
+    [i + "ません", i + "ません", "礼貌否定"], [i + "ましょう", i + "ましょう", "提议（……吧）"],
+    [i + "ます", i + "ます", "礼貌形"], [i + "たかった", i + "たかった", "曾经想……"],
+    [i + "たい", i + "たい", "想……"], [i + "ながら", i + "ながら", "一边……一边"],
+    [i + "やすい", i + "やすい", "容易……"], [i + "にくい", i + "にくい", "难以……"],
+    [i + "すぎる", i + "すぎる", "过于……"], [i + "そう", i + "そう", "看起来……"],
+    [e + "なくなった", e + "なくなった", "变得不能……了"], [e + "なくなって", e + "なくなって", "变得不能……"],
+    [e + "なくなる", e + "なくなる", "变得不能……"], [e + "ません", e + "ません", "不能……（礼貌）"],
+    [e + "ます", e + "ます", "能够……（礼貌）"], [e + "ない", e + "ない", "不能……"],
+    [e + "る", e + "る", "可能形"], [e + "た", e + "た", "可能过去"], [e + "て", e + "て", "可能・て形"],
+    [e + "ず", e + "ず", "无法……"], [e + "ば", e + "ば", "条件形"], [e + "よう", e + "よう", "可能意志"],
+    [te + "しまいました", te + "しまいました", "完结/遗憾"], [te + "しまった", te + "しまった", "完结/遗憾"],
+    [te + "しまう", te + "しまう", "完结/遗憾"], [te + "いました", te + "いました", "过去进行"],
+    [te + "おります", te + "おります", "郑重持续"], [te + "います", te + "います", "正在进行"],
+    [te + "おいた", te + "おいた", "提前做好"], [te + "おく", te + "おく", "提前做好"],
+    [te + "いた", te + "いた", "过去进行"], [te + "いる", te + "いる", "正在进行/持续"],
+    [te + "おり", te + "おり", "书面持续"], [te + "きた", te + "きた", "渐渐……过来"],
+    [te + "くる", te + "くる", "……过来"], [te + "いった", te + "いった", "渐渐……下去"],
+    [te + "いく", te + "いく", "……下去"], [te + "みた", te + "みた", "试着做了"],
+    [te + "みる", te + "みる", "试着做"], [te + "る", te + "る", "口语进行"],
+    [te + "た", te + "た", "口语过去进行"], [te + "も", te + "も", "即使……也"],
+    [te + "は", te + "は", "如果……的话"],
+    [tc + "いけない", tc + "いけない", "不可以……"], [tc + "おう", tc + "おう", "干脆……吧"],
+    [tc + "った", tc + "った", "彻底/不小心……了"], [tc + "う", tc + "う", "口语完结"],
+    [te.slice(0, -1) + td + "く", te.slice(0, -1) + td + "く", "提前……（口语）"],
+    [te.slice(0, -1) + td + "いた", te.slice(0, -1) + td + "いた", "提前……了"],
+    [ta + "ら", ta + "ら", "如果/……之后"], [ta + "り", ta + "り", "又……又……"],
+    [te, te, "て形"], [ta, ta, "た形"], [o + "う", o + "う", "意志形"],
+    [i, i, "连用形"],
+  ];
+}
+const GODAN_SUF_CACHE = {};
+Object.keys(GODAN_CONJ_MAP).forEach(endCh => {
+  GODAN_SUF_CACHE[endCh] = buildGodanSuffixes(GODAN_CONJ_MAP[endCh], false);
+});
+const GODAN_IKU_SUFS = buildGodanSuffixes(GODAN_CONJ_MAP["く"], true);
+
+const MORPH_BY_CH = new Map();
+(function initMorphIndex() {
+  const pushItem = (stem, rec) => {
+    if (!stem) return;
+    const ch = stem[0];
+    let arr = MORPH_BY_CH.get(ch);
+    if (!arr) { arr = []; MORPH_BY_CH.set(ch, arr); }
+    arr.push(rec);
+  };
+  const seenKey = new Set();
+  for (let i = 0; i < DICT_KEYS.length; i++) {
+    const w = DICT_KEYS[i];
+    if (!w || w.length < 2 || PARTICLE_FALLBACK[w] || TRIVIAL_TAP_WORDS.has(w)) continue;
+    const info = DATA.words[w];
+    if (!info || !info.zh) continue;
+    const pos = String(info.pos || "");
+    const kana = String(info.kana || w).trim();
+    const last = w[w.length - 1];
+    if ((pos.includes("サ変") || pos.includes("サ变")) && !w.endsWith("する")) {
+      const k = "S:" + w;
+      if (!seenKey.has(k)) {
+        seenKey.add(k);
+        pushItem(w, { kind: "suru", stem: w, kStem: kana, base: w, kana, pos, zh: info.zh, sufs: SURU_SUF_LIST });
+      }
+    }
+    if (w.endsWith("する") && w.length >= 3 && kana.endsWith("する")) {
+      const st = w.slice(0, -2);
+      const ks = kana.slice(0, -2);
+      const k = "S:" + st;
+      if (!seenKey.has(k)) {
+        seenKey.add(k);
+        pushItem(st, { kind: "suru", stem: st, kStem: ks, base: w, kana, pos, zh: info.zh, sufs: SURU_SUF_LIST });
+      }
+    }
+    if (last === "い" && (pos.includes("形容") || pos.includes("い形")) && !pos.includes("な形") && kana.endsWith("い")) {
+      const st = w.slice(0, -1);
+      const ks = kana.slice(0, -1);
+      if (st.length >= 1) {
+        const k = "A:" + st;
+        if (!seenKey.has(k)) {
+          seenKey.add(k);
+          pushItem(st, { kind: "iadj", stem: st, kStem: ks, base: w, kana, pos, zh: info.zh, sufs: IADJ_SUF_LIST });
+        }
+      }
+    }
+    if (GODAN_CONJ_MAP[last] && !w.endsWith("する") && (pos.includes("动") || pos.includes("動") || pos.includes("五段") || pos.includes("一段") || pos.includes("自") || pos.includes("他"))) {
+      if (!kana.endsWith(last)) continue;
+      const st = w.slice(0, -1);
+      const ks = kana.slice(0, -1);
+      if (!st || !ks) continue;
+      let isIchidan = false;
+      if (pos.includes("一段")) isIchidan = true;
+      else if (pos.includes("五段")) isIchidan = false;
+      else if (last === "る" && kana.length >= 2 && ICHIDAN_PREV_KANA.has(kana[kana.length - 2]) && !GODAN_IRU_ERU_EXCEPTIONS.has(w)) {
+        isIchidan = true;
+      }
+      const k = (isIchidan ? "I:" : "G:") + st + ":" + last;
+      if (!seenKey.has(k)) {
+        seenKey.add(k);
+        const sufs = isIchidan
+          ? ICHIDAN_SUF_LIST
+          : ((w === "行く" || w === "いく") ? GODAN_IKU_SUFS : GODAN_SUF_CACHE[last]);
+        pushItem(st, { kind: isIchidan ? "ichidan" : "godan", stem: st, kStem: ks, base: w, kana, pos, zh: info.zh, sufs });
+      }
+    }
+  }
+  MORPH_BY_CH.forEach(arr => arr.sort((a, b) => b.stem.length - a.stem.length));
+})();
+
+const NC_RE = /^([一二三四五六七八九十百千万〇0-9０-９何数]+)(分間|分|時間|秒|日間|日|週間|か月|ヶ月|カ月|月|年間|年後|年前|年|回目|回|度|人|名|枚|本|個|台|軒|社|点|割|倍|階建て|階|番|歳|才|万円|千円|円|世紀|世代|キロ|メートル|パーセント|％|時半|時)/;
+const NC_COUNTER_MAP = {
+  "分間": ["ふんかん", "分钟"], "分": ["ふん", "分钟"], "時間": ["じかん", "小时"], "秒": ["びょう", "秒"],
+  "日間": ["にちかん", "天"], "日": ["にち", "天/日"], "週間": ["しゅうかん", "周/星期"],
+  "か月": ["かげつ", "个月"], "ヶ月": ["かげつ", "个月"], "カ月": ["かげつ", "个月"], "月": ["がつ", "月"],
+  "年間": ["ねんかん", "年"], "年後": ["ねんご", "年后"], "年前": ["ねんまえ", "年前"], "年": ["ねん", "年"],
+  "回目": ["かいめ", "第几次"], "回": ["かい", "次"], "度": ["ど", "次/度"],
+  "人": ["にん", "人"], "名": ["めい", "位/名"], "枚": ["まい", "张/枚"], "本": ["ほん", "根/支/瓶/班"],
+  "個": ["こ", "个"], "台": ["だい", "台/辆"], "軒": ["けん", "家/栋"], "社": ["しゃ", "家公司"],
+  "点": ["てん", "分/点"], "割": ["わり", "成"], "倍": ["ばい", "倍"],
+  "階建て": ["かいだて", "层建筑"], "階": ["かい", "层/楼"], "番": ["ばん", "号/番"],
+  "歳": ["さい", "岁"], "才": ["さい", "岁"], "万円": ["まんえん", "万日元"], "千円": ["せんえん", "千日元"],
+  "円": ["えん", "日元"], "世紀": ["せいき", "世纪"], "世代": ["せだい", "代人"],
+  "キロ": ["きろ", "公里/公斤"], "メートル": ["めーとる", "米"], "パーセント": ["ぱーせんと", "百分比"],
+  "％": ["ぱーせんと", "百分比"], "時半": ["じはん", "点半"], "時": ["じ", "点钟"],
+};
+
+function readJpNumeralStr(ns) {
+  const map = { "一": "いち", "二": "に", "三": "さん", "四": "よん", "五": "ご", "六": "ろく", "七": "なな", "八": "はち", "九": "きゅう", "十": "じゅう", "百": "ひゃく", "千": "せん", "万": "まん", "何": "なん", "数": "すう", "0": "ぜろ", "1": "いち", "2": "に", "3": "さん", "4": "よん", "5": "ご", "6": "ろく", "7": "なな", "8": "はち", "9": "きゅう" };
+  let out = "";
+  for (let k = 0; k < ns.length; k++) out += map[ns[k]] || ns[k];
+  return out;
+}
+
+function matchNumberCounterAt(src, pos) {
+  const sub = src.slice(pos, pos + 16);
+  const m = sub.match(NC_RE);
+  if (!m) return null;
+  const full = m[0];
+  const numPart = m[1];
+  const unit = m[2];
+  const uMeta = NC_COUNTER_MAP[unit];
+  if (!uMeta) return null;
+  let nKana = readJpNumeralStr(numPart);
+  let uKana = uMeta[0];
+  if ((unit === "分" || unit === "分間") && /[一三四六八十013468]$/.test(numPart)) {
+    if (numPart.endsWith("十") || numPart.endsWith("0")) { nKana = nKana.replace(/じゅう$/, "じゅっ"); uKana = uKana.replace(/^ふん/, "ぷん"); }
+    else if (numPart.endsWith("一") || numPart.endsWith("1")) { nKana = nKana.replace(/いち$/, "いっ"); uKana = uKana.replace(/^ふん/, "ぷん"); }
+    else if (numPart.endsWith("六") || numPart.endsWith("6")) { nKana = nKana.replace(/ろく$/, "ろっ"); uKana = uKana.replace(/^ふん/, "ぷん"); }
+    else if (numPart.endsWith("八") || numPart.endsWith("8")) { nKana = nKana.replace(/はち$/, "はっ"); uKana = uKana.replace(/^ふん/, "ぷん"); }
+    else if (numPart.endsWith("三") || numPart.endsWith("四") || numPart.endsWith("3") || numPart.endsWith("4")) { uKana = uKana.replace(/^ふん/, "ぷん"); }
+  } else if (unit === "週間" && (numPart === "一" || numPart === "1")) {
+    nKana = "いっ";
+  } else if ((unit === "階" || unit === "階建て" || unit === "回" || unit === "回目") && (numPart.endsWith("一") || numPart.endsWith("十"))) {
+    nKana = nKana.replace(/いち$/, "いっ").replace(/じゅう$/, "じゅっ");
+  } else if (unit === "時間" && numPart.endsWith("四")) {
+    nKana = nKana.replace(/よん$/, "よ");
+  } else if (unit === "人" && numPart === "一") {
+    nKana = "ひと"; uKana = "り";
+  } else if (unit === "人" && numPart === "二") {
+    nKana = "ふた"; uKana = "り";
+  }
+  const kana = nKana + uKana;
+  const zhNum = numPart.replace("何", "几").replace("数", "数");
+  return {
+    surface: full,
+    head: full,
+    kana,
+    pos: "数量词",
+    zh: `${zhNum}${uMeta[1]}`,
+  };
+}
+
+function matchInflectedWordAt(src, pos) {
+  const bucket = MORPH_BY_CH.get(src[pos]);
+  if (!bucket) return null;
+  let best = null;
+  for (let i = 0; i < bucket.length; i++) {
+    const rec = bucket[i];
+    if (!src.startsWith(rec.stem, pos)) continue;
+    const afterPos = pos + rec.stem.length;
+    const sufs = rec.sufs;
+    for (let j = 0; j < sufs.length; j++) {
+      const sf = sufs[j][0];
+      if (sf === "" && rec.stem.length < 2) continue;
+      if (!src.startsWith(sf, afterPos)) continue;
+      if (rec.kind === "godan" && sf.length === 1 && rec.stem.length === 1 && !/[\u4e00-\u9faf]/.test(rec.stem)) continue;
+      const totLen = rec.stem.length + sf.length;
+      if (best && best.surface.length >= totLen) continue;
+      const surface = src.slice(pos, pos + totLen);
+      best = {
+        surface,
+        head: rec.base,
+        kana: rec.kStem + sufs[j][1],
+        pos: rec.pos,
+        zh: rec.zh,
+        tip: `${sufs[j][2]}`,
+        isDynamic: true,
+      };
+      break;
+    }
+  }
+  return best;
+}
+
+function resolveWordEntry(surface) {
+  if (!surface) return null;
+  if (DATA.words[surface]) return DATA.words[surface];
+  if (DYNAMIC_WORD_CACHE.has(surface)) return DYNAMIC_WORD_CACHE.get(surface);
+  const nc = matchNumberCounterAt(surface, 0);
+  if (nc && nc.surface === surface) {
+    DYNAMIC_WORD_CACHE.set(surface, nc);
+    return nc;
+  }
+  const mf = matchInflectedWordAt(surface, 0);
+  if (mf && mf.surface === surface) {
+    DYNAMIC_WORD_CACHE.set(surface, mf);
+    return mf;
+  }
+  return null;
+}
+
+// Tokenize full sentence first using O(1) first-char indexed buckets + morphological & counter resolver so multi-character words never split!
+function renderJapaneseWithHighlight(text, highlightTarget, noTapList) {
   const src = String(text || "");
   const target = String(highlightTarget || "").split("（")[0].trim();
   const hlIdx = (target && target.length >= 1) ? src.indexOf(target) : -1;
   const hlEnd = hlIdx >= 0 ? hlIdx + target.length : -1;
 
+  // Compute protected spoiler spans (e.g. tested kanji on reading quiz before answering)
+  const noTapSpans = [];
+  if (Array.isArray(noTapList) && noTapList.length) {
+    for (let ni = 0; ni < noTapList.length; ni++) {
+      const nt = String(noTapList[ni] || "").trim();
+      if (!nt) continue;
+      let searchFrom = 0;
+      let foundAt = src.indexOf(nt, searchFrom);
+      while (foundAt >= 0) {
+        noTapSpans.push([foundAt, foundAt + nt.length]);
+        searchFrom = foundAt + nt.length;
+        foundAt = src.indexOf(nt, searchFrom);
+      }
+    }
+  }
+  const overlapsNoTap = (a, b) => {
+    for (let si = 0; si < noTapSpans.length; si++) {
+      if (a < noTapSpans[si][1] && b > noTapSpans[si][0]) return true;
+    }
+    return false;
+  };
+
   let out = "";
   let i = 0;
   let prevTok = "";
   while (i < src.length) {
-    let matched = null;
+    let exactW = null;
     const bucket = DICT_BY_CH.get(src[i]);
     if (bucket) {
       for (let k = 0; k < bucket.length; k++) {
@@ -17074,13 +17531,40 @@ function renderJapaneseWithHighlight(text, highlightTarget) {
         if (w === "つい" && i > 0 && /[\u4e00-\u9faf\u3040-\u309f]/.test(src[i - 1]) && !(prevTok && PARTICLE_FALLBACK[prevTok])) {
           continue;
         }
-        matched = w;
+        exactW = w;
         break;
       }
     }
+    const ncMatch = matchNumberCounterAt(src, i);
+    const morphMatch = matchInflectedWordAt(src, i);
+
+    // Pick strictly longest match; tie-break: exact DATA.words > number+counter > morphological inflection
+    let matched = exactW;
+    let dynEntry = null;
+    const exactLen = exactW ? exactW.length : 0;
+    if (ncMatch && ncMatch.surface.length > exactLen) {
+      matched = ncMatch.surface;
+      dynEntry = ncMatch;
+    }
+    if (morphMatch && morphMatch.surface.length > (matched ? matched.length : 0)) {
+      matched = morphMatch.surface;
+      dynEntry = morphMatch;
+    }
+
     if (matched) {
       const tStart = i;
       const tEnd = i + matched.length;
+      if (overlapsNoTap(tStart, tEnd)) {
+        // Protected spoiler range: emit plain text character-by-character with zero .w-tok wrapper
+        const ch = escapeHtml(src[i]);
+        out += (hlIdx >= 0 && i >= hlIdx && i < hlEnd) ? `<span class="ans-hl">${ch}</span>` : ch;
+        prevTok = "";
+        i += 1;
+        continue;
+      }
+      if (dynEntry && !DATA.words[matched]) {
+        DYNAMIC_WORD_CACHE.set(matched, dynEntry);
+      }
       const escW = escapeHtml(matched);
       let innerHtml = "";
       if (hlIdx >= 0 && tStart < hlEnd && tEnd > hlIdx) {
@@ -22144,7 +22628,9 @@ function updateSleepLiveVeil(t) {
       // Show only the first 1-2 short gentle clauses so the screen stays spacious & calm
       const rawJa = String(scene.text_ja || "");
       const sents = rawJa.split("。").filter(Boolean);
-      jaEl.textContent = sents.length > 2 ? (sents.slice(0, 2).join("。") + "。") : rawJa;
+      const snippet = sents.length > 2 ? (sents.slice(0, 2).join("。") + "。") : rawJa;
+      jaEl.textContent = snippet;
+      jaEl.innerHTML = annotateJapanese(snippet);
     }
   }
   if (zhEl) {
@@ -27893,7 +28379,7 @@ function renderTutor() {
             </button>
             ${activeQuizObj.is_long_listening ? renderListeningScrubberHTML(activeQuizObj, true) : ""}
           </div>`
-        : `<p class="quiz-ja" lang="ja" onclick="playQuizQuestionAudio(activeQuizObj, true)" title="轻点重听题目">${_renderQuizPromptHTML(activeQuizObj.prompt)}</p>`;
+        : `<p class="quiz-ja" lang="ja" onclick="if(!event.target.closest('.w-tok'))playQuizQuestionAudio(activeQuizObj, true)" title="点词查意 · 点空白重听题目">${_renderQuizPromptHTML(activeQuizObj.prompt, activeQuizObj)}</p>`;
 
       controlsHTML = activeQuizObj.is_listening
         ? `<div class="listen-num-grid">
@@ -27939,7 +28425,7 @@ function renderTutor() {
         </div>
       </div>
 
-      ${activeQuizObj.is_listening ? lexBoxHTML("tutor-inline-lex") : ""}
+      ${lexBoxHTML("tutor-inline-lex")}
       <div class="action-dock">
         ${controlsHTML}
         ${quizAuxHTML}
@@ -28739,13 +29225,13 @@ function getSafeQuestionFallbackJa(card) {
 }
 
 function playWordAudio(surface, pauseMainIfNeeded) {
-  const info = DATA.words[surface];
+  const info = resolveWordEntry(surface);
   if (!info) return;
   if (pauseMainIfNeeded && !player.paused) {
     player.pause();
     syncAudioButtons();
   }
-  const vcRef = DATA.vocab_cards && DATA.vocab_cards[surface];
+  const vcRef = (DATA.vocab_cards && DATA.vocab_cards[surface]) || (info.head && DATA.vocab_cards && DATA.vocab_cards[info.head]);
   const url = (vcRef && (vcRef.word_audio || vcRef.phrase_audio)) || info.audio || "";
   if (url) {
     const myToken = ++vcToken;
@@ -28783,8 +29269,11 @@ function getLookupContextId() {
 
 function recordTappedWord(surface) {
   if (!surface || PARTICLE_FALLBACK[surface] || TRIVIAL_TAP_WORDS.has(surface)) return;
-  const info = DATA.words[surface];
+  // Bedtime stories are strictly optional / zero check-in telemetry
+  if (activeMode === "radio" && radioChannel === "sleep") return;
+  const info = resolveWordEntry(surface);
   if (!info || !info.zh) return;
+  const trackKey = (info.isDynamic && info.head) ? info.head : surface;
   if (!Array.isArray(A.tappedWords)) A.tappedWords = [];
   if (!A.wordLookups || typeof A.wordLookups !== "object") A.wordLookups = {};
 
@@ -28792,20 +29281,20 @@ function recordTappedWord(surface) {
   const ctxId = getLookupContextId();
   let changed = false;
 
-  if (!A.tappedWords.includes(surface)) {
-    A.tappedWords.push(surface);
+  if (!A.tappedWords.includes(trackKey)) {
+    A.tappedWords.push(trackKey);
     if (A.tappedWords.length > 80) A.tappedWords = A.tappedWords.slice(-80);
     changed = true;
   }
 
   // Record every word/phrase lookup to PM Twin's brain WITHOUT mutating active practice queue (vocabSess)!
-  const prevLk = Array.isArray(A.wordLookups[surface]) ? A.wordLookups[surface] : [0, 0, ""];
+  const prevLk = Array.isArray(A.wordLookups[trackKey]) ? A.wordLookups[trackKey] : [0, 0, ""];
   if (stamp - (prevLk[1] || 0) >= 15) {
     const nextCnt = (prevLk[0] || 0) + 1;
-    A.wordLookups[surface] = [nextCnt, stamp, ctxId];
+    A.wordLookups[trackKey] = [nextCnt, stamp, ctxId];
     const isoTs = new Date(stamp * 1000).toISOString();
     const ob = loadOutbox();
-    ob.push([`LK:${surface}`, ctxId, surface, 1, isoTs]);
+    ob.push([`LK:${trackKey}`, ctxId, trackKey, 1, isoTs]);
     saveOutbox(ob);
     changed = true;
   }
@@ -28852,21 +29341,26 @@ function buildSubwordBreakdown(surface) {
   return subs.length >= 1 ? `词素：${subs.slice(0, 3).join("＋")}` : "";
 }
 
-function getActiveInlineLexBoxId() {
+function getActiveInlineLexBoxId(tokEl) {
   const modalEl = document.getElementById("app-modal");
-  if (modalEl && modalEl.classList.contains("open") && document.getElementById("mr-inline-lex")) {
-    return "mr-inline-lex";
+  if (modalEl && modalEl.classList.contains("open")) {
+    const inModal = !!(tokEl && tokEl.closest && tokEl.closest("#modal-content"));
+    if (inModal || document.getElementById("mr-inline-lex")) {
+      const mLex = modalEl.querySelector && modalEl.querySelector(".inline-lex");
+      if (mLex && mLex.id) return mLex.id;
+      if (document.getElementById("mr-inline-lex")) return "mr-inline-lex";
+    }
   }
   return activeMode === "radio"
-    ? (radioReviewOpen ? "rv-inline-lex" : (radioChannel === "jpdeep" ? "jpdeep-inline-lex" : (radioChannel === "gpod" ? "gpod-inline-lex" : "radio-inline-lex")))
+    ? (radioReviewOpen ? "rv-inline-lex" : (radioChannel === "jpdeep" ? "jpdeep-inline-lex" : (radioChannel === "gpod" ? "gpod-inline-lex" : (radioChannel === "sleep" ? "sleep-inline-lex" : "radio-inline-lex"))))
     : "tutor-inline-lex";
 }
 
 function showInlineWordMeaning(surface, tokEl) {
-  const info = DATA.words[surface];
+  const info = resolveWordEntry(surface);
   if (!info) return;
 
-  const targetBoxId = getActiveInlineLexBoxId();
+  const targetBoxId = getActiveInlineLexBoxId(tokEl);
   const box = document.getElementById(targetBoxId);
   if (!box) return;
 
@@ -28885,7 +29379,7 @@ function showInlineWordMeaning(surface, tokEl) {
 
   const headDiff = info.head && info.head !== surface ? `原形 ${info.head}` : "";
   const mnLine = info.mnemonic ? String(info.mnemonic) : "";
-  const subBreak = buildSubwordBreakdown(surface);
+  const subBreak = info.isDynamic ? "" : buildSubwordBreakdown(surface);
   const extraMeta = [headDiff, mnLine, info.tip, subBreak].filter(Boolean);
   const posStr = String(info.pos || "").trim();
   const zhRaw = String(info.zh || "").trim();
@@ -28913,13 +29407,16 @@ function showInlineWordMeaning(surface, tokEl) {
   const rvClipSilent = !rvClipPlayer || rvClipPlayer.paused;
   const gpodSilent = typeof gpodPlayer === "undefined" || gpodPlayer.paused;
   const jpdeepSilent = typeof jpdeepPlayer === "undefined" || jpdeepPlayer.paused;
-  if (player.paused && radioPlayer.paused && rvClipSilent && gpodSilent && jpdeepSilent) {
+  const sleepSilent = typeof sleepPlayer === "undefined" || sleepPlayer.paused;
+  if (player.paused && radioPlayer.paused && rvClipSilent && gpodSilent && jpdeepSilent && sleepSilent) {
     playWordAudio(surface, false);
   }
 }
 
 document.addEventListener("click", e => {
-  if (activeMode === "vocab") return;
+  const modalEl = document.getElementById("app-modal");
+  const inModal = !!(modalEl && modalEl.classList.contains("open") && e.target && e.target.closest && e.target.closest("#modal-content"));
+  if (activeMode === "vocab" && !inModal) return;
   const lexCard = e.target.closest && e.target.closest(".inline-lex");
   if (lexCard && !lexCard.classList.contains("empty")) {
     e.preventDefault();
@@ -28933,17 +29430,16 @@ document.addEventListener("click", e => {
     return;
   }
   const tok = e.target.closest && e.target.closest(".w-tok");
-  const inMicroRwl = !!(tok && tok.closest && tok.closest("#lis-chunk-box, #dict-stage-root"));
-  if (tok && (!(activeMode === "tutor" && viewStage === "quiz") || inMicroRwl)) {
+  if (tok) {
     e.preventDefault();
     e.stopPropagation();
     showInlineWordMeaning(tok.dataset.w, tok);
     return;
   }
   if (!lexCard) {
-    const targetBoxId = getActiveInlineLexBoxId();
+    const targetBoxId = getActiveInlineLexBoxId(e.target);
     const box = document.getElementById(targetBoxId);
-    if (box && !box.classList.contains("empty") && (e.target.closest(".focal-space") || e.target.closest(".radio-center") || e.target.closest(".jpdeep-center") || e.target.closest(".gpod-center") || e.target.closest(".rv-focal") || e.target.closest(".mr-passage"))) {
+    if (box && !box.classList.contains("empty") && (e.target.closest(".focal-space") || e.target.closest(".radio-center") || e.target.closest(".jpdeep-center") || e.target.closest(".sleep-center") || e.target.closest(".gpod-center") || e.target.closest(".rv-focal") || e.target.closest(".mr-passage") || e.target.closest(".meta-bar"))) {
       clearActiveWordToken();
       clearInlineLexicon(targetBoxId);
     }
@@ -45219,6 +45715,100 @@ for (const [probeJa, mustHave, mustNotHave] of [
     throw new Error('Self-test 63 failed: forbidden hijack ' + mustNotHave + ' in ' + probeJa + ' -> ' + out63);
   }
 }
+
+// Self-test 64 (v145): Zero-Miss N2 Tap-to-Lookup (Curated 2,280+ N2 Lexicon + Morphological De-Conjugator + Number-Counter Guard + Zero-Spoiler Quiz Tap + Sleep/Modal Routing)
+vm.runInNewContext(`(() => {
+  // 1) Exact user screenshot sentence (VAR15-H07): every content word/phrase must be an intact .w-tok
+  const sShot = "空港の手荷物検査が長蛇の列で、出発前に四十分も並ばされてくたくただ。";
+  const hShot = annotateJapanese(sShot);
+  for (const mustTok of ["空港", "手荷物検査", "長蛇の列", "出発前", "四十分", "並ばされて", "くたくた"]) {
+    if (!hShot.includes('data-w="' + mustTok + '"')) {
+      throw new Error("Self-test 64 failed: screenshot sentence missing intact .w-tok for " + mustTok + " -> " + hShot);
+    }
+    const ent = resolveWordEntry(mustTok);
+    if (!ent || !ent.zh) {
+      throw new Error("Self-test 64 failed: resolveWordEntry returned blank zh for " + mustTok);
+    }
+  }
+  const ent40 = resolveWordEntry("四十分");
+  if (!ent40 || ent40.kana !== "よんじゅっぷん") {
+    throw new Error("Self-test 64 failed: 四十分 must read よんじゅっぷん (not 十分 じゅうぶん), got " + JSON.stringify(ent40));
+  }
+
+  // 2) Dynamic morphological de-conjugation & compound verbs across real N2 sentences
+  const morphCases = [
+    ["主要道路が土砂崩れで塞がれたため、大きく迂回せざるを得ない。", "塞がれた", "塞ぐ"],
+    ["駅前の古い時計台は、長年にわたり市民に親しまれている。", "親しまれている", "親しむ"],
+    ["景気後退への懸念が市場全体に広がっている。", "広がっている", "広がる"],
+    ["このクーポンは来月末で使えなくなる。", "使えなくなる", "使う"],
+    ["システム障害により、一時停止せざるを得ない状況だ。", "一時停止せざるを得ない", "一時停止"],
+  ];
+  for (const [sent, expectSurf, expectHead] of morphCases) {
+    const ann = annotateJapanese(sent);
+    if (!ann.includes('data-w="' + expectSurf + '"')) {
+      throw new Error("Self-test 64 failed: morphological matcher missed " + expectSurf + " in " + sent + " -> " + ann);
+    }
+    const mInfo = resolveWordEntry(expectSurf);
+    if (!mInfo || !mInfo.zh || (expectHead && mInfo.head !== expectHead)) {
+      throw new Error("Self-test 64 failed: bad dynamic entry for " + expectSurf + ": " + JSON.stringify(mInfo));
+    }
+  }
+
+  // 3) Zero-spoiler quiz prompt tokenization (both 「」 and 【】 locked, surrounding context tappable)
+  const readingQ1 = {
+    is_kanji_reading: true,
+    target_word: "懸念",
+    answer: "けねん",
+    prompt: "景気後退への【懸念】が市場全体に広がっている。",
+  };
+  const rqHtml = formatQuizPromptHTML(readingQ1.prompt, readingQ1);
+  if (rqHtml.includes('data-w="懸念"')) {
+    throw new Error("Self-test 64 failed: SPOILER LEAK — reading target 懸念 was wrapped as .w-tok before answering!");
+  }
+  if (!rqHtml.includes('data-w="景気後退"') || !rqHtml.includes('data-w="市場全体"')) {
+    throw new Error("Self-test 64 failed: quiz prompt context words should be tappable before answering -> " + rqHtml);
+  }
+  const readingQ2 = {
+    is_kanji_reading: true,
+    target_word: "懸念",
+    answer: "けねん",
+    prompt: "「懸念」の読み方を選べ。景気後退への懸念が広がっている。",
+  };
+  const rqHtml2 = formatQuizPromptHTML(readingQ2.prompt, readingQ2);
+  if (rqHtml2.includes('data-w="懸念"')) {
+    throw new Error("Self-test 64 failed: SPOILER LEAK — 「懸念」 was wrapped as .w-tok!");
+  }
+
+  // 4) Sleep channel routing -> #sleep-inline-lex
+  const prevMode = activeMode, prevCh = radioChannel, prevRev = radioReviewOpen;
+  activeMode = "radio"; radioChannel = "sleep"; radioReviewOpen = false;
+  if (getActiveInlineLexBoxId(null) !== "sleep-inline-lex") {
+    throw new Error("Self-test 64 failed: expected sleep-inline-lex on sleep channel, got " + getActiveInlineLexBoxId(null));
+  }
+  activeMode = prevMode; radioChannel = prevCh; radioReviewOpen = prevRev;
+
+  // 5) Active deck coverage gate: >= 98% of all 2+ char Kanji/Katakana tokens in DATA.points must be tappable
+  let totalRuns = 0, coveredRuns = 0;
+  const runRe = new RegExp("[\\\\u4e00-\\\\u9faf\\\\u30a1-\\\\u30f6ー]{2,}", "g");
+  const stripTokRe = new RegExp('<span[^>]*class="[^"]*w-tok[^"]*"[^>]*>[\\\\s\\\\S]*?<\\\\/span>', "g");
+  const allSents = [];
+  (DATA.points || []).forEach(p => {
+    if (p.primary && p.primary.full_ja) allSents.push(p.primary.full_ja);
+    (p.variants || []).forEach(v => { if (v && v.full_ja) allSents.push(v.full_ja); });
+  });
+  for (const s of allSents) {
+    const ann = annotateJapanese(s);
+    const plainLeft = ann.replace(stripTokRe, " ");
+    const rawMatches = s.match(runRe) || [];
+    const missedMatches = plainLeft.match(runRe) || [];
+    totalRuns += rawMatches.length;
+    coveredRuns += Math.max(0, rawMatches.length - missedMatches.length);
+  }
+  const cov = totalRuns > 0 ? (coveredRuns / totalRuns) : 1;
+  if (cov < 0.98) {
+    throw new Error("Self-test 64 failed: active deck Kanji+Katakana tap coverage dropped to " + (cov * 100).toFixed(1) + "% (<98%)");
+  }
+})();`, sb);
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
