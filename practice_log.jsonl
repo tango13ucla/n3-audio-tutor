@@ -3421,3 +3421,473 @@
 {"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:29-08:00", "choice": "既存のユーザー原句「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」への返事を追加する。先生の例は「明"}
 {"id": "GPT_WEAK:〜ざるを得ない", "point": "〜ざるを得ない", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "ChatGPT待补"}
 {"id": "LK:", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:04-08:00"}
+{"id": "VC-工夫", "point": "工夫", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:05:27.000Z"}
+{"id": "VC-常識", "point": "常識", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:05:31.000Z"}
+{"id": "VC-象徴", "point": "象徴", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:05:35.000Z"}
+{"id": "VC-うっかり", "point": "うっかり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:05:41.000Z"}
+{"id": "VC-ぐっすり", "point": "ぐっすり", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:05:43.000Z"}
+{"id": "VC-工夫", "point": "工夫", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:05:51.000Z"}
+{"id": "VC-常識", "point": "常識", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:05:55.000Z"}
+{"id": "VC-象徴", "point": "象徴", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:06:01.000Z"}
+{"id": "VC-うっかり", "point": "うっかり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:06:04.000Z"}
+{"id": "VC-省く", "point": "省く", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:15:27.000Z"}
+{"id": "VC-工夫", "point": "工夫", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:15:33.000Z"}
+{"id": "VC-傾向", "point": "傾向", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:15:38.000Z"}
+{"id": "VC-象徴", "point": "象徴", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:15:42.000Z"}
+{"id": "VC-うっかり", "point": "うっかり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:15:47.000Z"}
+{"id": "VC-省く", "point": "省く", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:15:49.000Z"}
+{"id": "VC-工夫", "point": "工夫", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:15:57.000Z"}
+{"id": "VC-傾向", "point": "傾向", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:16:10.000Z"}
+{"id": "VC-象徴", "point": "象徴", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:16:24.000Z"}
+{"id": "SPK:W-象徴", "point": "象徴", "choice": "试读:和「しょうちょう」有点偏，听示范跟读", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:16:24.000Z"}
+{"id": "VC-うっかり", "point": "うっかり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:16:51.000Z"}
+{"id": "SPK:W-うっかり", "point": "うっかり", "choice": "试读:和「うっかり」有点偏，听示范跟读一遍", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:16:51.000Z"}
+{"id": "VC-省く", "point": "省く", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:17:13.000Z"}
+{"id": "SPK:W-省く", "point": "省く", "choice": "试读:没事，先听口诀记一遍", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:17:13.000Z"}
+{"id": "VC-工夫", "point": "工夫", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:17:37.000Z"}
+{"id": "SPK:W-工夫", "point": "工夫", "choice": "试读:先听一遍口诀与读音", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:17:37.000Z"}
+{"id": "VC-傾向", "point": "傾向", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:17:55.000Z"}
+{"id": "SPK:W-傾向", "point": "傾向", "choice": "试读:和「けいこう」有点偏，听示范跟读一遍", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:17:55.000Z"}
+{"id": "VC-象徴", "point": "象徴", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:18:07.000Z"}
+{"id": "SPK:W-象徴", "point": "象徴", "choice": "试读:和「しょうちょう」有点偏，听示范跟读", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:18:07.000Z"}
+{"id": "VC-うっかり", "point": "うっかり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:20:00.000Z"}
+{"id": "SPK:W-うっかり", "point": "うっかり", "choice": "试读:和「うっかり」有点偏，听示范跟读一遍", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:20:00.000Z"}
+{"id": "VC-省く", "point": "省く", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:20:18.000Z"}
+{"id": "VC-工夫", "point": "工夫", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:20:22.000Z"}
+{"id": "VC-傾向", "point": "傾向", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:20:25.000Z"}
+{"id": "VC-象徴", "point": "象徴", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:20:27.000Z"}
+{"id": "VC-うっかり", "point": "うっかり", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:20:28.000Z"}
+{"id": "VC-省く", "point": "省く", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:20:30.000Z"}
+{"id": "VC-懸念", "point": "懸念", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:20:35.000Z"}
+{"id": "VC-落ち着く", "point": "落ち着く", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:20:43.000Z"}
+{"id": "VC-徹底", "point": "徹底", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:20:46.000Z"}
+{"id": "VC-我慢", "point": "我慢", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:20:48.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:21:03.000Z"}
+{"id": "VC-懸念", "point": "懸念", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:21:09.000Z"}
+{"id": "VC-落ち着く", "point": "落ち着く", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:21:13.000Z"}
+{"id": "VC-徹底", "point": "徹底", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:21:17.000Z"}
+{"id": "VC-さっと", "point": "さっと", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:21:21.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:21:23.000Z"}
+{"id": "VC-懸念", "point": "懸念", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:21:28.000Z"}
+{"id": "VC-落ち着く", "point": "落ち着く", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:21:31.000Z"}
+{"id": "VC-徹底", "point": "徹底", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:21:37.000Z"}
+{"id": "VC-記憶", "point": "記憶", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:21:44.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:21:47.000Z"}
+{"id": "VC-しっかり", "point": "しっかり", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:21:52.000Z"}
+{"id": "VC-減る", "point": "減る", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:21:55.000Z"}
+{"id": "VC-徹底", "point": "徹底", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:21:57.000Z"}
+{"id": "VC-記憶", "point": "記憶", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:21:59.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:02.000Z"}
+{"id": "VC-いきなり", "point": "いきなり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:05.000Z"}
+{"id": "VC-減る", "point": "減る", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:22:07.000Z"}
+{"id": "VC-いっそ", "point": "いっそ", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:10.000Z"}
+{"id": "VC-いつの間にか", "point": "いつの間にか", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:14.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:17.000Z"}
+{"id": "VC-いきなり", "point": "いきなり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:19.000Z"}
+{"id": "VC-おまけに", "point": "おまけに", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:24.000Z"}
+{"id": "VC-いっそ", "point": "いっそ", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:27.000Z"}
+{"id": "VC-いつの間にか", "point": "いつの間にか", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:30.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:32.000Z"}
+{"id": "VC-いきなり", "point": "いきなり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:34.000Z"}
+{"id": "VC-おまけに", "point": "おまけに", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:36.000Z"}
+{"id": "VC-いっそ", "point": "いっそ", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:38.000Z"}
+{"id": "VC-いつの間にか", "point": "いつの間にか", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:42.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:44.000Z"}
+{"id": "VC-いきなり", "point": "いきなり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:46.000Z"}
+{"id": "VC-おまけに", "point": "おまけに", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:48.000Z"}
+{"id": "VC-いっそ", "point": "いっそ", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:51.000Z"}
+{"id": "VC-いつの間にか", "point": "いつの間にか", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:22:53.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:23:20.000Z"}
+{"id": "VC-いきなり", "point": "いきなり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:23:22.000Z"}
+{"id": "VC-おまけに", "point": "おまけに", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:23:27.000Z"}
+{"id": "SPK:SPK-N2G-002", "point": "〜わけにはいかない", "choice": "开口:自然达标", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:23:52.000Z"}
+{"id": "SPK:SPK-SLIP-3", "point": "〜からこそ", "choice": "开口:自然达标", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:24:05.000Z"}
+{"id": "ENG:JPV:2026-12-07", "point": "2026-12-07", "choice": "略听(20%,1.0x)", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:24:30.000Z"}
+{"id": "ENG:JPV:2026-12-07", "point": "2026-12-07", "choice": "认真听(72%,1.0x)", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:25:34.000Z"}
+{"id": "VC-いっそ", "point": "いっそ", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:26:14.000Z"}
+{"id": "VC-いつの間にか", "point": "いつの間にか", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:26:24.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:26:28.000Z"}
+{"id": "VC-いきなり", "point": "いきなり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:26:30.000Z"}
+{"id": "VC-おまけに", "point": "おまけに", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:26:31.000Z"}
+{"id": "VC-いっそ", "point": "いっそ", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:26:33.000Z"}
+{"id": "VC-いつの間にか", "point": "いつの間にか", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:26:37.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:26:39.000Z"}
+{"id": "VC-いきなり", "point": "いきなり", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:26:42.000Z"}
+{"id": "VC-おまけに", "point": "おまけに", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:26:43.000Z"}
+{"id": "GPT_OK:この一文の「行くわけにはいかない」は正しい", "point": "この一文の「行くわけにはいかない」は正しい", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:19-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:友達には「飲みたいけど」「あるから」を使う", "point": "友達には「飲みたいけど」「あるから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:49-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ユーザー原句「一緒にのみたいですけど、明日は大切な試験がありますので行くわけにはいかないよ。」→先生の自然な言い方「一緒に飲みた"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:24-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「閉める」", "point": "「閉める」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:54-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ユーザー原句「会社の売り上が悪化が悪く店を閉める閉めるざるを得ない」→「会社の売り上げが悪く、店を閉めざるを得ない」。元の言葉は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:29-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「撤退する」の答えを確認する", "point": "「撤退する」の答えを確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:59-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ユーザー転写「됐다 시铁带시ざるを得ない」。前の質問は「撤退する」を「ざるを得ない」の形にする問題。日本語の答えは確認できない。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:34-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:友達には「終わっていないから」を使う", "point": "友達には「終わっていないから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:04-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "ユーザー原句「凯里太けど仕事がまだ終わっていませんので帰るわけにはいかないよ。」→先生の表現「帰りたいけど、仕事がまだ終わってい"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:39-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「帰らないわけにはいかない」の意味を確認する", "point": "「帰らないわけにはいかない」の意味を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:09-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "質問「帰らないわけにはいかない」はどういう意味？ ユーザー原句「意思就是你应该回去了。」。先生の説明は「帰らなければならない」（"}
+{"id": "GPT_OK:意味の答えに先生は「そうです」と返答", "point": "意味の答えに先生は「そうです」と返答", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:44-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:14-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "ユーザー原句「意思就是你应该回去了。」への先生の返事を追加する。「帰らないわけにはいかない」＝「帰らなければならない」。"}
+{"id": "GPT_WEAK:先生の例では「仕事が忙しいけど」「結婚式だから」を使う", "point": "先生の例では「仕事が忙しいけど」「結婚式だから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "ユーザー原句「友達の結婚式に招待されましたが、行かないわけにはいかない。」。先生の自然な言い方「仕事が忙しいけど、友達の結婚式だ"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:54-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「する」", "point": "「する」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "ユーザー転写「됐다 시铁带시ざるを得ない」。先生は「しざる」ではなく「せざる」と説明した。元の答えは変えない。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:59-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「ざるを得ない」の前に動詞を入れる", "point": "「ざるを得ない」の前に動詞を入れる", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "ユーザー原句「你这个出てしまいましたが、明日の試験がざるを得ない」。先生は「休む」→「休まざるを得ない」と説明した。元の答えはそ"}
+{"id": "GPT_OK:「寝ざるを得ない」の形に先生は「正解です」と返答", "point": "「寝ざるを得ない」の形に先生は「正解です」と返答", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:04-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "ユーザー原句「明日は朝仕事に行くので、今すぐ寝ざるを得ない」。先生は動詞の形を正しいとした。"}
+{"id": "GPT_OK:「飲むわけにはいかない」は正しいと先生が説明", "point": "「飲むわけにはいかない」は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:09-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「昨日の夜」と「今夜」を分ける", "point": "「昨日の夜」と「今夜」を分ける", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:39-08:00", "choice": "ユーザー転写「明日は大切な会議がある, uh...きょう...き、昨日の夜は uh...飲むわけにはいかない」。先生の例「明日は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:14-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:当時の先生の返事を確認する", "point": "当時の先生の返事を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:44-08:00", "choice": "ユーザー転写「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」。元の言葉を残す。先生の返事は取得できて"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「食べなざる」", "point": "「食べなざる」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:49-08:00", "choice": "ユーザー原句「你卡扎鲁哦，でない食べなざるを得ない。」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「帰る」「勉強する」のない形", "point": "「帰る」「勉強する」のない形", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:54-08:00", "choice": "ユーザー原句「这个我不知道怎么变形诶，就是它那个变否定」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:「飲む」", "point": "「飲む」", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:59-08:00", "choice": "ユーザー原句「飲まない。」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:前の問題は「起きる」", "point": "前の問題は「起きる」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:答えと説明は「寝る」。元の会話を確認する", "point": "答えと説明は「寝る」。元の会話を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:05-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:04-08:00", "choice": "ユーザー原句「寝ない」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:「しないわけにはいかない」は正しいと先生が説明", "point": "「しないわけにはいかない」は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:勉強の「復習」と「レビュー」を分ける", "point": "勉強の「復習」と「レビュー」を分ける", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:39-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:09-08:00", "choice": "ユーザー転写「日曜日。日曜日は uh...テストがあり...あるから uh...昨日のよ、今日の、今夜は、uh...レビューが"}
+{"id": "GPT_OK:意味は正しいと先生が説明", "point": "意味は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「するわけにはない」", "point": "「するわけにはない」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:44-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:14-08:00", "choice": "ユーザー転写「明日はテストがありますから、今日は uh...バスケットを uh...し、わ、するわけにはない」。先生の例「明日は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:理解と復習の結果は未確認", "point": "理解と復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:49-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:19-08:00", "choice": "ユーザー原句「用n3 到 n5的水平能看懂的日文来教我 日文」。「ざるを得ない」は、ほかに方法がないときに使う。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:理解と復習の結果は未確認", "point": "理解と復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:54-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:24-08:00", "choice": "ユーザー原句「再来讲讲 这个不是n3学过吗」。「行けない」と「行くわけにはいかない」の違いを質問した。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「大切な会議」「行かない」", "point": "「大切な会議」「行かない」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:59-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:29-08:00", "choice": "既存のユーザー原句「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」への返事を追加する。先生の例は「明"}
+{"id": "GPT_WEAK:〜ざるを得ない", "point": "〜ざるを得ない", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:04-08:00"}
+{"id": "DICT:N2L-002", "point": "激減", "choice": "直接看:げきげん", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:42:08.000Z"}
+{"id": "LK:激減", "point": "N2L-002", "choice": "激減", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:42:08.000Z"}
+{"id": "N2L-002", "point": "N2L-002", "choice": "深刻な人手不足でシフトを組めなくなったから", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:42:47.000Z"}
+{"id": "N2G-004", "point": "〜ないわけにはいかない", "choice": "するわけにはいかない", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:43:17.000Z"}
+{"id": "DICT:VAR15-L37", "point": "刷っちゃおう", "choice": "局部差拍:すっちゃおう", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:43:47.000Z"}
+{"id": "LK:刷っちゃおう", "point": "VAR15-L37", "choice": "刷っちゃおう", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:43:47.000Z"}
+{"id": "VAR15-L37", "point": "N3L-009", "choice": "不确定", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:45:36.000Z"}
+{"id": "N2G-005", "point": "〜に伴って / 〜に伴い", "choice": "に伴って", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:46:00.000Z"}
+{"id": "LK:って", "point": "N2G-005", "choice": "って", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:46:16.000Z"}
+{"id": "N2L-002", "point": "N2L-002", "choice": "深刻な人手不足でシフトを組めなくなったから", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:49:03.000Z"}
+{"id": "N2V-004", "point": "〜ないわけにはいかない", "choice": "しないわけにはいかない", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:49:15.000Z"}
+{"id": "VAR15-L37", "point": "N3L-009", "choice": "午後の会議の前に資料の印刷を済ませる", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:49:38.000Z"}
+{"id": "N2L-002", "point": "N2L-002", "choice": "ネット通販の普及で常連客がほとんど来なくなったから", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:49:44.000Z"}
+{"id": "DICT:VAR14-L38", "point": "完走", "choice": "局部差拍:かんそう", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:50:17.000Z"}
+{"id": "LK:完走", "point": "VAR14-L38", "choice": "完走", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:50:17.000Z"}
+{"id": "VAR14-L38", "point": "N3L-039", "choice": "不确定", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:50:42.000Z"}
+{"id": "LK:甲斐", "point": "VAR14-L38", "choice": "甲斐", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:51:02.000Z"}
+{"id": "N3-L14", "point": "N3L-009", "choice": "今から一緒に食べる", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:53:31.000Z"}
+{"id": "N2L-002", "point": "N2L-002", "choice": "深刻な人手不足でシフトを組めなくなったから", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:53:39.000Z"}
+{"id": "VAR14-L38", "point": "N3L-039", "choice": "初参加なのに完走できたことにとても驚いている", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:54:01.000Z"}
+{"id": "VAR14-L44", "point": "N3L-192", "choice": "不确定", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:54:26.000Z"}
+{"id": "GPT_OK:この一文の「行くわけにはいかない」は正しい", "point": "この一文の「行くわけにはいかない」は正しい", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:19-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:友達には「飲みたいけど」「あるから」を使う", "point": "友達には「飲みたいけど」「あるから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:49-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ユーザー原句「一緒にのみたいですけど、明日は大切な試験がありますので行くわけにはいかないよ。」→先生の自然な言い方「一緒に飲みた"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:24-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「閉める」", "point": "「閉める」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:54-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ユーザー原句「会社の売り上が悪化が悪く店を閉める閉めるざるを得ない」→「会社の売り上げが悪く、店を閉めざるを得ない」。元の言葉は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:29-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「撤退する」の答えを確認する", "point": "「撤退する」の答えを確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:59-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ユーザー転写「됐다 시铁带시ざるを得ない」。前の質問は「撤退する」を「ざるを得ない」の形にする問題。日本語の答えは確認できない。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:34-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:友達には「終わっていないから」を使う", "point": "友達には「終わっていないから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:04-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "ユーザー原句「凯里太けど仕事がまだ終わっていませんので帰るわけにはいかないよ。」→先生の表現「帰りたいけど、仕事がまだ終わってい"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:39-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「帰らないわけにはいかない」の意味を確認する", "point": "「帰らないわけにはいかない」の意味を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:09-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "質問「帰らないわけにはいかない」はどういう意味？ ユーザー原句「意思就是你应该回去了。」。先生の説明は「帰らなければならない」（"}
+{"id": "GPT_OK:意味の答えに先生は「そうです」と返答", "point": "意味の答えに先生は「そうです」と返答", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:44-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:14-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "ユーザー原句「意思就是你应该回去了。」への先生の返事を追加する。「帰らないわけにはいかない」＝「帰らなければならない」。"}
+{"id": "GPT_WEAK:先生の例では「仕事が忙しいけど」「結婚式だから」を使う", "point": "先生の例では「仕事が忙しいけど」「結婚式だから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "ユーザー原句「友達の結婚式に招待されましたが、行かないわけにはいかない。」。先生の自然な言い方「仕事が忙しいけど、友達の結婚式だ"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:54-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「する」", "point": "「する」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "ユーザー転写「됐다 시铁带시ざるを得ない」。先生は「しざる」ではなく「せざる」と説明した。元の答えは変えない。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:59-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「ざるを得ない」の前に動詞を入れる", "point": "「ざるを得ない」の前に動詞を入れる", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "ユーザー原句「你这个出てしまいましたが、明日の試験がざるを得ない」。先生は「休む」→「休まざるを得ない」と説明した。元の答えはそ"}
+{"id": "GPT_OK:「寝ざるを得ない」の形に先生は「正解です」と返答", "point": "「寝ざるを得ない」の形に先生は「正解です」と返答", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:04-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "ユーザー原句「明日は朝仕事に行くので、今すぐ寝ざるを得ない」。先生は動詞の形を正しいとした。"}
+{"id": "GPT_OK:「飲むわけにはいかない」は正しいと先生が説明", "point": "「飲むわけにはいかない」は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:09-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「昨日の夜」と「今夜」を分ける", "point": "「昨日の夜」と「今夜」を分ける", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:39-08:00", "choice": "ユーザー転写「明日は大切な会議がある, uh...きょう...き、昨日の夜は uh...飲むわけにはいかない」。先生の例「明日は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:14-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:当時の先生の返事を確認する", "point": "当時の先生の返事を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:44-08:00", "choice": "ユーザー転写「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」。元の言葉を残す。先生の返事は取得できて"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「食べなざる」", "point": "「食べなざる」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:49-08:00", "choice": "ユーザー原句「你卡扎鲁哦，でない食べなざるを得ない。」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「帰る」「勉強する」のない形", "point": "「帰る」「勉強する」のない形", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:54-08:00", "choice": "ユーザー原句「这个我不知道怎么变形诶，就是它那个变否定」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:「飲む」", "point": "「飲む」", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:59-08:00", "choice": "ユーザー原句「飲まない。」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:前の問題は「起きる」", "point": "前の問題は「起きる」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:答えと説明は「寝る」。元の会話を確認する", "point": "答えと説明は「寝る」。元の会話を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:05-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:04-08:00", "choice": "ユーザー原句「寝ない」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:「しないわけにはいかない」は正しいと先生が説明", "point": "「しないわけにはいかない」は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:勉強の「復習」と「レビュー」を分ける", "point": "勉強の「復習」と「レビュー」を分ける", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:39-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:09-08:00", "choice": "ユーザー転写「日曜日。日曜日は uh...テストがあり...あるから uh...昨日のよ、今日の、今夜は、uh...レビューが"}
+{"id": "GPT_OK:意味は正しいと先生が説明", "point": "意味は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「するわけにはない」", "point": "「するわけにはない」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:44-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:14-08:00", "choice": "ユーザー転写「明日はテストがありますから、今日は uh...バスケットを uh...し、わ、するわけにはない」。先生の例「明日は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:理解と復習の結果は未確認", "point": "理解と復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:49-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:19-08:00", "choice": "ユーザー原句「用n3 到 n5的水平能看懂的日文来教我 日文」。「ざるを得ない」は、ほかに方法がないときに使う。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:理解と復習の結果は未確認", "point": "理解と復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:54-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:24-08:00", "choice": "ユーザー原句「再来讲讲 这个不是n3学过吗」。「行けない」と「行くわけにはいかない」の違いを質問した。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「大切な会議」「行かない」", "point": "「大切な会議」「行かない」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:59-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:29-08:00", "choice": "既存のユーザー原句「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」への返事を追加する。先生の例は「明"}
+{"id": "GPT_WEAK:〜ざるを得ない", "point": "〜ざるを得ない", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:04-08:00"}
+{"id": "GPT_OK:この一文の「行くわけにはいかない」は正しい", "point": "この一文の「行くわけにはいかない」は正しい", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:19-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:友達には「飲みたいけど」「あるから」を使う", "point": "友達には「飲みたいけど」「あるから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:49-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ユーザー原句「一緒にのみたいですけど、明日は大切な試験がありますので行くわけにはいかないよ。」→先生の自然な言い方「一緒に飲みた"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:24-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「閉める」", "point": "「閉める」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:54-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ユーザー原句「会社の売り上が悪化が悪く店を閉める閉めるざるを得ない」→「会社の売り上げが悪く、店を閉めざるを得ない」。元の言葉は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:29-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「撤退する」の答えを確認する", "point": "「撤退する」の答えを確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:59-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ユーザー転写「됐다 시铁带시ざるを得ない」。前の質問は「撤退する」を「ざるを得ない」の形にする問題。日本語の答えは確認できない。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:34-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:友達には「終わっていないから」を使う", "point": "友達には「終わっていないから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:04-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "ユーザー原句「凯里太けど仕事がまだ終わっていませんので帰るわけにはいかないよ。」→先生の表現「帰りたいけど、仕事がまだ終わってい"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:39-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「帰らないわけにはいかない」の意味を確認する", "point": "「帰らないわけにはいかない」の意味を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:09-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "質問「帰らないわけにはいかない」はどういう意味？ ユーザー原句「意思就是你应该回去了。」。先生の説明は「帰らなければならない」（"}
+{"id": "GPT_OK:意味の答えに先生は「そうです」と返答", "point": "意味の答えに先生は「そうです」と返答", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:44-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:14-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "ユーザー原句「意思就是你应该回去了。」への先生の返事を追加する。「帰らないわけにはいかない」＝「帰らなければならない」。"}
+{"id": "GPT_WEAK:先生の例では「仕事が忙しいけど」「結婚式だから」を使う", "point": "先生の例では「仕事が忙しいけど」「結婚式だから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "ユーザー原句「友達の結婚式に招待されましたが、行かないわけにはいかない。」。先生の自然な言い方「仕事が忙しいけど、友達の結婚式だ"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:54-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「する」", "point": "「する」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "ユーザー転写「됐다 시铁带시ざるを得ない」。先生は「しざる」ではなく「せざる」と説明した。元の答えは変えない。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:59-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「ざるを得ない」の前に動詞を入れる", "point": "「ざるを得ない」の前に動詞を入れる", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "ユーザー原句「你这个出てしまいましたが、明日の試験がざるを得ない」。先生は「休む」→「休まざるを得ない」と説明した。元の答えはそ"}
+{"id": "GPT_OK:「寝ざるを得ない」の形に先生は「正解です」と返答", "point": "「寝ざるを得ない」の形に先生は「正解です」と返答", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:04-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "ユーザー原句「明日は朝仕事に行くので、今すぐ寝ざるを得ない」。先生は動詞の形を正しいとした。"}
+{"id": "GPT_OK:「飲むわけにはいかない」は正しいと先生が説明", "point": "「飲むわけにはいかない」は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:09-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「昨日の夜」と「今夜」を分ける", "point": "「昨日の夜」と「今夜」を分ける", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:39-08:00", "choice": "ユーザー転写「明日は大切な会議がある, uh...きょう...き、昨日の夜は uh...飲むわけにはいかない」。先生の例「明日は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:14-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:当時の先生の返事を確認する", "point": "当時の先生の返事を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:44-08:00", "choice": "ユーザー転写「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」。元の言葉を残す。先生の返事は取得できて"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「食べなざる」", "point": "「食べなざる」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:49-08:00", "choice": "ユーザー原句「你卡扎鲁哦，でない食べなざるを得ない。」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「帰る」「勉強する」のない形", "point": "「帰る」「勉強する」のない形", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:54-08:00", "choice": "ユーザー原句「这个我不知道怎么变形诶，就是它那个变否定」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:「飲む」", "point": "「飲む」", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:59-08:00", "choice": "ユーザー原句「飲まない。」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:前の問題は「起きる」", "point": "前の問題は「起きる」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:答えと説明は「寝る」。元の会話を確認する", "point": "答えと説明は「寝る」。元の会話を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:05-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:04-08:00", "choice": "ユーザー原句「寝ない」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:「しないわけにはいかない」は正しいと先生が説明", "point": "「しないわけにはいかない」は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:勉強の「復習」と「レビュー」を分ける", "point": "勉強の「復習」と「レビュー」を分ける", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:39-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:09-08:00", "choice": "ユーザー転写「日曜日。日曜日は uh...テストがあり...あるから uh...昨日のよ、今日の、今夜は、uh...レビューが"}
+{"id": "GPT_OK:意味は正しいと先生が説明", "point": "意味は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「するわけにはない」", "point": "「するわけにはない」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:44-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:14-08:00", "choice": "ユーザー転写「明日はテストがありますから、今日は uh...バスケットを uh...し、わ、するわけにはない」。先生の例「明日は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:理解と復習の結果は未確認", "point": "理解と復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:49-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:19-08:00", "choice": "ユーザー原句「用n3 到 n5的水平能看懂的日文来教我 日文」。「ざるを得ない」は、ほかに方法がないときに使う。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:理解と復習の結果は未確認", "point": "理解と復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:54-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:24-08:00", "choice": "ユーザー原句「再来讲讲 这个不是n3学过吗」。「行けない」と「行くわけにはいかない」の違いを質問した。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「大切な会議」「行かない」", "point": "「大切な会議」「行かない」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:59-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:29-08:00", "choice": "既存のユーザー原句「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」への返事を追加する。先生の例は「明"}
+{"id": "GPT_WEAK:〜ざるを得ない", "point": "〜ざるを得ない", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:04-08:00"}
+{"id": "VAR14-L44", "point": "N3L-192", "choice": "作家のサイン会に間に合わなかった", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:57:31.000Z"}
+{"id": "N2L-002", "point": "N2L-002", "choice": "ネット通販の普及で常連客がほとんど来なくなったから", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:57:35.000Z"}
+{"id": "N3-L24", "point": "N3L-039", "choice": "雪が降ってとても驚いている", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:57:45.000Z"}
+{"id": "VAR14-L44", "point": "N3L-192", "choice": "作家の新刊を買い忘れてしまった", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:57:50.000Z"}
+{"id": "N2L-002", "point": "N2L-002", "choice": "建物の改修に伴う費用負担で採算が取れないから", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:57:55.000Z"}
+{"id": "N2R-007", "point": "普及", "choice": "ふきゅ", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:58:09.000Z"}
+{"id": "VAR14-L44", "point": "N3L-192", "choice": "ずっと会いたかった作家に初めて会えて嬉しかった", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:58:30.000Z"}
+{"id": "V-20261114-06", "point": "うっかり", "choice": "うっかり", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:58:37.000Z"}
+{"id": "N2R-007", "point": "普及", "choice": "ふきゅう", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:58:42.000Z"}
+{"id": "N3-L48", "point": "N3L-192", "choice": "社長にメールで断りの連絡をする", "correct": "false", "ask_again": "false", "ts": "2026-12-08T06:58:46.000Z"}
+{"id": "N3-L48", "point": "N3L-192", "choice": "社長と直接会う約束をする", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:58:50.000Z"}
+{"id": "VAR14-L29", "point": "N3L-192", "choice": "ずっと憧れていた建築家に直接会う予定がある", "correct": "true", "ask_again": "false", "ts": "2026-12-08T06:58:53.000Z"}
+{"id": "GPT_OK:この一文の「行くわけにはいかない」は正しい", "point": "この一文の「行くわけにはいかない」は正しい", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:19-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:友達には「飲みたいけど」「あるから」を使う", "point": "友達には「飲みたいけど」「あるから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:49-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ユーザー原句「一緒にのみたいですけど、明日は大切な試験がありますので行くわけにはいかないよ。」→先生の自然な言い方「一緒に飲みた"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:24-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「閉める」", "point": "「閉める」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:54-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ユーザー原句「会社の売り上が悪化が悪く店を閉める閉めるざるを得ない」→「会社の売り上げが悪く、店を閉めざるを得ない」。元の言葉は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:29-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「撤退する」の答えを確認する", "point": "「撤退する」の答えを確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:59-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ユーザー転写「됐다 시铁带시ざるを得ない」。前の質問は「撤退する」を「ざるを得ない」の形にする問題。日本語の答えは確認できない。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:34-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:友達には「終わっていないから」を使う", "point": "友達には「終わっていないから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:04-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "ユーザー原句「凯里太けど仕事がまだ終わっていませんので帰るわけにはいかないよ。」→先生の表現「帰りたいけど、仕事がまだ終わってい"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:39-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「帰らないわけにはいかない」の意味を確認する", "point": "「帰らないわけにはいかない」の意味を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:09-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "質問「帰らないわけにはいかない」はどういう意味？ ユーザー原句「意思就是你应该回去了。」。先生の説明は「帰らなければならない」（"}
+{"id": "GPT_OK:意味の答えに先生は「そうです」と返答", "point": "意味の答えに先生は「そうです」と返答", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:44-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:14-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "ユーザー原句「意思就是你应该回去了。」への先生の返事を追加する。「帰らないわけにはいかない」＝「帰らなければならない」。"}
+{"id": "GPT_WEAK:先生の例では「仕事が忙しいけど」「結婚式だから」を使う", "point": "先生の例では「仕事が忙しいけど」「結婚式だから」を使う", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "ユーザー原句「友達の結婚式に招待されましたが、行かないわけにはいかない。」。先生の自然な言い方「仕事が忙しいけど、友達の結婚式だ"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:54-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「する」", "point": "「する」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "ユーザー転写「됐다 시铁带시ざるを得ない」。先生は「しざる」ではなく「せざる」と説明した。元の答えは変えない。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:05:59-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「ざるを得ない」の前に動詞を入れる", "point": "「ざるを得ない」の前に動詞を入れる", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "ユーザー原句「你这个出てしまいましたが、明日の試験がざるを得ない」。先生は「休む」→「休まざるを得ない」と説明した。元の答えはそ"}
+{"id": "GPT_OK:「寝ざるを得ない」の形に先生は「正解です」と返答", "point": "「寝ざるを得ない」の形に先生は「正解です」と返答", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:04-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "ユーザー原句「明日は朝仕事に行くので、今すぐ寝ざるを得ない」。先生は動詞の形を正しいとした。"}
+{"id": "GPT_OK:「飲むわけにはいかない」は正しいと先生が説明", "point": "「飲むわけにはいかない」は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:09-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「昨日の夜」と「今夜」を分ける", "point": "「昨日の夜」と「今夜」を分ける", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:39-08:00", "choice": "ユーザー転写「明日は大切な会議がある, uh...きょう...き、昨日の夜は uh...飲むわけにはいかない」。先生の例「明日は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:14-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:当時の先生の返事を確認する", "point": "当時の先生の返事を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:44-08:00", "choice": "ユーザー転写「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」。元の言葉を残す。先生の返事は取得できて"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:19-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「食べなざる」", "point": "「食べなざる」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:49-08:00", "choice": "ユーザー原句「你卡扎鲁哦，でない食べなざるを得ない。」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:24-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「帰る」「勉強する」のない形", "point": "「帰る」「勉強する」のない形", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:54-08:00", "choice": "ユーザー原句「这个我不知道怎么变形诶，就是它那个变否定」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:「飲む」", "point": "「飲む」", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:29-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:復習の結果は未確認", "point": "復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:59-08:00", "choice": "ユーザー原句「飲まない。」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:34-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:前の問題は「起きる」", "point": "前の問題は「起きる」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:04-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:答えと説明は「寝る」。元の会話を確認する", "point": "答えと説明は「寝る」。元の会話を確認する", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:05-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:04-08:00", "choice": "ユーザー原句「寝ない」。当時の先生の説明を下に残す。"}
+{"id": "GPT_OK:「しないわけにはいかない」は正しいと先生が説明", "point": "「しないわけにはいかない」は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:39-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:勉強の「復習」と「レビュー」を分ける", "point": "勉強の「復習」と「レビュー」を分ける", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:09-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:39-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:09-08:00", "choice": "ユーザー転写「日曜日。日曜日は uh...テストがあり...あるから uh...昨日のよ、今日の、今夜は、uh...レビューが"}
+{"id": "GPT_OK:意味は正しいと先生が説明", "point": "意味は正しいと先生が説明", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:44-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「するわけにはない」", "point": "「するわけにはない」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:14-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:44-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:14-08:00", "choice": "ユーザー転写「明日はテストがありますから、今日は uh...バスケットを uh...し、わ、するわけにはない」。先生の例「明日は"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:49-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:理解と復習の結果は未確認", "point": "理解と復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:19-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:49-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:19-08:00", "choice": "ユーザー原句「用n3 到 n5的水平能看懂的日文来教我 日文」。「ざるを得ない」は、ほかに方法がないときに使う。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:54-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:理解と復習の結果は未確認", "point": "理解と復習の結果は未確認", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:24-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:54-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-06:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:24-08:00", "choice": "ユーザー原句「再来讲讲 这个不是n3学过吗」。「行けない」と「行くわけにはいかない」の違いを質問した。"}
+{"id": "GPT_OK:未確認", "point": "未確認", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:06:59-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:「大切な会議」「行かない」", "point": "「大切な会議」「行かない」", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:29-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:未確認", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:59-08:00", "choice": "未確認"}
+{"id": "GPT_LOG:2026-12-03:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:29-08:00", "choice": "既存のユーザー原句「明日は uh...大切会議がありますから、会議に行くないわけにはいかない」への返事を追加する。先生の例は「明"}
+{"id": "GPT_WEAK:〜ざるを得ない", "point": "〜ざるを得ない", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:07:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-07T19:08:04-08:00"}

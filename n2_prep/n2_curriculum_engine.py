@@ -53,7 +53,9 @@ except Exception:
 from n2_vocab_architecture import (
     N2_COMPOUND_VERB_FAMILIES,
     N2_FALSE_FRIENDS_AND_TRAPS,
+    N2_FAST_SCREEN_KANJI,
     N2_KANA_ADVERBS_AND_CONJUNCTIONS,
+    N2_NATIVE_KUNYOMI_CORE,
     N3_CARRYOVER_READING_WORDS,
     build_n2_daily_vocab_plan,
     get_kanji_onyomi_rule,
@@ -1087,6 +1089,110 @@ def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
             "mnemonic": _make_n2_mnemonic(word, kana, zh),
             "audio": f"./audio/words/n2_{word}.mp3",
         }
+
+    # Track C-3: Native Kun-yomi Core Verbs & Adjectives (硬骨头和语训读)
+    for word, kana, zh, chunk_ja, chunk_zh in N2_NATIVE_KUNYOMI_CORE:
+        if word in cards:
+            continue
+        day_counter += 1
+        cards[word] = {
+            "mode": "kanji_read",
+            "track": "hard_bone",
+            "family": "和语核心训读",
+            "day_slot": ((day_counter - 1) % 30) + 1,
+            "chunk_ja": _compact_chunk(chunk_ja, word),
+            "target": word,
+            "kana": kana,
+            "trap_hl": [kana[:2]] if len(kana) >= 2 else [kana],
+            "trap_tag": "和语训读",
+            "onyomi_rule": "",
+            "zh_opaque": True,
+            "pitch": "",
+            "zh": _clean_text(f"{zh} · {chunk_zh}"),
+            "twin": _clean_text(chunk_zh),
+            "mnemonic": _make_n2_mnemonic(word, kana, zh),
+            "audio": f"./audio/words/n2_{word}.mp3",
+        }
+
+    # Track A: Fast-Screen Regular On-yomi Kanji (1-tap sound verification; miss -> demotes to 3-day deep drill!)
+    for word, kana, red_hint, zh, fam_rule in N2_FAST_SCREEN_KANJI:
+        if word in cards:
+            continue
+        day_counter += 1
+        hl_tok = red_hint.split("·")[0].strip() if "·" in red_hint else kana[:2]
+        hl_tag = red_hint.split("·")[1].strip() if "·" in red_hint else "规律音读"
+        if hl_tok not in kana:
+            hl_tok = kana[:2]
+        rule_txt = _clean_text(fam_rule or get_kanji_onyomi_rule(word, kana))
+        cards[word] = {
+            "mode": "kanji_read",
+            "track": "fast_screen",
+            "family": "规律汉字快筛",
+            "day_slot": ((day_counter - 1) % 30) + 1,
+            "chunk_ja": word[:10],
+            "target": word,
+            "kana": kana,
+            "trap_hl": [hl_tok],
+            "trap_tag": hl_tag,
+            "onyomi_rule": rule_txt,
+            "zh_opaque": False,
+            "pitch": "",
+            "zh": _clean_text(zh),
+            "twin": rule_txt,
+            "mnemonic": _make_n2_mnemonic(word, kana, zh, rule_txt),
+            "audio": f"./audio/words/n2_{word}.mp3",
+        }
+
+    # Dynamic Cloud-Relayed N2 Vocab Runway Expansion (auto_n2_vocab_bank.json, grows smoothly toward 2,000 N2 words)
+    auto_vocab_path = os.path.join(_THIS_DIR, "auto_n2_vocab_bank.json")
+    if os.path.exists(auto_vocab_path):
+        try:
+            with open(auto_vocab_path, encoding="utf-8") as _avf:
+                raw_auto = json.load(_avf)
+            if isinstance(raw_auto, list):
+                for entry in raw_auto:
+                    if not isinstance(entry, dict):
+                        continue
+                    word = str(entry.get("word") or "").strip()
+                    kana = str(entry.get("kana") or "").strip()
+                    zh = _clean_text(str(entry.get("zh") or ""))
+                    if not word or not kana or not zh or word in cards or len(word) > 10:
+                        continue
+                    track = str(entry.get("track") or "reading_trap").strip()
+                    if track not in ("fast_screen", "reading_trap", "hard_bone"):
+                        track = "reading_trap"
+                    has_kanji = bool(re.search(r"[\u4e00-\u9fff]", word))
+                    if not has_kanji and track == "fast_screen":
+                        track = "hard_bone"
+                    chunk_ja = _compact_chunk(str(entry.get("chunk_ja") or word), word)
+                    chunk_zh = _clean_text(str(entry.get("chunk_zh") or ""))
+                    rule_txt = _clean_text(str(entry.get("onyomi_rule") or (get_kanji_onyomi_rule(word, kana) if has_kanji else "")))
+                    twin_txt = _clean_text(str(entry.get("twin") or rule_txt or chunk_zh))
+                    hl_raw = str(entry.get("trap_hl") or "").strip()
+                    hl_tok = hl_raw if (hl_raw and hl_raw in kana) else (kana[:2] if len(kana) >= 2 else kana)
+                    hl_tag = _clean_text(str(entry.get("trap_tag") or ("规律音读" if track == "fast_screen" else ("和语核心" if track == "hard_bone" else "易错拍"))))
+                    fam_default = "规律汉字快筛" if track == "fast_screen" else ("N2云端精编词" if track == "hard_bone" else "N2读音狙击")
+                    day_counter += 1
+                    cards[word] = {
+                        "mode": "kanji_read" if has_kanji else "kana_meaning",
+                        "track": track,
+                        "family": _clean_text(str(entry.get("family") or fam_default)),
+                        "day_slot": ((day_counter - 1) % 30) + 1,
+                        "chunk_ja": chunk_ja,
+                        "target": word,
+                        "kana": kana,
+                        "trap_hl": [hl_tok],
+                        "trap_tag": hl_tag,
+                        "onyomi_rule": rule_txt,
+                        "zh_opaque": False if track == "fast_screen" else True,
+                        "pitch": "",
+                        "zh": _clean_text(f"{zh} · {chunk_zh}") if (chunk_zh and chunk_zh not in zh and track == "hard_bone") else zh,
+                        "twin": twin_txt,
+                        "mnemonic": _make_n2_mnemonic(word, kana, zh, twin_txt),
+                        "audio": f"./audio/words/n2_{word}.mp3",
+                    }
+        except Exception:
+            pass
 
     return cards
 

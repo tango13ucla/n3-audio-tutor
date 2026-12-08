@@ -84,7 +84,10 @@ def vocab_daily_count(prefs: dict | None = None, day: str | None = None) -> int:
         return 18
     pinfo = _resolve_phase_for_day(cur_day)
     if pinfo.get("phase") in ("n2_climb", "n1_sprint"):
-        return 14 if pinfo.get("is_travel_floor") else 20
+        # N2/N1 3-Track High-Throughput Low-Time Budget:
+        # Normal: 20 deep FSRS cards + 8 one-tap regular Kanji fast-screen = 28 (~5 min total)
+        # Travel: 14 deep FSRS cards + 6 one-tap fast-screen = 20 (~3.5 min total)
+        return 20 if pinfo.get("is_travel_floor") else 28
     lv, why = today_load(prefs, cur_day)
     if lv == "off":
         return 12
@@ -94,6 +97,18 @@ def vocab_daily_count(prefs: dict | None = None, day: str | None = None) -> int:
         return max(12, min(40, int(prefs.get("vocab_daily_count", 24))))
     except Exception:
         return 24
+
+
+def vocab_fast_screen_quota(prefs: dict | None = None, day: str | None = None) -> int:
+    """Dedicated 1-tap fast-screen Kanji slot count inside N2/N1 daily vocab batch (takes ~35-45s)."""
+    cur_day = day or study_date()
+    pinfo = _resolve_phase_for_day(cur_day)
+    if pinfo.get("phase") not in ("n2_climb", "n1_sprint"):
+        return 0
+    day_tag = cur_day.replace("-", "")[:8]
+    if ("20270613" <= day_tag <= "20270704") or ("20271115" <= day_tag <= "20271205"):
+        return 0
+    return 6 if pinfo.get("is_travel_floor") else 8
 
 
 def grammar_audit_daily_count(prefs: dict | None = None, day: str | None = None) -> int:

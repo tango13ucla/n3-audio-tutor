@@ -64,6 +64,7 @@ AUTO_N2_VARIANTS_JSON = BASE_DIR / "audio" / "auto_generated_n2_variants.json"
 AUTO_N2_LISTENING_JSON = BASE_DIR / "audio" / "auto_generated_n2_listening.json"
 AUTO_N2_READING_JSON = BASE_DIR / "audio" / "auto_generated_n2_reading.json"
 AUTO_JPDEEP_JSON = BASE_DIR / "audio" / "jpdeep" / "auto_jpdeep_scripts.json"
+AUTO_N2_VOCAB_JSON = BASE_DIR / "n2_prep" / "auto_n2_vocab_bank.json"
 
 
 def collect_study_history(cutoff_study_day: str | None = None) -> tuple[
@@ -262,7 +263,7 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
         except Exception:
             prefs["exam_date"] = "2027-07-04"
         prefs["load_caps"] = {"normal": 15, "light": 10, "off": 10}
-        prefs["vocab_daily_count"] = 20
+        prefs["vocab_daily_count"] = 28
         prefs["grammar_audit_daily_count"] = 0
     _dl = dict(prefs.get("daily_load") or {})
     _dl[prefs["exam_date"]] = {"load": "off", "why": "exam_day"}
@@ -538,8 +539,8 @@ def pull_relayed_variants_from_ntfy(study_today: str, lookback_days: int = 7, ti
 
 
 def pull_relayed_n2_assets_from_ntfy(study_today: str, lookback_days: int = 14, timeout: float = 10.0) -> dict[str, list[dict]]:
-    """Pull auto-authored N2 long listening (N2L), Kanji reading snipers (N2R), and pure-Japanese deep talk episodes."""
-    out: dict[str, list[dict]] = {"n2_listening": [], "n2_reading": [], "jpdeep_episodes": []}
+    """Pull auto-authored N2 long listening (N2L), Kanji reading snipers (N2R), N2 3-track vocab cards, and pure-Japanese deep talk episodes."""
+    out: dict[str, list[dict]] = {"n2_listening": [], "n2_reading": [], "jpdeep_episodes": [], "n2_vocab": []}
     topic = _load_variant_relay_ntfy_topic()
     if not topic:
         return out
@@ -549,6 +550,7 @@ def pull_relayed_n2_assets_from_ntfy(study_today: str, lookback_days: int = 14, 
         out["n2_listening"].extend([x for x in (batch.get("n2_listening") or []) if isinstance(x, dict)])
         out["n2_reading"].extend([x for x in (batch.get("n2_reading") or []) if isinstance(x, dict)])
         out["jpdeep_episodes"].extend([x for x in (batch.get("jpdeep_episodes") or []) if isinstance(x, dict)])
+        out["n2_vocab"].extend([x for x in (batch.get("n2_vocab") or []) if isinstance(x, dict)])
     return out
 
 
@@ -631,6 +633,30 @@ def _validate_auto_jpdeep_episode(ep: dict, existing_ids: set[str]) -> bool:
             return False
         if str(t[1]) not in ("K", "N") or not str(t[2] or "").strip() or not str(t[3] or "").strip():
             return False
+    return True
+
+
+def _validate_auto_n2_vocab(item: dict, existing_words: set[str]) -> bool:
+    if not isinstance(item, dict):
+        return False
+    word = str(item.get("word") or "").strip()
+    kana = str(item.get("kana") or "").strip()
+    zh = str(item.get("zh") or "").strip()
+    if not word or word in existing_words or len(word) > 10:
+        return False
+    if not kana or not re.fullmatch(r"[ぁ-んー]+", kana):
+        return False
+    if not zh or re.search(r"[\u3040-\u30ff]", zh):
+        return False
+    blob = json.dumps(item, ensure_ascii=False)
+    if "—" in blob or "——" in blob or contains_pii(blob):
+        return False
+    track = str(item.get("track") or "reading_trap").strip()
+    if track not in ("fast_screen", "reading_trap", "hard_bone"):
+        return False
+    chunk_ja = str(item.get("chunk_ja") or word).strip()
+    if len(chunk_ja) > 10:
+        return False
     return True
 
 
@@ -1437,6 +1463,29 @@ def run_morning_prepare() -> int:
             AUTO_JPDEEP_JSON.parent.mkdir(parents=True, exist_ok=True)
             AUTO_JPDEEP_JSON.write_text(json.dumps(auto_jp, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(f"[morning-prepare] Pulled +{pulled_jp} validated Pure-Japanese Deep Talk episodes into {AUTO_JPDEEP_JSON.name}")
+
+    if relayed_assets.get("n2_vocab"):
+        try:
+            from n2_prep.n2_curriculum_engine import build_n2_vocab_cards
+            exist_n2v_words = set(build_n2_vocab_cards().keys())
+        except Exception:
+            exist_n2v_words = set()
+        auto_n2v = json.loads(AUTO_N2_VOCAB_JSON.read_text(encoding="utf-8")) if AUTO_N2_VOCAB_JSON.exists() else []
+        if not isinstance(auto_n2v, list):
+            auto_n2v = []
+        for exv in auto_n2v:
+            if isinstance(exv, dict) and exv.get("word"):
+                exist_n2v_words.add(str(exv["word"]).strip())
+        pulled_n2v = 0
+        for vit in relayed_assets["n2_vocab"]:
+            if _validate_auto_n2_vocab(vit, exist_n2v_words):
+                auto_n2v.append(vit)
+                exist_n2v_words.add(str(vit["word"]).strip())
+                pulled_n2v += 1
+        if pulled_n2v > 0:
+            AUTO_N2_VOCAB_JSON.parent.mkdir(parents=True, exist_ok=True)
+            AUTO_N2_VOCAB_JSON.write_text(json.dumps(auto_n2v, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"[morning-prepare] Pulled +{pulled_n2v} validated N2 3-track vocab cards into {AUTO_N2_VOCAB_JSON.name}")
 
     # Priority B: Direct local LLM fallback (only during pre-N3 sprint when API key is configured locally)
     low_runway_bases = []

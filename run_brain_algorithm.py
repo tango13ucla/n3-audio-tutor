@@ -212,6 +212,13 @@ def _load_extra_vocab_meta() -> dict:
                         "category": "N2精听核心词",
                         "note": str(linfo.get("zh") or ""),
                     }
+            from n2_prep.n2_curriculum_engine import build_n2_vocab_cards
+            for nw, nvc in build_n2_vocab_cards().items():
+                if nw and nw not in meta and isinstance(nvc, dict):
+                    meta[nw] = {
+                        "category": str(nvc.get("family") or "N2核心词"),
+                        "note": str(nvc.get("onyomi_rule") or nvc.get("twin") or nvc.get("zh") or ""),
+                    }
         except Exception:
             pass
     except Exception:
@@ -609,10 +616,10 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                                         gobj["status"] = "red"
                                         gobj["streak"] = 0
                                 break
-                        # 2) If not an N2 grammar point, update matching vocab word (e.g. Grok/ChatGPT reading drills)
+                        # 2) If not an N2 grammar point, update matching verified vocab word (never enroll free-text ChatGPT grammar error strings with blank meanings!)
                         if not matched_gram and len(ext_pt) <= 10:
                             vp_ext = v_map.get(ext_pt)
-                            if vp_ext is None and not is_ext_ok:
+                            if vp_ext is None and not is_ext_ok and ext_pt in extra_meta:
                                 vp_ext = _enroll_vocab_if_needed(state, v_map, ext_pt, extra_meta, "red")
                             if vp_ext is not None:
                                 vp_ext["seen"] = int(vp_ext.get("seen") or 0) + 1
@@ -784,7 +791,7 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
                 day_tag = _iso_to_day_tag(ts, fallback_day_tag)
                 ok = is_correct
                 again = str(rec.get("ask_again", "")).lower() == "true" or rec.get("ask_again") is True
-                instant_seal = choice in ("记词:太熟", "闪卡:太熟", "Grok:不用再考")
+                instant_seal = choice in ("记词:太熟", "记词:快筛直过", "闪卡:太熟", "Grok:不用再考")
 
                 _n2_base_id = rec_id.split("-V", 1)[0] if rec_id.startswith("N2G-") else ""
                 if (_n2_base_id in n2_g_id_map or (rec_id.startswith("N2G-") and pt in n2_g_map) or (pt in n2_g_map and pt not in g_map)) and not is_vocab_card:
@@ -1366,6 +1373,26 @@ def write_cloud_grok_brief(state: dict) -> None:
                     n2_reading_targets.append({"word": ws, "kana": "", "rule": _get_onyomi(ws, "") or "抓长音、促音与清浊音", "src": "耳聋词"})
                 if len(n2_reading_targets) >= 5:
                     break
+            # 1.5) Recent App vocab misses (cross-context repetition without extra App time!)
+            app_red_v = [
+                v for v in (state.get("vocab_tracked") or [])
+                if isinstance(v, dict)
+                and v.get("status") in ("red", "orange")
+                and str(v.get("word") or "").strip() not in green_words
+                and str(v.get("word") or "").strip() not in seen_w
+                and len(str(v.get("word") or "").strip()) <= 6
+            ]
+            app_red_v.sort(key=lambda v: (str(v.get("last_ng_date") or ""), int(v.get("wrong") or 0)), reverse=True)
+            for rv in app_red_v[:2]:
+                ws = str(rv.get("word") or "").strip()
+                if ws and ws not in seen_w and len(n2_reading_targets) < 6:
+                    seen_w.add(ws)
+                    n2_reading_targets.append({
+                        "word": ws,
+                        "kana": "",
+                        "rule": _get_onyomi(ws, "") or "App记词错词跨场景复抽 · 抓读音与画面",
+                        "src": "App记词错词复抽",
+                    })
             # 2) N3 carryover reading traps not yet green (tuples: word, kana, pattern, zh_meaning, onyomi_rule)
             for cw in _n3_carry:
                 if isinstance(cw, (list, tuple)) and len(cw) >= 5:

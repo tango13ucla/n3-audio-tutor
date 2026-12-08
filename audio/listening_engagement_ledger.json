@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-07 12:43 PT",
+  "updated_at_pt": "2026-12-07 22:30 PT",
   "study_date": "2026-12-07",
   "days_tracked": 24,
   "summary_7d": {
@@ -14,21 +14,21 @@
       "2026-12-06"
     ],
     "deep_chapters": 19,
-    "skimmed_chapters": 1,
+    "skimmed_chapters": 2,
     "skipped_chapters": 0,
-    "unheard_chapters": 23,
-    "real_listened_min": 150.6
+    "unheard_chapters": 22,
+    "real_listened_min": 154.6
   },
   "taste_profile": {
     "deep_favorites": [
+      "成都伊藤",
+      "北京华堂",
+      "秘鲁日裔",
+      "日系秘鲁菜",
+      "深海稀土",
       "浅间山庄",
       "三亿悬案",
-      "时效成谜",
-      "巅峰隐退",
-      "常盘庄梦",
-      "松叶拉面",
-      "泡沫狂潮",
-      "新干线赌局"
+      "时效成谜"
     ],
     "skipped_topics": []
   },
@@ -635,10 +635,10 @@
       "radio_chapters": {
         "total": 6,
         "deep": 2,
-        "skimmed": 0,
+        "skimmed": 1,
         "skipped": 0,
-        "unheard": 4,
-        "real_min": 14.7,
+        "unheard": 3,
+        "real_min": 18.7,
         "has_exact_telemetry": false
       },
       "jp_video": {
@@ -667,23 +667,23 @@
       "date": "2026-12-07",
       "radio_chapters": {
         "total": 7,
-        "deep": 0,
+        "deep": 5,
         "skimmed": 0,
         "skipped": 0,
-        "unheard": 7,
-        "real_min": 0.0,
-        "has_exact_telemetry": false
+        "unheard": 2,
+        "real_min": 31.9,
+        "has_exact_telemetry": true
       },
       "jp_video": {
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
+        "status": "deep",
+        "pct": 96,
+        "sec": 108
       },
       "jp_deep": {
-        "ep_id": "",
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
+        "ep_id": "jpdeep_ep02",
+        "status": "skimmed",
+        "pct": 20,
+        "sec": 20
       },
       "gpod": {
         "heard": 0,
@@ -694,7 +694,7 @@
         "pct": 0,
         "sec": 0
       },
-      "eng_events": 0
+      "eng_events": 3
     }
   },
   "stories": {
@@ -3863,9 +3863,9 @@
         "2026-12-06"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 9,
-      "listened_sec": 40,
+      "status": "skimmed",
+      "best_cov_pct": 59,
+      "listened_sec": 280,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
@@ -3969,7 +3969,7 @@
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": true
     },
@@ -3983,7 +3983,7 @@
       "pair_part": 0,
       "is_news": true,
       "is_world": false,
-      "est_sec": 261,
+      "est_sec": 262,
       "aired_dates": [
         "2026-12-07"
       ],
@@ -3994,13 +3994,13 @@
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": true
     },
     "n2_v1_s2a": {
       "story_id": "n2_v1_s2a",
-      "title": "同一家伊藤洋华堂（上）：为什么它在成都春熙路封神，常年霸榜全球单店业绩第一",
+      "title": "同一家伊藤洋华堂（上）：「大傻瓜」三枝富博、扔硬币的木柜台与九七年春熙路",
       "short_tab": "成都伊藤",
       "tier": "n2_cross_border_world",
       "quality_score": 100,
@@ -4008,24 +4008,24 @@
       "pair_part": 1,
       "is_news": false,
       "is_world": false,
-      "est_sec": 228,
+      "est_sec": 690,
       "aired_dates": [
         "2026-12-07"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 711,
+      "replays": 1,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_v1_s2b": {
       "story_id": "n2_v1_s2b",
-      "title": "同一家伊藤洋华堂（下）：北京改名「华堂商场」的微妙心理与中日商业气候变迁",
+      "title": "同一家伊藤洋华堂（下）：「野山椒」今井诚北上折戟，与七十五岁三哥重返成都",
       "short_tab": "北京华堂",
       "tier": "n2_cross_border_world",
       "quality_score": 100,
@@ -4033,20 +4033,20 @@
       "pair_part": 2,
       "is_news": false,
       "is_world": false,
-      "est_sec": 239,
+      "est_sec": 445,
       "aired_dates": [
         "2026-12-07"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 445,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_v1_s3a": {
       "story_id": "n2_v1_s3a",
@@ -4058,20 +4058,20 @@
       "pair_part": 1,
       "is_news": false,
       "is_world": false,
-      "est_sec": 247,
+      "est_sec": 246,
       "aired_dates": [
         "2026-12-07"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 249,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_v1_s3b": {
       "story_id": "n2_v1_s3b",
@@ -4088,15 +4088,15 @@
         "2026-12-07"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 185,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_v1_s4_world_rare_earth": {
       "story_id": "n2_v1_s4_world_rare_earth",
@@ -4113,15 +4113,15 @@
         "2026-12-07"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 327,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     }
   }
 }

@@ -695,10 +695,16 @@ def _deterministic_coach_synthesis(fact_sheet: dict) -> dict:
         findings[-1] = f"每日自检已自动追回 {len(repairs)} 项被误压的真实连胜进度，确保每一道做对的题都如实算数。"
 
     _qcap = int(fact_sheet.get("deck_cap") or (15 if phase in ("n2_climb", "n1_sprint") else 60))
-    _vcap = int(fact_sheet.get("vocab_daily_count") or (20 if phase in ("n2_climb", "n1_sprint") else 24))
+    _vcap = int(fact_sheet.get("vocab_daily_count") or (28 if phase in ("n2_climb", "n1_sprint") else 24))
+    _vfast = int(fact_sheet.get("vocab_fast_screen_quota") or 0)
+    _vdeep = max(1, _vcap - _vfast)
+    _vdesc = (
+        f"{_vdeep} 张 FSRS 精磨 + {_vfast} 张规律汉字快筛（读准一次直过，读错转精磨）"
+        if _vfast > 0 else f"{_vcap} 张记词同步压低隔日重复并优先补齐耳聋词与外脑读音坑"
+    )
     today_focus = (
         f"今日 {_qcap} 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、长对话听辨与 2/3 到期收割题；"
-        f"{_vcap} 张记词同步压低隔日重复并优先补齐耳聋词与外脑读音坑。"
+        f"{_vdesc}。"
     )
     radio_top = quiz_bns[0] if quiz_bns else (bns[0] if bns else None)
     radio_note = (
@@ -1125,9 +1131,11 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         import tutor_prefs as _tp_fs
         _deck_cap_fs = int(_tp_fs.deck_cap(day=plan_date))
         _vocab_cap_fs = int(_tp_fs.vocab_daily_count(day=plan_date))
+        _vocab_fast_fs = int(_tp_fs.vocab_fast_screen_quota(day=plan_date))
     except Exception:
         _deck_cap_fs = 15 if phase in ("n2_climb", "n1_sprint") else 60
-        _vocab_cap_fs = 20 if phase in ("n2_climb", "n1_sprint") else 24
+        _vocab_cap_fs = 28 if phase in ("n2_climb", "n1_sprint") else 24
+        _vocab_fast_fs = 8 if phase in ("n2_climb", "n1_sprint") else 0
 
     ext_ai_snap = state.get("external_ai_summary") or {}
     fact_sheet = {
@@ -1137,6 +1145,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         "track_label": track_label,
         "deck_cap": _deck_cap_fs,
         "vocab_daily_count": _vocab_cap_fs,
+        "vocab_fast_screen_quota": _vocab_fast_fs,
         "yesterday": yday,
         "pillars": pillars,
         "bottlenecks": bottlenecks,

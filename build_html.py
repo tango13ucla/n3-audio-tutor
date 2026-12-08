@@ -1843,6 +1843,8 @@ vocab_cards_payload = {}
 all_vc_keys = list(seen_vocab_words) + [k for k in VOCAB_CARDS if k not in seen_vocab_words]
 for vw in all_vc_keys:
     spec = build_dynamic_vocab_card(vw, rich_words.get(vw, {}))
+    if not str(spec.get("zh") or "").strip():
+        continue
     vc_aud = vc_audio_manifest.get(vw) or {}
     w_aud = vc_aud.get("word") or resolve_word_audio(vw)
     front_aud = vc_aud.get("front") or (w_aud if spec["mode"] == "kana_meaning" else "")
@@ -2010,15 +2012,21 @@ if active_phase in ("n2_climb", "n1_sprint") and _N2_SYLLABUS and _build_n2_vcar
         _tw_txt = clean_zen_text(_vc.get("twin", ""))
         _combined_note = " · ".join(x for x in ([_mn_distilled] if _mn_distilled else []) + ([_tw_txt] if _tw_txt else []))
         _v_pid = point_id_by_key.get(_vw, "")
+        _v_fsrs = _v_st.get("fsrs") if isinstance(_v_st.get("fsrs"), dict) else {}
+        _v_track = str(_vc.get("track") or "hard_bone")
         vocab_items.append({
             "key": _vw,
             "name": _vw,
             "sub": clean_zen_text(str(_vc.get("zh") or "").split(" · ")[0]),
             "family": clean_zen_text(str(_vc.get("family") or "N2核心词")),
+            "track": _v_track,
             "tier": _tier,
             "mstate": _mstate,
             "streak": _streak,
             "last_date": _norm_last_date(_v_st, _v_pid),
+            "fsrs_due": str(_v_fsrs.get("due") or ""),
+            "fsrs_s": round(float(_v_fsrs.get("s") or 0), 2),
+            "fsrs_lapses": int(_v_fsrs.get("lapses") or _v_st.get("wrong") or 0),
             "hesitant": bool(_vw in _hesitant_points or _v_pid in _hesitant_points),
             "point_id": _v_pid,
             "audio": _w_aud,
@@ -2037,6 +2045,7 @@ if active_phase in ("n2_climb", "n1_sprint") and _N2_SYLLABUS and _build_n2_vcar
         _ask_aud = _vc_aud.get("ask") or ""
         vocab_cards_payload[_vw] = {
             "mode": _vc["mode"],
+            "track": _v_track,
             "chunk_ja": _vc["chunk_ja"],
             "target": _vc["target"],
             "kana": _vc["kana"],
@@ -2121,10 +2130,10 @@ radio_focus_vocab = [
 
 _weak_vocab_priority = (
     list(recent_weak_vocab_keys)
-    + list(_focus_vocab_set)
+    + sorted(_focus_vocab_set)
     + list(_radio_relearn_points)
     + list(_speaking_slip_keys)
-    + [w for w in _lookup_words_set if w in _all_vocab_item_names]
+    + sorted(w for w in _lookup_words_set if w in _all_vocab_item_names)
     + list(recent_weak_keys)
     + list(MEMORY_FOCUS)
 )
@@ -2151,10 +2160,13 @@ for _cp_k, _cp_v in _confusion_pairs_raw.items():
 vocab_base_done = sum(1 for it in vocab_items if it["tier"] == "done")
 if active_phase == "exam_day":
     vocab_daily_count = 12
+    vocab_fast_screen_quota = 0
 elif active_phase in ("n2_climb", "n1_sprint"):
-    vocab_daily_count = 14 if is_travel_floor else 20
+    vocab_daily_count = tutor_prefs.vocab_daily_count(MEMORY_PREFS, day=plan_date_str)
+    vocab_fast_screen_quota = tutor_prefs.vocab_fast_screen_quota(MEMORY_PREFS, day=plan_date_str)
 else:
     vocab_daily_count = tutor_prefs.vocab_daily_count(MEMORY_PREFS, day=plan_date_str)
+    vocab_fast_screen_quota = 0
 ga_daily_target = 0 if active_phase in ("n2_climb", "n1_sprint") else tutor_prefs.grammar_audit_daily_count(MEMORY_PREFS, day=plan_date_str)
 
 asr_kana_map = {
@@ -2723,7 +2735,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v139"
+SW_CACHE_NAME = "n3-studio-tutor-v140"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -2790,6 +2802,7 @@ payload = json.dumps({
     "mastery": mastery_data,
     "vocab_base_done": vocab_base_done,
     "vocab_daily_count": vocab_daily_count,
+    "vocab_fast_screen_quota": vocab_fast_screen_quota,
     "true_green_epoch": TRUE_GREEN_EPOCH,
     "baked_epoch": baked_epoch,
     "recent_weak_words": recent_weak_words,
@@ -27796,6 +27809,10 @@ function getVocabCardSpec(surface) {
       key: (vItem && vItem.key) || surface,
       pointId: (vItem && vItem.point_id) || "",
       mode: pre.mode || "kanji_read",
+      track: pre.track || (vItem && vItem.track) || "hard_bone",
+      fsrs_due: (vItem && vItem.fsrs_due) || "",
+      fsrs_s: Number((vItem && vItem.fsrs_s) || 0),
+      fsrs_lapses: Number((vItem && vItem.fsrs_lapses) || 0),
       chunk_ja: pre.chunk_ja || surface,
       target: pre.target || surface,
       kana: pre.kana || w.kana || surface,
@@ -27845,6 +27862,10 @@ function getVocabCardSpec(surface) {
     key: (vItem && vItem.key) || surface,
     pointId: (vItem && vItem.point_id) || "",
     mode: hasKanji ? "kanji_read" : "kana_meaning",
+    track: (vItem && vItem.track) || "hard_bone",
+    fsrs_due: (vItem && vItem.fsrs_due) || "",
+    fsrs_s: Number((vItem && vItem.fsrs_s) || 0),
+    fsrs_lapses: Number((vItem && vItem.fsrs_lapses) || 0),
     chunk_ja: surface,
     target: surface,
     kana: w.kana || surface,
@@ -27876,6 +27897,17 @@ function getVocabCardSpec(surface) {
   };
 }
 
+function isFastScreenCard(card, eff, sess) {
+  if (!card || card.track !== "fast_screen") return false;
+  const e = eff || getEffectiveMastery(card.key, card.word);
+  if (!e || e.tier === "done" || (e.streak || 0) > 0) return false;
+  if (e.tier === "todo") return false;
+  if (Number(card.fsrs_lapses || 0) > 0) return false;
+  if (sess && Array.isArray(sess.failedWords) && sess.failedWords.includes(card.word)) return false;
+  if (sess && Array.isArray(sess.refreshWords) && sess.refreshWords.includes(card.word)) return false;
+  return true;
+}
+
 function countRemainingVocabPool() {
   applyMasteryOverrides();
   const vItems = (DATA.mastery && DATA.mastery.vocab && DATA.mastery.vocab.items) ? DATA.mastery.vocab.items : [];
@@ -27885,6 +27917,9 @@ function countRemainingVocabPool() {
 function curateVocabBatch(limitCnt) {
   applyMasteryOverrides();
   const maxN = Math.max(1, limitCnt || VOCAB_BATCH_SIZE);
+  const rawFastQuota = Math.max(0, Number(DATA.vocab_fast_screen_quota || 0));
+  const fastQuota = (maxN >= 16 && rawFastQuota > 0) ? Math.min(rawFastQuota, Math.floor(maxN * 0.4)) : 0;
+  const deepCap = Math.max(1, maxN - fastQuota);
   const vItems = (DATA.mastery && DATA.mastery.vocab && DATA.mastery.vocab.items) ? DATA.mastery.vocab.items : [];
   const byKey = getVocabMasteryLookup();
   const twinMap = (DATA && DATA.vocab_twins && typeof DATA.vocab_twins === "object") ? DATA.vocab_twins : {};
@@ -27894,8 +27929,9 @@ function curateVocabBatch(limitCnt) {
   const refreshWords = [];
   const out = [];
 
-  function tryAdd(surface, allowRefresh, ignoreTwins) {
-    if (!surface || out.length >= maxN || seen.has(surface)) return false;
+  function tryAddCap(surface, allowRefresh, ignoreTwins, capLimit) {
+    const lim = capLimit != null ? capLimit : maxN;
+    if (!surface || out.length >= lim || seen.has(surface)) return false;
     if (PARTICLE_FALLBACK[surface] || TRIVIAL_TAP_WORDS.has(surface)) return false;
     const it = byKey[surface] || null;
     const eff = getEffectiveMastery((it && it.key) || surface, surface);
@@ -27916,25 +27952,36 @@ function curateVocabBatch(limitCnt) {
     return true;
   }
 
-  // 0) Post-3/3 Long-Lag Maintenance Refresher (Cepeda et al. 2008): reserve up to 2 slots for mastered words unseen >=10d!
-  if (maxN >= 16) {
+  function tryAdd(surface, allowRefresh, ignoreTwins) {
+    return tryAddCap(surface, allowRefresh, ignoreTwins, deepCap);
+  }
+
+  // 0) True FSRS Long-Lag Mastered Refresher (Ye et al. FSRS / Cepeda et al. 2008):
+  //    Reserve up to 3 slots for mastered 3/3 words whose FSRS due <= today (or unseen >=14d fallback)!
+  if (deepCap >= 12) {
     const staleDone = [];
     vItems.forEach(it => {
       const eff = getEffectiveMastery(it.key, it.name);
       if (eff.tier === "done") {
         const ld = getEffectiveItemLastDate(it);
         const ds = ld ? daysSinceTag(ld) : 0;
-        if (ds >= 10) staleDone.push({ name: it.name, ds });
+        const dueStr = String(it.fsrs_due || "").replace(/[^0-9]/g, "").slice(0, 8);
+        const isFsrsDue = !!(dueStr.length === 8 && TODAY_TAG && dueStr <= TODAY_TAG && ds >= 7);
+        const overdue = isFsrsDue ? daysSinceTag(dueStr) : (ds >= 14 ? ds - 14 : -1);
+        if (overdue >= 0 || ds >= 14) {
+          staleDone.push({ name: it.name, overdue: Math.max(0, overdue), ds });
+        }
       }
     });
-    staleDone.sort((a, b) => b.ds - a.ds || a.name.localeCompare(b.name));
-    staleDone.slice(0, 2).forEach(x => tryAdd(x.name, true, true));
+    staleDone.sort((a, b) => b.overdue - a.overdue || b.ds - a.ds || a.name.localeCompare(b.name));
+    const maxRef = deepCap >= 18 ? 3 : 2;
+    staleDone.slice(0, maxRef).forEach(x => tryAddCap(x.name, true, true, deepCap));
   }
 
   // 1) Today's podcast spotlight/rumination vocab + Recently missed words STILL at 0/3 (never bounce cleanly-passed wip!)
   const daysToExam = DATA.days_to_exam != null ? Number(DATA.days_to_exam) : 14;
   const vocabFinal72h = daysToExam >= 1 && daysToExam <= 3;
-  const vocabRepeatCap = vocabFinal72h ? maxN : Math.max(4, Math.round(maxN * 0.35));
+  const vocabRepeatCap = vocabFinal72h ? deepCap : Math.max(4, Math.round(deepCap * 0.35));
   let vocabRepUsed = 0;
 
   function wordDaysSince(surface) {
@@ -27944,16 +27991,16 @@ function curateVocabBatch(limitCnt) {
     return ld ? daysSinceTag(ld) : 99;
   }
 
-  function tryAddRespectRepeat(surface, allowRefresh, ignoreTwins, bypassRepeatCap) {
+  function tryAddRespectRepeat(surface, allowRefresh, ignoreTwins, bypassRepeatCap, capLimit) {
     const ds = wordDaysSince(surface);
     if (!bypassRepeatCap && !allowRefresh && ds <= 1 && vocabRepUsed >= vocabRepeatCap) return false;
-    const added = tryAdd(surface, allowRefresh, ignoreTwins);
+    const added = tryAddCap(surface, allowRefresh, ignoreTwins, capLimit != null ? capLimit : deepCap);
     if (added && !allowRefresh && ds <= 1) vocabRepUsed += 1;
     return added;
   }
 
   const radioFocusVocab = Array.isArray(DATA.radio_focus_vocab) ? DATA.radio_focus_vocab : [];
-  radioFocusVocab.slice(0, Math.min(4, maxN)).forEach(sw => tryAddRespectRepeat(sw, false, false, false));
+  radioFocusVocab.slice(0, Math.min(4, deepCap)).forEach(sw => tryAddRespectRepeat(sw, false, false, false, deepCap));
 
   const recentWeak = Array.isArray(DATA.recent_weak_words) ? DATA.recent_weak_words : [];
   recentWeak
@@ -27962,73 +28009,107 @@ function curateVocabBatch(limitCnt) {
       return getEffectiveMastery((it && it.key) || sw, sw).tier === "todo";
     })
     .sort((a, b) => wordDaysSince(b) - wordDaysSince(a))
-    .slice(0, Math.min(6, maxN))
-    .forEach(sw => tryAddRespectRepeat(sw, false, false, false));
+    .slice(0, Math.min(6, deepCap))
+    .forEach(sw => tryAddRespectRepeat(sw, false, false, false, deepCap));
 
-  // 2) True Expanding FSRS-lite cross-day spacing for 2/3 & 1/3 reviews:
-  //    - 1/3 -> due after >=2d (hesitant >=1d); 2/3 -> due after >=2d (>=3d when >10d to exam)
-  //    - Sort 0/3 todoPool by staleness (ds descending) so unseen/long-stale words rotate in before yesterday's misses!
+  // 2) True FSRS Due-Priority Scheduler + 3-Track Split (deep hard_bone/reading_trap vs 1-tap fast_screen):
+  //    - Untouched regular Kanji (`fast_screen`, wip0 / 0 lapses) go into dedicated fastPool (8 slots, ~35-45s total).
+  //    - Any `fast_screen` word previously missed (tier === "todo" or lapses > 0) automatically demotes into deep todoPool (3-day FSRS).
+  //    - Active `wip` (1/3 & 2/3) reviews use real backend FSRS due dates (sorted by overdue days + low stability S first!).
   const dueWip2 = [];
   const dueWip1 = [];
   const earlyWip = [];
   const todoPoolObj = [];
+  const fastPoolObj = [];
   vItems.forEach(it => {
     const eff = getEffectiveMastery(it.key, it.name);
     const ld = eff.lastDate || getEffectiveItemLastDate(it);
     const ds = ld ? daysSinceTag(ld) : 99;
-    if (eff.tier === "todo") {
-      todoPoolObj.push({ name: it.name, ds });
+    const dueStr = String(it.fsrs_due || "").replace(/[^0-9]/g, "").slice(0, 8);
+    const fsrsS = Number(it.fsrs_s || 0);
+    const fsrsLapses = Number(it.fsrs_lapses || 0);
+    const isUnseen = (eff.tier === "wip" && (eff.streak || 0) === 0 && !eff.lastDate && fsrsLapses === 0);
+    const isUntouchedFast = (
+      fastQuota > 0
+      && it.track === "fast_screen"
+      && isUnseen
+    );
+    if (isUntouchedFast) {
+      fastPoolObj.push({ name: it.name, ds });
+    } else if (eff.tier === "todo" || isUnseen) {
+      const isTrap = it.track === "reading_trap" ? 1 : 0;
+      todoPoolObj.push({ name: it.name, ds, isTrap, lapses: fsrsLapses });
     } else if (eff.tier === "wip" && eff.lastDate !== TODAY_TAG) {
       const isHes = isItemHesitant(it);
       const streakV = eff.streak || 0;
       const minGap = daysToExam <= 4
         ? 1
         : (streakV >= 2 ? Math.max(1, (daysToExam > 10 ? 3 : 2) - (isHes ? 1 : 0)) : (isHes ? 1 : 2));
-      if (ds >= minGap) {
-        if (streakV >= 2) dueWip2.push({ name: it.name, ds });
-        else dueWip1.push({ name: it.name, ds });
+      const fsrsDueNow = !!(dueStr.length === 8 && TODAY_TAG && dueStr <= TODAY_TAG);
+      const fsrsOverdue = fsrsDueNow ? daysSinceTag(dueStr) : -1;
+      const isDue = (ds >= minGap) && (dueStr.length !== 8 || fsrsDueNow || ds >= (minGap + 2));
+      const prio = fsrsDueNow ? (fsrsOverdue * 10 + (10 - Math.min(10, fsrsS))) : ds;
+      if (isDue) {
+        if (streakV >= 2) dueWip2.push({ name: it.name, ds, prio });
+        else dueWip1.push({ name: it.name, ds, prio });
       } else {
-        earlyWip.push({ name: it.name, ds });
+        earlyWip.push({ name: it.name, ds, prio });
       }
     }
   });
-  dueWip2.sort((a, b) => b.ds - a.ds || a.name.localeCompare(b.name));
-  dueWip1.sort((a, b) => b.ds - a.ds || a.name.localeCompare(b.name));
-  todoPoolObj.sort((a, b) => b.ds - a.ds || a.name.localeCompare(b.name));
+  dueWip2.sort((a, b) => b.prio - a.prio || b.ds - a.ds || a.name.localeCompare(b.name));
+  dueWip1.sort((a, b) => b.prio - a.prio || b.ds - a.ds || a.name.localeCompare(b.name));
+  todoPoolObj.sort((a, b) => b.ds - a.ds || b.isTrap - a.isTrap || a.name.localeCompare(b.name));
   const dueWip = dueWip2.map(x => x.name).concat(dueWip1.map(x => x.name));
   const todoPool = todoPoolObj.map(x => x.name);
+  const fastPool = fastPoolObj.map(x => x.name);
 
-  const freshReserve = Math.min(Math.max(10, Math.floor(maxN * 0.45)), todoPool.length);
-  const reviewTarget = Math.max(0, maxN - freshReserve);
+  // Reserve steady daily fresh deep intake (~8-9 hard_bone/reading_trap words) so FSRS reviews never cause Anki backlog!
+  const freshReserve = Math.min(Math.max(8, Math.floor(deepCap * 0.42)), todoPool.length);
+  const reviewTarget = Math.max(0, deepCap - freshReserve);
   for (let i = 0; i < dueWip.length && out.length < reviewTarget; i++) {
-    tryAddRespectRepeat(dueWip[i], false, false, false);
+    tryAddRespectRepeat(dueWip[i], false, false, false, deepCap);
   }
 
-  // 3) Remaining 0/3 待攻克 words (stalest unseen first, repeat-capped then uncapped)
-  todoPool.forEach(nm => tryAddRespectRepeat(nm, false, false, false));
+  // 3) Deep 0/3 hard-bone & reading-trap words (stalest unseen first, repeat-capped then uncapped)
+  todoPool.forEach(nm => tryAddRespectRepeat(nm, false, false, false, deepCap));
 
   // 4) Any leftover due cross-day reviews (anti-interference enforced)
-  dueWip.forEach(nm => tryAddRespectRepeat(nm, false, false, false));
+  dueWip.forEach(nm => tryAddRespectRepeat(nm, false, false, false, deepCap));
 
-  // 5) Fallback to repeat-deferred todo/due before touching resting earlyWip!
-  if (out.length < maxN) {
-    todoPool.forEach(nm => tryAddRespectRepeat(nm, false, false, true));
-    dueWip.forEach(nm => tryAddRespectRepeat(nm, false, false, true));
+  // 5) Fallback inside deepCap to repeat-deferred todo/due before touching resting earlyWip!
+  if (out.length < deepCap) {
+    todoPool.forEach(nm => tryAddRespectRepeat(nm, false, false, true, deepCap));
+    dueWip.forEach(nm => tryAddRespectRepeat(nm, false, false, true, deepCap));
   }
   earlyWip.sort((a, b) => b.ds - a.ds || a.name.localeCompare(b.name));
-  earlyWip.forEach(x => tryAdd(x.name, false, false));
+  earlyWip.forEach(x => tryAddCap(x.name, false, false, deepCap));
   vItems.forEach(it => {
     const eff = getEffectiveMastery(it.key, it.name);
-    if (eff.tier === "wip") tryAdd(it.name, false, false);
+    if (eff.tier === "wip") tryAddCap(it.name, false, false, deepCap);
   });
-  if (out.length < maxN) {
-    todoPool.forEach(nm => tryAdd(nm, false, true));
-    dueWip.forEach(nm => tryAdd(nm, false, true));
-    earlyWip.forEach(x => tryAdd(x.name, false, true));
+  if (out.length < deepCap) {
+    todoPool.forEach(nm => tryAddCap(nm, false, true, deepCap));
+    dueWip.forEach(nm => tryAddCap(nm, false, true, deepCap));
+    earlyWip.forEach(x => tryAddCap(x.name, false, true, deepCap));
     vItems.forEach(it => {
       const eff = getEffectiveMastery(it.key, it.name);
-      if (eff.tier === "wip") tryAdd(it.name, false, true);
+      if (eff.tier === "wip") tryAddCap(it.name, false, true, deepCap);
     });
+  }
+
+  // 6) Dedicated 1-Tap Fast-Screen Kanji Sprint (cards 21..28, takes ~35-45s total, doubles daily N2 throughput!)
+  if (fastQuota > 0 && fastPool.length > 0) {
+    fastPool.forEach(nm => tryAddCap(nm, false, false, maxN));
+    if (out.length < maxN) {
+      fastPool.forEach(nm => tryAddCap(nm, false, true, maxN));
+    }
+  }
+  // If fastPool exhausted, gracefully fill remaining slots with deep words
+  if (out.length < maxN) {
+    todoPool.forEach(nm => tryAddCap(nm, false, false, maxN));
+    dueWip.forEach(nm => tryAddCap(nm, false, false, maxN));
+    earlyWip.forEach(x => tryAddCap(x.name, false, false, maxN));
   }
 
   out._refreshWords = refreshWords;
@@ -28519,6 +28600,7 @@ function isEarFirstGradCard(card) {
   if (!card) return false;
   const sess = A.vocabSess;
   if (sess && Array.isArray(sess.failedWords) && sess.failedWords.includes(card.word)) return false;
+  if (isFastScreenCard(card, null, sess)) return false;
   const hasAud = !!(card.word_audio || card.front_audio || card.full_audio);
   if (!hasAud) return false;
   if (card.mode !== "kanji_read") {
@@ -28914,7 +28996,10 @@ function animateOutAndNext(flyCls, afterOut) {
 function requeueCurrentFailedCard(sess) {
   if (!sess || !sess.queue.length) return;
   const w = sess.queue.shift();
-  const insertAt = Math.min(sess.queue.length, 4);
+  if (!sess.failCounts || typeof sess.failCounts !== "object") sess.failCounts = {};
+  sess.failCounts[w] = (Number(sess.failCounts[w]) || 0) + 1;
+  const gap = sess.failCounts[w] >= 2 ? 3 : 4;
+  const insertAt = Math.min(sess.queue.length, gap);
   sess.queue.splice(insertAt, 0, w);
   sess.updatedAt = nowUnixSec();
 }
@@ -29045,17 +29130,22 @@ function triggerVocabAction(dir) {
     return;
   }
 
-  // dir === "right" ("记住")
+  // dir === "right" ("记住" / "读准直过")
   const isRefreshWord = Array.isArray(sess.refreshWords) && sess.refreshWords.includes(word);
   const hadFailToday = Array.isArray(sess.failedWords) && sess.failedWords.includes(word);
+  const fastScreenPass = !hadFailToday && !isRefreshWord && isFastScreenCard(card, null, sess);
   if (isRefreshWord && !hadFailToday) {
     setMasteryTier(card.key, "done", stamp);
     setMasteryTier(card.word, "done", stamp);
     sess.refreshWords = sess.refreshWords.filter(w => w !== word);
+    pushVocabRecord(card, "记词:记住", true, stamp);
+  } else if (fastScreenPass) {
+    applyMasteryAction(card.key, card.word, "seal", stamp);
+    pushVocabRecord(card, "记词:快筛直过", true, stamp);
   } else {
     applyMasteryAction(card.key, card.word, hadFailToday ? "recover" : "pass", stamp);
+    pushVocabRecord(card, "记词:记住", true, stamp);
   }
-  pushVocabRecord(card, "记词:记住", true, stamp);
   applyMasteryOverrides();
   if (typeof setTimeout === "function") setTimeout(refreshMarkedWordTokens, 200);
 
@@ -29239,6 +29329,7 @@ function buildVocabCardInnerHTML(word, sess, isUnderPreview) {
   const card = getVocabCardSpec(word);
   const eff = getEffectiveMastery(card.key, card.word);
   const isRequeued = Array.isArray(sess.failedWords) && sess.failedWords.includes(word);
+  const fastScreen = isFastScreenCard(card, eff, sess);
   const isKanjiCard = card.mode === "kanji_read";
   const earFirst = isEarFirstGradCard(card);
   const kanaRecall = isKanaRecallGradCard(card);
@@ -29248,15 +29339,21 @@ function buildVocabCardInnerHTML(word, sess, isUnderPreview) {
     : "";
   const quietZh = isKanjiCard && !card.zh_opaque;
   const isGradEar = earFirst && (eff.streak || 0) >= 2;
-  const initCue = earFirst
-    ? (isGradEar ? "盲听毕业考" : "盲听辨词")
-    : (kanaRecall
-      ? "看意想音"
-      : (isKanjiCard ? "默念读音" : "听音想意"));
-  const rightStampTxt = isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住")));
-  const leftStampTxt = earFirst ? "耳朵没认出" : (isKanjiCard ? "读音待练" : "没记住");
+  const initCue = fastScreen
+    ? "规律快筛 · 读准一次直过"
+    : (earFirst
+      ? (isGradEar ? "盲听毕业考" : "盲听辨词")
+      : (kanaRecall
+        ? "看意想音"
+        : (isKanjiCard ? "默念读音" : "听音想意")));
+  const rightStampTxt = fastScreen
+    ? "一次直过"
+    : (isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住"))));
+  const leftStampTxt = fastScreen
+    ? "转入精磨"
+    : (earFirst ? "耳朵没认出" : (isKanjiCard ? "读音待练" : "没记住"));
   const zhDisplay = card.zh_card || card.zh || "";
-  const mnDisplay = card.mnemonic_card || card.mnemonic || "";
+  const mnDisplay = fastScreen ? "" : (card.mnemonic_card || card.mnemonic || "");
   const onyomiDisplay = String(card.onyomi_rule || "").trim();
   const kanaFrontTxt = kanaRecall ? (cleanSpeakZh(zhDisplay) || zhDisplay) : "";
   const chunkLen = String(card.chunk_ja || "").length;
@@ -29343,8 +29440,8 @@ function renderVocabStage() {
         <p class="logic-line">${needGA
           ? `记词已完成，还有 ${Math.max(1, m.ga.gaTarget - m.ga.gaSeen)} 条语法待盘点。`
           : (remPool > 0
-            ? `今日记词已点亮，当前预计 ${m.projScore} 分。总表里还有 ${remPool} 个词未满跨 3 天的 3/3，明天接着巩固就会真正变绿。`
-            : `所有核心生词都已跨 3 天答对满 3/3，稳稳锁进长期记忆。`)}</p>
+            ? `今日记词已点亮，当前预计 ${m.projScore} 分。总表里还有 ${remPool} 个词待推进，明天接着巩固就会稳步变绿。`
+            : `所有核心生词都已稳稳锁进长期记忆。`)}</p>
       </div>
       <div class="action-dock">
         <div class="dock-row">
@@ -29372,18 +29469,24 @@ function renderVocabStage() {
   const eff = getEffectiveMastery(card.key, card.word);
   const isRequeued = Array.isArray(sess.failedWords) && sess.failedWords.includes(word);
   const isRefresh = Array.isArray(sess.refreshWords) && sess.refreshWords.includes(word);
+  const fastScreen = isFastScreenCard(card, eff, sess);
   const posNum = Math.min(Math.max(1, sess.total), (sess.cleared || 0) + 1);
   const leftLabel = isRequeued
     ? `回炉 · 余 ${sess.queue.length}`
     : (isRefresh
       ? `保鲜 · ${posNum} / ${sess.total}`
-      : `${posNum} / ${sess.total}${card.source ? " · " + card.source : ""}`);
+      : (fastScreen
+        ? `快筛 · ${posNum} / ${sess.total}`
+        : `${posNum} / ${sess.total}${card.source ? " · " + card.source : ""}`));
   const isKanjiCard = card.mode === "kanji_read";
   const earFirst = isEarFirstGradCard(card);
   const kanaRecall = isKanaRecallGradCard(card);
   const isGradEar = earFirst && (eff.streak || 0) >= 2;
   const leftBtnTxt = earFirst ? "没听出来" : (isKanjiCard ? "读音不准" : "没记住");
-  const rightBtnTxt = isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住")));
+  const rightBtnTxt = fastScreen
+    ? "读准直过"
+    : (isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住"))));
+  const metaDotsHTML = fastScreen ? `<span>1次过</span>` : renderStreakDotsHTML(eff.streak);
   const isN2TrackPhase = DATA.phase === "n2_climb" || DATA.phase === "n1_sprint";
   const trackBtnLbl = vcEarTrackMode === "ear" ? "纯盲听" : (vcEarTrackMode === "read" ? "看字考音" : "双轨听词");
   const showVocabMic = JA_ASR.supported();
@@ -29413,7 +29516,7 @@ function renderVocabStage() {
       ml.innerHTML = metaLabelHTML;
     }
     const md = document.getElementById("vc-meta-dots");
-    if (md) md.innerHTML = renderStreakDotsHTML(eff.streak);
+    if (md) md.innerHTML = metaDotsHTML;
     const auxEl = document.getElementById("vc-aux-row");
     if (auxEl) {
       auxEl.classList.remove("vc-aux-dim");
@@ -29481,7 +29584,7 @@ function renderVocabStage() {
     <div class="meta-bar">
       <span class="overline${isRequeued ? " warm" : ""}" id="vc-meta-label">${metaLabelHTML}</span>
       <div class="vc-meta-right">
-        <span id="vc-meta-dots" style="display:inline-flex;align-items:center;gap:6px;">${renderStreakDotsHTML(eff.streak)}</span>
+        <span id="vc-meta-dots" style="display:inline-flex;align-items:center;gap:6px;">${metaDotsHTML}</span>
       </div>
     </div>
 
@@ -42698,6 +42801,76 @@ vm.runInNewContext(`(() => {
       throw new Error("Self-test 59 failed: Pure-JP Deep Talk 轻听写 sheet failed to open");
     }
     closeModal();
+  }
+})()`, sb);
+
+// Self-test 60 (v140): N2 3-Track High-Throughput Vocab (True FSRS + 1-Tap Regular Kanji Fast-Screen + Miss Demotion)
+vm.runInNewContext(`(() => {
+  if (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") {
+    const vItems60 = (DATA.mastery && DATA.mastery.vocab && DATA.mastery.vocab.items) || [];
+    if (vItems60.length < 350) throw new Error("Self-test 60 failed: N2 vocab bank expected >=350, got " + vItems60.length);
+    const fsItems = vItems60.filter(it => it.track === "fast_screen");
+    const trapItems = vItems60.filter(it => it.track === "reading_trap");
+    const hbItems = vItems60.filter(it => it.track === "hard_bone");
+    if (fsItems.length < 100 || trapItems.length < 60 || hbItems.length < 150) {
+      throw new Error("Self-test 60 failed: unbalanced 3-track N2 vocab: " + [fsItems.length, trapItems.length, hbItems.length].join("/"));
+    }
+    const batch60 = curateVocabBatch(VOCAB_BATCH_SIZE);
+    const fastQuota60 = Number(DATA.vocab_fast_screen_quota || 0);
+    if (fastQuota60 > 0) {
+      const fastInBatch = batch60.filter(w => {
+        const sp = getVocabCardSpec(w);
+        return isFastScreenCard(sp, null, null);
+      });
+      if (fastInBatch.length < Math.min(4, fastQuota60)) {
+        throw new Error("Self-test 60 failed: curated batch missing fast_screen cards: " + fastInBatch.length);
+      }
+      // Verify 1-tap right-swipe graduates a fast_screen card immediately and logs 记词:快筛直过
+      const fsPassWord = fastInBatch[0];
+      const fsMissWord = fastInBatch[1] || fastInBatch[0];
+      const origOv60 = Object.assign({}, A.masteryOverrides || {});
+      const origTs60 = Object.assign({}, A.masteryOverrideTs || {});
+      const origSess60 = A.vocabSess ? JSON.parse(JSON.stringify(A.vocabSess)) : null;
+      const origOut60 = loadOutbox().slice();
+      const origPm60 = vcPracticeMode;
+      const origSub60 = vocabSubMode;
+      try {
+        vcPracticeMode = "card";
+        vocabSubMode = "vocab";
+        A.vocabSess = { date: DATA.plan_date, queue: [fsPassWord], total: 1, cleared: 0, clearedWords: [], failedWords: [], refreshWords: [], done: false };
+        vcRevealed = false; vcPendingLeft = false; vcAnimating = false;
+        switchMode("vocab");
+        renderVocabStage();
+        const box60 = (document.getElementById("vocab-stage-box") && document.getElementById("vocab-stage-box").innerHTML) || "";
+        const topCardHtml60 = buildVocabCardInnerHTML(fsPassWord, A.vocabSess, false);
+        if (!box60.includes("读准直过") || !topCardHtml60.includes("规律快筛") || topCardHtml60.includes("vc-ear-orb-wrap")) {
+          throw new Error("Self-test 60 failed: fast_screen card UI contract broken");
+        }
+        triggerVocabAction("right");
+        if (getEffectiveMastery(fsPassWord, fsPassWord).tier !== "done") {
+          throw new Error("Self-test 60 failed: right swipe on fast_screen did not graduate to done in 1 tap");
+        }
+        const hasFastRec = loadOutbox().some(r => Array.isArray(r) && r[1] === fsPassWord && r[2] === "记词:快筛直过");
+        if (!hasFastRec) throw new Error("Self-test 60 failed: missing 记词:快筛直过 outbox event");
+        // Verify left-swipe on fast_screen demotes it out of fast_screen into deep 3-day drill!
+        A.vocabSess = { date: DATA.plan_date, queue: [fsMissWord], total: 1, cleared: 0, clearedWords: [], failedWords: [], refreshWords: [], done: false };
+        vcRevealed = true; vcPendingLeft = false; vcAnimating = false;
+        triggerVocabAction("left");
+        const demotedSpec = getVocabCardSpec(fsMissWord);
+        if (isFastScreenCard(demotedSpec, null, A.vocabSess)) {
+          throw new Error("Self-test 60 failed: missed fast_screen word was not demoted into deep drill");
+        }
+      } finally {
+        A.masteryOverrides = origOv60;
+        A.masteryOverrideTs = origTs60;
+        A.vocabSess = origSess60;
+        saveOutbox(origOut60);
+        vcPracticeMode = origPm60;
+        vocabSubMode = origSub60;
+        vcRevealed = false; vcPendingLeft = false; vcAnimating = false;
+        applyMasteryOverrides();
+      }
+    }
   }
 })()`, sb);
 """

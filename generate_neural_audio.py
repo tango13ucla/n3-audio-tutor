@@ -1236,22 +1236,32 @@ async def main():
         hook_file = f"vc_{vc_id}_hook.mp3"
         hook_hash = hashlib.sha256((f"v21vch:{vc_tag}:" + json.dumps(hook_turns, ensure_ascii=False)).encode("utf-8")).hexdigest()[:10]
 
-        # 4) Pure-Japanese clip (Word -> Phrase) for mic pronunciation correction & clean fallback
-        clean_turns = [("JF", word_ja)]
-        if chunk_ja and chunk_ja != word_ja:
-            clean_turns.extend([("PAUSE", 0.18), ("JF", chunk_ja)])
-        clean_file = f"vc_{vc_id}_clean.mp3"
-        clean_hash = hashlib.sha256((f"v21vcc:{vc_tag}:" + json.dumps(clean_turns, ensure_ascii=False)).encode("utf-8")).hexdigest()[:10]
+        is_fast_screen = vc.get("track") == "fast_screen"
 
-        # 5) Unified Auto-Reveal & Replay 3-Beat Clip: Mnemonic FIRST -> Target Word SECOND -> Full Phrase LAST
-        rev_turns = list(hook_only_turns)
-        if rev_turns:
-            rev_turns.append(("PAUSE", 0.18))
-        rev_turns.append(("JF", word_ja))
-        if chunk_ja and chunk_ja != word_ja:
-            rev_turns.extend([("PAUSE", 0.24), ("JF", chunk_ja)])
-        rev_file = f"vc_{vc_id}_rev.mp3"
-        rev_hash = hashlib.sha256((f"v21vcr:{vc_tag}:" + json.dumps(rev_turns, ensure_ascii=False)).encode("utf-8")).hexdigest()[:10]
+        # 4) Pure-Japanese clip (Word -> Phrase) for mic pronunciation correction & clean fallback
+        if is_fast_screen and (not chunk_ja or chunk_ja == word_ja):
+            clean_spec = (word_file, word_hash, word_turns)
+            phrase_spec = (word_file, word_hash, word_turns)
+            rev_spec = (word_file, word_hash, word_turns)
+        else:
+            phrase_spec = (phrase_file, phrase_hash, phrase_turns)
+            clean_turns = [("JF", word_ja)]
+            if chunk_ja and chunk_ja != word_ja:
+                clean_turns.extend([("PAUSE", 0.18), ("JF", chunk_ja)])
+            clean_file = f"vc_{vc_id}_clean.mp3"
+            clean_hash = hashlib.sha256((f"v21vcc:{vc_tag}:" + json.dumps(clean_turns, ensure_ascii=False)).encode("utf-8")).hexdigest()[:10]
+            clean_spec = (clean_file, clean_hash, clean_turns)
+
+            # 5) Unified Auto-Reveal & Replay 3-Beat Clip: Mnemonic FIRST -> Target Word SECOND -> Full Phrase LAST
+            rev_turns = list(hook_only_turns)
+            if rev_turns:
+                rev_turns.append(("PAUSE", 0.18))
+            rev_turns.append(("JF", word_ja))
+            if chunk_ja and chunk_ja != word_ja:
+                rev_turns.extend([("PAUSE", 0.24), ("JF", chunk_ja)])
+            rev_file = f"vc_{vc_id}_rev.mp3"
+            rev_hash = hashlib.sha256((f"v21vcr:{vc_tag}:" + json.dumps(rev_turns, ensure_ascii=False)).encode("utf-8")).hexdigest()[:10]
+            rev_spec = (rev_file, rev_hash, rev_turns)
 
         # 6) Hands-Free Voice Coach spoken question clip (eyes-free Mandarin prompt, zero reading spoiler!)
         ask_file = f"vc_{vc_id}_ask.mp3"
@@ -1260,12 +1270,12 @@ async def main():
         vc_specs[vw] = {
             "mode": mode,
             "front": (word_file, word_hash, word_turns) if mode != "kanji_read" else None,
-            "rev": (rev_file, rev_hash, rev_turns),
-            "full": (rev_file, rev_hash, rev_turns),
+            "rev": rev_spec,
+            "full": rev_spec,
             "hook": (hook_file, hook_hash, hook_turns),
-            "phrase": (phrase_file, phrase_hash, phrase_turns),
+            "phrase": phrase_spec,
             "word": (word_file, word_hash, word_turns),
-            "clean": (clean_file, clean_hash, clean_turns),
+            "clean": clean_spec,
             "ask": (ask_file, ask_hash, ask_turns) if ask_turns else None,
         }
         for slot_key in ("rev", "hook", "phrase", "word", "clean", "ask"):

@@ -3123,11 +3123,13 @@ def test_v130_n2_full_automation_and_end_to_end_pipeline_guard() -> None:
     aadc_src = (BASE_DIR / "auto_author_daily_content.py").read_text(encoding="utf-8")
     assert "get_n2_radio_day" in gdr_src and "get_n2_radio_day" in aadc_src, "generate_daily_radio and auto_author_daily_content must share get_n2_radio_day!"
 
-    # 2. Phase-aware tutor_prefs (N2 normal=15/20/0, travel=10/14/0)
+    # 2. Phase-aware tutor_prefs (N2 normal=15/28(20+8)/0, travel=10/20(14+6)/0)
     assert tp.deck_cap(day="2026-12-07") == 15
     assert tp.deck_cap(day="2026-12-18") == 10
-    assert tp.vocab_daily_count(day="2026-12-07") == 20
-    assert tp.vocab_daily_count(day="2026-12-18") == 14
+    assert tp.vocab_daily_count(day="2026-12-07") == 28
+    assert tp.vocab_daily_count(day="2026-12-18") == 20
+    assert tp.vocab_fast_screen_quota(day="2026-12-07") == 8
+    assert tp.vocab_fast_screen_quota(day="2026-12-18") == 6
     assert tp.grammar_audit_daily_count(day="2026-12-07") == 0
 
     # 3. Cloud sync external-AI ntfy bus & N2 salon relay topic
@@ -3396,7 +3398,69 @@ def test_v138_kawase_hasui_micro_dictation_guard() -> None:
         assert req_w in N2_LISTENING_LEXICON and N2_LISTENING_LEXICON[req_w].get("kana"), f"Gate 51 failed: missing {req_w} in N2_LISTENING_LEXICON"
         assert "—" not in json.dumps(N2_LISTENING_LEXICON[req_w], ensure_ascii=False), f"Gate 51 failed: em dash in {req_w}"
 
-    print("[PASS 51/51] v138 Kawase Hasui Micro-Dictation (Mora Tiles, Romaji Input, Okurigana Guard, JPDeep Sheet & DICT: Isolation) verified!")
+    print("[PASS 51/52] v138 Kawase Hasui Micro-Dictation (Mora Tiles, Romaji Input, Okurigana Guard, JPDeep Sheet & DICT: Isolation) verified!")
+
+
+def test_v140_n2_three_track_fsrs_vocab_and_fast_screen_guard() -> None:
+    """Gate 52 (v140): Guard N2 3-Track High-Throughput Vocab (20 deep FSRS + 8 one-tap fast-screen Kanji, >=380 curated words, 1-tap backend graduation & n2_vocab cloud relay)."""
+    import auto_author_daily_content as aadc
+    import os
+    import run_brain_algorithm as rba
+    import tempfile
+    from n2_prep import n2_curriculum_engine as n2ce
+
+    vcards = n2ce.build_n2_vocab_cards()
+    assert len(vcards) >= 380, f"Expected >=380 N2 3-track vocab cards, got {len(vcards)}"
+    fs_cnt = sum(1 for v in vcards.values() if v.get("track") == "fast_screen")
+    tr_cnt = sum(1 for v in vcards.values() if v.get("track") == "reading_trap")
+    hb_cnt = sum(1 for v in vcards.values() if v.get("track") == "hard_bone")
+    assert fs_cnt >= 100 and tr_cnt >= 60 and hb_cnt >= 150, (
+        f"Unbalanced 3-track N2 vocab: fast={fs_cnt}, trap={tr_cnt}, hard={hb_cnt}"
+    )
+
+    # Verify auto_author_daily_content n2_vocab validator
+    assert aadc._validate_auto_n2_vocab(
+        {"word": "新規事業", "kana": "しんきじぎょう", "zh": "新业务", "track": "fast_screen", "chunk_ja": "新規事業"},
+        existing_words=set(),
+    ), "Valid n2_vocab entry rejected!"
+    assert not aadc._validate_auto_n2_vocab(
+        {"word": "新規事業", "kana": "しんきじぎょう", "zh": "しんき新业务", "track": "fast_screen", "chunk_ja": "新規事業"},
+        existing_words=set(),
+    ), "Kana spoiler in zh must be rejected!"
+
+    # Verify backend instant 1-tap fast-screen graduation ('记词:快筛直过') -> green + streak 3 + FSRS due > today
+    fake_state = {
+        "grammar_points": [],
+        "n2_grammar_points": [],
+        "henkei_points": [],
+        "listening_points": [],
+        "vocab_tracked": [],
+        "_processed_log_ts": [],
+    }
+    orig_log = rba.LOG_PATH
+    orig_snap = rba.SNAPSHOT_PATH
+    with tempfile.TemporaryDirectory(prefix="n2_gate52_") as td:
+        tlog = os.path.join(td, "practice_log.jsonl")
+        with open(tlog, "w", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": "2026-12-08T05:00:00Z", "id": "VC-経営", "point": "経営", "choice": "记词:快筛直过", "correct": "true"}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({"ts": "2026-12-08T05:01:00Z", "id": "VC-警戒", "point": "警戒", "choice": "记词:没记住", "correct": "false"}, ensure_ascii=False) + "\n")
+        rba.LOG_PATH = tlog
+        rba.SNAPSHOT_PATH = os.path.join(td, "no_snap.json")
+        try:
+            rba.apply_practice_logs(fake_state, "20261208")
+        finally:
+            rba.LOG_PATH = orig_log
+            rba.SNAPSHOT_PATH = orig_snap
+    vmap = {v["word"]: v for v in fake_state.get("vocab_tracked", [])}
+    assert vmap.get("経営", {}).get("status") == "green" and vmap["経営"].get("streak") == 3, f"Fast-screen pass did not graduate: {vmap.get('経営')}"
+    assert (vmap["経営"].get("fsrs") or {}).get("due", "") > "20261208", f"Fast-screen pass missing future FSRS check-in due: {vmap.get('経営')}"
+    assert vmap.get("警戒", {}).get("status") == "red" and vmap["警戒"].get("streak") == 0, f"Fast-screen miss did not demote to red: {vmap.get('警戒')}"
+
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    for sym in ("function isFastScreenCard(", "vocab_fast_screen_quota", "记词:快筛直过", "Self-test 60 (v140)"):
+        assert sym in bh_src, f"build_html.py missing v140 3-track FSRS vocab symbol: {sym}"
+
+    print(f"[PASS 52/52] v140 N2 3-Track FSRS Vocab ({len(vcards)} words: {fs_cnt} fast-screen / {tr_cnt} traps / {hb_cnt} hard-bone, 1-tap fast-screen + miss demotion + cloud relay) verified!")
 
 
 def main() -> int:
@@ -3451,7 +3515,8 @@ def main() -> int:
     test_v133_silky_vocab_two_card_swipe_guard()
     test_v135_listening_depth_and_editorial_encore_guard()
     test_v138_kawase_hasui_micro_dictation_guard()
-    print("[ALL PASS] tests_ci_guard.py 51/51 gates green!")
+    test_v140_n2_three_track_fsrs_vocab_and_fast_screen_guard()
+    print("[ALL PASS] tests_ci_guard.py 52/52 gates green!")
     return 0
 
 
