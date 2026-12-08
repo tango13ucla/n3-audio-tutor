@@ -1,8 +1,8 @@
 {
   "closed_study_day": "2026-12-07",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-08T02:02:39-08:00",
-  "day_events_count": 1267,
+  "summarized_at_pt": "2026-12-08T07:29:54-08:00",
+  "day_events_count": 1353,
   "missed_or_unsure_points": [
     "友達には「飲みたいけど」「あるから」を使う",
     "「閉める」",
@@ -634,7 +634,7 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-08 02:02 PT",
+    "updated_at_pt": "2026-12-08 07:29 PT",
     "deep_chapters_7d": 18,
     "skimmed_chapters_7d": 2,
     "skipped_chapters_7d": 0,

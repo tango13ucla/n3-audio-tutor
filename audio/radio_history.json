@@ -1,18 +1,5 @@
 {
   "recent_days": {
-    "2026-11-17": [
-      "uchi3_gdp_yen160_boj",
-      "uchi3_kasumigaseki_anpo",
-      "uchi3_maruyama_kishi_1960",
-      "uchi3_akutagawa_kikuchi_bunshun",
-      "uchi3_miyazaki_takahata_ghibli",
-      "uchi3_hanzawa_osaka_rintei",
-      "uchi3_semicon_kumamoto_chitose",
-      "uchi3_tuition_shogakukin_middle",
-      "uchi3_shinise_mukoyoshi_kyoto",
-      "uchi3_hospital_shokaijo_zaitaku",
-      "uchi3_jimbocho_curry_epilogue"
-    ],
     "2026-11-18": [
       "uchi4_winter_subsidy_furusato",
       "uchi4_habatsu_kantei_power",
@@ -178,7 +165,15 @@
       "n2_v1_s3a",
       "n2_v1_s3b",
       "n2_v1_s4_world_rare_earth"
+    ],
+    "2026-12-08": [
+      "n2_v2cd_s1_news_fallback",
+      "n2_v2cd_s2a",
+      "n2_v2cd_s2b",
+      "n2_v2cd_s3a",
+      "n2_v2cd_s3b",
+      "n2_v2cd_s4_world_bain"
     ]
   },
-  "last_date": "2026-12-07"
+  "last_date": "2026-12-08"
 }

@@ -490,7 +490,7 @@
     "沈む": "./audio/words/w_b794909059.mp3",
     "うっとり": "./audio/words/w_73e140a2fb.mp3",
     "備える": "./audio/words/w_6a0d1c3d3b.mp3",
-    "許す": "./audio/words/w_c89f9ff18e.mp3",
+    "許す": "./audio/words/w_16de9dc3e9.mp3",
     "わけ": "./audio/words/w_53d3f1e75c.mp3",
     "続く": "./audio/words/w_2c763d541c.mp3",
     "余る": "./audio/words/w_0c5c646035.mp3",
@@ -3806,7 +3806,13 @@
     "需要": "./audio/words/w_65f1bc59ac.mp3",
     "融資": "./audio/words/w_492af7a37a.mp3",
     "権利": "./audio/words/w_67d276938c.mp3",
-    "義務": "./audio/words/w_d9b0011fe1.mp3"
+    "義務": "./audio/words/w_d9b0011fe1.mp3",
+    "利益": "./audio/words/w_17789a85b5.mp3",
+    "肯定": "./audio/words/w_d28bca2544.mp3",
+    "断定": "./audio/words/w_a3a617d6f4.mp3",
+    "相当": "./audio/words/w_6f59568b2c.mp3",
+    "勘定": "./audio/words/w_eb2d2f840d.mp3",
+    "豊富": "./audio/words/w_6ea7034292.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -8928,6 +8934,116 @@
       "word": "./audio/words/vc_e59625b815_word.mp3?v=f1f247bf",
       "clean": "./audio/words/vc_e59625b815_word.mp3?v=f1f247bf",
       "ask": "./audio/words/vc_e59625b815_ask.mp3?v=b8fa28f9"
+    },
+    "相当": {
+      "front": "",
+      "rev": "./audio/words/vc_bc1837cb87_rev.mp3?v=d30ea956",
+      "full": "./audio/words/vc_bc1837cb87_rev.mp3?v=d30ea956",
+      "hook": "./audio/words/vc_bc1837cb87_hook.mp3?v=1ee9f8b1",
+      "phrase": "./audio/words/vc_bc1837cb87_phrase.mp3?v=e1e0f254",
+      "word": "./audio/words/vc_bc1837cb87_word.mp3?v=39c6647c",
+      "clean": "./audio/words/vc_bc1837cb87_clean.mp3?v=3d6e1338",
+      "ask": "./audio/words/vc_bc1837cb87_ask.mp3?v=83af92e7"
+    },
+    "断定": {
+      "front": "",
+      "rev": "./audio/words/vc_38578ca391_rev.mp3?v=62d1f185",
+      "full": "./audio/words/vc_38578ca391_rev.mp3?v=62d1f185",
+      "hook": "./audio/words/vc_38578ca391_hook.mp3?v=7e35fc83",
+      "phrase": "./audio/words/vc_38578ca391_phrase.mp3?v=337e1e29",
+      "word": "./audio/words/vc_38578ca391_word.mp3?v=696cfa35",
+      "clean": "./audio/words/vc_38578ca391_clean.mp3?v=4be2bfb9",
+      "ask": "./audio/words/vc_38578ca391_ask.mp3?v=7153fd8f"
+    },
+    "豊富": {
+      "front": "",
+      "rev": "./audio/words/vc_afa68b0a4b_rev.mp3?v=bfd6788b",
+      "full": "./audio/words/vc_afa68b0a4b_rev.mp3?v=bfd6788b",
+      "hook": "./audio/words/vc_afa68b0a4b_hook.mp3?v=f4f4957b",
+      "phrase": "./audio/words/vc_afa68b0a4b_phrase.mp3?v=aa37a7b3",
+      "word": "./audio/words/vc_afa68b0a4b_word.mp3?v=e6a407d6",
+      "clean": "./audio/words/vc_afa68b0a4b_clean.mp3?v=3dd1d8b2",
+      "ask": "./audio/words/vc_afa68b0a4b_ask.mp3?v=a93bd156"
+    },
+    "面倒": {
+      "front": "",
+      "rev": "./audio/words/vc_84a45b7f93_rev.mp3?v=7ef6c9e9",
+      "full": "./audio/words/vc_84a45b7f93_rev.mp3?v=7ef6c9e9",
+      "hook": "./audio/words/vc_84a45b7f93_hook.mp3?v=6da4dff3",
+      "phrase": "./audio/words/vc_84a45b7f93_phrase.mp3?v=f5bc4882",
+      "word": "./audio/words/vc_84a45b7f93_word.mp3?v=bef95d40",
+      "clean": "./audio/words/vc_84a45b7f93_clean.mp3?v=06bb39ca",
+      "ask": "./audio/words/vc_84a45b7f93_ask.mp3?v=614da47f"
+    },
+    "利益": {
+      "front": "",
+      "rev": "./audio/words/vc_a6782b9cf3_rev.mp3?v=7f7ed0a4",
+      "full": "./audio/words/vc_a6782b9cf3_rev.mp3?v=7f7ed0a4",
+      "hook": "./audio/words/vc_a6782b9cf3_hook.mp3?v=9d75c807",
+      "phrase": "./audio/words/vc_a6782b9cf3_phrase.mp3?v=344b08fd",
+      "word": "./audio/words/vc_a6782b9cf3_word.mp3?v=831be503",
+      "clean": "./audio/words/vc_a6782b9cf3_clean.mp3?v=c5584b2c",
+      "ask": "./audio/words/vc_a6782b9cf3_ask.mp3?v=7ee17db1"
+    },
+    "本気": {
+      "front": "",
+      "rev": "./audio/words/vc_c4e01e2b12_rev.mp3?v=502c1add",
+      "full": "./audio/words/vc_c4e01e2b12_rev.mp3?v=502c1add",
+      "hook": "./audio/words/vc_c4e01e2b12_hook.mp3?v=d40e1444",
+      "phrase": "./audio/words/vc_c4e01e2b12_phrase.mp3?v=fd6557ab",
+      "word": "./audio/words/vc_c4e01e2b12_word.mp3?v=e44bd3b2",
+      "clean": "./audio/words/vc_c4e01e2b12_clean.mp3?v=eac4354f",
+      "ask": "./audio/words/vc_c4e01e2b12_ask.mp3?v=b1c32b18"
+    },
+    "勘定": {
+      "front": "",
+      "rev": "./audio/words/vc_6797ebb583_rev.mp3?v=8b8a2f76",
+      "full": "./audio/words/vc_6797ebb583_rev.mp3?v=8b8a2f76",
+      "hook": "./audio/words/vc_6797ebb583_hook.mp3?v=544aea7c",
+      "phrase": "./audio/words/vc_6797ebb583_phrase.mp3?v=8c5d2b5f",
+      "word": "./audio/words/vc_6797ebb583_word.mp3?v=38abe19a",
+      "clean": "./audio/words/vc_6797ebb583_clean.mp3?v=4f745473",
+      "ask": "./audio/words/vc_6797ebb583_ask.mp3?v=8f705039"
+    },
+    "激減": {
+      "front": "",
+      "rev": "./audio/words/vc_c058099781_word.mp3?v=9122884a",
+      "full": "./audio/words/vc_c058099781_word.mp3?v=9122884a",
+      "hook": "./audio/words/vc_c058099781_hook.mp3?v=085f380e",
+      "phrase": "./audio/words/vc_c058099781_word.mp3?v=9122884a",
+      "word": "./audio/words/vc_c058099781_word.mp3?v=9122884a",
+      "clean": "./audio/words/vc_c058099781_word.mp3?v=9122884a",
+      "ask": "./audio/words/vc_c058099781_ask.mp3?v=7cba5313"
+    },
+    "完走": {
+      "front": "",
+      "rev": "./audio/words/vc_ff5a537baf_word.mp3?v=6a9eea4d",
+      "full": "./audio/words/vc_ff5a537baf_word.mp3?v=6a9eea4d",
+      "hook": "./audio/words/vc_ff5a537baf_hook.mp3?v=ab8c8c82",
+      "phrase": "./audio/words/vc_ff5a537baf_word.mp3?v=6a9eea4d",
+      "word": "./audio/words/vc_ff5a537baf_word.mp3?v=6a9eea4d",
+      "clean": "./audio/words/vc_ff5a537baf_word.mp3?v=6a9eea4d",
+      "ask": "./audio/words/vc_ff5a537baf_ask.mp3?v=b1f0bb23"
+    },
+    "常連": {
+      "front": "",
+      "rev": "./audio/words/vc_ece27a3b48_word.mp3?v=8a2829e7",
+      "full": "./audio/words/vc_ece27a3b48_word.mp3?v=8a2829e7",
+      "hook": "./audio/words/vc_ece27a3b48_hook.mp3?v=1b4fa5c9",
+      "phrase": "./audio/words/vc_ece27a3b48_word.mp3?v=8a2829e7",
+      "word": "./audio/words/vc_ece27a3b48_word.mp3?v=8a2829e7",
+      "clean": "./audio/words/vc_ece27a3b48_word.mp3?v=8a2829e7",
+      "ask": "./audio/words/vc_ece27a3b48_ask.mp3?v=40c5156b"
+    },
+    "肯定": {
+      "front": "",
+      "rev": "./audio/words/vc_7f08691de6_word.mp3?v=13bcf4c6",
+      "full": "./audio/words/vc_7f08691de6_word.mp3?v=13bcf4c6",
+      "hook": "./audio/words/vc_7f08691de6_hook.mp3?v=30565668",
+      "phrase": "./audio/words/vc_7f08691de6_word.mp3?v=13bcf4c6",
+      "word": "./audio/words/vc_7f08691de6_word.mp3?v=13bcf4c6",
+      "clean": "./audio/words/vc_7f08691de6_word.mp3?v=13bcf4c6",
+      "ask": "./audio/words/vc_7f08691de6_ask.mp3?v=565a0b7b"
     }
   },
   "vocab_card_hashes": {
@@ -11773,7 +11889,61 @@
     "vc_e59625b815_hook.mp3": "52cb7bcb20",
     "vc_e59625b815_ask.mp3": "b8fa28f9e1",
     "vc_coach_asr_retry.mp3": "7398e7cfa2",
-    "vc_coach_override_ok.mp3": "d78c5e1a8b"
+    "vc_coach_override_ok.mp3": "d78c5e1a8b",
+    "vc_bc1837cb87_rev.mp3": "d30ea9562b",
+    "vc_bc1837cb87_hook.mp3": "1ee9f8b115",
+    "vc_bc1837cb87_phrase.mp3": "e1e0f25401",
+    "vc_bc1837cb87_word.mp3": "39c6647cca",
+    "vc_bc1837cb87_clean.mp3": "3d6e133862",
+    "vc_bc1837cb87_ask.mp3": "83af92e796",
+    "vc_38578ca391_rev.mp3": "62d1f18522",
+    "vc_38578ca391_hook.mp3": "7e35fc83ce",
+    "vc_38578ca391_phrase.mp3": "337e1e29a5",
+    "vc_38578ca391_word.mp3": "696cfa35e3",
+    "vc_38578ca391_clean.mp3": "4be2bfb9d2",
+    "vc_38578ca391_ask.mp3": "7153fd8f0a",
+    "vc_afa68b0a4b_rev.mp3": "bfd6788bdd",
+    "vc_afa68b0a4b_hook.mp3": "f4f4957bae",
+    "vc_afa68b0a4b_phrase.mp3": "aa37a7b363",
+    "vc_afa68b0a4b_word.mp3": "e6a407d69a",
+    "vc_afa68b0a4b_clean.mp3": "3dd1d8b26a",
+    "vc_afa68b0a4b_ask.mp3": "a93bd15660",
+    "vc_84a45b7f93_rev.mp3": "7ef6c9e9af",
+    "vc_84a45b7f93_hook.mp3": "6da4dff3c3",
+    "vc_84a45b7f93_phrase.mp3": "f5bc488276",
+    "vc_84a45b7f93_word.mp3": "bef95d40e9",
+    "vc_84a45b7f93_clean.mp3": "06bb39ca8f",
+    "vc_84a45b7f93_ask.mp3": "614da47fc3",
+    "vc_a6782b9cf3_rev.mp3": "7f7ed0a4e9",
+    "vc_a6782b9cf3_hook.mp3": "9d75c8071b",
+    "vc_a6782b9cf3_phrase.mp3": "344b08fdc8",
+    "vc_a6782b9cf3_word.mp3": "831be503ea",
+    "vc_a6782b9cf3_clean.mp3": "c5584b2cb7",
+    "vc_a6782b9cf3_ask.mp3": "7ee17db111",
+    "vc_c4e01e2b12_rev.mp3": "502c1add94",
+    "vc_c4e01e2b12_hook.mp3": "d40e144458",
+    "vc_c4e01e2b12_phrase.mp3": "fd6557ab83",
+    "vc_c4e01e2b12_word.mp3": "e44bd3b2e9",
+    "vc_c4e01e2b12_clean.mp3": "eac4354f6a",
+    "vc_c4e01e2b12_ask.mp3": "b1c32b188c",
+    "vc_6797ebb583_rev.mp3": "8b8a2f7668",
+    "vc_6797ebb583_hook.mp3": "544aea7c93",
+    "vc_6797ebb583_phrase.mp3": "8c5d2b5f82",
+    "vc_6797ebb583_word.mp3": "38abe19a37",
+    "vc_6797ebb583_clean.mp3": "4f74547313",
+    "vc_6797ebb583_ask.mp3": "8f70503928",
+    "vc_c058099781_word.mp3": "9122884ac5",
+    "vc_c058099781_hook.mp3": "085f380e72",
+    "vc_c058099781_ask.mp3": "7cba5313b1",
+    "vc_ff5a537baf_word.mp3": "6a9eea4d34",
+    "vc_ff5a537baf_hook.mp3": "ab8c8c82f9",
+    "vc_ff5a537baf_ask.mp3": "b1f0bb2348",
+    "vc_ece27a3b48_word.mp3": "8a2829e7bb",
+    "vc_ece27a3b48_hook.mp3": "1b4fa5c908",
+    "vc_ece27a3b48_ask.mp3": "40c5156b65",
+    "vc_7f08691de6_word.mp3": "13bcf4c66c",
+    "vc_7f08691de6_hook.mp3": "3056566816",
+    "vc_7f08691de6_ask.mp3": "565a0b7be0"
   },
   "ga_cards": {
     "G-001": {
@@ -28849,10 +29019,10 @@
     "spoken_text": "就这样大意下去，弄不好会引发无法挽回的大事故。 「乌鸦嘴警报」担心坏结果真的发生，用动词ます形词干「起こし」+ かねない。 Vます形去ます + かねない（严禁用于好事，专表「弄不好会出糟事」）。"
   },
   "N2V-007_q.mp3": "32f0b29a3266",
-  "N2V-007_exp.mp3": "73514706b4e5",
+  "N2V-007_exp.mp3": "832542f6e4f7",
   "meta:N2V-007": {
     "q_audio": "./audio/N2V-007_q.mp3?v=32f0b29a",
-    "exp_audio": "./audio/N2V-007_exp.mp3?v=73514706",
+    "exp_audio": "./audio/N2V-007_exp.mp3?v=832542f6",
     "spoken_text": "把含糊措辞原样留着，弄不好会招致合作方误解。 「招く」的ます形词干「招き」接 かねない，警示可能引发负面后果「误解」。 Vます形 + かねない 常搭配 事故を起こす・誤解を招く・信頼を失う。"
   },
   "N2G-007C_q.mp3": "783209f15693",
@@ -29177,6 +29347,27 @@
     "exp_audio": "./audio/N2G-053C_exp.mp3?v=03683ebb",
     "spoken_text": "电话里听到久未谋面挚友充满活力的声音，我不由得禁不住露出了笑容。 「思わず＋Vない干＋ずにはいられなかった」＝自然而然情不自禁露出笑容。 五段「なる」→「なら」＋「ずにはいられなかった」。"
   },
+  "N2G-055_q.mp3": "4a75e519d9e6",
+  "N2G-055_exp.mp3": "f1b440a94212",
+  "meta:N2G-055": {
+    "q_audio": "./audio/N2G-055_q.mp3?v=4a75e519",
+    "exp_audio": "./audio/N2G-055_exp.mp3?v=f1b440a9",
+    "spoken_text": "在意考试结果在意得受不了。 某种生理或心理感受强烈到受不了（想得要命/担心得要命/困得不行） 接续：Vて形 / Aくて / Naで + たまらない。与 〜てしかたがない、〜てならない 构成情绪极致三胞胎"
+  },
+  "N2G-055B_q.mp3": "7533d8cdc7fc",
+  "N2G-055B_exp.mp3": "bec56e0f8fc2",
+  "meta:N2G-055B": {
+    "q_audio": "./audio/N2G-055B_q.mp3?v=7533d8cd",
+    "exp_audio": "./audio/N2G-055B_exp.mp3?v=bec56e0f",
+    "spoken_text": "盛夏烈日下打了两小时球，现在渴得要命，特别想喝冰水。 「〜たくてたまらない」把渴望推到极致「想喝得受不了」。 い形／たい → くて＋たまらない＝极其渴望、难忍至极。"
+  },
+  "N2G-055C_q.mp3": "ae9d0a6dc033",
+  "N2G-055C_exp.mp3": "fddfa11b2abc",
+  "meta:N2G-055C": {
+    "q_audio": "./audio/N2G-055C_q.mp3?v=ae9d0a6d",
+    "exp_audio": "./audio/N2G-055C_exp.mp3?v=fddfa11b",
+    "spoken_text": "明天就要启程去从未去过的国家，今晚期待得简直坐立难安。 な形容词「楽しみだ」变「で形」＋「たまらない」＝期待得不得了。 な形／N＋で＋たまらない＝激动、兴奋、不安到极点。"
+  },
   "N2G-057_q.mp3": "b7c7da688e93",
   "N2G-057_exp.mp3": "ece6541c84dd",
   "meta:N2G-057": {
@@ -29218,6 +29409,27 @@
     "q_audio": "./audio/N2G-069C_q.mp3?v=9d309f1b",
     "exp_audio": "./audio/N2G-069C_exp.mp3?v=5b51407e",
     "spoken_text": "受大雪影响不仅电车停运了，连高速公路都封路了。 电车停运已经是真实发生的坏事，高速封路雪上加霜同向叠加，用「ばかりか…まで」。 ばかりか 既可叠两件好事，也可叠两件实打实都发生的坏事（祸不单行）。"
+  },
+  "N2G-074_q.mp3": "fb44198fa186",
+  "N2G-074_exp.mp3": "648bfc6ab540",
+  "meta:N2G-074": {
+    "q_audio": "./audio/N2G-074_q.mp3?v=fb44198f",
+    "exp_audio": "./audio/N2G-074_exp.mp3?v=648bfc6a",
+    "spoken_text": "虽说已经入春，早晚还是相当冷。 话虽这么说（承认前半事实），但实际上还没到那种程度/不能掉以轻心 接续：普通形（Na・N直接或である） + とはいえ。书面版 〜といっても，新闻评论和社论极常用"
+  },
+  "N2G-074B_q.mp3": "8675efc7a7b5",
+  "N2G-074B_exp.mp3": "58ab2cd64826",
+  "meta:N2G-074B": {
+    "q_audio": "./audio/N2G-074B_q.mp3?v=8675efc7",
+    "exp_audio": "./audio/N2G-074B_exp.mp3?v=58ab2cd6",
+    "spoken_text": "虽说经验尚浅，但他的分析力与执行力丝毫不逊色于老员工。 「〜とはいえ」先客观承认前项事实，紧接着用更高评价或意外实情转折。 普通形／N＋とはいえ＝虽说如此，但实际上…。"
+  },
+  "N2G-074C_q.mp3": "fdcb80cfe09e",
+  "N2G-074C_exp.mp3": "234cbf0bef1c",
+  "meta:N2G-074C": {
+    "q_audio": "./audio/N2G-074C_q.mp3?v=fdcb80cf",
+    "exp_audio": "./audio/N2G-074C_exp.mp3?v=234cbf0b",
+    "spoken_text": "虽说以远程办公为主，但每个月仍安排一次全员面对面讨论的机会。 名词直连「とはいえ」，表「虽说是远程为主，并非完全不见面」。 N＋とはいえ（无需加だ）＝虽说主体如此，仍保留另一面。"
   },
   "done.mp3": "94a98c1616ad"
 }
