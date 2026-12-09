@@ -11006,7 +11006,7 @@
       ]
     },
     "常識": {
-      "count": 3,
+      "count": 4,
       "last_ts": "2026-12-09T21:40:14Z",
       "contexts": [
         "grok_pit",
@@ -11266,14 +11266,14 @@
       ]
     },
     "経緯": {
-      "count": 2,
+      "count": 3,
       "last_ts": "2026-12-09T21:40:15Z",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "象徴": {
-      "count": 2,
+      "count": 3,
       "last_ts": "2026-12-09T21:40:16Z",
       "contexts": [
         "chatgpt_pit"
