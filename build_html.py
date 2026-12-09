@@ -2733,6 +2733,7 @@ RETIRE_CLINIC_UI = True
 RETIRE_JPDEEP_UI = True
 RETIRE_RADIO_REVIEW_UI = True
 RETIRE_LEGACY_N3_TOOLS = True
+RETIRE_VIDEO_UI = True
 grammar_pods_payload = {"hosts": "文涛 · 文道 · 子东", "episodes": [], "heard": dict(live_state.get("gpod_heard") or {}), "retired": RETIRE_GPOD_UI}
 _gpod_mf_path = os.path.join(BASE_DIR, "audio", "grammar_pods", "manifest.json")
 if (not RETIRE_GPOD_UI) and os.path.exists(_gpod_mf_path):
@@ -2757,7 +2758,9 @@ if (not RETIRE_GPOD_UI) and os.path.exists(_gpod_mf_path):
     except Exception:
         pass
 
-if isinstance(radio_meta, dict) and isinstance(radio_meta.get("jp_video"), dict):
+if RETIRE_VIDEO_UI and isinstance(radio_meta, dict):
+    radio_meta.pop("jp_video", None)
+if (not RETIRE_VIDEO_UI) and isinstance(radio_meta, dict) and isinstance(radio_meta.get("jp_video"), dict):
     _jpv_meta = radio_meta["jp_video"]
     if not _jpv_meta.get("archival_youtube"):
         try:
@@ -2957,7 +2960,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 12:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v156"
+SW_CACHE_NAME = "n3-studio-tutor-v157"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -2997,6 +3000,7 @@ payload = json.dumps({
     "retire_jpdeep_ui": RETIRE_JPDEEP_UI,
     "retire_radio_review_ui": RETIRE_RADIO_REVIEW_UI,
     "retire_legacy_tools": RETIRE_LEGACY_N3_TOOLS,
+    "retire_video_ui": RETIRE_VIDEO_UI,
     "listening_ladder": _listening_ladder_payload,
     "n3_real_score": live_state.get("n3_real_score"),
     "exam_date": exam_date_str,
@@ -22683,7 +22687,7 @@ function renderRadioChapters(activeChapIdx) {
   if (typeof activeChapIdx === "number" && Number.isFinite(activeChapIdx)) curRadioChapIdx = activeChapIdx;
   else activeChapIdx = curRadioChapIdx;
   const chaps = DATA.radio.chapters || [];
-  const jpVid = (DATA.radio && DATA.radio.jp_video && DATA.radio.jp_video.video_url) ? DATA.radio.jp_video : null;
+  const jpVid = (!DATA.retire_video_ui && DATA.radio && DATA.radio.jp_video && DATA.radio.jp_video.video_url) ? DATA.radio.jp_video : null;
   const spkList = (DATA.radio && Array.isArray(DATA.radio.speaking_prompts)) ? DATA.radio.speaking_prompts : [];
   const rvMeta = DATA.retire_radio_review_ui ? null : getReviewClosingChapMeta();
   const fbDone = !!getTodayRadioFeedback();
@@ -26104,6 +26108,7 @@ let rvSpeakQuietMode = (() => {
 })();
 
 function getRadioJpVideo() {
+  if (DATA.retire_video_ui) return null;
   return (DATA.radio && DATA.radio.jp_video && DATA.radio.jp_video.video_url) ? DATA.radio.jp_video : null;
 }
 
@@ -44447,59 +44452,66 @@ if (rvCleanHtml.includes('rv-cinema')) {
   throw new Error('Self-test 13 failed: decoupled flashcard still rendered legacy .rv-cinema!');
 }
 sb.closeRadioReview();
-// Dedicated All-Japanese Daily Short Video Theater
+// Dedicated All-Japanese Daily Short Video Theater (permanently retired when DATA.retire_video_ui is true)
 const jpv = sb.getRadioJpVideo();
-if (!jpv || !jpv.video_url || !jpv.vtt_url || !Array.isArray(jpv.cues) || jpv.cues.length < 10 || !Array.isArray(jpv.target_words) || jpv.target_words.length < 8) {
-  throw new Error('Self-test 13 failed: DATA.radio.jp_video missing or incomplete: ' + JSON.stringify(jpv && {url: jpv.video_url, cues: jpv.cues && jpv.cues.length, words: jpv.target_words && jpv.target_words.length}));
-}
 sb.renderRadioChapters(0);
 const chapHtml13 = (els['radio-chap-pills'] && els['radio-chap-pills'].innerHTML) || '';
-if (!chapHtml13.includes('id="radio-jpv-chap"') || (!chapHtml13.includes('历史影像') && !chapHtml13.includes('日语短片'))) {
-  throw new Error('Self-test 13 failed: chapter bar missing decoupled 历史影像 / 日语短片 tab!');
+if (vm.runInNewContext('!!DATA.retire_video_ui', sb)) {
+  if (jpv !== null) {
+    throw new Error('Self-test 13 failed: getRadioJpVideo() must return null when RETIRE_VIDEO_UI is true!');
+  }
+  if (chapHtml13.includes('id="radio-jpv-chap"') || chapHtml13.includes('历史影像') || chapHtml13.includes('日语短片')) {
+    throw new Error('Self-test 13 failed: retired video button #radio-jpv-chap leaked into chapter bar!');
+  }
+} else {
+  if (!jpv || !jpv.video_url || !jpv.vtt_url || !Array.isArray(jpv.cues) || jpv.cues.length < 10 || !Array.isArray(jpv.target_words) || jpv.target_words.length < 8) {
+    throw new Error('Self-test 13 failed: DATA.radio.jp_video missing or incomplete: ' + JSON.stringify(jpv && {url: jpv.video_url, cues: jpv.cues && jpv.cues.length, words: jpv.target_words && jpv.target_words.length}));
+  }
+  if (!chapHtml13.includes('id="radio-jpv-chap"') || (!chapHtml13.includes('历史影像') && !chapHtml13.includes('日语短片'))) {
+    throw new Error('Self-test 13 failed: chapter bar missing decoupled 历史影像 / 日语短片 tab!');
+  }
+  sb.openRadioJpVideo();
+  sb.switchJpVideoViewMode('summary');
+  const jpvHtml = (els['radio-review-stage'] && els['radio-review-stage'].innerHTML) || '';
+  if (!jpvHtml.includes('jpv-frame') || !jpvHtml.includes('jpv-sub-ja') || !jpvHtml.includes('jpv-scrub-rail') || !jpvHtml.includes('jpv-thumb-bar') || !jpvHtml.includes('日中字幕') || jpvHtml.includes('—')) {
+    throw new Error('Self-test 13 failed: All-Japanese Short Video Theater missing core controls or contains em dash!');
+  }
+  sb.openJpVideoWordsSheet();
+  const jpvWordsHtml13 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
+  if (!jpvWordsHtml13.includes('jpv-chip') || jpvWordsHtml13.includes('—')) {
+    throw new Error('Self-test 13 failed: JP Video words bottom sheet missing jpv-chip buttons or contains em dash!');
+  }
+  sb.closeModal();
+  sb.cycleJpVideoSubMode();
+  if (!els['jpv-sub-stage'].classList.contains('ja-only')) {
+    throw new Error('Self-test 13 failed: cycleJpVideoSubMode bi->ja did not set ja-only!');
+  }
+  sb.cycleJpVideoSubMode();
+  if (!els['jpv-sub-stage'].classList.contains('sub-hidden')) {
+    throw new Error('Self-test 13 failed: cycleJpVideoSubMode ja->off did not set sub-hidden!');
+  }
+  sb.cycleJpVideoSubMode();
+  if (els['jpv-sub-stage'].classList.contains('ja-only') || els['jpv-sub-stage'].classList.contains('sub-hidden')) {
+    throw new Error('Self-test 13 failed: cycleJpVideoSubMode off->bi did not restore bilingual subtitles!');
+  }
+  sb.toggleJpVideoSpeed();
+  if (els['jpv-spd-btn'].textContent !== '0.85x') {
+    throw new Error('Self-test 13 failed: toggleJpVideoSpeed did not switch to 0.85x!');
+  }
+  sb.toggleJpVideoSpeed();
+  if (els['jpv-spd-tag'].textContent !== '1.1x') {
+    throw new Error('Self-test 13 failed: toggleJpVideoSpeed did not switch to 1.1x!');
+  }
+  sb.toggleJpVideoSpeed();
+  sb.seekJpVideoToWord(jpv.target_words[0].word);
+  sb.openJpVideoFullscreen();
+  const jpvFsHtml = (els['jpv-fs-overlay'] && els['jpv-fs-overlay'].innerHTML) || '';
+  if (!els['jpv-fs-overlay'].classList.contains('open') || !jpvFsHtml.includes('jpv-fs-slot') || !jpvFsHtml.includes('jpv-fs-sub-ja') || !jpvFsHtml.includes('jpv-fs-scrub-rail')) {
+    throw new Error('Self-test 13 failed: landscape JP video theater overlay missing slot, subtitles, or scrub rail!');
+  }
+  sb.closeJpVideoLandscape();
+  sb.closeRadioReview();
 }
-sb.openRadioJpVideo();
-sb.switchJpVideoViewMode('summary');
-const jpvHtml = (els['radio-review-stage'] && els['radio-review-stage'].innerHTML) || '';
-if (!jpvHtml.includes('jpv-frame') || !jpvHtml.includes('jpv-sub-ja') || !jpvHtml.includes('jpv-scrub-rail') || !jpvHtml.includes('jpv-thumb-bar') || !jpvHtml.includes('日中字幕') || jpvHtml.includes('—')) {
-  throw new Error('Self-test 13 failed: All-Japanese Short Video Theater missing core controls or contains em dash!');
-}
-sb.openJpVideoWordsSheet();
-const jpvWordsHtml13 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
-if (!jpvWordsHtml13.includes('jpv-chip') || jpvWordsHtml13.includes('—')) {
-  throw new Error('Self-test 13 failed: JP Video words bottom sheet missing jpv-chip buttons or contains em dash!');
-}
-sb.closeModal();
-// Cycle subtitle modes: bi -> ja -> off -> bi
-sb.cycleJpVideoSubMode();
-if (!els['jpv-sub-stage'].classList.contains('ja-only')) {
-  throw new Error('Self-test 13 failed: cycleJpVideoSubMode bi->ja did not set ja-only!');
-}
-sb.cycleJpVideoSubMode();
-if (!els['jpv-sub-stage'].classList.contains('sub-hidden')) {
-  throw new Error('Self-test 13 failed: cycleJpVideoSubMode ja->off did not set sub-hidden!');
-}
-sb.cycleJpVideoSubMode();
-if (els['jpv-sub-stage'].classList.contains('ja-only') || els['jpv-sub-stage'].classList.contains('sub-hidden')) {
-  throw new Error('Self-test 13 failed: cycleJpVideoSubMode off->bi did not restore bilingual subtitles!');
-}
-// Speed toggle 1x -> 0.85x -> 1.1x -> 1x & word-jump seek
-sb.toggleJpVideoSpeed();
-if (els['jpv-spd-btn'].textContent !== '0.85x') {
-  throw new Error('Self-test 13 failed: toggleJpVideoSpeed did not switch to 0.85x!');
-}
-sb.toggleJpVideoSpeed();
-if (els['jpv-spd-tag'].textContent !== '1.1x') {
-  throw new Error('Self-test 13 failed: toggleJpVideoSpeed did not switch to 1.1x!');
-}
-sb.toggleJpVideoSpeed();
-sb.seekJpVideoToWord(jpv.target_words[0].word);
-sb.openJpVideoFullscreen();
-const jpvFsHtml = (els['jpv-fs-overlay'] && els['jpv-fs-overlay'].innerHTML) || '';
-if (!els['jpv-fs-overlay'].classList.contains('open') || !jpvFsHtml.includes('jpv-fs-slot') || !jpvFsHtml.includes('jpv-fs-sub-ja') || !jpvFsHtml.includes('jpv-fs-scrub-rail')) {
-  throw new Error('Self-test 13 failed: landscape JP video theater overlay missing slot, subtitles, or scrub rail!');
-}
-sb.closeJpVideoLandscape();
-sb.closeRadioReview();
 
 // Self-test 14: Adaptive Engine v7.0 Closed-Loop Invariants (Blind-Front Review Pass + Transfer-Variant Retry + Confusion Cue + Vocab Spacing)
 // 14.1 Blind-front radio review pass after >=1.2s MUST record verified "听后复盘:过" (not 快过存疑!)
@@ -45420,28 +45432,30 @@ if (!els['radio-view'].classList.contains('nav-from-left')) {
   throw new Error('Self-test 31 failed: moving left vocab->radio must apply nav-from-left');
 }
 
-// Self-test 32 (v87 SLA): Kadota Shadowing (0.85x/1.0x/1.1x + blind veil + single-line loop + SHAD telemetry) & 4/3/2 Fluency Retell
+// Self-test 32 (v87 SLA): Kadota Shadowing (skipped when video UI retired) & 4/3/2 Fluency Retell
 sb.switchMode('radio', false);
-sb.openRadioJpVideo();
-const spds32 = [];
-for (let k = 0; k < 3; k++) { sb.toggleJpVideoSpeed(); spds32.push(vm.runInNewContext('jpvSpeed', sb)); }
-if (!spds32.includes(1.1) || !spds32.includes(0.85) || !spds32.includes(1.0)) {
-  throw new Error('Self-test 32 failed: JP video speed must cycle through 1.0/0.85/1.1x, got ' + JSON.stringify(spds32));
+if (!vm.runInNewContext('!!DATA.retire_video_ui', sb)) {
+  sb.openRadioJpVideo();
+  const spds32 = [];
+  for (let k = 0; k < 3; k++) { sb.toggleJpVideoSpeed(); spds32.push(vm.runInNewContext('jpvSpeed', sb)); }
+  if (!spds32.includes(1.1) || !spds32.includes(0.85) || !spds32.includes(1.0)) {
+    throw new Error('Self-test 32 failed: JP video speed must cycle through 1.0/0.85/1.1x, got ' + JSON.stringify(spds32));
+  }
+  sb.toggleJpVideoShadowMode();
+  const shadHtml32 = (els['radio-review-stage'] && els['radio-review-stage'].innerHTML) || '';
+  if (!shadHtml32.includes('shadow-blind') || !shadHtml32.includes('jpv-shadow-bar') || !shadHtml32.includes('单句循环') || shadHtml32.includes('—')) {
+    throw new Error('Self-test 32 failed: Shadowing mode UI missing blind veil or loop controls');
+  }
+  sb.toggleJpVideoShadowLoop();
+  if (!vm.runInNewContext('jpvShadowLoop === true', sb)) {
+    throw new Error('Self-test 32 failed: toggleJpVideoShadowLoop did not activate');
+  }
+  sb.markJpVideoShadowDone();
+  if (!vm.runInNewContext('isJpVideoShadowDoneToday()', sb)) {
+    throw new Error('Self-test 32 failed: markJpVideoShadowDone did not persist');
+  }
+  sb.toggleJpVideoShadowMode();
 }
-sb.toggleJpVideoShadowMode();
-const shadHtml32 = (els['radio-review-stage'] && els['radio-review-stage'].innerHTML) || '';
-if (!shadHtml32.includes('shadow-blind') || !shadHtml32.includes('jpv-shadow-bar') || !shadHtml32.includes('单句循环') || shadHtml32.includes('—')) {
-  throw new Error('Self-test 32 failed: Shadowing mode UI missing blind veil or loop controls');
-}
-sb.toggleJpVideoShadowLoop();
-if (!vm.runInNewContext('jpvShadowLoop === true', sb)) {
-  throw new Error('Self-test 32 failed: toggleJpVideoShadowLoop did not activate');
-}
-sb.markJpVideoShadowDone();
-if (!vm.runInNewContext('isJpVideoShadowDoneToday()', sb)) {
-  throw new Error('Self-test 32 failed: markJpVideoShadowDone did not persist');
-}
-sb.toggleJpVideoShadowMode();
 sb.openRetell432Modal();
 const retHtml32 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
 if (!retHtml32.includes('4/3/2 提速复述') || !retHtml32.includes('60秒') || !retHtml32.includes('45秒') || !retHtml32.includes('30秒') || retHtml32.includes('—')) {
@@ -46002,9 +46016,13 @@ if (gpods37.length > 0) {
   }
   sb.switchMode('radio', false);
   sb.switchRadioChannel('sleep');
-  sb.openRadioJpVideo();
+  if (vm.runInNewContext('!!DATA.retire_video_ui', sb)) {
+    sb.openRadioSpeaking(0);
+  } else {
+    sb.openRadioJpVideo();
+  }
   if (!els['radio-sleep-stage'].classList.contains('hidden') || els['radio-subnav'].style.display !== 'none') {
-    throw new Error('Self-test 40 failed: entering JP Video from sleep channel leaked #radio-sleep-stage or #radio-subnav');
+    throw new Error('Self-test 40 failed: entering radio overlay from sleep channel leaked #radio-sleep-stage or #radio-subnav');
   }
   sb.closeRadioReview();
   if (els['radio-subnav'].style.display === 'none' || els['radio-sleep-stage'].classList.contains('hidden')) {
@@ -46030,8 +46048,8 @@ if (gpods37.length > 0) {
   sb.closeModal();
 }
 
-// Self-test 41 (v99 + v132 + v139 real-historical-footage-first): Kawase Hasui Real Historical Footage Theater + Summary Switch + True Landscape Mode
-{
+// Self-test 41 (v99 + v132 + v139 + v157): Video UI Retired cleanly when DATA.retire_video_ui is true
+if (!vm.runInNewContext('!!DATA.retire_video_ui', sb)) {
   sb.switchMode('radio', false);
   sb.openRadioJpVideo();
   const jpvStage41 = (els['radio-review-stage'] && els['radio-review-stage'].innerHTML) || '';
@@ -46089,6 +46107,13 @@ if (gpods37.length > 0) {
     if (!hasRealYt41 && jpv41) jpv41.archival_youtube = origYt41 || [];
   }
   sb.closeRadioReview();
+} else {
+  sb.switchMode('radio', false);
+  sb.renderRadioChapters(0);
+  const chapHtml41 = (els['radio-chap-pills'] && els['radio-chap-pills'].innerHTML) || '';
+  if (sb.getRadioJpVideo() !== null || chapHtml41.includes('radio-jpv-chap')) {
+    throw new Error('Self-test 41 failed: retired video tab still rendered when RETIRE_VIDEO_UI is true!');
+  }
 }
 
 // Self-test 42 (v100): Gentle Japanese Bedtime Story Sanctuary ("睡前故事" · Optional · Zero Check-in · 7-channel mutex)
@@ -47433,7 +47458,7 @@ vm.runInNewContext(`(() => {
   }
 })()`, sb);
 
-// Self-test 62 (v142): Retire 语法微课 UI + Real Historical Footage First ("历史影像" Theater)
+// Self-test 62 (v142 + v157): Retire 语法微课 UI + Retire Video UI ("历史影像 / 日语短片")
 if (html.includes('id="rsub-gpod"')) {
   throw new Error('Self-test 62 failed: retired #rsub-gpod tab must not appear in #radio-subnav');
 }
@@ -47442,7 +47467,17 @@ vm.runInNewContext(`(() => {
     throw new Error('Self-test 62 failed: GPOD_LIST must be empty when RETIRE_GPOD_UI is enabled');
   }
   const jpv62 = getRadioJpVideo();
-  if (jpv62 && Array.isArray(jpv62.archival_youtube) && jpv62.archival_youtube.length > 0) {
+  if (DATA.retire_video_ui) {
+    if (jpv62 !== null) {
+      throw new Error('Self-test 62 failed: getRadioJpVideo() must return null when DATA.retire_video_ui is true');
+    }
+    switchMode('radio', false);
+    renderRadioChapters(0);
+    const pills62 = (document.getElementById('radio-chap-pills') && document.getElementById('radio-chap-pills').innerHTML) || '';
+    if (pills62.includes('radio-jpv-chap')) {
+      throw new Error('Self-test 62 failed: retired video button #radio-jpv-chap must not render!');
+    }
+  } else if (jpv62 && Array.isArray(jpv62.archival_youtube) && jpv62.archival_youtube.length > 0) {
     switchMode('radio', false);
     openRadioJpVideo();
     if (jpvViewMode !== 'archive') {

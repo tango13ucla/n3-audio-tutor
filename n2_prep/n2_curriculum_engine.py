@@ -46,6 +46,11 @@ from n2_radio_vol2_3 import (
     SALON_STORIES_N2_VOL2,
     SALON_STORIES_N2_VOL3,
 )
+from n2_radio_vol3_onoue_v51 import (
+    N2_VOL3_ONOUE_METADATA,
+    N2_VOL3_ONOUE_VISUAL_TOPICS,
+    SALON_STORIES_N2_VOL3_ONOUE,
+)
 try:
     from n2_variant_bank import N2_CURATED_VARIANTS_BY_ID
 except Exception:
@@ -1288,6 +1293,7 @@ N2_CURATED_VISUAL_TOPICS: dict[str, dict[str, list[str]]] = {
     },
     **N2_VOL2_CHENGDU_VISUAL_TOPICS,
     **N2_VOL2_3_VISUAL_TOPICS,
+    **N2_VOL3_ONOUE_VISUAL_TOPICS,
 }
 
 N2_CURATED_JP_VIDEO_SCRIPTS: dict[str, dict[str, Any]] = {
@@ -1334,8 +1340,7 @@ N2_CURATED_JP_VIDEO_SCRIPTS: dict[str, dict[str, Any]] = {
 _CURATED_N2_VOLUMES: dict[int, tuple[dict[str, Any], list[dict[str, Any]]]] = {
     1: (N2_VOL1_METADATA, SALON_STORIES_N2_VOL1),
     2: (N2_VOL2_CHENGDU_METADATA, SALON_STORIES_N2_VOL2_CHENGDU),
-    3: (N2_VOL2_METADATA, SALON_STORIES_N2_VOL2),
-    4: (N2_VOL3_METADATA, SALON_STORIES_N2_VOL3),
+    3: (N2_VOL3_ONOUE_METADATA, SALON_STORIES_N2_VOL3_ONOUE),
 }
 
 

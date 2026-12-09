@@ -319,7 +319,11 @@ jobs:
             timeout 180 sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2
             timeout 180 sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg fonts-noto-cjk
             pip install --timeout 30 --retries 3 --quiet -U numpy scipy pillow edge-tts certifi google-genai pykakasi jieba
-            python run_brain_algorithm.py --radio-only
+            if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+              FORCE_RADIO_REGEN=1 python run_brain_algorithm.py --radio-only
+            else
+              python run_brain_algorithm.py --radio-only
+            fi
           elif [ "$ACTION_MODE" = "full" ]; then
             timeout 180 sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2
             timeout 180 sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg fonts-noto-cjk

@@ -1266,7 +1266,8 @@ def test_v46_stereo_cognitive_n2_long_horizon_guard() -> None:
     for n2_day in (1, 2, 3):
         bundle = n2ce.get_n2_radio_stories_for_day(n2_day)
         stories = bundle.get("stories") or []
-        assert len(stories) == 6, f"N2 Day {n2_day} must provide 6 curated stories, got {len(stories)}"
+        expected_n = 4 if n2_day == 3 else 6
+        assert len(stories) == expected_n, f"N2 Day {n2_day} must provide {expected_n} curated stories, got {len(stories)}"
         for st in stories:
             for spk, txt in st["turns"]:
                 if spk in ("W", "D", "X"):
@@ -3376,7 +3377,7 @@ def test_v139_retire_gpod_and_historical_footage_first_guard() -> None:
         "selectYtArchivalClip",
         "switchJpVideoViewMode",
         "strict-origin-when-cross-origin",
-        "Self-test 62 (v142)",
+        "Self-test 62",
     ):
         assert sym in bh_src, f"build_html.py missing v142 historical theater symbol: {sym}"
 
@@ -3761,19 +3762,24 @@ def test_v147_adversarial_sre_resilience_guard() -> None:
 
 
 def test_v49_n2_triple_listening_echo_and_dual_read_guard() -> None:
-    """Gate 58 (v49): Permanently guard 《锵锵三人行》 N2 Triple-Listening (end-of-act 1-min N2 echo, slow-then-natural dual read & real quotes, next-day 40s pure-JA opener) starting 2026-12-09 while keeping 2026-12-08 locked."""
+    """Gate 58 (v51): Permanently guard 《锵锵三人行》 N2 Sweet-Spot Mid-Story Woven Listening (-26% ultra-slow JA -> -8% immediate vivid ZH -> -22% slow repeat JA, zero end-of-act drill wall, zero cold yesterday opener, 100% anchor insertion) starting 2026-12-09 while keeping 2026-12-08 locked."""
     import asyncio
     import subprocess
     import generate_daily_radio as gdr
     import n2_radio_listening_engine as n2le
-    from n2_prep.n2_radio_vol2_3 import SALON_STORIES_N2_VOL2, SALON_STORIES_N2_VOL3
+    from n2_prep.n2_radio_vol3_onoue_v51 import SALON_STORIES_N2_VOL3_ONOUE
 
-    # 1. Start date guard: 2026-12-08 MUST stay locked off; 2026-12-09+ MUST activate cleanly
-    assert not n2le.is_n2_triple_enabled("2026-12-08"), "N2 Triple-Listening must NOT alter locked 2026-12-08!"
-    assert n2le.is_n2_triple_enabled("2026-12-09"), "N2 Triple-Listening must activate on 2026-12-09!"
-    assert n2le.is_n2_triple_enabled("2026-12-10"), "N2 Triple-Listening must activate on 2026-12-10!"
+    # 1. Start date guard & v51 switches
+    assert not n2le.is_n2_triple_enabled("2026-12-08"), "N2 Listening must NOT alter locked 2026-12-08!"
+    assert n2le.is_n2_triple_enabled("2026-12-09"), "N2 Listening must activate on 2026-12-09!"
+    assert n2le.is_n2_triple_enabled("2026-12-10"), "N2 Listening must activate on 2026-12-10!"
+    assert n2le.ENABLE_END_OF_ACT_DRILL is False, "v51 must disable boring end-of-act drill wall!"
+    assert n2le.ENABLE_COLD_YESTERDAY_OPENER is False, "v51 must disable cold zero-Chinese yesterday opener!"
+    assert n2le.SLOW_JA_RATE == "-26%", f"v51 slow rate must be -26%, got {n2le.SLOW_JA_RATE}"
+    assert n2le.REPEAT_JA_RATE == "-22%", f"v51 repeat rate must be -22%, got {n2le.REPEAT_JA_RATE}"
+    assert n2le.ZH_EXPLAIN_RATE == "-8%", f"v51 zh explain rate must be -8%, got {n2le.ZH_EXPLAIN_RATE}"
 
-    # 2. Pure Tokyo native voices (-18% slow / -2% natural) with zero Mandarin crossover
+    # 2. Pure Tokyo native voices (-26% slow / -22% repeat) + vivid Mandarin (-8%)
     orig_et = gdr.edge_tts
     gdr.edge_tts = None
     try:
@@ -3784,86 +3790,68 @@ def test_v49_n2_triple_listening_echo_and_dual_read_guard() -> None:
     for vk in ("W_JA_SLOW", "D_JA_SLOW", "X_JA_SLOW", "ECHO_JA_F_SLOW", "ECHO_JA_M_SLOW"):
         assert vk in vmap, f"Missing slow N2 voice key: {vk}"
         assert vmap[vk][0].startswith("ja-JP-"), f"{vk} must use pure Tokyo ja-JP voice, got {vmap[vk]}"
-        assert vmap[vk][1] == "-18%", f"{vk} slow rate must be -18%, got {vmap[vk]}"
-    for vk in ("W_JA_NAT", "D_JA_NAT", "X_JA_NAT", "ECHO_JA_F_NAT", "ECHO_JA_M_NAT"):
-        assert vk in vmap, f"Missing natural N2 voice key: {vk}"
+        assert vmap[vk][1] == "-26%", f"{vk} slow rate must be -26%, got {vmap[vk]}"
+    for vk in ("W_JA_REPEAT", "D_JA_REPEAT", "X_JA_REPEAT", "ECHO_JA_F_REPEAT", "ECHO_JA_M_REPEAT"):
+        assert vk in vmap, f"Missing repeat N2 voice key: {vk}"
         assert vmap[vk][0].startswith("ja-JP-"), f"{vk} must use pure Tokyo ja-JP voice, got {vmap[vk]}"
-        assert vmap[vk][1] == "-2%", f"{vk} natural N2 rate must be -2%, got {vmap[vk]}"
+        assert vmap[vk][1] == "-22%", f"{vk} repeat rate must be -22%, got {vmap[vk]}"
+    for vk in ("ECHO_ZH_D", "ECHO_ZH_W"):
+        assert vk in vmap and vmap[vk][1] == "-8%", f"{vk} zh rate must be -8%, got {vmap.get(vk)}"
     assert vmap["ECHO_JA_F_SLOW"][0] != vmap["ECHO_JA_M_SLOW"][0], "Echo voices must preserve Tokyo female/male HVPT contrast"
 
-    # 3. Verify all 12 curated acts (2026-12-09 Vol.2 & 2026-12-10 Vol.3) carry >=8 N2 echo beats in JA->ZH->JA cadence & matched real-person quotes
-    for st in SALON_STORIES_N2_VOL2 + SALON_STORIES_N2_VOL3:
+    # 3. Verify all 4 acts of 2026-12-09 Onoue Nui flagship carry mandatory-ZH mid-story anchors emitting JA_SLOW -> ZH -> JA_REPEAT
+    total_anchors = 0
+    for ci, st in enumerate(SALON_STORIES_N2_VOL3_ONOUE):
         sid = st["id"]
-        beats = n2le.sanitize_n2_echo_beats(st.get("n2_echo_beats") or [])
-        assert len(beats) >= 8, f"{sid} must carry >=8 curated N2 echo beats for extended ending (got {len(beats)})"
-        act_evs = n2le.build_act_n2_echo_events(beats, ch_idx=0, is_world_finale=bool(st.get("is_world_finale")))
-        speech_keys = [k for k, _ in act_evs if k != "PAUSE"]
-        # speech_keys[0] is host intro; then Pass 1 has len(beats) triples of (JA_SLOW, ZH, JA_NAT)
-        assert speech_keys[0].startswith("ECHO_ZH_"), f"{sid} echo must open with warm host cue, got {speech_keys[0]}"
-        for bi in range(len(beats)):
-            k1, k2, k3 = speech_keys[1 + bi * 3 : 1 + (bi + 1) * 3]
-            assert k1 in ("ECHO_JA_F_SLOW", "ECHO_JA_M_SLOW"), f"{sid} beat {bi} must start with slow JA, got {k1}"
-            assert k2 in ("ECHO_ZH_D", "ECHO_ZH_W"), f"{sid} beat {bi} must follow with ZH, got {k2}"
-            assert k3 in ("ECHO_JA_F_NAT", "ECHO_JA_M_NAT"), f"{sid} beat {bi} must close with natural JA, got {k3}"
-            assert k1[8] == k3[8], f"{sid} beat {bi} slow/natural speaker gender mismatch: {k1} vs {k3}"
-        # Pass 2 follows with pure-JA cue + len(beats) continuous natural-speed JA beats
-        p2_start = 1 + len(beats) * 3
-        assert speech_keys[p2_start].startswith("ECHO_ZH_"), f"{sid} missing Pass-2 transition cue"
-        p2_tail = speech_keys[p2_start + 1 :]
-        assert len(p2_tail) == len(beats) and all(k in ("ECHO_JA_F_NAT", "ECHO_JA_M_NAT") for k in p2_tail), (
-            f"{sid} Pass-2 must be pure continuous natural JA ({len(beats)} beats), got {p2_tail}"
+        assert n2le.build_act_n2_echo_events([{"zh": "测试中文句。", "ja": "テストの日本語です。", "gender": "F"}], ch_idx=ci) == [], (
+            "v51 build_act_n2_echo_events must return [] by default (zero end-of-act drill wall)!"
         )
-
-        anchors = n2le.sanitize_n2_quote_anchors(st.get("n2_quote_anchors") or [])
-        assert len(anchors) >= 1, f"{sid} missing real-person Japanese quote anchor"
-        turns_blob = "\n".join(str(t[1]) for t in st["turns"])
+        anchors = n2le.sanitize_n2_quote_anchors(st.get("n2_quote_anchors") or [], require_zh=True)
+        assert len(anchors) >= 1, f"{sid} missing v51 mid-story JA->ZH->JA anchors!"
+        total_anchors += len(anchors)
         for anc in anchors:
-            assert anc["after_turn_contains"] in turns_blob, f"{sid} quote anchor `{anc['after_turn_contains']}` not found in turns!"
+            assert anc.get("zh") and len(anc["zh"]) >= 4, f"{sid} anchor missing mandatory vivid zh: {anc}"
+            q_evs = n2le.build_quote_anchor_events(anc, ch_idx=ci)
+            q_keys = [k for k, _ in q_evs if k != "PAUSE"]
+            assert len(q_keys) == 3, f"{sid} anchor must emit exactly 3 speech beats (SLOW JA -> ZH -> REPEAT JA), got {q_keys}"
+            assert q_keys[0] in ("ECHO_JA_F_SLOW", "ECHO_JA_M_SLOW"), f"{sid} beat 0 must be slow JA, got {q_keys}"
+            assert q_keys[1] in ("ECHO_ZH_D", "ECHO_ZH_W"), f"{sid} beat 1 must be immediate Mandarin ZH, got {q_keys}"
+            assert q_keys[2] in ("ECHO_JA_F_REPEAT", "ECHO_JA_M_REPEAT"), f"{sid} beat 2 must be slow repeat JA, got {q_keys}"
+            assert q_keys[0][8] == q_keys[2][8], f"{sid} slow/repeat Tokyo speaker gender mismatch: {q_keys}"
+        # Also verify fallback insertion guarantees 100% hit rate even if vocab swap mutates a turn
+        _flat, _per_t, hits = gdr.expand_story_turns_with_n2(
+            st["turns"], enable_n2_slow_dual=True, quote_anchors=anchors, ch_idx=ci, is_world_finale=bool(st.get("is_world_finale"))
+        )
+        assert hits == len(anchors), f"{sid} dropped quote anchor! expected {len(anchors)}, got {hits}"
+    assert total_anchors == 12, f"Expected 12 mid-story woven anchors across 4 acts, got {total_anchors}"
 
-        if st.get("is_world_finale"):
-            split_i = n2le.find_world_finale_echo_split_index(st["turns"])
-            assert 4 <= split_i <= len(st["turns"]) - 6, f"{sid} world finale echo split_i={split_i} would intrude on pure-Chinese fade-out!"
-
-    # 4. Verify Feature #2a dual-read expansion on standalone N2 sentences
+    # 4. Verify standalone N2 dual-read uses SLOW (-26%) -> REPEAT (-22%)
     evs_dual = gdr.expand_turn_events(
         "D",
-        "夕张只好申请财政重建： ざいせいさいけんだんたいになるほかない 。",
+        "名门银行也可能会闯大祸： おおきなふしょうじをおこしかねない 。",
         enable_n2_slow_dual=True,
     )
     keys_dual = [k for k, _ in evs_dual]
-    assert "D_JA_SLOW" in keys_dual and "D_JA_NAT" in keys_dual, f"Feature #2a slow+natural dual read failed: {evs_dual}"
+    assert "D_JA_SLOW" in keys_dual and "D_JA_REPEAT" in keys_dual, f"v51 slow+repeat dual read failed: {evs_dual}"
 
-    # 5. Verify Feature #3 yesterday echo archive is seeded for 2026-12-08 so 2026-12-09 fires immediately
+    # 5. Verify cold yesterday opener stays off by default
     y_evs, y_meta = n2le.build_yesterday_echo_events("2026-12-09")
-    assert y_evs and y_meta.get("from_date") == "2026-12-08" and y_meta.get("beat_count", 0) >= 5, (
-        f"2026-12-09 Feature #3 yesterday echo missing 2026-12-08 seed: {y_meta}"
-    )
-    assert all(k in ("W_JAB", "W_MID", "PAUSE", "ECHO_JA_F_NAT", "ECHO_JA_M_NAT") for k, _ in y_evs), (
-        "Feature #3 yesterday echo must stay pure natural-speed Japanese with only Wentao's brief intro/outro"
-    )
+    assert y_evs == [] and y_meta == {}, f"v51 cold yesterday opener must stay disabled by default, got {y_meta}"
 
-    # 6. End-to-end dry-test verification on 2026-12-09 & 2026-12-10
-    for test_d in ("2026-12-09", "2026-12-10"):
-        res = subprocess.run(
-            [sys.executable, str(BASE_DIR / "generate_daily_radio.py"), "--dry-test", "--dry-date", test_d],
-            cwd=str(BASE_DIR),
-            capture_output=True,
-            text=True,
-            timeout=90,
-        )
-        assert res.returncode == 0, f"generate_daily_radio --dry-test {test_d} failed:\n{res.stdout}\n{res.stderr}"
-        assert "N2 Triple-Listening: act_echoes=6" in res.stdout, (
-            f"Expected 6 act echoes on {test_d}, got:\n{res.stdout}"
-        )
-        assert "quote_anchors=" in res.stdout and "quote_anchors=0" not in res.stdout, (
-            f"Expected matched real-person quote anchors on {test_d}, got:\n{res.stdout}"
-        )
-        if test_d == "2026-12-09":
-            assert "yesterday_echo=2026-12-08 (6 beats)" in res.stdout, (
-                f"Expected 2026-12-08 yesterday echo on 2026-12-09, got:\n{res.stdout}"
-            )
+    # 6. End-to-end dry-test verification on 2026-12-09
+    res = subprocess.run(
+        [sys.executable, str(BASE_DIR / "generate_daily_radio.py"), "--dry-test", "--dry-date", "2026-12-09"],
+        cwd=str(BASE_DIR),
+        capture_output=True,
+        text=True,
+        timeout=90,
+    )
+    assert res.returncode == 0, f"generate_daily_radio --dry-test 2026-12-09 failed:\n{res.stdout}\n{res.stderr}"
+    assert "act_echoes=0" in res.stdout, f"Expected act_echoes=0 in v51, got:\n{res.stdout}"
+    assert "quote_anchors=12" in res.stdout, f"Expected quote_anchors=12 on 2026-12-09, got:\n{res.stdout}"
+    assert "yesterday_echo=none (0 beats)" in res.stdout, f"Expected yesterday_echo=none on 2026-12-09, got:\n{res.stdout}"
 
-    print("[PASS 58/59] v50 《锵锵三人行》 N2 Triple-Listening (6 extended JA->ZH->JA act echoes x 8 beats + slow-natural quotes + 40s yesterday opener + 2026-12-08 lock) verified!")
+    print("[PASS 58/64] v51 《锵锵三人行》 Mid-Story Sweet-Spot Woven Engine (-26% JA -> -8% ZH -> -22% JA, 12 anchors, zero end-of-act drill, zero cold opener) verified!")
 
 
 def test_v148_n2_new_grammar_hall_and_teach_first_guard() -> None:
@@ -4114,7 +4102,55 @@ def test_v156_sw_integrity_zero_conflict_markers_and_vocab_queue_stability_guard
     assert "urgent.concat(" not in ens_body, "Gate 63 failed: ensureVocabSession re-introduced mid-session urgent.concat queue ping-pong bug!"
     m_micro = re.search(r"function canUseMicroListening\(qObj\)\s*\{.*?\n\}", bh_src, re.S)
     assert m_micro and "intensive_dictation" in m_micro.group(0), "Gate 63 failed: canUseMicroListening must never hijack intensive_dictation cards!"
-    print("[PASS 63/63] v156 Zero merge-conflict markers, clean sw.js, idempotent vocab queue & intensive_dictation immunity verified!")
+    print("[PASS 63/64] v156 Zero merge-conflict markers, clean sw.js, idempotent vocab queue & intensive_dictation immunity verified!")
+
+
+def test_v157_retire_video_and_v51_sweetspot_radio_guard() -> None:
+    """Gate 64 (v157): Guard permanent retirement of daily video UI/synthesis, v51 mid-story sweet-spot 4-act Onoue Nui flagship aligned with canonical daily N2 grammar (〜かねない / 〜限り（は）), and manual workflow_dispatch FORCE_RADIO_REGEN."""
+    import generate_daily_radio as gdr
+    from n2_prep.n2_radio_vol3_onoue_v51 import N2_VOL3_ONOUE_METADATA, SALON_STORIES_N2_VOL3_ONOUE
+
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 157, f"Gate 64 failed: SW_CACHE_NAME must be >= v157, got {m_sw}"
+    assert "RETIRE_VIDEO_UI = True" in bh_src, "Gate 64 failed: build_html.py must set RETIRE_VIDEO_UI = True!"
+    assert getattr(gdr, "RETIRE_JP_VIDEO", False) is True, "Gate 64 failed: generate_daily_radio.py must set RETIRE_JP_VIDEO = True!"
+
+    # Verify compiled index.html has retire_video_ui=true and zero jp_video payload leaked
+    idx_path = BASE_DIR / "index.html"
+    if idx_path.exists():
+        idx_txt = idx_path.read_text(encoding="utf-8")
+        m_data = re.search(r"const DATA\s*=\s*(\{.*?\});", idx_txt, re.S)
+        if m_data:
+            d_obj = json.loads(m_data.group(1))
+            assert d_obj.get("retire_video_ui") is True, "Gate 64 failed: DATA.retire_video_ui must be true!"
+            assert not (d_obj.get("radio") or {}).get("jp_video"), "Gate 64 failed: DATA.radio.jp_video must be stripped when video is retired!"
+
+    # Verify 2026-12-09 Onoue Nui v51 flagship metadata & script hygiene
+    assert N2_VOL3_ONOUE_METADATA.get("has_fast_news") is True, "Gate 64 failed: Onoue Nui metadata must declare has_fast_news=True!"
+    assert set(N2_VOL3_ONOUE_METADATA.get("new_grammar_ids") or []) == {"N2G-007", "N2G-015"}, (
+        f"Gate 64 failed: 2026-12-09 episode must align with canonical N2G-007 & N2G-015, got {N2_VOL3_ONOUE_METADATA.get('new_grammar_ids')}"
+    )
+    assert len(SALON_STORIES_N2_VOL3_ONOUE) == 4, f"Gate 64 failed: expected 4 tight acts, got {len(SALON_STORIES_N2_VOL3_ONOUE)}"
+    for st in SALON_STORIES_N2_VOL3_ONOUE:
+        for ti, (spk, txt) in enumerate(st["turns"]):
+            assert "—" not in txt, f"Gate 64 failed: em dash in {st['id']} turn {ti}"
+            assert not re.search(r"哈哈|噗|倒计时", txt), f"Gate 64 failed: banned token in {st['id']} turn {ti}"
+            assert not re.search(r"[\u4e00-\u9fff][\u3040-\u30ff]+|[\u3040-\u30ff]+[\u4e00-\u9fff]", txt), (
+                f"Gate 64 failed: Kanji+Kana glue in {st['id']} turn {ti}: {txt}"
+            )
+            assert not re.search(r"(?<![A-Za-z-])\d+(?![A-Za-z])", txt), (
+                f"Gate 64 failed: bare digit in {st['id']} turn {ti}: {txt}"
+            )
+        if st.get("is_world_finale"):
+            for ti, (_s, txt) in enumerate(st["turns"][-10:]):
+                assert not re.search(r"[\u3040-\u30ff]", txt), f"Gate 64 failed: kana leaked into final 10 pure-Chinese turns: {txt}"
+
+    wf_src = (BASE_DIR / ".github" / "workflows" / "daily-n3-brain.yml").read_text(encoding="utf-8")
+    assert "FORCE_RADIO_REGEN=1 python run_brain_algorithm.py --radio-only" in wf_src, (
+        "Gate 64 failed: daily-n3-brain.yml manual radio_only dispatch must pass FORCE_RADIO_REGEN=1!"
+    )
+    print("[PASS 64/64] v157 Video Permanently Retired + v51 Mid-Story Sweet-Spot 4-Act Onoue Nui (canonical N2G-007/N2G-015) + FORCE_RADIO_REGEN verified!")
 
 
 def main() -> int:
@@ -4181,7 +4217,8 @@ def main() -> int:
     test_v151_vocab_two_mode_and_undo_guard()
     test_v154_canonical_grammar_and_richer_grok_guard()
     test_v156_sw_integrity_zero_conflict_markers_and_vocab_queue_stability_guard()
-    print("[ALL PASS] tests_ci_guard.py 63/63 gates green!")
+    test_v157_retire_video_and_v51_sweetspot_radio_guard()
+    print("[ALL PASS] tests_ci_guard.py 64/64 gates green!")
     return 0
 
 

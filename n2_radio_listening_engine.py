@@ -48,38 +48,51 @@ ECHO_ARCHIVE_PATH = os.path.join(AUDIO_DIR, "radio_n2_echo_archive.json")
 # Strictly activates starting 2026-12-09 so 2026-12-08 and earlier episodes remain 100% locked.
 N2_TRIPLE_START_DATE = "2026-12-09"
 
-# Acoustic pacing calibrated by real-ear audition (2026-12-08)
-SLOW_JA_RATE = "-18%"
-NAT_JA_RATE = "-2%"
+# v51 Sweet-Spot Mid-Story Woven Architecture (2026-12-09 listener calibration):
+#   - Kill the boring 25-min end-of-act drill wall & cold zero-Chinese yesterday opener.
+#   - Weave ultra-slow clear Tokyo native JA (-26%) -> immediate vivid Mandarin (-8%)
+#     -> repeated slow clear Tokyo native JA (-22%) RIGHT INSIDE the juicy story banter!
+ENABLE_END_OF_ACT_DRILL = False
+ENABLE_COLD_YESTERDAY_OPENER = False
 
-PAUSE_AFTER_FIRST_JA = 0.88
-PAUSE_AFTER_ZH_CUE = 0.68
-PAUSE_AFTER_SECOND_JA = 1.32
+SLOW_JA_RATE = "-26%"
+REPEAT_JA_RATE = "-22%"
+NAT_JA_RATE = "-2%"
+ZH_EXPLAIN_RATE = "-8%"
+
+PAUSE_AFTER_FIRST_JA = 0.78
+PAUSE_AFTER_ZH_CUE = 0.62
+PAUSE_AFTER_SECOND_JA = 1.08
 PAUSE_BETWEEN_NAT_BEATS = 0.82
 PAUSE_BETWEEN_YESTERDAY_BEATS = 0.86
-PAUSE_DUAL_LEAD = 0.55
-PAUSE_DUAL_MID = 0.85
-PAUSE_DUAL_TAIL = 0.55
+PAUSE_DUAL_LEAD = 0.45
+PAUSE_DUAL_MID = 0.72
+PAUSE_DUAL_TAIL = 0.50
 
-# Rotating warm host intros & Pass-2 cues (zero Azure word-split seams, zero em-dashes)
+PAUSE_QUOTE_LEAD = 0.45
+PAUSE_QUOTE_AFTER_SLOW = 0.65
+PAUSE_QUOTE_AFTER_ZH = 0.55
+PAUSE_QUOTE_TAIL = 0.50
+
+# Rotating warm host intros & Pass-2 cues (kept only for explicit legacy `force=True` callers)
 _ACT_ECHO_INTROS: tuple[tuple[str, str], ...] = (
-    ("ECHO_ZH_D", "这一段画面感太强了，咱们趁热，把刚才的故事用日语慢慢过一遍耳朵。每句先听日语，再听中文，最后按正常语速再听一遍。"),
-    ("ECHO_ZH_W", "聊完这一幕，咱们趁热放慢节奏，一句一句先听日语，再对中文，再按正常语速重听一遍，把这几个画面彻底留进耳朵里。"),
+    ("ECHO_ZH_D", "这一段画面感太强了，咱们趁热，把刚才的故事用日语慢慢过一遍耳朵。每句先听日语，再听中文，最后再慢听一遍。"),
+    ("ECHO_ZH_W", "聊完这一幕，咱们趁热放慢节奏，一句一句先听日语，再对中文，再重听一遍，把这几个画面彻底留进耳朵里。"),
     ("ECHO_ZH_D", "趁刚才的故事还热乎，咱们把这幕里最耐嚼的几句日语，按一遍日语、一遍中文、再一遍日语的节奏，慢慢听透。"),
-    ("ECHO_ZH_W", "切进下一段之前，咱们照例留一段日文回味。每句先盲听日语，再听中文印证，最后正常语速顺一遍。"),
-    ("ECHO_ZH_D", "这一段的细节真耐嚼，咱们趁热用日语把整个脉络再走一遍。先听日语，再对中文，最后听一遍原速日语。"),
+    ("ECHO_ZH_W", "切进下一段之前，咱们照例留一段日文回味。每句先盲听日语，再听中文印证，最后再顺一遍。"),
+    ("ECHO_ZH_D", "这一段的细节真耐嚼，咱们趁热用日语把整个脉络再走一遍。先听日语，再对中文，最后再听一遍。"),
 )
 
 _WORLD_ECHO_INTRO: tuple[str, str] = (
     "ECHO_ZH_D",
-    "临收尾闲聊前，咱们趁热把刚才这盘全球大棋用日语慢慢过一遍耳朵。每句先听日语，再对中文，再按正常语速听一遍。",
+    "临收尾闲聊前，咱们趁热把刚才这盘全球大棋用日语慢慢过一遍耳朵。每句先听日语，再对中文，再重听一遍。",
 )
 
 _PASS2_CUES: tuple[tuple[str, str], ...] = (
-    ("ECHO_ZH_D", "好，现在去掉中文，把刚才这一整段用正常语速连着纯听一遍。"),
-    ("ECHO_ZH_W", "接下来不加中文，咱们把这几句连成一整段，正常语速纯日语再听一遍。"),
+    ("ECHO_ZH_D", "好，现在去掉中文，把刚才这一整段连着纯听一遍。"),
+    ("ECHO_ZH_W", "接下来不加中文，咱们把这几句连成一整段，纯日语再听一遍。"),
     ("ECHO_ZH_D", "现在去掉中文，闭着眼把刚才这一段纯日语从头到尾顺一遍。"),
-    ("ECHO_ZH_W", "好，每一句都听透了，现在不插中文，正常语速连着走完这一段。"),
+    ("ECHO_ZH_W", "好，每一句都听透了，现在不插中文，连着走完这一段。"),
 )
 
 _PII_RE = re.compile(
@@ -93,7 +106,7 @@ _BAD_JA_TTS_KANJI_RE = re.compile(r"[熙麓嬢俩咱啥嘛哪儿]")
 
 
 def is_n2_triple_enabled(today_str: str, imm_profile: dict[str, Any] | None = None) -> bool:
-    """Activate N2 Triple-Listening starting 2026-12-09 (while still in bilingual climb < 72% JA)."""
+    """Activate N2 Mid-Story Woven Listening starting 2026-12-09 (while still in bilingual climb < 75% JA)."""
     if str(today_str or "")[:10] < N2_TRIPLE_START_DATE:
         return False
     if isinstance(imm_profile, dict) and float(imm_profile.get("ja_ratio", 0.15)) >= 0.75:
@@ -139,47 +152,67 @@ def sanitize_n2_echo_beats(raw_beats: Any) -> list[dict[str, str]]:
     return out[:10]
 
 
-def sanitize_n2_quote_anchors(raw_anchors: Any) -> list[dict[str, str]]:
-    """Validate and normalize mid-banter real-person Japanese quote anchors."""
+def sanitize_n2_quote_anchors(raw_anchors: Any, require_zh: bool = True) -> list[dict[str, str]]:
+    """
+    Validate and normalize v51 mid-story Japanese quote & N2 study anchors.
+    Every anchor plays right inside the story as:
+      Ultra-slow Tokyo JA (-26%) -> Immediate vivid Mandarin (-8%) -> Repeated slow Tokyo JA (-22%).
+    Up to 6 woven moments per act; mandatory non-empty `zh` by default so Japanese is NEVER left untranslated!
+    """
     if not isinstance(raw_anchors, list):
         return []
     out: list[dict[str, str]] = []
-    for item in raw_anchors:
+    for idx, item in enumerate(raw_anchors):
         if not isinstance(item, dict):
             continue
-        after_sub = str(item.get("after_turn_contains") or "").strip()
+        after_sub = str(item.get("after_turn_contains") or "").replace("——", "，").replace("—", "，").strip()
         ja = str(item.get("ja") or "").replace("——", "、").replace("—", "、").strip()
-        gender = str(item.get("gender") or "M").strip().upper()
+        zh = str(item.get("zh") or "").replace("——", "，").replace("—", "，").strip()
+        gender = str(item.get("gender") or ("F" if idx % 2 == 0 else "M")).strip().upper()
+        kind = str(item.get("kind") or "quote").strip().lower()
+        if kind not in ("quote", "n2_study"):
+            kind = "quote"
         speaker_zh = str(item.get("speaker_zh") or "").replace("—", "").strip()
-        if not after_sub or len(ja) < 8 or not re.search(r"[\u3040-\u30ff]", ja):
+        zh_spk = str(item.get("zh_spk") or "").strip()
+        if len(ja) < 5 or not re.search(r"[\u3040-\u30ff]", ja):
             continue
-        if _BAD_JA_TTS_KANJI_RE.search(ja) or _PII_RE.search(ja) or _PII_RE.search(after_sub):
+        if require_zh and len(zh) < 3:
+            continue
+        if _BAD_JA_TTS_KANJI_RE.search(ja) or _PII_RE.search(ja) or _PII_RE.search(zh) or _PII_RE.search(after_sub):
             continue
         if ja[-1] not in "。！？":
             ja = ja + "。"
+        if zh and zh[-1] not in "。！？":
+            zh = zh + "。"
         if gender not in ("F", "M"):
-            gender = "M"
-        ent = {"after_turn_contains": after_sub, "ja": ja, "gender": gender}
+            gender = "F" if idx % 2 == 0 else "M"
+        ent: dict[str, str] = {
+            "after_turn_contains": after_sub,
+            "ja": ja,
+            "zh": zh,
+            "gender": gender,
+            "kind": kind,
+        }
         if speaker_zh:
             ent["speaker_zh"] = speaker_zh
+        if zh_spk in ("ECHO_ZH_D", "ECHO_ZH_W"):
+            ent["zh_spk"] = zh_spk
         out.append(ent)
-    return out[:3]
+    return out[:6]
 
 
 def build_act_n2_echo_events(
     beats: list[dict[str, str]],
     ch_idx: int = 0,
     is_world_finale: bool = False,
+    force: bool = False,
 ) -> list[tuple[str, object]]:
     """
-    Feature #1: Build extended end-of-act N2 listening echo events (`一遍日文 → 一遍中文 → 一遍日文`):
-      - Pass 1 (逐句日→中→日):
-          Slow clear N2 Tokyo Japanese (-18%) -> 0.88s blind-ear breath
-          -> Warm plain Mandarin (-11%) -> 0.68s
-          -> Natural N2 Tokyo Japanese (-2%, same speaker) -> 1.32s breath
-      - Pass 2 (整段去中文纯日文自然连播):
-          Zero-Chinese continuous natural N2 listening speed (-2%, 0.82s between beats)
+    End-of-act drill wall is DISABLED by default in v51 (`ENABLE_END_OF_ACT_DRILL = False`).
+    Japanese + immediate Chinese + slow repeat now live organically mid-story via `build_quote_anchor_events`.
     """
+    if not ENABLE_END_OF_ACT_DRILL and not force:
+        return []
     clean_beats = sanitize_n2_echo_beats(beats)
     if len(clean_beats) < 2:
         return []
@@ -190,48 +223,61 @@ def build_act_n2_echo_events(
     evs.append(("PAUSE", 0.70))
 
     zh_spk = "ECHO_ZH_D" if (ch_idx % 2 == 0 or is_world_finale) else "ECHO_ZH_W"
-    # Pass 1: Beat-by-beat JA slow (-18%) -> ZH (-11%) -> JA natural (-2%)
     for b in clean_beats:
         g = b["gender"]
         evs.append((f"ECHO_JA_{g}_SLOW", b["ja"]))
         evs.append(("PAUSE", PAUSE_AFTER_FIRST_JA))
         evs.append((zh_spk, b["zh"]))
         evs.append(("PAUSE", PAUSE_AFTER_ZH_CUE))
-        evs.append((f"ECHO_JA_{g}_NAT", b["ja"]))
+        evs.append((f"ECHO_JA_{g}_REPEAT", b["ja"]))
         evs.append(("PAUSE", PAUSE_AFTER_SECOND_JA))
 
-    # Pass 2: Immediate pure-Japanese continuous N2 listening pass (zero Chinese!)
     p2_spk, p2_txt = _PASS2_CUES[ch_idx % len(_PASS2_CUES)]
     evs.append((p2_spk, p2_txt))
     evs.append(("PAUSE", 0.62))
     for i, b in enumerate(clean_beats):
         g = b["gender"]
-        evs.append((f"ECHO_JA_{g}_NAT", b["ja"]))
+        evs.append((f"ECHO_JA_{g}_REPEAT", b["ja"]))
         evs.append(("PAUSE", PAUSE_BETWEEN_NAT_BEATS if i + 1 < len(clean_beats) else 0.78))
 
     return evs
 
 
-def build_quote_anchor_events(anchor: dict[str, str]) -> list[tuple[str, object]]:
+def build_quote_anchor_events(anchor: dict[str, str], ch_idx: int = 0) -> list[tuple[str, object]]:
     """
-    Feature #2b: Real-person Japanese original quote played right after host's Chinese quote:
-      0.55s -> Slow clear Tokyo native (-18%) -> 0.85s -> Natural N2 speed (-2%) -> 0.55s
+    v51 Mid-Story Woven Sweet Spot (Quotes & Today's N2 Study Moments):
+      0.45s -> Ultra-slow clear Tokyo native JA (-26%)
+      -> 0.65s -> Immediate vivid plain Mandarin (-8%)
+      -> 0.55s -> Repeated slow clear Tokyo native JA (-22%)
+      -> 0.50s -> Hosts jump right back into the banter!
     """
     ja = str(anchor.get("ja") or "").strip()
+    zh = str(anchor.get("zh") or "").strip()
     if not ja:
         return []
     if ja[-1] not in "。！？":
         ja = ja + "。"
+    if zh and zh[-1] not in "。！？":
+        zh = zh + "。"
     g = str(anchor.get("gender") or "M").strip().upper()
     if g not in ("F", "M"):
         g = "M"
-    return [
-        ("PAUSE", PAUSE_DUAL_LEAD),
+    zh_spk = str(anchor.get("zh_spk") or "").strip()
+    if zh_spk not in ("ECHO_ZH_D", "ECHO_ZH_W"):
+        zh_spk = "ECHO_ZH_D" if (ch_idx % 2 == 0) else "ECHO_ZH_W"
+    evs: list[tuple[str, object]] = [
+        ("PAUSE", PAUSE_QUOTE_LEAD),
         (f"ECHO_JA_{g}_SLOW", ja),
-        ("PAUSE", PAUSE_DUAL_MID),
-        (f"ECHO_JA_{g}_NAT", ja),
-        ("PAUSE", PAUSE_DUAL_TAIL),
     ]
+    if zh:
+        evs.append(("PAUSE", PAUSE_QUOTE_AFTER_SLOW))
+        evs.append((zh_spk, zh))
+        evs.append(("PAUSE", PAUSE_QUOTE_AFTER_ZH))
+    else:
+        evs.append(("PAUSE", PAUSE_DUAL_MID))
+    evs.append((f"ECHO_JA_{g}_REPEAT", ja))
+    evs.append(("PAUSE", PAUSE_QUOTE_TAIL))
+    return evs
 
 
 def find_world_finale_echo_split_index(raw_turns: list[tuple[str, object]]) -> int:
@@ -303,13 +349,15 @@ def get_yesterday_echo_entry(
 def build_yesterday_echo_events(
     today_str: str,
     archive_path: str = ECHO_ARCHIVE_PATH,
+    force: bool = False,
 ) -> tuple[list[tuple[str, object]], dict[str, Any]]:
     """
-    Feature #3: Next-day 40-second Pure-Japanese N2 Yesterday Echo opener.
-    Opens authentically with Wentao ("《锵锵三人行》。"), introduces yesterday's topic in 1 sentence,
-    replays yesterday's 5-6 N2 Japanese beats at natural N2 listening speed (-2%, ZERO Chinese),
-    and hands straight into today's Story 0.
+    Cold zero-Chinese 40-second yesterday opener is DISABLED by default in v51
+    (`ENABLE_COLD_YESTERDAY_OPENER = False`) so the episode jumps straight into
+    lively banter with slow JA -> ZH -> repeat JA woven organically mid-story.
     """
+    if not ENABLE_COLD_YESTERDAY_OPENER and not force:
+        return [], {}
     prev_date, entry = get_yesterday_echo_entry(today_str, archive_path=archive_path)
     if not prev_date or not entry:
         return [], {}
@@ -329,7 +377,7 @@ def build_yesterday_echo_events(
     ]
     for i, b in enumerate(beats):
         g = b["gender"]
-        evs.append((f"ECHO_JA_{g}_NAT", b["ja"]))
+        evs.append((f"ECHO_JA_{g}_REPEAT", b["ja"]))
         evs.append(("PAUSE", PAUSE_BETWEEN_YESTERDAY_BEATS if i + 1 < len(beats) else 0.78))
 
     evs.append(("W_MID", "好，昨日回音听完，咱们直接进今天的故事。"))
@@ -348,18 +396,23 @@ def collect_episode_archive_entry(
     today_str: str,
     story_blocks: list[dict[str, Any]],
 ) -> dict[str, Any] | None:
-    """Pick 1 vivid N2 sentence from each act (5-6 total) to power tomorrow's 40s pure-JA opener."""
+    """Pick 1 vivid N2 sentence from each act (5-6 total) for archive continuity."""
     picked: list[dict[str, str]] = []
     seen_ja: set[str] = set()
     tabs: list[str] = []
     n2_pts: list[str] = []
 
-    # Round-robin across non-live-news story blocks first, then fill up to 6
     ordered_blocks = [
         b for b in story_blocks if not str(b.get("id") or "").startswith("live_nhk_news_")
     ] + [
         b for b in story_blocks if str(b.get("id") or "").startswith("live_nhk_news_")
     ]
+
+    def _block_candidates(b: dict[str, Any]) -> list[dict[str, str]]:
+        cands = sanitize_n2_quote_anchors(b.get("n2_quote_anchors") or [])
+        if not cands:
+            cands = sanitize_n2_echo_beats(b.get("n2_echo_beats") or [])
+        return cands
 
     for b in ordered_blocks:
         tab = str(b.get("short_tab") or "").strip()
@@ -369,9 +422,8 @@ def collect_episode_archive_entry(
             ps = str(pid).strip()
             if ps.startswith("N2G-") and ps not in n2_pts:
                 n2_pts.append(ps)
-        beats = sanitize_n2_echo_beats(b.get("n2_echo_beats") or [])
-        for bt in beats:
-            if bt["ja"] not in seen_ja:
+        for bt in _block_candidates(b):
+            if bt.get("ja") and bt.get("zh") and bt["ja"] not in seen_ja:
                 seen_ja.add(bt["ja"])
                 picked.append({
                     "zh": bt["zh"],
@@ -382,11 +434,10 @@ def collect_episode_archive_entry(
         if len(picked) >= 6:
             break
 
-    # If fewer than 5 acts had beats, take a second beat from earlier acts to reach 5-6
     if len(picked) < 5:
         for b in ordered_blocks:
-            for bt in sanitize_n2_echo_beats(b.get("n2_echo_beats") or []):
-                if bt["ja"] not in seen_ja:
+            for bt in _block_candidates(b):
+                if bt.get("ja") and bt.get("zh") and bt["ja"] not in seen_ja:
                     seen_ja.add(bt["ja"])
                     picked.append({
                         "zh": bt["zh"],

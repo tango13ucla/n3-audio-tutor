@@ -1213,19 +1213,18 @@ def run_morning_prepare() -> int:
 
     if is_post_n3 and not has_curated_n2_today:
         today_n2_auto_ids = [sid for sid in existing_ids if str(sid).startswith(f"n2_auto_{day_compact}_")]
-        if len(today_n2_auto_ids) < 4:
+        if len(today_n2_auto_ids) < 2:
             catalog_topics = _load_unused_public_memory_topics(existing_ids | recent_played, existing_titles)
-            # Prioritize Cross-Border Japan mirror topics first during N2/N1!
+            # Prioritize high-drama human stories & Cross-Border Japan mirror topics during N2/N1!
             catalog_topics.sort(key=lambda x: 0 if x[0] == "跨国镜像" else 1)
-            topic_themes = catalog_topics[:2] if catalog_topics else [
-                ("跨国镜像", "日本百年制造业与全球供应链深度碰撞的真实历史与当代启示", n2_target_labels[:2]),
-                ("地方纵深", "非京阪东日本地方城市如何在时代巨变中走出独立格调的真实档案", n2_target_labels[:2]),
+            topic_themes = catalog_topics[:1] if catalog_topics else [
+                ("昭和奇案", "真实发生在日本社会与商界、极具戏剧张力与人性反差的传奇档案", n2_target_labels[:2]),
             ]
             newly_built = []
-            for idx_t in range(4):
-                base_label, base_desc, base_targets = topic_themes[(idx_t // 2) % len(topic_themes)]
-                part_no = (idx_t % 2) + 1
-                part_tag = "上半场真实历史铺陈与悬念" if part_no == 1 else "下半场关键转折与今天日本及世界的余波"
+            for idx_t in range(2):
+                base_label, base_desc, base_targets = topic_themes[0]
+                part_no = idx_t + 1
+                part_tag = "上半场：人物登场、荒诞细节与时代现场" if part_no == 1 else "下半场：高潮反转、真实原话与人性余波"
                 cid = f"n2_auto_{day_compact}_{idx_t + 1}"
                 if cid in existing_ids:
                     continue

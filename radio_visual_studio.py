@@ -3265,13 +3265,13 @@ async def build_episode_visuals_async(
     speaking_prompts: list[dict[str, Any]],
     audio_mp3_path: str,
     imm_vocab_report: dict[str, Any] | None = None,
+    skip_jp_video: bool = False,
 ) -> dict[str, Any]:
     """
     Native-async v4.0 NHK Cinema Studio pipeline:
       1. Chapter documentary posters (`img/ch_0.jpg` .. `img/ch_5.jpg`) at 1280x720 HD
-      2. Beat-matched HD moving video clips + museum/editorial stills (perceptually deduplicated & audited)
-      3. ONE cohesive ~95s 720p HD stereo ALL-JAPANESE documentary (`video/daily_jp_story.mp4` + `.vtt`)
-      4. Native Japanese studio model MP3s (`audio/spk_0.mp3`, `audio/spk_1.mp3`) for speaking cards.
+      2. Optional beat-matched HD moving video clips + 720p documentary (skipped when `skip_jp_video=True`)
+      3. Native Japanese studio model MP3s (`audio/spk_0.mp3`, `audio/spk_1.mp3`) for speaking cards.
     """
     ffmpeg_bin = _find_ffmpeg()
     if not ffmpeg_bin:
@@ -3307,7 +3307,7 @@ async def build_episode_visuals_async(
     is_mock_ffmpeg = os.path.basename(ffmpeg_bin) == "true"
     storyboard_id = ""
     yt_archive_id = ""
-    if not is_mock_ffmpeg:
+    if not is_mock_ffmpeg and not skip_jp_video:
         for blk in story_blocks:
             sid = str(blk.get("id") or "").strip()
             if not storyboard_id and sid in CURATED_BEAT_STORYBOARDS:
@@ -3323,7 +3323,7 @@ async def build_episode_visuals_async(
         curated_posters = dict(raw_curated_posters)
 
     try:
-        # 1. Fetch chapter posters + backup stills (+ HD video clips when not driven by a curated storyboard)
+        # 1. Fetch chapter posters (+ backup stills/video clips only when jp_video is active)
         for blk in story_blocks:
             ch_idx = int(blk.get("chapter", 0))
             shots: list[str] = []
@@ -3339,14 +3339,15 @@ async def build_episode_visuals_async(
                         if w >= 640 and h >= 360:
                             shots.append(p_raw)
 
-            if len(shots) < (1 if storyboard_id else 4):
+            want_stills = 1 if (storyboard_id or skip_jp_video) else 4
+            if len(shots) < want_stills:
                 extra = _download_chapter_shots(
                     blk, tmpdir, used_hashes, ffmpeg_bin=ffmpeg_bin,
-                    want=(2 if storyboard_id else 4),
+                    want=(1 if skip_jp_video else (2 if storyboard_id else 4)),
                 )
                 shots.extend(extra)
 
-            if not storyboard_id:
+            if not storyboard_id and not skip_jp_video:
                 clips = _download_chapter_archival_clips(
                     blk, tmpdir, used_clip_keys, ffmpeg_bin=ffmpeg_bin, want=2, clip_dur=9.5
                 )
@@ -3395,25 +3396,27 @@ async def build_episode_visuals_async(
                 sp["demo_audio"] = ""
         await _synth_speaking_prompt_audios(speaking_prompts, ver_tag)
 
-        # 4. Build today's cohesive 720p HD stereo ALL-JAPANESE Documentary Short Video
-        target_words = _collect_daily_target_words(imm_vocab_report, review_items)
-        jp_script = _resolve_jp_video_script(story_blocks, target_words, review_items, today_str=today_str)
-        jp_video = await _build_jp_documentary_video(
-            script=jp_script,
-            chapter_shots=chapter_shots,
-            chapter_posters=chapter_posters,
-            target_words=target_words,
-            review_items=review_items,
-            today_str=today_str,
-            ver_tag=ver_tag,
-            tmpdir=tmpdir,
-            ffmpeg_bin=ffmpeg_bin,
-            chapter_clips=chapter_clips,
-            storyboard_id=storyboard_id,
-            chapters_meta=chapters_meta,
-            yt_archive_id=yt_archive_id,
-            story_blocks=story_blocks,
-        )
+        # 4. Build today's cohesive 720p HD stereo ALL-JAPANESE Documentary Short Video (unless retired)
+        jp_video = None
+        if not skip_jp_video:
+            target_words = _collect_daily_target_words(imm_vocab_report, review_items)
+            jp_script = _resolve_jp_video_script(story_blocks, target_words, review_items, today_str=today_str)
+            jp_video = await _build_jp_documentary_video(
+                script=jp_script,
+                chapter_shots=chapter_shots,
+                chapter_posters=chapter_posters,
+                target_words=target_words,
+                review_items=review_items,
+                today_str=today_str,
+                ver_tag=ver_tag,
+                tmpdir=tmpdir,
+                ffmpeg_bin=ffmpeg_bin,
+                chapter_clips=chapter_clips,
+                storyboard_id=storyboard_id,
+                chapters_meta=chapters_meta,
+                yt_archive_id=yt_archive_id,
+                story_blocks=story_blocks,
+            )
 
         # 5. Build `story_arts` gallery for main player cover & chapter posters
         for blk in story_blocks:
@@ -3433,9 +3436,13 @@ async def build_episode_visuals_async(
         artwork_url = chapter_posters.get(0) or (story_arts[0]["img"] if story_arts else "")
         arch_n = int((jp_video or {}).get("archival_clip_count") or 0)
         jp_info = (
-            f"jp_video={jp_video['duration_label']} {jp_video.get('resolution','720p')} "
-            f"({len(jp_video['target_words'])} words, {jp_video['shot_count']} shots, {arch_n} moving clips)"
-            if jp_video else "jp_video=none"
+            "jp_video=retired"
+            if skip_jp_video
+            else (
+                f"jp_video={jp_video['duration_label']} {jp_video.get('resolution','720p')} "
+                f"({len(jp_video['target_words'])} words, {jp_video['shot_count']} shots, {arch_n} moving clips)"
+                if jp_video else "jp_video=none"
+            )
         )
         spk_aud = sum(1 for sp in speaking_prompts if sp.get("model_audio"))
         print(
