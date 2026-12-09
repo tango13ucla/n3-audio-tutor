@@ -4588,3 +4588,13 @@
 {"id": "VAR-V06", "point": "うっかり", "choice": "しっかり", "correct": "true", "ask_again": "false", "ts": "2026-12-09T06:24:35.000Z"}
 {"id": "GPT_WEAK:行く", "point": "行く", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-08T20:51:08-08:00", "choice": "ChatGPT待补"}
 {"id": "GPT_LOG:2026-12-07:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-08T20:52:08-08:00", "choice": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"}
+{"id": "N2R-017", "point": "出世", "choice": "しゅっせい", "correct": "false", "ask_again": "false", "ts": "2026-12-09T06:31:00.000Z"}
+{"id": "N2R-005", "point": "不採算", "choice": "ふさいさん", "correct": "true", "ask_again": "false", "ts": "2026-12-09T06:31:06.000Z"}
+{"id": "LK:締め切り", "point": "VAR9-14", "choice": "締め切り", "correct": "true", "ask_again": "false", "ts": "2026-12-09T06:31:14.000Z"}
+{"id": "VAR9-14", "point": "ぎりぎり", "choice": "ぎりぎり", "correct": "true", "ask_again": "false", "ts": "2026-12-09T06:31:19.000Z"}
+{"id": "N2R-017", "point": "出世", "choice": "しゅせ", "correct": "false", "ask_again": "false", "ts": "2026-12-09T06:31:28.000Z"}
+{"id": "N2R-017", "point": "出世", "choice": "しゅせ", "correct": "false", "ask_again": "false", "ts": "2026-12-09T06:31:31.000Z"}
+{"id": "N2R-017", "point": "出世", "choice": "しゅつせ", "correct": "false", "ask_again": "false", "ts": "2026-12-09T06:31:34.000Z"}
+{"id": "N2R-017", "point": "出世", "choice": "しゅっせ", "correct": "true", "ask_again": "false", "ts": "2026-12-09T06:31:37.000Z"}
+{"id": "GPT_WEAK:行く", "point": "行く", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-08T20:51:08-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_LOG:2026-12-07:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-08T20:52:08-08:00", "choice": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"}
