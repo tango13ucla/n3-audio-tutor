@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796834794,
+  "updatedAt": 1796837821,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -7288,16 +7288,17 @@
     },
     "2026-12-09": {
       "resetAt": 0,
-      "radioMaxSec": 0,
+      "radioMaxSec": 1612,
       "radioPos": [
-        0,
-        0
+        1611,
+        1796837821
       ],
-      "radioSig": "",
+      "radioSig": "2036e207",
       "greenAt": {},
       "retestAt": {},
       "learning": {},
-      "sched": {}
+      "sched": {},
+      "radioChapEng": "3:100:476:0:0:10,3:100:562:0:0:10,3:100:543:0:0:10,2:8:31:0:0:10,0:0:0:0:0:10,0:0:0:0:0:10,0:0:0:0:0:10"
     }
   },
   "masteryOverrides": {
@@ -11281,62 +11282,6 @@
   },
   "records": [
     {
-      "id": "SPK:W-省く",
-      "point": "省く",
-      "choice": "试读:没事，先听口诀记一遍",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:17:13.000Z"
-    },
-    {
-      "id": "VC-工夫",
-      "point": "工夫",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:17:37.000Z"
-    },
-    {
-      "id": "SPK:W-工夫",
-      "point": "工夫",
-      "choice": "试读:先听一遍口诀与读音",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:17:37.000Z"
-    },
-    {
-      "id": "VC-傾向",
-      "point": "傾向",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:17:55.000Z"
-    },
-    {
-      "id": "SPK:W-傾向",
-      "point": "傾向",
-      "choice": "试读:和「けいこう」有点偏，听示范跟读一遍",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:17:55.000Z"
-    },
-    {
-      "id": "VC-象徴",
-      "point": "象徴",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:18:07.000Z"
-    },
-    {
-      "id": "SPK:W-象徴",
-      "point": "象徴",
-      "choice": "试读:和「しょうちょう」有点偏，听示范跟读",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:18:07.000Z"
-    },
-    {
       "id": "VC-うっかり",
       "point": "うっかり",
       "choice": "记词:没记住",
@@ -13679,6 +13624,62 @@
       "correct": "true",
       "ask_again": "false",
       "ts": "2026-12-09T06:31:37.000Z"
+    },
+    {
+      "id": "ENG:RADIO:live_nhk_news_2026-12-09",
+      "point": "今日新闻",
+      "choice": "略听(6%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T17:03:07.000Z"
+    },
+    {
+      "id": "ENG:RADIO:live_nhk_news_2026-12-09",
+      "point": "今日新闻",
+      "choice": "认真听(73%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T17:08:22.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2_s1_news_fallback",
+      "point": "夕张警示",
+      "choice": "略听(5%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T17:11:02.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2_s1_news_fallback",
+      "point": "夕张警示",
+      "choice": "认真听(72%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T17:19:49.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2_s2a",
+      "point": "曼谷七十一",
+      "choice": "略听(5%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T17:22:56.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2_s2a",
+      "point": "曼谷七十一",
+      "choice": "认真听(73%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T17:33:57.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_v2_s2b",
+      "point": "大阪店主",
+      "choice": "略听(6%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T17:36:55.000Z"
     }
   ]
 }
