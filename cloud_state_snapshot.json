@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796796686,
+  "updatedAt": 1796797477,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -7075,24 +7075,36 @@
       "resetAt": 0,
       "radioMaxSec": 2351,
       "radioPos": [
-        2349,
-        1796796676
+        0,
+        1796796949
       ],
       "radioSig": "bb7b5ec9",
       "greenAt": {
         "N3-H27": 1796749189,
         "N2R-018": 1796749193,
         "N2G-006": 1796749207,
-        "N2R-002": 1796795750,
+        "N2R-002": 1796797039,
         "N2R-006": 1796795761,
-        "N2G-003": 1796795793
+        "N2G-003": 1796795793,
+        "N3-H49": 1796796895,
+        "N2R-004": 1796796918,
+        "N2G-004": 1796797034,
+        "N3-L49": 1796797121,
+        "N2G-001": 1796797157,
+        "N2R-007": 1796797418,
+        "N2R-011": 1796797428,
+        "N3-L23": 1796797448,
+        "V-20261114-06": 1796797475
       },
       "retestAt": {
         "N2G-006": 1796749161,
-        "N2R-002": 1796796239,
+        "N2R-002": 1796796908,
         "N2R-006": 1796791469,
         "N3-H49": 1796795734,
-        "N2R-004": 1796796503
+        "N2R-004": 1796796503,
+        "N3-L23": 1796797407,
+        "N2R-007": 1796797351,
+        "N2R-011": 1796797364
       },
       "learning": {
         "N2G-006": [
@@ -7100,6 +7112,22 @@
           0
         ],
         "N3-H49": [
+          1,
+          0
+        ],
+        "N2R-002": [
+          1,
+          0
+        ],
+        "N3-L23": [
+          2,
+          0
+        ],
+        "N2R-007": [
+          1,
+          0
+        ],
+        "N2R-011": [
           1,
           0
         ]
@@ -7113,32 +7141,32 @@
           1796795718133
         ],
         "N2G-004": [
+          14,
+          5,
           0,
-          1,
           0,
-          0,
-          1796745123743
+          1796796902164
         ],
         "N2G-001": [
+          17,
+          5,
           0,
-          1,
           0,
-          0,
-          1796745123743
+          1796796934489
         ],
         "N2G-006": [
           3,
-          2,
+          3,
           1,
           0,
-          1796749161878
+          1796797460065
         ],
         "N2R-002": [
-          11,
+          14,
           0,
+          1,
           0,
-          0,
-          1796796239131
+          1796796908446
         ],
         "N2R-006": [
           6,
@@ -7160,14 +7188,35 @@
           0,
           0,
           1796796460307
+        ],
+        "N3-L23": [
+          24,
+          0,
+          2,
+          0,
+          1796797407634
+        ],
+        "N2R-007": [
+          22,
+          0,
+          1,
+          0,
+          1796797351867
+        ],
+        "N2R-011": [
+          23,
+          0,
+          1,
+          0,
+          1796797364662
         ]
       },
       "cursor": [
-        "N3-H49",
-        9,
-        "N2G-003",
-        "transitivity",
-        1796795796013
+        "",
+        26,
+        "V-20261114-06",
+        "",
+        1796797477207
       ],
       "speeds": [
         1.0,
@@ -7176,13 +7225,34 @@
       ],
       "tappedWords": [
         "いる",
-        "バックアップ"
+        "バックアップ",
+        "台所",
+        "コップ",
+        "転勤",
+        "道",
+        "坂",
+        "ない",
+        "です",
+        "自転車",
+        "十分",
+        "あれば",
+        "着く",
+        "調達",
+        "稼働",
+        "止まる",
+        "切手",
+        "郵便局",
+        "あ",
+        "キャッシュレス決済",
+        "気をつけて",
+        "揺れる",
+        "手すり"
       ],
       "flashProg": [
-        24,
         28,
-        0,
-        1796796670
+        28,
+        1796796776,
+        1796796776
       ],
       "radioReview": [
         1,
@@ -7190,7 +7260,7 @@
         1796795375
       ],
       "radioDone": 1796790676,
-      "radioChapEng": "3:100:396:0:0:10,3:100:449:0:0:10,3:100:384:0:0:10,3:100:300:0:0:10,3:100:374:0:0:10,3:100:456:0:0:10",
+      "radioChapEng": "3:100:396:0:0:10,3:100:449:0:0:10,3:100:384:0:0:10,3:100:300:0:0:10,3:100:374:0:0:10,3:100:473:0:0:10",
       "mediaEng": {
         "d": [
           "jpdeep_ep03",
@@ -7604,7 +7674,7 @@
     ],
     "うっかり": [
       "wip1:20261208",
-      1796796516
+      1796797475
     ],
     "ぴったり": [
       "wip2:20261201",
@@ -8387,12 +8457,12 @@
       1795592201
     ],
     "N3L-020": [
-      "todo:20261201",
-      1796195249
+      "todo:20261208",
+      1796797448
     ],
     "〜てくる（去做完再回来）": [
-      "todo:20261201",
-      1796195249
+      "todo:20261208",
+      1796797448
     ],
     "V-069": [
       "wip1:20261203",
@@ -8748,7 +8818,7 @@
     ],
     "象徴": [
       "todo:20261208",
-      1796796518
+      1796796918
     ],
     "予算": [
       "done",
@@ -9431,12 +9501,12 @@
       1796195499
     ],
     "N3L-212": [
-      "todo:20261201",
-      1796194744
+      "wip1:20261208",
+      1796797121
     ],
     "数字・時間「〜分もあれば」": [
-      "todo:20261201",
-      1796194744
+      "wip1:20261208",
+      1796797121
     ],
     "する → いたす（謙譲）": [
       "wip1:20261130",
@@ -9556,11 +9626,11 @@
     ],
     "T-013": [
       "todo:20261208",
-      1796795734
+      1796796895
     ],
     "割れる（自）↔ 割る（他）": [
       "todo:20261208",
-      1796795734
+      1796796895
     ],
     "T-040": [
       "wip1:20261130",
@@ -9676,7 +9746,7 @@
     ],
     "象徴（读音狙击）": [
       "todo:20261208",
-      1796796503
+      1796796918
     ],
     "懸念": [
       "wip1:20261208",
@@ -9687,8 +9757,8 @@
       1796711478
     ],
     "〜ざるを得ない": [
-      "wip2:20261207",
-      1796711751
+      "done",
+      1796797157
     ],
     "N2L-001": [
       "todo:20261206",
@@ -9700,11 +9770,11 @@
     ],
     "傾向": [
       "todo:20261208",
-      1796796249
+      1796797039
     ],
     "傾向（读音狙击）": [
       "todo:20261208",
-      1796796239
+      1796797039
     ],
     "N2L-002": [
       "todo:20261207",
@@ -9755,20 +9825,20 @@
       1796795793
     ],
     "〜ないわけにはいかない": [
-      "todo:20261207",
-      1796712555
+      "wip1:20261208",
+      1796797034
     ],
     "〜に伴って / 〜に伴い": [
       "wip1:20261207",
       1796712360
     ],
     "普及": [
-      "todo:20261207",
-      1796713122
+      "todo:20261208",
+      1796797418
     ],
     "普及（读音狙击）": [
-      "todo:20261207",
-      1796713122
+      "todo:20261208",
+      1796797418
     ],
     "〜にしたがって / 〜にしたがい": [
       "todo:20261208",
@@ -9796,7 +9866,7 @@
     ],
     "促進": [
       "todo:20261208",
-      1796796684
+      1796796774
     ],
     "偏見": [
       "todo:20261208",
@@ -9804,7 +9874,7 @@
     ],
     "円滑": [
       "todo:20261208",
-      1796796666
+      1796796762
     ],
     "出世": [
       "todo:20261208",
@@ -9812,11 +9882,19 @@
     ],
     "勘定": [
       "todo:20261208",
-      1796796686
+      1796796776
     ],
     "合図": [
       "todo:20261208",
-      1796796662
+      1796796772
+    ],
+    "把握": [
+      "todo:20261208",
+      1796797428
+    ],
+    "把握（读音狙击）": [
+      "todo:20261208",
+      1796797428
     ]
   },
   "grammarAudit": {
@@ -10747,10 +10825,11 @@
       ]
     },
     "ない": {
-      "count": 1,
-      "last_ts": "2026-11-15",
+      "count": 2,
+      "last_ts": "2026-12-09T06:18:11.000Z",
       "contexts": [
-        "date:2026-11-15"
+        "date:2026-11-15",
+        "VAR14-L30"
       ]
     },
     "しといて": {
@@ -10999,457 +11078,149 @@
       "contexts": [
         "N2V-003"
       ]
+    },
+    "台所": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:12:27.000Z",
+      "contexts": [
+        "N3-H49"
+      ]
+    },
+    "コップ": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:13:06.000Z",
+      "contexts": [
+        "N3-H49"
+      ]
+    },
+    "転勤": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:17:02.000Z",
+      "contexts": [
+        "N2G-004C"
+      ]
+    },
+    "道": {
+      "count": 2,
+      "last_ts": "2026-12-09T06:18:25.000Z",
+      "contexts": [
+        "VAR14-L30"
+      ]
+    },
+    "坂": {
+      "count": 2,
+      "last_ts": "2026-12-09T06:18:26.000Z",
+      "contexts": [
+        "VAR14-L30"
+      ]
+    },
+    "です": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:18:13.000Z",
+      "contexts": [
+        "VAR14-L30"
+      ]
+    },
+    "自転車": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:18:15.000Z",
+      "contexts": [
+        "VAR14-L30"
+      ]
+    },
+    "十分": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:18:18.000Z",
+      "contexts": [
+        "VAR14-L30"
+      ]
+    },
+    "あれば": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:18:20.000Z",
+      "contexts": [
+        "VAR14-L30"
+      ]
+    },
+    "着く": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:18:23.000Z",
+      "contexts": [
+        "VAR14-L30"
+      ]
+    },
+    "調達": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:18:58.000Z",
+      "contexts": [
+        "N2V-001"
+      ]
+    },
+    "稼働": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:19:02.000Z",
+      "contexts": [
+        "N2V-001"
+      ]
+    },
+    "止まる": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:19:10.000Z",
+      "contexts": [
+        "N2V-001"
+      ]
+    },
+    "切手": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:21:16.000Z",
+      "contexts": [
+        "VAR14-L09"
+      ]
+    },
+    "郵便局": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:21:37.000Z",
+      "contexts": [
+        "VAR14-L09"
+      ]
+    },
+    "あ": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:21:37.000Z",
+      "contexts": [
+        "VAR14-L09"
+      ]
+    },
+    "キャッシュレス決済": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:22:23.000Z",
+      "contexts": [
+        "N2R-007"
+      ]
+    },
+    "気をつけて": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:23:14.000Z",
+      "contexts": [
+        "VAR14-L09"
+      ]
+    },
+    "揺れる": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:24:24.000Z",
+      "contexts": [
+        "VAR-V06"
+      ]
+    },
+    "手すり": {
+      "count": 1,
+      "last_ts": "2026-12-09T06:24:28.000Z",
+      "contexts": [
+        "VAR-V06"
+      ]
     }
   },
   "records": [
-    {
-      "id": "N2R-004",
-      "point": "象徴",
-      "choice": "そうちょう",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:35:07.000Z"
-    },
-    {
-      "id": "N2R-001",
-      "point": "懸念",
-      "choice": "けんねん",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:35:21.000Z"
-    },
-    {
-      "id": "N2G-001",
-      "point": "〜ざるを得ない",
-      "choice": "ざるを得ない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:35:34.000Z"
-    },
-    {
-      "id": "N3-H49",
-      "point": "T-013",
-      "choice": "割れて",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:35:54.000Z"
-    },
-    {
-      "id": "N2R-004",
-      "point": "象徴",
-      "choice": "しょうちょう",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:36:03.000Z"
-    },
-    {
-      "id": "N2R-001",
-      "point": "懸念",
-      "choice": "けねん",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:36:08.000Z"
-    },
-    {
-      "id": "N2L-001",
-      "point": "N2L-001",
-      "choice": "メディア関係者に変更メールを送る",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:37:34.000Z"
-    },
-    {
-      "id": "LK:終わりました",
-      "point": "N2L-001",
-      "choice": "終わりました",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:38:04.000Z"
-    },
-    {
-      "id": "LK:し",
-      "point": "N2L-001",
-      "choice": "し",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:38:06.000Z"
-    },
-    {
-      "id": "N2R-002",
-      "point": "傾向",
-      "choice": "不确定",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:55:02.000Z"
-    },
-    {
-      "id": "N2L-001",
-      "point": "N2L-001",
-      "choice": "メディア関係者に変更メールを送る",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:57:00.000Z"
-    },
-    {
-      "id": "VC-象徴",
-      "point": "象徴",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:58:16.000Z"
-    },
-    {
-      "id": "VC-納得",
-      "point": "納得",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:58:34.000Z"
-    },
-    {
-      "id": "VC-記憶",
-      "point": "記憶",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:58:41.000Z"
-    },
-    {
-      "id": "VC-常識",
-      "point": "常識",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:58:49.000Z"
-    },
-    {
-      "id": "VC-諦める",
-      "point": "諦める",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:58:53.000Z"
-    },
-    {
-      "id": "VC-象徴",
-      "point": "象徴",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:59:07.000Z"
-    },
-    {
-      "id": "VC-工夫",
-      "point": "工夫",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T06:59:18.000Z"
-    },
-    {
-      "id": "N2L-001",
-      "point": "N2L-001",
-      "choice": "不确定",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T07:03:37.000Z"
-    },
-    {
-      "id": "N2G-002",
-      "point": "〜わけにはいかない",
-      "choice": "わけにはいかない",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T07:04:51.000Z"
-    },
-    {
-      "id": "N2R-002",
-      "point": "傾向",
-      "choice": "けこう",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T07:05:02.000Z"
-    },
-    {
-      "id": "N2R-004",
-      "point": "象徴",
-      "choice": "しょうちょう",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-07T07:05:12.000Z"
-    },
-    {
-      "id": "N2L-001",
-      "point": "N2L-001",
-      "choice": "印刷会社にパンフレットを発注する",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T07:06:03.000Z"
-    },
-    {
-      "id": "N2R-002",
-      "point": "傾向",
-      "choice": "けいこ",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T07:06:13.000Z"
-    },
-    {
-      "id": "N2L-002",
-      "point": "N2L-002",
-      "choice": "不确定",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T07:06:47.000Z"
-    },
-    {
-      "id": "VC-さっと",
-      "point": "さっと",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T07:20:11.000Z"
-    },
-    {
-      "id": "VC-傾向",
-      "point": "傾向",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-07T07:20:16.000Z"
-    },
-    {
-      "id": "ENG:RADIO:n2_v1_s2a",
-      "point": "成都伊藤",
-      "choice": "略听(6%,1.0x)",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T02:51:11.000Z"
-    },
-    {
-      "id": "ENG:RADIO:n2_v1_s2a",
-      "point": "成都伊藤",
-      "choice": "认真听(73%,1.0x)",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-08T02:58:56.000Z"
-    },
-    {
-      "id": "ENG:RADIO:n2_v1_s2b",
-      "point": "北京华堂",
-      "choice": "略听(7%,1.0x)",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T03:03:01.000Z"
-    },
-    {
-      "id": "ENG:RADIO:n2_v1_s2b",
-      "point": "北京华堂",
-      "choice": "认真听(73%,1.0x)",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-08T03:07:56.000Z"
-    },
-    {
-      "id": "ENG:RADIO:n2_v1_s3a",
-      "point": "秘鲁日裔",
-      "choice": "略听(12%,1.0x)",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T05:14:30.000Z"
-    },
-    {
-      "id": "ENG:RADIO:n2_v1_s3a",
-      "point": "秘鲁日裔",
-      "choice": "认真听(72%,1.0x)",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-08T05:16:58.000Z"
-    },
-    {
-      "id": "ENG:RADIO:n2_v1_s3b",
-      "point": "日系秘鲁菜",
-      "choice": "略听(16%,1.0x)",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T05:18:34.000Z"
-    },
-    {
-      "id": "ENG:RADIO:n2_v1_s3b",
-      "point": "日系秘鲁菜",
-      "choice": "认真听(74%,1.0x)",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-08T05:20:24.000Z"
-    },
-    {
-      "id": "ENG:RADIO:n2_v1_s4_world_rare_earth",
-      "point": "深海稀土",
-      "choice": "略听(9%,1.0x)",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T05:21:43.000Z"
-    },
-    {
-      "id": "ENG:RADIO:n2_v1_s4_world_rare_earth",
-      "point": "深海稀土",
-      "choice": "认真听(73%,1.0x)",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-08T05:25:09.000Z"
-    },
-    {
-      "id": "ENG:JPDEEP:jpdeep_ep02",
-      "point": "jpdeep_ep02",
-      "choice": "略听(20%,1.0x)",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T05:32:14.000Z"
-    },
-    {
-      "id": "VAR15-H07",
-      "point": "V-041",
-      "choice": "並んで",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:00:13.000Z"
-    },
-    {
-      "id": "N2R-018",
-      "point": "工夫",
-      "choice": "こうふ",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:02:18.000Z"
-    },
-    {
-      "id": "VC-うっかり",
-      "point": "うっかり",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:05:09.000Z"
-    },
-    {
-      "id": "VC-ぐっすり",
-      "point": "ぐっすり",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:05:20.000Z"
-    },
-    {
-      "id": "VC-工夫",
-      "point": "工夫",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:05:27.000Z"
-    },
-    {
-      "id": "VC-常識",
-      "point": "常識",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:05:31.000Z"
-    },
-    {
-      "id": "VC-象徴",
-      "point": "象徴",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:05:35.000Z"
-    },
-    {
-      "id": "VC-うっかり",
-      "point": "うっかり",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:05:41.000Z"
-    },
-    {
-      "id": "VC-ぐっすり",
-      "point": "ぐっすり",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:05:43.000Z"
-    },
-    {
-      "id": "VC-工夫",
-      "point": "工夫",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:05:51.000Z"
-    },
-    {
-      "id": "VC-常識",
-      "point": "常識",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:05:55.000Z"
-    },
-    {
-      "id": "VC-象徴",
-      "point": "象徴",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:06:01.000Z"
-    },
-    {
-      "id": "VC-うっかり",
-      "point": "うっかり",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:06:04.000Z"
-    },
-    {
-      "id": "VC-省く",
-      "point": "省く",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:15:27.000Z"
-    },
-    {
-      "id": "VC-工夫",
-      "point": "工夫",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:15:33.000Z"
-    },
-    {
-      "id": "VC-傾向",
-      "point": "傾向",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:15:38.000Z"
-    },
-    {
-      "id": "VC-象徴",
-      "point": "象徴",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:15:42.000Z"
-    },
-    {
-      "id": "VC-うっかり",
-      "point": "うっかり",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-08T06:15:47.000Z"
-    },
     {
       "id": "VC-省く",
       "point": "省く",
@@ -13401,6 +13172,454 @@
       "correct": "false",
       "ask_again": "false",
       "ts": "2026-12-09T06:11:26.000Z"
+    },
+    {
+      "id": "LK:台所",
+      "point": "N3-H49",
+      "choice": "台所",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:12:27.000Z"
+    },
+    {
+      "id": "VC-円滑",
+      "point": "円滑",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:12:42.000Z"
+    },
+    {
+      "id": "VC-合図",
+      "point": "合図",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:12:45.000Z"
+    },
+    {
+      "id": "VC-促進",
+      "point": "促進",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:12:48.000Z"
+    },
+    {
+      "id": "VC-勘定",
+      "point": "勘定",
+      "choice": "记词:没记住",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:12:51.000Z"
+    },
+    {
+      "id": "VC-合図",
+      "point": "合図",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:12:52.000Z"
+    },
+    {
+      "id": "VC-促進",
+      "point": "促進",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:12:54.000Z"
+    },
+    {
+      "id": "VC-勘定",
+      "point": "勘定",
+      "choice": "记词:记住",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:12:56.000Z"
+    },
+    {
+      "id": "LK:コップ",
+      "point": "N3-H49",
+      "choice": "コップ",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:13:06.000Z"
+    },
+    {
+      "id": "HES:N3-H49",
+      "point": "T-013",
+      "choice": "犹豫过关",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:14:55.000Z"
+    },
+    {
+      "id": "N3-H49",
+      "point": "T-013",
+      "choice": "割れて",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:14:55.000Z"
+    },
+    {
+      "id": "N2R-002",
+      "point": "傾向",
+      "choice": "けこう",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:15:08.000Z"
+    },
+    {
+      "id": "N2R-004",
+      "point": "象徴",
+      "choice": "しょうちょう",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:15:18.000Z"
+    },
+    {
+      "id": "LK:転勤",
+      "point": "N2G-004C",
+      "choice": "転勤",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:17:02.000Z"
+    },
+    {
+      "id": "N2G-004C",
+      "point": "〜ないわけにはいかない",
+      "choice": "ないわけにはいかない",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:17:14.000Z"
+    },
+    {
+      "id": "N2R-002",
+      "point": "傾向",
+      "choice": "けいこう",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:17:19.000Z"
+    },
+    {
+      "id": "DICT:VAR14-L30",
+      "point": "自転車",
+      "choice": "准确:じてんしゃ",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:17:41.000Z"
+    },
+    {
+      "id": "DICT:VAR14-L30",
+      "point": "自転車",
+      "choice": "准确:じてんしゃ",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:05.000Z"
+    },
+    {
+      "id": "LK:道",
+      "point": "VAR14-L30",
+      "choice": "道",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:06.000Z"
+    },
+    {
+      "id": "LK:坂",
+      "point": "VAR14-L30",
+      "choice": "坂",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:07.000Z"
+    },
+    {
+      "id": "LK:ない",
+      "point": "VAR14-L30",
+      "choice": "ない",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:11.000Z"
+    },
+    {
+      "id": "LK:です",
+      "point": "VAR14-L30",
+      "choice": "です",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:13.000Z"
+    },
+    {
+      "id": "LK:自転車",
+      "point": "VAR14-L30",
+      "choice": "自転車",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:15.000Z"
+    },
+    {
+      "id": "LK:十分",
+      "point": "VAR14-L30",
+      "choice": "十分",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:18.000Z"
+    },
+    {
+      "id": "LK:あれば",
+      "point": "VAR14-L30",
+      "choice": "あれば",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:20.000Z"
+    },
+    {
+      "id": "LK:着く",
+      "point": "VAR14-L30",
+      "choice": "着く",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:23.000Z"
+    },
+    {
+      "id": "LK:道",
+      "point": "VAR14-L30",
+      "choice": "道",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:25.000Z"
+    },
+    {
+      "id": "LK:坂",
+      "point": "VAR14-L30",
+      "choice": "坂",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:26.000Z"
+    },
+    {
+      "id": "VAR14-L30",
+      "point": "N3L-212",
+      "choice": "精听:じてんしゃ",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:41.000Z"
+    },
+    {
+      "id": "LK:調達",
+      "point": "N2V-001",
+      "choice": "調達",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:18:58.000Z"
+    },
+    {
+      "id": "LK:稼働",
+      "point": "N2V-001",
+      "choice": "稼働",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:19:02.000Z"
+    },
+    {
+      "id": "LK:止まる",
+      "point": "N2V-001",
+      "choice": "止まる",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:19:10.000Z"
+    },
+    {
+      "id": "HES:N2V-001",
+      "point": "〜ざるを得ない",
+      "choice": "犹豫过关",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:19:17.000Z"
+    },
+    {
+      "id": "N2V-001",
+      "point": "〜ざるを得ない",
+      "choice": "せざるを得ない",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:19:17.000Z"
+    },
+    {
+      "id": "DICT:VAR14-L09",
+      "point": "切手",
+      "choice": "局部差拍:きって",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:21:16.000Z"
+    },
+    {
+      "id": "LK:切手",
+      "point": "VAR14-L09",
+      "choice": "切手",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:21:16.000Z"
+    },
+    {
+      "id": "LK:郵便局",
+      "point": "VAR14-L09",
+      "choice": "郵便局",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:21:37.000Z"
+    },
+    {
+      "id": "LK:あ",
+      "point": "VAR14-L09",
+      "choice": "あ",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:21:37.000Z"
+    },
+    {
+      "id": "DICT:VAR14-L09",
+      "point": "気をつけて",
+      "choice": "准确:きをつけて",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:21:59.000Z"
+    },
+    {
+      "id": "VAR14-L09",
+      "point": "N3L-020",
+      "choice": "精听:局部差拍(切手)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:22:14.000Z"
+    },
+    {
+      "id": "LK:キャッシュレス決済",
+      "point": "N2R-007",
+      "choice": "キャッシュレス決済",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:22:23.000Z"
+    },
+    {
+      "id": "N2R-007",
+      "point": "普及",
+      "choice": "ぶきゅう",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:22:31.000Z"
+    },
+    {
+      "id": "N2R-011",
+      "point": "把握",
+      "choice": "ばあく",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:22:44.000Z"
+    },
+    {
+      "id": "DICT:VAR14-L09",
+      "point": "切手",
+      "choice": "准确:きって",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:22:55.000Z"
+    },
+    {
+      "id": "DICT:VAR14-L09",
+      "point": "気をつけて",
+      "choice": "多促音:きをつけて",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:23:14.000Z"
+    },
+    {
+      "id": "LK:気をつけて",
+      "point": "VAR14-L09",
+      "choice": "気をつけて",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:23:14.000Z"
+    },
+    {
+      "id": "VAR14-L09",
+      "point": "N3L-020",
+      "choice": "精听:多促音(気をつけて)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:23:27.000Z"
+    },
+    {
+      "id": "N2R-007",
+      "point": "普及",
+      "choice": "ふきゅう",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:23:38.000Z"
+    },
+    {
+      "id": "N2R-011",
+      "point": "把握",
+      "choice": "はあく",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:23:48.000Z"
+    },
+    {
+      "id": "DICT:VAR14-L09",
+      "point": "切手",
+      "choice": "准确:きって",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:23:57.000Z"
+    },
+    {
+      "id": "DICT:VAR14-L09",
+      "point": "気をつけて",
+      "choice": "准确:きをつけて",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:24:06.000Z"
+    },
+    {
+      "id": "VAR14-L09",
+      "point": "N3L-020",
+      "choice": "精听:きって",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:24:08.000Z"
+    },
+    {
+      "id": "LK:揺れる",
+      "point": "VAR-V06",
+      "choice": "揺れる",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:24:24.000Z"
+    },
+    {
+      "id": "LK:手すり",
+      "point": "VAR-V06",
+      "choice": "手すり",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:24:28.000Z"
+    },
+    {
+      "id": "HES:VAR-V06",
+      "point": "うっかり",
+      "choice": "犹豫过关",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:24:35.000Z"
+    },
+    {
+      "id": "VAR-V06",
+      "point": "うっかり",
+      "choice": "しっかり",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-09T06:24:35.000Z"
     }
   ]
 }
