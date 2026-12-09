@@ -694,7 +694,7 @@ def _deterministic_coach_synthesis(fact_sheet: dict) -> dict:
     if repairs:
         findings[-1] = f"每日自检已自动追回 {len(repairs)} 项被误压的真实连胜进度，确保每一道做对的题都如实算数。"
 
-    _qcap = int(fact_sheet.get("deck_cap") or (13 if phase in ("n2_climb", "n1_sprint") else 60))
+    _qcap = int(fact_sheet.get("deck_cap") or (15 if phase in ("n2_climb", "n1_sprint") else 60))
     _vcap = int(fact_sheet.get("vocab_daily_count") or (28 if phase in ("n2_climb", "n1_sprint") else 24))
     _vfast = int(fact_sheet.get("vocab_fast_screen_quota") or 0)
     _vdeep = max(1, _vcap - _vfast)
@@ -703,10 +703,11 @@ def _deterministic_coach_synthesis(fact_sheet: dict) -> dict:
         if _vfast > 0 else f"{_vcap} 张记词同步压低隔日重复并优先补齐耳聋词与外脑读音坑"
     )
     _lad = fact_sheet.get("listening_ladder") or {}
+    _short_cnt = 3 if _qcap <= 10 else 4
     _lis_desc = (
-        "2 篇短对话逐句精听与必做听写"
+        f"{_short_cnt} 篇短对话穿插精听与手写听写"
         if int(_lad.get("stage") or 0) == 1
-        else "逐句精听与 N2 长对话分段听辨"
+        else "多组短对话精听与 N2 分段听辨"
     )
     today_focus = (
         f"今日 {_qcap} 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、{_lis_desc}与 2/3 到期收割题；"
@@ -1160,11 +1161,11 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         _vocab_cap_fs = int(_tp_fs.vocab_daily_count(day=plan_date))
         _vocab_fast_fs = int(_tp_fs.vocab_fast_screen_quota(day=plan_date))
     except Exception:
-        _deck_cap_fs = 13 if phase in ("n2_climb", "n1_sprint") else 60
+        _deck_cap_fs = 15 if phase in ("n2_climb", "n1_sprint") else 60
         _vocab_cap_fs = 28 if phase in ("n2_climb", "n1_sprint") else 24
         _vocab_fast_fs = 8 if phase in ("n2_climb", "n1_sprint") else 0
     if phase in ("n2_climb", "n1_sprint") and int(listening_ladder.get("stage") or 0) in (1, 2):
-        _deck_cap_fs = 9 if _deck_cap_fs <= 10 else 13
+        _deck_cap_fs = 10 if _deck_cap_fs <= 10 else 15
 
     ext_ai_snap = state.get("external_ai_summary") or {}
     fact_sheet = {

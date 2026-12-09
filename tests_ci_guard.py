@@ -3488,7 +3488,7 @@ def test_v138_kawase_hasui_micro_dictation_guard() -> None:
     qbank51 = build_n2_question_bank()
     synth_bridge = [
         {"id": f"SH-L{i}", "point_key": f"SH-L{i}", "subject": "听力", "primary": {"id": f"SH-L{i}", "is_listening": True}}
-        for i in range(1, 5)
+        for i in range(1, 7)
     ] + [
         {"id": f"SH-H{i}", "point_key": f"SH-H{i}", "subject": "活用", "primary": {"id": f"SH-H{i}"}}
         for i in range(1, 4)
@@ -3500,15 +3500,17 @@ def test_v138_kawase_hasui_micro_dictation_guard() -> None:
     d_s1_tr = select_n2_daily_quiz_deck(2, qbank51, {}, synth_bridge, is_travel_floor=True, study_date_tag="2026-12-20", sla_telemetry={"dictation": {"ok": 0, "total": 0, "recent": []}})
     d_s2 = select_n2_daily_quiz_deck(2, qbank51, {}, synth_bridge, is_travel_floor=False, study_date_tag="2026-12-07", sla_telemetry={"dictation": {"ok": 24, "total": 30, "recent": [1] * 16 + [0] * 4}})
     d_s3 = select_n2_daily_quiz_deck(2, qbank51, {}, synth_bridge, is_travel_floor=False, study_date_tag="2026-12-07", sla_telemetry={"dictation": {"ok": 80, "total": 100, "recent": [1] * 16 + [0] * 4}})
-    assert len(d_s1) == 13 and len(d_s1_tr) == 9, f"Gate 51 failed: Stage 1 caps expected 13/9, got {len(d_s1)}/{len(d_s1_tr)}"
+    assert len(d_s1) == 15 and len(d_s1_tr) == 10, f"Gate 51 failed: Stage 1 caps expected 15/10, got {len(d_s1)}/{len(d_s1_tr)}"
     assert not any((p.get("primary") or {}).get("is_long_listening") for p in d_s1), "Gate 51 failed: Stage 1 leaked N2L long listening!"
-    assert sum(1 for p in d_s1 if (p.get("primary") or {}).get("listening_task") == "intensive_dictation") == 2, "Gate 51 failed: Stage 1 must schedule exactly 2 intensive_dictation short units!"
+    assert sum(1 for p in d_s1 if (p.get("primary") or {}).get("listening_task") == "intensive_dictation") == 4, "Gate 51 failed: Stage 1 normal must schedule exactly 4 intensive_dictation short units!"
+    assert sum(1 for p in d_s1_tr if (p.get("primary") or {}).get("listening_task") == "intensive_dictation") == 3, "Gate 51 failed: Stage 1 travel must schedule exactly 3 intensive_dictation short units!"
     s2_lis = [p for p in d_s2 if p.get("subject") == "听力"]
-    assert len(d_s2) == 13 and len(s2_lis) == 2 and (s2_lis[0].get("primary") or {}).get("listening_task") == "intensive_dictation" and (s2_lis[1].get("primary") or {}).get("is_long_listening"), (
-        f"Gate 51 failed: Stage 2 must put 1 intensive_dictation BEFORE 1 N2L: {[p['id'] for p in s2_lis]}"
+    assert len(d_s2) == 15 and len(s2_lis) == 4 and all((x.get("primary") or {}).get("listening_task") == "intensive_dictation" for x in s2_lis[:3]) and (s2_lis[3].get("primary") or {}).get("is_long_listening"), (
+        f"Gate 51 failed: Stage 2 must put 3 intensive_dictation BEFORE 1 N2L: {[p['id'] for p in s2_lis]}"
     )
+    s3_lis = [p for p in d_s3 if p.get("subject") == "听力"]
     s3_n2l = [p for p in d_s3 if (p.get("primary") or {}).get("is_long_listening")]
-    assert len(d_s3) == 14 and len(s3_n2l) == 2, f"Gate 51 failed: Stage 3 normal expected 14 cards with 2 N2L, got {len(d_s3)} / {len(s3_n2l)}"
+    assert len(d_s3) == 15 and len(s3_lis) == 4 and len(s3_n2l) == 2, f"Gate 51 failed: Stage 3 normal expected 15 cards with 2 short + 2 N2L, got {len(d_s3)} / {len(s3_lis)} / {len(s3_n2l)}"
 
     # Verify N2_LISTENING_LEXICON contains 日当たり & all 12 jpdeep focus words with zero em dashes
     from n2_prep.n2_listening_studio import N2_LISTENING_LEXICON

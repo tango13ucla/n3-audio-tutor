@@ -1408,21 +1408,21 @@ def compute_listening_ladder_stage(
         label = "三阶 · N2 长听实战"
         next_goal_ok = 0
         next_goal_acc = 0.0
-        hint = "短对话逐句精听保锐度 + N2 长对话冲刺考场耐力"
+        hint = "每天穿插 2 篇短对话保锐度 + 2 篇 N2 考场真题长度（45 到 90 秒）"
     elif (dict_ok >= 24 and dict_acc >= 0.70) or dict_ok >= 36:
         stage = 2
         code = "bridge_unlock"
         label = "二阶 · 逐句精听 + N2 分段"
         next_goal_ok = 80
         next_goal_acc = 0.75
-        hint = "每天 1 篇短对话逐句精听热身后，压轴 1 篇 N2 分段微精听"
+        hint = "每天穿插 3 篇短对话精听 + 1 篇 N2 分段微精听（按 15 到 25 秒切段）"
     else:
         stage = 1
         code = "dictation_foundation"
         label = "一阶 · 短句逐句精听"
         next_goal_ok = 24
         next_goal_acc = 0.70
-        hint = "每天只精听 2 篇 10 到 15 秒短对话（逐句必做听写 + 盲听验收），听准 24 词且正确率 ≥70% 自动解锁 N2 分段精听"
+        hint = "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
 
     return {
         "stage": stage,
@@ -1731,16 +1731,16 @@ def select_n2_daily_quiz_deck(
     sla_telemetry: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """
-    Build the ultra-focused July-2027 JLPT N2 daily quiz deck with 3-Stage Intensive Listening & Mandatory Dictation:
+    Build the ultra-focused July-2027 JLPT N2 daily quiz deck with high-frequency interleaved short-burst listening:
       - Stage 1 (dictation_foundation, default until 24 accurate sentence dictations @ >=70%):
-          Normal (13 cards): 4 grammar (2 canonical new + 2 review) + 5 Kanji reading + 2 ultra-focused 10-15s intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
-          Travel (9 cards): 2 grammar (1 canonical new + 1 review) + 3 Kanji reading + 2 intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
+          Normal (15 cards): 4 grammar (2 canonical new + 2 review) + 5 Kanji reading + 4 interleaved 10-25s intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
+          Travel (10 cards): 2 grammar (1 canonical new + 1 review) + 3 Kanji reading + 3 intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
       - Stage 2 (bridge_unlock, auto-unlocked once dict_ok >= 24 @ >=70%):
-          Normal (13 cards): 4 grammar + 5 Kanji reading + 1 short intensive_dictation + 1 N2L segmented micro-listening (last) + 1 henkei + 1 vocab.
-          Travel (9 cards): 2 grammar + 3 Kanji reading + 1 short intensive_dictation + 1 N2L segmented (last) + 1 henkei + 1 vocab.
+          Normal (15 cards): 4 grammar + 5 Kanji reading + 3 short intensive_dictation + 1 N2L segmented micro-listening (last) + 1 henkei + 1 vocab.
+          Travel (10 cards): 2 grammar + 3 Kanji reading + 2 short intensive_dictation + 1 N2L segmented (last) + 1 henkei + 1 vocab.
       - Stage 3 (n2_exam_ready / Final 21-day sprint):
-          Normal (14 cards): 4 grammar + 5 Kanji reading + 1 short intensive_dictation + 2 N2L + 1 henkei + 1 vocab.
-          Sprint (22 cards): 6 grammar + 6 Kanji reading + 2 short intensive_dictation + 4 N2L + 2 henkei + 2 vocab.
+          Normal (15 cards): 4 grammar + 5 Kanji reading + 2 short intensive_dictation + 2 N2L + 1 henkei + 1 vocab.
+          Sprint (24 cards): 6 grammar + 6 Kanji reading + 4 short intensive_dictation + 4 N2L + 2 henkei + 2 vocab.
     """
     try:
         from fsrs_engine import is_leech_item
@@ -1762,35 +1762,33 @@ def select_n2_daily_quiz_deck(
     ladder_stage = int(ladder["stage"])
 
     if is_travel_floor:
-        cap = 9
+        cap = 10
         kanji_read_quota = 3
         if ladder_stage == 1:
             long_lis_quota = 0
-            short_int_quota = 2
+            short_int_quota = 3
         else:
             long_lis_quota = 1
-            short_int_quota = 1
+            short_int_quota = 2
         bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
     elif is_final_sprint:
-        cap = 22
+        cap = 24
         kanji_read_quota = 6
         long_lis_quota = 4
-        short_int_quota = 2
+        short_int_quota = 4
         bridge_quotas = {"听力": short_int_quota, "活用": 2, "词汇": 2}
     else:
+        cap = 15
         kanji_read_quota = 5
         if ladder_stage == 1:
-            cap = 13
             long_lis_quota = 0
-            short_int_quota = 2
+            short_int_quota = 4
         elif ladder_stage == 2:
-            cap = 13
             long_lis_quota = 1
-            short_int_quota = 1
+            short_int_quota = 3
         else:
-            cap = 14
             long_lis_quota = 2
-            short_int_quota = 1
+            short_int_quota = 2
         bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
 
     lis_map = listening_status_map if listening_status_map is not None else n2_status_map

@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-09",
-  "generated_at_pt": "2026-12-09 10:17 PT",
+  "generated_at_pt": "2026-12-09 13:45 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -14,7 +14,7 @@
     "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 象徴、省く、諦める），昨日共记下 6 次犹豫，正逼近反应自动化。",
     "全科共有 52 项停在 2/3 临门一脚（おっしゃる、上がる ↔ 上げる、一段动词 受身形（词干＋られる） 等已到期），今天干脆答对一次即可永久变真绿。"
   ],
-  "today_focus": "今日 13 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、2 篇短对话逐句精听与必做听写与 2/3 到期收割题；20 张 FSRS 精磨 + 8 张规律汉字快筛（读准一次直过，读错转精磨）。",
+  "today_focus": "今日 15 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、4 篇短对话穿插精听与手写听写与 2/3 到期收割题；20 张 FSRS 精磨 + 8 张规律汉字快筛（读准一次直过，读错转精磨）。",
   "radio_note": "明日顺口带出「核心词汇」核心辨析（する、行く）",
   "yesterday": {
     "date": "2026-12-08",
@@ -270,10 +270,10 @@
     "recent_n": 8,
     "next_goal_ok": 24,
     "next_goal_acc": 0.7,
-    "hint": "每天只精听 2 篇 10 到 15 秒短对话（逐句必做听写 + 盲听验收），听准 24 词且正确率 ≥70% 自动解锁 N2 分段精听"
+    "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-09 10:17 PT",
+    "updated_at_pt": "2026-12-09 13:45 PT",
     "deep_chapters_7d": 18,
     "skimmed_chapters_7d": 2,
     "skipped_chapters_7d": 0,
@@ -496,7 +496,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-09T10:17-0800"
+    "updated_at_pt": "2026-12-09T13:45-0800"
   },
   "daily_ledger": [
     {
@@ -594,15 +594,15 @@
   "today_deck_audit": {
     "verified": true,
     "plan_date": "2026-12-09",
-    "total_points": 13,
+    "total_points": 15,
     "subject_counts": {
       "语法": 4,
       "活用": 1,
       "词汇": 6,
-      "听力": 2
+      "听力": 4
     },
     "overlap_vs_yesterday": 6,
-    "fresh_total_pct": 54,
+    "fresh_total_pct": 60,
     "grammar_count": 4,
     "grammar_fresh_count": 3,
     "grammar_fresh_pct": 75,
