@@ -4435,3 +4435,5 @@
 {"id": "VC-徹底", "point": "徹底", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-09T04:44:29.000Z"}
 {"id": "GPT_WEAK:行く", "point": "行く", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-08T20:51:08-08:00", "choice": "ChatGPT待补"}
 {"id": "GPT_LOG:2026-12-07:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-08T20:52:08-08:00", "choice": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"}
+{"id": "GPT_WEAK:行く", "point": "行く", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-08T20:51:08-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_LOG:2026-12-07:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-08T20:52:08-08:00", "choice": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"}
