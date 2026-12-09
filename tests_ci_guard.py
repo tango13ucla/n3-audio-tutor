@@ -4156,6 +4156,108 @@ def test_v157_retire_video_and_v51_sweetspot_radio_guard() -> None:
     print("[PASS 64/64] v157 Video Permanently Retired + v51 Mid-Story Sweet-Spot 4-Act Onoue Nui (canonical N2G-007/N2G-015) + FORCE_RADIO_REGEN verified!")
 
 
+def test_v158_radio_live_ja_original_text_guard() -> None:
+    """Gate 65 (v158): Permanently guard 《锵锵三人行》 live synced Japanese original text timeline (`ja_cues`), clean inline term resolution, zero list-repr/em-dash leaks, and full-episode Japanese transcript folio sheet."""
+    import generate_daily_radio as gdr
+    import immersion_vocab_engine as ive
+    import n2_radio_listening_engine as n2le
+    from n2_prep.n2_radio_vol3_onoue_v51 import SALON_STORIES_N2_VOL3_ONOUE
+
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 158, f"Gate 65 failed: SW_CACHE_NAME must be >= v158, got {m_sw}"
+    for tok in (
+        'id="radio-ja-stage"',
+        'id="radio-ja-all-btn"',
+        'id="radio-live-zh"',
+        "function resolveRadioJaCueAt(",
+        "function renderRadioJaCue(",
+        "function openRadioJaTranscriptModal(",
+        "function jumpRadioToJaCue(",
+        "RADIO_JA_TAP_LEXICON",
+    ):
+        assert tok in bh_src, f"Gate 65 failed: build_html.py missing {tok}"
+
+    gdr_src = (BASE_DIR / "generate_daily_radio.py").read_text(encoding="utf-8")
+    assert "compile_radio_ja_cues(" in gdr_src and '"ja_cues": ja_cues' in gdr_src, (
+        "Gate 65 failed: generate_daily_radio.py must compile and write ja_cues into daily_radio_meta.json!"
+    )
+
+    # End-to-end deterministic timeline test on the 4-act Onoue Nui episode
+    story_blocks = []
+    for ci, st in enumerate(SALON_STORIES_N2_VOL3_ONOUE):
+        story_blocks.append({
+            "chapter": ci,
+            "id": st["id"],
+            "short_tab": st["short_tab"],
+            "title": st["title"],
+            "ja_focus": st["ja_focus"],
+            "point_ids": st.get("point_ids") or [],
+            "raw_turns": list(st["turns"]),
+            "n2_quote_anchors": list(st.get("n2_quote_anchors") or []),
+            "is_world_finale": bool(st.get("is_world_finale")),
+        })
+    story_blocks, _ = ive.apply_immersion_to_stories(
+        story_blocks,
+        today_str="2026-12-09",
+        salon_stories=SALON_STORIES_N2_VOL3_ONOUE,
+        mandarin_boundary_re=gdr.MANDARIN_BOUNDARY_RE,
+        commit_ledger=False,
+    )
+    raw_ev = []
+    sec = 0.0
+    for ci, b in enumerate(story_blocks):
+        _flat, per_t, qh = gdr.expand_story_turns_with_n2(
+            b["raw_turns"],
+            enable_n2_slow_dual=True,
+            quote_anchors=b.get("n2_quote_anchors") or [],
+            ch_idx=ci,
+            is_world_finale=b.get("is_world_finale", False),
+        )
+        assert qh >= 1, f"Gate 65 failed: act {ci} inserted zero quote anchors"
+        for ti, (_spk, raw_s) in enumerate(b["raw_turns"]):
+            for k, val in per_t[ti]:
+                if k == "PAUSE":
+                    sec += float(val)
+                elif k == "LATCH":
+                    sec = max(0.0, sec - float(val))
+                else:
+                    s_val = str(val)
+                    plain_len = len(gdr.SWAP_TOKEN_RE.sub(lambda m: m.group(2), s_val))
+                    dur = max(0.4, plain_len * 0.21)
+                    t0, t1 = round(sec, 2), round(sec + dur, 2)
+                    sec += dur
+                    if n2le._is_full_ja_event_key(k) or k.startswith("ECHO_ZH_"):
+                        raw_ev.append({"chapter": ci, "ev_key": k, "text": s_val, "start": t0, "end": t1})
+                    elif gdr.SWAP_TOKEN_RE.search(s_val):
+                        raw_ev.append({"chapter": ci, "ev_key": "INLINE_SWAP", "text": s_val, "turn_raw": str(raw_s), "start": t0, "end": t1})
+
+    cues = n2le.compile_radio_ja_cues(raw_ev, story_blocks, total_dur=sec)
+    full_cues = [c for c in cues if c["kind"] != "term"]
+    term_cues = [c for c in cues if c["kind"] == "term"]
+    assert len(full_cues) == 12, f"Gate 65 failed: expected 12 full Japanese cues, got {len(full_cues)}"
+    assert len(term_cues) >= 25, f"Gate 65 failed: expected >=25 inline Japanese term cues, got {len(term_cues)}"
+    for c in cues:
+        assert c["ja"] and c["end"] > c["start"], f"Gate 65 failed: invalid cue bounds {c}"
+        assert "—" not in c["ja"] and "—" not in str(c.get("zh") or ""), f"Gate 65 failed: em dash in cue {c}"
+        assert "[" not in str(c.get("zh") or ""), f"Gate 65 failed: Python list repr leaked in cue zh {c}"
+        if c["kind"] != "term":
+            assert c.get("zh") and "zh_start" in c, f"Gate 65 failed: full anchor missing zh/zh_start: {c}"
+        else:
+            assert c["ja"] != "りは", f"Gate 65 failed: orphan fragment りは leaked: {c}"
+            assert (c["end"] - c["start"]) <= 12.0, f"Gate 65 failed: inline term window too wide ({c['end']-c['start']:.1f}s): {c}"
+
+    # Verify standalone Japanese sentence dual-read merging works for future pure-JA / N1 episodes
+    dual_cues = n2le.compile_radio_ja_cues([
+        {"chapter": 0, "ev_key": "D_JA_SLOW", "text": "時代が変わるにつれて、価値観も変わる。", "start": 10.0, "end": 14.5},
+        {"chapter": 0, "ev_key": "D_JA_REPEAT", "text": "時代が変わるにつれて、価値観も変わる。", "start": 15.2, "end": 19.0},
+    ], [], total_dur=30.0)
+    assert len(dual_cues) == 1 and dual_cues[0]["start"] == 10.0 and dual_cues[0]["end"] == 19.0, (
+        f"Gate 65 failed: standalone dual-read JA sentence did not merge cleanly: {dual_cues}"
+    )
+    print(f"[PASS 65/65] v158 《锵锵三人行》 Live Synced Japanese Original Text ({len(full_cues)} full + {len(term_cues)} terms) + Transcript Folio Sheet verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -4221,7 +4323,8 @@ def main() -> int:
     test_v154_canonical_grammar_and_richer_grok_guard()
     test_v156_sw_integrity_zero_conflict_markers_and_vocab_queue_stability_guard()
     test_v157_retire_video_and_v51_sweetspot_radio_guard()
-    print("[ALL PASS] tests_ci_guard.py 64/64 gates green!")
+    test_v158_radio_live_ja_original_text_guard()
+    print("[ALL PASS] tests_ci_guard.py 65/65 gates green!")
     return 0
 
 

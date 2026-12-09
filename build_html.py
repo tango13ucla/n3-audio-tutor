@@ -2589,6 +2589,74 @@ for _rv in (radio_meta.get("review_items") or []):
             if _story_ex_aud:
                 _rv["ex_audio"] = _story_ex_aud
 
+# v158: Ensure 100% tap-to-lookup coverage for every Japanese original sentence & inline word shown in 《锵锵三人行》
+try:
+    from n2_radio_listening_engine import RADIO_JA_TAP_LEXICON as _RADIO_JA_TAP_LEX
+    for _rw_k, _rw_v in _RADIO_JA_TAP_LEX.items():
+        if _rw_k not in rich_words:
+            rich_words[_rw_k] = {
+                "head": str(_rw_v.get("head") or _rw_k),
+                "kana": str(_rw_v.get("kana") or _rw_k),
+                "pos": str(_rw_v.get("pos") or ""),
+                "zh": clean_zen_text(str(_rw_v.get("zh") or "")),
+                "audio": resolve_word_audio(_rw_k),
+                "trap_hl": [],
+                "trap_tag": "",
+                "zh_opaque": False,
+                "mnemonic": "",
+            }
+except Exception:
+    pass
+try:
+    import immersion_vocab_engine as _ive_tap
+    for _ie_ent in (_ive_tap.IMMERSION_VOCAB_BANK or []):
+        if not isinstance(_ie_ent, dict):
+            continue
+        _ie_kj = str(_ie_ent.get("kanji") or "").strip()
+        _ie_kn = str(_ie_ent.get("kana") or "").strip()
+        _ie_zh_raw = _ie_ent.get("zh") or _ie_ent.get("carrier") or ""
+        _ie_zh = "、".join(str(x).strip() for x in _ie_zh_raw if str(x).strip()) if isinstance(_ie_zh_raw, (list, tuple)) else str(_ie_zh_raw)
+        if _ie_kj and _ie_kj not in rich_words:
+            rich_words[_ie_kj] = {
+                "head": _ie_kj,
+                "kana": _ie_kn or _ie_kj,
+                "pos": "名词",
+                "zh": clean_zen_text(_ie_zh),
+                "audio": resolve_word_audio(_ie_kj),
+                "trap_hl": [],
+                "trap_tag": "",
+                "zh_opaque": False,
+                "mnemonic": "",
+            }
+except Exception:
+    pass
+for _jc_item in (radio_meta.get("ja_cues") or []):
+    if not isinstance(_jc_item, dict):
+        continue
+    _jc_terms = _jc_item.get("terms") if isinstance(_jc_item.get("terms"), list) else (
+        [{"ja": _jc_item.get("ja"), "kana": _jc_item.get("kana"), "zh": _jc_item.get("zh")}]
+        if _jc_item.get("kind") == "term"
+        else []
+    )
+    for _jt in _jc_terms:
+        if not isinstance(_jt, dict):
+            continue
+        _jts = str(_jt.get("ja") or "").lstrip("〜～").strip()
+        _jtk = str(_jt.get("kana") or "").strip()
+        _jtz = clean_zen_text(str(_jt.get("zh") or ""))
+        if _jts and _jtz and _jts not in rich_words:
+            rich_words[_jts] = {
+                "head": str(_jt.get("ja") or _jts),
+                "kana": _jtk or _jts,
+                "pos": "",
+                "zh": _jtz,
+                "audio": resolve_word_audio(_jts),
+                "trap_hl": [],
+                "trap_tag": "",
+                "zh_opaque": False,
+                "mnemonic": "",
+            }
+
 # v85: Build Hands-Free Conjugation & Keigo Drill Deck + Speaking Prompt ask_spoken
 from conjugation_drills import CONJUGATION_DRILLS as _CONJ_DRILLS_RAW, build_speaking_ask_spoken as _build_spk_ask_spoken
 _conj_manifest = audio_manifest.get("conj_drills", {})
@@ -4923,17 +4991,282 @@ html = r"""<!DOCTYPE html>
     overflow: hidden;
     flex-shrink: 0;
   }
-  .radio-ja {
+  .radio-ja-stage {
+    position: relative;
+    flex-shrink: 0;
     margin: 2px 0 0;
-    font-family: var(--sans-jp);
+    padding: 2px 0 2px 12px;
+    border-left: 2.5px solid var(--hairline-strong);
+    transition: border-color 0.28s var(--ease-baren);
+  }
+  .radio-ja-stage.is-speaking {
+    border-left-color: var(--ochre);
+  }
+  .radio-ja-stage.is-empty {
+    display: none;
+  }
+  .radio-ja-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 4px;
+    min-height: 20px;
+  }
+  .radio-ja-kicker {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    transition: color 0.24s var(--ease-baren);
+  }
+  .radio-ja-stage.is-speaking .radio-ja-kicker {
+    color: var(--ochre);
+    font-weight: 500;
+  }
+  .radio-ja-all-btn {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 2px 0;
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color 0.18s ease;
+  }
+  .radio-ja-all-btn:hover,
+  .radio-ja-all-btn:active {
+    color: var(--sumi);
+  }
+  .radio-ja {
+    margin: 0;
+    font-family: var(--serif-jp);
     font-size: clamp(16.5px, 4.2vw, 19px);
     font-weight: 400;
-    line-height: 1.74;
-    letter-spacing: 0.02em;
+    line-height: 1.72;
+    letter-spacing: 0.025em;
     color: var(--ink-2);
     word-break: auto-phrase;
     overflow-wrap: break-word;
     flex-shrink: 0;
+    transition: color 0.24s var(--ease-baren);
+  }
+  .radio-ja-stage.is-speaking .radio-ja {
+    color: var(--sumi);
+  }
+  .radio-ja.is-term {
+    font-size: clamp(18.5px, 4.7vw, 21.5px);
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .radio-term-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .radio-term-kana {
+    font-family: var(--sans-jp);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+  .radio-ja-zh {
+    margin: 5px 0 0;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.56;
+    letter-spacing: 0.015em;
+    color: var(--ink-3);
+    word-break: auto-phrase;
+    overflow-wrap: break-word;
+    flex-shrink: 0;
+  }
+  .radio-ja-zh.hidden {
+    display: none !important;
+  }
+
+  /* Full Episode Japanese Original Transcript Folio Sheet */
+  .rtr-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 6px;
+  }
+  .rtr-sticky-top {
+    position: sticky;
+    top: -24px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: -10px -20px 0;
+    padding: 12px 20px 10px;
+    background: var(--sheet-top);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .rtr-head {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .rtr-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--sumi);
+  }
+  .rtr-sub {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .rtr-lex-slot {
+    min-height: 0;
+  }
+  .rtr-lex-slot .inline-lex.empty {
+    display: none;
+  }
+  .rtr-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .rtr-chap-grp {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rtr-chap-hd {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .rtr-chap-name {
+    font-family: var(--serif);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--sumi);
+  }
+  .rtr-chap-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .rtr-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 11px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline);
+    border-left: 2.5px solid var(--hairline-strong);
+    transition: border-color 0.2s var(--ease-baren), background 0.2s var(--ease-baren);
+  }
+  .rtr-row.is-cur {
+    border-left-color: var(--ochre);
+    border-color: var(--hairline-strong);
+    border-left-width: 2.5px;
+  }
+  .rtr-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .rtr-row-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .rtr-row.is-cur .rtr-row-meta {
+    color: var(--ochre);
+  }
+  .rtr-ts {
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .rtr-jump {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 2px 0;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--ink-3);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .rtr-jump:hover,
+  .rtr-jump:active {
+    color: var(--sumi);
+  }
+  .rtr-ja {
+    margin: 0;
+    font-family: var(--serif-jp);
+    font-size: 16px;
+    line-height: 1.72;
+    letter-spacing: 0.02em;
+    color: var(--sumi);
+    word-break: auto-phrase;
+    overflow-wrap: break-word;
+  }
+  .rtr-zh {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.54;
+    color: var(--ink-3);
+  }
+  .rtr-terms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    padding: 4px 2px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .rtr-terms-lbl {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  .rtr-term-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    font-family: var(--serif-jp);
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .rtr-term-chip small {
+    font-family: var(--sans-jp);
+    font-size: 11px;
+    color: var(--ink-3);
   }
 
   /* Story Artwork Presentation (Kawase Hasui Shin-Hanga Mounted Print Framing) */
@@ -4965,16 +5298,22 @@ html = r"""<!DOCTYPE html>
     background: linear-gradient(180deg, rgba(15, 24, 38, 0.06) 0%, transparent 26%, transparent 74%, rgba(11, 18, 28, 0.26) 100%);
   }
   @media (min-width: 860px) and (min-height: 521px) {
-    .radio-center { padding-top: 14px; gap: 12px; }
-    .radio-topic { font-size: 24px; line-height: 1.4; }
-    .radio-ja { font-size: 20px; line-height: 1.66; }
-    .radio-art-card { height: clamp(132px, 19vh, 162px); }
+    .radio-center { padding-top: 12px; gap: 12px; }
+    .radio-topic { font-size: 23px; line-height: 1.4; }
+    .radio-ja { font-size: 19.5px; line-height: 1.66; }
+    .radio-ja.is-term { font-size: 22.5px; }
+    .radio-ja-zh { font-size: 14px; }
+    .radio-art-card { height: clamp(120px, 16.5vh, 144px); }
   }
   @media (max-height: 700px) {
     .radio-center { padding-top: 6px; gap: 6px; }
     .radio-topic { font-size: 17.5px; line-height: 1.3; }
-    .radio-ja { font-size: 15.5px; line-height: 1.46; }
-    .radio-art-card { height: 68px; }
+    .radio-ja-stage { padding: 1px 0 1px 10px; }
+    .radio-ja-head { margin: 0 0 2px; min-height: 18px; }
+    .radio-ja { font-size: 15px; line-height: 1.48; }
+    .radio-ja.is-term { font-size: 16.5px; }
+    .radio-ja-zh { margin: 3px 0 0; font-size: 12px; line-height: 1.4; }
+    .radio-art-card { height: 64px; }
   }
   .radio-art-card:active { opacity: 0.86; }
   .radio-art-img {
@@ -14324,7 +14663,14 @@ html = r"""<!DOCTYPE html>
             <div class="radio-art-card" id="radio-art-card" style="display:none;" onclick="openStoryArtModal()">
               <img class="radio-art-img" id="radio-art-img" src="" decoding="async" alt="" />
             </div>
-            <p class="radio-ja" id="radio-live-ja" lang="ja"></p>
+            <div class="radio-ja-stage" id="radio-ja-stage" onclick="onRadioJaStageTap(event)">
+              <div class="radio-ja-head" id="radio-ja-head">
+                <span class="radio-ja-kicker" id="radio-ja-kicker">本章日文原句</span>
+                <button type="button" class="radio-ja-all-btn" id="radio-ja-all-btn" onclick="event.stopPropagation();openRadioJaTranscriptModal()" style="display:none;">全部原文</button>
+              </div>
+              <p class="radio-ja" id="radio-live-ja" lang="ja"></p>
+              <p class="radio-ja-zh hidden" id="radio-live-zh"></p>
+            </div>
           </div>
         </div>
 
@@ -22746,6 +23092,360 @@ function renderRadioChapters(activeChapIdx) {
   else syncStripLayout();
 }
 
+const RADIO_JA_PRE_LEAD = 0.25;
+const RADIO_JA_SENT_HOLD = 1.2;
+const RADIO_JA_TERM_HOLD = 2.0;
+let lastRadioJaRenderSig = "";
+let lastRadioJaTextKey = "";
+let lastRadioJaCueId = "";
+let radioJaZhPeekId = "";
+
+function formatRadioTermHTML(cue) {
+  const termsArr = (cue && Array.isArray(cue.terms) && cue.terms.length)
+    ? cue.terms
+    : [{ ja: (cue && cue.ja) || "", kana: (cue && cue.kana) || "", zh: (cue && cue.zh) || "" }];
+  return termsArr.map(tm => {
+    const jaClean = String((tm && tm.ja) || "").trim();
+    if (!jaClean) return "";
+    const kanaClean = String((tm && tm.kana) || "").trim();
+    const bareJa = jaClean.replace(/^[〜～]+/, "");
+    const showKana = Boolean(kanaClean && kanaClean !== jaClean && kanaClean !== bareJa);
+    return `<span class="radio-term-item">${annotateJapanese(jaClean)}${showKana ? `<span class="radio-term-kana">${escapeHtml(kanaClean)}</span>` : ""}</span>`;
+  }).filter(Boolean).join("");
+}
+
+function resolveRadioJaCueAt(t, curSeg) {
+  const cues = (DATA.radio && Array.isArray(DATA.radio.ja_cues)) ? DATA.radio.ja_cues : [];
+  const chapIdx = (curSeg && typeof curSeg.chapter === "number") ? curSeg.chapter : 0;
+  const fallbackJa = String((curSeg && curSeg.ja_focus) || "").trim();
+
+  if (!cues.length) {
+    if (!fallbackJa) return { id: "empty", kind: "empty", speaking: false, kicker: "", ja: "", zh: "", showZh: false, cue: null };
+    return {
+      id: `seg_preview_${chapIdx}`,
+      kind: "preview",
+      speaking: false,
+      kicker: "本章日文原句",
+      ja: fallbackJa,
+      zh: "",
+      showZh: false,
+      cue: null
+    };
+  }
+
+  // 1. Highest priority: actively speaking full Japanese quote / N2 sentence
+  let activeSent = null;
+  for (let i = 0; i < cues.length; i++) {
+    const c = cues[i];
+    if (!c || c.kind === "term") continue;
+    if (t >= (Number(c.start || 0) - RADIO_JA_PRE_LEAD) && t <= (Number(c.end || 0) + RADIO_JA_SENT_HOLD)) {
+      activeSent = c;
+    }
+  }
+  if (activeSent) {
+    const hasZh = Boolean(String(activeSent.zh || "").trim());
+    const zhStart = typeof activeSent.zh_start === "number" ? activeSent.zh_start : null;
+    const showZh = hasZh && (zhStart === null || t >= (zhStart - 0.15) || radioJaZhPeekId === activeSent.id);
+    return {
+      id: String(activeSent.id || `s_${activeSent.start}`),
+      kind: activeSent.kind || "sentence",
+      speaking: true,
+      kicker: activeSent.kind === "quote" ? "此刻日文原话" : "此刻日文原文",
+      ja: String(activeSent.ja || ""),
+      zh: String(activeSent.zh || ""),
+      showZh,
+      cue: activeSent
+    };
+  }
+
+  // 2. Actively speaking inline Japanese word / grammar expression
+  let activeTerm = null;
+  for (let i = 0; i < cues.length; i++) {
+    const c = cues[i];
+    if (!c || c.kind !== "term") continue;
+    if (t >= (Number(c.start || 0) - RADIO_JA_PRE_LEAD) && t <= (Number(c.end || 0) + RADIO_JA_TERM_HOLD)) {
+      activeTerm = c;
+    }
+  }
+  if (activeTerm) {
+    return {
+      id: String(activeTerm.id || `t_${activeTerm.start}`),
+      kind: "term",
+      speaking: true,
+      kicker: "此刻日文词",
+      ja: String(activeTerm.ja || ""),
+      zh: String(activeTerm.zh || ""),
+      showZh: Boolean(String(activeTerm.zh || "").trim()),
+      cue: activeTerm
+    };
+  }
+
+  // 3. Sticky hold: most recent Japanese cue already spoken in the current chapter
+  let lastInChap = null;
+  for (let i = 0; i < cues.length; i++) {
+    const c = cues[i];
+    if (!c || Number(c.chapter) !== chapIdx) continue;
+    if (Number(c.start || 0) <= t) lastInChap = c;
+    else break;
+  }
+  if (lastInChap) {
+    const isTerm = lastInChap.kind === "term";
+    return {
+      id: String(lastInChap.id || `r_${lastInChap.start}`),
+      kind: lastInChap.kind || "sentence",
+      speaking: false,
+      kicker: isTerm ? "刚才日文词" : (lastInChap.kind === "quote" ? "刚才日文原话" : "刚才日文原文"),
+      ja: String(lastInChap.ja || ""),
+      zh: String(lastInChap.zh || ""),
+      showZh: Boolean(String(lastInChap.zh || "").trim()),
+      cue: lastInChap
+    };
+  }
+
+  // 4. Before the first Japanese moment of this chapter: quiet preview of chapter's first full Japanese sentence
+  let firstSentInChap = null;
+  for (let i = 0; i < cues.length; i++) {
+    const c = cues[i];
+    if (c && Number(c.chapter) === chapIdx && c.kind !== "term" && c.ja) {
+      firstSentInChap = c;
+      break;
+    }
+  }
+  if (firstSentInChap) {
+    return {
+      id: `preview_${firstSentInChap.id || chapIdx}`,
+      kind: "preview",
+      speaking: false,
+      kicker: "本章日文原句",
+      ja: String(firstSentInChap.ja || ""),
+      zh: "",
+      showZh: false,
+      cue: firstSentInChap
+    };
+  }
+  if (fallbackJa) {
+    return {
+      id: `seg_preview_${chapIdx}`,
+      kind: "preview",
+      speaking: false,
+      kicker: "本章日文原句",
+      ja: fallbackJa,
+      zh: "",
+      showZh: false,
+      cue: null
+    };
+  }
+  return { id: "empty", kind: "empty", speaking: false, kicker: "", ja: "", zh: "", showZh: false, cue: null };
+}
+
+function renderRadioJaCue(t, curSeg) {
+  const stageEl = document.getElementById("radio-ja-stage");
+  const kickerEl = document.getElementById("radio-ja-kicker");
+  const allBtn = document.getElementById("radio-ja-all-btn");
+  const jaEl = document.getElementById("radio-live-ja");
+  const zhEl = document.getElementById("radio-live-zh");
+  if (!jaEl) return;
+
+  const cues = (DATA.radio && Array.isArray(DATA.radio.ja_cues)) ? DATA.radio.ja_cues : [];
+  const segs = (DATA.radio && Array.isArray(DATA.radio.segments)) ? DATA.radio.segments : [];
+  const hasAnyTranscript = cues.length > 0 || segs.some(s => s && String(s.ja_focus || "").trim());
+  if (allBtn) {
+    if (hasAnyTranscript) {
+      const fullCnt = cues.filter(c => c && c.kind !== "term").length;
+      const btnTxt = fullCnt > 0 ? `全部原文 · ${fullCnt}` : "全部原文";
+      if (allBtn.textContent !== btnTxt) allBtn.textContent = btnTxt;
+      if (allBtn.style.display !== "") allBtn.style.display = "";
+    } else if (allBtn.style.display !== "none") {
+      allBtn.style.display = "none";
+    }
+  }
+
+  const st = resolveRadioJaCueAt(t, curSeg);
+  lastRadioJaCueId = st.id;
+  const sig = `${st.id}|${st.kind}|${st.speaking ? 1 : 0}|${st.showZh ? 1 : 0}|${st.kicker}|${st.ja}`;
+  if (sig === lastRadioJaRenderSig) return;
+  lastRadioJaRenderSig = sig;
+
+  if (stageEl) {
+    stageEl.classList.toggle("is-empty", st.kind === "empty");
+    stageEl.classList.toggle("is-speaking", Boolean(st.speaking));
+  }
+  if (kickerEl) kickerEl.textContent = st.kicker || "";
+
+  const textKey = `${st.kind}|${st.ja}`;
+  if (textKey !== lastRadioJaTextKey) {
+    lastRadioJaTextKey = textKey;
+    jaEl.classList.toggle("is-term", st.kind === "term");
+    if (st.kind === "term" && st.cue) {
+      jaEl.innerHTML = formatRadioTermHTML(st.cue);
+    } else {
+      jaEl.innerHTML = annotateJapanese(st.ja || "");
+    }
+  }
+  if (zhEl) {
+    if (st.showZh && st.zh) {
+      zhEl.textContent = st.zh;
+      zhEl.classList.remove("hidden");
+    } else {
+      zhEl.textContent = "";
+      zhEl.classList.add("hidden");
+    }
+  }
+}
+
+function onRadioJaStageTap(e) {
+  if (e && e.target && e.target.closest && (e.target.closest(".w-tok") || e.target.closest("button"))) return;
+  if (!lastRadioJaCueId) return;
+  const zhEl = document.getElementById("radio-live-zh");
+  if (zhEl && zhEl.classList.contains("hidden")) {
+    radioJaZhPeekId = lastRadioJaCueId;
+    const t = (pendingRadioSeekSec !== null) ? pendingRadioSeekSec : (radioPlayer.currentTime || 0);
+    const segs = (DATA.radio && DATA.radio.segments) || [];
+    const seg = segs.find(s => t >= s.start && t < s.end) || segs[0] || null;
+    renderRadioJaCue(t, seg);
+  }
+}
+
+function jumpRadioToJaCue(sec) {
+  const target = Math.max(0, Number(sec) || 0);
+  if (typeof closeModal === "function") closeModal();
+  if (activeMode !== "radio") switchMode("radio", false);
+  if (radioChannel !== "daily" && typeof switchRadioChannel === "function") switchRadioChannel("daily");
+  ensureRadioReady();
+  applyRadioSeek(target);
+  if (radioPlayer.paused) {
+    toggleRadioPlay(true);
+  }
+}
+
+function openRadioJaTranscriptModal() {
+  const modal = document.getElementById("app-modal");
+  const content = document.getElementById("modal-content");
+  if (!modal || !content) return;
+
+  const cues = (DATA.radio && Array.isArray(DATA.radio.ja_cues)) ? DATA.radio.ja_cues : [];
+  const chaps = (DATA.radio && Array.isArray(DATA.radio.chapters)) ? DATA.radio.chapters : [];
+  const segs = (DATA.radio && Array.isArray(DATA.radio.segments)) ? DATA.radio.segments : [];
+  const curT = (pendingRadioSeekSec !== null) ? pendingRadioSeekSec : (radioPlayer.currentTime || 0);
+  const curSeg = segs.find(s => curT >= s.start && curT < s.end) || segs[0] || null;
+  const activeState = resolveRadioJaCueAt(curT, curSeg);
+  const activeCueId = activeState && activeState.cue ? String(activeState.cue.id || "") : "";
+
+  const fullCues = cues.filter(c => c && c.kind !== "term");
+  const uniqTermSet = new Set();
+  cues.filter(c => c && c.kind === "term").forEach(c => {
+    const arr = Array.isArray(c.terms) && c.terms.length ? c.terms : [{ ja: c.ja }];
+    arr.forEach(tm => { if (tm && tm.ja) uniqTermSet.add(String(tm.ja)); });
+  });
+
+  const groupsHtml = chaps.map(ch => {
+    const cIdx = Number(ch.idx);
+    const chTitle = String(ch.title || "").replace(/^[①②③④⑤⑥]\s*/, "");
+    const chFull = cues.filter(c => c && Number(c.chapter) === cIdx && c.kind !== "term");
+    const chTermCues = cues.filter(c => c && Number(c.chapter) === cIdx && c.kind === "term");
+    const seenTerms = new Set();
+    const chTerms = [];
+    chTermCues.forEach(tc => {
+      const arr = Array.isArray(tc.terms) && tc.terms.length ? tc.terms : [{ ja: tc.ja, kana: tc.kana, zh: tc.zh }];
+      arr.forEach(tm => {
+        const j = String((tm && tm.ja) || "").trim();
+        if (j && !seenTerms.has(j)) {
+          seenTerms.add(j);
+          chTerms.push({ ja: j, kana: String((tm && tm.kana) || "").trim(), start: Number(tc.start || ch.start || 0) });
+        }
+      });
+    });
+
+    const fallbackSeg = segs.find(s => Number(s.chapter) === cIdx);
+    let rowsHtml = "";
+    if (chFull.length) {
+      rowsHtml = chFull.map(c => {
+        const isCur = activeCueId && String(c.id) === activeCueId;
+        const kindLbl = c.kind === "quote" ? "原话" : (c.kind === "n2_study" ? "精听句" : "原句");
+        const tsStr = formatMMSS(Number(c.start || 0));
+        return `
+          <div class="rtr-row${isCur ? " is-cur" : ""}" data-rtr-id="${escapeHtml(String(c.id || ""))}">
+            <div class="rtr-row-top">
+              <span class="rtr-row-meta"><span class="rtr-ts">${tsStr}</span><span>${kindLbl}</span></span>
+              <button type="button" class="rtr-jump" onclick="jumpRadioToJaCue(${Number(c.start || 0).toFixed(2)})">听这句 ›</button>
+            </div>
+            <p class="rtr-ja" lang="ja">${annotateJapanese(String(c.ja || ""))}</p>
+            ${c.zh ? `<p class="rtr-zh">${escapeHtml(String(c.zh))}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+    } else if (fallbackSeg && fallbackSeg.ja_focus) {
+      rowsHtml = `
+        <div class="rtr-row">
+          <div class="rtr-row-top">
+            <span class="rtr-row-meta"><span class="rtr-ts">${formatMMSS(Number(ch.start || 0))}</span><span>原句</span></span>
+            <button type="button" class="rtr-jump" onclick="jumpRadioToJaCue(${Number(ch.start || 0).toFixed(2)})">听这幕 ›</button>
+          </div>
+          <p class="rtr-ja" lang="ja">${annotateJapanese(String(fallbackSeg.ja_focus))}</p>
+        </div>
+      `;
+    }
+
+    const termsHtml = chTerms.length ? `
+      <div class="rtr-terms">
+        <span class="rtr-terms-lbl">本幕词句</span>
+        ${chTerms.map(tm => {
+          const bare = tm.ja.replace(/^[〜～]+/, "");
+          const showK = tm.kana && tm.kana !== tm.ja && tm.kana !== bare;
+          return `<span class="rtr-term-chip">${annotateJapanese(tm.ja)}${showK ? `<small>${escapeHtml(tm.kana)}</small>` : ""}</span>`;
+        }).join("")}
+      </div>
+    ` : "";
+
+    if (!rowsHtml && !termsHtml) return "";
+    return `
+      <div class="rtr-chap-grp">
+        <div class="rtr-chap-hd">
+          <span class="rtr-chap-name">${escapeHtml(chTitle)}</span>
+          <span class="rtr-chap-time">${formatMMSS(Number(ch.start || 0))}</span>
+        </div>
+        ${rowsHtml}
+        ${termsHtml}
+      </div>
+    `;
+  }).filter(Boolean).join("");
+
+  const subTxt = fullCues.length
+    ? `共 ${fullCues.length} 句日文原句${uniqTermSet.size ? `、${uniqTermSet.size} 处词句` : ""}，轻点日文可查词发音`
+    : "轻点日文可查词发音";
+
+  content.innerHTML = `
+    <div class="rtr-sheet">
+      <div class="rtr-sticky-top">
+        <div class="rtr-head">
+          <h3 class="rtr-title">本期日文原文</h3>
+          <p class="rtr-sub">${escapeHtml(subTxt)}</p>
+        </div>
+        <div class="rtr-lex-slot">
+          <div class="inline-lex empty" id="radio-tr-inline-lex" data-surface="">
+            <div class="ilex-top">
+              <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
+              <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
+            </div>
+            <div class="ilex-zh"></div>
+            <div class="ilex-meta"></div>
+          </div>
+        </div>
+      </div>
+      <div class="rtr-list" id="rtr-list">${groupsHtml}</div>
+    </div>
+  `;
+  showAppModal();
+  if (activeCueId && typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(() => {
+      const curRow = content.querySelector && content.querySelector(`.rtr-row.is-cur`);
+      if (curRow && typeof curRow.scrollIntoView === "function") {
+        try { curRow.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+      }
+    });
+  }
+}
+
 function updateRadioLiveDisplay(t) {
   try {
     const seekEl = document.getElementById("radio-seek");
@@ -22796,6 +23496,10 @@ function updateRadioLiveDisplay(t) {
         break;
       }
     }
+    if (!curSeg && segs.length) {
+      segIdx = t >= segs[segs.length - 1].end ? (segs.length - 1) : 0;
+      curSeg = segs[segIdx];
+    }
 
     if (curSeg) {
       if (segIdx !== lastRenderedSegIdx) {
@@ -22810,11 +23514,10 @@ function updateRadioLiveDisplay(t) {
         }
         const titleEl = document.getElementById("radio-live-title");
         if (titleEl) titleEl.textContent = curSeg.title;
-        const jaEl = document.getElementById("radio-live-ja");
-        if (jaEl) jaEl.innerHTML = annotateJapanese(curSeg.ja_focus || "");
         clearInlineLexicon("radio-inline-lex");
         setupMediaSession(curSeg.title);
       }
+      renderRadioJaCue(t, curSeg);
 
       const segPids = Array.isArray(curSeg.point_ids) && curSeg.point_ids.length
         ? curSeg.point_ids
@@ -30992,10 +31695,17 @@ function buildSubwordBreakdown(surface) {
 function getActiveInlineLexBoxId(tokEl) {
   const modalEl = document.getElementById("app-modal");
   if (modalEl && modalEl.classList.contains("open")) {
+    const contentEl = document.getElementById("modal-content");
+    const cHtml = (contentEl && typeof contentEl.innerHTML === "string") ? contentEl.innerHTML : "";
     const inModal = !!(tokEl && tokEl.closest && tokEl.closest("#modal-content"));
-    if (inModal || document.getElementById("mr-inline-lex") || document.getElementById("gram-modal-inline-lex")) {
-      const mLex = modalEl.querySelector && modalEl.querySelector(".inline-lex");
-      if (mLex && mLex.id) return mLex.id;
+    const mLex = (contentEl && contentEl.querySelector && contentEl.querySelector(".inline-lex"))
+      || (modalEl.querySelector && modalEl.querySelector(".inline-lex"));
+    if (mLex && mLex.id) return mLex.id;
+    if (cHtml.includes('id="radio-tr-inline-lex"')) return "radio-tr-inline-lex";
+    if (cHtml.includes('id="gram-modal-inline-lex"')) return "gram-modal-inline-lex";
+    if (cHtml.includes('id="mr-inline-lex"')) return "mr-inline-lex";
+    if (inModal || document.getElementById("radio-tr-inline-lex") || document.getElementById("mr-inline-lex") || document.getElementById("gram-modal-inline-lex")) {
+      if (document.getElementById("radio-tr-inline-lex")) return "radio-tr-inline-lex";
       if (document.getElementById("gram-modal-inline-lex")) return "gram-modal-inline-lex";
       if (document.getElementById("mr-inline-lex")) return "mr-inline-lex";
     }
@@ -48085,6 +48795,93 @@ vm.runInNewContext(`(() => {
 if (html.includes('id="rsub-jpdeep"')) {
   throw new Error('Self-test 65 failed: retired #rsub-jpdeep tab leaked into compiled index.html');
 }
+
+// Self-test 67 (v158): Live Synced Japanese Original Text in 《锵锵三人行》 + Full Episode Transcript Folio Sheet
+vm.runInNewContext(`(function() {
+  const origCues67 = DATA.radio.ja_cues;
+  const origSig67 = lastRadioJaRenderSig;
+  const origKey67 = lastRadioJaTextKey;
+  const origPeek67 = radioJaZhPeekId;
+  try {
+    const seg0 = (DATA.radio.segments && DATA.radio.segments[0]) || { chapter: 0, start: 0, end: 150, title: "快新闻", ja_focus: "物価の上昇に伴って、食生活の工夫がますます大切になっている。" };
+    const seg1 = (DATA.radio.segments && DATA.radio.segments[1]) || { chapter: 1, start: 150, end: 690, title: "尾上缝上", ja_focus: "欲に目がくらめば、名門銀行でも大事件を引き起こしかねない。" };
+    DATA.radio.ja_cues = [
+      { id: "jc_0", chapter: 0, kind: "term", ja: "〜に伴って", kana: "ともなって", zh: "伴随着……", terms: [{ ja: "〜に伴って", kana: "ともなって", zh: "伴随着……" }], start: 54.0, end: 57.5 },
+      { id: "jc_1", chapter: 0, kind: "n2_study", ja: "物価の上昇に伴って、毎日の食事を見直す人が増えている。", zh: "伴随着物价上涨，重新审视每天怎么吃饭的人正在变多。", start: 67.0, zh_start: 73.3, end: 84.8 },
+      { id: "jc_2", chapter: 1, kind: "term", ja: "出世", kana: "しゅっせ", zh: "晋升、出人头地", terms: [{ ja: "出世", kana: "しゅっせ", zh: "晋升、出人头地" }], start: 200.0, end: 203.2 },
+      { id: "jc_3", chapter: 1, kind: "quote", ja: "大銀行の幹部が、観葉植物の葉の裏側まで拭いていた。", zh: "大银行的高管，竟然连店里观叶植物叶子的背面都亲自一片片擦干净。", start: 300.0, zh_start: 306.5, end: 318.0 }
+    ];
+    lastRadioJaRenderSig = ""; lastRadioJaTextKey = ""; radioJaZhPeekId = "";
+
+    // 1) Chapter opening before first JA cue shows quiet preview of chapter's first full JA sentence
+    renderRadioJaCue(10.0, seg0);
+    const st0 = document.getElementById("radio-ja-stage");
+    const ja0 = document.getElementById("radio-live-ja");
+    const zh0 = document.getElementById("radio-live-zh");
+    const kk0 = document.getElementById("radio-ja-kicker");
+    const ab0 = document.getElementById("radio-ja-all-btn");
+    if (!ja0.innerHTML.includes("物価") || st0.classList.contains("is-speaking") || kk0.textContent !== "本章日文原句") {
+      throw new Error("Self-test 67 failed: chapter opening preview mismatch -> " + kk0.textContent + " / " + ja0.innerHTML);
+    }
+    if (!ab0 || ab0.style.display === "none" || !ab0.textContent.includes("全部原文")) {
+      throw new Error("Self-test 67 failed: 全部原文 button not shown");
+    }
+
+    // 2) Active inline term highlights stage and renders tappable kanji + kana + zh
+    renderRadioJaCue(201.0, seg1);
+    if (!st0.classList.contains("is-speaking") || !ja0.classList.contains("is-term") || !ja0.innerHTML.includes("しゅっせ") || !ja0.innerHTML.includes('data-w="出世"') || zh0.classList.contains("hidden")) {
+      throw new Error("Self-test 67 failed: inline term cue did not render tappable kanji+kana+zh -> " + ja0.innerHTML);
+    }
+
+    // 3) Active quote during first pure-JA pass hides zh until zh_start, then reveals zh cleanly
+    renderRadioJaCue(302.0, seg1);
+    if (!st0.classList.contains("is-speaking") || kk0.textContent !== "此刻日文原话" || !ja0.innerHTML.includes("観葉植物") || !zh0.classList.contains("hidden")) {
+      throw new Error("Self-test 67 failed: active quote first pass should show JA only -> " + kk0.textContent + " / " + zh0.className);
+    }
+    renderRadioJaCue(308.0, seg1);
+    if (zh0.classList.contains("hidden") || !zh0.textContent.includes("观叶植物")) {
+      throw new Error("Self-test 67 failed: active quote did not reveal zh after zh_start");
+    }
+
+    // 4) Sticky hold after quote finishes exhales is-speaking while keeping original JA + ZH readable
+    renderRadioJaCue(340.0, seg1);
+    if (st0.classList.contains("is-speaking") || kk0.textContent !== "刚才日文原话" || !ja0.innerHTML.includes("観葉植物") || zh0.classList.contains("hidden")) {
+      throw new Error("Self-test 67 failed: sticky hold after quote failed -> " + kk0.textContent);
+    }
+
+    // 5) Full Episode Transcript Folio Sheet renders chapters, clickable words, jump actions, and modal inline-lex
+    openRadioJaTranscriptModal();
+    const mc67 = (document.getElementById("modal-content") && document.getElementById("modal-content").innerHTML) || "";
+    if (!mc67.includes("本期日文原文") || !mc67.includes("radio-tr-inline-lex") || !mc67.includes("jumpRadioToJaCue") || !mc67.includes("観葉植物") || !mc67.includes("出世")) {
+      throw new Error("Self-test 67 failed: full Japanese transcript modal missing key elements");
+    }
+    if (mc67.includes("—")) {
+      throw new Error("Self-test 67 failed: em dash leaked into transcript modal");
+    }
+    const trLexId = getActiveInlineLexBoxId(null);
+    if (trLexId !== "radio-tr-inline-lex") {
+      throw new Error("Self-test 67 failed: modal word lookup did not route to radio-tr-inline-lex, got " + trLexId);
+    }
+    closeModal();
+
+    // 6) Key broadcast words resolve cleanly via resolveWordEntry for 100% tap-to-lookup
+    for (const bw of ["観葉植物", "公定歩合", "ガマガエル", "ワリコー", "出世", "幹部", "見抜く", "尊厳", "金融", "論文"]) {
+      const bi = resolveWordEntry(bw);
+      if (!bi || !bi.zh) {
+        throw new Error("Self-test 67 failed: radio Japanese word missing from lexicon: " + bw);
+      }
+    }
+  } finally {
+    DATA.radio.ja_cues = origCues67;
+    lastRadioJaRenderSig = "";
+    lastRadioJaTextKey = "";
+    radioJaZhPeekId = origPeek67;
+    const s0 = (DATA.radio.segments && DATA.radio.segments[0]) || null;
+    if (s0) renderRadioJaCue(0, s0);
+    lastRadioJaRenderSig = origSig67;
+    lastRadioJaTextKey = origKey67;
+  }
+})();`, sb);
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 

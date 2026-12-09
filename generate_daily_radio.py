@@ -3600,12 +3600,14 @@ async def main():
     }
     if n2_triple_active:
         sig_obj["n2_listening_triple"] = "v51_mid_story_slow_zh_repeat"
+    if today_str >= "2026-12-09":
+        sig_obj["ja_cues_v"] = 1
     if next_program:
         sig_obj["next_program"] = next_program["line"]
         sig_obj["next_program_source"] = next_program.get("source", "")
     script_sig = hashlib.sha256(json.dumps(sig_obj, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:14]
 
-    if not dry_test and os.path.exists(RADIO_MP3_PATH) and os.path.exists(RADIO_META_PATH):
+    if not dry_test and os.environ.get("FORCE_RADIO_REGEN", "").strip() != "1" and os.path.exists(RADIO_MP3_PATH) and os.path.exists(RADIO_META_PATH):
         try:
             old_meta = json.load(open(RADIO_META_PATH, encoding="utf-8"))
             # Never overwrite already-published <= 2026-12-08 episodes mid-day; N2 Triple-Listening starts cleanly on 2026-12-09!
@@ -3836,7 +3838,13 @@ async def main():
 
         mixer = StudioTimelineMixer(est_minutes=48.0, stereo=use_v45_broadcast)
 
-        def _append_events(ev_list: list[tuple[str, object]]) -> None:
+        raw_ja_events: list[dict] = []
+
+        def _append_events(
+            ev_list: list[tuple[str, object]],
+            chapter_idx: int = 0,
+            turn_raw: str = "",
+        ) -> None:
             pending_latch = 0.0
             for idx, (k, val) in enumerate(ev_list):
                 if k == "PAUSE":
@@ -3848,6 +3856,7 @@ async def main():
                     key = (k, str(val))
                     arr = clip_pcm.get(key)
                     if arr is not None:
+                        ev_t0 = mixer.sec
                         base_s = k.split("_")[0]
                         mixer.append_clip(
                             arr,
@@ -3856,6 +3865,26 @@ async def main():
                             pan=host_pan_for(k),
                             room_glue=(mixer.stereo and base_s in ("W", "M", "D", "X", "F", "ECHO")),
                         )
+                        ev_t1 = mixer.sec
+                        if ev_t1 > ev_t0:
+                            s_val = str(val)
+                            if n2le._is_full_ja_event_key(k) or k.startswith("ECHO_ZH_"):
+                                raw_ja_events.append({
+                                    "chapter": int(chapter_idx),
+                                    "ev_key": k,
+                                    "text": s_val,
+                                    "start": round(ev_t0, 2),
+                                    "end": round(ev_t1, 2),
+                                })
+                            elif SWAP_TOKEN_RE.search(s_val):
+                                raw_ja_events.append({
+                                    "chapter": int(chapter_idx),
+                                    "ev_key": "INLINE_SWAP",
+                                    "text": s_val,
+                                    "turn_raw": turn_raw,
+                                    "start": round(ev_t0, 2),
+                                    "end": round(ev_t1, 2),
+                                })
                     pending_latch = 0.0
 
         # 1) 00:00.0 — Opening: Sunday weekly special plays 《锵锵三人行》 Opening Theme; Mon-Sat start cleanly on Wen Tao's voice!
@@ -3961,19 +3990,19 @@ async def main():
                 raw_s = str(val)
                 t_idx = base_t_idx + rel_i
                 if per_turn_evs is not None and 0 <= t_idx < len(per_turn_evs):
-                    _append_events(per_turn_evs[t_idx])
+                    _append_events(per_turn_evs[t_idx], chapter_idx=ch_i, turn_raw=raw_s)
                 else:
-                    _append_events(expand_turn_events(spk, raw_s))
+                    _append_events(expand_turn_events(spk, raw_s), chapter_idx=ch_i, turn_raw=raw_s)
                 t1 = mixer.sec
                 turn_timings[(ch_i, t_idx)] = (round(t0, 1), round(t1, 1))
                 _maybe_layer_backchannel(ch_i, t_idx, n_sub, is_last_ch, spk, raw_s, t0, t1)
                 if rel_i + 1 < n_sub and turns_sub[rel_i + 1][0] not in ("PAUSE", "LATCH"):
                     next_spk, next_val = turns_sub[rel_i + 1]
                     tr_kind, tr_sec = turn_switch_transition(spk, raw_s, next_spk, str(next_val))
-                    _append_events([(tr_kind, tr_sec)])
+                    _append_events([(tr_kind, tr_sec)], chapter_idx=ch_i)
 
         if opening_evs:
-            _append_events(opening_evs)
+            _append_events(opening_evs, chapter_idx=0)
             mixer.advance(0.28)
 
         for ch_idx, b in enumerate(story_blocks):
@@ -3983,10 +4012,10 @@ async def main():
 
             # If returning from an ad break, resume seamlessly right at the chapter mark!
             if ch_idx == ad1_after + 1 and ad1_in_evs:
-                _append_events(ad1_in_evs)
+                _append_events(ad1_in_evs, chapter_idx=ch_idx)
                 mixer.advance(0.22)
             elif ch_idx == ad2_after + 1 and ad2_in_evs:
-                _append_events(ad2_in_evs)
+                _append_events(ad2_in_evs, chapter_idx=ch_idx)
                 mixer.advance(0.22)
 
             # Main Salon Story Dialogue
@@ -4004,7 +4033,7 @@ async def main():
                         is_last_ch=True,
                         per_turn_evs=b_per_evs,
                     )
-                    _append_events(b_echo_evs)
+                    _append_events(b_echo_evs, chapter_idx=ch_idx)
                     world_echo_end = round(mixer.sec, 1)
                     _append_turns_tracked(
                         ch_idx,
@@ -4016,11 +4045,11 @@ async def main():
                 else:
                     _append_turns_tracked(ch_idx, b["raw_turns"], base_t_idx=0, is_last_ch=True, per_turn_evs=b_per_evs)
                     if b_echo_evs:
-                        _append_events(b_echo_evs)
+                        _append_events(b_echo_evs, chapter_idx=ch_idx)
                         world_echo_end = round(mixer.sec, 1)
                 if closing_turns:
                     mixer.advance(0.30)
-                    _append_events(closing_evs)
+                    _append_events(closing_evs, chapter_idx=ch_idx)
                 last_ja_end = max(seg_start, world_echo_end)
                 for t_i, (_spk_t, _txt_t) in enumerate(b["raw_turns"]):
                     if _spk_t in ("PAUSE", "LATCH"):
@@ -4062,7 +4091,7 @@ async def main():
             elif is_last_story and not closing_turns and len(b["raw_turns"]) >= 2:
                 _append_turns_tracked(ch_idx, b["raw_turns"][:-1], base_t_idx=0, is_last_ch=True, per_turn_evs=b_per_evs)
                 if b_echo_evs:
-                    _append_events(b_echo_evs)
+                    _append_events(b_echo_evs, chapter_idx=ch_idx)
                 mixer.advance(0.18)
                 w_start_sec = mixer.sec
                 _append_turns_tracked(
@@ -4085,20 +4114,20 @@ async def main():
             else:
                 _append_turns_tracked(ch_idx, b["raw_turns"], base_t_idx=0, is_last_ch=False, per_turn_evs=b_per_evs)
                 if b_echo_evs:
-                    _append_events(b_echo_evs)
+                    _append_events(b_echo_evs, chapter_idx=ch_idx)
 
             # End-of-Story Transitions (Starting 2026-12-01: ZERO mid-episode ad-break music bumpers!)
             if use_ad_bumpers and ch_idx == ad1_after:
                 mixer.advance(0.26)
                 if ad1_out_evs:
-                    _append_events(ad1_out_evs)
+                    _append_events(ad1_out_evs, chapter_idx=ch_idx)
                     mixer.advance(0.18)
                 bumper_end = mixer.place_at(mixer.sec, pcm_bumper, gain=0.95)
                 mixer.cursor = int(round((bumper_end + 0.24) * SR))
             elif use_ad_bumpers and ch_idx == ad2_after:
                 mixer.advance(0.26)
                 if ad2_out_evs:
-                    _append_events(ad2_out_evs)
+                    _append_events(ad2_out_evs, chapter_idx=ch_idx)
                     mixer.advance(0.18)
                 bumper_end = mixer.place_at(mixer.sec, pcm_bumper, gain=0.95)
                 mixer.cursor = int(round((bumper_end + 0.24) * SR))
@@ -4110,10 +4139,10 @@ async def main():
                 pre_close_evs = turns_to_expanded_events(closing_turns[:-1]) if len(closing_turns) >= 2 else []
                 final_w_evs = turns_to_expanded_events([closing_turns[-1]])
                 if pre_close_evs:
-                    _append_events(pre_close_evs)
+                    _append_events(pre_close_evs, chapter_idx=ch_idx)
                     mixer.advance(0.20)
                 w_start_sec = mixer.sec
-                _append_events(final_w_evs)
+                _append_events(final_w_evs, chapter_idx=ch_idx)
                 w_end_sec = mixer.sec
                 if use_theme_music:
                     w_dur = max(0.8, w_end_sec - w_start_sec)
@@ -4134,8 +4163,9 @@ async def main():
         if dry_test:
             test_mp3 = os.path.join(tmpdir, "dry_test_radio.mp3")
             dur = mixer.render_mp3(test_mp3)
+            dry_ja_cues = n2le.compile_radio_ja_cues(raw_ja_events, story_blocks, total_dur=dur)
             print(f"[dry-test] Rendered full broadcast timeline MP3: {dur:.1f}s ({dur/60.0:.2f} min, {os.path.getsize(test_mp3)} bytes)")
-            print(f"[dry-test] Act breaks after ch {ad1_after} & {ad2_after}; Chapters: {chapter_starts}; tracked_turns={len(turn_timings)}")
+            print(f"[dry-test] Act breaks after ch {ad1_after} & {ad2_after}; Chapters: {chapter_starts}; tracked_turns={len(turn_timings)}; ja_cues={len(dry_ja_cues)}")
             if n2_triple_active:
                 print(
                     f"[dry-test] N2 Triple-Listening: act_echoes={n2_act_echo_count}, "
@@ -4152,6 +4182,7 @@ async def main():
 
         final_dur = mixer.render_mp3(RADIO_MP3_PATH)
         mins = max(1, round(final_dur / 60.0))
+        ja_cues = n2le.compile_radio_ja_cues(raw_ja_events, story_blocks, total_dur=final_dur)
 
         # Ensure contiguous gap-free segment bounds [0.0 .. final_dur] for live player highlight
         segments_meta = []
@@ -4356,6 +4387,7 @@ async def main():
             "immersion_vocab": public_vocab_meta,
             "chapters": chapters_meta,
             "segments": segments_meta,
+            "ja_cues": ja_cues,
             "review_items": review_items,
             "speaking_prompts": speaking_prompts,
             "jp_video_retired": RETIRE_JP_VIDEO,
@@ -4407,6 +4439,7 @@ async def main():
         print(
             f"Built Qiang-Qiang {radio_ver_tag} Uchi Episode: {final_dur:.1f}s ({mins} mins), "
             f"stories={[s['short_tab'] for s in selected_stories]}, "
+            f"ja_cues={len(ja_cues)}, "
             f"locked_ja={public_vocab_meta.get('locked_total', 0)}, new_vocab={public_vocab_meta.get('today_new_count', 0)}, "
             f"next_program={(next_program or {}).get('show', '')}, "
             f"review_items={len(review_items)}, speaking_prompts={len(speaking_prompts)}"
