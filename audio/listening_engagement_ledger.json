@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-09 10:11 PT",
+  "updated_at_pt": "2026-12-09 10:17 PT",
   "study_date": "2026-12-09",
   "days_tracked": 26,
   "summary_7d": {
@@ -22,13 +22,13 @@
   "taste_profile": {
     "deep_favorites": [
       "成都伊藤",
-      "曼谷七十一",
       "浅间山庄",
       "三亿悬案",
       "时效成谜",
       "巅峰隐退",
       "常盘庄梦",
-      "松叶拉面"
+      "松叶拉面",
+      "泡沫狂潮"
     ],
     "skipped_topics": []
   },
@@ -667,11 +667,11 @@
     "2026-12-09": {
       "date": "2026-12-09",
       "radio_chapters": {
-        "total": 7,
+        "total": 4,
         "deep": 3,
         "skimmed": 1,
         "skipped": 0,
-        "unheard": 3,
+        "unheard": 0,
         "real_min": 26.9,
         "has_exact_telemetry": true
       },
@@ -3699,17 +3699,17 @@
       "fb_boost": 0,
       "retired": true
     },
-    "live_nhk_news_2026-12-09": {
-      "story_id": "live_nhk_news_2026-12-09",
-      "title": "live_nhk_news_2026-12-09",
+    "n2_v3_onoue_s0_fast_news": {
+      "story_id": "n2_v3_onoue_s0_fast_news",
+      "title": "n2_v3_onoue_s0_fast_news",
       "short_tab": "",
       "tier": "",
       "quality_score": 40,
       "pair_group": "",
       "pair_part": 0,
-      "is_news": true,
+      "is_news": false,
       "is_world": false,
-      "est_sec": 476,
+      "est_sec": 151,
       "aired_dates": [
         "2026-12-09"
       ],
@@ -3724,17 +3724,17 @@
       "fb_boost": 0,
       "retired": true
     },
-    "n2_v2_s1_news_fallback": {
-      "story_id": "n2_v2_s1_news_fallback",
-      "title": "北海道夕张市破产二十年镜鉴：中田铁治的「煤炭换观光」豪赌，与三十岁铃木直道的削薪苦守",
-      "short_tab": "夕张警示",
-      "tier": "n2_cross_border_world",
-      "quality_score": 10,
+    "n2_v3_onoue_s1a": {
+      "story_id": "n2_v3_onoue_s1a",
+      "title": "n2_v3_onoue_s1a",
+      "short_tab": "",
+      "tier": "",
+      "quality_score": 40,
       "pair_group": "",
       "pair_part": 0,
-      "is_news": true,
+      "is_news": false,
       "is_world": false,
-      "est_sec": 562,
+      "est_sec": 545,
       "aired_dates": [
         "2026-12-09"
       ],
@@ -3749,17 +3749,17 @@
       "fb_boost": 0,
       "retired": true
     },
-    "n2_v2_s2a": {
-      "story_id": "n2_v2_s2a",
-      "title": "同一家便利店，三种亚洲城市灵魂（上）：曼谷帕蓬街口的叮咚冷气，与台北连亏七年的徐重仁",
-      "short_tab": "曼谷七十一",
-      "tier": "n2_cross_border_world",
-      "quality_score": 100,
-      "pair_group": "n2_v2_s2",
-      "pair_part": 1,
+    "n2_v3_onoue_s1b": {
+      "story_id": "n2_v3_onoue_s1b",
+      "title": "n2_v3_onoue_s1b",
+      "short_tab": "",
+      "tier": "",
+      "quality_score": 40,
+      "pair_group": "",
+      "pair_part": 0,
       "is_news": false,
       "is_world": false,
-      "est_sec": 543,
+      "est_sec": 494,
       "aired_dates": [
         "2026-12-09"
       ],
@@ -3774,17 +3774,17 @@
       "fb_boost": 0,
       "retired": true
     },
-    "n2_v2_s2b": {
-      "story_id": "n2_v2_s2b",
-      "title": "同一家便利店，三种亚洲城市灵魂（下）：台北的街坊客厅，与东大阪店主松本实敏撕开二十四小时铁律",
-      "short_tab": "大阪店主",
-      "tier": "n2_cross_border_world",
-      "quality_score": 100,
-      "pair_group": "n2_v2_s2",
-      "pair_part": 2,
+    "n2_v3_onoue_s2_world": {
+      "story_id": "n2_v3_onoue_s2_world",
+      "title": "n2_v3_onoue_s2_world",
+      "short_tab": "",
+      "tier": "",
+      "quality_score": 40,
+      "pair_group": "",
+      "pair_part": 0,
       "is_news": false,
       "is_world": false,
-      "est_sec": 522,
+      "est_sec": 448,
       "aired_dates": [
         "2026-12-09"
       ],
@@ -3792,81 +3792,6 @@
       "status": "skimmed",
       "best_cov_pct": 8,
       "listened_sec": 31,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "exact",
-      "fb_boost": 0,
-      "retired": false
-    },
-    "n2_v2_s3a": {
-      "story_id": "n2_v2_s3a",
-      "title": "托起明治工业化半壁江山的黑金之城（上）：六十六岁守夜老矿工山本作兵卫，与六百九十七幅炭坑遗画",
-      "short_tab": "筑丰煤海",
-      "tier": "n2_cross_border_world",
-      "quality_score": 100,
-      "pair_group": "n2_v2_s3",
-      "pair_part": 1,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 534,
-      "aired_dates": [
-        "2026-12-09"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "exact",
-      "fb_boost": 0,
-      "retired": false
-    },
-    "n2_v2_s3b": {
-      "story_id": "n2_v2_s3b",
-      "title": "托起明治工业化半壁江山的黑金之城（下）：住在钢铁厂社宅里的七千名北九州主妇，如何拿对数纸赢回蓝天",
-      "short_tab": "铁火转身",
-      "tier": "n2_cross_border_world",
-      "quality_score": 100,
-      "pair_group": "n2_v2_s3",
-      "pair_part": 2,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 553,
-      "aired_dates": [
-        "2026-12-09"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "exact",
-      "fb_boost": 0,
-      "retired": false
-    },
-    "n2_v2_s4_world_collider": {
-      "story_id": "n2_v2_s4_world_collider",
-      "title": "日本看世界 · 前沿物理：日内瓦百公里超级对撞机与东北北上山地直线对撞机，人类还盖得起下一个物理圣殿吗",
-      "short_tab": "对撞机账",
-      "tier": "world_from_japan",
-      "quality_score": 100,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": true,
-      "est_sec": 547,
-      "aired_dates": [
-        "2026-12-09"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,

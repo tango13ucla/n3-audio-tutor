@@ -3,14 +3,14 @@
   "phase": "n2_climb",
   "track_label": "N2",
   "n2_day": 4,
-  "radio_ver": "v47_qq_40m_real_pace_stereo_zmy",
+  "radio_ver": "v51_qq_40m_sweetspot_midwoven_novid",
   "music_mode": "voice_only",
   "display_date": "锵锵三人",
   "days_left": 207,
-  "script_sig": "2036e20730af86",
-  "audio_url": "./audio/daily_radio.mp3?v=2026-12-09_2036e2",
-  "duration_sec": 3736.0,
-  "duration_label": "62 分钟",
+  "script_sig": "d1e0d21add6a89",
+  "audio_url": "./audio/daily_radio.mp3?v=2026-12-09_d1e0d2",
+  "duration_sec": 1638.6,
+  "duration_label": "27 分钟",
   "hosts": "文涛 · 文道 · 子东",
   "immersion_365": {
     "day_of_365": 25,
@@ -23,26 +23,27 @@
   },
   "immersion_vocab": {
     "graduation_threshold": 8,
-    "locked_total": 55,
-    "learning_total": 75,
-    "today_new_count": 10,
-    "today_graduated": [
-      {
-        "kana": "しみん",
-        "kanji": "市民",
-        "zh": "市民",
-        "total": 8,
-        "days_seen": 5
-      }
-    ],
+    "locked_total": 54,
+    "learning_total": 77,
+    "today_new_count": 4,
+    "today_graduated": [],
     "today_spotlight": [
       {
-        "kana": "きぎょう",
-        "kanji": "企業",
-        "zh": "企业",
-        "hits_today": 2,
-        "total": 4,
-        "days_seen": 3,
+        "kana": "きんゆう",
+        "kanji": "金融",
+        "zh": "金融",
+        "hits_today": 8,
+        "total": 10,
+        "days_seen": 2,
+        "status": "learning"
+      },
+      {
+        "kana": "ろんぶん",
+        "kanji": "論文",
+        "zh": "论文",
+        "hits_today": 5,
+        "total": 5,
+        "days_seen": 1,
         "status": "learning"
       },
       {
@@ -52,24 +53,6 @@
         "hits_today": 2,
         "total": 3,
         "days_seen": 2,
-        "status": "learning"
-      },
-      {
-        "kana": "せいふ",
-        "kanji": "政府",
-        "zh": "政府",
-        "hits_today": 2,
-        "total": 4,
-        "days_seen": 2,
-        "status": "learning"
-      },
-      {
-        "kana": "きおく",
-        "kanji": "記憶",
-        "zh": "记忆",
-        "hits_today": 1,
-        "total": 8,
-        "days_seen": 5,
         "status": "learning"
       },
       {
@@ -80,60 +63,23 @@
         "total": 6,
         "days_seen": 4,
         "status": "learning"
-      },
-      {
-        "kana": "こくみん",
-        "kanji": "国民",
-        "zh": "国民",
-        "hits_today": 1,
-        "total": 3,
-        "days_seen": 2,
-        "status": "learning"
-      },
-      {
-        "kana": "じしん",
-        "kanji": "地震",
-        "zh": "地震",
-        "hits_today": 1,
-        "total": 2,
-        "days_seen": 2,
-        "status": "learning"
-      },
-      {
-        "kana": "じょうけん",
-        "kanji": "条件",
-        "zh": "条件",
-        "hits_today": 1,
-        "total": 4,
-        "days_seen": 3,
-        "status": "learning"
-      },
-      {
-        "kana": "そうぞう",
-        "kanji": "想像",
-        "zh": "想象",
-        "hits_today": 1,
-        "total": 3,
-        "days_seen": 2,
-        "status": "learning"
-      },
-      {
-        "kana": "リスク",
-        "kanji": "リスク",
-        "zh": "风险",
-        "hits_today": 1,
-        "total": 1,
-        "days_seen": 1,
-        "status": "learning"
       }
     ],
     "rumination_words": [
       {
-        "kana": "きぎょう",
-        "kanji": "企業",
-        "zh": "企业",
-        "hits_today": 2,
-        "total": 4,
+        "kana": "きんゆう",
+        "kanji": "金融",
+        "zh": "金融",
+        "hits_today": 8,
+        "total": 10,
+        "reason": "今日聚焦"
+      },
+      {
+        "kana": "ろんぶん",
+        "kanji": "論文",
+        "zh": "论文",
+        "hits_today": 5,
+        "total": 5,
         "reason": "今日聚焦"
       },
       {
@@ -142,14 +88,6 @@
         "zh": "数字",
         "hits_today": 2,
         "total": 3,
-        "reason": "今日聚焦"
-      },
-      {
-        "kana": "せいふ",
-        "kanji": "政府",
-        "zh": "政府",
-        "hits_today": 2,
-        "total": 4,
         "reason": "今日聚焦"
       },
       {
@@ -169,341 +107,239 @@
         "reason": "重点反刍"
       },
       {
-        "kana": "きんゆう",
-        "kanji": "金融",
-        "zh": "金融",
+        "kana": "わりあい",
+        "kanji": "割合",
+        "zh": "比例",
         "hits_today": 0,
         "total": 2,
         "reason": "重点反刍"
       }
     ],
-    "today_total_inline_hits": 40
+    "today_total_inline_hits": 28
   },
   "chapters": [
     {
       "idx": 0,
-      "story_id": "live_nhk_news_2026-12-09",
-      "title": "今日新闻",
+      "story_id": "n2_v3_onoue_s0_fast_news",
+      "title": "快新闻",
       "start": 0.0,
-      "end": 476.0,
+      "end": 151.3,
       "is_encore": false,
-      "img": "./img/ch_0.jpg?v=2026-12-09_2036e2_jp4"
+      "img": "./img/ch_0.jpg?v=2026-12-09_d1e0d2_jp4"
     },
     {
       "idx": 1,
-      "story_id": "n2_v2_s1_news_fallback",
-      "title": "夕张警示",
-      "start": 476.0,
-      "end": 1038.3,
+      "story_id": "n2_v3_onoue_s1a",
+      "title": "尾上缝上",
+      "start": 151.3,
+      "end": 696.0,
       "is_encore": false,
-      "img": "./img/ch_1.jpg?v=2026-12-09_2036e2_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-09_d1e0d2_jp4"
     },
     {
       "idx": 2,
-      "story_id": "n2_v2_s2a",
-      "title": "曼谷七十一",
-      "start": 1038.3,
-      "end": 1581.4,
+      "story_id": "n2_v3_onoue_s1b",
+      "title": "尾上缝下",
+      "start": 696.0,
+      "end": 1190.5,
       "is_encore": false,
-      "img": "./img/ch_2.jpg?v=2026-12-09_2036e2_jp4"
+      "img": "./img/ch_2.jpg?v=2026-12-09_d1e0d2_jp4"
     },
     {
       "idx": 3,
-      "story_id": "n2_v2_s2b",
-      "title": "大阪店主",
-      "start": 1581.4,
-      "end": 2102.9,
+      "story_id": "n2_v3_onoue_s2_world",
+      "title": "哈佛翻车",
+      "start": 1190.5,
+      "end": 1638.6,
       "is_encore": false,
-      "img": "./img/ch_3.jpg?v=2026-12-09_2036e2_jp4"
-    },
-    {
-      "idx": 4,
-      "story_id": "n2_v2_s3a",
-      "title": "筑丰煤海",
-      "start": 2102.9,
-      "end": 2636.6,
-      "is_encore": false,
-      "img": "./img/ch_4.jpg?v=2026-12-09_2036e2_jp4"
-    },
-    {
-      "idx": 5,
-      "story_id": "n2_v2_s3b",
-      "title": "铁火转身",
-      "start": 2636.6,
-      "end": 3189.4,
-      "is_encore": false,
-      "img": "./img/ch_5.jpg?v=2026-12-09_2036e2_jp4"
-    },
-    {
-      "idx": 6,
-      "story_id": "n2_v2_s4_world_collider",
-      "title": "对撞机账",
-      "start": 3189.4,
-      "end": 3736.0,
-      "is_encore": false,
-      "img": "./img/ch_6.jpg?v=2026-12-09_2036e2_jp4"
+      "img": "./img/ch_3.jpg?v=2026-12-09_d1e0d2_jp4"
     }
   ],
   "segments": [
     {
       "chapter": 0,
-      "story_id": "live_nhk_news_2026-12-09",
-      "point_id": "N3-G74",
+      "story_id": "n2_v3_onoue_s0_fast_news",
+      "point_id": "N2G-005",
       "point_ids": [
-        "N3-G74",
-        "N3-G67"
+        "N2G-005",
+        "N2G-007"
       ],
-      "title": "房贷五年规则废除与网络安全隐患引发日本社会讨论",
-      "ja_focus": "三井住友信託銀行が住宅ローンの「5年ルール」廃止を決めた一方、インフラ企業での不正アクセスによる情報漏えいが相次いでいます。金利引き上げとセキュリティ対策という新たな課題に、日本社会が直面しています。",
+      "title": "三分钟快新闻：四万八千人追踪十九年证和食延寿，理研富岳遭非法入侵与田宫四驱车收官",
+      "ja_focus": "物価の上昇に伴って、食生活の工夫がますます大切になっている。",
       "start": 0.0,
-      "end": 476.0,
+      "end": 151.3,
       "is_encore": false
     },
     {
       "chapter": 1,
-      "story_id": "n2_v2_s1_news_fallback",
-      "point_id": "N2G-003",
+      "story_id": "n2_v3_onoue_s1a",
+      "point_id": "N2G-007",
       "point_ids": [
-        "N2G-003",
-        "N2G-004",
-        "N2G-001"
+        "N2G-007",
+        "N2G-006",
+        "N2G-015"
       ],
-      "title": "北海道夕张市破产二十年镜鉴：中田铁治的「煤炭换观光」豪赌，与三十岁铃木直道的削薪苦守",
-      "ja_focus": "他に方法がなく、財政再建団体になるほかない。住民の暮らしを守るため、国も支援しないわけにはいかない。",
-      "start": 476.0,
-      "end": 1038.3,
+      "title": "大阪泡沫女帝尾上缝（上）：一尊石头蛤蟆如何让日本最傲慢的银行家蹲下擦树叶",
+      "ja_focus": "欲に目がくらめば、名門銀行でも大事件を引き起こしかねない。株価が上がるにしたがって、周囲の理性は消えていった。",
+      "start": 151.3,
+      "end": 696.0,
       "is_encore": false
     },
     {
       "chapter": 2,
-      "story_id": "n2_v2_s2a",
-      "point_id": "N2G-003",
+      "story_id": "n2_v3_onoue_s1b",
+      "point_id": "N2G-015",
       "point_ids": [
-        "N2G-003",
-        "N2G-004",
-        "N2G-002"
+        "N2G-015",
+        "N2G-007",
+        "N2G-005"
       ],
-      "title": "同一家便利店，三种亚洲城市灵魂（上）：曼谷帕蓬街口的叮咚冷气，与台北连亏七年的徐重仁",
-      "ja_focus": "猛暑のバンコクでは涼しい店に立ち寄るほかない。街角のインフラになった以上、深夜も開け続けないわけにはいかない。",
-      "start": 1038.3,
-      "end": 1581.4,
+      "title": "大阪泡沫女帝尾上缝（下）：两兆七千亿塌方、法庭神回复与牢中告赢大作家",
+      "ja_focus": "バブルが続く限りは、誰もこの狂気を止められなかった。特に必要なかったと思うのですが、頻繁に客として来てもらったので。",
+      "start": 696.0,
+      "end": 1190.5,
       "is_encore": false
     },
     {
       "chapter": 3,
-      "story_id": "n2_v2_s2b",
-      "point_id": "N2G-003",
+      "story_id": "n2_v3_onoue_s2_world",
+      "point_id": "N2G-007",
       "point_ids": [
-        "N2G-003",
-        "N2G-004",
-        "N2G-001"
+        "N2G-007",
+        "N2G-015",
+        "N2G-006"
       ],
-      "title": "同一家便利店，三种亚洲城市灵魂（下）：台北的街坊客厅，与东大阪店主松本实敏撕开二十四小时铁律",
-      "ja_focus": "深刻な人手不足の中で、深夜営業を見直すほかない。それでも地域の防犯灯として守らないわけにはいかないという声も強い。",
-      "start": 1581.4,
-      "end": 2102.9,
-      "is_encore": false
-    },
-    {
-      "chapter": 4,
-      "story_id": "n2_v2_s3a",
-      "point_id": "N2G-003",
-      "point_ids": [
-        "N2G-003",
-        "N2G-004"
-      ],
-      "title": "托起明治工业化半壁江山的黑金之城（上）：六十六岁守夜老矿工山本作兵卫，与六百九十七幅炭坑遗画",
-      "ja_focus": "文字だけでは伝わらない現場を、絵で残すほかない。仲間と生きた記憶を、忘れ去るわけにはいかない。",
-      "start": 2102.9,
-      "end": 2636.6,
-      "is_encore": false
-    },
-    {
-      "chapter": 5,
-      "story_id": "n2_v2_s3b",
-      "point_id": "N2G-003",
-      "point_ids": [
-        "N2G-003",
-        "N2G-004"
-      ],
-      "title": "托起明治工业化半壁江山的黑金之城（下）：住在钢铁厂社宅里的七千名北九州主妇，如何拿对数纸赢回蓝天",
-      "ja_focus": "過去の成功を手放し、新しい産業へ舵を切るほかない。環境と経済の両立を、本気で考えないわけにはいかない。",
-      "start": 2636.6,
-      "end": 3189.4,
-      "is_encore": false
-    },
-    {
-      "chapter": 6,
-      "story_id": "n2_v2_s4_world_collider",
-      "point_id": "N2G-003",
-      "point_ids": [
-        "N2G-003",
-        "N2G-004",
-        "N2G-002"
-      ],
-      "title": "日本看世界 · 前沿物理：日内瓦百公里超级对撞机与东北北上山地直线对撞机，人类还盖得起下一个物理圣殿吗",
-      "ja_focus": "一国だけでは巨額の費用を賄えず、国際協力で進めるほかない。基礎科学の火を絶やすわけにはいかないが、納税者への丁寧な説明も避けないわけにはいかない。",
-      "start": 3189.4,
-      "end": 3736.0,
+      "title": "日本看世界：研究「人类为什么作弊」的哈佛与杜克大教授，怎么自己改 Excel 翻了车",
+      "ja_focus": "都合のいい数字だけを選べば、科学の信頼そのものが崩れかねない。検証を続ける限りは、うそは必ず見抜かれる。",
+      "start": 1190.5,
+      "end": 1638.6,
       "is_encore": false
     }
   ],
   "review_items": [
     {
-      "id": "RVR-N2G-003",
+      "id": "RVR-N2G-007",
       "kind": "grammar",
-      "key": "〜ほかない / 〜ほかはない",
-      "point_id": "N2G-003",
-      "title": "〜ほかない / 〜ほかはない",
+      "key": "〜かねない",
+      "point_id": "N2G-007",
+      "title": "〜かねない",
       "kana": "",
       "trap_hl": [],
       "trap_tag": "",
-      "zh": "别的路全堵死了，除了这一招别无选…",
+      "zh": "乌鸦嘴警报：弄不好可能会引发坏结…",
       "chapter_idx": 1,
-      "chapter_title": "夕张警示",
-      "story_cue": "北海道夕张市破产二十年镜鉴",
+      "chapter_title": "尾上缝上",
+      "story_cue": "大阪泡沫女帝尾上缝（上）",
       "speaker": "文道",
-      "context_line": "昨天咱们刚聊过客观形势逼着你不得不干的 ざるをえない，今天碰上后藤健二当年这种所有选项全灭、除了这一招彻底没退路，日语里更干脆利落的一个说法正好登场，叫 ほかない 或者 ほかはない。",
-      "full_context": "昨天咱们刚聊过客观形势逼着你不得不干的 ざるをえない，今天碰上后藤健二当年这种所有选项全灭、除了这一招彻底没退路，日语里更干脆利落的一个说法正好登场，叫 ほかない 或者 ほかはない。动词原形直接往后贴就行，夕张债台高筑彻底没退路，正是 ざいせいさいけんだんたいになるほかない。",
-      "ja_example": "他に方法がなく、財政再建団体になるほかない。",
-      "nuance": "接续：V辞书形 + ほかない。别的路全堵死了，除了这一招别无选择（只好）",
-      "twin": "vs 〜ざるを得ない（更正式无奈）；ほかない侧重「无计可施的唯一退路」",
+      "context_line": "你今天正好在练一个特别好用的 N2 新表达，叫 かねない，接在动词 ます 形后头，意思是「弄不好可要引发某种坏结果」，语气里全是那种「你再这么乱来，迟早要出大事」的警钟感。",
+      "full_context": "太扣了！你今天正好在练一个特别好用的 N2 新表达，叫 かねない，接在动词 ます 形后头，意思是「弄不好可要引发某种坏结果」，语气里全是那种「你再这么乱来，迟早要出大事」的警钟感。你看 IBJ 这帮精英，只要把所有风控规矩全抛在脑后，弄不好就会把整家百年老店拖进丑闻深渊，放到日语里正好就是用 かねない 来敲警钟。",
+      "ja_example": "欲に目がくらめば、名門銀行でも大事件を引き起こしかねない。",
+      "nuance": "接续：Vます形(去ます) + かねない。乌鸦嘴警报：弄不好可能会引发坏结果（很有可能出事）",
+      "twin": "严禁用于好事！vs 〜かもしれない（中性推测）",
       "mnemonic": "",
-      "clip_start": 653.0,
-      "clip_end": 675.0,
+      "clip_start": 532.7,
+      "clip_end": 554.7,
       "demo_audio": "",
       "hook_audio": "",
       "is_new_n2": true,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_1.jpg?v=2026-12-09_2036e2_jp4",
-      "story_ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-09_2036e2_jp4",
-      "ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-09_2036e2_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-09_d1e0d2_jp4",
+      "story_ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-09_d1e0d2_jp4",
+      "ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-09_d1e0d2_jp4"
     },
     {
-      "id": "RVR-N2G-001",
+      "id": "RVR-N2G-006",
       "kind": "grammar",
-      "key": "〜ざるを得ない",
-      "point_id": "N2G-001",
-      "title": "〜ざるを得ない",
+      "key": "〜にしたがって / 〜にしたがい",
+      "point_id": "N2G-006",
+      "title": "〜にしたがって / 〜にしたがい",
       "kana": "",
       "trap_hl": [],
       "trap_tag": "",
-      "zh": "心里一百个不情愿，但客观形势逼着…",
+      "zh": "① 随着前项推进，后项同步变化",
       "chapter_idx": 1,
-      "chapter_title": "夕张警示",
-      "story_cue": "北海道夕张市破产二十年镜鉴",
-      "speaker": "文道",
-      "context_line": "昨天咱们刚聊过客观形势逼着你不得不干的 ざるをえない，今天碰上后藤健二当年这种所有选项全灭、除了这一招彻底没退路，日语里更干脆利落的一个说法正好登场，叫 ほかない 或者 ほかはない。",
-      "full_context": "昨天咱们刚聊过客观形势逼着你不得不干的 ざるをえない，今天碰上后藤健二当年这种所有选项全灭、除了这一招彻底没退路，日语里更干脆利落的一个说法正好登场，叫 ほかない 或者 ほかはない。动词原形直接往后贴就行，夕张债台高筑彻底没退路，正是 ざいせいさいけんだんたいになるほかない。",
-      "ja_example": "他に方法がなく、財政再建団体になるほかない。住民の暮らしを守るため、国も支援しないわけにはいかない。",
-      "nuance": "接续：Vない形(去ない)+ざるを得ない / する→せざるを得ない。心里一百个不情愿，但客观形势逼着只能这么做（不得不）",
-      "twin": "vs N3 〜なければならない（普通义务）；ざるを得ない带强烈无奈感",
-      "mnemonic": "",
-      "clip_start": 653.0,
-      "clip_end": 675.0,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": true,
-      "status": "yellow",
-      "streak": 0,
-      "img": "./img/ch_1.jpg?v=2026-12-09_2036e2_jp4",
-      "story_ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-09_2036e2_jp4",
-      "ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-09_2036e2_jp4"
-    },
-    {
-      "id": "RVR-N2G-004",
-      "kind": "grammar",
-      "key": "〜ないわけにはいかない",
-      "point_id": "N2G-004",
-      "title": "〜ないわけにはいかない",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "按人情世故或职责，不能不做（不得…",
-      "chapter_idx": 1,
-      "chapter_title": "夕张警示",
-      "story_cue": "北海道夕张市破产二十年镜鉴",
-      "speaker": "文道",
-      "context_line": "昨天咱们学了 わけにはいかない 是「绝不能做」，今天在前面放上动词否定形，双重否定「不能不做」，就是按情理职责必须出手，叫 ないわけにはいかない。",
-      "full_context": "可单靠一座破产小城自己咬牙勒裤腰带，能眼睁睁看着城里几千位独居老人冬天断暖气、没医看吗？于情于理绝不能撒手不管。昨天咱们学了 わけにはいかない 是「绝不能做」，今天在前面放上动词否定形，双重否定「不能不做」，就是按情理职责必须出手，叫 ないわけにはいかない。比如为了守住居民基本生活，国家再难也不能不伸手托底： じゅうみんのくらしをまもるため、くにもしえんしないわけにはいかない。",
-      "ja_example": "住民の暮らしを守るため、国も支援しないわけにはいかない。",
-      "nuance": "接续：Vない形 + わけにはいかない。按人情世故或职责，不能不做（不得不出席/接受）",
-      "twin": "与 〜わけにはいかない 成正反一对，专门考双重否定",
-      "mnemonic": "",
-      "clip_start": 723.8,
-      "clip_end": 745.8,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": true,
-      "status": "yellow",
-      "streak": 0,
-      "img": "./img/ch_1.jpg?v=2026-12-09_2036e2_jp4",
-      "story_ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-09_2036e2_jp4",
-      "ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-09_2036e2_jp4"
-    },
-    {
-      "id": "RVR-N2G-002",
-      "kind": "grammar",
-      "key": "〜わけにはいかない",
-      "point_id": "N2G-002",
-      "title": "〜わけにはいかない",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "于情于理、顾及面子或社会常识，绝…",
-      "chapter_idx": 2,
-      "chapter_title": "曼谷七十一",
-      "story_cue": "同一家便利店，三种亚洲城市灵魂（上）",
+      "chapter_title": "尾上缝上",
+      "story_cue": "大阪泡沫女帝尾上缝（上）",
       "speaker": "子东",
-      "context_line": "正是今天第二个核心表达 ないわけにはいかない： まちかどのインフラになったいじょう、しんやもあけつづけないわけにはいかない。",
-      "full_context": "既然成了街头毛细血管，哪怕半夜三点客人稀少，夜班摩的司机和刚收工的摊贩全指着那盏灯，于情于理也不能不继续亮灯守夜。正是今天第二个核心表达 ないわけにはいかない： まちかどのインフラになったいじょう、しんやもあけつづけないわけにはいかない。",
-      "ja_example": "街角のインフラになった以上、深夜も開け続けないわけにはいかない。",
-      "nuance": "接续：V辞书形 / Vない形 + わけにはいかない。于情于理、顾及面子或社会常识，绝对不能这么做（也不能不…）",
-      "twin": "vs 〜ざるを得ない（被迫做）；わけにはいかない强调心理与道义底线",
+      "context_line": "这又顺手把你今天复习的另一个老朋友 にしたがって 给用上了，就是「随着前面变化，后面也跟着变」。",
+      "full_context": "哎不对，咱们别笑太早，其实你想想当时那种全民狂热气氛：随着股价每天蹭蹭往上涨，大伙儿的理智也就跟着一点点蒸发了。这又顺手把你今天复习的另一个老朋友 にしたがって 给用上了，就是「随着前面变化，后面也跟着变」。",
+      "ja_example": "株価が上がるにしたがって、周囲の理性は消えていった。",
+      "nuance": "接续：V辞书形 / N + にしたがって。① 随着前项推进，后项同步变化；② 按照指令/规则行事",
+      "twin": "vs 〜につれて（不能表「遵照」）；にしたがって两义高频同考",
       "mnemonic": "",
-      "clip_start": 1212.1,
-      "clip_end": 1234.1,
+      "clip_start": 581.3,
+      "clip_end": 602.3,
       "demo_audio": "",
       "hook_audio": "",
       "is_new_n2": true,
       "status": "yellow",
-      "streak": 1,
-      "img": "./img/ch_2.jpg?v=2026-12-09_2036e2_jp4",
-      "story_ex_audio": "./audio/rv_ex_3.mp3?v=2026-12-09_2036e2_jp4",
-      "ex_audio": "./audio/rv_ex_3.mp3?v=2026-12-09_2036e2_jp4"
+      "streak": 0,
+      "img": "./img/ch_1.jpg?v=2026-12-09_d1e0d2_jp4",
+      "story_ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-09_d1e0d2_jp4",
+      "ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-09_d1e0d2_jp4"
     },
     {
-      "id": "RVW-きぎょう",
+      "id": "RVW-きんゆう",
       "kind": "vocab",
-      "key": "企業",
+      "key": "金融",
       "point_id": "",
-      "title": "企業",
-      "kana": "きぎょう",
+      "title": "金融",
+      "kana": "きんゆう",
       "trap_hl": [
-        "ぎょう"
+        "ゆう"
       ],
-      "trap_tag": "连浊+长音",
-      "zh": "企业",
-      "chapter_idx": 0,
-      "chapter_title": "今日新闻",
-      "story_cue": "房贷五年规则废除与网络安全隐患引发日本社会讨论",
-      "speaker": "文涛",
-      "context_line": "…天 NHK 报的另外两条，JERA 这种大型火力发电企業（きぎょう），网络被不正接入，四百多份机密文件漏出去了；紧接着 PASMO 交通卡因为西武集团数据泄露，连数据转移到…",
-      "full_context": "太对了。而且最绝的是，一边金融紧缩收紧裤腰带，另一边公共基础设施的数字化安全（あんぜん）还在频频破防。你看今天 NHK 报的另外两条，JERA 这种大型火力发电企業（きぎょう），网络被不正接入，四百多份机密文件漏出去了；紧接着 PASMO 交通卡因为西武集团数据泄露，连数据转移到 Android 手机上的功能都紧急暂停了。",
-      "ja_example": "企業（きぎょう）",
-      "nuance": "本期播客出现 2 次 · 累计 4 次",
+      "trap_tag": "长音",
+      "zh": "金融",
+      "chapter_idx": 1,
+      "chapter_title": "尾上缝上",
+      "story_cue": "大阪泡沫女帝尾上缝（上）",
+      "speaker": "文道",
+      "context_line": "何止没念过金融（きんゆう），她妈当年深信弘法大师，整天在家里说自己被狐仙附体，替街坊邻里算命看风水。",
+      "full_context": "何止没念过金融（きんゆう），她妈当年深信弘法大师，整天在家里说自己被狐仙附体，替街坊邻里算命看风水。尾上缝从小耳濡目染，长大后跑到大阪最热闹的千日前打拼，从酒吧女招待干起，攒了钱买下两栋连着的店面，一家叫惠川，做正经伝統（でんとう）日本料亭，旁边一间叫大黑屋，专门在里头摆香案、给熟客算卦。",
+      "ja_example": "金融（きんゆう）",
+      "nuance": "本期播客出现 8 次 · 累计 10 次",
       "twin": "",
-      "mnemonic": "“Key(き) Go(ぎょう)” 前极短 き 后浊长 ぎょう（同 授業/残業）→ きぎょう",
-      "clip_start": 123.7,
-      "clip_end": 143.7,
-      "demo_audio": "./audio/rv_w_4.mp3?v=2026-12-09_2036e2_jp4",
+      "mnemonic": "“King(きん) You(ゆう)” 资金融通，融读长音 ゆう → きんゆう",
+      "clip_start": 200.4,
+      "clip_end": 220.4,
+      "demo_audio": "./audio/words/vc_a42315e416_word.mp3?v=2d3836db",
+      "hook_audio": "./audio/words/vc_a42315e416_hook.mp3?v=978e309a",
+      "is_new_n2": true,
+      "status": "red",
+      "streak": 0,
+      "img": "./img/ch_1.jpg?v=2026-12-09_d1e0d2_jp4"
+    },
+    {
+      "id": "RVW-きゅうりょう",
+      "kind": "vocab",
+      "key": "給料",
+      "point_id": "",
+      "title": "給料",
+      "kana": "きゅうりょう",
+      "trap_hl": [
+        "きゅう"
+      ],
+      "trap_tag": "长音",
+      "zh": "工资",
+      "chapter_idx": 1,
+      "chapter_title": "尾上缝上",
+      "story_cue": "大阪泡沫女帝尾上缝（上）",
+      "speaker": "文涛",
+      "context_line": "等于大券商自己掏給料（きゅうりょう），给尾上缝派了个驻店会计。",
+      "full_context": "有！日本劝业角丸证券，就是后来并入山一证券那家，他们的难波支行长干脆每天早上九点拎着公文包来惠川上班，钻进后厨旁边一间只有一张榻榻米大的小黑屋里，一直蹲到下午五点下班，专门替老太太整理当天的股票交易单据！等于大券商自己掏給料（きゅうりょう），给尾上缝派了个驻店会计。",
+      "ja_example": "給料（きゅうりょう）",
+      "nuance": "本期播客出现 1 次 · 累计 6 次",
+      "twin": "",
+      "mnemonic": "“Queue(きゅう) Load(りょう)” 排队等长长一笔工资 → きゅうりょう",
+      "clip_start": 426.0,
+      "clip_end": 446.0,
+      "demo_audio": "./audio/words/w_e8de2a0b73.mp3",
       "hook_audio": "",
       "is_new_n2": false,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_0.jpg?v=2026-12-09_2036e2_jp4",
-      "word_audio": "./audio/rv_w_4.mp3?v=2026-12-09_2036e2_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-09_d1e0d2_jp4"
     },
     {
       "id": "RVW-すうじ",
@@ -517,135 +353,92 @@
       ],
       "trap_tag": "长音",
       "zh": "数字",
-      "chapter_idx": 1,
-      "chapter_title": "夕张警示",
-      "story_cue": "北海道夕张市破产二十年镜鉴",
+      "chapter_idx": 2,
+      "chapter_title": "尾上缝下",
+      "story_cue": "大阪泡沫女帝尾上缝（下）",
       "speaker": "文道",
-      "context_line": "而且这背后不是什么干巴巴的账本数字（すうじ），是一场整整演了三十年的活人悲喜剧。",
-      "full_context": "而且这背后不是什么干巴巴的账本数字（すうじ），是一场整整演了三十年的活人悲喜剧。鼎盛时期夕张靠煤矿住了将近十二万人，满街都是戏院和烧烤酒馆。可一九七零年，当时还只是夕张企划室长的中田铁治就敏锐地喊出一句：「煤炭没有未来了。」",
+      "context_line": "绝大部分借来的天文数字（すうじ），全砸进股市里填之前亏掉的大坑，外加付给银行的巨额利息和券商手续费！",
+      "full_context": "说出来你根本不信，这正是尾上缝最让人 なっとく 不了、就是最让人想不通、也最荒诞的地方。她自己压根不爱奢华享受，平时穿和服守在千日前老店里，顶多给寺庙捐点香火钱、给熟客包点红包。绝大部分借来的天文数字（すうじ），全砸进股市里填之前亏掉的大坑，外加付给银行的巨额利息和券商手续费！",
       "ja_example": "数字（すうじ）",
       "nuance": "本期播客出现 2 次 · 累计 3 次",
       "twin": "",
       "mnemonic": "“Sue(すう) G(じ)” 报出一串长数字 → すうじ",
-      "clip_start": 492.1,
-      "clip_end": 512.1,
+      "clip_start": 723.9,
+      "clip_end": 743.9,
       "demo_audio": "./audio/words/w_c16ec9274e.mp3",
       "hook_audio": "",
       "is_new_n2": false,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_1.jpg?v=2026-12-09_2036e2_jp4"
+      "img": "./img/ch_2.jpg?v=2026-12-09_d1e0d2_jp4"
     },
     {
-      "id": "RVW-そうぞう",
+      "id": "RVW-ろんぶん",
       "kind": "vocab",
-      "key": "想像",
+      "key": "論文",
       "point_id": "",
-      "title": "想像",
-      "kana": "そうぞう",
+      "title": "論文",
+      "kana": "ろんぶん",
       "trap_hl": [
-        "そう"
+        "ぶ"
       ],
-      "trap_tag": "长音",
-      "zh": "想象",
-      "chapter_idx": 1,
-      "chapter_title": "夕张警示",
-      "story_cue": "北海道夕张市破产二十年镜鉴",
-      "speaker": "子东",
-      "context_line": "惨烈到难以想像（そうぞう）。",
-      "full_context": "惨烈到难以想像（そうぞう）。全城七所小学缩成一所，市立医院缩成诊所，市民（しみん）交的住民税和水道费全涨到全国顶格。后来二零一一年，一位从东京都厅派来支援的三十岁小伙子铃木直道，干脆辞掉东京铁饭碗竞选当了夕张市长，成了全日本最年轻的市长。他上任头一件事，就是把市长工资砍掉七成，月薪只拿二十六万日元，全日本最低，硬是在冰天雪地的还债泥潭里带着市民（しみん）苦熬了八年，后来三十八岁高票当选北海道知事。",
-      "ja_example": "想像（そうぞう）",
-      "nuance": "本期播客出现 1 次 · 累计 3 次",
+      "trap_tag": "连浊",
+      "zh": "论文",
+      "chapter_idx": 3,
+      "chapter_title": "哈佛翻车",
+      "story_cue": "日本看世界",
+      "speaker": "文道",
+      "context_line": "最具有黑色幽默色彩的是他们二零一二年发在顶级期刊 PNAS 上那篇红遍全球的論文（ろんぶん），研究题目就是「怎么让人不撒谎、不作弊」。",
+      "full_context": "最具有黑色幽默色彩的是他们二零一二年发在顶级期刊 PNAS 上那篇红遍全球的論文（ろんぶん），研究题目就是「怎么让人不撒谎、不作弊」。他们在論文（ろんぶん）里得出一个听起来特别高明的结论：填保险里程表或者报税表的时候，只要把「我保证诚实填写」的签名栏从表格最底下挪到最顶上，大家就不太会作弊了。",
+      "ja_example": "論文（ろんぶん）",
+      "nuance": "本期播客出现 5 次 · 累计 5 次",
       "twin": "",
-      "mnemonic": "“Soul(そう) Zone(ぞう)” 脑海展开长长想象，像必浊 ぞう → そうぞう",
-      "clip_start": 685.0,
-      "clip_end": 705.0,
-      "demo_audio": "./audio/words/w_f036a4389d.mp3",
+      "mnemonic": "“Ron(ろん) Bun(ぶん)” 写文章，文 浊音 ぶん → ろんぶん",
+      "clip_start": 1244.9,
+      "clip_end": 1264.9,
+      "demo_audio": "./audio/rv_w_5.mp3?v=2026-12-09_d1e0d2_jp4",
       "hook_audio": "",
       "is_new_n2": false,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_1.jpg?v=2026-12-09_2036e2_jp4"
-    },
-    {
-      "id": "RVW-せいふ",
-      "kind": "vocab",
-      "key": "政府",
-      "point_id": "",
-      "title": "政府",
-      "kana": "せいふ",
-      "trap_hl": [
-        "せい"
-      ],
-      "trap_tag": "长音",
-      "zh": "政府",
-      "chapter_idx": 5,
-      "chapter_title": "铁火转身",
-      "story_cue": "托起明治工业化半壁江山的黑金之城（下）",
-      "speaker": "子东",
-      "context_line": "最后把这本厚如学术论文的调查报告《我们要蓝天》拍在市政府（せいふ）和钢铁厂高管桌上。",
-      "full_context": "她们一声不吭买回纸，七千名主妇分工合作：一组人一家家跑遍全区小学校翻了一九五九到一九六五年的考勤簿，统计每个月孩子生病缺勤率，甚至专门去田川农村学校做对照组；另一组人跑进保健所一条条抄下全区死亡原因！最后把这本厚如学术论文的调查报告《我们要蓝天》拍在市政府（せいふ）和钢铁厂高管桌上。",
-      "ja_example": "政府（せいふ）",
-      "nuance": "本期播客出现 2 次 · 累计 4 次",
-      "twin": "",
-      "mnemonic": "“Safe(せいふ)” 管国家安全，政 长音 せい + 府 短清 ふ → せいふ",
-      "clip_start": 2805.7,
-      "clip_end": 2825.7,
-      "demo_audio": "./audio/words/w_c492716d7f.mp3",
-      "hook_audio": "",
-      "is_new_n2": false,
-      "status": "yellow",
-      "streak": 0,
-      "img": "./img/ch_5.jpg?v=2026-12-09_2036e2_jp4"
+      "img": "./img/ch_3.jpg?v=2026-12-09_d1e0d2_jp4",
+      "word_audio": "./audio/rv_w_5.mp3?v=2026-12-09_d1e0d2_jp4"
     }
   ],
   "speaking_prompts": [
     {
-      "id": "SPK-N2G-004",
-      "point_id": "N2G-004",
-      "key": "〜ないわけにはいかない",
-      "title": "〜ないわけにはいかない",
-      "zh": "按人情世故或职责，不能不做（不得…",
+      "id": "SPK-N2G-006",
+      "point_id": "N2G-006",
+      "key": "〜にしたがって / 〜にしたがい",
+      "title": "〜にしたがって / 〜にしたがい",
+      "zh": "① 随着前项推进，后项同步变化",
       "chapter_idx": 1,
-      "chapter_title": "夕张警示",
-      "story_cue": "北海道夕张市破产二十年镜鉴",
-      "prompt_short": "现在实在不能放弃",
-      "prompt_ja": "大事な本番なので諦められない",
-      "prompt_zh": "现在实在不能放弃",
+      "chapter_title": "尾上缝上",
+      "story_cue": "大阪泡沫女帝尾上缝（上）",
+      "prompt_short": "请遵照负责人指示行动",
+      "prompt_ja": "担当者の指示どおりに動く",
+      "prompt_zh": "请遵照现场负责人的指示行动",
       "target_stems": [
-        "わけにはいかない",
-        "わけにはいかありません",
-        "わけにはいかなかった",
-        "わけにはいかありませんでした",
-        "わけにはいかなく",
-        "わけにはいきません",
-        "わけにいかない",
-        "わけにいかありません",
-        "わけにいかなかった",
-        "わけにいかありませんでした",
-        "わけにいかなく",
-        "ないわけにはいかない",
-        "ないわけにはいかありません",
-        "ないわけにはいかなかった",
-        "ないわけにはいかありませんでした",
-        "ないわけにはいかなく",
-        "ないわけにはいかな"
+        "にしたがって",
+        "に従って",
+        "にしたがい",
+        "に従い"
       ],
-      "model_ja": "ここで諦めるわけにはいきません。",
-      "model_zh": "现在实在不能放弃。",
-      "coaching_tip": "动词原形 ＋ わけにはいかない",
-      "clip_start": 723.8,
-      "clip_end": 745.8,
+      "model_ja": "担当者の指示にしたがって行動してください。",
+      "model_zh": "请遵照负责人的指示行动。",
+      "coaching_tip": "兼有「随着」与独门义「遵照指示/规则」",
+      "clip_start": 581.3,
+      "clip_end": 602.3,
       "demo_audio": "",
       "is_new_n2": true,
-      "img": "./img/ch_1.jpg?v=2026-12-09_2036e2_jp4",
-      "model_audio": "./audio/spk_0.mp3?v=2026-12-09_2036e2_jp4",
-      "ask_audio": "./audio/spk_0_ask.mp3?v=2026-12-09_2036e2_jp4",
-      "ask_spoken": "想表达「现在实在不能放弃」，试着用「ないわけにはいかない」说一句日语。"
+      "img": "./img/ch_1.jpg?v=2026-12-09_d1e0d2_jp4",
+      "model_audio": "./audio/spk_0.mp3?v=2026-12-09_d1e0d2_jp4",
+      "ask_audio": "./audio/spk_0_ask.mp3?v=2026-12-09_d1e0d2_jp4",
+      "ask_spoken": "想表达「请遵照负责人指示行动」，试着用「にしたがって / 〜にしたがい」说一句日语。"
     },
     {
-      "id": "SPK-SLIP-2",
-      "point_id": "SLIP-2",
+      "id": "SPK-SLIP-1",
+      "point_id": "SLIP-1",
       "key": "〜からこそ",
       "title": "〜からこそ",
       "zh": "正因为难才值得做",
@@ -666,33 +459,24 @@
       "demo_audio": "",
       "is_new_n2": false,
       "img": "",
-      "model_audio": "./audio/spk_1.mp3?v=2026-12-09_2036e2_jp4",
-      "ask_audio": "./audio/spk_1_ask.mp3?v=2026-12-09_2036e2_jp4",
+      "model_audio": "./audio/spk_1.mp3?v=2026-12-09_d1e0d2_jp4",
+      "ask_audio": "./audio/spk_1_ask.mp3?v=2026-12-09_d1e0d2_jp4",
       "ask_spoken": "想表达「正因为难才值得做」，试着用「からこそ」说一句日语。"
     }
   ],
+  "jp_video_retired": true,
   "n2_pedagogy": {
     "day": 3,
     "primary_new_grammar": [
       {
-        "id": "N2G-005",
-        "point": "〜に伴って / 〜に伴い",
-        "family": "随变化推进",
-        "connection": "N / V辞书形 + に伴って（に伴い）",
-        "soul_meaning": "随着大局/大变化发生，附带引发另一件事（正式新闻/经济常用）",
-        "vs_twin": "vs N3 〜につれて（自然单向变化）；に伴って常带政策、人口、技术等宏观背景",
-        "target_uses_in_episode": 4,
-        "first_intro_rule": "首次出场用约60秒大白话讲透情绪/接续/与双胞胎区别，之后在其余幕自然复现3-4次"
+        "id": "N2G-007",
+        "point": "〜かねない",
+        "meaning": ""
       },
       {
-        "id": "N2G-006",
-        "point": "〜にしたがって / 〜にしたがい",
-        "family": "随变化推进",
-        "connection": "V辞书形 / N + にしたがって",
-        "soul_meaning": "① 随着前项推进，后项同步变化；② 按照指令/规则行事",
-        "vs_twin": "vs 〜につれて（不能表「遵照」）；にしたがって两义高频同考",
-        "target_uses_in_episode": 4,
-        "first_intro_rule": "首次出场用约60秒大白话讲透情绪/接续/与双胞胎区别，之后在其余幕自然复现3-4次"
+        "id": "N2G-015",
+        "point": "〜限り（は）",
+        "meaning": ""
       }
     ],
     "spaced_callbacks": [
@@ -728,8 +512,8 @@
           "歴史(れきし)",
           "伝統(でんとう)",
           "現代(げんだい)",
-          "スマホ(スマホ)",
           "教授(きょうじゅ)",
+          "スマホ(スマホ)",
           "時間(じかん)",
           "設計(せっけい)",
           "文化(ぶんか)",
@@ -737,45 +521,45 @@
           "会社(かいしゃ)",
           "社長(しゃちょう)",
           "スーパー(スーパー)",
-          "テレビ(テレビ)",
           "官僚(かんりょう)",
+          "テレビ(テレビ)",
+          "ルール(ルール)",
+          "安全(あんぜん)",
           "車(くるま)",
           "新聞(しんぶん)",
           "電車(でんしゃ)",
+          "都市(とし)",
           "科学(かがく)",
-          "ルール(ルール)",
           "政治(せいじ)",
-          "安全(あんぜん)",
           "家族(かぞく)",
           "国会(こっかい)",
-          "都市(とし)",
           "発見(はっけん)",
           "新幹線(しんかんせん)",
           "建築(けんちく)",
-          "時代(じだい)",
-          "記者(きしゃ)"
+          "データ(データ)",
+          "時代(じだい)"
         ],
         "learning_in_progress": [
           "徹底(てってい:20/8)",
           "社員(しゃいん:10/8)",
           "芸術(げいじゅつ:10/8)",
+          "記憶(きおく:8/8)",
           "台風(たいふう:8/8)",
           "映画(えいが:7/8)",
           "学生(がくせい:7/8)",
-          "記憶(きおく:7/8)",
+          "警察(けいさつ:7/8)",
           "おにぎり(おにぎり:6/8)",
           "飛行機(ひこうき:6/8)",
           "ラーメン(ラーメン:6/8)",
-          "警察(けいさつ:6/8)",
-          "市民(しみん:6/8)",
           "空港(くうこう:6/8)",
+          "給料(きゅうりょう:6/8)",
           "銀行(ぎんこう:5/8)",
           "象徴(しょうちょう:5/8)",
           "ホテル(ホテル:5/8)",
           "利益(りえき:5/8)",
-          "給料(きゅうりょう:5/8)",
           "特許(とっきょ:5/8)",
-          "友達(ともだち:4/8)"
+          "友達(ともだち:4/8)",
+          "旅行(りょこう:4/8)"
         ],
         "priority_to_introduce": [
           "図書館(としょかん)",
@@ -790,470 +574,103 @@
       "speaking_output_2_sentences": true,
       "rule": "听完 40 分钟立刻用 5 分钟快筛本期重点：秒懂的右滑跳过，只对卡住或 N2 全新点左滑「重学这个」，回听该词在故事里的原声语境片段（支持 0.85x 慢听 + 示范句跟读 + 语音试读纠音），收尾仅复查重学项，最后顺口完成「听后开口 2 句」实时语音输出检验。"
     },
-    "flow_guardrail": "整期故事与世界视野占主体，回声点总数严控≤3个，单次回声不超过3-8秒，严禁打断叙事流畅性。"
+    "flow_guardrail": "整期故事与世界视野占主体，回声点总数严控≤3个，单次回声不超过3-8秒，严禁打断叙事流畅性。",
+    "canonical_new_grammar": [
+      {
+        "id": "N2G-007",
+        "point": "〜かねない",
+        "meaning": ""
+      },
+      {
+        "id": "N2G-015",
+        "point": "〜限り（は）",
+        "meaning": ""
+      }
+    ],
+    "new_grammar": [
+      {
+        "id": "N2G-007",
+        "point": "〜かねない",
+        "meaning": ""
+      },
+      {
+        "id": "N2G-015",
+        "point": "〜限り（は）",
+        "meaning": ""
+      }
+    ],
+    "canonical_review_grammar": [
+      {
+        "id": "N2G-001",
+        "point": "〜ざるを得ない",
+        "meaning": ""
+      },
+      {
+        "id": "N2G-002",
+        "point": "〜わけにはいかない",
+        "meaning": ""
+      }
+    ],
+    "callbacks": [
+      {
+        "id": "N2G-001",
+        "point": "〜ざるを得ない",
+        "meaning": ""
+      },
+      {
+        "id": "N2G-002",
+        "point": "〜わけにはいかない",
+        "meaning": ""
+      }
+    ]
   },
   "n2_listening_triple": {
     "enabled": true,
-    "mode": "n2_triple_echo_v2_ja_zh_ja",
-    "act_echo_cadence": "ja_slow_zh_ja_nat_plus_pure_ja",
-    "act_echo_count": 7,
-    "quote_anchor_count": 9,
+    "mode": "v51_mid_story_slow_zh_repeat",
+    "cadence": "ja_slow_26_zh_8_ja_repeat_22",
+    "slow_rate": "-26%",
+    "repeat_rate": "-22%",
+    "zh_rate": "-8%",
+    "end_of_act_drill": false,
+    "cold_yesterday_opener": false,
+    "act_echo_count": 0,
+    "quote_anchor_count": 12,
     "slow_dual_read": true,
-    "yesterday_echo": {
-      "from_date": "2026-12-08",
-      "topic_zh": "成都伊藤洋华堂与日本闭店往事",
-      "beat_count": 6,
-      "sentences_ja": [
-        "契約が終わった以上、成都の一号店は閉店するほかありませんでした。",
-        "それでも長年の常連客に、最後まで礼を尽くさないわけにはいきません。",
-        "現場の声をしっかり受け止め、日中スタッフが力を合わせて危機を乗り越えました。",
-        "閉店後も街の安全のため、白い看板の明かりを消し切るわけにはいきませんでした。",
-        "大停電の朝も店を開けてくれた記憶があり、わざわざ感謝を伝えに来る人が絶えませんでした。",
-        "資本の形が変わっても、地域の暮らしを支え続けた記憶は簡単には消えません。"
-      ]
-    }
+    "yesterday_echo": null
   },
-  "artwork_url": "./img/ch_0.jpg?v=2026-12-09_2036e2_jp4",
+  "artwork_url": "./img/ch_0.jpg?v=2026-12-09_d1e0d2_jp4",
   "story_arts": [
     {
       "chapters": [
         0
       ],
-      "img": "./img/ch_0.jpg?v=2026-12-09_2036e2_jp4",
-      "title": "今日新闻",
-      "subtitle": "房贷五年规则废除与网络安全隐患引发日本社会讨论"
+      "img": "./img/ch_0.jpg?v=2026-12-09_d1e0d2_jp4",
+      "title": "快新闻",
+      "subtitle": "三分钟快新闻：四万八千人追踪十九年证和食延寿，理研富岳遭非法入侵与田宫四驱车收官"
     },
     {
       "chapters": [
         1
       ],
-      "img": "./img/ch_1.jpg?v=2026-12-09_2036e2_jp4",
-      "title": "夕张警示",
-      "subtitle": "北海道夕张市破产二十年镜鉴：中田铁治的「煤炭换观光」豪赌，与三十岁铃木直道的削薪苦守"
+      "img": "./img/ch_1.jpg?v=2026-12-09_d1e0d2_jp4",
+      "title": "尾上缝上",
+      "subtitle": "大阪泡沫女帝尾上缝（上）：一尊石头蛤蟆如何让日本最傲慢的银行家蹲下擦树叶"
     },
     {
       "chapters": [
         2
       ],
-      "img": "./img/ch_2.jpg?v=2026-12-09_2036e2_jp4",
-      "title": "曼谷七十一",
-      "subtitle": "同一家便利店，三种亚洲城市灵魂（上）：曼谷帕蓬街口的叮咚冷气，与台北连亏七年的徐重仁"
+      "img": "./img/ch_2.jpg?v=2026-12-09_d1e0d2_jp4",
+      "title": "尾上缝下",
+      "subtitle": "大阪泡沫女帝尾上缝（下）：两兆七千亿塌方、法庭神回复与牢中告赢大作家"
     },
     {
       "chapters": [
         3
       ],
-      "img": "./img/ch_3.jpg?v=2026-12-09_2036e2_jp4",
-      "title": "大阪店主",
-      "subtitle": "同一家便利店，三种亚洲城市灵魂（下）：台北的街坊客厅，与东大阪店主松本实敏撕开二十四小时铁律"
-    },
-    {
-      "chapters": [
-        4
-      ],
-      "img": "./img/ch_4.jpg?v=2026-12-09_2036e2_jp4",
-      "title": "筑丰煤海",
-      "subtitle": "托起明治工业化半壁江山的黑金之城（上）：六十六岁守夜老矿工山本作兵卫，与六百九十七幅炭坑遗画"
-    },
-    {
-      "chapters": [
-        5
-      ],
-      "img": "./img/ch_5.jpg?v=2026-12-09_2036e2_jp4",
-      "title": "铁火转身",
-      "subtitle": "托起明治工业化半壁江山的黑金之城（下）：住在钢铁厂社宅里的七千名北九州主妇，如何拿对数纸赢回蓝天"
-    },
-    {
-      "chapters": [
-        6
-      ],
-      "img": "./img/ch_6.jpg?v=2026-12-09_2036e2_jp4",
-      "title": "对撞机账",
-      "subtitle": "日本看世界 · 前沿物理：日内瓦百公里超级对撞机与东北北上山地直线对撞机，人类还盖得起下一个物理圣殿吗"
+      "img": "./img/ch_3.jpg?v=2026-12-09_d1e0d2_jp4",
+      "title": "哈佛翻车",
+      "subtitle": "日本看世界：研究「人类为什么作弊」的哈佛与杜克大教授，怎么自己改 Excel 翻了车"
     }
-  ],
-  "jp_video": {
-    "title_ja": "アジアのコンビニと炭鉱の記憶、次世代加速器への挑戦",
-    "title_zh": "东亚便利店、筑丰煤海记忆与超级对撞机",
-    "video_url": "./video/daily_jp_story.mp4?v=2026-12-09_2036e2_jp4",
-    "vtt_url": "./video/daily_jp_story.vtt?v=2026-12-09_2036e2_jp4",
-    "poster_url": "./img/ch_0.jpg?v=2026-12-09_2036e2_jp4",
-    "duration_sec": 96.84,
-    "duration_label": "01:37",
-    "resolution": "1280x720",
-    "audio_channels": 2,
-    "cinema_ver": "v4_nhk_hd_cinema",
-    "storyboard_id": "n2_v2_s2a",
-    "shot_count": 15,
-    "archival_clip_count": 2,
-    "archival_sources": [
-      "Tokyo Night",
-      "7-Tesla Brain MRI"
-    ],
-    "archival_youtube": [
-      {
-        "vid": "PhbOFy4rp14",
-        "title": "1962 昭和历史档案胶片：筑丰煤矿兴衰实录",
-        "source": "中日映画社历史档案",
-        "note": "1962 年珍贵昭和黑白新闻原片，直击日本炭矿时代转折",
-        "start": 12,
-        "dur": "07:15"
-      },
-      {
-        "vid": "_cU1uxP-Zl0",
-        "title": "夕张市财政破产20年当事者证言：从煤矿到353亿日元还债终点",
-        "source": "北海道 UHB 新闻",
-        "note": "当事市民与市政府人员直面回顾二十年破产重建之路",
-        "start": 10,
-        "dur": "09:40"
-      },
-      {
-        "vid": "6UMLEIJvpwY",
-        "title": "联合国世界记忆遗产：筑丰煤矿画家山本作兵卫与田川记忆",
-        "source": "福冈县厅官方影像馆",
-        "note": "井下炭坑画原稿真迹与后人讲述的矿工日常",
-        "start": 5,
-        "dur": "05:30"
-      }
-    ],
-    "stamps": [
-      "曼谷七十一",
-      "大阪店主",
-      "筑丰煤海",
-      "铁火转身",
-      "对撞机账"
-    ],
-    "target_words": [
-      {
-        "word": "わけ",
-        "kana": "わけ",
-        "zh": "理由、原因；道理 · 迟到的原因",
-        "source": "记词",
-        "hits": 4,
-        "first_sec": 13.09,
-        "times": [
-          13.09,
-          40.1,
-          59.89,
-          84.39
-        ]
-      },
-      {
-        "word": "議論",
-        "kana": "ぎろん",
-        "zh": "讨论",
-        "source": "播客",
-        "hits": 2,
-        "first_sec": 32.83,
-        "times": [
-          32.83,
-          72.78
-        ]
-      },
-      {
-        "word": "研究",
-        "kana": "けんきゅう",
-        "zh": "研究",
-        "source": "播客",
-        "hits": 2,
-        "first_sec": 72.78,
-        "times": [
-          72.78,
-          84.39
-        ]
-      },
-      {
-        "word": "象徴",
-        "kana": "しょうちょう",
-        "zh": "象征",
-        "source": "反刍",
-        "hits": 1,
-        "first_sec": 1.05,
-        "times": [
-          1.05
-        ]
-      },
-      {
-        "word": "現実",
-        "kana": "げんじつ",
-        "zh": "现实",
-        "source": "重点反刍",
-        "hits": 1,
-        "first_sec": 6.93,
-        "times": [
-          6.93
-        ]
-      },
-      {
-        "word": "危機",
-        "kana": "きき",
-        "zh": "危机",
-        "source": "播客",
-        "hits": 1,
-        "first_sec": 6.93,
-        "times": [
-          6.93
-        ]
-      },
-      {
-        "word": "減る",
-        "kana": "へる",
-        "zh": "减少；肚子饿 · 体重下降",
-        "source": "记词",
-        "hits": 1,
-        "first_sec": 6.93,
-        "times": [
-          6.93
-        ]
-      },
-      {
-        "word": "人口",
-        "kana": "じんこう",
-        "zh": "人口",
-        "source": "播客",
-        "hits": 1,
-        "first_sec": 6.93,
-        "times": [
-          6.93
-        ]
-      },
-      {
-        "word": "制度",
-        "kana": "せいど",
-        "zh": "制度",
-        "source": "播客",
-        "hits": 1,
-        "first_sec": 13.09,
-        "times": [
-          13.09
-        ]
-      },
-      {
-        "word": "守る",
-        "kana": "まもる",
-        "zh": "遵守；保护 · 遵守约定",
-        "source": "记词",
-        "hits": 1,
-        "first_sec": 13.09,
-        "times": [
-          13.09
-        ]
-      },
-      {
-        "word": "しっかり",
-        "kana": "しっかり",
-        "zh": "牢牢地、踏实认真地 · 牢牢抓紧",
-        "source": "记词",
-        "hits": 1,
-        "first_sec": 13.09,
-        "times": [
-          13.09
-        ]
-      },
-      {
-        "word": "市場",
-        "kana": "しじょう",
-        "zh": "市场",
-        "source": "播客",
-        "hits": 1,
-        "first_sec": 19.82,
-        "times": [
-          19.82
-        ]
-      }
-    ],
-    "target_grammar": [],
-    "cues": [
-      {
-        "s": 1.05,
-        "e": 6.57,
-        "v": "M",
-        "ch": 1,
-        "ja": "北海道の夕張市は、かつて炭鉱で栄えた象徴的な街として知られています。",
-        "zh": "北海道夕张市曾作为繁盛一时的煤矿象征之城闻名。",
-        "hits": [
-          "象徴"
-        ]
-      },
-      {
-        "s": 6.93,
-        "e": 12.73,
-        "v": "F",
-        "ch": 1,
-        "ja": "厳しい財政危機と人口が減る現実を前に、再建を選ぶほかありませんでした。",
-        "zh": "面对严峻财政危机与人口减少的现实，只能走上重建之路。",
-        "hits": [
-          "現実",
-          "危機",
-          "減る",
-          "人口"
-        ]
-      },
-      {
-        "s": 13.09,
-        "e": 19.08,
-        "v": "M",
-        "ch": 1,
-        "ja": "住民の暮らしと地域の制度を守るため、国も自治体もしっかり支え合わないわけにはいきません。",
-        "zh": "为了守护居民生活与地方制度，国家与地方不能不扎实托底。",
-        "hits": [
-          "わけ",
-          "制度",
-          "守る",
-          "しっかり"
-        ]
-      },
-      {
-        "s": 19.82,
-        "e": 26.54,
-        "v": "F",
-        "ch": 2,
-        "ja": "一方、日本のコンビニの構造と設計は、海を越えてアジアの市場を大きく変えました。",
-        "zh": "另一方面，日本便利店的结构与设计漂洋过海改写了亚洲市场。",
-        "hits": [
-          "市場",
-          "構造",
-          "設計",
-          "コンビニ"
-        ]
-      },
-      {
-        "s": 26.9,
-        "e": 32.09,
-        "v": "M",
-        "ch": 2,
-        "ja": "猛暑のバンコクでは、涼しい店に立ち寄るほかないほど強い印象を残しています。",
-        "zh": "在酷暑的曼谷，便利店给人留下深刻印象，行人只好进店避暑。",
-        "hits": [
-          "印象"
-        ]
-      },
-      {
-        "s": 32.83,
-        "e": 39.74,
-        "v": "F",
-        "ch": 3,
-        "ja": "台北では地域の居場所になり、東京では深夜営業の利益と負担を見直す議論が続いています。",
-        "zh": "在台北它成了社区客厅，而在东京正持续重审深夜营业的利益与负担。",
-        "hits": [
-          "利益",
-          "議論"
-        ]
-      },
-      {
-        "s": 40.1,
-        "e": 45.82,
-        "v": "M",
-        "ch": 3,
-        "ja": "人手不足でも地域の防犯灯として守らないわけにはいかないという世間の声もあります。",
-        "zh": "即便人手不足，社会舆论仍强烈呼吁不能不守住这盏街区平安灯。",
-        "hits": [
-          "わけ",
-          "世間"
-        ]
-      },
-      {
-        "s": 46.56,
-        "e": 53.34,
-        "v": "F",
-        "ch": 4,
-        "ja": "九州の筑豊では、かつて日本経済に大きな影響を与えた炭鉱の記憶が今も残ります。",
-        "zh": "在九州筑丰，曾深刻影响日本经济的煤矿记忆至今留存。",
-        "hits": [
-          "記憶",
-          "影響",
-          "経済"
-        ]
-      },
-      {
-        "s": 53.7,
-        "e": 59.53,
-        "v": "M",
-        "ch": 4,
-        "ja": "元炭鉱夫の山本さんは、文字だけでは伝わらない現場を絵で残すほかないと考えました。",
-        "zh": "老矿工山本觉得文字传不出的现场，只好用画笔留存。",
-        "hits": [
-          "現場"
-        ]
-      },
-      {
-        "s": 59.89,
-        "e": 65.62,
-        "v": "F",
-        "ch": 4,
-        "ja": "仲間と生きた歴史を忘れ去るわけにはいかないと、七百枚近くの絵を描き上げたのです。",
-        "zh": "抱着绝不能忘却伙伴历史的念头，他画下了近七百幅画卷。",
-        "hits": [
-          "わけ",
-          "歴史"
-        ]
-      },
-      {
-        "s": 66.36,
-        "e": 72.04,
-        "v": "M",
-        "ch": 5,
-        "ja": "北九州は公害を乗り越え、ものづくりの伝統を生かして環境技術へ舵を切りました。",
-        "zh": "北九州跨过公害，依托制造传统转向环保与尖端技术。",
-        "hits": [
-          "伝統",
-          "環境",
-          "技術"
-        ]
-      },
-      {
-        "s": 72.78,
-        "e": 78.85,
-        "v": "F",
-        "ch": 6,
-        "ja": "世界の研究機関でも今、次世代の大型加速器をめぐる大きな議論が進んでいます。",
-        "zh": "世界研究机构眼下也在围绕下一代大型对撞机激烈讨论。",
-        "hits": [
-          "研究",
-          "世代",
-          "議論",
-          "世界"
-        ]
-      },
-      {
-        "s": 79.21,
-        "e": 84.03,
-        "v": "M",
-        "ch": 6,
-        "ja": "巨額の予算は一国では賄えず、国際協力で進めるほかありません。",
-        "zh": "巨额预算单靠一国无力承担，只好依托国际合作推进。",
-        "hits": [
-          "予算",
-          "国際"
-        ]
-      },
-      {
-        "s": 84.39,
-        "e": 90.19,
-        "v": "F",
-        "ch": 6,
-        "ja": "基礎研究の火を絶やすわけにはいかず、納税者が納得する丁寧な説明も欠かせません。",
-        "zh": "既不能让基础研究熄火，也不能不对纳税人细致交代以求认同。",
-        "hits": [
-          "わけ",
-          "研究",
-          "納得",
-          "丁寧",
-          "説明"
-        ]
-      },
-      {
-        "s": 90.55,
-        "e": 94.99,
-        "v": "M",
-        "ch": 6,
-        "ja": "過去の教訓をはっきり受け止める姿勢が、次の時代をひらく力になります。",
-        "zh": "清晰接住过往教训的姿态，正是推开下个时代的力量。",
-        "hits": [
-          "はっきり",
-          "時代"
-        ]
-      }
-    ]
-  }
+  ]
 }

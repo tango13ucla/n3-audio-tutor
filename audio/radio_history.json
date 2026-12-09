@@ -161,13 +161,10 @@
       "n2_v2cd_s4_world_bain"
     ],
     "2026-12-09": [
-      "live_nhk_news_2026-12-09",
-      "n2_v2_s1_news_fallback",
-      "n2_v2_s2a",
-      "n2_v2_s2b",
-      "n2_v2_s3a",
-      "n2_v2_s3b",
-      "n2_v2_s4_world_collider"
+      "n2_v3_onoue_s0_fast_news",
+      "n2_v3_onoue_s1a",
+      "n2_v3_onoue_s1b",
+      "n2_v3_onoue_s2_world"
     ]
   },
   "last_date": "2026-12-09"
