@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796791470,
+  "updatedAt": 1796792615,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -7075,7 +7075,7 @@
       "resetAt": 0,
       "radioMaxSec": 2351,
       "radioPos": [
-        0,
+        2342,
         1796790907
       ],
       "radioSig": "bb7b5ec9",
