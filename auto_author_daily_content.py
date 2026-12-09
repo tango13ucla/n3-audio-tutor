@@ -693,6 +693,14 @@ def _validate_auto_n2_vocab(item: dict, existing_words: set[str]) -> bool:
     blob = json.dumps(item, ensure_ascii=False)
     if "—" in blob or "——" in blob or contains_pii(blob):
         return False
+    _banned_mn = (
+        "按假名", "假名节拍", "节拍念准", "按拍念准", "按拍锁死", "按拍读准",
+        "按节奏记读音", "直接脱口而出", "开口脱口而出", "直接绑定核心义",
+        "整体顺口读", "整体干脆读作", "这是汉字训读词干", "中间顿拍踩稳", "咬清气口",
+    )
+    mn_txt = str(item.get("mnemonic") or "")
+    if any(b in blob for b in _banned_mn) or any(lbl in (mn_txt + str(item.get("twin") or "") + str(item.get("onyomi_rule") or "")) for lbl in ("中文", "英文", "谐音")):
+        return False
     track = str(item.get("track") or "reading_trap").strip()
     if track not in ("fast_screen", "reading_trap", "hard_bone"):
         return False

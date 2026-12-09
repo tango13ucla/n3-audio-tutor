@@ -3901,7 +3901,49 @@ def test_v148_n2_new_grammar_hall_and_teach_first_guard() -> None:
                 f"Today's new N2 grammar points must have teach_first=True: {[(p.get('id'), p.get('teach_first')) for p in n2_today]}"
             )
 
-    print("[PASS 59/59] v148 N2 Teach-First radio immunity, Today's New Grammar Learning Hall, clickable Director banner & 190-item N2 Grammar Ledger verified!")
+    print("[PASS 59/60] v148 N2 Teach-First radio immunity, Today's New Grammar Learning Hall, clickable Director banner & 190-item N2 Grammar Ledger verified!")
+
+
+def test_v149_zero_robotic_kana_beat_mnemonics_guard() -> None:
+    """Gate 60: Permanently ban robotic '按假名节拍念准 / 按节奏记读音 / 直接脱口而出' filler across ALL vocab cards, speech hooks, and unseen fallbacks."""
+    import vocab_cards as vc
+    from n2_prep import n2_curriculum_engine as n2e
+
+    banned_filler = (
+        "按假名", "假名节拍", "节拍念准", "按拍念准", "按拍锁死", "按拍读准",
+        "按节奏记读音", "直接脱口而出", "开口脱口而出", "直接绑定核心义",
+        "整体顺口读", "整体干脆读作", "这是汉字训读词干", "中间顿拍踩稳",
+        "咬清气口", "干脆连读不拖泥带水",
+    )
+
+    n2_cards = n2e.build_n2_vocab_cards()
+    assert len(n2_cards) >= 400, f"Expected >=400 N2 vocab cards, got {len(n2_cards)}"
+
+    checked = 0
+    for w, c in list(n2_cards.items()) + [(k, vc.build_dynamic_vocab_card(k, {})) for k in ("行く", "閉める", "する", "もやもや", "再配達", "緊急事態")]:
+        checked += 1
+        mn = str(c.get("mnemonic") or "").strip()
+        cue, scene = vc.split_card_mnemonic(mn, has_trap_tag=bool(c.get("trap_tag")), target_word=w)
+        dist = vc.distill_card_mnemonic(mn, has_trap_tag=bool(c.get("trap_tag")), target_word=w)
+        aspec = vc.build_vocab_audio_spec(c)
+        hs = str(aspec.get("hook_spoken") or "").strip()
+        blob = f"{mn} | {cue} | {scene} | {dist} | {hs}"
+        for bf in banned_filler:
+            assert bf not in blob, f"Gate 60 failed: banned robotic filler {bf!r} in '{w}': {blob}"
+        assert not mn.startswith("尾巴 "), f"Gate 60 failed: legacy 尾巴 template in '{w}': {mn}"
+        assert "=" not in hs and "＝" not in hs, f"Gate 60 failed: raw '=' in hook_spoken for '{w}': {hs}"
+        assert len(str(c.get("chunk_ja") or "")) <= 10, f"Gate 60 failed: chunk_ja > 10 for '{w}': {c.get('chunk_ja')}"
+
+    for w in ("わざと", "いっそ", "おまけに", "いきなり", "いつの間にか", "落ち着く", "懸念", "行く", "閉める", "する"):
+        mn_res = vc.get_pronunciation_mnemonic(w)
+        assert mn_res and "听熟原声" not in mn_res, f"Gate 60 failed: '{w}' missed curated mnemonic: {mn_res!r}"
+
+    for rel in ("vocab_cards.py", "n2_prep/n2_curriculum_engine.py", "n2_prep/n2_vocab_architecture.py", "n2_prep/auto_n2_vocab_bank.json"):
+        src = (BASE_DIR / rel).read_text(encoding="utf-8")
+        for tok in ("按假名节拍", "按拍念准", "按拍锁死", "按拍读准", "按节奏记读音", "开口脱口而出", "直接脱口而出", "直接绑定核心义"):
+            assert tok not in src, f"Gate 60 failed: banned robotic template {tok!r} still present in {rel}"
+
+    print(f"[PASS 60/60] v149 Zero robotic '按假名节拍念准 / 按节奏记读音' filler across all {checked} N2+tracked+synthetic cards & source modules verified!")
 
 
 def main() -> int:
@@ -3964,7 +4006,8 @@ def main() -> int:
     test_v147_adversarial_sre_resilience_guard()
     test_v49_n2_triple_listening_echo_and_dual_read_guard()
     test_v148_n2_new_grammar_hall_and_teach_first_guard()
-    print("[ALL PASS] tests_ci_guard.py 59/59 gates green!")
+    test_v149_zero_robotic_kana_beat_mnemonics_guard()
+    print("[ALL PASS] tests_ci_guard.py 60/60 gates green!")
     return 0
 
 

@@ -2211,7 +2211,38 @@ PRONUNCIATION_MNEMONICS: dict[str, str] = {
     "割合": "“Worry(わり) Eye(あい)” 一眼切分清楚份额的比例 → わりあい",
     "水準": "“Sway(すい) June(じゅん)” 用标尺量齐的高低水准，后浊 じゅん → すいじゅん",
     "制約": "“Say(せい) Yak(やく)” 划下边界条条框框的制约限制，前长后短 → せいやく",
+    "行く": "“E(い) Go(く)” 抬脚出发去往目的地 → いく",
+    "閉める": "“She(し) mare(める)” 随手把门窗紧紧合严关上 → しめる",
+    "する": "“Sue(す) do(る)” 挽起袖子动手去做 → する",
 }
+
+
+_N2_CURATED_MN_CACHE: dict[str, str] | None = None
+
+
+def _get_n2_curated_mnemonic(word: str) -> str:
+    global _N2_CURATED_MN_CACHE
+    if _N2_CURATED_MN_CACHE is None:
+        cache: dict[str, str] = {}
+        try:
+            from n2_prep.n2_vocab_architecture import (
+                N2_CURATED_MNEMONICS as _N2_CM,
+                N2_FALSE_FRIENDS_AND_TRAPS as _N2_FF,
+                N3_CARRYOVER_READING_WORDS as _N3_CO,
+            )
+            for k, v in (_N2_CM or {}).items():
+                if k and v:
+                    cache[str(k).strip()] = str(v).strip()
+            for row in (_N2_FF or []):
+                if row and row[0] and row[4] and row[0] not in cache:
+                    cache[str(row[0]).strip()] = str(row[4]).strip()
+            for row in (_N3_CO or []):
+                if row and row[0] and row[4] and row[0] not in cache:
+                    cache[str(row[0]).strip()] = str(row[4]).strip()
+        except Exception:
+            pass
+        _N2_CURATED_MN_CACHE = cache
+    return _N2_CURATED_MN_CACHE.get(str(word or "").strip(), "")
 
 
 def get_pronunciation_mnemonic(word: str, head: str = "") -> str:
@@ -2224,6 +2255,9 @@ def get_pronunciation_mnemonic(word: str, head: str = "") -> str:
             return str(vc["mnemonic"]).strip()
         if cand in PRONUNCIATION_MNEMONICS:
             return PRONUNCIATION_MNEMONICS[cand]
+        n2_mn = _get_n2_curated_mnemonic(cand)
+        if n2_mn:
+            return n2_mn
     return ""
 
 
@@ -2294,7 +2328,7 @@ _IMMERSION_VOCAB_CACHE: dict[str, dict] | None = None
 
 
 def _lookup_immersion_vocab(word: str) -> dict:
-    """Lazy lookup against immersion_vocab_engine.IMMERSION_VOCAB_BANK (236+ podcast words)."""
+    """Lazy lookup against immersion_vocab_engine.IMMERSION_VOCAB_BANK & N2_FULL_LEXICON."""
     global _IMMERSION_VOCAB_CACHE
     if _IMMERSION_VOCAB_CACHE is None:
         cache: dict[str, dict] = {}
@@ -2312,12 +2346,23 @@ def _lookup_immersion_vocab(word: str) -> dict:
                     cache[kn] = meta
         except Exception:
             pass
+        try:
+            from n2_prep.n2_full_lexicon import N2_FULL_LEXICON as _N2_LEX
+            for w_k, entry in (_N2_LEX or {}).items():
+                if w_k and w_k not in cache and isinstance(entry, dict):
+                    cache[w_k] = {
+                        "kana": str(entry.get("kana") or "").strip(),
+                        "zh": str(entry.get("zh") or "").strip(),
+                        "kanji": w_k,
+                    }
+        except Exception:
+            pass
         _IMMERSION_VOCAB_CACHE = cache
     return _IMMERSION_VOCAB_CACHE.get(str(word or "").strip(), {})
 
 
 def _auto_pronunciation_mnemonic(word: str, kana: str, trap_hl: list[str], trap_tag: str, zh: str = "") -> str:
-    """Self-healing zero-em-dash phonological cue for any newly enrolled dynamic vocab word."""
+    """Crisp, factual reading note for any unseen dynamic word (ZERO robotic kana-beat filler)."""
     w = str(word or "").strip()
     k = str(kana or w).strip()
     hl = "・".join(h for h in (trap_hl or []) if h)
@@ -2326,21 +2371,20 @@ def _auto_pronunciation_mnemonic(word: str, kana: str, trap_hl: list[str], trap_
 
     if HAS_KANJI_RE.search(w) and k and k != w:
         if tag in ("促音+半浊", "促音") and hl:
-            return f"中间顿拍踩稳{tag}「{hl}」，整体干脆读作 {k}"
+            return f"中间「{hl}」促音停半拍，读 {k}"
         if "长音" in tag and hl:
-            return f"拉满{tag}「{hl}」绝不读短，完整读音 {k}"
-        if "连浊" in tag or "浊音" in tag or "半浊" in tag:
-            if hl:
-                return f"盯准{tag}「{hl}」咬清气口，整体读作 {k}"
+            return f"「{hl}」拉长音，读 {k}"
+        if ("连浊" in tag or "浊音" in tag or "半浊" in tag) and hl:
+            return f"注意{tag}「{hl}」，读 {k}"
         if "训读" in tag and hl:
-            return f"这是汉字{tag}词干「{hl}」，整体顺口读 {k}"
+            return f"训读作 {k}，意思是「{short_zh}」" if short_zh else f"训读作 {k}"
         if tag == "短音" and hl:
-            return f"开头「{hl}」干脆短音绝不拖长，完整读作 {k}"
-        return f"按拍锁死读音 {k}，干脆连读不拖泥带水"
+            return f"开头「{hl}」短音收住，不拉长"
+        return f"读作 {k}，意思是「{short_zh}」" if short_zh else f"读作 {k}"
 
     if short_zh:
-        return f"按拍念准「{k}」节奏，直接绑定核心义「{short_zh}」"
-    return f"按假名节拍念准「{k}」，开口脱口而出"
+        return f"「{k}」记住意思是「{short_zh}」"
+    return f"听熟原声「{k}」，结合语境直接记"
 
 
 _META_PREFIX_COLON_RE = re.compile(r"^[^：“”]{1,34}：\s*(?:像)?英文\s*")
@@ -2376,6 +2420,7 @@ def clean_mnemonic_for_speech(mnemonic: str, word: str = "") -> str:
     s = re.sub(r"[（(][^）)]*[）)]", "", s)
     s = s.replace("“", " ").replace("”", " ").replace('"', " ")
     s = s.replace("&", " and ").replace("+", "加").replace("＋", "加")
+    s = s.replace("=", "，就是").replace("＝", "，就是")
     s = s.replace("→", "，").replace("・", " ").replace("〜", "").replace("~", "").replace("—", "，")
     s = s.replace("...", " ").replace("…", " ")
     s = re.sub(r"促音\s*っ", "促音", s)
@@ -2387,7 +2432,7 @@ def clean_mnemonic_for_speech(mnemonic: str, word: str = "") -> str:
     s = re.sub(r"([\u4e00-\u9fff\u3040-\u30ff])\s+([\u4e00-\u9fff\u3040-\u30ff])", r"\1\2", s)
     s = re.sub(r"\s+", " ", s)
     s = re.sub(r"\s*([，。！？、：])\s*", r"\1", s)
-    s = re.sub(r"([！？])\s*[，,]+", r"\1", s)
+    s = re.sub(r"([！？!?])\s*[，,]+", r"\1 ", s)
     s = re.sub(r"[，,]{2,}", "，", s)
     s = s.strip(" ，。、：:")
     if s and s[-1] not in "。！？":
@@ -2654,7 +2699,7 @@ def build_vocab_audio_spec(vc: dict) -> dict:
         auto_mn = _auto_pronunciation_mnemonic(
             word, kana, list(vc.get("trap_hl") or []), str(vc.get("trap_tag") or ""), str(vc.get("zh") or "")
         )
-        hook_spoken = clean_mnemonic_for_speech(auto_mn, word=word) or f"按拍读准 {kana or word}。"
+        hook_spoken = clean_mnemonic_for_speech(auto_mn, word=word) or f"听熟原声 {kana or word}。"
 
     # Direct spoken mnemonic without double-meaning chatter: Mnemonic -> Word -> Full Phrase
     reveal_spoken = hook_spoken

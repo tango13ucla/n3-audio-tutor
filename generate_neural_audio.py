@@ -1203,7 +1203,10 @@ async def main():
             if kw and kw not in vc_all_cards:
                 vc_all_cards[kw] = build_dynamic_vocab_card(kw, merged_words.get(kw, {}), fallback_note=_desc)
         for n2_w, n2_vc in _n2_active_vocab.items():
-            if n2_w and n2_w not in vc_all_cards:
+            if not n2_w:
+                continue
+            # Curated N2 cards MUST override bare dynamic tracked/kana entries (matching build_html.py) while preserving hand-crafted VOCAB_CARDS!
+            if (n2_w not in vc_all_cards) or (not n2_vc.get("is_auto") and n2_w not in VOCAB_CARDS):
                 c2 = dict(n2_vc)
                 c2["word"] = n2_w
                 vc_all_cards[n2_w] = c2

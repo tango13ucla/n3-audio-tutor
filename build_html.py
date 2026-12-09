@@ -2953,7 +2953,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v148"
+SW_CACHE_NAME = "n3-studio-tutor-v149"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -42389,6 +42389,7 @@ const vcKeys = Object.keys(vcObj);
 if (vcKeys.length < 120) throw new Error('Self-test failed: vocab_cards unexpectedly small: ' + vcKeys.length);
 const isN2VocabCheck = vm.runInNewContext('DATA.phase === "n2_climb" || DATA.phase === "n1_sprint"', sb);
 const bannedLangRe = /(?:英文|中文|谐音)/;
+const bannedFillerRe = /(?:按假名|假名节拍|节拍念准|按拍念准|按拍锁死|按拍读准|按节奏记读音|直接脱口而出|开口脱口而出|直接绑定核心义|整体顺口读|整体干脆读作|这是汉字训读词干|中间顿拍踩稳|咬清气口)/;
 const bannedVulgarRe = /\b(?:cock|gay|shit|fuck|damn|ass|die|sin|cheat)\b/i;
 const cjkRe4 = /[\u4e00-\u9fff]/g;
 for (const k of vcKeys) {
@@ -42404,6 +42405,9 @@ for (const k of vcKeys) {
   if (mn.includes('—') || mnCard.includes('—') || zhCard.includes('—')) throw new Error('Self-test failed: em dash in vocab card ' + k);
   if (bannedLangRe.test(mnCard) || bannedLangRe.test(mnCue) || bannedLangRe.test(mnScene) || bannedLangRe.test(hs)) {
     throw new Error('Self-test failed: redundant 英文/中文/谐音 label in vocab card ' + k + ': ' + JSON.stringify({mnCard, hs}));
+  }
+  if (bannedFillerRe.test(mn) || bannedFillerRe.test(mnCard) || bannedFillerRe.test(mnCue) || bannedFillerRe.test(mnScene) || bannedFillerRe.test(hs)) {
+    throw new Error('Self-test failed: banned robotic kana-beat filler in vocab card ' + k + ': ' + JSON.stringify({mnCard, hs}));
   }
   if (bannedVulgarRe.test(mnCard) || bannedVulgarRe.test(mnCue) || bannedVulgarRe.test(mnScene) || bannedVulgarRe.test(hs)) {
     throw new Error('Self-test failed: banned vulgar/morbid anchor in vocab card ' + k + ': ' + JSON.stringify({mnCard, hs}));

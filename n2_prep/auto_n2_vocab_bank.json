@@ -7,10 +7,11 @@
     "zh": "相当",
     "chunk_ja": "相当な時間がかかる",
     "chunk_zh": "花费相当长时间",
-    "trap_hl": "",
-    "trap_tag": "",
-    "onyomi_rule": "相sou当tou",
-    "twin": "相談"
+    "trap_hl": "そう",
+    "trap_tag": "双长音",
+    "onyomi_rule": "相 后鼻 -ng → 长音 そう + 当 后鼻 -ng → 长音 とう",
+    "twin": "相談",
+    "mnemonic": "相/当 双后鼻，前后双长音 そう+とう，程度相当可观"
   },
   {
     "word": "断定",
@@ -20,10 +21,11 @@
     "zh": "断定",
     "chunk_ja": "証拠で断定する",
     "chunk_zh": "凭证据断定",
-    "trap_hl": "",
-    "trap_tag": "",
-    "onyomi_rule": "断dan定tei",
-    "twin": "決断"
+    "trap_hl": "だん",
+    "trap_tag": "浊拨音",
+    "onyomi_rule": "断 前鼻 -n → 浊拨 だん + 定 后鼻 -ng → 长音 てい",
+    "twin": "決断",
+    "mnemonic": "断 浊拨 だん + 定 长音 てい，凭实证一锤定音断定"
   },
   {
     "word": "豊富",
@@ -33,10 +35,11 @@
     "zh": "丰富",
     "chunk_ja": "経験が豊富だ",
     "chunk_zh": "经验丰富",
-    "trap_hl": "",
-    "trap_tag": "",
-    "onyomi_rule": "丰hou富fu",
-    "twin": "豊作"
+    "trap_hl": "ほう",
+    "trap_tag": "前长后短",
+    "onyomi_rule": "丰 后鼻 -ng → 长音 ほう + 富 短音 ふ",
+    "twin": "豊作",
+    "mnemonic": "丰 拉长 ほう + 富 短音 ふ，经验资源都很丰富"
   },
   {
     "word": "面倒",
@@ -48,8 +51,9 @@
     "chunk_zh": "繁琐的手续",
     "trap_hl": "どう",
     "trap_tag": "长音",
-    "onyomi_rule": "",
-    "twin": "倒産"
+    "onyomi_rule": "面 前鼻 -n → めん + 倒 浊长 どう",
+    "twin": "倒産",
+    "mnemonic": "“Men(めん) door(どう)” 门卡死了真麻烦，末尾 どう 拉长音"
   },
   {
     "word": "利益",
@@ -60,9 +64,10 @@
     "chunk_ja": "利益を追求する",
     "chunk_zh": "追求利益",
     "trap_hl": "えき",
-    "trap_tag": "音读变体",
-    "onyomi_rule": "",
-    "twin": "収益"
+    "trap_tag": "短音",
+    "onyomi_rule": "利 短音 り + 益 入声 えき",
+    "twin": "収益",
+    "mnemonic": "“Re(り) E-Key(えき)” 收益钥匙，三拍全短清 → りえき"
   },
   {
     "word": "本気",
@@ -72,10 +77,11 @@
     "zh": "认真",
     "chunk_ja": "本気で怒る",
     "chunk_zh": "动真格生气",
-    "trap_hl": "ほんき",
-    "trap_tag": "非训读",
-    "onyomi_rule": "",
-    "twin": "本人"
+    "trap_hl": "き",
+    "trap_tag": "清音",
+    "onyomi_rule": "本 拨音 ほん + 気 清音 き（不浊化）",
+    "twin": "本人",
+    "mnemonic": "本 ほん + 気 き 清音收尾，不是脾气，是「动真格、认真的」"
   },
   {
     "word": "勘定",
@@ -86,9 +92,10 @@
     "chunk_ja": "お勘定をお願い",
     "chunk_zh": "请结账",
     "trap_hl": "じょう",
-    "trap_tag": "长音",
-    "onyomi_rule": "",
-    "twin": "勘違い"
+    "trap_tag": "吴音长音",
+    "onyomi_rule": "勘 前鼻 かん + 定 浊拗长 じょう（吴音，不读 てい）",
+    "twin": "勘違い",
+    "mnemonic": "餐厅买单喊 おかんじょう，定 在算账里读吴音长音 じょう"
   },
   {
     "word": "激減",
@@ -98,10 +105,11 @@
     "zh": "锐减",
     "chunk_ja": "激減",
     "chunk_zh": "激减",
-    "trap_hl": "",
-    "trap_tag": "",
-    "onyomi_rule": "ji geki jian gen",
-    "twin": "急減"
+    "trap_hl": "げん",
+    "trap_tag": "浊拨音",
+    "onyomi_rule": "激 浊入声 げき + 减 浊拨音 げん",
+    "twin": "急減",
+    "mnemonic": "激 浊入声 げき + 减 浊拨 げん，数量断崖式锐减"
   },
   {
     "word": "完走",
@@ -111,10 +119,11 @@
     "zh": "跑完全程",
     "chunk_ja": "完走",
     "chunk_zh": "跑完全程",
-    "trap_hl": "",
-    "trap_tag": "",
-    "onyomi_rule": "wan kan zou so",
-    "twin": "完結"
+    "trap_hl": "そう",
+    "trap_tag": "长音",
+    "onyomi_rule": "完 前鼻 かん + 走 长音 そう",
+    "twin": "完結",
+    "mnemonic": "完 拨音 かん + 走 长音 そう，马拉松跑完全程"
   },
   {
     "word": "常連",
@@ -124,10 +133,11 @@
     "zh": "熟客",
     "chunk_ja": "常連",
     "chunk_zh": "熟客",
-    "trap_hl": "",
-    "trap_tag": "",
-    "onyomi_rule": "chang jo lian ren",
-    "twin": "常客"
+    "trap_hl": "じょう",
+    "trap_tag": "浊拗长",
+    "onyomi_rule": "常 浊拗长 じょう + 连 前鼻 れん",
+    "twin": "常客",
+    "mnemonic": "常 浊长 じょう + 连 拨音 れん，小店天天光顾的熟客"
   },
   {
     "word": "肯定",
@@ -137,9 +147,10 @@
     "zh": "肯定",
     "chunk_ja": "肯定",
     "chunk_zh": "肯定",
-    "trap_hl": "",
-    "trap_tag": "",
-    "onyomi_rule": "ken ko ding tei",
-    "twin": "否定"
+    "trap_hl": "こう",
+    "trap_tag": "双长音",
+    "onyomi_rule": "肯 后鼻 こう + 定 后鼻 てい，前后双长音",
+    "twin": "否定",
+    "mnemonic": "肯/定 双后鼻，前后双长音 こう+てい，与 否定 成对"
   }
 ]

@@ -52,6 +52,7 @@ except Exception:
     N2_CURATED_VARIANTS_BY_ID = {}
 from n2_vocab_architecture import (
     N2_COMPOUND_VERB_FAMILIES,
+    N2_CURATED_MNEMONICS,
     N2_FALSE_FRIENDS_AND_TRAPS,
     N2_FAST_SCREEN_KANJI,
     N2_KANA_ADVERBS_AND_CONJUNCTIONS,
@@ -949,43 +950,52 @@ def _compact_chunk(chunk_ja: str, target: str) -> str:
 
 
 def _make_n2_mnemonic(word: str, kana: str, zh: str, extra: str = "") -> str:
-    """Build a crisp, memorable bilingual/root reading lock for every N2 vocab word."""
+    """Build a crisp, memorable bilingual/root reading lock for every N2 vocab word (ZERO robotic filler)."""
+    w = str(word or "").strip()
+    if w in N2_CURATED_MNEMONICS:
+        return _clean_text(N2_CURATED_MNEMONICS[w])
     try:
         import vocab_cards as _vc
-        existing = _vc.get_pronunciation_mnemonic(word, kana)
+        existing = _vc.get_pronunciation_mnemonic(w, kana)
         if existing:
             return _clean_text(existing)
     except Exception:
         pass
-    # Root-aware compound verb locks
+    extra_clean = _clean_text(extra)
+    if extra_clean and len(extra_clean) >= 6:
+        return extra_clean
+    # Root-aware compound verb locks for any newly expanded future compound verb
     suffix_hints = [
-        ("込む", "こむ", "尾巴 込む(こむ) = “Come in(こむ)” 往里扎进去"),
-        ("直す", "なおす", "尾巴 直す(なおす) = “Now(なお) 修好重来”"),
-        ("切る", "きる", "尾巴 切る(きる) = “Kill(きる) 一刀切到底”"),
-        ("切れる", "きれる", "尾巴 切れる(きれる) = 切光耗尽彻底没了"),
-        ("出す", "だす", "尾巴 出す(だす) = “Dash(だす) 猛地冲出掏出”"),
-        ("合う", "あう", "尾巴 合う(あう) = “Our(あう) 彼此双向互动”"),
-        ("抜く", "ぬく", "尾巴 抜く(ぬく) = 穿到底死磕拔出来"),
-        ("返す", "かえす", "尾巴 返す(かえす) = 反手翻回去再来一遍"),
-        ("返る", "かえる", "尾巴 返る(かえる) = 回头翻过来看"),
-        ("受ける", "うける", "尾巴 受ける(うける) = 双手稳稳接住承担"),
-        ("止める", "とめる", "尾巴 止める(とめる) = 稳稳停住接住消化"),
-        ("入れる", "いれる", "尾巴 入れる(いれる) = 敞开门放进来接纳"),
-        ("上げる", "あげる", "尾巴 上げる(あげる) = 往上抬起或打磨收尾"),
-        ("下げる", "さげる", "尾巴 下げる(さげる) = 往下拉低降门槛"),
-        ("かける", "かける", "尾巴 かける = 主动凑上去搭上动作"),
-        ("付く", "つく", "尾巴 付く(つく) = 紧紧贴上追上靠拢"),
-        ("消す", "けす", "尾巴 消す(けす) = 一把抹掉撤销"),
-        ("落とす", "おとす", "尾巴 落とす(おとす) = 往下漏掉没抓住"),
-        ("送る", "おくる", "尾巴 送る(おくる) = 目送过去先放一边"),
+        ("込む", "こむ", "往里扎进去、装进或陷入"),
+        ("直す", "なおす", "推倒重来、修好或重新审视"),
+        ("切る", "きる", "一刀切到底、做到极限"),
+        ("切れる", "きれる", "彻底切光耗尽"),
+        ("出す", "だす", "从里头冒出、掏出或突然开始"),
+        ("合う", "あう", "彼此面对面双向互动"),
+        ("抜く", "ぬく", "顶住困难死磕穿到底"),
+        ("返す", "かえす", "反手打回去、反复重来"),
+        ("返る", "かえる", "回头翻过来看"),
+        ("受ける", "うける", "双手稳稳接住承担"),
+        ("止める", "とめる", "稳稳停住接住消化"),
+        ("入れる", "いれる", "敞开门放进来接纳"),
+        ("上げる", "あげる", "往上抬起或打磨收尾"),
+        ("下げる", "さげる", "往下拉低降门槛"),
+        ("かける", "かける", "主动凑上去搭上动作"),
+        ("付く", "つく", "紧紧贴上追上靠拢"),
+        ("消す", "けす", "一把抹掉撤销"),
+        ("落とす", "おとす", "往下漏掉没抓住"),
+        ("送る", "おくる", "目送过去先放一边"),
     ]
+    short_zh = re.sub(r"[（(][^）)]*[）)]", "", str(zh or "").split(" · ")[0].split("、")[0]).strip(" ，。")
     for suf_w, suf_k, suf_tip in suffix_hints:
-        if word.endswith(suf_w):
+        if w.endswith(suf_w):
             stem_k = kana[:-len(suf_k)] if kana.endswith(suf_k) else kana
-            return _clean_text(f"{suf_tip}；前半 {stem_k} 连读成 {kana}（{zh.split('、')[0]}）")
-    if extra:
-        return _clean_text(f"{extra}")
-    return _clean_text(f"按节奏记读音 {kana}，联想「{zh.split('、')[0]}」直接脱口而出 → {kana}")
+            return _clean_text(f"前半 {stem_k} 加上 {suf_k} 表示{suf_tip}，合起来就是「{short_zh}」")
+    if extra_clean:
+        return extra_clean
+    if short_zh:
+        return _clean_text(f"「{kana}」记住意思是「{short_zh}」")
+    return _clean_text(f"听熟原声「{kana}」，结合语境直接记")
 
 
 def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
@@ -1197,6 +1207,8 @@ def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
                     hl_tag = _clean_text(str(entry.get("trap_tag") or ("规律音读" if track == "fast_screen" else ("和语核心" if track == "hard_bone" else "易错拍"))))
                     fam_default = "规律汉字快筛" if track == "fast_screen" else ("N2云端精编词" if track == "hard_bone" else "N2读音狙击")
                     day_counter += 1
+                    mn_raw = _clean_text(str(entry.get("mnemonic") or ""))
+                    mn_extra = mn_raw or (rule_txt if len(rule_txt) >= 6 else "")
                     cards[word] = {
                         "mode": "kanji_read" if has_kanji else "kana_meaning",
                         "track": track,
@@ -1213,7 +1225,7 @@ def build_n2_vocab_cards() -> dict[str, dict[str, Any]]:
                         "pitch": "",
                         "zh": _clean_text(f"{zh} · {chunk_zh}") if (chunk_zh and chunk_zh not in zh and track == "hard_bone") else zh,
                         "twin": twin_txt,
-                        "mnemonic": _make_n2_mnemonic(word, kana, zh, twin_txt),
+                        "mnemonic": _make_n2_mnemonic(word, kana, zh, mn_extra),
                         "audio": f"./audio/words/n2_{word}.mp3",
                     }
         except Exception:
