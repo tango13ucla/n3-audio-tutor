@@ -4650,3 +4650,15 @@
 {"id": "LK:常識", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:19:10-08:00", "choice": "常識"}
 {"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:19:11-08:00", "choice": "経緯"}
 {"id": "LK:象徴", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:19:12-08:00", "choice": "象徴"}
+{"id": "GPT_WEAK:行く", "point": "行く", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:18:35-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_LOG:2026-12-07:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:19:35-08:00", "choice": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"}
+{"id": "GPT_OK:妥協", "point": "妥協", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:18:10-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_OK:うっかり", "point": "うっかり", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:18:11-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_OK:文化 終戦の日", "point": "文化 終戦の日", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:18:12-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 常識", "point": "词汇 常識", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:18:40-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:経緯", "point": "経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:18:41-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:象徴", "point": "象徴", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:18:42-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:18:43-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:常識", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:19:10-08:00", "choice": "常識"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:19:11-08:00", "choice": "経緯"}
+{"id": "LK:象徴", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-09T08:19:12-08:00", "choice": "象徴"}
