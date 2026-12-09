@@ -4423,3 +4423,15 @@
 {"id": "N2R-018", "point": "工夫", "choice": "くふう", "correct": "true", "ask_again": "false", "ts": "2026-12-08T16:59:53.000Z"}
 {"id": "HES:N2V-006", "point": "〜にしたがって / 〜にしたがい", "choice": "犹豫过关", "correct": "true", "ask_again": "false", "ts": "2026-12-08T17:00:07.000Z"}
 {"id": "N2V-006", "point": "〜にしたがって / 〜にしたがい", "choice": "にしたがって", "correct": "true", "ask_again": "false", "ts": "2026-12-08T17:00:07.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s3b", "point": "泪别鸽标", "choice": "认真听(74%,1.0x)", "correct": "true", "ask_again": "false", "ts": "2026-12-09T04:25:55.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s4_world_bain", "point": "资本棋局", "choice": "略听(7%,1.0x)", "correct": "false", "ask_again": "false", "ts": "2026-12-09T04:28:03.000Z"}
+{"id": "ENG:RADIO:n2_v2cd_s4_world_bain", "point": "资本棋局", "choice": "认真听(73%,1.0x)", "correct": "true", "ask_again": "false", "ts": "2026-12-09T04:32:59.000Z"}
+{"id": "ENG:JPDEEP:jpdeep_ep03", "point": "jpdeep_ep03", "choice": "略听(19%,1.0x)", "correct": "false", "ask_again": "false", "ts": "2026-12-09T04:37:56.000Z"}
+{"id": "VC-発表", "point": "発表", "choice": "记词:记住", "correct": "true", "ask_again": "false", "ts": "2026-12-09T04:43:55.000Z"}
+{"id": "VC-おまけに", "point": "おまけに", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-09T04:44:04.000Z"}
+{"id": "VC-ぐっすり", "point": "ぐっすり", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-09T04:44:10.000Z"}
+{"id": "VC-わざと", "point": "わざと", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-09T04:44:18.000Z"}
+{"id": "VC-傾向", "point": "傾向", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-09T04:44:25.000Z"}
+{"id": "VC-徹底", "point": "徹底", "choice": "记词:没记住", "correct": "false", "ask_again": "false", "ts": "2026-12-09T04:44:29.000Z"}
+{"id": "GPT_WEAK:行く", "point": "行く", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-08T20:51:08-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_LOG:2026-12-07:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-08T20:52:08-08:00", "choice": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"}
