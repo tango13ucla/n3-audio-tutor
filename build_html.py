@@ -2957,7 +2957,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v151"
+SW_CACHE_NAME = "n3-studio-tutor-v152"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -3746,10 +3746,14 @@ html = r"""<!DOCTYPE html>
 
     .action-dock,
     .vc-dock,
+    .vc-mode-dock,
     .rv-dock,
     .ga-spec-wrap {
       padding-bottom: clamp(16px, 4.4vh, 44px);
       padding-bottom: clamp(16px, 4.4dvh, 44px);
+    }
+    .vc-dock.vc-dock-voice {
+      padding-bottom: 6px;
     }
     .radio-dock {
       padding-bottom: clamp(8px, 1.4vh, 14px);
@@ -3757,9 +3761,13 @@ html = r"""<!DOCTYPE html>
     }
     .zen-shell.has-mini-bar .action-dock,
     .zen-shell.has-mini-bar .vc-dock,
+    .zen-shell.has-mini-bar .vc-mode-dock,
     .zen-shell.has-mini-bar .rv-dock,
     .zen-shell.has-mini-bar .ga-spec-wrap {
       padding-bottom: 8px;
+    }
+    .zen-shell.has-mini-bar .vc-dock.vc-dock-voice {
+      padding-bottom: 4px;
     }
     .zen-shell.has-mini-bar .ledger-scroll {
       padding-bottom: 56px;
@@ -9206,7 +9214,7 @@ html = r"""<!DOCTYPE html>
     background: transparent;
     border: none;
     border-radius: 0;
-    padding: clamp(18px, 6.2vh, 48px) 4px 10px;
+    padding: clamp(28px, 8.6vh, 66px) 4px 10px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -9644,6 +9652,129 @@ html = r"""<!DOCTYPE html>
     align-items: center;
     gap: 10px;
     padding-top: 2px;
+  }
+  .vc-dock.vc-dock-voice {
+    padding-top: 4px;
+    padding-bottom: 6px;
+  }
+
+  /* v151 Kawase Hasui Two-Mode Vocab Sanctuary ("普通 | 语音" + Right-Thumb Frameless Undo) */
+  .vc-mode-dock {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0 10px;
+  }
+  @media (max-width: 859px) {
+    .vc-mode-dock {
+      padding: 8px 0 18px;
+    }
+    .zen-shell.has-mini-bar .vc-mode-dock {
+      padding: 6px 0 8px;
+    }
+  }
+  .vc-mode-seg {
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 7px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+  }
+  .vc-mode-btn {
+    min-width: 72px;
+    height: 34px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, opacity 0.15s ease;
+  }
+  .vc-mode-btn.active {
+    background: var(--sheet-top);
+    color: var(--sumi);
+    font-weight: 500;
+    border-color: var(--hairline-strong);
+    box-shadow: 0 1px 4px rgba(15, 28, 46, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    .vc-mode-btn.active {
+      background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
+      color: var(--cta-fg);
+      border-color: rgba(198, 222, 248, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+  }
+  .vc-mode-btn:active { opacity: 0.72; }
+  .vc-undo-btn {
+    grid-column: 3;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 2px 0 10px;
+    border: none;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+    cursor: pointer;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: opacity 0.16s ease, color 0.16s ease;
+  }
+  .vc-undo-btn.is-empty,
+  .vc-undo-btn:disabled {
+    opacity: 0.26;
+    pointer-events: none;
+  }
+  .vc-undo-btn:active { opacity: 0.5; }
+  .vc-done-undo-btn {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border: none;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .vc-done-undo-btn:active { opacity: 0.55; }
+  .vc-onyomi-pill.vc-tap-zone,
+  .vc-voice-cue-kanji.vc-tap-zone,
+  .vc-voice-cue-zh.vc-tap-zone {
+    cursor: pointer;
+  }
+  @media (min-width: 860px) and (min-height: 521px) {
+    .vc-undo-btn:hover,
+    .vc-done-undo-btn:hover { color: var(--sumi); }
+    .vc-mode-btn:not(.active):hover { color: var(--ink-2); }
   }
   .vc-btn {
     height: 52px;
@@ -13133,12 +13264,18 @@ html = r"""<!DOCTYPE html>
     text-align: left;
   }
   @media (max-height: 700px) {
+    .vc-card { padding: 10px 4px 4px; }
     .vc-focal-slot { min-height: 92px; }
     .vc-ear-orb-wrap { padding: 4px 0 2px; gap: 6px; }
     .vc-ear-orb { width: 56px; height: 56px; }
     .vc-ear-hint { font-size: 12px; }
     .vc-onyomi-pill { margin-top: 7px; padding: 6px 9px; font-size: 11.8px; line-height: 1.42; }
     .vc-aux-btn { height: 40px; min-height: 40px; }
+    .vc-dock.vc-dock-voice { padding-top: 2px; padding-bottom: 4px; }
+    .vc-dock.vc-dock-voice .vc-btn { height: 44px; font-size: 14.5px; }
+    .vc-mode-dock { padding: 4px 0 6px; }
+    .vc-mode-btn { min-width: 64px; height: 31px; padding: 0 13px; font-size: 13px; }
+    .vc-undo-btn { height: 36px; min-height: 36px; font-size: 13px; }
   }
   .vc-track-toggle {
     border: none;
@@ -30489,10 +30626,16 @@ document.addEventListener("keydown", e => {
       else if (e.key.toLowerCase() === "z" || e.key === "Backspace") { e.preventDefault(); undoLastGA(); }
       return;
     }
-    if (e.key === " ") { e.preventDefault(); onVocabCardTapOrReplay(); }
-    else if (e.key === "ArrowRight" || e.key === "2" || e.key === "Enter") { e.preventDefault(); triggerVocabAction("right"); }
-    else if (e.key === "ArrowLeft" || e.key === "1") { e.preventDefault(); triggerVocabAction("left"); }
-    else if (e.key === "ArrowUp" || e.key === "3") { e.preventDefault(); triggerVocabAction("up"); }
+    if (e.key === " ") {
+      e.preventDefault();
+      if (vcPracticeMode === "voice") voiceCoachRepeatCurrent();
+      else if (vcRevealed) replayVocabAudio();
+      else onVocabCardTapOrReplay();
+    }
+    else if (e.key.toLowerCase() === "z" || e.key === "Backspace") { e.preventDefault(); undoLastVocabAction(); }
+    else if (vcPracticeMode !== "voice" && (e.key === "ArrowRight" || e.key === "2" || e.key === "Enter")) { e.preventDefault(); triggerVocabAction("right"); }
+    else if (vcPracticeMode !== "voice" && (e.key === "ArrowLeft" || e.key === "1")) { e.preventDefault(); triggerVocabAction("left"); }
+    else if (vcPracticeMode !== "voice" && (e.key === "ArrowUp" || e.key === "3")) { e.preventDefault(); triggerVocabAction("up"); }
     return;
   }
 
@@ -31294,6 +31437,7 @@ function ensureVocabSession(forceNewBatch) {
     clearedWords: [],
     failedWords: [],
     refreshWords: refreshWords,
+    undoStack: [],
     done: queue.length === 0,
     updatedAt: nowUnixSec()
   };
@@ -31318,6 +31462,7 @@ function pushVocabRecord(card, choiceLabel, isOk, stampSec) {
   const ob = loadOutbox();
   ob.push([rec.id, rec.point, rec.choice, isOk ? 1 : 0, rec.ts]);
   saveOutbox(ob);
+  return rec;
 }
 
 function recordFlashProgress(seenCnt, totalCnt, markDoneNow) {
@@ -31338,7 +31483,7 @@ function recordFlashProgress(seenCnt, totalCnt, markDoneNow) {
 }
 
 function clearVocabSpeakingZones() {
-  ["vc-chunk-box", "vc-kana-box", "vc-zh-box", "vc-hook-box", "ga-head", "ga-meaning-box", "ga-rule-box", "ga-ex-box"].forEach(id => {
+  ["vc-chunk-box", "vc-kana-box", "vc-zh-box", "vc-hook-box", "vc-onyomi-pill", "ga-head", "ga-meaning-box", "ga-rule-box", "ga-ex-box"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove("vc-speaking");
   });
@@ -31675,32 +31820,11 @@ function onRemoteVocabSync() {
 }
 
 let vcEarTrackMode = "mixed";
-try {
-  const savedVcTrack = localStorage.getItem("n2_vc_ear_track");
-  if (savedVcTrack === "mixed" || savedVcTrack === "ear" || savedVcTrack === "read") {
-    vcEarTrackMode = savedVcTrack;
-  }
-} catch (_) {}
+try { localStorage.removeItem("n2_vc_ear_track"); } catch (_) {}
 
 function setVocabEarOrbPlaying(isOn) {
   const orb = document.getElementById("vc-ear-orb-btn");
   if (orb) orb.classList.toggle("is-playing", !!isOn);
-}
-
-function cycleVocabEarTrack(ev) {
-  if (ev && ev.stopPropagation) ev.stopPropagation();
-  const order = ["mixed", "ear", "read"];
-  const idx = order.indexOf(vcEarTrackMode);
-  vcEarTrackMode = order[(idx + 1) % order.length];
-  try { localStorage.setItem("n2_vc_ear_track", vcEarTrackMode); } catch (_) {}
-  const labels = {
-    mixed: "双轨听词 · 一半盲听一半看字",
-    ear: "纯盲听 · 先听音不看字",
-    read: "看字考音 · 专攻汉字读音"
-  };
-  if (typeof showZenToast === "function") showZenToast(labels[vcEarTrackMode] || "双轨听词");
-  if (vcRevealed) renderVocabStage();
-  else dealCurrentVocabCard(true);
 }
 
 function isEarFirstGradCard(card) {
@@ -31772,7 +31896,10 @@ function playVocabZoneAudio(zone, ev) {
   }
 
   if (zone === "word") {
-    setVocabSpeakingZone("vc-kana-box");
+    const wordZoneId = document.getElementById("vc-kana-box")
+      ? "vc-kana-box"
+      : (document.getElementById("vc-onyomi-pill") ? "vc-onyomi-pill" : "vc-chunk-box");
+    setVocabSpeakingZone(wordZoneId);
     const wordUrl = card.word_audio || card.front_audio || card.phrase_audio;
     if (wordUrl) {
       playUrlOnWordPlayer(
@@ -32123,20 +32250,188 @@ function acknowledgePendingLeft(flyDir) {
   });
 }
 
-function onVocabDockLeftClick(ev) {
-  if (vcPendingLeft) {
-    replayVocabAudio(ev);
-    return;
+function syncVocabUndoBtn(sess) {
+  const btn = document.getElementById("vc-undo-btn");
+  if (!btn) return;
+  const canUndo = !!(sess && Array.isArray(sess.undoStack) && sess.undoStack.length > 0);
+  if (btn.classList) btn.classList.toggle("is-empty", !canUndo);
+  btn.disabled = !canUndo;
+  if (canUndo) {
+    if (typeof btn.removeAttribute === "function") btn.removeAttribute("aria-disabled");
+  } else if (typeof btn.setAttribute === "function") {
+    btn.setAttribute("aria-disabled", "true");
   }
-  triggerVocabAction("left");
 }
 
-function onVocabDockRightClick() {
-  if (vcPendingLeft) {
-    acknowledgePendingLeft("left");
-    return;
+function renderVocabModeDockHTML(sess) {
+  const isVoice = vcPracticeMode === "voice";
+  const canUndo = !!(sess && Array.isArray(sess.undoStack) && sess.undoStack.length > 0);
+  const undoSvg = `<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`;
+  return `
+    <div class="vc-mode-dock" id="vc-mode-dock">
+      <div class="vc-mode-seg" role="tablist" aria-label="记词模式">
+        <button type="button" role="tab" aria-selected="${!isVoice ? "true" : "false"}" class="vc-mode-btn${!isVoice ? " active" : ""}" id="vc-card-mode-btn" onclick="switchVocabPracticeMode('card', event)">普通</button>
+        <button type="button" role="tab" aria-selected="${isVoice ? "true" : "false"}" class="vc-mode-btn${isVoice ? " active" : ""}" id="vc-voice-mode-btn" onclick="switchVocabPracticeMode('voice', event)">语音</button>
+      </div>
+      <button type="button" class="vc-undo-btn${canUndo ? "" : " is-empty"}" id="vc-undo-btn" ${canUndo ? "" : 'disabled aria-disabled="true"'} onclick="undoLastVocabAction(event)">${undoSvg}<span>撤销</span></button>
+    </div>
+  `;
+}
+
+function pushVocabUndoSnapshot(sess, card, word, stamp, spkId) {
+  if (!sess || !card || !word) return null;
+  if (!Array.isArray(sess.undoStack)) sess.undoStack = [];
+  const k1 = card.key || "";
+  const k2 = (card.word && card.word !== k1) ? card.word : "";
+  const ov = A.masteryOverrides || {};
+  const ovTs = A.masteryOverrideTs || {};
+  const ptSnap = (card.pointId && A.pts && A.pts[card.pointId])
+    ? {
+        id: card.pointId,
+        greenAt: Number(A.pts[card.pointId].greenAt || 0),
+        retestAt: Number(A.pts[card.pointId].retestAt || 0),
+        status: String(A.pts[card.pointId].status || ""),
+        dueStep: Number(A.pts[card.pointId].dueStep || 0)
+      }
+    : null;
+  const tsSec = Math.max(TRUE_GREEN_EPOCH, Math.floor(stamp || nowUnixSec()));
+  const snap = {
+    word,
+    queue: Array.isArray(sess.queue) ? sess.queue.slice() : [],
+    cleared: Number(sess.cleared || 0),
+    total: Number(sess.total || 0),
+    clearedWords: Array.isArray(sess.clearedWords) ? sess.clearedWords.slice() : [],
+    failedWords: Array.isArray(sess.failedWords) ? sess.failedWords.slice() : [],
+    refreshWords: Array.isArray(sess.refreshWords) ? sess.refreshWords.slice() : [],
+    failCounts: (sess.failCounts && typeof sess.failCounts === "object") ? Object.assign({}, sess.failCounts) : {},
+    done: !!sess.done,
+    k1,
+    prevK1Ms: k1 && Object.prototype.hasOwnProperty.call(ov, k1) ? ov[k1] : null,
+    prevK1Ts: k1 ? Number(ovTs[k1] || 0) : 0,
+    k2,
+    prevK2Ms: k2 && Object.prototype.hasOwnProperty.call(ov, k2) ? ov[k2] : null,
+    prevK2Ts: k2 ? Number(ovTs[k2] || 0) : 0,
+    ptSnap,
+    flashProg: Array.isArray(A.flashProg) ? A.flashProg.slice() : null,
+    recId: `VC-${card.key || word}`,
+    recTsIso: new Date(tsSec * 1000).toISOString(),
+    spkId: spkId || "",
+    stamp: tsSec
+  };
+  sess.undoStack.push(snap);
+  if (sess.undoStack.length > 30) sess.undoStack = sess.undoStack.slice(-30);
+  return snap;
+}
+
+function undoLastVocabAction(ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  if (vcAnimating) return;
+  const sess = A.vocabSess;
+  if (!sess || !Array.isArray(sess.undoStack) || !sess.undoStack.length) return;
+  if (vcPracticeMode === "voice" && typeof stopVocabVoiceCoach === "function") {
+    stopVocabVoiceCoach(true);
+    if (typeof vcVoiceState !== "undefined" && vcVoiceState) {
+      vcVoiceState.pendingPopWord = "";
+      vcVoiceState.pendingRequeueWord = "";
+      vcVoiceState.pendingMissCard = null;
+      vcVoiceState.pendingMissLabel = "";
+      clearVocabVoiceCardTransient();
+    }
   }
-  triggerVocabAction("right");
+  stopVocabAudioAndTimers();
+  JA_ASR.stop();
+  const snap = sess.undoStack.pop();
+  const stamp = nowUnixSec();
+
+  sess.queue = Array.isArray(snap.queue) ? snap.queue.slice() : [];
+  sess.cleared = Number(snap.cleared || 0);
+  sess.total = Number(snap.total || sess.queue.length);
+  sess.clearedWords = Array.isArray(snap.clearedWords) ? snap.clearedWords.slice() : [];
+  sess.failedWords = Array.isArray(snap.failedWords) ? snap.failedWords.slice() : [];
+  sess.refreshWords = Array.isArray(snap.refreshWords) ? snap.refreshWords.slice() : [];
+  sess.failCounts = (snap.failCounts && typeof snap.failCounts === "object") ? Object.assign({}, snap.failCounts) : {};
+  sess.done = !!snap.done;
+  sess.updatedAt = stamp;
+
+  if (!A.masteryOverrides) A.masteryOverrides = {};
+  if (!A.masteryOverrideTs) A.masteryOverrideTs = {};
+  const restoreKey = (k, prevMs, prevTs) => {
+    if (!k) return;
+    if (prevMs !== null && prevMs !== undefined) {
+      A.masteryOverrides[k] = prevMs;
+      A.masteryOverrideTs[k] = prevTs || TRUE_GREEN_EPOCH;
+    } else {
+      delete A.masteryOverrides[k];
+      delete A.masteryOverrideTs[k];
+    }
+  };
+  restoreKey(snap.k1, snap.prevK1Ms, snap.prevK1Ts);
+  restoreKey(snap.k2, snap.prevK2Ms, snap.prevK2Ts);
+
+  if (snap.ptSnap && A.pts && A.pts[snap.ptSnap.id]) {
+    const ps = A.pts[snap.ptSnap.id];
+    ps.greenAt = snap.ptSnap.greenAt;
+    ps.retestAt = snap.ptSnap.retestAt;
+    ps.status = snap.ptSnap.status;
+    ps.dueStep = snap.ptSnap.dueStep;
+    recomputeStatusesFromCRDT(A);
+  }
+  if (Array.isArray(snap.flashProg)) {
+    A.flashProg = snap.flashProg.slice();
+  }
+  if (Array.isArray(A.recentRecords) && A.recentRecords.length) {
+    for (let i = A.recentRecords.length - 1; i >= 0; i--) {
+      if (A.recentRecords[i].id === snap.recId && (!snap.recTsIso || A.recentRecords[i].ts === snap.recTsIso)) {
+        A.recentRecords.splice(i, 1);
+        break;
+      }
+    }
+    if (snap.spkId) {
+      for (let i = A.recentRecords.length - 1; i >= 0; i--) {
+        if (A.recentRecords[i].id === snap.spkId) {
+          A.recentRecords.splice(i, 1);
+          break;
+        }
+      }
+    }
+  }
+  const ob = loadOutbox();
+  for (let i = ob.length - 1; i >= 0; i--) {
+    if (ob[i][0] === snap.recId && (!snap.recTsIso || ob[i][4] === snap.recTsIso)) {
+      ob.splice(i, 1);
+      break;
+    }
+  }
+  if (snap.spkId) {
+    for (let i = ob.length - 1; i >= 0; i--) {
+      if (ob[i][0] === snap.spkId) {
+        ob.splice(i, 1);
+        break;
+      }
+    }
+  }
+  saveOutbox(ob);
+
+  applyMasteryOverrides();
+  if (typeof setTimeout === "function") setTimeout(refreshMarkedWordTokens, 120);
+  saveAdaptiveState();
+  renderGreenBoard();
+  scheduleCloudPush(120);
+
+  vcPendingLeft = false;
+  vcAnimating = false;
+  vcRevealed = false;
+  if (vcPracticeMode === "voice") {
+    vcVoiceState.running = false;
+    vcVoiceState.phase = "paused";
+    vcVoiceState.verdictTone = "";
+    vcVoiceState.statusText = `已撤回「${snap.word}」，轻点继续`;
+    renderVocabStage();
+  } else {
+    vcNextPromoteFrom = { op: 0.72, sc: 0.992, x: -16, y: 0 };
+    dealCurrentVocabCard(true);
+  }
+  if (typeof showZenToast === "function") showZenToast(`已撤销 · ${snap.word}`);
 }
 
 function triggerVocabAction(dir) {
@@ -32152,6 +32447,7 @@ function triggerVocabAction(dir) {
   const word = sess.queue[0];
   const card = getVocabCardSpec(word);
   const stamp = nowUnixSec();
+  pushVocabUndoSnapshot(sess, card, word, stamp, "");
 
   if (dir === "left") {
     if (!Array.isArray(sess.failedWords)) sess.failedWords = [];
@@ -32174,30 +32470,13 @@ function triggerVocabAction(dir) {
     renderGreenBoard();
     scheduleCloudPush(100);
 
-    // If user swiped Left before seeing the answer, glide calmly back & reveal in place without rebuilding dock buttons
+    // If user swiped Left before seeing the answer, glide calmly back & reveal in place; tap text to replay, swipe to continue, or tap 撤销 to undo!
     if (!vcRevealed) {
       resetVocabCardTransform();
       vcPendingLeft = true;
       const dotsWrap = document.getElementById("vc-meta-dots");
       if (dotsWrap) dotsWrap.innerHTML = renderStreakDotsHTML(0);
-      const auxEl = document.getElementById("vc-aux-row");
-      if (auxEl && auxEl.classList) auxEl.classList.add("vc-aux-dim");
-      const lBtn = document.getElementById("vc-btn-left");
-      const rBtn = document.getElementById("vc-btn-right");
-      if (lBtn && rBtn) {
-        lBtn.className = "vc-btn mid";
-        lBtn.textContent = "再听一遍";
-        rBtn.className = "vc-btn ok";
-        rBtn.textContent = "听清了，稍后再考";
-      } else {
-        const dockEl = document.getElementById("vc-dock-row");
-        if (dockEl) {
-          dockEl.innerHTML = `
-            <button class="vc-btn mid" id="vc-btn-left" onclick="onVocabDockLeftClick(event)">再听一遍</button>
-            <button class="vc-btn ok" id="vc-btn-right" onclick="onVocabDockRightClick()">听清了，稍后再考</button>
-          `;
-        }
-      }
+      syncVocabUndoBtn(sess);
       revealVocabCard(true, true);
       return;
     }
@@ -32514,7 +32793,7 @@ function buildVocabCardInnerHTML(word, sess, isUnderPreview) {
       ${kanaHtml ? `<div class="vc-kana vc-tap-zone vc-live" id="vc-kana-box" data-vc-zone="word">${kanaHtml}</div>` : ""}
       ${zhDisplay ? `<div class="vc-zh${quietZh ? " quiet" : ""} vc-tap-zone vc-live" id="vc-zh-box" data-vc-zone="phrase">${escapeHtml(zhDisplay)}</div>` : ""}
       ${mnDisplay ? `<div class="vc-hook vc-tap-zone vc-live" id="vc-hook-box" data-vc-zone="hook">${renderZenMnemonicHTML(card.mnemonic_cue, card.mnemonic_scene, mnDisplay)}</div>` : ""}
-      ${onyomiDisplay ? `<div class="vc-onyomi-pill" id="vc-onyomi-pill">${escapeHtml(onyomiDisplay)}</div>` : ""}
+      ${onyomiDisplay ? `<div class="vc-onyomi-pill vc-tap-zone vc-live" id="vc-onyomi-pill" data-vc-zone="word">${escapeHtml(onyomiDisplay)}</div>` : ""}
       ${vcClinicBtnHTML}
     </div>
     <div class="mic-feedback" id="vc-mic-feedback"></div>
@@ -32538,6 +32817,8 @@ function renderVocabStage() {
     const remPool = countRemainingVocabPool();
     const m = computeDaily120Metrics();
     const needGA = m.ga && m.ga.requiredToday && !m.ga.gaDone && m.ga.remaining > 0;
+    const canUndoDone = !!(Array.isArray(sess.undoStack) && sess.undoStack.length > 0);
+    const doneUndoSvg = `<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`;
     box.innerHTML = `
       <div class="meta-bar">
         <span class="overline ok">${sess.total > 0 ? (needGA ? `本组 ${sess.total} 词已清零 · 还差今日语法盘点` : `本组 ${sess.total} 词已清零 · 圆印已收笔`) : "核心生词已全部满 3/3"}</span>
@@ -32549,6 +32830,7 @@ function renderVocabStage() {
           : (remPool > 0
             ? `今日记词已点亮，当前预计 ${m.projScore} 分。总表里还有 ${remPool} 个词待推进，明天接着巩固就会稳步变绿。`
             : `所有核心生词都已稳稳锁进长期记忆。`)}</p>
+        ${canUndoDone ? `<button type="button" class="vc-done-undo-btn" id="vc-done-undo-btn" onclick="undoLastVocabAction(event)">${doneUndoSvg}<span>撤销上一词</span></button>` : ""}
       </div>
       <div class="action-dock">
         <div class="dock-row">
@@ -32585,18 +32867,7 @@ function renderVocabStage() {
       : (fastScreen
         ? `快筛 · ${posNum} / ${sess.total}`
         : `${posNum} / ${sess.total}${card.source ? " · " + card.source : ""}`));
-  const isKanjiCard = card.mode === "kanji_read";
-  const earFirst = isEarFirstGradCard(card);
-  const kanaRecall = isKanaRecallGradCard(card);
-  const isGradEar = earFirst && (eff.streak || 0) >= 2;
-  const leftBtnTxt = earFirst ? "没听出来" : (isKanjiCard ? "读音不准" : "没记住");
-  const rightBtnTxt = fastScreen
-    ? "读准直过"
-    : (isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住"))));
   const metaDotsHTML = fastScreen ? `<span>1次过</span>` : renderStreakDotsHTML(eff.streak);
-  const isN2TrackPhase = DATA.phase === "n2_climb" || DATA.phase === "n1_sprint";
-  const trackBtnLbl = vcEarTrackMode === "ear" ? "纯听" : (vcEarTrackMode === "read" ? "看字" : "双轨");
-  const showVocabMic = JA_ASR.supported();
   const isLeechWord = Array.isArray(DATA.leech_words) && DATA.leech_words.includes(card.word);
   const metaLabelHTML = `${escapeHtml(leftLabel)}${isLeechWord ? `<span class="vc-leech-cue"><span class="vc-leech-dot"></span>换角度记</span>` : ""}`;
   const cardInnerHTML = buildVocabCardInnerHTML(word, sess, false);
@@ -32609,9 +32880,8 @@ function renderVocabStage() {
     && box.querySelector("#vc-card")
     && box.querySelector("#vc-card-under")
     && box.querySelector("#vc-meta-label")
-    && box.querySelector("#vc-aux-row")
-    && box.querySelector("#vc-btn-left")
-    && box.querySelector("#vc-btn-right")
+    && box.querySelector("#vc-mode-dock")
+    && box.querySelector("#vc-card-mode-btn")
   );
 
   lastVcCardWord = word;
@@ -32624,20 +32894,7 @@ function renderVocabStage() {
     }
     const md = document.getElementById("vc-meta-dots");
     if (md) md.innerHTML = metaDotsHTML;
-    const auxEl = document.getElementById("vc-aux-row");
-    if (auxEl) {
-      auxEl.classList.remove("vc-aux-dim");
-      auxEl.style.visibility = "";
-    }
-    const trackBtn = document.getElementById("vc-ear-track-btn");
-    if (trackBtn) {
-      trackBtn.classList.toggle("on", vcEarTrackMode === "ear");
-      trackBtn.textContent = trackBtnLbl;
-    }
-    const lBtn = document.getElementById("vc-btn-left");
-    const rBtn = document.getElementById("vc-btn-right");
-    if (lBtn) { lBtn.className = "vc-btn ng"; lBtn.textContent = leftBtnTxt; }
-    if (rBtn) { rBtn.className = "vc-btn ok"; rBtn.textContent = rightBtnTxt; }
+    syncVocabUndoBtn(sess);
 
     const underEl = document.getElementById("vc-card-under");
     if (underEl) {
@@ -32700,22 +32957,7 @@ function renderVocabStage() {
       <div class="vc-card" id="vc-card">${cardInnerHTML}</div>
     </div>
 
-    <div class="vc-aux-row" id="vc-aux-row">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <button type="button" class="vc-aux-btn seal" id="vc-seal-btn" onclick="triggerVocabAction('up')">太熟</button>
-        ${isN2TrackPhase ? `<button type="button" class="vc-track-toggle${vcEarTrackMode === "ear" ? " on" : ""}" id="vc-ear-track-btn" onclick="cycleVocabEarTrack(event)">${trackBtnLbl}</button>` : ""}
-      </div>
-      <div class="vc-aux-right">
-        <button type="button" class="vc-aux-btn voice-entry" id="vc-voice-mode-btn" onclick="switchVocabPracticeMode('voice', event)"><span class="vc-voice-dot" aria-hidden="true"></span>语音</button>
-        ${showVocabMic ? `<button type="button" class="vc-aux-btn mic-btn" id="vc-mic-btn" onclick="toggleVocabMicCheck(event)">试读</button>` : ""}
-        <button type="button" class="vc-aux-btn replay" id="vc-replay-btn" onclick="replayVocabAudio(event)">重听</button>
-      </div>
-    </div>
-
-    <div class="vc-dock" id="vc-dock-row">
-      <button class="vc-btn ng" id="vc-btn-left" onclick="onVocabDockLeftClick(event)">${leftBtnTxt}</button>
-      <button class="vc-btn ok" id="vc-btn-right" onclick="onVocabDockRightClick()">${rightBtnTxt}</button>
-    </div>
+    ${renderVocabModeDockHTML(sess)}
   `;
 
   bindVocabCardGestures(document.getElementById("vc-deck-area") || document.getElementById("vc-card"));
@@ -33104,6 +33346,7 @@ function commitVocabVoiceOutcome(card, isOk, spkLabel, deferQueueAdvance) {
   if (!sess || !sess.queue.length || !card) return;
   const word = card.word;
   const stamp = nowUnixSec();
+  pushVocabUndoSnapshot(sess, card, word, stamp, `SPK:W-${card.word}`);
   if (isOk) {
     const isRefreshWord = Array.isArray(sess.refreshWords) && sess.refreshWords.includes(word);
     const hadFailToday = Array.isArray(sess.failedWords) && sess.failedWords.includes(word);
@@ -33683,6 +33926,7 @@ function voiceCoachSealCurrent(ev) {
   const word = sess.queue[0];
   const card = getVocabCardSpec(word);
   const stamp = nowUnixSec();
+  pushVocabUndoSnapshot(sess, card, word, stamp, "");
   if (vcVoiceTimer) { clearTimeout(vcVoiceTimer); vcVoiceTimer = null; }
   if (JA_ASR.isActive("vc_coach")) JA_ASR.stop();
   try { wordPlayer.onended = null; wordPlayer.onerror = null; wordPlayer.pause(); } catch (e) {}
@@ -33727,6 +33971,8 @@ function voiceCoachSealCurrent(ev) {
 function switchVocabPracticeMode(mode, ev, autoStart) {
   if (ev && ev.stopPropagation) ev.stopPropagation();
   const target = mode === "voice" ? "voice" : "card";
+  if (ev && target === "card" && vcPracticeMode === "card" && document.getElementById("vc-deck-area")) return;
+  if (ev && target === "voice" && vcPracticeMode === "voice" && document.getElementById("vc-voice-stage")) return;
   if (target === "card") {
     stopVocabVoiceCoach(false);
     vcPracticeMode = "card";
@@ -33805,15 +34051,15 @@ function renderVocabVoiceStage(box, sess) {
       <div class="vc-voice-reveal">
         <div class="vc-chunk${chunkLenCls} vc-tap-zone vc-live" lang="ja" id="vc-chunk-box" onclick="playVocabZoneAudio('phrase', event)">${renderChunkHighlightHTML(card.chunk_ja, card.target)}</div>
         ${kanaHtml ? `<div class="vc-kana vc-tap-zone vc-live" id="vc-kana-box" onclick="playVocabZoneAudio('word', event)">${kanaHtml}</div>` : ""}
-        ${zhDisplay ? `<div class="vc-zh${isKanjiCard && !card.zh_opaque ? " quiet" : ""}">${escapeHtml(zhDisplay)}</div>` : ""}
+        ${zhDisplay ? `<div class="vc-zh${isKanjiCard && !card.zh_opaque ? " quiet" : ""} vc-tap-zone vc-live" id="vc-zh-box" onclick="playVocabZoneAudio('phrase', event)">${escapeHtml(zhDisplay)}</div>` : ""}
         ${mnDisplay ? `<div class="vc-hook vc-tap-zone vc-live" id="vc-hook-box" onclick="playVocabZoneAudio('hook', event)">${renderZenMnemonicHTML(card.mnemonic_cue, card.mnemonic_scene, mnDisplay)}</div>` : ""}
       </div>
       <div class="${heardCls}" id="vc-voice-heard">${escapeHtml(st.heardText || "")}</div>
     `;
   } else {
     centerBodyHTML = `
-      ${isKanjiCard ? `<div class="vc-voice-cue-kanji" lang="ja">${escapeHtml(card.target || card.word)}</div>` : ""}
-      <div class="vc-voice-cue-zh${isKanjiCard ? " sub" : ""}">${escapeHtml(zhDisplay || card.ask_spoken || "")}</div>
+      ${isKanjiCard ? `<div class="vc-voice-cue-kanji vc-tap-zone vc-live" lang="ja" onclick="voiceCoachRepeatCurrent(event)">${escapeHtml(card.target || card.word)}</div>` : ""}
+      <div class="vc-voice-cue-zh${isKanjiCard ? " sub" : ""} vc-tap-zone vc-live" onclick="voiceCoachRepeatCurrent(event)">${escapeHtml(zhDisplay || card.ask_spoken || "")}</div>
       <div class="${heardCls}" id="vc-voice-heard">${escapeHtml(st.heardText || "")}</div>
       ${(!st.audioOnly && (st.phase === "listening" || st.phase === "idle" || st.phase === "retrying"))
         ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>もういちど</b>重问</span><span class="voice-kw-chip"><b>わからない</b>听讲</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>`
@@ -33824,10 +34070,15 @@ function renderVocabVoiceStage(box, sess) {
   let dockHTML = "";
   if (st.running) {
     const rightLbl = (st.phase === "listening" || st.phase === "asking" || st.phase === "retrying") ? "不会 · 听讲解" : "下一词";
-    dockHTML = `
-      <button type="button" class="vc-btn mid" id="vc-voice-pause-btn" onclick="pauseVocabVoiceCoach('已暂停', event)">暂停</button>
-      <button type="button" class="vc-btn voice-exhale" id="vc-voice-skip-btn" onclick="voiceCoachSkipToExplain(event)">${rightLbl}</button>
-    `;
+    dockHTML = canRescue
+      ? `
+        <button type="button" class="vc-btn rescue" id="vc-voice-override-btn" onclick="voiceCoachOverridePass(event)">我读对了</button>
+        <button type="button" class="vc-btn voice-exhale" id="vc-voice-skip-btn" onclick="voiceCoachSkipToExplain(event)">${rightLbl}</button>
+      `
+      : `
+        <button type="button" class="vc-btn mid" id="vc-voice-pause-btn" onclick="pauseVocabVoiceCoach('已暂停', event)">暂停</button>
+        <button type="button" class="vc-btn voice-exhale" id="vc-voice-skip-btn" onclick="voiceCoachSkipToExplain(event)">${rightLbl}</button>
+      `;
   } else {
     const startLbl = st.audioOnly
       ? (st.everStarted ? "继续听答" : "开始免看屏听答")
@@ -33841,10 +34092,6 @@ function renderVocabVoiceStage(box, sess) {
         <button type="button" class="vc-btn ok" id="vc-voice-start-btn" onclick="startVocabVoiceCoach(event)">${startLbl}</button>
       `;
   }
-
-  const auxRightPrimaryHTML = (st.running && canRescue)
-    ? `<button type="button" class="vc-aux-btn rescue" id="vc-voice-override-btn" onclick="voiceCoachOverridePass(event)">我读对了</button>`
-    : `<button type="button" class="vc-aux-btn" id="vc-voice-seal-btn" onclick="voiceCoachSealCurrent(event)">太熟</button>`;
 
   box.innerHTML = `
     <div class="meta-bar">
@@ -33860,15 +34107,9 @@ function renderVocabVoiceStage(box, sess) {
       ${centerBodyHTML}
     </div>
 
-    <div class="vc-aux-row" id="vc-aux-row">
-      <button type="button" class="vc-aux-btn seal" id="vc-back-card-btn" onclick="switchVocabPracticeMode('card', event)">切回刷卡</button>
-      <div class="vc-aux-right">
-        ${auxRightPrimaryHTML}
-        <button type="button" class="vc-aux-btn replay" id="vc-voice-repeat-btn" onclick="voiceCoachRepeatCurrent(event)">重问</button>
-      </div>
-    </div>
+    <div class="vc-dock vc-dock-voice" id="vc-dock-row">${dockHTML}</div>
 
-    <div class="vc-dock" id="vc-dock-row">${dockHTML}</div>
+    ${renderVocabModeDockHTML(sess)}
   `;
 }
 
@@ -43365,8 +43606,8 @@ sb.closeRadioReview();
 sb.switchMode('vocab');
 sb.switchVocabSubMode('vocab');
 const vcMicHtml = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
-if (!vcMicHtml.includes('vc-mic-btn') || !vcMicHtml.includes('试读') || vcMicHtml.includes('—')) {
-  throw new Error('Self-test 9 failed: vocab card missing 试读 pronunciation mirror button or contains em dash');
+if (!vcMicHtml.includes('id="vc-mode-dock"') || !vcMicHtml.includes('id="vc-card-mode-btn"') || !vcMicHtml.includes('id="vc-voice-mode-btn"') || !vcMicHtml.includes('id="vc-undo-btn"') || vcMicHtml.includes('vc-mic-btn') || vcMicHtml.includes('—')) {
+  throw new Error('Self-test 9 failed: vocab card must render clean two-mode switcher + 撤销 without 试读 clutter or em dash');
 }
 // Self-test 10: Pixel Buds / Android Chrome MediaSession single-tap pause -> single-tap resume regression gate
 sb.switchMode('radio', false);
@@ -43438,15 +43679,17 @@ if (!miniBarEl.classList.contains('hidden')) {
   throw new Error('Self-test 11 failed: radio-mini-bar should be hidden on radio tab!');
 }
 
-// Self-test 12: Steve Jobs Minimalist Vocab Card + Direct-Touch Per-Zone Audio + Calm Background Tap
+// Self-test 12: Steve Jobs Minimalist Two-Mode Vocab Card + Direct-Touch Per-Zone Audio + Calm Background Tap + Right-Thumb Undo
 sb.switchMode('vocab');
 sb.switchVocabSubMode('vocab');
 const zenVcHtml = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
-if (!zenVcHtml.includes('vc-aux-row') || !zenVcHtml.includes('id="vc-replay-btn"') || !zenVcHtml.includes('id="vc-seal-btn"')) {
-  throw new Error('Self-test 12 failed: vocab card missing Kanso thumb-zone vc-aux-row (太熟 / 重听)!');
+if (!zenVcHtml.includes('id="vc-mode-dock"') || !zenVcHtml.includes('id="vc-card-mode-btn"') || !zenVcHtml.includes('id="vc-voice-mode-btn"') || !zenVcHtml.includes('id="vc-undo-btn"')) {
+  throw new Error('Self-test 12 failed: vocab card missing pure two-mode dock (普通 | 语音) or 撤销 button!');
 }
-if (zenVcHtml.includes('记音 ♪') || zenVcHtml.includes('vc-hook-tag') || zenVcHtml.includes('vc-twin') || zenVcHtml.includes('↑ 太熟') || zenVcHtml.includes('—')) {
-  throw new Error('Self-test 12 failed: vocab card contains cluttered tag/twin/♪/↑ 太熟/em dash!');
+for (const bannedVc of ['vc-aux-row', 'id="vc-replay-btn"', 'id="vc-seal-btn"', 'id="vc-ear-track-btn"', 'id="vc-mic-btn"', 'id="vc-btn-left"', 'id="vc-btn-right"', '记音 ♪', 'vc-hook-tag', 'vc-twin', '↑ 太熟', '—']) {
+  if (zenVcHtml.includes(bannedVc)) {
+    throw new Error('Self-test 12 failed: vocab card leaked removed/cluttered control ' + bannedVc);
+  }
 }
 const metaChunk = zenVcHtml.split('vc-deck-area')[0] || '';
 if (metaChunk.includes('<button')) {
@@ -43471,11 +43714,11 @@ const tokAfterHookTap = vm.runInNewContext('vcToken', sb);
 if (tokAfterHookTap <= tokAfterPhraseTap || !els['vc-hook-box'].classList.contains('vc-speaking')) {
   throw new Error('Self-test 12 failed: tapping mnemonic hook zone did not trigger hook_audio & vc-speaking feedback!');
 }
-// Explicit thumb-zone 重听 button MUST replay full 3-beat audio cleanly
+// Keyboard Space / replayVocabAudio MUST still replay full 3-beat audio cleanly
 sb.replayVocabAudio();
 const tokAfterReplay = vm.runInNewContext('vcToken', sb);
 if (tokAfterReplay <= tokAfterHookTap) {
-  throw new Error('Self-test 12 failed: explicit thumb-zone 重听 did not advance vcToken to replay!');
+  throw new Error('Self-test 12 failed: replayVocabAudio did not advance vcToken to replay!');
 }
 
 // Self-test 13: Dark-Mode Hygiene + Decoupled Grammar Flashcards + Dedicated All-Japanese Daily Short Video Theater
@@ -44293,14 +44536,14 @@ sb.switchMode('vocab');
 sb.switchVocabSubMode('vocab');
 sb.switchVocabPracticeMode('card');
 const cardModeHtml29 = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
-if (!cardModeHtml29.includes('id="vc-voice-mode-btn"') || !cardModeHtml29.includes('语音') || cardModeHtml29.includes('—')) {
-  throw new Error('Self-test 29 failed: swipe vocab screen missing quiet 语音 entry or contains em dash');
+if (!cardModeHtml29.includes('id="vc-card-mode-btn"') || !cardModeHtml29.includes('id="vc-voice-mode-btn"') || !cardModeHtml29.includes('普通') || !cardModeHtml29.includes('语音') || cardModeHtml29.includes('—')) {
+  throw new Error('Self-test 29 failed: swipe vocab screen missing pure 普通/语音 mode switch or contains em dash');
 }
 sb.switchVocabPracticeMode('voice', null, false);
 const voiceIdleHtml29 = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
 const voiceMeta29 = voiceIdleHtml29.split('vc-voice-stage')[0] || '';
-if (!voiceIdleHtml29.includes('id="vc-voice-orb"') || !voiceIdleHtml29.includes('切回刷卡') || !voiceIdleHtml29.includes('开始语音对考') || voiceMeta29.includes('<button') || voiceIdleHtml29.includes('—')) {
-  throw new Error('Self-test 29 failed: Voice Coach idle sanctuary broken, violates 上看下点, or contains em dash');
+if (!voiceIdleHtml29.includes('id="vc-voice-orb"') || !voiceIdleHtml29.includes('id="vc-card-mode-btn"') || !voiceIdleHtml29.includes('id="vc-undo-btn"') || !voiceIdleHtml29.includes('开始语音对考') || voiceIdleHtml29.includes('vc-aux-row') || voiceIdleHtml29.includes('切回刷卡') || voiceMeta29.includes('<button') || voiceIdleHtml29.includes('—')) {
+  throw new Error('Self-test 29 failed: Voice Coach idle sanctuary broken, leaked vc-aux-row, violates 上看下点, or contains em dash');
 }
 // Simulate live voice response -> try #1 wild miss (calm auto-retry) -> try #2 miss (coaching + deferred requeue + rescue) & pass (honest green + deferred pop)
 const firstW29 = vm.runInNewContext('A.vocabSess.queue[0]', sb);
@@ -45772,8 +46015,8 @@ vm.runInNewContext(`(() => {
         vcRevealed = false;
         renderVocabStage();
         const vBox = document.getElementById("vocab-stage-box");
-        if (!vBox || !vBox.innerHTML.includes("vc-ear-orb-wrap") || !vBox.innerHTML.includes("vc-ear-track-btn")) {
-          throw new Error("Self-test 52 failed: N2 ear-first vocab stage missing Moon-at-Magome orb or dual-track toggle");
+        if (!vBox || !vBox.innerHTML.includes("vc-ear-orb-wrap") || vBox.innerHTML.includes("vc-ear-track-btn")) {
+          throw new Error("Self-test 52 failed: N2 ear-first vocab stage missing Moon-at-Magome orb or leaked removed vc-ear-track-btn");
         }
         revealVocabCard(false);
         const vBoxAfter = document.getElementById("vocab-stage-box");
@@ -46047,9 +46290,9 @@ for (const tok55 of ["hadSwControllerAtBoot", "userInteractedThisSession", "html
 }
 
 // Self-test 57 (v133): Silky Two-Card Zero-Flicker Vocab Swipe & Full-Stage Orb-Draggable Gesture Guard
-for (const tok57 of ["vc-card-under", "vc-card-ghost", "vc-aux-dim", "syncVocabUnderCard", "buildVocabCardInnerHTML", "onVocabDockLeftClick", "onVocabDockRightClick", "_vcGestureBound"]) {
+for (const tok57 of ["vc-card-under", "vc-card-ghost", "vc-mode-dock", "syncVocabUnderCard", "buildVocabCardInnerHTML", "undoLastVocabAction", "pushVocabUndoSnapshot", "_vcGestureBound"]) {
   if (!html.includes(tok57)) {
-    throw new Error("Self-test 57 failed: compiled index.html missing v133 swipe token " + tok57);
+    throw new Error("Self-test 57 failed: compiled index.html missing v133/v151 swipe token " + tok57);
   }
 }
 const vcCardRule57 = html.match(/\n\s*\.vc-card\s*\{[\s\S]*?\}/);
@@ -46403,7 +46646,7 @@ vm.runInNewContext(`(() => {
         renderVocabStage();
         const box60 = (document.getElementById("vocab-stage-box") && document.getElementById("vocab-stage-box").innerHTML) || "";
         const topCardHtml60 = buildVocabCardInnerHTML(fsPassWord, A.vocabSess, false);
-        if (!box60.includes("读准直过") || !topCardHtml60.includes("规律快筛") || topCardHtml60.includes("vc-ear-orb-wrap")) {
+        if (!box60.includes("快筛") || !topCardHtml60.includes("一次直过") || !topCardHtml60.includes("规律快筛") || topCardHtml60.includes("vc-ear-orb-wrap")) {
           throw new Error("Self-test 60 failed: fast_screen card UI contract broken");
         }
         triggerVocabAction("right");
@@ -46892,6 +47135,177 @@ vm.runInNewContext(`(() => {
   Object.assign(ps, prevP);
   recomputeStatusesFromCRDT(A);
   switchMode("tutor");
+})();
+
+// Self-test 66 (v151): Pure Two-Mode Vocab Sanctuary ("普通 | 语音"), Tap-Text Pronunciation & Full-State Undo ("撤销")
+(function() {
+  const origOv66 = Object.assign({}, A.masteryOverrides || {});
+  const origTs66 = Object.assign({}, A.masteryOverrideTs || {});
+  const origSess66 = A.vocabSess ? JSON.parse(JSON.stringify(A.vocabSess)) : null;
+  const origOut66 = loadOutbox().slice();
+  const origRecs66 = Array.isArray(A.recentRecords) ? A.recentRecords.slice() : [];
+  const origFlash66 = Array.isArray(A.flashProg) ? A.flashProg.slice() : null;
+  const origPm66 = vcPracticeMode;
+  const origSub66 = vocabSubMode;
+  try {
+    const allCards66 = Object.keys(DATA.vocab_cards || {}).filter(w => {
+      const c = DATA.vocab_cards[w];
+      return c && String(c.zh_card || c.zh || "").trim() && getEffectiveMastery(c.key || w, w).tier !== "done";
+    });
+    const w1 = allCards66[0];
+    const w2 = allCards66[1] || allCards66[0];
+    if (!w1 || !w2 || w1 === w2) return;
+    const c1 = getVocabCardSpec(w1);
+    const k1 = c1.key || w1;
+    const baseMs1 = getEffectiveMastery(k1, w1).mstate;
+
+    vcPracticeMode = "card";
+    vocabSubMode = "vocab";
+    A.vocabSess = {
+      date: DATA.plan_date,
+      queue: [w1, w2],
+      total: 2,
+      cleared: 0,
+      clearedWords: [],
+      failedWords: [],
+      refreshWords: [],
+      undoStack: [],
+      done: false
+    };
+    vcRevealed = false; vcPendingLeft = false; vcAnimating = false;
+    switchMode("vocab");
+    renderVocabStage();
+
+    // 1) Initial 普通 screen: pure two-mode dock + dimmed 撤销 + ZERO clutter buttons
+    const h0 = (document.getElementById("vocab-stage-box") && document.getElementById("vocab-stage-box").innerHTML) || "";
+    if (!h0.includes('id="vc-mode-dock"') || !h0.includes('id="vc-card-mode-btn"') || !h0.includes('id="vc-voice-mode-btn"') || !h0.includes('id="vc-undo-btn"') || !h0.includes('vc-undo-btn is-empty')) {
+      throw new Error("Self-test 66 failed: initial vocab card missing pure two-mode dock or dimmed 撤销");
+    }
+    for (const banned of ['vc-aux-row', 'vc-seal-btn', 'vc-ear-track-btn', 'vc-mic-btn', 'vc-replay-btn', 'vc-btn-left', 'vc-btn-right', '太熟</button>', '看字</button>', '试读</button>', '重听</button>', '没记住</button>', '记住</button>']) {
+      if (h0.includes(banned)) throw new Error("Self-test 66 failed: normal vocab card leaked banned control " + banned);
+    }
+
+    // 2) Right swipe, Up swipe (太熟), and Revealed Left swipe all undo cleanly back to original queue/cleared/mastery/outbox
+    const expectedNext66 = A.vocabSess.queue[1];
+    const origT66 = setTimeout;
+    setTimeout = (fn, ms) => { if (typeof fn === "function" && Number(ms || 0) <= 200) fn(); return 1; };
+    try {
+      triggerVocabAction("right");
+      if (A.vocabSess.queue[0] !== expectedNext66 || A.vocabSess.cleared !== 1) {
+        throw new Error("Self-test 66 failed: right swipe did not advance to expected next card");
+      }
+      undoLastVocabAction();
+      if (A.vocabSess.queue[0] !== w1 || A.vocabSess.cleared !== 0 || getEffectiveMastery(k1, w1).mstate !== baseMs1 || loadOutbox().length !== origOut66.length) {
+        throw new Error("Self-test 66 failed: undo after right swipe did not cleanly restore w1/cleared/mastery/outbox");
+      }
+      triggerVocabAction("up");
+      if (A.vocabSess.queue[0] !== expectedNext66 || getEffectiveMastery(k1, w1).tier !== "done") {
+        throw new Error("Self-test 66 failed: up swipe (太熟) did not seal w1");
+      }
+      undoLastVocabAction();
+      if (A.vocabSess.queue[0] !== w1 || A.vocabSess.cleared !== 0 || getEffectiveMastery(k1, w1).mstate !== baseMs1 || loadOutbox().length !== origOut66.length) {
+        throw new Error("Self-test 66 failed: undo after up swipe did not unseal w1 cleanly");
+      }
+      vcRevealed = true; vcPendingLeft = false; vcAnimating = false;
+      triggerVocabAction("left");
+      if (A.vocabSess.queue[0] !== expectedNext66 || !A.vocabSess.failedWords.includes(w1)) {
+        throw new Error("Self-test 66 failed: revealed left swipe did not requeue w1");
+      }
+      undoLastVocabAction();
+      if (A.vocabSess.queue[0] !== w1 || A.vocabSess.failedWords.includes(w1) || getEffectiveMastery(k1, w1).mstate !== baseMs1 || loadOutbox().length !== origOut66.length) {
+        throw new Error("Self-test 66 failed: undo after revealed left swipe did not restore w1 cleanly");
+      }
+    } finally {
+      setTimeout = origT66;
+    }
+    vcRevealed = false; vcPendingLeft = false; vcAnimating = false;
+    renderVocabStage();
+
+    // Unrevealed left swipe -> reveals in place with ZERO dock buttons injected + enables 撤销
+    triggerVocabAction("left");
+    if (!vcPendingLeft || !vcRevealed || !A.vocabSess.failedWords.includes(w1)) {
+      throw new Error("Self-test 66 failed: unrevealed left swipe did not reveal card in place");
+    }
+    const hPend = (document.getElementById("vocab-stage-box") && document.getElementById("vocab-stage-box").innerHTML) || "";
+    if (hPend.includes('id="vc-btn-left"') || hPend.includes('id="vc-btn-right"') || hPend.includes('再听一遍')) {
+      throw new Error("Self-test 66 failed: unrevealed left swipe leaked legacy dock buttons");
+    }
+    const undoBtnPend = document.getElementById("vc-undo-btn");
+    if (!undoBtnPend || undoBtnPend.disabled || undoBtnPend.classList.contains("is-empty")) {
+      throw new Error("Self-test 66 failed: 撤销 button did not activate after unrevealed left swipe");
+    }
+    undoLastVocabAction();
+    if (vcPendingLeft || A.vocabSess.queue[0] !== w1 || A.vocabSess.failedWords.includes(w1) || getEffectiveMastery(k1, w1).mstate !== baseMs1 || loadOutbox().length !== origOut66.length) {
+      throw new Error("Self-test 66 failed: undo after unrevealed left swipe did not cleanly restore card/mastery/outbox");
+    }
+
+    // 3) Voice mode: pure two-mode dock, ZERO vc-aux-row, tappable prompt & zh text, and voice pass + Undo round-trip!
+    switchVocabPracticeMode("voice", null, false);
+    const hv0 = (document.getElementById("vocab-stage-box") && document.getElementById("vocab-stage-box").innerHTML) || "";
+    if (!hv0.includes('id="vc-mode-dock"') || !hv0.includes('id="vc-card-mode-btn"') || !hv0.includes('id="vc-voice-mode-btn"') || !hv0.includes('id="vc-undo-btn"') || !hv0.includes('voiceCoachRepeatCurrent(event)') || hv0.includes('vc-aux-row') || hv0.includes('切回刷卡')) {
+      throw new Error("Self-test 66 failed: Voice mode missing unified two-mode dock, tappable prompt, or leaked vc-aux-row");
+    }
+    vcVoiceState.revealed = true;
+    vcVoiceState.cardWord = w1;
+    renderVocabStage();
+    const hvRev = (document.getElementById("vocab-stage-box") && document.getElementById("vocab-stage-box").innerHTML) || "";
+    if (!hvRev.includes('id="vc-zh-box"') || !hvRev.includes("playVocabZoneAudio('phrase', event)")) {
+      throw new Error("Self-test 66 failed: Voice mode revealed zh text is not tappable for audio");
+    }
+    commitVocabVoiceOutcome(c1, true, "试读:准确", false);
+    if (A.vocabSess.queue[0] === w1 || A.vocabSess.cleared !== 1) {
+      throw new Error("Self-test 66 failed: commitVocabVoiceOutcome did not advance queue");
+    }
+    undoLastVocabAction();
+    if (A.vocabSess.queue[0] !== w1 || A.vocabSess.cleared !== 0 || getEffectiveMastery(k1, w1).mstate !== baseMs1 || loadOutbox().length !== origOut66.length) {
+      throw new Error("Self-test 66 failed: undo in Voice mode did not restore queue/cleared/mastery/outbox cleanly");
+    }
+
+    // 4) Last-card completion view offers 撤销上一词 and restores last card cleanly
+    A.vocabSess = {
+      date: DATA.plan_date,
+      queue: [w1],
+      total: 1,
+      cleared: 0,
+      clearedWords: [],
+      failedWords: [],
+      refreshWords: [],
+      undoStack: [],
+      done: false
+    };
+    commitVocabVoiceOutcome(c1, true, "试读:准确", false);
+    renderVocabStage();
+    const hDone = (document.getElementById("vocab-stage-box") && document.getElementById("vocab-stage-box").innerHTML) || "";
+    if (!hDone.includes('id="vc-done-undo-btn"') || !hDone.includes('撤销上一词')) {
+      throw new Error("Self-test 66 failed: completion view missing 撤销上一词 button");
+    }
+    undoLastVocabAction();
+    if (A.vocabSess.done || A.vocabSess.queue.length !== 1 || A.vocabSess.queue[0] !== w1 || A.vocabSess.cleared !== 0) {
+      throw new Error("Self-test 66 failed: 撤销上一词 on completion view did not pull last card back cleanly");
+    }
+
+    // 5) On-yomi rule pill is tappable for word pronunciation
+    const ruleW66 = Object.keys(DATA.vocab_cards || {}).find(w => DATA.vocab_cards[w] && DATA.vocab_cards[w].onyomi_rule);
+    if (ruleW66) {
+      const ruleHtml66 = buildVocabCardInnerHTML(ruleW66, A.vocabSess, false);
+      if (!ruleHtml66.includes('id="vc-onyomi-pill"') || !ruleHtml66.includes('data-vc-zone="word"')) {
+        throw new Error("Self-test 66 failed: vc-onyomi-pill missing tap-to-speak data-vc-zone=word");
+      }
+    }
+  } finally {
+    A.masteryOverrides = origOv66;
+    A.masteryOverrideTs = origTs66;
+    A.vocabSess = origSess66;
+    saveOutbox(origOut66);
+    A.recentRecords = origRecs66;
+    if (origFlash66) A.flashProg = origFlash66;
+    vcPracticeMode = origPm66;
+    vocabSubMode = origSub66;
+    vcRevealed = false; vcPendingLeft = false; vcAnimating = false;
+    applyMasteryOverrides();
+    renderGreenBoard();
+    switchMode("tutor");
+  }
 })();`, sb);
 if (html.includes('id="rsub-jpdeep"')) {
   throw new Error('Self-test 65 failed: retired #rsub-jpdeep tab leaked into compiled index.html');

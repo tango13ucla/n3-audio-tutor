@@ -3243,14 +3243,14 @@ def test_v133_silky_vocab_two_card_swipe_guard() -> None:
     for sym in (
         "vc-card-under",
         "vc-card-ghost",
-        "vc-aux-dim",
+        "vc-mode-dock",
         "syncVocabUnderCard",
         "buildVocabCardInnerHTML",
-        "onVocabDockLeftClick",
-        "onVocabDockRightClick",
+        "undoLastVocabAction",
+        "pushVocabUndoSnapshot",
         "Self-test 57 (v133)",
     ):
-        assert sym in bh_src, f"build_html.py missing v134 swipe token: {sym}"
+        assert sym in bh_src, f"build_html.py missing v134/v151 swipe token: {sym}"
 
     m_vc = re.search(r"\n\s*\.vc-card\s*\{[\s\S]*?\}", idx_html)
     assert m_vc and "justify-content: flex-start" in m_vc.group(0), ".vc-card must use fixed top vertical anchor (justify-content: flex-start)!"
@@ -3259,7 +3259,7 @@ def test_v133_silky_vocab_two_card_swipe_guard() -> None:
     m_bind = re.search(r"function bindVocabCardGestures[\s\S]*?\n\}", idx_html)
     assert m_bind and 'closest("button")) return' not in m_bind.group(0), "bindVocabCardGestures must NOT block swiping from the blind-ear orb!"
 
-    print("[PASS 49/50] v134 Silky Frameless Zero-Flicker Vocab Swipe & Full-Stage Orb-Draggable Gesture Guard verified!")
+    print("[PASS 49/61] v134/v151 Silky Frameless Zero-Flicker Vocab Swipe & Full-Stage Orb-Draggable Gesture Guard verified!")
 
 
 def test_v135_listening_depth_and_editorial_encore_guard() -> None:
@@ -3955,7 +3955,48 @@ def test_v149_zero_robotic_kana_beat_mnemonics_guard() -> None:
         for tok in ("按假名节拍", "按拍念准", "按拍锁死", "按拍读准", "按节奏记读音", "开口脱口而出", "直接脱口而出", "直接绑定核心义"):
             assert tok not in src, f"Gate 60 failed: banned robotic template {tok!r} still present in {rel}"
 
-    print(f"[PASS 60/60] v149 Zero robotic '按假名节拍念准 / 按节奏记读音' filler across all {checked} N2+tracked+synthetic cards & source modules verified!")
+    print(f"[PASS 60/61] v149 Zero robotic '按假名节拍念准 / 按节奏记读音' filler across all {checked} N2+tracked+synthetic cards & source modules verified!")
+
+
+def test_v151_vocab_two_mode_and_undo_guard() -> None:
+    """Gate 61 (v152): Guard pure two-mode Vocab Sanctuary (普通 | 语音 + right-thumb 撤销), zero redundant aux/dock button clutter, and direct tap-text audio replay."""
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    idx_html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 152, f"build_html.py SW_CACHE_NAME must be >= v152, got {m_sw}"
+
+    for sym in (
+        "renderVocabModeDockHTML",
+        "pushVocabUndoSnapshot",
+        "undoLastVocabAction",
+        "syncVocabUndoBtn",
+        "vc-mode-dock",
+        "vc-mode-seg",
+        "vc-card-mode-btn",
+        "vc-voice-mode-btn",
+        "vc-undo-btn",
+        "vc-done-undo-btn",
+        "Self-test 66 (v151)",
+    ):
+        assert sym in bh_src, f"build_html.py missing v151 vocab two-mode/undo symbol: {sym}"
+
+    # Compiled renderVocabStage and renderVocabVoiceStage must NOT render deprecated aux/dock clutter buttons
+    m_vc_stage = re.search(r"function renderVocabStage\(\)[\s\S]*?\n\}", idx_html)
+    assert m_vc_stage, "index.html missing renderVocabStage()"
+    for banned in ("vc-aux-row", "vc-seal-btn", "vc-ear-track-btn", "vc-mic-btn", "vc-replay-btn", "vc-btn-left", "vc-btn-right"):
+        assert banned not in m_vc_stage.group(0), f"Gate 61 failed: renderVocabStage() leaked removed clutter button {banned}"
+    assert "renderVocabModeDockHTML" in m_vc_stage.group(0), "Gate 61 failed: renderVocabStage() missing renderVocabModeDockHTML()"
+
+    m_voice_stage = re.search(r"function renderVocabVoiceStage\(box, sess\)[\s\S]*?\n\}", idx_html)
+    assert m_voice_stage, "index.html missing renderVocabVoiceStage()"
+    for banned in ("vc-aux-row", "vc-back-card-btn", "vc-voice-seal-btn", "vc-voice-repeat-btn"):
+        assert banned not in m_voice_stage.group(0), f"Gate 61 failed: renderVocabVoiceStage() leaked removed aux control {banned}"
+    assert "renderVocabModeDockHTML" in m_voice_stage.group(0), "Gate 61 failed: renderVocabVoiceStage() missing renderVocabModeDockHTML()"
+    assert "voiceCoachRepeatCurrent(event)" in m_voice_stage.group(0), "Gate 61 failed: Voice prompt text must be tappable to re-ask"
+    assert "vc-zh-box" in m_voice_stage.group(0), "Gate 61 failed: Voice revealed zh text must be tappable to replay"
+
+    print("[PASS 61/61] v151 Pure Two-Mode Vocab Sanctuary (普通 | 语音 + 撤销) & Tap-Text Pronunciation verified!")
 
 
 def main() -> int:
@@ -4019,7 +4060,8 @@ def main() -> int:
     test_v49_n2_triple_listening_echo_and_dual_read_guard()
     test_v148_n2_new_grammar_hall_and_teach_first_guard()
     test_v149_zero_robotic_kana_beat_mnemonics_guard()
-    print("[ALL PASS] tests_ci_guard.py 60/60 gates green!")
+    test_v151_vocab_two_mode_and_undo_guard()
+    print("[ALL PASS] tests_ci_guard.py 61/61 gates green!")
     return 0
 
 
