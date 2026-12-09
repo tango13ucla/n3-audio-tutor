@@ -3399,7 +3399,7 @@ def test_v139_retire_gpod_and_historical_footage_first_guard() -> None:
 
 
 def test_v138_kawase_hasui_micro_dictation_guard() -> None:
-    """Gate 51 (v138->v140): Guard Kawase Hasui Sentence-by-Sentence Intensive Listening, Mandatory Micro-Dictation, 3-Stage Listening Ladder, Pure-JP Deep Talk 逐句停 & DICT: telemetry isolation."""
+    """Gate 51 (v138->v150): Guard Kawase Hasui Blind-First Intensive Listening (空耳 -> 渐进前后文 -> 默认手写), Mandatory Micro-Dictation, 3-Stage Listening Ladder, Pure-JP Deep Talk 逐句停 & DICT: telemetry isolation."""
     html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
     for tok in (
         "function splitJapaneseMoras(",
@@ -3408,6 +3408,10 @@ def test_v138_kawase_hasui_micro_dictation_guard() -> None:
         "function buildDictationTileRack(",
         "function extractDictationTargets(",
         "function diagnoseDictationAnswer(",
+        "function buildHandwriteSvgHTML(",
+        "function bindDictationHandwriteCanvas(",
+        "function confirmHandwriteDictation(",
+        "function undoDictationStroke(",
         "function toggleListeningDictation(",
         "function setShortListeningDictMode(",
         "function openJpDeepDictationSheet(",
@@ -3417,6 +3421,9 @@ def test_v138_kawase_hasui_micro_dictation_guard() -> None:
         "function submitDictationGrade(",
         "function renderListeningLadderStripHTML(",
         "function toggleJpDeepStepMode(",
+        'id="int-intro-wrap"',
+        ".dict-hw-pad",
+        ".dict-hw-compare",
         ".dict-tile",
         ".dict-blank",
         ".int-nav",
@@ -3424,11 +3431,11 @@ def test_v138_kawase_hasui_micro_dictation_guard() -> None:
         "jpdeep-dict-btn",
         "jpdeep-step-btn",
     ):
-        assert tok in html, f"Gate 51 failed: compiled index.html missing v140 Intensive Dictation token {tok!r}"
+        assert tok in html, f"Gate 51 failed: compiled index.html missing v150 Intensive Dictation token {tok!r}"
 
     sw_src = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
     m_sw51 = re.search(r'n3-studio-tutor-v(\d+)', sw_src)
-    assert m_sw51 and int(m_sw51.group(1)) >= 140, f"Gate 51 failed: sw.js cache must be >= v140, got {m_sw51}"
+    assert m_sw51 and int(m_sw51.group(1)) >= 154, f"Gate 51 failed: sw.js cache must be >= v154, got {m_sw51}"
 
     # Verify DICT: telemetry is cleanly isolated from quiz stats across all backend pipelines
     for fname in ("run_brain_algorithm.py", "sync_cloud_store.py", "daily_progress_researcher.py", "auto_author_daily_content.py"):

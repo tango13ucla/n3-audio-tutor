@@ -2957,7 +2957,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v153"
+SW_CACHE_NAME = "n3-studio-tutor-v154"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -5804,6 +5804,7 @@ html = r"""<!DOCTYPE html>
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+    gap: 10px;
     margin-bottom: 12px;
   }
   .gpod-sheet-title {
@@ -5811,11 +5812,18 @@ html = r"""<!DOCTYPE html>
     font-size: 17px;
     font-weight: 500;
     color: var(--sumi);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .gpod-sheet-stat {
     font-size: 12.5px;
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: right;
   }
   .gpod-sheet-list {
     display: flex;
@@ -12894,6 +12902,117 @@ html = r"""<!DOCTYPE html>
     color: var(--ink-3);
     letter-spacing: 0.01em;
   }
+  .dict-hw-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 1px 0 0;
+  }
+  .dict-hw-pad {
+    position: relative;
+    width: 100%;
+    height: 124px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
+    border-left: 2.5px solid var(--ochre);
+    background: var(--slip-bg);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dict-hw-guide {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 24%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--hairline) 12%, var(--hairline) 88%, transparent 100%);
+    pointer-events: none;
+  }
+  .dict-hw-ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    opacity: 0.72;
+    pointer-events: none;
+    transition: opacity 0.16s ease;
+  }
+  .dict-hw-pad.has-ink .dict-hw-ph {
+    opacity: 0;
+  }
+  .dict-hw-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .dict-hw-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
+    border-left: 2.5px solid var(--ochre);
+    background: var(--slip-bg);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+  }
+  .dict-hw-snap-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dict-hw-snap-lbl {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dict-hw-snap-box {
+    flex: 1 1 auto;
+    height: 54px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline);
+    background: var(--soft-bg);
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .dict-hw-snap-box.is-mini {
+    height: 38px;
+  }
+  .dict-hw-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .dict-hw-svg path {
+    fill: none;
+    stroke: var(--sumi);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dict-hw-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--hairline-strong) 18%, var(--hairline-strong) 82%, transparent 100%);
+  }
+  .dict-hw-std-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
   .dict-actions {
     display: flex;
     align-items: center;
@@ -13222,17 +13341,24 @@ html = r"""<!DOCTYPE html>
     border-bottom: 1px solid var(--hairline);
   }
   @media (max-height: 700px) {
-    .dict-stage { gap: 7px; padding: 0; }
-    .dict-clause-box { padding: 5px 2px 6px; }
-    .dict-clause-ja { font-size: 16px; line-height: 1.54; }
+    .dict-stage { gap: 5px; padding: 0; }
+    .dict-clause-box { padding: 2px 2px 4px; }
+    .dict-clause-ja { font-size: 15.5px; line-height: 1.46; }
+    .dict-hw-wrap { gap: 4px; }
+    .dict-hw-pad { height: 80px; }
+    .dict-hw-compare { padding: 7px 10px; gap: 5px; }
+    .dict-hw-snap-box { height: 38px; }
+    .dict-hw-snap-box.is-mini { height: 30px; }
     .dict-rack { gap: 6px; padding: 1px 0; }
     .dict-tile { min-width: 39px; height: 37px; padding: 0 9px; font-size: 15.5px; }
-    .dict-actions .ghost-btn, .dict-actions .sumi-btn { min-height: 38px; font-size: 13.5px; }
+    .dict-actions .ghost-btn, .dict-actions .sumi-btn { min-height: 36px; font-size: 13.5px; }
     .dict-verdict { padding: 7px 10px; gap: 4px; }
     .dict-weld-surf { font-size: 16.5px; }
     .dict-full-sent { font-size: 13.5px; line-height: 1.44; padding-top: 4px; }
     .dict-full-zh { font-size: 11.5px; line-height: 1.38; }
-    .lis-aux .rate-btn { padding: 5px 6px; font-size: 11px; }
+    .lis-micro-stage { gap: 6px; }
+    .lis-studio { gap: 4px; padding-top: 2px; }
+    .lis-aux .rate-btn { padding: 3px 6px; font-size: 11px; }
   }
   .vc-focal-slot {
     width: 100%;
@@ -14733,6 +14859,14 @@ function applyHasuiLight(override) {
       }
       liveMeta.setAttribute("content", sky);
     }
+    try {
+      if (typeof redrawDictationCanvas === "function") {
+        const hwCv1 = document.getElementById("dict-hw-canvas");
+        if (hwCv1) redrawDictationCanvas(hwCv1, typeof lisDictStrokes !== "undefined" ? lisDictStrokes : []);
+        const hwCv2 = document.getElementById("dict-hw-canvas-jpdeep");
+        if (hwCv2 && typeof jpdeepDictCtx !== "undefined" && jpdeepDictCtx) redrawDictationCanvas(hwCv2, jpdeepDictCtx.strokes || []);
+      }
+    } catch (e) {}
   }
   return phase;
 }
@@ -18480,14 +18614,22 @@ let lisDictWarmupDone = false;
 let lastDictOutcome = null;
 let lisDictIdx = 0;
 let lisDictInputMode = (() => {
-  try { return localStorage.getItem("n2_dict_mode") === "type" ? "type" : "tiles"; } catch (e) { return "tiles"; }
+  try {
+    const saved = localStorage.getItem("n2_dict_mode_v2");
+    if (saved === "draw" || saved === "type" || saved === "tiles") return saved;
+  } catch (e) {}
+  return "draw";
 })();
 let lisDictPicked = [];
 let lisDictTyped = "";
+let lisDictStrokes = [];
+let lisDictHwPending = false;
+let lisDictHwSvg = "";
 let lisDictResult = null;
 let lisDictScopeKey = "";
 let lisDictTargets = [];
-let lisIntStepIdx = 0;
+let lisIntStepIdx = -1;
+let lisIntIntroDone = false;
 let lisIntTurnDone = {};
 let lisIntLineRevealed = {};
 let lisIntFinalTextOpen = false;
@@ -18518,10 +18660,10 @@ function isMandatoryDictationStep(qObj) {
   if (task === "intensive_dictation") {
     if (typeof getIntensiveListeningPlan === "function") {
       const plan = getIntensiveListeningPlan(qObj);
-      const curTurn = (plan && lisIntStepIdx < plan.turns.length) ? plan.turns[lisIntStepIdx] : null;
+      const curTurn = (plan && lisIntStepIdx >= 0 && lisIntStepIdx < plan.turns.length) ? plan.turns[lisIntStepIdx] : null;
       return !!(curTurn && curTurn.target && !lisIntTurnDone[lisIntStepIdx]);
     }
-    return true;
+    return false;
   }
   if (task === "dictation_only") return true;
   if (task === "dictation_then_mcq" && !lisDictWarmupDone) return true;
@@ -18704,7 +18846,7 @@ function getListeningWindow(qObj) {
   if (isIntensiveListeningActive(qObj) && typeof getIntensiveListeningPlan === "function") {
     const plan = getIntensiveListeningPlan(qObj);
     if (plan && plan.turns.length) {
-      if (lisIntStepIdx < plan.turns.length) {
+      if (lisIntStepIdx >= 0 && lisIntStepIdx < plan.turns.length) {
         const tr = plan.turns[lisIntStepIdx];
         const s0 = Math.max(0, Number(tr.start || 0));
         const e0 = Math.max(s0 + 0.8, Number(tr.end || fullDur));
@@ -18727,7 +18869,7 @@ function getListeningWindow(qObj) {
         dur: dEnd,
         isChunk: false,
         chunk: null,
-        idx: plan.turns.length,
+        idx: lisIntStepIdx < 0 ? -1 : plan.turns.length,
         total: plan.turns.length,
         chunks: [],
         isDictTurn: true
@@ -18798,10 +18940,14 @@ function resetListeningViewFlags() {
   lisDictIdx = 0;
   lisDictPicked = [];
   lisDictTyped = "";
+  lisDictStrokes = [];
+  lisDictHwPending = false;
+  lisDictHwSvg = "";
   lisDictResult = null;
   lisDictScopeKey = "";
   lisDictTargets = [];
-  lisIntStepIdx = 0;
+  lisIntStepIdx = -1;
+  lisIntIntroDone = false;
   lisIntTurnDone = {};
   lisIntLineRevealed = {};
   lisIntFinalTextOpen = false;
@@ -18814,8 +18960,8 @@ function resetListeningViewFlags() {
   if (activeQuizObj && isIntensiveListeningActive(activeQuizObj) && typeof getIntensiveListeningPlan === "function") {
     const plan = getIntensiveListeningPlan(activeQuizObj);
     if (plan && plan.turns.length) {
-      lisPosMap[activeQuizObj.id] = plan.turns[0].start || 0;
-      if (plan.turns[0].target) lisDictOpen = true;
+      lisPosMap[activeQuizObj.id] = 0;
+      lisDictOpen = false;
     }
   } else if (activeQuizObj && isMandatoryDictationStep(activeQuizObj) && typeof getActiveListeningDictationTarget === "function") {
     const dt = getActiveListeningDictationTarget(activeQuizObj);
@@ -19626,6 +19772,7 @@ function renderIntensiveStepNavHTML(qObj) {
   const plan = getIntensiveListeningPlan(qObj);
   if (!plan || !plan.turns.length) return "";
   const maxUnlocked = (() => {
+    if (!lisIntIntroDone) return Math.max(-1, lisIntStepIdx);
     let u = 0;
     for (let i = 0; i < plan.turns.length; i++) {
       if (lisIntTurnDone[i]) u = i + 1;
@@ -19634,6 +19781,9 @@ function renderIntensiveStepNavHTML(qObj) {
     return Math.max(u, lisIntStepIdx);
   })();
   const segs = [];
+  const introActive = lisIntStepIdx === -1;
+  const introCls = "int-seg" + (introActive ? " is-active" : (lisIntIntroDone ? " is-done" : ""));
+  segs.push(`<button type="button" class="${introCls}" onclick="jumpIntensiveStep(-1)"><span>${lisIntIntroDone && !introActive ? "✓ " : ""}空耳</span><span class="int-seg-bar"></span></button>`);
   for (let i = 0; i < plan.turns.length; i++) {
     const doneRec = lisIntTurnDone[i];
     const isActive = lisIntStepIdx === i;
@@ -19647,7 +19797,7 @@ function renderIntensiveStepNavHTML(qObj) {
   const fIdx = plan.turns.length;
   const fActive = lisIntStepIdx === fIdx;
   const fCan = fIdx <= maxUnlocked;
-  segs.push(`<button type="button" class="int-seg${fActive ? " is-active" : ""}" ${fCan ? `onclick="jumpIntensiveStep(${fIdx})"` : "disabled"}><span>盲听验收</span><span class="int-seg-bar"></span></button>`);
+  segs.push(`<button type="button" class="int-seg${fActive ? " is-active" : ""}" ${fCan ? `onclick="jumpIntensiveStep(${fIdx})"` : "disabled"}><span>验收</span><span class="int-seg-bar"></span></button>`);
   return `<div class="int-nav" id="int-step-nav" data-no-swipe="1">${segs.join("")}</div>`;
 }
 
@@ -19656,12 +19806,17 @@ function jumpIntensiveStep(targetIdx) {
   if (!q || !isIntensiveListeningActive(q)) return;
   const plan = getIntensiveListeningPlan(q);
   if (!plan) return;
-  const idx = Math.max(0, Math.min(plan.turns.length, Number(targetIdx) || 0));
+  const rawIdx = Number(targetIdx);
+  const idx = Math.max(-1, Math.min(plan.turns.length, isFinite(rawIdx) ? rawIdx : -1));
+  if (idx >= 0) lisIntIntroDone = true;
   lisIntStepIdx = idx;
   lisDictPicked = [];
   lisDictTyped = "";
+  lisDictStrokes = [];
+  lisDictHwPending = false;
+  lisDictHwSvg = "";
   lisIntFinalTextOpen = false;
-  if (idx < plan.turns.length) {
+  if (idx >= 0 && idx < plan.turns.length) {
     const tr = plan.turns[idx];
     const doneRec = lisIntTurnDone[idx] || null;
     lisDictOpen = !!tr.target;
@@ -19681,6 +19836,11 @@ function advanceIntensiveStep() {
   if (!q || !isIntensiveListeningActive(q)) return;
   const plan = getIntensiveListeningPlan(q);
   if (!plan) return;
+  if (lisIntStepIdx < 0) {
+    lisIntIntroDone = true;
+    jumpIntensiveStep(0);
+    return;
+  }
   if (lisIntStepIdx < plan.turns.length && !lisIntTurnDone[lisIntStepIdx]) {
     const tr = plan.turns[lisIntStepIdx];
     if (!tr.target) {
@@ -19774,7 +19934,7 @@ function getListeningDictationScope(qObj) {
 function getActiveListeningDictationTarget(qObj) {
   if (isIntensiveListeningActive(qObj)) {
     const plan = getIntensiveListeningPlan(qObj);
-    if (plan && lisIntStepIdx < plan.turns.length && plan.turns[lisIntStepIdx].target) {
+    if (plan && lisIntStepIdx >= 0 && lisIntStepIdx < plan.turns.length && plan.turns[lisIntStepIdx].target) {
       return plan.turns[lisIntStepIdx].target;
     }
     return null;
@@ -19860,22 +20020,205 @@ function logDictationOutcome(target, ok, ctxId, tag) {
   }
 }
 
+const DICT_HW_LOGICAL_W = 320;
+const DICT_HW_LOGICAL_H = 124;
+
+function buildHandwriteSvgHTML(strokes) {
+  const list = Array.isArray(strokes) ? strokes.filter(st => Array.isArray(st) && st.length > 0) : [];
+  if (!list.length) return "";
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  list.forEach(st => {
+    st.forEach(pt => {
+      const x = Number(pt.x || 0);
+      const y = Number(pt.y || 0);
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
+    });
+  });
+  if (!isFinite(minX)) return "";
+  const pad = 10;
+  let vx = Math.max(0, minX - pad);
+  let vy = Math.max(0, minY - pad);
+  let vw = Math.max(110, (maxX - minX) + pad * 2);
+  let vh = Math.max(44, (maxY - minY) + pad * 2);
+  if (vx + vw > DICT_HW_LOGICAL_W + pad) vx = Math.max(0, minX - pad);
+  const paths = list.map(st => {
+    if (st.length === 1) {
+      const p0 = st[0];
+      const x0 = Number(p0.x || 0).toFixed(1);
+      const y0 = Number(p0.y || 0).toFixed(1);
+      return `<path d="M ${x0} ${y0} L ${(Number(p0.x || 0) + 0.5).toFixed(1)} ${y0}" stroke-width="3.2"/>`;
+    }
+    let d = `M ${Number(st[0].x || 0).toFixed(1)} ${Number(st[0].y || 0).toFixed(1)}`;
+    for (let i = 1; i < st.length - 1; i++) {
+      const mx = ((Number(st[i].x || 0) + Number(st[i + 1].x || 0)) / 2).toFixed(1);
+      const my = ((Number(st[i].y || 0) + Number(st[i + 1].y || 0)) / 2).toFixed(1);
+      d += ` Q ${Number(st[i].x || 0).toFixed(1)} ${Number(st[i].y || 0).toFixed(1)} ${mx} ${my}`;
+    }
+    const last = st[st.length - 1];
+    d += ` L ${Number(last.x || 0).toFixed(1)} ${Number(last.y || 0).toFixed(1)}`;
+    return `<path d="${d}" stroke-width="2.8"/>`;
+  }).join("");
+  return `<svg class="dict-hw-svg" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-label="你的手写笔迹">${paths}</svg>`;
+}
+
+function getDictationHwInkColor() {
+  try {
+    const cs = getComputedStyle(document.documentElement);
+    const v = String(cs.getPropertyValue("--sumi") || "").trim();
+    if (v) return v;
+  } catch (e) {}
+  return "#1B2838";
+}
+
+function redrawDictationCanvas(canvas, strokes) {
+  if (!canvas || typeof canvas.getContext !== "function") return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const dpr = Math.max(1, Math.min(3, Number(window.devicePixelRatio || 1)));
+  const cssW = Math.max(160, canvas.clientWidth || DICT_HW_LOGICAL_W);
+  const cssH = Math.max(70, canvas.clientHeight || DICT_HW_LOGICAL_H);
+  const needW = Math.round(cssW * dpr);
+  const needH = Math.round(cssH * dpr);
+  if (canvas.width !== needW || canvas.height !== needH) {
+    canvas.width = needW;
+    canvas.height = needH;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  const sx = cssW / DICT_HW_LOGICAL_W;
+  const sy = cssH / DICT_HW_LOGICAL_H;
+  ctx.strokeStyle = getDictationHwInkColor();
+  ctx.fillStyle = ctx.strokeStyle;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  (strokes || []).forEach(st => {
+    if (!st || !st.length) return;
+    if (st.length === 1) {
+      ctx.beginPath();
+      ctx.arc(st[0].x * sx, st[0].y * sy, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+    ctx.beginPath();
+    ctx.lineWidth = 2.8;
+    ctx.moveTo(st[0].x * sx, st[0].y * sy);
+    for (let i = 1; i < st.length - 1; i++) {
+      const mx = ((st[i].x + st[i + 1].x) / 2) * sx;
+      const my = ((st[i].y + st[i + 1].y) / 2) * sy;
+      ctx.quadraticCurveTo(st[i].x * sx, st[i].y * sy, mx, my);
+    }
+    const last = st[st.length - 1];
+    ctx.lineTo(last.x * sx, last.y * sy);
+    ctx.stroke();
+  });
+}
+
+function getDictEl(baseId, scopeName) {
+  return document.getElementById(scopeName === "jpdeep" ? `${baseId}-jpdeep` : baseId);
+}
+
+function syncDictationHwUi(scopeName) {
+  const isSheet = scopeName === "jpdeep";
+  const strokes = isSheet ? ((jpdeepDictCtx && jpdeepDictCtx.strokes) || []) : lisDictStrokes;
+  const hasInk = strokes.length > 0;
+  const pad = getDictEl("dict-hw-pad", scopeName);
+  if (pad) pad.classList.toggle("has-ink", hasInk);
+  const undoBtn = getDictEl("dict-hw-undo-btn", scopeName);
+  if (undoBtn) undoBtn.disabled = !hasInk;
+  const clrBtn = getDictEl("dict-hw-clear-btn", scopeName);
+  if (clrBtn) clrBtn.disabled = !hasInk;
+  const chkBtn = getDictEl("dict-check-btn", scopeName);
+  if (chkBtn) chkBtn.disabled = !hasInk;
+  const slot = getDictEl("dict-blank-slot", scopeName);
+  if (slot) {
+    slot.innerHTML = hasInk
+      ? `<span style="color:var(--sumi);font-family:var(--sans);font-size:12px;">已写 ${strokes.length} 笔</span>`
+      : `<span class="dict-blank-ph">听音写此处</span>`;
+  }
+}
+
+function bindDictationHandwriteCanvas(scopeName) {
+  const canvas = getDictEl("dict-hw-canvas", scopeName);
+  if (!canvas || typeof canvas.getContext !== "function") return;
+  const isSheet = scopeName === "jpdeep";
+  const getStrokes = () => isSheet ? ((jpdeepDictCtx && jpdeepDictCtx.strokes) || []) : lisDictStrokes;
+  redrawDictationCanvas(canvas, getStrokes());
+  syncDictationHwUi(scopeName);
+  if (canvas.dataset.hwBound === "1") return;
+  canvas.dataset.hwBound = "1";
+  let drawing = false;
+  let activePid = null;
+  let curStroke = null;
+  const toLogical = ev => {
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, rect.width || DICT_HW_LOGICAL_W);
+    const h = Math.max(1, rect.height || DICT_HW_LOGICAL_H);
+    const cx = Math.max(0, Math.min(w, (ev.clientX || 0) - rect.left));
+    const cy = Math.max(0, Math.min(h, (ev.clientY || 0) - rect.top));
+    return { x: (cx / w) * DICT_HW_LOGICAL_W, y: (cy / h) * DICT_HW_LOGICAL_H };
+  };
+  canvas.addEventListener("pointerdown", ev => {
+    if (isSheet ? (!jpdeepDictCtx || jpdeepDictCtx.result || jpdeepDictCtx.hwPending) : (lisDictResult || lisDictHwPending)) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    drawing = true;
+    activePid = ev.pointerId;
+    try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+    const pt = toLogical(ev);
+    curStroke = [pt];
+    getStrokes().push(curStroke);
+    redrawDictationCanvas(canvas, getStrokes());
+    syncDictationHwUi(scopeName);
+  });
+  canvas.addEventListener("pointermove", ev => {
+    if (!drawing || !curStroke || (activePid !== null && ev.pointerId !== activePid)) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const pt = toLogical(ev);
+    const prev = curStroke[curStroke.length - 1];
+    if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 1.1) return;
+    curStroke.push(pt);
+    redrawDictationCanvas(canvas, getStrokes());
+  });
+  const endDraw = ev => {
+    if (!drawing) return;
+    drawing = false;
+    curStroke = null;
+    if (activePid !== null) {
+      try { canvas.releasePointerCapture(activePid); } catch (e) {}
+      activePid = null;
+    }
+    syncDictationHwUi(scopeName);
+  };
+  canvas.addEventListener("pointerup", endDraw);
+  canvas.addEventListener("pointercancel", endDraw);
+}
+
 function renderDictationCardHTML(ctx) {
-  const { target, idx, total, mode, picked, typed, result, scopeName } = ctx;
+  const { target, idx, total, mode, picked, typed, strokes, hwPending, hwSvg, result, scopeName } = ctx;
   if (!target) {
     return `<div class="dict-stage"><div class="dict-eyebrow">当前句暂无适合听写的词</div></div>`;
   }
   const isSheet = scopeName === "jpdeep";
   const prefixFn = isSheet ? "JpDeep" : "";
+  const idSfx = isSheet ? "-jpdeep" : "";
   const isMandatory = !isSheet && !!ctx.mandatory;
   const isIntensive = !isSheet && !!ctx.intensive;
   const taskType = !isSheet && activeQuizObj ? getListeningTaskType(activeQuizObj) : "none";
   const isRev = !!result;
   const isOk = !!(result && result.ok);
+  const stList = Array.isArray(strokes) ? strokes : [];
   const blankCls = isRev ? (isOk ? " is-ok" : " is-ng") : "";
   let blankInner = "";
   if (isRev) {
     blankInner = `<ruby>${escapeHtml(target.surf)}<rt>${escapeHtml(target.kana)}</rt></ruby>`;
+  } else if (mode === "draw") {
+    blankInner = stList.length
+      ? `<span style="color:var(--sumi);font-family:var(--sans);font-size:12px;">已写 ${stList.length} 笔</span>`
+      : `<span class="dict-blank-ph">听音写此处</span>`;
   } else if (mode === "tiles") {
     if (picked.length) {
       blankInner = picked.map((tIdx, pIdx) =>
@@ -19896,13 +20239,58 @@ function renderDictationCardHTML(ctx) {
 
   let bodyInputHTML = "";
   if (!isRev) {
-    if (mode === "tiles") {
+    if (mode === "draw" && hwPending) {
+      const svgHTML = hwSvg || buildHandwriteSvgHTML(stList);
+      const moraHTML = (target.moras || []).map(m => `<span class="dict-mora-ok">${escapeHtml(m)}</span>`).join("");
+      bodyInputHTML = `
+        <div class="dict-hw-compare" id="dict-hw-compare${idSfx}">
+          <div class="dict-hw-snap-row">
+            <span class="dict-hw-snap-lbl">你的手写</span>
+            <div class="dict-hw-snap-box">${svgHTML || `<span class="dict-util-hint">已手写</span>`}</div>
+          </div>
+          <div class="dict-hw-divider"></div>
+          <div class="dict-hw-std-row">
+            <div class="dict-weld">
+              <span class="dict-weld-surf" lang="ja">${escapeHtml(target.surf)}</span>
+              <span class="dict-weld-kana" lang="ja">${escapeHtml(target.kana)}</span>
+              ${target.zh ? `<span class="dict-weld-zh">${escapeHtml(target.zh)}</span>` : ""}
+            </div>
+            <div class="dict-diff-row"><span class="dict-diff-lbl">原声拍数</span>${moraHTML}</div>
+          </div>
+        </div>
+        <div class="dict-actions">
+          <button type="button" class="ghost-btn" id="dict-hw-ng-btn${idSfx}" onclick="confirmHandwriteDictation${prefixFn}(false)">写偏了 · 记盲区</button>
+          <button type="button" class="sumi-btn" id="dict-hw-ok-btn${idSfx}" onclick="confirmHandwriteDictation${prefixFn}(true)"><span>✓ 写对了</span></button>
+        </div>
+      `;
+    } else if (mode === "draw") {
+      bodyInputHTML = `
+        <div class="dict-hw-wrap">
+          <div class="dict-hw-pad${stList.length ? " has-ink" : ""}" id="dict-hw-pad${idSfx}" data-no-swipe="1">
+            <div class="dict-hw-guide" aria-hidden="true"></div>
+            <div class="dict-hw-ph">手写听到的假名或汉字</div>
+            <canvas class="dict-hw-canvas" id="dict-hw-canvas${idSfx}"></canvas>
+          </div>
+          <div class="dict-util-row">
+            <span class="dict-util-hint">听音直接手写，核对时对照笔迹与原声</span>
+            <div class="dict-util-btns">
+              <button type="button" class="dict-link-btn" id="dict-hw-undo-btn${idSfx}" onclick="undoDictationStroke${prefixFn}()" ${stList.length ? "" : "disabled"}>撤销</button>
+              <button type="button" class="dict-link-btn" id="dict-hw-clear-btn${idSfx}" onclick="clearDictationInput${prefixFn}()" ${stList.length ? "" : "disabled"}>清空</button>
+            </div>
+          </div>
+        </div>
+        <div class="dict-actions">
+          <button type="button" class="ghost-btn" id="dict-peek-btn${idSfx}" onclick="revealDictationAnswer${prefixFn}()">直接看</button>
+          <button type="button" class="sumi-btn" id="dict-check-btn${idSfx}" onclick="submitDictation${prefixFn}()" ${stList.length ? "" : "disabled"}><span>核对</span></button>
+        </div>
+      `;
+    } else if (mode === "tiles") {
       const usedSet = new Set(picked);
       const tilesHTML = target.tiles.map((mora, ti) =>
         `<button type="button" class="dict-tile${usedSet.has(ti) ? " is-used" : ""}" data-tile-idx="${ti}" onclick="pickDictationTile${prefixFn}(${ti})">${escapeHtml(mora)}</button>`
       ).join("");
       bodyInputHTML = `
-        <div class="dict-rack" id="dict-rack">${tilesHTML}</div>
+        <div class="dict-rack" id="dict-rack${idSfx}">${tilesHTML}</div>
         <div class="dict-util-row">
           <span class="dict-util-hint">纯假名听音拼拍，含清浊长短促音干扰</span>
           <div class="dict-util-btns">
@@ -19911,14 +20299,14 @@ function renderDictationCardHTML(ctx) {
           </div>
         </div>
         <div class="dict-actions">
-          <button type="button" class="ghost-btn" id="dict-peek-btn" onclick="revealDictationAnswer${prefixFn}()">直接看</button>
-          <button type="button" class="sumi-btn" id="dict-check-btn" onclick="submitDictation${prefixFn}()" ${picked.length ? "" : "disabled"}><span>核对</span></button>
+          <button type="button" class="ghost-btn" id="dict-peek-btn${idSfx}" onclick="revealDictationAnswer${prefixFn}()">直接看</button>
+          <button type="button" class="sumi-btn" id="dict-check-btn${idSfx}" onclick="submitDictation${prefixFn}()" ${picked.length ? "" : "disabled"}><span>核对</span></button>
         </div>
       `;
     } else {
       bodyInputHTML = `
         <div class="dict-type-wrap">
-          <input type="text" class="dict-type-input" id="dict-type-input" lang="ja"
+          <input type="text" class="dict-type-input" id="dict-type-input${idSfx}" lang="ja"
             value="${escapeHtml(typed)}"
             placeholder="敲罗马音自动变假名（如 tehai / hacchuu）"
             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"
@@ -19927,13 +20315,17 @@ function renderDictationCardHTML(ctx) {
           <div class="dict-util-hint">支持英文键盘直打罗马音，也支持直接输入平假名或汉字</div>
         </div>
         <div class="dict-actions">
-          <button type="button" class="ghost-btn" id="dict-peek-btn" onclick="revealDictationAnswer${prefixFn}()">直接看</button>
-          <button type="button" class="sumi-btn" id="dict-check-btn" onclick="submitDictation${prefixFn}()" ${typed.trim() ? "" : "disabled"}><span>核对</span></button>
+          <button type="button" class="ghost-btn" id="dict-peek-btn${idSfx}" onclick="revealDictationAnswer${prefixFn}()">直接看</button>
+          <button type="button" class="sumi-btn" id="dict-check-btn${idSfx}" onclick="submitDictation${prefixFn}()" ${typed.trim() ? "" : "disabled"}><span>核对</span></button>
         </div>
       `;
     }
   } else {
     const diag = result.diag;
+    const savedHwSvg = (diag && diag.hwSvg) ? diag.hwSvg : "";
+    const hwMiniHTML = savedHwSvg
+      ? `<div class="dict-hw-snap-row"><span class="dict-hw-snap-lbl">你的笔迹</span><div class="dict-hw-snap-box is-mini">${savedHwSvg}</div></div>`
+      : "";
     const diffHTML = (!isOk && diag && diag.userMoras && diag.userMoras.length)
       ? `<div class="dict-diff-row"><span class="dict-diff-lbl">你的拼读</span>${diag.userMoras.map((m, mi) =>
           `<span class="${diag.tgtMoras[mi] === m ? "dict-mora-ok" : "dict-mora-ng"}">${escapeHtml(m)}</span>`
@@ -19956,7 +20348,7 @@ function renderDictationCardHTML(ctx) {
     } else if (isIntensive) {
       const planI = getIntensiveListeningPlan(activeQuizObj);
       const isLastTurn = !planI || (lisIntStepIdx + 1 >= planI.turns.length);
-      const nextLbl = isLastTurn ? "这句全懂了 · 盲听整段" : `这句全懂了 · 下一句 (${lisIntStepIdx + 2}/${planI.turns.length})`;
+      const nextLbl = isLastTurn ? "这句全懂了 · 盲听验收" : `这句全懂了 · 下一句 (${lisIntStepIdx + 2}/${planI.turns.length})`;
       primaryDoneHTML = `<button type="button" class="sumi-btn" id="int-next-step-btn" onclick="advanceIntensiveStep()"><span>${escapeHtml(nextLbl)}</span></button>`;
     } else if (taskType === "dictation_then_mcq" && !lisDictWarmupDone) {
       primaryDoneHTML = `<button type="button" class="sumi-btn" id="dict-continue-mcq-btn" onclick="completeMandatoryDictWarmup()"><span>继续：听全段选 1 / 2 / 3</span></button>`;
@@ -19967,11 +20359,12 @@ function renderDictationCardHTML(ctx) {
     }
 
     bodyInputHTML = `
-      <div class="dict-verdict${isOk ? "" : " is-ng"}" id="dict-verdict">
+      <div class="dict-verdict${isOk ? "" : " is-ng"}" id="dict-verdict${idSfx}">
         <div class="dict-verdict-top">
           <span class="dict-verdict-title">${isOk ? "✓ 听准了" : (result.peeked ? "直接看 · 已记入耳聋词" : `× ${escapeHtml(diag.tag)}`)}</span>
           ${target.trapTag ? `<span class="dict-util-hint">${escapeHtml(target.trapTag)}</span>` : ""}
         </div>
+        ${hwMiniHTML}
         <div class="dict-weld">
           <span class="dict-weld-surf" lang="ja">${escapeHtml(target.surf)}</span>
           <span class="dict-weld-kana" lang="ja">${escapeHtml(target.kana)}</span>
@@ -19993,19 +20386,20 @@ function renderDictationCardHTML(ctx) {
 
   const compactRevealedInt = !!(result && isIntensive);
   return `
-    <div class="dict-stage" id="dict-stage-root" data-no-swipe="1">
+    <div class="dict-stage" id="dict-stage-root${idSfx}" data-no-swipe="1">
       ${compactRevealedInt ? "" : `<div class="dict-head">
         <span class="dict-eyebrow"><span class="dict-eyebrow-dot"></span>轻听写</span>
         <div class="dict-head-right">
           ${swapBtnHTML}
           <div class="lis-mode-seg" role="tablist" aria-label="轻听写输入方式">
-            <button type="button" class="lis-mode-btn${mode === "tiles" ? " is-on" : ""}" onclick="setDictationInputMode${prefixFn}('tiles')">拼假名</button>
+            <button type="button" class="lis-mode-btn${mode === "draw" ? " is-on" : ""}" onclick="setDictationInputMode${prefixFn}('draw')">手写</button>
             <button type="button" class="lis-mode-btn${mode === "type" ? " is-on" : ""}" onclick="setDictationInputMode${prefixFn}('type')">手打</button>
+            <button type="button" class="lis-mode-btn${mode === "tiles" ? " is-on" : ""}" onclick="setDictationInputMode${prefixFn}('tiles')">拼假名</button>
           </div>
         </div>
       </div>
       <div class="dict-clause-box" onclick="replayDictationTurn${prefixFn}()" title="轻点重听本句">
-        <div class="dict-clause-ja" lang="ja">${escapeHtml(target.pre)}<span class="dict-blank${blankCls}" id="dict-blank-slot">${blankInner}</span>${escapeHtml(target.post)}</div>
+        <div class="dict-clause-ja" lang="ja">${escapeHtml(target.pre)}<span class="dict-blank${blankCls}" id="dict-blank-slot${idSfx}">${blankInner}</span>${escapeHtml(target.post)}</div>
       </div>`}
       ${bodyInputHTML}
     </div>
@@ -20030,7 +20424,7 @@ function replayDictationTurn() {
   if (!q || !q.is_listening) return;
   if (isIntensiveListeningActive(q)) {
     const plan = getIntensiveListeningPlan(q);
-    if (plan && lisIntStepIdx < plan.turns.length) {
+    if (plan && lisIntStepIdx >= 0 && lisIntStepIdx < plan.turns.length) {
       const tr = plan.turns[lisIntStepIdx];
       startListeningStem(q, tr.start, { includeShuffledOpts: false, autoPlay: true, stopAtSec: tr.end });
       return;
@@ -20056,6 +20450,8 @@ function refreshInlineDictationBox() {
       if (inp0) {
         try { inp0.focus(); inp0.setSelectionRange(inp0.value.length, inp0.value.length); } catch (e) {}
       }
+    } else if (lisDictInputMode === "draw" && !lisDictResult && !lisDictHwPending) {
+      bindDictationHandwriteCanvas("tutor");
     }
     return;
   }
@@ -20069,6 +20465,9 @@ function refreshInlineDictationBox() {
     mode: lisDictInputMode,
     picked: lisDictPicked,
     typed: lisDictTyped,
+    strokes: lisDictStrokes,
+    hwPending: lisDictHwPending,
+    hwSvg: lisDictHwSvg,
     result: lisDictResult,
     scopeName: "tutor",
     mandatory: isMandatoryDictationStep(q),
@@ -20083,6 +20482,8 @@ function refreshInlineDictationBox() {
     if (inp) {
       try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
     }
+  } else if (lisDictInputMode === "draw" && !lisDictResult && !lisDictHwPending) {
+    bindDictationHandwriteCanvas("tutor");
   }
   syncTutorScrollFade();
 }
@@ -20094,6 +20495,9 @@ function toggleListeningDictation() {
   lisDictOpen = !lisDictOpen;
   lisDictPicked = [];
   lisDictTyped = "";
+  lisDictStrokes = [];
+  lisDictHwPending = false;
+  lisDictHwSvg = "";
   lisDictResult = null;
   if (lisDictOpen) {
     lisChunkTextOpen = false;
@@ -20124,6 +20528,9 @@ function setShortListeningDictMode(enable) {
   lisDictIdx = 0;
   lisDictPicked = [];
   lisDictTyped = "";
+  lisDictStrokes = [];
+  lisDictHwPending = false;
+  lisDictHwSvg = "";
   lisDictResult = null;
   if (want) {
     const target = getActiveListeningDictationTarget(q);
@@ -20148,6 +20555,9 @@ function completeMandatoryDictWarmup() {
   lisDictOpen = false;
   lisDictPicked = [];
   lisDictTyped = "";
+  lisDictStrokes = [];
+  lisDictHwPending = false;
+  lisDictHwSvg = "";
   lisDictResult = null;
   lisPosMap[q.id] = 0;
   renderTutor();
@@ -20172,6 +20582,9 @@ function submitDictationGrade(isCorrect, peeked, diag, target, summaryItems) {
   lisDictOpen = false;
   lisDictPicked = [];
   lisDictTyped = "";
+  lisDictStrokes = [];
+  lisDictHwPending = false;
+  lisDictHwSvg = "";
   lisDictResult = null;
   viewStage = "result";
   stageEnteredAt = performance.now();
@@ -20224,10 +20637,13 @@ function submitDictationGrade(isCorrect, peeked, diag, target, summaryItems) {
 }
 
 function setDictationInputMode(mode) {
-  lisDictInputMode = mode === "type" ? "type" : "tiles";
-  try { localStorage.setItem("n2_dict_mode", lisDictInputMode); } catch (e) {}
+  lisDictInputMode = (mode === "type" || mode === "tiles") ? mode : "draw";
+  try { localStorage.setItem("n2_dict_mode_v2", lisDictInputMode); } catch (e) {}
   lisDictPicked = [];
   lisDictTyped = "";
+  lisDictStrokes = [];
+  lisDictHwPending = false;
+  lisDictHwSvg = "";
   refreshInlineDictationBox();
 }
 
@@ -20246,10 +20662,33 @@ function popDictationTile(pIdx) {
   refreshInlineDictationBox();
 }
 
+function undoDictationStroke() {
+  if (lisDictResult || lisDictHwPending || !lisDictStrokes.length) return;
+  lisDictStrokes.pop();
+  const cv = document.getElementById("dict-hw-canvas");
+  if (cv && typeof cv.getContext === "function") {
+    redrawDictationCanvas(cv, lisDictStrokes);
+    syncDictationHwUi("tutor");
+  } else {
+    refreshInlineDictationBox();
+  }
+}
+
 function clearDictationInput() {
   if (lisDictResult) return;
   lisDictPicked = [];
   lisDictTyped = "";
+  lisDictStrokes = [];
+  lisDictHwPending = false;
+  lisDictHwSvg = "";
+  if (lisDictInputMode === "draw") {
+    const cv = document.getElementById("dict-hw-canvas");
+    if (cv && typeof cv.getContext === "function") {
+      redrawDictationCanvas(cv, lisDictStrokes);
+      syncDictationHwUi("tutor");
+      return;
+    }
+  }
   refreshInlineDictationBox();
 }
 
@@ -20273,6 +20712,14 @@ function submitDictation() {
   if (!q || lisDictResult) return;
   const target = getActiveListeningDictationTarget(q);
   if (!target) return;
+  if (lisDictInputMode === "draw") {
+    if (!lisDictStrokes.length || lisDictHwPending) return;
+    lisDictHwSvg = buildHandwriteSvgHTML(lisDictStrokes);
+    lisDictHwPending = true;
+    refreshInlineDictationBox();
+    replayDictationTurnForTarget(q, target);
+    return;
+  }
   const raw = lisDictInputMode === "tiles"
     ? lisDictPicked.map(ti => target.tiles[ti] || "").join("")
     : lisDictTyped;
@@ -20294,11 +20741,45 @@ function submitDictation() {
   refreshInlineDictationBox();
 }
 
+function confirmHandwriteDictation(isOk) {
+  const q = activeQuizObj;
+  if (!q || lisDictResult || !lisDictHwPending) return;
+  const target = getActiveListeningDictationTarget(q);
+  if (!target) return;
+  const ok = !!isOk;
+  const svgSnap = lisDictHwSvg || buildHandwriteSvgHTML(lisDictStrokes);
+  const diag = {
+    ok,
+    tag: ok ? "手写准确" : "手写差拍",
+    note: ok ? "手写与原声完全对上，声形已焊牢" : "对照笔迹再听一遍原声，已记入耳聋词优先复听",
+    userHira: ok ? target.kana : "",
+    userMoras: ok ? (target.moras || []) : [],
+    tgtMoras: target.moras || [],
+    hwSvg: svgSnap
+  };
+  lisDictHwPending = false;
+  logDictationOutcome(target, ok, q.id, diag.tag);
+  if (isIntensiveListeningActive(q)) {
+    lisIntTurnDone[lisIntStepIdx] = { dictated: true, ok, peeked: false, diag, target };
+    lisDictResult = { ok, peeked: false, diag, target };
+    renderTutor();
+    if (!ok) replayDictationTurnForTarget(q, target);
+    return;
+  }
+  if (viewStage === "quiz" && getListeningTaskType(q) === "dictation_only") {
+    submitDictationGrade(ok, false, diag, target);
+    return;
+  }
+  lisDictResult = { ok, peeked: false, diag, target };
+  refreshInlineDictationBox();
+}
+
 function revealDictationAnswer() {
   const q = activeQuizObj;
   if (!q || lisDictResult) return;
   const target = getActiveListeningDictationTarget(q);
   if (!target) return;
+  lisDictHwPending = false;
   const diag = { ok: false, tag: "直接看", note: "再听一遍原声，把声音和汉字焊在一起", userHira: "", userMoras: [], tgtMoras: target.moras || [] };
   logDictationOutcome(target, false, q.id, "直接看");
   if (isIntensiveListeningActive(q)) {
@@ -20324,6 +20805,9 @@ function nextDictationTarget() {
   lisDictIdx = (lisDictIdx + 1) % sc.targets.length;
   lisDictPicked = [];
   lisDictTyped = "";
+  lisDictStrokes = [];
+  lisDictHwPending = false;
+  lisDictHwSvg = "";
   lisDictResult = null;
   const target = getActiveListeningDictationTarget(q);
   if (target) lisPosMap[q.id] = target.start;
@@ -20382,6 +20866,9 @@ function openJpDeepDictationSheet() {
     mode: lisDictInputMode,
     picked: [],
     typed: "",
+    strokes: [],
+    hwPending: false,
+    hwSvg: "",
     result: null
   };
   renderJpDeepDictationSheet();
@@ -20402,6 +20889,9 @@ function renderJpDeepDictationSheet() {
     mode: ctx.mode,
     picked: ctx.picked,
     typed: ctx.typed,
+    strokes: ctx.strokes,
+    hwPending: ctx.hwPending,
+    hwSvg: ctx.hwSvg,
     result: ctx.result,
     scopeName: "jpdeep"
   });
@@ -20417,10 +20907,12 @@ function renderJpDeepDictationSheet() {
     ${cardHTML}
   `;
   if (ctx.mode === "type" && !ctx.result) {
-    const inp = document.getElementById("dict-type-input");
+    const inp = getDictEl("dict-type-input", "jpdeep");
     if (inp) {
       try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
     }
+  } else if (ctx.mode === "draw" && !ctx.result && !ctx.hwPending) {
+    bindDictationHandwriteCanvas("jpdeep");
   }
 }
 
@@ -20453,11 +20945,14 @@ function replayDictationTurnJpDeep() {
 
 function setDictationInputModeJpDeep(mode) {
   if (!jpdeepDictCtx) return;
-  lisDictInputMode = mode === "type" ? "type" : "tiles";
-  try { localStorage.setItem("n2_dict_mode", lisDictInputMode); } catch (e) {}
+  lisDictInputMode = (mode === "type" || mode === "tiles") ? mode : "draw";
+  try { localStorage.setItem("n2_dict_mode_v2", lisDictInputMode); } catch (e) {}
   jpdeepDictCtx.mode = lisDictInputMode;
   jpdeepDictCtx.picked = [];
   jpdeepDictCtx.typed = "";
+  jpdeepDictCtx.strokes = [];
+  jpdeepDictCtx.hwPending = false;
+  jpdeepDictCtx.hwSvg = "";
   renderJpDeepDictationSheet();
 }
 
@@ -20476,10 +20971,33 @@ function popDictationTileJpDeep(pIdx) {
   renderJpDeepDictationSheet();
 }
 
+function undoDictationStrokeJpDeep() {
+  if (!jpdeepDictCtx || jpdeepDictCtx.result || jpdeepDictCtx.hwPending || !jpdeepDictCtx.strokes.length) return;
+  jpdeepDictCtx.strokes.pop();
+  const cv = getDictEl("dict-hw-canvas", "jpdeep");
+  if (cv && typeof cv.getContext === "function") {
+    redrawDictationCanvas(cv, jpdeepDictCtx.strokes);
+    syncDictationHwUi("jpdeep");
+  } else {
+    renderJpDeepDictationSheet();
+  }
+}
+
 function clearDictationInputJpDeep() {
   if (!jpdeepDictCtx || jpdeepDictCtx.result) return;
   jpdeepDictCtx.picked = [];
   jpdeepDictCtx.typed = "";
+  jpdeepDictCtx.strokes = [];
+  jpdeepDictCtx.hwPending = false;
+  jpdeepDictCtx.hwSvg = "";
+  if (jpdeepDictCtx.mode === "draw") {
+    const cv = getDictEl("dict-hw-canvas", "jpdeep");
+    if (cv && typeof cv.getContext === "function") {
+      redrawDictationCanvas(cv, jpdeepDictCtx.strokes);
+      syncDictationHwUi("jpdeep");
+      return;
+    }
+  }
   renderJpDeepDictationSheet();
 }
 
@@ -20488,19 +21006,27 @@ function onDictationTypeInputJpDeep(inpEl) {
   const conv = romajiToHiraganaLive(inpEl.value, false);
   if (conv !== inpEl.value) inpEl.value = conv;
   jpdeepDictCtx.typed = conv;
-  const slot = document.getElementById("dict-blank-slot");
+  const slot = getDictEl("dict-blank-slot", "jpdeep");
   if (slot) {
     slot.innerHTML = conv
       ? `<span style="color:var(--sumi)">${escapeHtml(conv)}</span>`
       : `<span class="dict-blank-ph">听音填此处</span>`;
   }
-  const chk = document.getElementById("dict-check-btn");
+  const chk = getDictEl("dict-check-btn", "jpdeep");
   if (chk) chk.disabled = !conv.trim();
 }
 
 function submitDictationJpDeep() {
   if (!jpdeepDictCtx || jpdeepDictCtx.result) return;
   const target = jpdeepDictCtx.targets[jpdeepDictCtx.idx];
+  if (jpdeepDictCtx.mode === "draw") {
+    if (!jpdeepDictCtx.strokes.length || jpdeepDictCtx.hwPending) return;
+    jpdeepDictCtx.hwSvg = buildHandwriteSvgHTML(jpdeepDictCtx.strokes);
+    jpdeepDictCtx.hwPending = true;
+    renderJpDeepDictationSheet();
+    replayDictationTurnJpDeep();
+    return;
+  }
   const raw = jpdeepDictCtx.mode === "tiles"
     ? jpdeepDictCtx.picked.map(ti => target.tiles[ti] || "").join("")
     : jpdeepDictCtx.typed;
@@ -20511,9 +21037,31 @@ function submitDictationJpDeep() {
   renderJpDeepDictationSheet();
 }
 
+function confirmHandwriteDictationJpDeep(isOk) {
+  if (!jpdeepDictCtx || jpdeepDictCtx.result || !jpdeepDictCtx.hwPending) return;
+  const target = jpdeepDictCtx.targets[jpdeepDictCtx.idx];
+  const ok = !!isOk;
+  const svgSnap = jpdeepDictCtx.hwSvg || buildHandwriteSvgHTML(jpdeepDictCtx.strokes);
+  const diag = {
+    ok,
+    tag: ok ? "手写准确" : "手写差拍",
+    note: ok ? "手写与原声完全对上，声形已焊牢" : "把这句重听两遍，已记入耳聋词优先复听",
+    userHira: ok ? target.kana : "",
+    userMoras: ok ? (target.moras || []) : [],
+    tgtMoras: target.moras || [],
+    hwSvg: svgSnap
+  };
+  jpdeepDictCtx.hwPending = false;
+  jpdeepDictCtx.result = { ok, peeked: false, diag, target };
+  logDictationOutcome(target, ok, `JPDEEP:${jpdeepDictCtx.ep.id}`, diag.tag);
+  renderJpDeepDictationSheet();
+  if (!ok) replayDictationTurnJpDeep();
+}
+
 function revealDictationAnswerJpDeep() {
   if (!jpdeepDictCtx || jpdeepDictCtx.result) return;
   const target = jpdeepDictCtx.targets[jpdeepDictCtx.idx];
+  jpdeepDictCtx.hwPending = false;
   const diag = { ok: false, tag: "直接看", note: "把这句重听两遍，把声音和汉字焊在一起", userHira: "", userMoras: [], tgtMoras: target.moras || [] };
   jpdeepDictCtx.result = { ok: false, peeked: true, diag, target };
   logDictationOutcome(target, false, `JPDEEP:${jpdeepDictCtx.ep.id}`, "直接看");
@@ -20525,6 +21073,9 @@ function nextDictationTargetJpDeep() {
   jpdeepDictCtx.idx = (jpdeepDictCtx.idx + 1) % jpdeepDictCtx.targets.length;
   jpdeepDictCtx.picked = [];
   jpdeepDictCtx.typed = "";
+  jpdeepDictCtx.strokes = [];
+  jpdeepDictCtx.hwPending = false;
+  jpdeepDictCtx.hwSvg = "";
   jpdeepDictCtx.result = null;
   renderJpDeepDictationSheet();
   replayDictationTurnJpDeep();
@@ -20974,7 +21525,7 @@ function playQuizQuestionAudio(qObj, toggleIfSame, rateOverride) {
     if (isIntensiveListeningActive(qObj) && typeof getIntensiveListeningPlan === "function") {
       const plan = getIntensiveListeningPlan(qObj);
       if (plan && plan.turns.length) {
-        if (lisIntStepIdx < plan.turns.length) {
+        if (lisIntStepIdx >= 0 && lisIntStepIdx < plan.turns.length) {
           const tr = plan.turns[lisIntStepIdx];
           startListeningStem(qObj, tr.start, {
             includeShuffledOpts: false,
@@ -28959,7 +29510,7 @@ function renderTutor() {
     const lisTask = getListeningTaskType(activeQuizObj);
     const intActive = !canMicroLis && isIntensiveListeningActive(activeQuizObj);
     const intPlan = intActive ? getIntensiveListeningPlan(activeQuizObj) : null;
-    const intTurn = (intPlan && lisIntStepIdx < intPlan.turns.length) ? intPlan.turns[lisIntStepIdx] : null;
+    const intTurn = (intPlan && lisIntStepIdx >= 0 && lisIntStepIdx < intPlan.turns.length) ? intPlan.turns[lisIntStepIdx] : null;
     let mandatoryDict = isMandatoryDictationStep(activeQuizObj);
     if (intActive && intTurn && intTurn.target && !lisDictOpen) {
       lisDictOpen = true;
@@ -28994,9 +29545,11 @@ function renderTutor() {
 
     const shortLisDict = !canMicroLis && !intActive && !!activeQuizObj.is_listening && (lisDictOpen || mandatoryDict);
     const intPillTxt = intPlan
-      ? (lisIntStepIdx < intPlan.turns.length
-          ? `第 ${lisIntStepIdx + 1}/${intPlan.turns.length} 句`
-          : `全段盲听 · ${Math.max(1, Math.floor(intPlan.dialogueEnd))}秒`)
+      ? (lisIntStepIdx < 0
+          ? `第 1 遍空耳 · ${Math.max(1, Math.floor(intPlan.dialogueEnd))}秒`
+          : (lisIntStepIdx < intPlan.turns.length
+              ? `第 ${lisIntStepIdx + 1}/${intPlan.turns.length} 句`
+              : `盲听验收 · ${Math.max(1, Math.floor(intPlan.dialogueEnd))}秒`))
       : "";
     const modeSwitchHTML = canMicroLis
       ? `<div class="lis-mode-seg" id="lis-mode-seg" data-no-swipe="1" role="tablist" aria-label="听力模式">
@@ -29025,7 +29578,30 @@ function renderTutor() {
     let quizAuxHTML = "";
 
     if (intActive && intPlan && intPlan.turns.length) {
-      if (intTurn) {
+      if (lisIntStepIdx < 0) {
+        // Stage 0: Pure Audio-Only First Listen (空耳 · 零文字先抓语流与大意)
+        const introDurSec = Math.max(1, Math.floor(intPlan.dialogueEnd));
+        quizFocalHTML = `<div class="lis-micro-stage" id="lis-micro-stage">
+          <div class="int-blind-wrap" id="int-intro-wrap">
+            <button class="listen-medallion" id="voice-orb" onclick="playQuizQuestionAudio(activeQuizObj, true)" aria-label="纯空耳播放">
+              <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
+              <div class="med-waves"><span></span><span></span><span></span></div>
+            </button>
+            <div class="int-blind-cap">第 1 遍纯空耳，先不看字抓语流与大意（${introDurSec} 秒）</div>
+            ${renderListeningScrubberHTML(activeQuizObj, true)}
+          </div>
+        </div>`;
+        controlsHTML = `<div class="dock-row">
+          <button type="button" class="ghost-btn" onclick="replayDictationTurn()">再空耳听</button>
+          <button type="button" class="sumi-btn" id="int-intro-next-btn" onclick="advanceIntensiveStep()"><span>听完了 · 逐句拆听</span></button>
+        </div>`;
+        quizAuxHTML = `<div class="quiz-aux-row">
+          <span class="dict-util-hint">先空耳不看字，再逐句渐进手写听写</span>
+          <div class="quiz-aux-right">
+            <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
+          </div>
+        </div>`;
+      } else if (intTurn) {
         if (intTurn.target) {
           const doneRec = lisIntTurnDone[lisIntStepIdx] || null;
           const resObj = lisDictResult || (doneRec && doneRec.dictated ? { ok: doneRec.ok, peeked: doneRec.peeked, diag: doneRec.diag, target: doneRec.target } : null);
@@ -29037,6 +29613,9 @@ function renderTutor() {
               mode: lisDictInputMode,
               picked: lisDictPicked,
               typed: lisDictTyped,
+              strokes: lisDictStrokes,
+              hwPending: lisDictHwPending,
+              hwSvg: lisDictHwSvg,
               result: resObj,
               scopeName: "tutor",
               mandatory: !resObj,
@@ -29054,7 +29633,7 @@ function renderTutor() {
         } else {
           const lineRev = !!lisIntLineRevealed[lisIntStepIdx] || !!(lisIntTurnDone[lisIntStepIdx]);
           const isLastTurn = lisIntStepIdx + 1 >= intPlan.turns.length;
-          const nextLbl = isLastTurn ? "这句全懂了 · 盲听整段" : `这句全懂了 · 下一句 (${lisIntStepIdx + 2}/${intPlan.turns.length})`;
+          const nextLbl = isLastTurn ? "这句全懂了 · 盲听验收" : `这句全懂了 · 下一句 (${lisIntStepIdx + 2}/${intPlan.turns.length})`;
           if (!lineRev) {
             quizFocalHTML = `<div class="lis-micro-stage" id="lis-micro-stage">
               <div class="int-blind-wrap">
@@ -29141,6 +29720,9 @@ function renderTutor() {
           mode: lisDictInputMode,
           picked: lisDictPicked,
           typed: lisDictTyped,
+          strokes: lisDictStrokes,
+          hwPending: lisDictHwPending,
+          hwSvg: lisDictHwSvg,
           result: lisDictResult,
           scopeName: "tutor"
         })}${renderListeningScrubberHTML(activeQuizObj, false)}`;
@@ -29202,6 +29784,9 @@ function renderTutor() {
           mode: lisDictInputMode,
           picked: lisDictPicked,
           typed: lisDictTyped,
+          strokes: lisDictStrokes,
+          hwPending: lisDictHwPending,
+          hwSvg: lisDictHwSvg,
           result: lisDictResult,
           scopeName: "tutor",
           mandatory: mandatoryDict
@@ -29286,6 +29871,9 @@ function renderTutor() {
     if (activeQuizObj.is_listening) {
       bindListeningScrubHandlers();
       syncListeningStudioUI();
+      if (lisDictInputMode === "draw" && !lisDictResult && !lisDictHwPending) {
+        bindDictationHandwriteCanvas("tutor");
+      }
       bindTutorScrollFadeListener();
     }
     scheduleWarmUpcomingQuiz();
@@ -29416,6 +30004,9 @@ function renderTutor() {
           mode: lisDictInputMode,
           picked: lisDictPicked,
           typed: lisDictTyped,
+          strokes: lisDictStrokes,
+          hwPending: lisDictHwPending,
+          hwSvg: lisDictHwSvg,
           result: lisDictResult,
           scopeName: "tutor"
         })}</div>`;
@@ -29527,6 +30118,9 @@ function renderTutor() {
   if (q.is_listening) {
     bindListeningScrubHandlers();
     syncListeningStudioUI();
+    if (lisDictOpen && lisDictInputMode === "draw" && !lisDictResult && !lisDictHwPending) {
+      bindDictationHandwriteCanvas("tutor");
+    }
   }
   bindTutorScrollFadeListener();
   scheduleWarmUpcomingQuiz();
@@ -30741,15 +31335,18 @@ document.addEventListener("keydown", e => {
   if (viewStage === "quiz" && activeQuizObj) {
     if (isIntensiveListeningActive(activeQuizObj)) {
       const iPlan = getIntensiveListeningPlan(activeQuizObj);
+      const onIntro = !!(iPlan && lisIntStepIdx < 0);
       const onFinal = !!(iPlan && lisIntStepIdx >= iPlan.turns.length);
-      const curT = (iPlan && !onFinal) ? iPlan.turns[lisIntStepIdx] : null;
+      const curT = (iPlan && !onIntro && !onFinal) ? iPlan.turns[lisIntStepIdx] : null;
       const doneT = !!(curT && lisIntTurnDone[lisIntStepIdx]);
       if (e.key === " ") { e.preventDefault(); replayDictationTurn(); return; }
       if (e.key === "ArrowLeft") { e.preventDefault(); nudgeListeningSec(-3); return; }
       if (e.key === "0" && curT && curT.target && !doneT) { e.preventDefault(); revealDictationAnswer(); return; }
       if (e.key === "Enter") {
         e.preventDefault();
-        if (onFinal) completeIntensiveListeningUnit();
+        if (onIntro) advanceIntensiveStep();
+        else if (onFinal) completeIntensiveListeningUnit();
+        else if (curT && curT.target && !doneT && lisDictInputMode === "draw" && lisDictStrokes.length && !lisDictHwPending) submitDictation();
         else if (curT && curT.target && !doneT && lisDictInputMode === "tiles" && lisDictPicked.length) submitDictation();
         else if (curT && !curT.target && !lisIntLineRevealed[lisIntStepIdx] && !doneT) revealIntensiveLineOnly();
         else if (curT && (doneT || !curT.target)) advanceIntensiveStep();
@@ -30765,6 +31362,8 @@ document.addEventListener("keydown", e => {
         e.preventDefault();
         if (lisDictResult && getListeningTaskType(activeQuizObj) === "dictation_then_mcq" && !lisDictWarmupDone) {
           completeMandatoryDictWarmup();
+        } else if (!lisDictResult && lisDictInputMode === "draw" && lisDictStrokes.length && !lisDictHwPending) {
+          submitDictation();
         } else if (!lisDictResult && lisDictInputMode === "tiles" && lisDictPicked.length) {
           submitDictation();
         }
@@ -46416,8 +47015,17 @@ vm.runInNewContext(`(() => {
   renderRadioChapters(0);
 })()`, sb);
 
-// Self-test 59 (v138): Kawase Hasui Micro-Dictation (Mora Split, Live Romaji->Hira, Okurigana Guard, Phonological Traps, Diagnosis, Inline + Short + Result + JPDeep Flows & DICT Telemetry)
+// Self-test 59 (v150): Kawase Hasui Blind-First Intensive Listening & Default Handwriting Micro-Dictation (空耳 -> 渐进前后文 -> 手写/手打/拼假名 -> 核对 -> 盲听验收)
 vm.runInNewContext(`(() => {
+  // 0) Default dictation mode MUST be "draw" (手写) + SVG stroke builder works cleanly
+  if (lisDictInputMode !== "draw") {
+    throw new Error("Self-test 59 failed: default lisDictInputMode must be draw (手写), got " + lisDictInputMode);
+  }
+  const sampleStrokes59 = [[{ x: 40, y: 30 }, { x: 95, y: 30 }, { x: 80, y: 78 }], [{ x: 130, y: 36 }, { x: 165, y: 72 }]];
+  const sampleSvg59 = buildHandwriteSvgHTML(sampleStrokes59);
+  if (!sampleSvg59.includes('class="dict-hw-svg"') || !sampleSvg59.includes("<path")) {
+    throw new Error("Self-test 59 failed: buildHandwriteSvgHTML did not emit crisp inline SVG");
+  }
   // 1) Mora split preserves yoon digraphs
   const m1 = splitJapaneseMoras("ろうきゅうか");
   if (m1.join("|") !== "ろ|う|きゅ|う|か") throw new Error("Self-test 59 failed: yoon mora split broken: " + m1.join("|"));
@@ -46446,7 +47054,7 @@ vm.runInNewContext(`(() => {
   if (diagnoseDictationAnswer("はっちゅ", tgt59).tag !== "漏长音") throw new Error("Self-test 59 failed: expected 漏长音 diagnosis");
   const tgtVoice = { surf: "採算", kana: "さいさん", moras: splitJapaneseMoras("さいさん") };
   if (diagnoseDictationAnswer("ざいさん", tgtVoice).tag !== "清浊偏") throw new Error("Self-test 59 failed: expected 清浊偏 diagnosis");
-  // 6) End-to-end UI flow inside N2L micro-listening chunk
+  // 6) End-to-end UI flow inside N2L micro-listening chunk (opens in default 手写 pad + can switch to 拼假名)
   const longPt59 = DATA.points.find(p => p.primary && p.primary.is_long_listening);
   if (longPt59) {
     curPointId = longPt59.id;
@@ -46461,9 +47069,14 @@ vm.runInNewContext(`(() => {
     toggleListeningDictation();
     if (!lisDictOpen) throw new Error("Self-test 59 failed: toggleListeningDictation did not activate on N2L");
     const box59b = document.getElementById("voice-card").innerHTML;
-    if (!box59b.includes('id="dict-stage-root"') || !box59b.includes('id="dict-rack"')) {
-      throw new Error("Self-test 59 failed: N2L micro dictation did not render woodblock tile rack");
+    if (!box59b.includes('id="dict-stage-root"') || !box59b.includes('id="dict-hw-canvas"')) {
+      throw new Error("Self-test 59 failed: N2L micro dictation did not default to 手写 Echizen washi pad");
     }
+    setDictationInputMode("tiles");
+    if (!document.getElementById("voice-card").innerHTML.includes('id="dict-rack"')) {
+      throw new Error("Self-test 59 failed: switching N2L dictation to 拼假名 did not render tile rack");
+    }
+    setDictationInputMode("draw");
     const actTgt = getActiveListeningDictationTarget(activeQuizObj);
     const prevOutLen = loadOutbox().length;
     revealDictationAnswer();
@@ -46475,10 +47088,9 @@ vm.runInNewContext(`(() => {
     if (actTgt && actTgt.surf && !(A.tappedWords || []).includes(actTgt.surf)) {
       throw new Error("Self-test 59 failed: missed dictation word not logged to A.tappedWords: " + actTgt.surf);
     }
-    // Reset cleanly
     resetListeningViewFlags();
   }
-  // 7) v140 Mandatory Sentence-by-Sentence Intensive Listening (Stage 1: PASS + MISS grading, zero skip toggle, per-sentence zh & final blind check)
+  // 7) v150 Blind-First Intensive Listening (Step -1 空耳 -> 逐句渐进前后文 + 默认手写 -> 核对笔迹自判 -> 全句原文 -> 盲听验收)
   const intPts59 = DATA.points.filter(p => p.primary && p.primary.is_listening && p.primary.listening_task === "intensive_dictation");
   if (intPts59.length) {
     const pPass59 = intPts59[0];
@@ -46486,6 +47098,7 @@ vm.runInNewContext(`(() => {
     const snapDictProg = JSON.stringify(A.dictProg || null);
     const snapStep59 = A.step;
     try {
+      setDictationInputMode("draw");
       switchMode("tutor");
       setupCurrentTurn(pPass59.id);
       viewStage = "quiz";
@@ -46494,39 +47107,70 @@ vm.runInNewContext(`(() => {
       if (!isIntensiveListeningActive(activeQuizObj) || !vcInt0.includes('id="int-step-nav"') || vcInt0.includes('id="lis-mode-dict-btn"')) {
         throw new Error("Self-test 59 failed: intensive_dictation card missing #int-step-nav or still showing optional lis-mode-dict-btn escape");
       }
+      // Step -1 MUST be pure blind 空耳 with ZERO premature text/dictation box!
+      if (lisIntStepIdx !== -1 || !vcInt0.includes('id="int-intro-wrap"') || vcInt0.includes('id="dict-stage-root"')) {
+        throw new Error("Self-test 59 failed: intensive_dictation did not start on Step -1 pure blind 空耳");
+      }
+      advanceIntensiveStep();
+      if (lisIntStepIdx !== 0 || !lisIntIntroDone) {
+        throw new Error("Self-test 59 failed: advancing from 空耳 did not unlock 句 1");
+      }
       const plan59 = getIntensiveListeningPlan(activeQuizObj);
       if (!plan59 || !plan59.turns.length || !plan59.turns.some(t => !!t.target)) {
         throw new Error("Self-test 59 failed: intensive listening plan has zero dictation targets for " + activeQuizObj.id);
       }
-      // Walk through every sentence turn: exact kana dictation on blank turns, reveal line on non-blank turns
       const prevOut59p = loadOutbox().length;
+      let testedDrawTurn = false;
       for (let ti = 0; ti < plan59.turns.length; ti++) {
         if (lisIntStepIdx !== ti) throw new Error("Self-test 59 failed: expected step " + ti + ", got " + lisIntStepIdx);
         const tr = plan59.turns[ti];
         if (tr.target) {
-          if (!document.getElementById("voice-card").innerHTML.includes('id="dict-stage-root"')) {
+          const vcTurn = document.getElementById("voice-card").innerHTML;
+          if (!vcTurn.includes('id="dict-stage-root"')) {
             throw new Error("Self-test 59 failed: dictation turn " + ti + " missing #dict-stage-root");
           }
-          setDictationInputMode("type");
-          if (!document.getElementById("voice-card").innerHTML.includes('id="dict-type-input"')) {
-            throw new Error("Self-test 59 failed: 手打 mode missing #dict-type-input");
-          }
-          lisDictTyped = tr.target.kana;
-          submitDictation();
-          if (!lisIntTurnDone[ti] || !lisIntTurnDone[ti].ok) {
-            throw new Error("Self-test 59 failed: exact kana dictation did not pass turn " + ti);
+          if (!testedDrawTurn) {
+            if (!vcTurn.includes('id="dict-hw-canvas"')) {
+              throw new Error("Self-test 59 failed: dictation turn " + ti + " did not default to 手写 canvas");
+            }
+            lisDictStrokes = sampleStrokes59.map(st => st.slice());
+            undoDictationStroke();
+            if (lisDictStrokes.length !== 1) throw new Error("Self-test 59 failed: undoDictationStroke did not pop stroke");
+            lisDictStrokes = sampleStrokes59.map(st => st.slice());
+            submitDictation();
+            if (!lisDictHwPending) throw new Error("Self-test 59 failed: handwriting submit did not enter compare stage");
+            const vcCmp = document.getElementById("voice-card").innerHTML;
+            if (!vcCmp.includes('id="dict-hw-compare"') || !vcCmp.includes('class="dict-hw-svg"') || !vcCmp.includes('id="dict-hw-ok-btn"')) {
+              throw new Error("Self-test 59 failed: handwriting compare stage missing SVG or confirm buttons");
+            }
+            confirmHandwriteDictation(true);
+            if (!lisIntTurnDone[ti] || !lisIntTurnDone[ti].ok) {
+              throw new Error("Self-test 59 failed: confirmHandwriteDictation(true) did not pass turn " + ti);
+            }
+            testedDrawTurn = true;
+          } else {
+            setDictationInputMode("type");
+            if (!document.getElementById("voice-card").innerHTML.includes('id="dict-type-input"')) {
+              throw new Error("Self-test 59 failed: 手打 mode missing #dict-type-input");
+            }
+            lisDictTyped = tr.target.kana;
+            submitDictation();
+            if (!lisIntTurnDone[ti] || !lisIntTurnDone[ti].ok) {
+              throw new Error("Self-test 59 failed: exact kana dictation did not pass turn " + ti);
+            }
+            setDictationInputMode("draw");
           }
           const vcAfterT = document.getElementById("voice-card").innerHTML;
           if (!vcAfterT.includes("dict-full-sent") || !vcAfterT.includes("advanceIntensiveStep()")) {
             throw new Error("Self-test 59 failed: revealed dictation turn missing full sentence card or next button");
           }
-          setDictationInputMode("tiles");
           advanceIntensiveStep();
         } else {
           revealIntensiveLineOnly();
           advanceIntensiveStep();
         }
       }
+      if (!testedDrawTurn) throw new Error("Self-test 59 failed: never exercised default handwriting turn");
       // Final step: pure dialogue blind check + toggleable text + complete PASS
       if (lisIntStepIdx !== plan59.turns.length) {
         throw new Error("Self-test 59 failed: did not reach final blind step");
@@ -46556,35 +47200,39 @@ vm.runInNewContext(`(() => {
       A.pts[pPass59.id] = JSON.parse(snapPtPass);
       A.dictProg = JSON.parse(snapDictProg);
       A.step = snapStep59;
+      setDictationInputMode("draw");
       recomputeStatusesFromCRDT(A);
       resetListeningViewFlags();
     }
 
-    // Also test MISS/PEEK path on intensive listening -> honest 0/3 retry + deaf word capture
+    // Also test handwriting MISS path -> honest 0/3 retry + deaf word capture
     const pMiss59 = intPts59[intPts59.length - 1];
     const snapPtMiss = JSON.stringify(A.pts[pMiss59.id] || {});
     const snapTap59 = JSON.stringify(A.tappedWords || []);
     const snapStep59m = A.step;
     try {
+      setDictationInputMode("draw");
       setupCurrentTurn(pMiss59.id);
       viewStage = "quiz";
       renderTutor();
+      advanceIntensiveStep(); // Step -1 空耳 -> 句 1
       const planM59 = getIntensiveListeningPlan(activeQuizObj);
-      let peekedSurf59 = "";
+      let missedSurf59 = "";
       for (let ti = 0; ti < planM59.turns.length; ti++) {
         const tr = planM59.turns[ti];
         if (tr.target) {
-          if (!peekedSurf59) {
-            peekedSurf59 = tr.target.surf;
-            revealDictationAnswer();
+          if (!missedSurf59) {
+            missedSurf59 = tr.target.surf;
+            lisDictStrokes = sampleStrokes59.map(st => st.slice());
+            submitDictation();
+            confirmHandwriteDictation(false);
             if (!lisIntTurnDone[ti] || lisIntTurnDone[ti].ok !== false) {
-              throw new Error("Self-test 59 failed: revealDictationAnswer did not mark turn missed");
+              throw new Error("Self-test 59 failed: confirmHandwriteDictation(false) did not mark turn missed");
             }
           } else {
-            setDictationInputMode("type");
-            lisDictTyped = tr.target.kana;
+            lisDictStrokes = sampleStrokes59.map(st => st.slice());
             submitDictation();
-            setDictationInputMode("tiles");
+            confirmHandwriteDictation(true);
           }
           advanceIntensiveStep();
         } else {
@@ -46594,15 +47242,16 @@ vm.runInNewContext(`(() => {
       }
       completeIntensiveListeningUnit();
       if (A.pts[pMiss59.id].status !== "learning" || (A.pts[pMiss59.id].wrongCount || 0) < 1) {
-        throw new Error("Self-test 59 failed: peeked intensive listening did not honestly record learning/retry");
+        throw new Error("Self-test 59 failed: missed handwriting intensive listening did not honestly record learning/retry");
       }
-      if (peekedSurf59 && !(A.tappedWords || []).includes(peekedSurf59)) {
-        throw new Error("Self-test 59 failed: peeked word not logged to A.tappedWords: " + peekedSurf59);
+      if (missedSurf59 && !(A.tappedWords || []).includes(missedSurf59)) {
+        throw new Error("Self-test 59 failed: missed handwriting word not logged to A.tappedWords: " + missedSurf59);
       }
     } finally {
       A.pts[pMiss59.id] = JSON.parse(snapPtMiss);
       A.tappedWords = JSON.parse(snapTap59);
       A.step = snapStep59m;
+      setDictationInputMode("draw");
       recomputeStatusesFromCRDT(A);
       resetListeningViewFlags();
     }
@@ -46632,7 +47281,7 @@ vm.runInNewContext(`(() => {
     }
     switchMode("tutor");
   }
-  // 9) Pure-JP Deep Talk (纯日深聊) default 逐句停 intensive mode + modal dictation sheet
+  // 9) Pure-JP Deep Talk (纯日深聊) default 逐句停 intensive mode + modal handwriting dictation sheet
   if (typeof JPDEEP_LIST !== "undefined" && JPDEEP_LIST.length) {
     if (jpdeepStepMode !== true) {
       throw new Error("Self-test 59 failed: Pure-JP Deep Talk jpdeepStepMode should default to true");
@@ -46644,8 +47293,17 @@ vm.runInNewContext(`(() => {
     armJpDeepStepBoundary(JPDEEP_LIST[0], 0);
     openJpDeepDictationSheet();
     const mc59 = (document.getElementById("modal-content") && document.getElementById("modal-content").innerHTML) || "";
-    if (!jpdeepDictCtx || !mc59.includes('id="dict-stage-root"')) {
-      throw new Error("Self-test 59 failed: Pure-JP Deep Talk 轻听写 sheet failed to open");
+    if (!jpdeepDictCtx || !mc59.includes('id="dict-stage-root-jpdeep"') || !mc59.includes('id="dict-hw-canvas-jpdeep"')) {
+      throw new Error("Self-test 59 failed: Pure-JP Deep Talk 轻听写 sheet failed to open in default 手写 mode");
+    }
+    jpdeepDictCtx.strokes = sampleStrokes59.map(st => st.slice());
+    submitDictationJpDeep();
+    if (!jpdeepDictCtx.hwPending || !document.getElementById("modal-content").innerHTML.includes('id="dict-hw-compare-jpdeep"')) {
+      throw new Error("Self-test 59 failed: JPDeep handwriting submit did not open compare view");
+    }
+    confirmHandwriteDictationJpDeep(true);
+    if (!jpdeepDictCtx.result || !jpdeepDictCtx.result.ok) {
+      throw new Error("Self-test 59 failed: JPDeep handwriting confirm did not record pass");
     }
     closeModal();
   }

@@ -1,10 +1,16 @@
-const CACHE_NAME = "n3-studio-tutor-v153";
+<<<<<<< HEAD
+const CACHE_NAME = "n3-studio-tutor-v154";
 const IMMUTABLE_CACHE = "zen-immutable-v1";
 <<<<<<< Updated upstream
-const BUILD_STAMP = "2026-12-08_bb7b5ec922fc60_9add1911_f34ada_15778f80";
+const BUILD_STAMP = "2026-12-08_bb7b5ec922fc60_9add1911_f34ada_26bab810";
 =======
 const BUILD_STAMP = "2026-12-08_bb7b5ec922fc60_63d7c9a9_f34ada_245aabf8";
 >>>>>>> Stashed changes
+=======
+const CACHE_NAME = "n3-studio-tutor-v152";
+const IMMUTABLE_CACHE = "zen-immutable-v1";
+const BUILD_STAMP = "2026-12-08_bb7b5ec922fc60_9add1911_f34ada_5d8447dd";
+>>>>>>> f242ad5 (v152: blind-first intensive listening (空耳) & default Kawase Hasui washi handwriting dictation)
 const CORE_SHELL = [
   "./",
   "./index.html",
