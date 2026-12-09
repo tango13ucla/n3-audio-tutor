@@ -1,8 +1,8 @@
 # Cloud Lookup & Weakness Telemetry Ledger
 
-- Updated: `2026-12-08 21:43 PT`
+- Updated: `2026-12-08 22:11 PT`
 - Study Date: `2026-12-08`
-- Total Looked-Up Words/Phrases: `41`
+- Total Looked-Up Words/Phrases: `43`
 
 | Word / Phrase | Lookups | Last Seen | Contexts |
 | :--- | :---: | :--- | :--- |
@@ -47,3 +47,5 @@
 | `結構` | 1 | `2026-12-08 06:41` | N2L-002 |
 | `って` | 1 | `2026-12-08 06:46` | N2G-005 |
 | `甲斐` | 1 | `2026-12-08 06:51` | VAR14-L38 |
+| `いる` | 1 | `2026-12-09 05:56` | N2V-003 |
+| `バックアップ` | 1 | `2026-12-09 05:56` | N2V-003 |
