@@ -2957,7 +2957,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 12:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v155"
+SW_CACHE_NAME = "n3-studio-tutor-v156"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -18847,7 +18847,9 @@ function getListeningChunks(qObj) {
 }
 
 function canUseMicroListening(qObj) {
-  return !!(qObj && qObj.is_listening && getListeningChunks(qObj).length >= 2);
+  if (!qObj || !qObj.is_listening) return false;
+  if (getListeningTaskType(qObj) === "intensive_dictation") return false;
+  return getListeningChunks(qObj).length >= 2;
 }
 
 function isMicroChunkActive(qObj) {
@@ -32085,21 +32087,8 @@ function ensureVocabSession(forceNewBatch) {
       }
     }
     if (!(invalidDropped > 0 && A.vocabSess.queue.length === 0 && (A.vocabSess.cleared || 0) === 0)) {
-      const clearedSet = new Set(Array.isArray(A.vocabSess.clearedWords) ? A.vocabSess.clearedWords : []);
-      const tappedSet = new Set(Array.isArray(A.tappedWords) ? A.tappedWords : []);
-      const urgent = (Array.isArray(DATA.recent_weak_words) ? DATA.recent_weak_words : []).filter(sw => {
-        if (!sw || clearedSet.has(sw) || A.vocabSess.queue.includes(sw)) return false;
-        const it = byKey[sw] || null;
-        return getEffectiveMastery((it && it.key) || sw, sw).tier === "todo";
-      });
-      if (urgent.length > 0 && A.vocabSess.queue.length > 1) {
-        const headCard = A.vocabSess.queue[0];
-        const rest = A.vocabSess.queue.slice(1);
-        const keepCap = Math.max(0, VOCAB_BATCH_SIZE - (A.vocabSess.cleared || 0) - 1);
-        const mergedRest = urgent.concat(rest.filter(w => tappedSet.has(w) || !urgent.includes(w))).slice(0, Math.max(rest.length, keepCap));
-        A.vocabSess.queue = [headCard].concat(mergedRest);
-        A.vocabSess.total = (A.vocabSess.cleared || 0) + A.vocabSess.queue.length;
-      }
+      // Never mutate or re-shuffle an active daily vocab session mid-stream:
+      // curateVocabBatch() already weaves top recent_weak_words within the 3-track budget when creating the batch.
       if (A.vocabSess.queue.length === 0 && (A.vocabSess.total || 0) > 0) {
         A.vocabSess.done = true;
       }
@@ -47888,6 +47877,7 @@ vm.runInNewContext(`(() => {
   const origOut66 = loadOutbox().slice();
   const origRecs66 = Array.isArray(A.recentRecords) ? A.recentRecords.slice() : [];
   const origFlash66 = Array.isArray(A.flashProg) ? A.flashProg.slice() : null;
+  const origWeak66 = Array.isArray(DATA.recent_weak_words) ? DATA.recent_weak_words.slice() : [];
   const origPm66 = vcPracticeMode;
   const origSub66 = vocabSubMode;
   try {
@@ -47898,6 +47888,9 @@ vm.runInNewContext(`(() => {
     const w1 = allCards66[0];
     const w2 = allCards66[1] || allCards66[0];
     if (!w1 || !w2 || w1 === w2) return;
+    // Stress-test v156 regression: even with 40+ todo recent_weak_words (> VOCAB_BATCH_SIZE),
+    // ensureVocabSession() & Undo must NEVER mutate or ping-pong queue[1..].
+    DATA.recent_weak_words = allCards66.slice(2, 42);
     const c1 = getVocabCardSpec(w1);
     const k1 = c1.key || w1;
     const baseMs1 = getEffectiveMastery(k1, w1).mstate;
@@ -47918,6 +47911,9 @@ vm.runInNewContext(`(() => {
     vcRevealed = false; vcPendingLeft = false; vcAnimating = false;
     switchMode("vocab");
     renderVocabStage();
+    if (A.vocabSess.queue.length !== 2 || A.vocabSess.queue[0] !== w1 || A.vocabSess.queue[1] !== w2) {
+      throw new Error("Self-test 66 failed: ensureVocabSession mutated active queue under 40+ recent_weak_words");
+    }
 
     // 1) Initial 普通 screen: pure two-mode dock + dimmed 撤销 + ZERO clutter buttons
     const h0 = (document.getElementById("vocab-stage-box") && document.getElementById("vocab-stage-box").innerHTML) || "";
@@ -48042,6 +48038,7 @@ vm.runInNewContext(`(() => {
     saveOutbox(origOut66);
     A.recentRecords = origRecs66;
     if (origFlash66) A.flashProg = origFlash66;
+    DATA.recent_weak_words = origWeak66;
     vcPracticeMode = origPm66;
     vocabSubMode = origSub66;
     vcRevealed = false; vcPendingLeft = false; vcAnimating = false;
@@ -48083,6 +48080,7 @@ if not _IS_SIM_OUTPUT and os.path.exists(sw_path):
     if sw_next != sw_src:
         with open(sw_path, "w", encoding="utf-8") as sf:
             sf.write(sw_next)
+    subprocess.run(["node", "--check", sw_path], check=True)
 
 print(
     f"Wrote Zen v12 {track_label} Platform ({active_phase}):",

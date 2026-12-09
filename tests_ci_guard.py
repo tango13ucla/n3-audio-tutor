@@ -4074,6 +4074,49 @@ def test_v154_canonical_grammar_and_richer_grok_guard() -> None:
     print("[PASS 62/62] v154 Single-Source-of-Truth Daily Grammar Alignment (App=Teach=ChatGPT=Grok) & Enriched 18-Word/3+2 Grok Cadence verified!")
 
 
+def test_v156_sw_integrity_zero_conflict_markers_and_vocab_queue_stability_guard() -> None:
+    """Gate 63 (v156): Zero unresolved git merge-conflict markers anywhere in tracked text files,
+    sw.js passes `node --check` with single CACHE_NAME/BUILD_STAMP, and ensureVocabSession() is
+    strictly idempotent (never ping-pongs queue[1..] mid-session when recent_weak_words > batch size)."""
+    import os as _os
+    import subprocess as _subprocess
+    conflict_re = re.compile(r"^(?:<{7} |>{7} )", re.MULTILINE)
+    bad_conflicts: list[str] = []
+    scan_exts = {".py", ".js", ".json", ".html", ".md", ".yml", ".yaml", ".css"}
+    for root, dirs, files in _os.walk(BASE_DIR):
+        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", "node_modules", ".venv")]
+        for fn in files:
+            if _os.path.splitext(fn)[1].lower() not in scan_exts:
+                continue
+            fp = _os.path.join(root, fn)
+            rel = _os.path.relpath(fp, BASE_DIR)
+            if rel == "tests_ci_guard.py":
+                continue
+            try:
+                txt = open(fp, encoding="utf-8", errors="ignore").read()
+            except OSError:
+                continue
+            if conflict_re.search(txt):
+                bad_conflicts.append(rel)
+    assert not bad_conflicts, f"Gate 63 failed: unresolved git merge-conflict markers found in {bad_conflicts}"
+
+    sw_path = BASE_DIR / "sw.js"
+    assert sw_path.exists(), "Gate 63 failed: sw.js missing"
+    sw_txt = sw_path.read_text(encoding="utf-8")
+    assert len(re.findall(r'^const CACHE_NAME\s*=', sw_txt, re.MULTILINE)) == 1, "Gate 63 failed: sw.js must declare exactly one CACHE_NAME"
+    assert len(re.findall(r'^const BUILD_STAMP\s*=', sw_txt, re.MULTILINE)) == 1, "Gate 63 failed: sw.js must declare exactly one BUILD_STAMP"
+    _subprocess.run(["node", "--check", str(sw_path)], cwd=str(BASE_DIR), check=True)
+
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_ens = re.search(r"function ensureVocabSession\(forceNewBatch\)\s*\{.*?\n\}", bh_src, re.S)
+    assert m_ens, "Gate 63 failed: ensureVocabSession not found in build_html.py"
+    ens_body = m_ens.group(0)
+    assert "urgent.concat(" not in ens_body, "Gate 63 failed: ensureVocabSession re-introduced mid-session urgent.concat queue ping-pong bug!"
+    m_micro = re.search(r"function canUseMicroListening\(qObj\)\s*\{.*?\n\}", bh_src, re.S)
+    assert m_micro and "intensive_dictation" in m_micro.group(0), "Gate 63 failed: canUseMicroListening must never hijack intensive_dictation cards!"
+    print("[PASS 63/63] v156 Zero merge-conflict markers, clean sw.js, idempotent vocab queue & intensive_dictation immunity verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -4137,7 +4180,8 @@ def main() -> int:
     test_v149_zero_robotic_kana_beat_mnemonics_guard()
     test_v151_vocab_two_mode_and_undo_guard()
     test_v154_canonical_grammar_and_richer_grok_guard()
-    print("[ALL PASS] tests_ci_guard.py 62/62 gates green!")
+    test_v156_sw_integrity_zero_conflict_markers_and_vocab_queue_stability_guard()
+    print("[ALL PASS] tests_ci_guard.py 63/63 gates green!")
     return 0
 
 
