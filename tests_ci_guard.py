@@ -2112,12 +2112,13 @@ def test_v47_real_qiangqiang_pace_guard() -> None:
     pauses_mid = [float(v) for k, v in evs_mid if k == "PAUSE"]
     assert pauses_mid and pauses_mid[0] >= 0.20, f"Inter-sentence mid pause regressed too tight: {evs_mid}"
 
-    # 3. Verify on-disk daily radio & grammar pods are on calibrated v47 / gpod_v2
+    # 3. Verify on-disk daily radio & grammar pods are on calibrated >=v47 (including v51) / gpod_v3
     rm_path = BASE_DIR / "audio" / "daily_radio_meta.json"
     if rm_path.exists():
         rm = json.loads(rm_path.read_text(encoding="utf-8"))
         if str(rm.get("date") or "") >= "2026-11-27":
-            assert str(rm.get("radio_ver") or "").startswith("v47_"), f"daily_radio_meta.json not on v47 real-pace: {rm.get('radio_ver')}"
+            _m_rmv = re.match(r"^v(\d+)_", str(rm.get("radio_ver") or ""))
+            assert _m_rmv and int(_m_rmv.group(1)) >= 47, f"daily_radio_meta.json not on >=v47 real-pace: {rm.get('radio_ver')}"
     assert ggp.POD_ENGINE_VER == "gpod_v3_qq_real_pace_no_intro", f"Unexpected POD_ENGINE_VER: {ggp.POD_ENGINE_VER}"
     ggp_src = (BASE_DIR / "generate_grammar_pods.py").read_text(encoding="utf-8")
     assert "_load_qq_short_stinger" not in ggp_src and "qq_real_intro" not in ggp_src and "qq_sting" not in ggp_src, (
