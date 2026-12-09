@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-09 13:43 PT",
+  "updated_at_pt": "2026-12-09 13:58 PT",
   "study_date": "2026-12-09",
   "days_tracked": 26,
   "summary_7d": {
@@ -672,7 +672,7 @@
         "skimmed": 1,
         "skipped": 0,
         "unheard": 0,
-        "real_min": 35.1,
+        "real_min": 36.5,
         "has_exact_telemetry": true
       },
       "jp_video": {
@@ -3741,7 +3741,7 @@
       "encore_dates": [],
       "status": "deep",
       "best_cov_pct": 100,
-      "listened_sec": 914,
+      "listened_sec": 995,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
@@ -3759,7 +3759,7 @@
       "pair_part": 0,
       "is_news": false,
       "is_world": false,
-      "est_sec": 494,
+      "est_sec": 495,
       "aired_dates": [
         "2026-12-09"
       ],
