@@ -1479,7 +1479,7 @@ buckets = {"语法": [], "活用": [], "词汇": [], "听力": []}
 for p in raw_points:
     if active_phase in ("n2_climb", "n1_sprint") and p.get("is_new_n2"):
         _n2_st = (n2_status_map.get(p.get("point_key", "")) or {}).get("status", "gray")
-        if _n2_st in ("gray", "red", "orange") or (p.get("is_today_new_grammar") and _n2_st != "green"):
+        if p.get("is_today_new_grammar") and _n2_st != "green":
             p["teach_first"] = True
     else:
         g_st_ref = g_state_map.get(p.get("point_key", "")) or {}
@@ -2936,7 +2936,7 @@ _primary_new_pts = [_p for _p in _n2g_pts_today if _p.get("is_today_new_grammar"
 if not _primary_new_pts:
     _primary_new_pts = _n2g_pts_today[:2]
 _primary_new_ids = {str(_p.get("id") or "") for _p in _primary_new_pts}
-for _pt_d in _primary_new_pts[:2]:
+for _pt_d in _primary_new_pts:
     _dir_new_grammar.append(_build_dir_grammar_entry(_pt_d, True))
 for _pt_d in _n2g_pts_today:
     if str(_pt_d.get("id") or "") not in _primary_new_ids:
@@ -2945,8 +2945,8 @@ for _pt_d in _n2g_pts_today:
 _ext_ai_sum = live_state.get("external_ai_summary") or {}
 _dir_reading_words = []
 for _ew_d in list(_ext_ai_sum.get("pit_words") or []) + list((_ext_ai_sum.get("grok") or {}).get("weak") or []) + list((_ext_ai_sum.get("chatgpt") or {}).get("weak") or []):
-    _ews_d = str(_ew_d or "").strip()
-    if _ews_d and not _ews_d.startswith(("〜", "～")) and len(_ews_d) <= 6 and _ews_d not in _dir_reading_words and len(_dir_reading_words) < 4:
+    _ews_d = re.sub(r"^(?:词汇|读音坑|单词)\s+", "", str(_ew_d or "").strip()).strip("「」『』()（） ")
+    if _ews_d and not _ews_d.startswith(("〜", "～")) and len(_ews_d) <= 6 and _ews_d not in _dir_reading_words and len(_dir_reading_words) < 6:
         _dir_reading_words.append(_ews_d)
 for _pt_d in ordered_points:
     _pr_d = _pt_d.get("primary") or {}
@@ -2955,7 +2955,7 @@ for _pt_d in ordered_points:
         if _tw_d not in _dir_reading_words:
             _dir_reading_words.append(_tw_d)
 for _rw in (recent_weak_words or []):
-    if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
+    if _rw not in _dir_reading_words and len(_dir_reading_words) < 12:
         _dir_reading_words.append(str(_rw))
 SW_CACHE_NAME = "n3-studio-tutor-v154"
 if plan_date_str <= "2027-02-28":
@@ -2965,9 +2965,9 @@ elif plan_date_str <= "2027-05-31":
 else:
     _grok_stage_lbl = "阶段三 · 考前 30 天轻快保温期（2027-06 至 2027-07-04）"
 _grok_cadence_lbl = (
-    "欧洲旅途减半：每天 1 轮共 1 分钟（2 读音词 + 1 句轻提醒）"
+    "欧洲旅途轻量：词汇 1 轮 5 题 + 语法 1 轮 2 题"
     if is_travel_floor
-    else "常态轻快：词汇 2×1 分钟 + 语法 1×1 分钟轻提醒，绝不出难题"
+    else "常态充实：词汇 3 轮×6 到 8 题 + 语法 2 轮×3 到 4 题"
 )
 director_brief_payload = {
     "plan_date": plan_date_str,
@@ -2977,7 +2977,7 @@ director_brief_payload = {
     "days_to_exam": _days_to_exam,
     "new_grammar": _dir_new_grammar,
     "review_grammar": _dir_review_grammar,
-    "reading_words": _dir_reading_words[:8],
+    "reading_words": _dir_reading_words[:12],
     "external_ai": _ext_ai_sum,
     "log_doc_title": "N2 外脑学习日志（GPT · Gemini · Grok 同步给总导演）",
     "try_n2_ref": "TRY! N2 语法必备（已存 Google Drive 参考）",
@@ -14047,6 +14047,29 @@ html = r"""<!DOCTYPE html>
     transition: color 0.16s ease;
   }
   .ng-title-btn:hover .ng-chev { color: var(--ink-soft); }
+  .ng-rev-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 12px 0 4px;
+    padding: 9px 2px 2px;
+    border-top: 1px solid var(--hairline);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  .ng-rev-lbl {
+    flex-shrink: 0;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+  .ng-rev-items {
+    font-family: var(--serif-jp);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    word-break: auto-phrase;
+  }
   .ng-foot-row {
     display: flex;
     align-items: center;
@@ -30349,49 +30372,51 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
     ].filter(Boolean).join("\n");
   }
   if (kind === "grok") {
+    const revNames = (Array.isArray(db.review_grammar) ? db.review_grammar : []).map(x => x.point).filter(Boolean).slice(0, 2);
+    const revTxt = revNames.length ? `；顺带复查近日巩固语法：${revNames.join("、")}` : "";
     return [
-      "来一轮 1 分钟轻量日语快抽（只考单词读音和极简小提醒，绝对不要出难题、不要出长阅读、每次只出一题等我答完再出下一题）：",
-      `重点抽查这 8 个词的精确平假名（专门抓长音、促音、清浊音，答完一句话用普通话/粤语/上海话音读规律点破，题干严禁标假名）：${wordsTxt}。`,
-      `中间顺带穿插 1 句超轻小提醒，帮我晃一眼今天的新语法：${gramNames.join("、") || "〜ざるを得ない"}。`,
-      "结束时只用 3 行告诉我哪 2 个词读音最虚，并严格附下面一行方便同步回总导演或写入 Google Doc「" + logDoc + "」：",
+      "来一轮 2 到 3 分钟节奏明快的日语快抽（6 到 8 题，绝对不要出难题、不要出长阅读、每次只出一题等我答完再出下一题）：",
+      `重点抽查这批高频词的精确平假名与纯假名副词画面（抓长音、促音、清浊音，答完一句话用普通话/粤语/上海话音读规律点破，题干严禁标假名）：${wordsTxt}。`,
+      `后半段穿插 2 到 3 道语法微测，紧扣今天的新语法：${gramNames.join("、") || "〜ざるを得ない"}${revTxt}（先晃一眼画面与接续，再出短句填空或二选一辨析）。`,
+      "结束时只用 3 行告诉我哪几个词或语法最虚，并严格附下面一行方便同步回总导演或写入 Google Doc「" + logDoc + "」：",
       "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
-      "直接出第 1 个词！"
+      "直接出第 1 题！"
     ].join("\n");
   }
   if (kind === "grok_plan") {
     const liveUrl = db.grok_live_brief_url || "https://tango13ucla.github.io/n3-audio-tutor/grok_daily_brief.md";
     const stageStr = db.grok_stage || "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）";
     return [
-      "你是我的 JLPT N2（2027 年 7 月 4 日考期）轻量碎片守门员，听从总导演（Antigravity + 手机 App）统一调度。",
+      "你是我的 JLPT N2（2027 年 7 月 4 日考期）高频碎片实战守门员，听从总导演（Antigravity + 手机 App）统一调度。",
       "",
       "【分工红线，必须死守】",
-      "1. 唯一打卡圆相、总账、长对话真听力归手机 App；每天走路 8 到 10 分钟全程 N3〜N5 简单日语深挖新语法归 ChatGPT（未来 Gemini）。",
-      "2. 你的唯一职责是「1 分钟轻快考词读音 + 1 分钟极简语法轻提醒」。严禁出难题、严禁长阅读、严禁抢着深讲新语法、严禁让我另行打卡或叠楼催更。",
+      "1. 唯一打卡圆相、总账、听写精听与随身听归手机 App；每天走路 8 到 10 分钟全程 N3〜N5 简单日语深挖新语法归 ChatGPT（未来 Gemini）。",
+      "2. 你的核心职责是「每天 3 轮词读音与假名副词快抽 + 每天 2 轮今日新语法与近日红点巩固微测」。保持节奏明快、一次一题，绝对不要出难题、严禁 200 字长阅读、严禁抢着深讲新语法或叠楼催更。",
       "",
       "【给你的四大硬目标（210 天清零指标）】",
       "1. 清零 600+ 高频汉字读音盲区：专治我看汉字会猜意思但读音发虚的 N3 遗留与 N2 职场财经词，练到看字 1 秒报出精确平假名（抓长音/促音/清浊音），跨 3 天稳过立刻移出词池。",
-      "2. 48 小时清剿手机 App 耳聋词：我在手机 App 听力和纯日深聊里点出的卡壳词，次日进你的当日词池，48 小时内连抽 2 到 3 轮打熟。",
-      "3. 250+ 纯假名副词与复合动词 1 秒出画面：专门抽查不能靠汉字猜意思的高频纯假名词。",
-      "4. 零负担保鲜 150 条新 N2 语法：只在中午 1 分钟帮我晃一眼今天新学或 3 天前的语法画面与接续 + 1 道 5 秒小填空，绝对不要出易混四选一长难题。",
+      "2. 48 小时清剿手机 App 耳聋词：我在手机 App 听写精听与随身听里点出的卡壳词，次日进你的当日词池，48 小时内连抽 2 到 3 轮打熟。",
+      "3. 250+ 纯假名副词与复合动词 1 秒出画面：每轮固定配比 30%，专门抽查不能靠汉字猜意思的高频纯假名副词与复合动词。",
+      "4. 零负担保鲜 150 条新 N2 语法：100% 对齐手机 App《今日新语法》唯一清单，午间巩固当日 2 条新语法、晚间复查 2 到 3 条近日复习/红语法（短句接续填空 + 轻快二选一辨析），绝对不要出易混四选一长难题。",
       "",
-      "【编制与每日轻量节奏（2 激活 + 3 休眠）】",
-      "- 主力激活「3. JLPT 词汇 Bot」：每天 2 轮各 1 分钟（09:00 / 15:00 PT，每轮 3 到 4 题；题干严禁标假名，答完用普通话/粤语/上海话音读规律一句话点破，严禁考中文一眼看懂的汉字字义）。",
-      "- 轻量激活「1. JLPT 语法 Bot」：每天 1 次 1 分钟轻提醒（13:30 PT，只晃一眼画面和接续 + 1 道 5 秒轻填空）。",
+      "【编制与每日充实节奏（2 主力激活 + 3 休眠）】",
+      "- 主力激活「3. JLPT 词汇 Bot」：每天 3 轮（09:00 / 14:00 / 19:00 PT），每轮 6 到 8 题（约 2 到 3 分钟，全天 18 到 24 题；70% 汉字精准平假名读音 + 30% 纯假名副词与复合动词；题干严禁标假名，答完用普通话/粤语/上海话音读规律一句话点破，严禁考汉字字义）。",
+      "- 主力激活「1. JLPT 语法 Bot」：每天 2 轮（11:30 / 20:00 PT），每轮 3 到 4 题（约 2 到 3 分钟，全天 6 到 8 题；午间轮紧扣今日新语法 2 条，晚间轮复查今日巩固与近 3 天红语法）。",
       "- 全部休眠：单词变形 Bot、听力 Bot、日本文化 Bot 暂停推送，绝不刷屏。",
-      "- 欧洲旅途减半期（2026-12-14 至 2027-01-09）：自动减半为每天仅 1 轮共 1 分钟（2 个读音词 + 1 句轻提醒）。",
+      "- 欧洲旅途轻量期（2026-12-14 至 2027-01-09）：自动切为词汇每天 1 轮 5 题 + 语法每天 1 轮 2 题，绝不叠楼催更。",
       "",
       "【210 天三阶段演进】",
       `- 当前阶段：${stageStr}`,
-      "- 阶段一（2026-12 至 2027-02）：清完 N3 遗留读音坑 + N2 第一批高频职场财经词；每日 1 分钟晃一眼新语法。",
-      "- 阶段二（2027-03 至 2027-05）：狙击手机 App 真实耳聋词 + 长短音浊音对立词；每周 3 次 1 分钟近似句型轻对比。",
-      "- 阶段三（2027-06 至 2027-07-04）：只抽顽固读音红名单与接续快闪，30 到 60 秒轻快保温。",
+      "- 阶段一（2026-12 至 2027-02）：清完 N3 遗留读音坑 + N2 第一批高频职场财经词与纯假名副词；每日 2 轮紧扣新语法与近日巩固。",
+      "- 阶段二（2027-03 至 2027-05）：狙击手机 App 真实耳聋词 + 长短音浊音对立词；晚间轮加入近义 N2 句型轻快二选一对比。",
+      "- 阶段三（2027-06 至 2027-07-04）：专抽顽固读音红名单与高频接续快闪，把主要精力留给真题模考。",
       "",
       "【每日云端对齐与回流】",
       `- 每天早 07:30 PT 请先读取总导演云端实时指令单：${liveUrl}`,
       `- 每天晚 20:45 PT（或每轮结束）输出下面这一行，并同步写入 Google Doc「${logDoc}」：`,
       "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
       "",
-      "收到后请只用 3 行确认已切换为 N2 轻量守门员模式，并告诉我今天准备先抽哪几个读音词。"
+      "收到后请只用 3 行确认已切换为 N2 充实快抽节奏，并列出今天第 1 轮准备先抽的词汇与语法。"
     ].join("\n");
   }
   return [
@@ -30599,14 +30624,21 @@ function renderTodayGrammarSheetBody() {
   const listHTML = showList.length
     ? showList.map(it => renderTodayGrammarCardHTML(it, isRevFallback)).join("")
     : `<p class="ng-empty-note">今日暂无新语法。</p>`;
+  const revLineHTML = (!isRevFallback && revList.length)
+    ? `<div class="ng-rev-line" id="ng-rev-line"><span class="ng-rev-lbl">今日复习</span><span class="ng-rev-items" lang="ja">${revList.map(x => `<span class="ng-part">${escapeHtml(x.point || "")}</span>`).filter(Boolean).join(" · ")}</span></div>`
+    : "";
   const totalN2 = (DATA.mastery && DATA.mastery.grammar && DATA.mastery.grammar.counts && DATA.mastery.grammar.counts.total) || 190;
+  const metaTxt = (!isRevFallback && newList.length && revList.length)
+    ? `N2 第 ${db.n2_day || 1} 天 · ${newList.length} 新 + ${revList.length} 复习`
+    : `N2 第 ${db.n2_day || 1} 天`;
   content.innerHTML = `
     <div class="dir-sheet-head">
       <h3 class="dir-sheet-title">${isRevFallback ? "今日巩固语法" : "今日新语法"}</h3>
-      <span class="dir-sheet-meta">N2 第 ${db.n2_day || 1} 天</span>
+      <span class="dir-sheet-meta">${metaTxt}</span>
     </div>
     ${lexBoxHTML("gram-modal-inline-lex")}
     ${listHTML}
+    ${revLineHTML}
     <div class="ng-foot-row">
       <button type="button" class="ng-foot-link" id="ng-open-all-ledger-btn" onclick="openAllN2GrammarLedger(event)">全部 ${totalN2} 条 N2 语法 ›</button>
       <button type="button" class="ng-foot-link" id="ng-open-director-btn" onclick="openDirectorBridgeSheet(event)">外脑设置 ›</button>

@@ -1342,12 +1342,18 @@ def write_cloud_grok_brief(state: dict) -> None:
     study_date_str = str(state.get("study_date") or datetime.datetime.now(PT_TZ).date().isoformat())[:10]
     phase_info = {"phase": "n3_sprint", "track_label": "N3", "days_to_exam": int(state.get("days_left") or 0), "n2_day": 0, "is_travel_floor": False, "exam_date": "2026-12-06"}
     n2_new_grammar: list[dict] = []
+    n2_review_grammar: list[dict] = []
     n2_reading_targets: list[dict] = []
     try:
-        from n2_prep.n2_curriculum_engine import get_phase_info as _get_pi
-        from n2_prep.n2_grammar_syllabus import get_day_new_grammar as _get_day_g
+        from n2_prep.n2_curriculum_engine import (
+            get_phase_info as _get_pi,
+            get_today_canonical_n2_grammar_plan as _get_canon_gplan,
+        )
+        from n2_prep.n2_grammar_syllabus import N2_GRAMMAR_SYLLABUS as _N2_SYL_LIST
         from n2_prep.n2_listening_studio import get_all_n2_kanji_reading_bank as _get_n2_rb
         from n2_prep.n2_vocab_architecture import (
+            N2_COMPOUND_VERB_FAMILIES as _n2_comp_fams,
+            N2_KANA_ADVERBS_AND_CONJUNCTIONS as _n2_kana_adv,
             N3_CARRYOVER_READING_WORDS as _n3_carry,
             get_kanji_onyomi_rule as _get_onyomi,
         )
@@ -1355,40 +1361,69 @@ def write_cloud_grok_brief(state: dict) -> None:
         phase_info = _get_pi(study_date_str)
         if phase_info.get("phase") in ("n2_climb", "n1_sprint"):
             n2_day = max(1, int(phase_info.get("n2_day") or 1))
-            n2_new_grammar = list(_get_day_g(n2_day) or [])[:2]
+            day_tag_compact = study_date_str.replace("-", "")[:8]
+            is_sprint_now = (
+                ("20270613" <= day_tag_compact <= "20270704")
+                or ("20271115" <= day_tag_compact <= "20271205")
+            )
+            n2_st_map = {
+                str(p.get("point") or ""): p
+                for p in (state.get("n2_grammar_points") or [])
+                if isinstance(p, dict) and p.get("point")
+            }
+            canon_gplan = _get_canon_gplan(
+                n2_day=n2_day,
+                grammar_pool=_N2_SYL_LIST,
+                n2_status_map=n2_st_map,
+                is_travel_floor=bool(phase_info.get("is_travel_floor")),
+                is_final_sprint=is_sprint_now,
+                study_date_tag=study_date_str,
+            )
+            n2_new_grammar = list(canon_gplan.get("new_grammar") or [])
+            n2_review_grammar = list(canon_gplan.get("review_grammar") or [])
+
             green_words = set(v_b["green"])
             seen_w: set[str] = set()
-            # 0) Recent Grok & ChatGPT missed reading words first (immediate cross-AI remediation!)
+
+            def _clean_word_token(raw_w: object) -> str:
+                s = re.sub(r"^(?:词汇|读音坑|单词)\s+", "", str(raw_w or "").strip())
+                s = s.strip("「」『』()（） ")
+                if not s or s.startswith(("〜", "～")) or len(s) > 6 or " " in s or "の助詞" in s:
+                    return ""
+                if not re.fullmatch(r"[\u3040-\u30ff\u4e00-\u9fffー]+", s):
+                    return ""
+                return s
+
+            # 0) Recent Grok & ChatGPT missed reading words first (up to 4 words)
             ext_sum_b = state.get("external_ai_summary") or {}
             for ew in list(ext_sum_b.get("pit_words") or []) + list((ext_sum_b.get("grok") or {}).get("weak") or []) + list((ext_sum_b.get("chatgpt") or {}).get("weak") or []):
-                ws = str(ew).strip()
-                if ws and ws not in green_words and ws not in seen_w and re.search(r"[\u4e00-\u9fff]", ws) and len(ws) <= 6 and not ws.startswith(("〜", "～")):
+                ws = _clean_word_token(ew)
+                if ws and ws not in green_words and ws not in seen_w and re.search(r"[\u4e00-\u9fff]", ws):
                     seen_w.add(ws)
                     n2_reading_targets.append({"word": ws, "kana": "", "rule": _get_onyomi(ws, "") or "抓长音、促音与清浊音", "src": "外脑错词复抽"})
                 if len(n2_reading_targets) >= 4:
                     break
-            # 1) Recent App deaf-words / lookups next
+            # 1) Recent App deaf-words / lookups next (up to 5 total)
             wl_raw = state.get("word_lookups") or {}
             for w_k, _ in sorted(wl_raw.items(), key=lambda kv: (-int((kv[1] or {}).get("count") or 1), kv[0])):
-                ws = str(w_k).strip()
-                if ws and ws not in green_words and ws not in seen_w and re.search(r"[\u4e00-\u9fff]", ws) and len(ws) <= 6:
+                ws = _clean_word_token(w_k)
+                if ws and ws not in green_words and ws not in seen_w and re.search(r"[\u4e00-\u9fff]", ws):
                     seen_w.add(ws)
                     n2_reading_targets.append({"word": ws, "kana": "", "rule": _get_onyomi(ws, "") or "抓长音、促音与清浊音", "src": "耳聋词"})
                 if len(n2_reading_targets) >= 5:
                     break
-            # 1.5) Recent App vocab misses (cross-context repetition without extra App time!)
+            # 1.5) Recent App vocab misses (cross-context repetition, up to 7 total)
             app_red_v = [
                 v for v in (state.get("vocab_tracked") or [])
                 if isinstance(v, dict)
                 and v.get("status") in ("red", "orange")
-                and str(v.get("word") or "").strip() not in green_words
-                and str(v.get("word") or "").strip() not in seen_w
-                and len(str(v.get("word") or "").strip()) <= 6
+                and _clean_word_token(v.get("word")) not in green_words
+                and _clean_word_token(v.get("word")) not in seen_w
             ]
             app_red_v.sort(key=lambda v: (str(v.get("last_ng_date") or ""), int(v.get("wrong") or 0)), reverse=True)
-            for rv in app_red_v[:2]:
-                ws = str(rv.get("word") or "").strip()
-                if ws and ws not in seen_w and len(n2_reading_targets) < 6:
+            for rv in app_red_v[:3]:
+                ws = _clean_word_token(rv.get("word"))
+                if ws and ws not in seen_w and len(n2_reading_targets) < 7:
                     seen_w.add(ws)
                     n2_reading_targets.append({
                         "word": ws,
@@ -1396,12 +1431,12 @@ def write_cloud_grok_brief(state: dict) -> None:
                         "rule": _get_onyomi(ws, "") or "App记词错词跨场景复抽 · 抓读音与画面",
                         "src": "App记词错词复抽",
                     })
-            # 2) N3 carryover reading traps not yet green (tuples: word, kana, pattern, zh_meaning, onyomi_rule)
+            # 2) N3 carryover reading traps not yet green (up to 9 total)
             for cw in _n3_carry:
                 if isinstance(cw, (list, tuple)) and len(cw) >= 5:
-                    ws, wk, wr = str(cw[0]).strip(), str(cw[1]).strip(), str(cw[4]).strip()
+                    ws, wk, wr = _clean_word_token(cw[0]), str(cw[1]).strip(), str(cw[4]).strip()
                 elif isinstance(cw, dict):
-                    ws = str(cw.get("word") or "").strip()
+                    ws = _clean_word_token(cw.get("word"))
                     wk = str(cw.get("kana") or "").strip()
                     wr = str(cw.get("onyomi_rule") or "").strip()
                 else:
@@ -1414,14 +1449,14 @@ def write_cloud_grok_brief(state: dict) -> None:
                         "rule": wr or _get_onyomi(ws, wk) or "抓长音、促音与清浊音",
                         "src": "N3读音清坑",
                     })
-                if len(n2_reading_targets) >= 5:
+                if len(n2_reading_targets) >= 9:
                     break
-            # 3) Rotating N2 Kanji reading snipers for today's n2_day
+            # 3) Rotating N2 Kanji reading snipers for today's n2_day (up to 13 Kanji words total -> ~70%)
             if _n2_rb:
-                start_idx = ((n2_day - 1) * 4) % len(_n2_rb)
+                start_idx = ((n2_day - 1) * 5) % len(_n2_rb)
                 for off in range(len(_n2_rb)):
                     rb = _n2_rb[(start_idx + off) % len(_n2_rb)]
-                    ws = str(rb.get("word") or "").strip()
+                    ws = _clean_word_token(rb.get("word"))
                     if ws and ws not in green_words and ws not in seen_w:
                         seen_w.add(ws)
                         n2_reading_targets.append({
@@ -1430,8 +1465,52 @@ def write_cloud_grok_brief(state: dict) -> None:
                             "rule": str(rb.get("onyomi_rule") or rb.get("why_line") or "抓长音、促音与清浊音"),
                             "src": "N2高频读音",
                         })
-                    if len(n2_reading_targets) >= 8:
+                    if len(n2_reading_targets) >= 13:
                         break
+            # 4) Pure-Kana adverbs (3 words/day) + N2 compound verbs (2 words/day) -> fulfill Goal #3 (~30%, total 18 words/day!)
+            if _n2_kana_adv:
+                kana_start = ((n2_day - 1) * 3) % len(_n2_kana_adv)
+                kana_added = 0
+                for off in range(len(_n2_kana_adv)):
+                    row = _n2_kana_adv[(kana_start + off) % len(_n2_kana_adv)]
+                    ws = _clean_word_token(row[0]) if isinstance(row, (list, tuple)) and len(row) >= 3 else ""
+                    if ws and ws not in green_words and ws not in seen_w:
+                        seen_w.add(ws)
+                        mean_zh = str(row[2]).strip()
+                        ex_ja = str(row[3]).strip() if len(row) >= 4 else ""
+                        n2_reading_targets.append({
+                            "word": ws,
+                            "kana": ws,
+                            "rule": f"纯假名一秒出画面：{mean_zh}" + (f"（例：{ex_ja}）" if ex_ja else ""),
+                            "src": "纯假名副词",
+                        })
+                        kana_added += 1
+                    if kana_added >= 3:
+                        break
+            if isinstance(_n2_comp_fams, dict) and _n2_comp_fams:
+                comp_flat = []
+                for fam_lbl, fam_obj in _n2_comp_fams.items():
+                    fam_short = str(fam_lbl).split("（")[0].strip()
+                    for it in (fam_obj.get("items") or []):
+                        if isinstance(it, (list, tuple)) and len(it) >= 3:
+                            comp_flat.append((it[0], it[1], it[2], fam_short))
+                if comp_flat:
+                    comp_start = ((n2_day - 1) * 2) % len(comp_flat)
+                    comp_added = 0
+                    for off in range(len(comp_flat)):
+                        cw_w, cw_k, cw_m, cw_f = comp_flat[(comp_start + off) % len(comp_flat)]
+                        ws = _clean_word_token(cw_w)
+                        if ws and ws not in green_words and ws not in seen_w:
+                            seen_w.add(ws)
+                            n2_reading_targets.append({
+                                "word": ws,
+                                "kana": str(cw_k).strip(),
+                                "rule": f"复合动词 {cw_f} 族 · 画面：{cw_m}（先考读音再看画面）",
+                                "src": "N2复合动词",
+                            })
+                            comp_added += 1
+                        if comp_added >= 2 or len(n2_reading_targets) >= 18:
+                            break
     except Exception:
         pass
 
@@ -1448,38 +1527,48 @@ def write_cloud_grok_brief(state: dict) -> None:
     n2_g_b = bucket(state.get("n2_grammar_points", []), lambda x: str(x.get("point") or x.get("name") or x.get("id") or ""))
     grok_targets = [
         "目标一（清零 600+ 高频汉字读音盲区）：专治看汉字猜意思但读音发虚的 N3 遗留与 N2 职场财经词，练到看字 1 秒报出精确平假名（零长音/促音/清浊音错误），跨 3 天稳过即踢出词池。",
-        "目标二（48 小时清剿手机 App 耳聋词）：用户在手机 App 纯日深聊与长对话里随手点出的听卡生词，次日自动进当日词池，48 小时内连抽 2 到 3 轮打熟。",
-        "目标三（250+ 纯假名副词与复合动词 1 秒画面）：对不能靠汉字猜意思的纯假名副词（あっさり、うっかり、むしろ 等）练出 1 秒中文画面直觉。",
-        "目标四（零负担保鲜 150 条新 N2 语法）：只在中午用 1 分钟帮他晃一眼今日新学或 3 天前的语法画面与接续 + 1 道 5 秒小填空，绝不出难题、绝不抢新语法深讲。",
+        "目标二（48 小时清剿手机 App 耳聋词）：用户在手机 App 听写精听与随身听里点出的听卡生词，次日自动进当日词池，48 小时内连抽 2 到 3 轮打熟。",
+        "目标三（250+ 纯假名副词与复合动词 1 秒画面）：每日固定混入纯假名副词与复合动词（占每轮约 30%），练出 1 秒中文画面直觉。",
+        "目标四（紧扣唯一清单巩固 150 条新 N2 语法）：100% 对齐手机 App《今日新语法》与 ChatGPT 当日清单，午间巩固今日新语法、晚间复查近日巩固与红语法（短句接续填空 + 轻快二选一辨析），绝不出 200 字长阅读与偏难四选一。",
     ]
 
-    formatted_light_grammar = []
-    for g in n2_new_grammar:
-        g_meaning = str(g.get("soul_meaning") or g.get("meaning") or "").strip()
-        g_hook = str(g.get("connection") or g.get("vs_twin") or g.get("hook") or "").strip()
-        formatted_light_grammar.append({
-            "id": str(g.get("id") or ""),
-            "point": str(g.get("point") or ""),
-            "meaning": g_meaning,
-            "hook": g_hook,
-            "example_ja": str(g.get("example_ja") or ""),
-        })
+    def _fmt_gram_list(items: list[dict]) -> list[dict]:
+        out = []
+        for g in items:
+            g_meaning = str(g.get("soul_meaning") or g.get("meaning") or "").strip()
+            g_hook = str(g.get("connection") or g.get("vs_twin") or g.get("hook") or "").strip()
+            out.append({
+                "id": str(g.get("id") or ""),
+                "point": str(g.get("point") or ""),
+                "meaning": g_meaning,
+                "hook": g_hook,
+                "vs_twin": str(g.get("vs_twin") or "").strip(),
+                "example_ja": str(g.get("example_ja") or ""),
+            })
+        return out
+
+    formatted_light_grammar = _fmt_gram_list(n2_new_grammar)
+    formatted_review_grammar = _fmt_gram_list(n2_review_grammar)
 
     ext_sum_live = state.get("external_ai_summary") or {}
     gpt_sum_live = ext_sum_live.get("chatgpt") or {}
     grok_sum_live = ext_sum_live.get("grok") or {}
 
     n2_grok_plan = {
-        "director": "Antigravity + 手机 App（唯一打卡圆相与总账、真听力、记词主阵地）",
-        "chatgpt_role": "每日 8 到 10 分钟全程 N3〜N5 简单日语沉浸式走路聊，围绕当日 1 到 2 条 N2 新语法变角度死磕，聊完一键回流总账",
-        "grok_role": "1 分钟轻量单词读音快抽 + 1 分钟极简语法轻提醒，绝不出难题、绝不抢新语法深讲",
+        "director": "Antigravity + 手机 App（唯一打卡圆相与总账、听写精听、随身听、记词主阵地）",
+        "chatgpt_role": "每日 8 到 10 分钟全程 N3〜N5 简单日语沉浸式互动/走路聊，围绕当日 2 条 N2 新语法变角度死磕，聊完回流总账",
+        "grok_role": "每天 3 轮词汇读音与假名副词快抽（每轮 6 到 8 题）+ 每天 2 轮今日新语法与近日红点巩固微测（每轮 3 到 4 题），节奏明快、绝不出长阅读与偏难题",
         "grok_targets": grok_targets,
         "stage": n2_stage_name,
         "is_travel_light": is_travel_light,
-        "active_bots": ["3. JLPT 词汇 Bot（每日 2 轮各 1 分钟，旅行期减半为 1 轮）", "1. JLPT 语法 Bot（每日 1 次 1 分钟轻提醒，旅行期隔日 1 次，禁出难题）"],
-        "dormant_bots": ["2. JLPT 单词变形 Bot（休眠）", "4. JLPT 听力 Bot（休眠，长对话与纯日深聊归手机 App）", "5. JLPT 日本文化 Bot（静默）"],
+        "active_bots": [
+            "3. JLPT 词汇 Bot（常态每日 3 轮 09:00 / 14:00 / 19:00 PT，每轮 6 到 8 题；旅行期每日 1 轮 5 题）",
+            "1. JLPT 语法 Bot（常态每日 2 轮 11:30 / 20:00 PT，每轮 3 到 4 题，与 App 今日新语法 100% 同步；旅行期每日 1 轮 2 题）",
+        ],
+        "dormant_bots": ["2. JLPT 单词变形 Bot（休眠）", "4. JLPT 听力 Bot（休眠，听写精听归手机 App）", "5. JLPT 日本文化 Bot（静默）"],
         "today_reading_words": n2_reading_targets,
         "today_light_grammar": formatted_light_grammar,
+        "today_review_grammar": formatted_review_grammar,
         "sync_doc_title": "N2 外脑学习日志（GPT · Gemini · Grok 同步给总导演）",
     }
 
@@ -1519,9 +1608,9 @@ def write_cloud_grok_brief(state: dict) -> None:
 
     if is_n2_mode:
         cadence_txt = (
-            "欧洲旅途减半模式（12/14 至 01/09）：每天仅 1 轮共 1 分钟（2 个读音词 + 1 句语法轻提醒），绝不叠楼催更。"
+            "欧洲旅途轻量模式（12/14 至 01/09）：词汇 Bot 每天 1 轮 5 题（3 汉字读音 + 2 纯假名副词），语法 Bot 每天 1 轮 2 题（围绕当日 1 条新语法），绝不叠楼催更。"
             if is_travel_light
-            else "常态轻量节奏：词汇 Bot 每天 2 轮各 1 分钟（09:00 / 15:00 PT，每轮 3 到 4 题）；语法 Bot 每天 1 次 1 分钟轻提醒（13:30 PT）。"
+            else "常态充实节奏：词汇 Bot 每天 3 轮（09:00 / 14:00 / 19:00 PT，每轮 6 到 8 题，全天 18 到 24 题）；语法 Bot 每天 2 轮（11:30 午间巩固今日新语法 3 到 4 题 + 20:00 晚间复查近日巩固与红语法 3 到 4 题）。"
         )
         word_bullets = [
             f"  - `{it['word']}`（{it['src']} | 规律提示：{it['rule']}）"
@@ -1531,40 +1620,46 @@ def write_cloud_grok_brief(state: dict) -> None:
             f"  - `{g['point']}`：{g['meaning']}" + (f"（接续：{g['hook']}）" if g["hook"] else "")
             for g in formatted_light_grammar
         ] or ["  - `〜ざるを得ない`：心里不情愿但客观形势逼着不得不做", "  - `〜わけにはいかない`：顾及情理责任不能这么做"]
+        rev_gram_bullets = [
+            f"  - `{g['point']}`：{g['meaning']}" + (f"（接续：{g['hook']}）" if g["hook"] else "")
+            for g in formatted_review_grammar
+        ]
         lines = [
-            "# JLPT N2 总导演云端实时指令单 · Grok 轻量 1 分钟执行版（Zero-PII Cloud Live Brief）",
+            "# JLPT N2 总导演云端实时指令单 · Grok 高频快抽执行版（Zero-PII Cloud Live Brief）",
             "",
             f"- **基准学习日**：`{study_date_str}`（N2 第 `{n2_day_num}` 天 · 距 `{brief_obj['exam_date']}` 正式 N2 考期还剩 `{brief_obj['days_left']}` 天）",
             f"- **当前所属阶段**：{n2_stage_name}",
             f"- **今日推送节律**：{cadence_txt}",
             f"- **云端自动合流更新时间**：`{brief_obj['updated_at']}`",
-            "- **总导演定位红线（铁律）**：Antigravity + 手机 App 负责唯一打卡圆相、总账与长对话真听力；ChatGPT（未来 Gemini）负责全程 N3〜N5 简单日语走路聊深挖新语法；**Grok 只做 1 分钟轻快考词读音 + 1 分钟极简语法轻提醒，严禁出难题、严禁长阅读、严禁抢新语法深讲。**",
+            "- **总导演定位红线（铁律）**：Antigravity + 手机 App 负责唯一打卡圆相、总账、听写精听与随身听；ChatGPT（未来 Gemini）负责全程 N3〜N5 简单日语互动/走路聊深挖新语法；**Grok 负责每天 3 轮词读音与假名副词快抽 + 每天 2 轮语法微测巩固（与 App《今日新语法》100% 同源对齐），一次一题、节奏明快，严禁 200 字长阅读与偏难怪题。**",
             "",
             "## 一、 Grok N2 四大硬目标（2026-12-06 至 2027-07-04）",
             *[f"- {t}" for t in grok_targets],
             "",
-            "## 二、 Grok N2 编制定案（2 轻快激活 + 3 休眠减法 + 1 后台回流）",
-            "- **✅ 主力激活 ① `3. JLPT 词汇 Bot`**：专攻「汉字精准平假名读音快抽（70%，抓长音/促音/清浊音，答完一句话用普通话/粤语/上海话音读规律点破，题干严禁标假名）」+「纯假名副词一秒画面（30%）」。严禁考中文母语者一眼看懂的汉字字义。",
-            "- **✅ 轻量激活 ② `1. JLPT 语法 Bot`**：彻底转型为「1 分钟记忆轻提醒」。只帮他晃一眼今天新学的 1 到 2 条 N2 语法（或 3 天前旧语法）+ 1 道 5 秒秒答轻测，**严禁出易混四选一长难题**。",
+            "## 二、 Grok N2 编制定案（2 主力激活 + 3 休眠减法 + 1 后台回流）",
+            "- **✅ 主力激活 ① `3. JLPT 词汇 Bot`**：常态每天 **3 轮**（`09:00 / 14:00 / 19:00 PT`），每轮 **6 到 8 题**（约 2 到 3 分钟，全天 **18 到 24 题**）。固定配比「汉字精准平假名读音（70%，抓长音/促音/清浊音，答完一句话用普通话/粤语/上海话音读规律点破，题干严禁标假名）」+「纯假名副词与复合动词一秒画面（30%）」。严禁考中文一眼看懂的汉字字义。",
+            "- **✅ 主力激活 ② `1. JLPT 语法 Bot`**：常态每天 **2 轮**（`11:30 / 20:00 PT`），每轮 **3 到 4 题**（约 2 到 3 分钟，全天 **6 到 8 题**）。午间轮紧扣与 App《今日新语法》完全一致的当日新语法（先 2 句画面与接续，再出短句接续填空与轻快二选一辨析）；晚间轮复查今日巩固复习与近 3 天红语法。**严禁出 200 字长阅读与复杂易混四选一难题**。",
             "- **⏸️ 休眠减负**：`2. JLPT 单词变形 Bot`、`4. JLPT 听力 Bot`、`5. JLPT 日本文化 Bot` 全部休眠，不刷屏、不制造多头欠账。",
-            "- **🔄 后台协调 `0. JLPT 群`**：早 `07:30 PT` 读取本指令单分发给 2 个激活 Bot；晚 `20:45 PT` 汇总当日读错的读音词与轻提醒结果回流总账。",
+            "- **🔄 后台协调 `0. JLPT 群`**：早 `07:30 PT` 读取本指令单分发给 2 个激活 Bot；晚 `20:45 PT` 汇总当日读错词与语法战绩回流总账。",
             "",
-            "## 三、 今日 `3. JLPT 词汇 Bot` 优先抽查池（8 词 · 每次只抽 3 到 4 题）",
+            f"## 三、 今日 `3. JLPT 词汇 Bot` 优先抽查池（{len(n2_reading_targets)} 词 · 每天 3 轮，每轮 6 到 8 题）",
             *word_bullets,
             f"- **🔴 历史待清红词（优先复抽）**：{join_or_none(v_b['red'])}",
             f"- **🟢 已过关免考（3/3，14 天内严禁重复出题）**：{join_or_none(v_b['green'][:40])}" + (f" 等共 {len(v_b['green'])} 词" if len(v_b["green"]) > 40 else ""),
             "",
-            "## 四、 今日 `1. JLPT 语法 Bot` 1 分钟轻提醒池（绝不出难题）",
+            "## 四、 今日 `1. JLPT 语法 Bot` 两轮巩固池（与 App《今日新语法》100% 一致）",
+            "### 午间第 1 轮（11:30 PT · 今日新语法，每条 1 道接续填空 + 1 道二选一辨析，共 3 到 4 题）",
             *gram_bullets,
-            f"- **🔴 N2 待补轻提醒池**：{join_or_none(n2_g_b['red'])}",
+            *(["", "### 晚间第 2 轮（20:00 PT · 今日巩固复习 + 近日红语法回访，共 3 到 4 题）", *rev_gram_bullets] if rev_gram_bullets else []),
+            f"- **🔴 N2 待补红语法池（晚间轮优先复测）**：{join_or_none(n2_g_b['red'])}",
             f"- **🟢 N2 已稳过免提醒**：{join_or_none(n2_g_b['green'])}",
-            f"- **🔁 近 14 天 ChatGPT 走路聊联动**：稳过 {join_or_none((gpt_sum_live.get('ok') or [])[-8:])} | 待补 {join_or_none((gpt_sum_live.get('weak') or [])[-8:])}",
+            f"- **🔁 近 14 天 ChatGPT 互动/走路聊联动**：稳过 {join_or_none((gpt_sum_live.get('ok') or [])[-8:])} | 待补 {join_or_none((gpt_sum_live.get('weak') or [])[-8:])}",
             f"- **🔁 近 14 天 Grok 战绩回流**：稳过 {len(grok_sum_live.get('ok') or [])} 项 | 待补优先复抽 {join_or_none((grok_sum_live.get('weak') or [])[-10:])}",
             "",
             "## 五、 210 天三阶段 Grok 演进路线（2026-12-06 至 2027-07-04）",
-            "1. **阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）**：清完 N3 遗留高频读音坑 + N2 第一批高频职场财经汉字词读音；每日 1 分钟晃一眼新语法；`12/14 至 01/09` 欧洲旅途自动减半为每天 1 轮共 1 分钟。",
-            "2. **阶段二 · 易混读音与耳聋词狙击期（2027-03 至 2027-05）**：专打手机 App「纯日深聊」和长对话里点出来的真实耳聋词 + 长短音/浊音对立词；每周 3 次 1 分钟近似句型一句话轻对比。",
-            "3. **阶段三 · 考前 30 天轻快保温期（2027-06 至 2027-07-04）**：只抽历史顽固读音红名单与高频接续快闪，每次 30 秒到 1 分钟收尾，把精力留给真题模考。",
+            "1. **阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）**：清完 N3 遗留高频读音坑 + N2 高频职场财经词与纯假名副词；每日 2 轮紧扣新语法与近日巩固；`12/14 至 01/09` 欧洲旅途自动切为词汇 1 轮 5 题 + 语法 1 轮 2 题。",
+            "2. **阶段二 · 易混读音与耳聋词狙击期（2027-03 至 2027-05）**：专打手机 App 听写精听与随身听点出来的真实耳聋词 + 长短音/浊音对立词；晚间轮加入近似 N2 句型轻快二选一对比。",
+            "3. **阶段三 · 考前 30 天轻快保温期（2027-06 至 2027-07-04）**：只抽历史顽固读音红名单与高频接续快闪，把主要精力留给真题模考。",
             "",
             "## 六、 每日回流给总导演的双通道（20:45 PT）",
             "- **通道 1（Google Drive 外脑总日志）**：将当日简报按固定格式追加写入 Google Doc《N2 外脑学习日志（GPT · Gemini · Grok 同步给总导演）》：",

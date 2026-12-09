@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-08",
-  "generated_at_pt": "2026-12-08 22:32 PT",
+  "generated_at_pt": "2026-12-08 23:01 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -270,7 +270,7 @@
     "hint": "每天只精听 2 篇 10 到 15 秒短对话（逐句必做听写 + 盲听验收），听准 24 词且正确率 ≥70% 自动解锁 N2 分段精听"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-08 22:32 PT",
+    "updated_at_pt": "2026-12-08 23:01 PT",
     "deep_chapters_7d": 18,
     "skimmed_chapters_7d": 2,
     "skipped_chapters_7d": 0,
@@ -493,7 +493,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-08T22:32-0800"
+    "updated_at_pt": "2026-12-08T23:01-0800"
   },
   "daily_ledger": [
     {
@@ -598,11 +598,11 @@
       "词汇": 6,
       "听力": 2
     },
-    "overlap_vs_yesterday": 4,
-    "fresh_total_pct": 69,
+    "overlap_vs_yesterday": 3,
+    "fresh_total_pct": 77,
     "grammar_count": 4,
-    "grammar_fresh_count": 2,
-    "grammar_fresh_pct": 50,
+    "grammar_fresh_count": 3,
+    "grammar_fresh_pct": 75,
     "bounced_clean_count": 0,
     "bounced_clean": [],
     "untouched_verbatim_repeat_count": 0,
@@ -614,13 +614,13 @@
   "variant_runway": {
     "verified": true,
     "safety_runway_target": 2,
-    "n3_exhausted_0_unseen": 13,
+    "n3_exhausted_0_unseen": 14,
     "n3_listening_under2": 6,
     "n3_henkei_low_streak_under2": 4,
     "n2_upcoming_window_max_day": 25,
     "n2_upcoming_under2": 3,
     "n2_long_listening_unseen": 14,
-    "n2_kanji_reading_unseen": 19,
+    "n2_kanji_reading_unseen": 17,
     "jpdeep_runway_days": 5,
     "status": "REFILL_QUEUED"
   }

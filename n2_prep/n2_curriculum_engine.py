@@ -1449,6 +1449,269 @@ def _tag_listening_task(p: dict[str, Any], task_type: str) -> dict[str, Any]:
     return c
 
 
+def get_today_canonical_n2_grammar_plan(
+    n2_day: int,
+    grammar_pool: list[dict[str, Any]],
+    n2_status_map: dict[str, dict[str, Any]],
+    is_travel_floor: bool = False,
+    is_final_sprint: bool = False,
+    study_date_tag: str = "",
+) -> dict[str, Any]:
+    """
+    SINGLE SOURCE OF TRUTH for today's JLPT N2 daily grammar plan across:
+      1) Mobile App Quiz Deck (teach_first gates + quiz review slots)
+      2) Mobile App 「今日新语法」 sheet & header count
+      3) ChatGPT / Gemini prompts
+      4) Grok daily brief (grok_daily_brief.md / .json) & Google Drive Master Doc/Sheet
+
+    Crystal-clear daily rhythm (zero split-brain, zero surprise rogue teach gates):
+      - Normal day: 2 New N2 Grammar + 2 Review Grammar (4 total)
+      - Europe Travel floor: 1 New N2 Grammar + 1 Review Grammar (2 total)
+      - Final 21-day sprint: 2 Priority/New N2 Grammar + 4 Review Grammar (6 total)
+
+    Invariants:
+      1. `new_grammar` picks today's syllabus day items not yet green/clean-yesterday,
+         then fills remaining `new_quota` strictly in ascending syllabus order `(day, id)`
+         from brand-new unseen (`gray`) points (or items first started today so mid-day
+         rebuilds never drift).
+      2. `review_grammar` ONLY picks from previously attempted/unlocked items (never
+         sneaking an unannounced brand-new `gray` item into review when any learned
+         item exists).
+    """
+    try:
+        from fsrs_engine import item_retrievability_on_day
+    except Exception:
+        item_retrievability_on_day = None
+
+    raw_day = max(1, int(n2_day or 1))
+    clamped_day = max(1, min(90, raw_day))
+    day_tag = (
+        str(study_date_tag or "").replace("-", "")[:8]
+        or (N2_START_DATE + datetime.timedelta(days=max(0, raw_day - 1))).strftime("%Y%m%d")
+    )
+
+    if is_travel_floor:
+        new_quota = 1
+        n2_gram_budget = 2
+    elif is_final_sprint:
+        new_quota = 2
+        n2_gram_budget = 6
+    else:
+        new_quota = 2
+        n2_gram_budget = 4
+    review_quota = max(0, n2_gram_budget - new_quota)
+
+    by_id = {str(p.get("id") or ""): p for p in grammar_pool if isinstance(p, dict) and p.get("id")}
+
+    def _pt_key(p: dict[str, Any]) -> str:
+        return str(p.get("point_key") or p.get("point") or "")
+
+    def _item_meta(p: dict[str, Any]) -> dict[str, Any]:
+        st_obj = n2_status_map.get(_pt_key(p)) or {}
+        st = str(st_obj.get("status") or "gray")
+        streak_n = int(st_obj.get("streak") or 0)
+        ok_d = str(st_obj.get("last_ok_date") or "").replace("-", "")[:8]
+        ng_d = str(st_obj.get("last_ng_date") or "").replace("-", "")[:8]
+        last_seen_d = max(ok_d, ng_d)
+        dsl_n = 999
+        if last_seen_d and len(last_seen_d) == 8 and last_seen_d.isdigit() and len(day_tag) == 8 and day_tag.isdigit():
+            try:
+                d_cur = datetime.date(int(day_tag[:4]), int(day_tag[4:6]), int(day_tag[6:8]))
+                d_prev = datetime.date(int(last_seen_d[:4]), int(last_seen_d[4:6]), int(last_seen_d[6:8]))
+                dsl_n = max(0, (d_cur - d_prev).days)
+            except Exception:
+                dsl_n = 2
+        clean_yesterday = bool(streak_n >= 1 and ok_d and (not ng_d or ok_d > ng_d) and dsl_n == 1)
+        started_today = bool(last_seen_d == day_tag and st != "green" and streak_n <= 1)
+        if item_retrievability_on_day is not None and st_obj:
+            r_now, overdue, _s = item_retrievability_on_day(st_obj, day_tag)
+            is_fsrs_due = (overdue >= 0) or (r_now <= 0.88)
+        else:
+            r_now, overdue, is_fsrs_due = 0.5, 0, (st != "green")
+        return {
+            "st": st,
+            "streak": streak_n,
+            "ok_d": ok_d,
+            "ng_d": ng_d,
+            "last_seen_d": last_seen_d,
+            "dsl_n": dsl_n,
+            "clean_yesterday": clean_yesterday,
+            "started_today": started_today,
+            "r_now": r_now,
+            "overdue": overdue,
+            "is_fsrs_due": is_fsrs_due,
+        }
+
+    new_items: list[dict[str, Any]] = []
+    chosen_ids: set[str] = set()
+
+    def _pick_new(p: dict[str, Any]) -> None:
+        gid = str(p.get("id") or "")
+        if gid and gid not in chosen_ids and len(new_items) < new_quota:
+            new_items.append(p)
+            chosen_ids.add(gid)
+
+    # Pass 1: Today's scheduled syllabus items not yet green and not cleanly passed yesterday
+    for g in get_day_new_grammar(clamped_day):
+        if len(new_items) >= new_quota:
+            break
+        cand = by_id.get(str(g.get("id") or ""))
+        if not cand:
+            continue
+        m = _item_meta(cand)
+        if m["st"] == "green" or (m["clean_yesterday"] and not is_final_sprint):
+            continue
+        _pick_new(cand)
+
+    # Pass 2: Fill remaining new_quota strictly in ascending syllabus order (day, id)
+    # from unseen (`gray`) points OR points newly started today (`day >= clamped_day` and `started_today`)
+    if len(new_items) < new_quota:
+        ordered_pool = sorted(
+            [p for p in grammar_pool if isinstance(p, dict) and p.get("id") and str(p["id"]) not in chosen_ids],
+            key=lambda x: (int(x.get("day") or 999), str(x.get("id") or "")),
+        )
+        for p in ordered_pool:
+            if len(new_items) >= new_quota:
+                break
+            m = _item_meta(p)
+            p_day = int(p.get("day") or 999)
+            if m["st"] == "gray" or (p_day >= clamped_day and m["started_today"]):
+                _pick_new(p)
+
+    # Pass 3 (Months 4-7 once all 190 N2 items have been seen at least once):
+    # Pick ungraduated red/orange first, then yellow not cleanly passed yesterday, in syllabus order
+    if len(new_items) < new_quota:
+        rem = [p for p in grammar_pool if isinstance(p, dict) and p.get("id") and str(p["id"]) not in chosen_ids]
+        rem.sort(
+            key=lambda x: (
+                0 if _item_meta(x)["st"] in ("red", "orange") else (1 if _item_meta(x)["st"] == "yellow" else 2),
+                1 if _item_meta(x)["clean_yesterday"] else 0,
+                int(x.get("day") or 999),
+                str(x.get("id") or ""),
+            )
+        )
+        for p in rem:
+            if len(new_items) >= new_quota:
+                break
+            m = _item_meta(p)
+            if m["st"] == "green":
+                continue
+            _pick_new(p)
+
+    # Review Grammar Selection (strictly separate from new_grammar; never pulls unseen gray when learned points exist!)
+    callback_ids = {str(g.get("id") or "") for g in get_day_callback_grammar(clamped_day)}
+    review_items: list[dict[str, Any]] = []
+
+    def _pick_review(p: dict[str, Any]) -> None:
+        gid = str(p.get("id") or "")
+        if gid and gid not in chosen_ids and len(review_items) < review_quota:
+            review_items.append(p)
+            chosen_ids.add(gid)
+
+    rem_pool = [p for p in grammar_pool if isinstance(p, dict) and p.get("id") and str(p["id"]) not in chosen_ids]
+
+    # Review Pass A: Unlocked (day <= clamped_day) previously attempted non-green items, not cleanly passed yesterday
+    rev_a = []
+    for p in rem_pool:
+        m = _item_meta(p)
+        if int(p.get("day") or 999) <= clamped_day and m["st"] in ("red", "orange", "yellow"):
+            if m["clean_yesterday"] and not is_final_sprint:
+                continue
+            rev_a.append((p, m))
+    rev_a.sort(
+        key=lambda pm: (
+            0 if pm[1]["st"] in ("red", "orange") else 1,
+            0 if pm[1]["dsl_n"] >= 2 else (1 if pm[1]["dsl_n"] == 0 else 2),
+            0 if str(pm[0].get("id") or "") in callback_ids else 1,
+            pm[1]["streak"],
+            -pm[1]["dsl_n"],
+            int(pm[0].get("day") or 999),
+            str(pm[0].get("id") or ""),
+        )
+    )
+    for p, _m in rev_a:
+        if len(review_items) >= review_quota:
+            break
+        _pick_review(p)
+
+    # Review Pass B: Previously seen N3-carryover red/orange/yellow items (day > clamped_day, NEVER gray, NEVER bounce clean_yesterday!)
+    if len(review_items) < review_quota:
+        rev_b = [
+            (p, _item_meta(p))
+            for p in rem_pool
+            if str(p.get("id") or "") not in chosen_ids
+            and _item_meta(p)["st"] in ("red", "orange", "yellow")
+            and not (_item_meta(p)["clean_yesterday"] and not is_final_sprint)
+        ]
+        rev_b.sort(
+            key=lambda pm: (
+                0 if pm[1]["st"] in ("red", "orange") else 1,
+                pm[1]["streak"],
+                -pm[1]["dsl_n"],
+                int(pm[0].get("day") or 999),
+                str(pm[0].get("id") or ""),
+            )
+        )
+        for p, _m in rev_b:
+            if len(review_items) >= review_quota:
+                break
+            _pick_review(p)
+
+    # Review Pass C: Unlocked (day <= clamped_day) non-gray, non-bounced items (e.g. FSRS-due green)
+    if len(review_items) < review_quota:
+        rev_c = [
+            (p, _item_meta(p))
+            for p in rem_pool
+            if str(p.get("id") or "") not in chosen_ids
+            and int(p.get("day") or 999) <= clamped_day
+            and _item_meta(p)["st"] != "gray"
+            and not (_item_meta(p)["clean_yesterday"] and not is_final_sprint)
+        ]
+        rev_c.sort(
+            key=lambda pm: (
+                1 if pm[1]["st"] == "green" else 0,
+                pm[1]["streak"],
+                -pm[1]["dsl_n"],
+                int(pm[0].get("day") or 999),
+                str(pm[0].get("id") or ""),
+            )
+        )
+        for p, _m in rev_c:
+            if len(review_items) >= review_quota:
+                break
+            _pick_review(p)
+
+    # Review Pass D (Cold-start fallback ONLY when n2_status_map has zero eligible learned items, e.g. empty unit test)
+    if len(review_items) < review_quota:
+        rev_d = [
+            p for p in rem_pool
+            if str(p.get("id") or "") not in chosen_ids
+            and _item_meta(p)["st"] != "green"
+            and not (_item_meta(p)["clean_yesterday"] and not is_final_sprint)
+        ]
+        rev_d.sort(
+            key=lambda x: (
+                0 if int(x.get("day") or 999) < clamped_day else (1 if int(x.get("day") or 999) == clamped_day else 2),
+                int(x.get("day") or 999),
+                str(x.get("id") or ""),
+            )
+        )
+        for p in rev_d:
+            if len(review_items) >= review_quota:
+                break
+            _pick_review(p)
+
+    return {
+        "n2_day": clamped_day,
+        "study_date_tag": day_tag,
+        "new_quota": new_quota,
+        "review_quota": review_quota,
+        "n2_gram_budget": n2_gram_budget,
+        "new_grammar": new_items,
+        "review_grammar": review_items,
+    }
+
+
 def select_n2_daily_quiz_deck(
     n2_day: int,
     n2_bank: list[dict[str, Any]],
@@ -1465,8 +1728,8 @@ def select_n2_daily_quiz_deck(
     """
     Build the ultra-focused July-2027 JLPT N2 daily quiz deck with 3-Stage Intensive Listening & Mandatory Dictation:
       - Stage 1 (dictation_foundation, default until 24 accurate sentence dictations @ >=70%):
-          Normal (13 cards): 4 grammar + 5 Kanji reading + 2 ultra-focused 10-15s intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
-          Travel (9 cards): 2 grammar + 3 Kanji reading + 2 intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
+          Normal (13 cards): 4 grammar (2 canonical new + 2 review) + 5 Kanji reading + 2 ultra-focused 10-15s intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
+          Travel (9 cards): 2 grammar (1 canonical new + 1 review) + 3 Kanji reading + 2 intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
       - Stage 2 (bridge_unlock, auto-unlocked once dict_ok >= 24 @ >=70%):
           Normal (13 cards): 4 grammar + 5 Kanji reading + 1 short intensive_dictation + 1 N2L segmented micro-listening (last) + 1 henkei + 1 vocab.
           Travel (9 cards): 2 grammar + 3 Kanji reading + 1 short intensive_dictation + 1 N2L segmented (last) + 1 henkei + 1 vocab.
@@ -1475,9 +1738,8 @@ def select_n2_daily_quiz_deck(
           Sprint (22 cards): 6 grammar + 6 Kanji reading + 2 short intensive_dictation + 4 N2L + 2 henkei + 2 vocab.
     """
     try:
-        from fsrs_engine import is_leech_item, item_retrievability_on_day
+        from fsrs_engine import is_leech_item
     except Exception:
-        item_retrievability_on_day = None
         is_leech_item = None
 
     raw_day = max(1, int(n2_day or 1))
@@ -1496,7 +1758,6 @@ def select_n2_daily_quiz_deck(
 
     if is_travel_floor:
         cap = 9
-        n2_gram_budget = 2
         kanji_read_quota = 3
         if ladder_stage == 1:
             long_lis_quota = 0
@@ -1507,13 +1768,11 @@ def select_n2_daily_quiz_deck(
         bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
     elif is_final_sprint:
         cap = 22
-        n2_gram_budget = 6
         kanji_read_quota = 6
         long_lis_quota = 4
         short_int_quota = 2
         bridge_quotas = {"听力": short_int_quota, "活用": 2, "词汇": 2}
     else:
-        n2_gram_budget = 4
         kanji_read_quota = 5
         if ladder_stage == 1:
             cap = 13
@@ -1558,7 +1817,6 @@ def select_n2_daily_quiz_deck(
             return 1
         return 2
 
-    by_id = {p["id"]: p for p in n2_bank}
     chosen: list[dict[str, Any]] = []
     chosen_ids: set[str] = set()
 
@@ -1580,102 +1838,19 @@ def select_n2_daily_quiz_deck(
             chosen.append(card)
             chosen_ids.add(p["id"])
 
-    # 1. Today's 1-2 brand-new N2 grammar points (Teach-First, capped strictly at 2/day so never overwhelming!)
-    # Skip points already green (3/3 mastered via verified N3 carryover) or cleanly passed yesterday.
-    gram_added = 0
-    for g in get_day_new_grammar(clamped_day):
-        if gram_added >= min(2, n2_gram_budget):
-            break
-        if g["id"] in by_id:
-            _st_obj_new = n2_status_map.get(g["point"]) or {}
-            if _status_priority_tier(_st_obj_new) in (3, 4):
-                continue
-            _add(by_id[g["id"]], is_today_new=True)
-            gram_added += 1
-    if gram_added < min(2, n2_gram_budget):
-        for p in sorted(n2_bank, key=lambda x: (abs(int(x.get("day") or 999) - clamped_day), int(x.get("day") or 999), x["id"])):
-            if gram_added >= min(2, n2_gram_budget):
-                break
-            if p["id"] in chosen_ids:
-                continue
-            _st_obj_cand = n2_status_map.get(p["point_key"]) or {}
-            if _status_priority_tier(_st_obj_cand) in (3, 4):
-                continue
-            _add(p, is_today_new=True)
-            gram_added += 1
-
-    # 2. Due spaced callbacks (+1 / +5 / +14 days) up to grammar budget (respect zero-bounceback!)
-    for g in get_day_callback_grammar(clamped_day):
-        if gram_added >= n2_gram_budget:
-            break
-        if g["id"] in by_id and g["id"] not in chosen_ids:
-            _st_cb = n2_status_map.get(g["point"]) or {}
-            if _status_priority_tier(_st_cb) in (3, 4):
-                continue
-            _add(by_id[g["id"]])
-            gram_added += 1
-
-    # 3. FSRS DSR review across unlocked N2 grammar points up to n2_gram_budget
-    unlocked = [p for p in n2_bank if p["day"] <= clamped_day and p["id"] not in chosen_ids]
-
-    def _fsrs_sort_key(p: dict[str, Any]) -> tuple:
-        st_obj = n2_status_map.get(p["point_key"]) or {}
-        st = str(st_obj.get("status") or "gray")
-        streak_n = int(st_obj.get("streak") or 0)
-        ok_d = str(st_obj.get("last_ok_date") or "").replace("-", "")[:8]
-        ng_d = str(st_obj.get("last_ng_date") or "").replace("-", "")[:8]
-        last_seen_d = max(ok_d, ng_d)
-        dsl_n = 999
-        if last_seen_d and len(last_seen_d) == 8 and last_seen_d.isdigit() and len(day_tag) == 8 and day_tag.isdigit():
-            try:
-                d_cur = datetime.date(int(day_tag[:4]), int(day_tag[4:6]), int(day_tag[6:8]))
-                d_prev = datetime.date(int(last_seen_d[:4]), int(last_seen_d[4:6]), int(last_seen_d[6:8]))
-                dsl_n = max(0, (d_cur - d_prev).days)
-            except Exception:
-                dsl_n = 2
-        clean_yesterday = bool(streak_n >= 1 and ok_d and (not ng_d or ok_d > ng_d) and dsl_n == 1)
-        if item_retrievability_on_day is not None and st_obj:
-            r_now, overdue, _s = item_retrievability_on_day(st_obj, day_tag)
-            is_fsrs_due = (overdue >= 0) or (r_now <= 0.88)
-        else:
-            r_now, overdue, is_fsrs_due = 0.5, 0, (st != "green")
-        if st in ("red", "orange"):
-            tier = 0
-        elif clean_yesterday and not is_final_sprint:
-            tier = 3
-        elif st != "green" and is_fsrs_due:
-            tier = 1
-        elif st == "green" and is_fsrs_due:
-            tier = 2
-        elif st != "green":
-            tier = 3
-        else:
-            tier = 4
-        return (tier, -dsl_n if tier == 0 else r_now, -overdue, -p["day"], p["id"])
-
-    unlocked.sort(key=_fsrs_sort_key)
-    for p in unlocked:
-        if gram_added >= n2_gram_budget:
-            break
-        if _fsrs_sort_key(p)[0] >= 3:
-            continue
-        _add(p)
-        gram_added += 1
-
-    # 3b. Fill remaining grammar budget with fresh upcoming N2 grammar points (skip green/clean_yesterday!)
-    if gram_added < n2_gram_budget:
-        upcoming = [
-            p for p in n2_bank
-            if p["day"] > clamped_day
-            and p["id"] not in chosen_ids
-            and _status_priority_tier(n2_status_map.get(p["point_key"])) not in (3, 4)
-        ]
-        upcoming.sort(key=lambda x: (int(x.get("day") or 999), x["id"]))
-        for p in upcoming:
-            if gram_added >= n2_gram_budget:
-                break
-            _add(p)
-            gram_added += 1
+    # 1-3. Single-Source-of-Truth Canonical Daily N2 Grammar Plan (exact match with 今日新语法, ChatGPT, and Grok!)
+    g_plan = get_today_canonical_n2_grammar_plan(
+        n2_day=clamped_day,
+        grammar_pool=n2_bank,
+        n2_status_map=n2_status_map,
+        is_travel_floor=is_travel_floor,
+        is_final_sprint=is_final_sprint,
+        study_date_tag=day_tag,
+    )
+    for p in g_plan["new_grammar"]:
+        _add(p, is_today_new=True)
+    for p in g_plan["review_grammar"]:
+        _add(p, is_today_new=False)
 
     # 4. Priority Pillar #1: Chinese-Speaker Kanji Reading Snipers (zero meaning-guess loophole!)
     kr_pool = list(n2_kanji_reading if n2_kanji_reading is not None else (build_n2_kanji_reading_points() if build_n2_kanji_reading_points else []))
@@ -1731,11 +1906,6 @@ def select_n2_daily_quiz_deck(
                 break
             if _status_priority_tier(lis_map.get(p["point_key"]) or lis_map.get(p["id"])) not in (3, 4):
                 _add(_tag_listening_task(p, "micro_long"))
-    for p in unlocked:
-        if len(chosen) >= cap:
-            break
-        if _fsrs_sort_key(p)[0] <= 2:
-            _add(p)
     if len(chosen) < cap:
         _spill_queues = [
             [p for p in n3_bridge_candidates if p.get("subject") == _s and p["id"] not in chosen_ids]

@@ -557,9 +557,11 @@ def get_kanji_onyomi_rule(word: str, kana: str = "") -> str:
     w = str(word or "").strip()
     if w in EXACT_ONYOMI_RULES:
         return EXACT_ONYOMI_RULES[w]
-    for chars, rule in KANJI_FAMILY_PATTERNS:
-        if any(ch in w for ch in chars):
-            return rule
+    has_okurigana = bool(w and "\u3040" <= w[-1] <= "\u309f")
+    if not has_okurigana:
+        for chars, rule in KANJI_FAMILY_PATTERNS:
+            if any(ch in w for ch in chars):
+                return rule
     if "っ" in str(kana or ""):
         return "含促音 っ：多来自古入声字遇清音发生促音化，读时中间必须顿满一拍。"
     if any(seg in str(kana or "") for seg in ("おう", "えい", "ゅう", "ょう", "うう")):

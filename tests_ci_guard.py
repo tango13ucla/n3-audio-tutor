@@ -4010,7 +4010,68 @@ def test_v151_vocab_two_mode_and_undo_guard() -> None:
     assert "voiceCoachRepeatCurrent(event)" in m_voice_stage.group(0), "Gate 61 failed: Voice prompt text must be tappable to re-ask"
     assert "vc-zh-box" in m_voice_stage.group(0), "Gate 61 failed: Voice revealed zh text must be tappable to replay"
 
-    print("[PASS 61/61] v151 Pure Two-Mode Vocab Sanctuary (普通 | 语音 + 撤销) & Tap-Text Pronunciation verified!")
+    print("[PASS 61/62] v151 Pure Two-Mode Vocab Sanctuary (普通 | 语音 + 撤销) & Tap-Text Pronunciation verified!")
+
+
+def test_v154_canonical_grammar_and_richer_grok_guard() -> None:
+    """Gate 62 (v154): Enforce 100% Single-Source-of-Truth daily N2 grammar alignment across App Quiz teach gates, 今日新语法, ChatGPT, and Grok, plus enriched 18-word Grok daily pool & 3+2 cadence."""
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
+    assert m_sw and int(m_sw.group(1)) >= 154, "Gate 62 failed: SW_CACHE_NAME must be >= n3-studio-tutor-v154"
+    assert "ng-rev-line" in bh_txt, "Gate 62 failed: build_html.py missing quiet review grammar line in 今日新语法 sheet"
+
+    eng_txt = (BASE_DIR / "n2_prep" / "n2_curriculum_engine.py").read_text(encoding="utf-8")
+    assert "def get_today_canonical_n2_grammar_plan(" in eng_txt, (
+        "Gate 62 failed: n2_curriculum_engine.py missing get_today_canonical_n2_grammar_plan"
+    )
+
+    gb_json_p = BASE_DIR / "grok_daily_brief.json"
+    gb_md_p = BASE_DIR / "grok_daily_brief.md"
+    html_p = BASE_DIR / "index.html"
+    if gb_json_p.exists() and gb_md_p.exists() and html_p.exists():
+        gb_obj = json.loads(gb_json_p.read_text(encoding="utf-8"))
+        gb_md = gb_md_p.read_text(encoding="utf-8")
+        idx_html = html_p.read_text(encoding="utf-8")
+        m_data = re.search(r"const DATA = (\{.*?\});\n", idx_html, re.S)
+        assert m_data, "Gate 62 failed: index.html missing DATA"
+        data = json.loads(m_data.group(1))
+
+        if data.get("phase") in ("n2_climb", "n1_sprint") and gb_obj.get("phase") in ("n2_climb", "n1_sprint"):
+            db = data.get("director_brief") or {}
+            gp = gb_obj.get("n2_grok_plan") or {}
+            app_new_ids = [str(x.get("id") or "") for x in (db.get("new_grammar") or [])]
+            app_rev_ids = [str(x.get("id") or "") for x in (db.get("review_grammar") or [])]
+            teach_ids = [
+                str(p.get("id") or "")
+                for p in (data.get("points") or [])
+                if p.get("subject") == "语法" and p.get("teach_first")
+            ]
+            grok_new_ids = [str(x.get("id") or "") for x in (gp.get("today_light_grammar") or [])]
+            grok_rev_ids = [str(x.get("id") or "") for x in (gp.get("today_review_grammar") or [])]
+
+            # 1. Zero rogue surprise teach gates missing from 今日新语法!
+            assert set(teach_ids) == set(app_new_ids) and len(app_new_ids) >= 1, (
+                f"Gate 62 failed: App Quiz teach_first IDs {teach_ids} != 今日新语法 IDs {app_new_ids}"
+            )
+            # 2. If same study_date, 100% App <-> Grok canonical grammar equality!
+            if str(data.get("plan_date") or "")[:10] == str(gb_obj.get("study_date") or "")[:10]:
+                assert app_new_ids == grok_new_ids, (
+                    f"Gate 62 failed: App new_grammar {app_new_ids} != Grok today_light_grammar {grok_new_ids}"
+                )
+                assert app_rev_ids == grok_rev_ids, (
+                    f"Gate 62 failed: App review_grammar {app_rev_ids} != Grok today_review_grammar {grok_rev_ids}"
+                )
+
+            # 3. Enriched Grok daily vocab pool (>=16 words incl. >=4 pure-Kana adverbs / compound verbs) & richer 3+2 cadence
+            rw = gp.get("today_reading_words") or []
+            assert len(rw) >= 16, f"Gate 62 failed: Grok daily vocab pool too sparse ({len(rw)} < 16)"
+            kana_comp = [x for x in rw if str(x.get("src") or "") in ("纯假名副词", "N2复合动词")]
+            assert len(kana_comp) >= 4, f"Gate 62 failed: Grok daily pool missing pure-Kana adverbs / compound verbs ({len(kana_comp)} < 4)"
+            assert "3 轮" in gb_md and "2 轮" in gb_md, "Gate 62 failed: grok_daily_brief.md missing upgraded 3-round vocab / 2-round grammar cadence"
+            assert "纯日深聊" not in gb_md, "Gate 62 failed: grok_daily_brief.md still mentions retired 纯日深聊"
+            assert "—" not in gb_md and "——" not in gb_md, "Gate 62 failed: em dash leaked into grok_daily_brief.md"
+
+    print("[PASS 62/62] v154 Single-Source-of-Truth Daily Grammar Alignment (App=Teach=ChatGPT=Grok) & Enriched 18-Word/3+2 Grok Cadence verified!")
 
 
 def main() -> int:
@@ -4075,7 +4136,8 @@ def main() -> int:
     test_v148_n2_new_grammar_hall_and_teach_first_guard()
     test_v149_zero_robotic_kana_beat_mnemonics_guard()
     test_v151_vocab_two_mode_and_undo_guard()
-    print("[ALL PASS] tests_ci_guard.py 61/61 gates green!")
+    test_v154_canonical_grammar_and_richer_grok_guard()
+    print("[ALL PASS] tests_ci_guard.py 62/62 gates green!")
     return 0
 
 
