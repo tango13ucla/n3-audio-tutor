@@ -1027,7 +1027,7 @@ async def detect_voice_map(ja_sentence_rate: str = "-12%") -> dict:
 
     if edge_tts is not None:
         try:
-            voices = await edge_tts.list_voices(**COMM_KWARGS)
+            voices = await asyncio.wait_for(edge_tts.list_voices(**COMM_KWARGS), timeout=20.0)
             short_names = {v.get("ShortName", "") for v in voices}
             for cand_w in ("zh-CN-YunxiNeural", "zh-CN-YunyangNeural", "en-US-BrianMultilingualNeural"):
                 if cand_w in short_names:
