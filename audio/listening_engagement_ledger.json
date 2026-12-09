@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-08 07:33 PT",
+  "updated_at_pt": "2026-12-09 03:06 PT",
   "study_date": "2026-12-08",
   "days_tracked": 25,
   "summary_7d": {
@@ -17,18 +17,18 @@
     "skimmed_chapters": 2,
     "skipped_chapters": 0,
     "unheard_chapters": 24,
-    "real_listened_min": 133.7
+    "real_listened_min": 152.5
   },
   "taste_profile": {
     "deep_favorites": [
       "成都伊藤",
+      "豆沙革命",
+      "闭店泪目",
+      "小新圣地",
+      "泪别鸽标",
+      "资本棋局",
       "浅间山庄",
-      "三亿悬案",
-      "时效成谜",
-      "巅峰隐退",
-      "常盘庄梦",
-      "松叶拉面",
-      "泡沫狂潮"
+      "三亿悬案"
     ],
     "skipped_topics": []
   },
@@ -638,7 +638,7 @@
         "skimmed": 0,
         "skipped": 0,
         "unheard": 2,
-        "real_min": 32.2,
+        "real_min": 51.0,
         "has_exact_telemetry": true
       },
       "jp_video": {
@@ -658,8 +658,8 @@
       },
       "sleep": {
         "status": "skimmed",
-        "pct": 9,
-        "sec": 45
+        "pct": 56,
+        "sec": 300
       },
       "eng_events": 6
     },
@@ -667,12 +667,12 @@
       "date": "2026-12-08",
       "radio_chapters": {
         "total": 6,
-        "deep": 0,
+        "deep": 6,
         "skimmed": 0,
         "skipped": 0,
-        "unheard": 6,
-        "real_min": 0.0,
-        "has_exact_telemetry": false
+        "unheard": 0,
+        "real_min": 39.7,
+        "has_exact_telemetry": true
       },
       "jp_video": {
         "status": "unheard",
@@ -680,10 +680,10 @@
         "sec": 0
       },
       "jp_deep": {
-        "ep_id": "",
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
+        "ep_id": "jpdeep_ep03",
+        "status": "skimmed",
+        "pct": 24,
+        "sec": 20
       },
       "gpod": {
         "heard": 0,
@@ -694,7 +694,7 @@
         "pct": 0,
         "sec": 0
       },
-      "eng_events": 0
+      "eng_events": 1
     }
   },
   "stories": {
@@ -3740,8 +3740,8 @@
       "encore_dates": [],
       "status": "deep",
       "best_cov_pct": 100,
-      "listened_sec": 711,
-      "replays": 1,
+      "listened_sec": 1401,
+      "replays": 2,
       "skips": 0,
       "avg_speed": 1.0,
       "telemetry_source": "exact",
@@ -3765,7 +3765,7 @@
       "encore_dates": [],
       "status": "deep",
       "best_cov_pct": 100,
-      "listened_sec": 445,
+      "listened_sec": 882,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
@@ -3863,13 +3863,13 @@
         "2026-12-08"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 396,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": true
     },
@@ -3888,15 +3888,15 @@
         "2026-12-08"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 449,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_v2cd_s2b": {
       "story_id": "n2_v2cd_s2b",
@@ -3913,15 +3913,15 @@
         "2026-12-08"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 384,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_v2cd_s3a": {
       "story_id": "n2_v2cd_s3a",
@@ -3938,15 +3938,15 @@
         "2026-12-08"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 300,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_v2cd_s3b": {
       "story_id": "n2_v2cd_s3b",
@@ -3963,15 +3963,15 @@
         "2026-12-08"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 374,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_v2cd_s4_world_bain": {
       "story_id": "n2_v2cd_s4_world_bain",
@@ -3988,15 +3988,15 @@
         "2026-12-08"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 478,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     }
   }
 }

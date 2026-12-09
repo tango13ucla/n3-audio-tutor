@@ -1,62 +1,49 @@
 {
-  "closed_study_day": "2026-12-07",
+  "closed_study_day": "2026-12-08",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-08T07:29:54-08:00",
-  "day_events_count": 1353,
+  "summarized_at_pt": "2026-12-09T03:06:29-08:00",
+  "day_events_count": 198,
   "missed_or_unsure_points": [
-    "友達には「飲みたいけど」「あるから」を使う",
-    "「閉める」",
-    "「撤退する」の答えを確認する",
-    "友達には「終わっていないから」を使う",
-    "「帰らないわけにはいかない」の意味を確認する",
-    "復習の結果は未確認",
-    "先生の例では「仕事が忙しいけど」「結婚式だから」を使う",
-    "「する」",
-    "「ざるを得ない」の前に動詞を入れる",
-    "「昨日の夜」と「今夜」を分ける",
-    "当時の先生の返事を確認する",
-    "「食べなざる」",
-    "「帰る」「勉強する」のない形",
-    "前の問題は「起きる」",
-    "答えと説明は「寝る」。元の会話を確認する",
-    "勉強の「復習」と「レビュー」を分ける",
-    "「するわけにはない」",
-    "理解と復習の結果は未確認",
-    "「大切な会議」「行かない」",
-    "〜ざるを得ない",
-    "V-041",
-    "工夫",
-    "象徴",
-    "うっかり",
-    "省く",
+    "〜にしたがって / 〜にしたがい",
+    "行く",
+    "金融",
+    "報道",
+    "割合",
+    "現実",
+    "T-013",
     "傾向",
-    "N2L-002",
-    "閉める",
-    "する",
-    "食べなざる"
+    "切手",
+    "N3L-020",
+    "普及",
+    "把握",
+    "気をつけて",
+    "出世"
   ],
   "missed_vocab_words": [
-    "うっかり",
+    "おまけに",
     "ぐっすり",
-    "工夫",
-    "常識",
-    "象徴",
-    "省く",
-    "傾向",
-    "懸念",
-    "落ち着く",
-    "徹底",
     "わざと",
-    "記憶",
-    "減る",
+    "傾向",
+    "徹底",
+    "省く",
+    "落ち着く",
+    "やり直す",
+    "ぎりぎり",
+    "象徴",
+    "利益",
     "いきなり",
     "いっそ",
     "いつの間にか",
-    "おまけに"
+    "すっきり",
+    "不可欠",
+    "不採算",
+    "促進",
+    "偏見",
+    "円滑"
   ],
   "external_ai_summary": {
     "chatgpt": {
-      "days": 5,
+      "days": 6,
       "ok": [
         "この一文の「行くわけにはいかない」は正しい",
         "未確認",
@@ -100,7 +87,7 @@
         "本人の文字起こし「三卡十ないは君は行かない。」は不明瞭。「参加しないわけにはいかない」の可能性を確認し、参加する必要がある場合と",
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261207"
+      "last_date": "20261208"
     },
     "grok": {
       "days": 2,
@@ -224,6 +211,24 @@
       "last_date": "20261128"
     },
     {
+      "point": "T-013",
+      "wrong_choice": "割られて",
+      "count": 4,
+      "last_date": "20261208"
+    },
+    {
+      "point": "傾向",
+      "wrong_choice": "けこう",
+      "count": 4,
+      "last_date": "20261208"
+    },
+    {
+      "point": "出世",
+      "wrong_choice": "しゅせ",
+      "count": 4,
+      "last_date": "20261208"
+    },
+    {
       "point": "ところだった",
       "wrong_choice": "消してしまったところだった",
       "count": 4,
@@ -248,18 +253,6 @@
       "last_date": "20261130"
     },
     {
-      "point": "傾向",
-      "wrong_choice": "けこう",
-      "count": 3,
-      "last_date": "20261207"
-    },
-    {
-      "point": "T-013",
-      "wrong_choice": "割って",
-      "count": 3,
-      "last_date": "20261206"
-    },
-    {
       "point": "〜からこそ",
       "wrong_choice": "ばかりに",
       "count": 3,
@@ -270,20 +263,14 @@
       "wrong_choice": "ように気がする",
       "count": 3,
       "last_date": "20261201"
-    },
-    {
-      "point": "〜おきに",
-      "wrong_choice": "うちに",
-      "count": 3,
-      "last_date": "20261130"
     }
   ],
   "leech_words": [
     {
       "word": "象徴",
-      "wrong": 23,
-      "seen": 33,
-      "err_pct": 70,
+      "wrong": 26,
+      "seen": 38,
+      "err_pct": 68,
       "status": "red"
     },
     {
@@ -301,18 +288,18 @@
       "status": "green"
     },
     {
+      "word": "わざと",
+      "wrong": 14,
+      "seen": 19,
+      "err_pct": 74,
+      "status": "red"
+    },
+    {
       "word": "ぼんやり",
       "wrong": 14,
       "seen": 24,
       "err_pct": 58,
       "status": "green"
-    },
-    {
-      "word": "わざと",
-      "wrong": 12,
-      "seen": 16,
-      "err_pct": 75,
-      "status": "red"
     },
     {
       "word": "ぼろぼろ",
@@ -408,28 +395,32 @@
       "status": "yellow"
     },
     {
-      "id": "N3L-212",
-      "point": "〜分もあれば",
+      "id": "G-020",
+      "point": "〜ごとに",
       "lapses": 5,
-      "d": 10.0,
+      "d": 9.41,
       "status": "red"
     },
     {
-      "id": "G-020",
-      "point": "〜ごとに",
+      "id": "N2L-001",
+      "point": "課題理解 · 改口与任务先后排序",
       "lapses": 5,
       "d": 9.41,
       "status": "red"
     }
   ],
   "looked_up_expressions": [
-    "chatgpt_pit",
-    "N2L-002",
-    "VAR15-L37",
-    "N2G-005",
-    "VAR14-L38"
+    "N2V-003",
+    "N3-H49",
+    "N2G-004C",
+    "VAR14-L30",
+    "N2V-001",
+    "VAR14-L09",
+    "N2R-007",
+    "VAR-V06",
+    "VAR9-14"
   ],
-  "looked_up_words_count": 41,
+  "looked_up_words_count": 64,
   "top_looked_up_words": [
     {
       "surface": "未確認",
@@ -472,6 +463,31 @@
       "last_ts": "2026-12-08T06:50:17.000Z"
     },
     {
+      "surface": "ない",
+      "count": 2,
+      "last_ts": "2026-12-09T06:18:11.000Z"
+    },
+    {
+      "surface": "道",
+      "count": 2,
+      "last_ts": "2026-12-09T06:18:25.000Z"
+    },
+    {
+      "surface": "坂",
+      "count": 2,
+      "last_ts": "2026-12-09T06:18:26.000Z"
+    },
+    {
+      "surface": "切手",
+      "count": 2,
+      "last_ts": "2026-12-09T06:21:16.000Z"
+    },
+    {
+      "surface": "気をつけて",
+      "count": 2,
+      "last_ts": "2026-12-09T06:23:14.000Z"
+    },
+    {
       "surface": "おく",
       "count": 1,
       "last_ts": "2026-11-15"
@@ -503,11 +519,6 @@
     },
     {
       "surface": "無断",
-      "count": 1,
-      "last_ts": "2026-11-15"
-    },
-    {
-      "surface": "ない",
       "count": 1,
       "last_ts": "2026-11-15"
     },
@@ -610,37 +621,30 @@
       "surface": "奪う",
       "count": 1,
       "last_ts": "2026-12-07T06:37:55Z"
-    },
-    {
-      "surface": "終わりました",
-      "count": 1,
-      "last_ts": "2026-12-07T06:38:04.000Z"
-    },
-    {
-      "surface": "さん",
-      "count": 1,
-      "last_ts": "2026-12-08T06:41:34.000Z"
-    },
-    {
-      "surface": "結構",
-      "count": 1,
-      "last_ts": "2026-12-08T06:41:38.000Z"
-    },
-    {
-      "surface": "って",
-      "count": 1,
-      "last_ts": "2026-12-08T06:46:16.000Z"
     }
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-08 07:29 PT",
+    "updated_at_pt": "2026-12-09 03:06 PT",
     "deep_chapters_7d": 18,
     "skimmed_chapters_7d": 2,
     "skipped_chapters_7d": 0,
     "unheard_chapters_7d": 24,
-    "real_listened_min_7d": 133.7,
+    "real_listened_min_7d": 145.3,
     "encore_queue_top5": [
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi14_s3a_kaiten_sushi_part1",
+          "uchi14_s3b_kaiten_sushi_part2"
+        ],
+        "short_tab": "回转寿司梦",
+        "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
+        "last_aired": "2026-12-06",
+        "status": "unheard",
+        "encore_score": 156,
+        "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
+      },
       {
         "mode": "full_encore",
         "story_ids": [
@@ -651,7 +655,7 @@
         "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -664,7 +668,7 @@
         "title": "穷出来的世界神技：一九五六大野耐一逛美国超市，悟出改写工业史的「看板方式」",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -677,7 +681,7 @@
         "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
         "last_aired": "2026-12-04",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -690,21 +694,8 @@
         "title": "一九三三年 Bruno Taut 流亡日本初见桂离宫泪流满面：结构诚实与留白比例",
         "last_aired": "2026-12-04",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi14_s3a_kaiten_sushi_part1",
-          "uchi14_s3b_kaiten_sushi_part2"
-        ],
-        "short_tab": "回转寿司梦",
-        "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
-        "last_aired": "2026-12-06",
-        "status": "unheard",
-        "encore_score": 154,
-        "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
@@ -719,5 +710,5 @@
     ],
     "skipped_topics": []
   },
-  "ever_seen_cards_count": 749
+  "ever_seen_cards_count": 762
 }
