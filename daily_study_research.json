@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-08",
-  "generated_at_pt": "2026-12-08 21:00 PT",
+  "generated_at_pt": "2026-12-08 21:41 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -273,7 +273,7 @@
     "hint": "每天只精听 2 篇 10 到 15 秒短对话（逐句必做听写 + 盲听验收），听准 24 词且正确率 ≥70% 自动解锁 N2 分段精听"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-08 21:00 PT",
+    "updated_at_pt": "2026-12-08 21:41 PT",
     "deep_chapters_7d": 18,
     "skimmed_chapters_7d": 2,
     "skipped_chapters_7d": 0,
@@ -496,7 +496,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-08T21:00-0800"
+    "updated_at_pt": "2026-12-08T21:41-0800"
   },
   "daily_ledger": [
     {

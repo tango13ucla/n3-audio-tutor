@@ -3856,23 +3856,27 @@ def test_v49_n2_triple_listening_echo_and_dual_read_guard() -> None:
 
 
 def test_v148_n2_new_grammar_hall_and_teach_first_guard() -> None:
-    """Gate 59: Guard v148 N2 Teach-First radio immunity (teachSeen), Today's New Grammar Learning Hall, clickable Director banner, and 190-item N2 Grammar Ledger examples."""
+    """Gate 59: Guard v149 Jobs x Hasui whole-app subtraction, N2 Teach Gate, airy New Grammar sheet, manual learned toggle, folded Director & 190-item N2 Grammar Ledger."""
     bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
     m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
-    assert m_sw and int(m_sw.group(1)) >= 148, "build_html.py must set SW_CACHE_NAME >= n3-studio-tutor-v148"
+    assert m_sw and int(m_sw.group(1)) >= 149, "build_html.py must set SW_CACHE_NAME >= n3-studio-tutor-v149"
     for req in (
         "teachSeen: false",
         "ps.teachSeen = true",
         "function openTodayGrammarSheet(",
+        "function toggleTodayGrammarLearned(",
+        "function toggleTodayGrammarDetail(",
+        "function toggleTeachPeek(",
         "function renderTodayGrammarCardHTML(",
         "function renderTodayGrammarMetaBtnHTML(",
         "function renderTodayGrammarDashStripHTML(",
+        "teach-n2-gate",
         "dir-open-grammar-btn",
+        "dir-more-fold",
         "gram-modal-inline-lex",
-        "teach-conn-row",
-        "Self-test 65 (v148)",
+        "Self-test 65 (v149)",
     ):
-        assert req in bh_txt, f"build_html.py missing v148 token: {req}"
+        assert req in bh_txt, f"build_html.py missing v149 token: {req}"
 
     eng_txt = (BASE_DIR / "n2_prep" / "n2_curriculum_engine.py").read_text(encoding="utf-8")
     assert '"connection": conn' in eng_txt and '"is_today_new_grammar"] = True' in eng_txt, (
@@ -3901,7 +3905,7 @@ def test_v148_n2_new_grammar_hall_and_teach_first_guard() -> None:
                 f"Today's new N2 grammar points must have teach_first=True: {[(p.get('id'), p.get('teach_first')) for p in n2_today]}"
             )
 
-    print("[PASS 59/60] v148 N2 Teach-First radio immunity, Today's New Grammar Learning Hall, clickable Director banner & 190-item N2 Grammar Ledger verified!")
+    print("[PASS 59/60] v150 Jobs x Hasui whole-app minimalist subtraction, N2 Teach Gate, airy New Grammar sheet & 190-item N2 Grammar Ledger verified!")
 
 
 def test_v149_zero_robotic_kana_beat_mnemonics_guard() -> None:

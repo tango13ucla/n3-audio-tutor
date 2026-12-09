@@ -2953,7 +2953,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v149"
+SW_CACHE_NAME = "n3-studio-tutor-v150"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -13534,64 +13534,122 @@ html = r"""<!DOCTYPE html>
     border: 1px solid var(--hairline);
     background: transparent;
   }
-  .ng-guide-line {
-    font-size: 12.5px;
+  .ng-empty-note {
+    font-size: 13px;
     line-height: 1.55;
     color: var(--ink-soft);
-    margin: 0 0 11px;
+    margin: 6px 0 14px;
     text-align: left;
   }
   .ng-card {
-    padding: 12px 13px;
+    padding: 15px 15px 14px;
     border-radius: 6px;
     background: var(--slip-bg);
     border: 1px solid var(--hairline-strong);
     border-left: 2.5px solid var(--ochre);
     box-shadow: inset 0 1px 0 var(--card-rim);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     text-align: left;
+    transition: border-left-color 0.18s ease;
   }
   .ng-card.is-review { border-left-color: var(--ink-soft); }
   .ng-card.is-done { border-left-color: var(--moss); }
   .ng-card-top {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
+    gap: 10px;
+  }
+  .ng-title-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    padding: 2px 0 0;
+    margin: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    display: block;
+    line-height: 1.42;
   }
   .ng-title {
     font-family: var(--serif-jp);
-    font-size: 16.5px;
+    font-size: 15.5px;
     font-weight: 500;
     color: var(--ink);
-    line-height: 1.35;
-    word-break: auto-phrase;
+    line-height: 1.42;
   }
-  .ng-pill {
-    flex: 0 0 auto;
-    font-size: 11px;
-    padding: 2px 7px;
-    border-radius: 5px;
-    border: 1px solid var(--hairline-strong);
-    color: var(--ink-soft);
+  .ng-part {
+    display: inline-block;
     white-space: nowrap;
   }
-  .ng-pill.new {
+  .ng-slash {
+    opacity: 0.45;
+    padding: 0 3px;
+  }
+  .ng-mark-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    line-height: 1.2;
+    padding: 5px 10px;
+    min-height: 29px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
+    background: transparent;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .ng-mark-btn.new {
     color: var(--ochre);
     border-color: var(--ochre);
   }
-  .ng-pill.done {
+  .ng-mark-btn.done {
     color: var(--moss);
     border-color: var(--moss-border);
     background: var(--moss-soft);
+    box-shadow: none;
+  }
+  .ng-mark-ring {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.4px solid currentColor;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+  }
+  .ng-acts {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .ng-acts .dir-copy-btn {
+    padding: 7px 11px;
+    min-height: 34px;
+    font-size: 12.5px;
+  }
+  .ng-detail-btn.is-open {
+    color: var(--ink);
+    border-color: var(--ink-soft);
+  }
+  .ng-detail {
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
   }
   .ng-conn {
     display: flex;
     align-items: baseline;
     gap: 6px;
     font-size: 12.5px;
-    line-height: 1.45;
+    line-height: 1.48;
     color: var(--ink);
     margin: 0 0 6px;
   }
@@ -13603,25 +13661,25 @@ html = r"""<!DOCTYPE html>
   }
   .ng-meaning {
     font-size: 13px;
-    line-height: 1.52;
+    line-height: 1.54;
     color: var(--ink);
     margin: 0 0 4px;
   }
   .ng-twin {
     font-size: 12px;
-    line-height: 1.48;
+    line-height: 1.5;
     color: var(--ink-muted);
-    margin: 0 0 8px;
+    margin: 0 0 9px;
   }
   .ng-ex-box {
-    padding-top: 8px;
+    padding-top: 9px;
     border-top: 1px dashed var(--hairline);
-    margin: 0 0 10px;
+    margin: 0;
   }
   .ng-ex-ja {
     font-family: var(--serif-jp);
     font-size: 14.5px;
-    line-height: 1.6;
+    line-height: 1.62;
     color: var(--ink);
     margin: 0 0 3px;
     word-break: auto-phrase;
@@ -13632,38 +13690,119 @@ html = r"""<!DOCTYPE html>
     color: var(--ink-soft);
     margin: 0;
   }
-  .ng-acts {
+  .ng-audio-row {
+    margin-top: 10px;
     display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
     align-items: center;
   }
-  .ng-acts .dir-copy-btn {
-    padding: 6px 10px;
-    min-height: 33px;
+  .ng-audio-row .dir-copy-btn {
+    padding: 5px 10px;
+    min-height: 30px;
     font-size: 12px;
   }
   .ng-sec-lbl {
     font-size: 11.5px;
     letter-spacing: 0.06em;
     color: var(--ink-muted);
-    margin: 12px 0 7px;
+    margin: 2px 0 10px;
     text-align: left;
   }
+  .ng-chev {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-left: 4px;
+    transition: color 0.16s ease;
+  }
+  .ng-title-btn:hover .ng-chev { color: var(--ink-soft); }
+  .ng-foot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+  }
   .ng-foot-link {
-    width: 100%;
-    margin-top: 6px;
-    padding: 9px 10px;
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
+    border: 0;
+    padding: 6px 2px;
     background: transparent;
     color: var(--ink-soft);
     font-size: 12.5px;
     font-family: var(--sans);
     cursor: pointer;
-    text-align: center;
+    text-align: left;
   }
-  .ng-foot-link:hover { color: var(--ink); border-color: var(--hairline-strong); }
+  .ng-foot-link:hover { color: var(--ink); }
+  .teach-n2-gate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px 6px 18px;
+    min-height: 220px;
+  }
+  .teach-n2-title {
+    font-family: var(--serif-jp);
+    font-size: clamp(26px, 7.2vw, 34px);
+    font-weight: 500;
+    line-height: 1.38;
+    color: var(--ink);
+    margin: 0;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .teach-n2-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 8px 0 0;
+  }
+  .teach-peek-btn {
+    margin-top: 22px;
+    border: 0;
+    background: transparent;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-family: var(--sans);
+    color: var(--ink-muted);
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: color 0.16s ease;
+  }
+  .teach-peek-btn:hover, .teach-peek-btn.open { color: var(--ink-soft); }
+  .teach-peek-panel {
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline);
+    border-left: 2.5px solid var(--ochre);
+    text-align: left;
+  }
+  .dir-more-fold {
+    margin-top: 10px;
+    text-align: left;
+  }
+  .dir-more-fold > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 8px 2px;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dir-more-fold > summary::-webkit-details-marker { display: none; }
+  .dir-more-fold > summary:hover { color: var(--ink-soft); }
+  .dir-more-body {
+    padding-top: 6px;
+  }
   .dash-gram-strip {
     width: 100%;
     box-sizing: border-box;
@@ -13671,29 +13810,37 @@ html = r"""<!DOCTYPE html>
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 10px 12px;
-    margin: 0 0 10px;
+    padding: 9px 12px;
+    margin: 0 0 8px;
     border-radius: 6px;
     background: var(--slip-bg);
-    border: 1px solid var(--hairline-strong);
+    border: 1px solid var(--hairline);
     border-left: 2.5px solid var(--ochre);
-    box-shadow: inset 0 1px 0 var(--card-rim);
     cursor: pointer;
     text-align: left;
     font-family: var(--sans);
   }
-  .dash-gram-left { min-width: 0; flex: 1; }
+  .dash-gram-left {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    overflow: hidden;
+  }
   .dash-gram-eyebrow {
+    flex: 0 0 auto;
     font-size: 11px;
     color: var(--ochre);
-    letter-spacing: 0.05em;
-    margin-bottom: 2px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
   }
   .dash-gram-names {
+    min-width: 0;
     font-family: var(--serif-jp);
-    font-size: 14px;
+    font-size: 13.5px;
     color: var(--ink);
-    line-height: 1.4;
+    line-height: 1.35;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -13701,8 +13848,15 @@ html = r"""<!DOCTYPE html>
   .dash-gram-go {
     flex: 0 0 auto;
     font-size: 12px;
-    color: var(--ink-soft);
+    color: var(--ink-muted);
     white-space: nowrap;
+  }
+  .li-exp-acts {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
   }
   .li-today-tag {
     display: inline-block;
@@ -13733,11 +13887,15 @@ html = r"""<!DOCTYPE html>
   #gram-modal-inline-lex {
     margin: 0 0 10px;
   }
+  .quiz-aux-row .aux-voice-btn .v-dot,
+  .vc-voice-dot { display: none !important; }
   @media (max-width: 390px) {
-    .ng-card { padding: 10px 11px; }
-    .ng-title { font-size: 14.5px; word-break: keep-all; overflow-wrap: break-word; }
+    .ng-card { padding: 13px 12px 12px; }
+    .ng-title { font-size: 15px; }
     .ng-ex-ja { font-size: 13.5px; }
-    .ng-acts .dir-copy-btn { padding: 6px 8px; font-size: 11.5px; }
+    .ng-acts { gap: 6px; margin-top: 10px; }
+    .ng-acts .dir-copy-btn { padding: 6px 9px; font-size: 12px; }
+    .teach-n2-gate { padding: 18px 4px 12px; min-height: 170px; }
     .teach-conn-row { padding: 6px 9px; margin-bottom: 8px; }
     .teach-conn-txt { font-size: 12.5px; }
   }
@@ -13795,8 +13953,8 @@ html = r"""<!DOCTYPE html>
     <div class="stage-wrap">
       <div id="radio-player-stage">
         <div class="meta-bar">
-          <span class="overline" id="radio-date-pill">锵锵三人行 · 文涛 · 文道 · 子东</span>
-          <span class="overline ok" id="radio-status-pill" style="flex-shrink:0;"></span>
+          <span class="overline" id="radio-date-pill">锵锵三人行</span>
+          <span class="overline ok" id="radio-status-pill" style="flex-shrink:0;cursor:pointer;" onclick="if(this.textContent==='待复盘')openRadioReview()"></span>
         </div>
 
         <div class="radio-body-wrap">
@@ -13820,7 +13978,7 @@ html = r"""<!DOCTYPE html>
 
         <div class="radio-dock">
           <button type="button" class="rv-finish-strip" id="radio-review-cta" style="display:none;" onclick="openRadioReview()">
-            <span id="radio-review-cta-txt">本集已播完 · 3 分钟收尾复盘</span>
+            <span id="radio-review-cta-txt">本集已播完</span>
             <span class="rv-finish-go">去复盘 ›</span>
           </button>
           <div class="chapter-strip" id="radio-chap-pills"></div>
@@ -21209,7 +21367,7 @@ function paintRadioSeekProgress(t, isScrubbing) {
     const radioDone = radioAudioDone && radioReviewDone;
     const pillEl = document.getElementById("radio-date-pill");
     if (pillEl) {
-      const nextPill = `锵锵三人行 · ${DATA.radio.hosts || "文涛 · 文道 · 子东"}`;
+      const nextPill = "锵锵三人行";
       if (nextPill !== lastRadioPillTxt || pillEl.textContent !== nextPill) {
         lastRadioPillTxt = nextPill;
         pillEl.textContent = nextPill;
@@ -21229,8 +21387,8 @@ function paintRadioSeekProgress(t, isScrubbing) {
     if (ctaTxtEl && radioAudioDone && !radioReviewDone) {
       const curRatio = (t || 0) / dur;
       const nextCta = (curRatio >= 0.96 || radioPlayer.ended)
-        ? "本集已播完 · 3 分钟收尾复盘"
-        : "今日已听完 · 随时可做收尾复盘";
+        ? "本集已播完"
+        : "今日已听完";
       if (nextCta !== lastRadioCtaTxt || ctaTxtEl.textContent !== nextCta) {
         lastRadioCtaTxt = nextCta;
         ctaTxtEl.textContent = nextCta;
@@ -27991,6 +28149,7 @@ function advanceNext(forceRetestCurrent) {
 function autoPlayCurrentTurn() {
   if (activeMode !== "tutor") return;
   if (viewStage === "teach") {
+    if (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") return;
     const p = getPointById(curPointId);
     if (p && p.teach.audio) playMainClip(p.teach.audio, "teach", false);
   } else if (viewStage === "quiz" && activeQuizObj) {
@@ -28374,7 +28533,7 @@ function getTodayGrammarSummaryMeta() {
   for (let i = 0; i < newList.length; i++) {
     const it = newList[i];
     const ps = it && it.id ? A.pts[it.id] : null;
-    if (ps && ps.status === "unseen" && !ps.teachSeen) {
+    if (ps && !ps.teachSeen) {
       hasUnseen = true;
       break;
     }
@@ -28455,6 +28614,52 @@ function renderTutor() {
     const _ptMain = _ptM ? _ptM[1].trim() : _ptRaw;
     const _ptSub = _ptM ? _ptM[2].trim() : "";
     const _teachConn = String((p.teach && p.teach.connection) || (p.teach && p.teach.rule ? String(p.teach.rule).split("。")[0] : "") || "").trim();
+    const _isN2Gate = (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint");
+
+    if (_isN2Gate) {
+      const _peekOpen = (typeof teachPeekOpenId !== "undefined" && teachPeekOpenId === p.id);
+      const _gptText = buildChatGptLaunchUrl("gpt_text", _ptMain);
+      const _gptVoice = buildChatGptLaunchUrl("gpt_voice", _ptMain);
+      const _peekHTML = _peekOpen
+        ? `<div class="teach-peek-panel" id="teach-peek-panel">
+            ${_teachConn ? `<div class="ng-conn"><span class="ng-tag">接续</span><span lang="ja">${escapeHtml(_teachConn)}</span></div>` : ""}
+            ${p.teach && p.teach.example_ja ? `<p class="ng-ex-ja" lang="ja">${annotateJapanese(p.teach.example_ja)}</p>` : ""}
+            ${p.teach && p.teach.zh_meaning ? `<p class="ng-ex-zh">${escapeHtml(p.teach.zh_meaning)}</p>` : ""}
+            ${p.teach && p.teach.audio ? `<div class="ng-audio-row"><button type="button" class="dir-copy-btn" id="dock-exp-btn" onclick="playMainClip('${p.teach.audio}', 'teach', true)">听讲解</button></div>` : ""}
+          </div>`
+        : "";
+      box.innerHTML = `
+        <div class="tutor-stamp right" id="tutor-st-right">我学过了</div>
+        <div class="tutor-stamp left moss-tone" id="tutor-st-left">我学过了</div>
+        <div class="meta-bar">
+          <span class="overline warm">${p.is_today_new_grammar ? "今日新语法" : escapeHtml(p.subject || "语法")}</span>
+        </div>
+
+        <div class="focal-space">
+          <div class="teach-n2-gate">
+            <h2 class="teach-n2-title" lang="ja">${formatGrammarSlashHTML(_ptMain)}</h2>
+            ${_ptSub ? `<p class="teach-n2-sub">${escapeHtml(_ptSub)}</p>` : ""}
+            <button type="button" class="teach-peek-btn${_peekOpen ? " open" : ""}" id="teach-peek-btn" aria-expanded="${_peekOpen ? "true" : "false"}" onclick="toggleTeachPeek('${escapeHtml(p.id)}', event)">${_peekOpen ? "例句 ▴" : "看一眼例句 ▾"}</button>
+            ${_peekHTML}
+          </div>
+        </div>
+
+        ${lexBoxHTML("tutor-inline-lex")}
+        <div class="action-dock">
+          <div class="tutor-aux-row" style="justify-content:space-between;">
+            <a class="dir-entry-link" id="teach-voice-btn" style="text-decoration:none" href="${escapeHtml(_gptVoice)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this, '${escapeHtml(_ptMain)}')">语音聊</a>
+            <button type="button" class="dir-entry-link" id="teach-all-gram-btn" onclick="openTodayGrammarSheet(event)">今日新语法</button>
+          </div>
+          <div class="dock-row">
+            <button type="button" class="ghost-btn" id="teach-done-btn" onclick="completeTeachCard()">我学过了</button>
+            <a class="sumi-btn" id="teach-director-btn" style="text-decoration:none" href="${escapeHtml(_gptText)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this, '${escapeHtml(_ptMain)}')"><span>去 ChatGPT 学</span></a>
+          </div>
+        </div>
+      `;
+      syncAudioButtons();
+      return;
+    }
+
     const _teachConnHTML = (_teachConn && (p.is_new_n2 || _teachConn.includes("+") || _teachConn.includes("＋")))
       ? `<div class="teach-conn-row" id="teach-conn-row"><span class="teach-conn-tag">接续</span><span class="teach-conn-txt" lang="ja">${escapeHtml(_teachConn)}</span></div>`
       : "";
@@ -28504,10 +28709,7 @@ function renderTutor() {
       <div class="action-dock">
         <div class="tutor-aux-row">
           <a class="dir-entry-link" id="teach-director-btn" style="text-decoration:none" href="${escapeHtml(buildChatGptLaunchUrl('gpt_text', _ptMain))}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this, '${escapeHtml(_ptMain)}')">去 ChatGPT 互动练 ›</a>
-          <div style="display:flex;align-items:center;gap:12px;">
-            ${(DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") ? `<button type="button" class="dir-entry-link" id="teach-all-gram-btn" onclick="openTodayGrammarSheet(event)">今日全部新语法</button>` : ""}
-            <button class="rate-btn" id="ans-spd-btn" onclick="cycleExpSpeed()">${expSpeed}x</button>
-          </div>
+          <button class="rate-btn" id="ans-spd-btn" onclick="cycleExpSpeed()">${expSpeed}x</button>
         </div>
         <div class="dock-row">
           <button class="dock-replay-btn" id="dock-exp-btn" onclick="playMainClip('${p.teach.audio}', 'teach', true)">听讲解</button>
@@ -28629,7 +28831,6 @@ function renderTutor() {
           quizAuxHTML = `<div class="quiz-aux-row">
             <span class="dict-util-hint">${resObj ? "点句中不熟词查音，全懂再进下一句" : "逐句精听 · 必做轻听写"}</span>
             <div class="quiz-aux-right">
-              <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
               <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
             </div>
           </div>`;
@@ -28669,7 +28870,6 @@ function renderTutor() {
           quizAuxHTML = `<div class="quiz-aux-row">
             <span class="dict-util-hint">逐句拆透 · 每处都要听懂</span>
             <div class="quiz-aux-right">
-              <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
               <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
             </div>
           </div>`;
@@ -28703,7 +28903,6 @@ function renderTutor() {
         quizAuxHTML = `<div class="quiz-aux-row">
           <span class="dict-util-hint">听写全准直接记分过关，有错拍 3 题后重考</span>
           <div class="quiz-aux-right">
-            <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
             <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
           </div>
         </div>`;
@@ -28750,11 +28949,10 @@ function renderTutor() {
         </div>`;
         quizAuxHTML = `<div class="quiz-aux-row">
           <button class="unsure-btn" onclick="revealWithoutGuess()">
-            <span>不确定 · 直接看讲解</span>
+            <span>不会</span>
             <span class="kbd-tag">0</span>
           </button>
           <div class="quiz-aux-right">
-            <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
             <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
           </div>
         </div>`;
@@ -28772,7 +28970,6 @@ function renderTutor() {
         quizAuxHTML = `<div class="quiz-aux-row">
           <button type="button" class="lis-micro-jump-link" id="lis-jump-q-btn" onclick="jumpToListeningQuestionChunk()">直接去选答案 ›</button>
           <div class="quiz-aux-right">
-            <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
             <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
           </div>
         </div>`;
@@ -28798,13 +28995,12 @@ function renderTutor() {
       const leftAuxHTML = mandatoryDict
         ? `<span class="dict-util-hint">${lisTask === "dictation_only" ? "听准这 1 词直接过关记分" : "先抓准 1 词，随即听选 1 / 2 / 3"}</span>`
         : `<button class="unsure-btn" onclick="revealWithoutGuess()">
-            <span>不确定 · 直接看讲解</span>
+            <span>不会</span>
             <span class="kbd-tag">0</span>
           </button>`;
       quizAuxHTML = `<div class="quiz-aux-row">
         ${leftAuxHTML}
         <div class="quiz-aux-right">
-          <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
           <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
         </div>
       </div>`;
@@ -28840,11 +29036,10 @@ function renderTutor() {
 
       quizAuxHTML = `<div class="quiz-aux-row">
           <button class="unsure-btn" onclick="revealWithoutGuess()">
-            <span>不确定 · 直接看讲解</span>
+            <span>不会</span>
             <span class="kbd-tag">0</span>
           </button>
           <div class="quiz-aux-right">
-            <button type="button" class="dir-entry-link" id="quiz-director-entry-btn" onclick="openDirectorBridgeSheet(event)">外脑</button>
             <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
             ${!activeQuizObj.is_listening ? `<button class="dock-replay-btn aux-read-btn" id="q-play-btn" onclick="playQuizQuestionAudio(activeQuizObj, true)">读题</button>` : ""}
           </div>
@@ -29572,39 +29767,121 @@ function openAllN2GrammarLedger(ev) {
   if (typeof renderDashboard === "function") renderDashboard(true);
 }
 
+let teachPeekOpenId = "";
+function toggleTeachPeek(pid, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  teachPeekOpenId = (teachPeekOpenId === pid) ? "" : String(pid || "");
+  if (activeMode === "tutor") renderTutor();
+}
+
+let expandedTodayGrammarIds = new Set();
+
+function renderTodayGrammarSheetBody() {
+  const content = document.getElementById("modal-content");
+  if (!content) return;
+  const db = DATA.director_brief || {};
+  const gm = getTodayGrammarSummaryMeta();
+  const newList = gm.newList || [];
+  const revList = gm.revList || [];
+  const showList = newList.length ? newList : revList;
+  const isRevFallback = !newList.length && revList.length > 0;
+  const listHTML = showList.length
+    ? showList.map(it => renderTodayGrammarCardHTML(it, isRevFallback)).join("")
+    : `<p class="ng-empty-note">今日暂无新语法。</p>`;
+  const totalN2 = (DATA.mastery && DATA.mastery.grammar && DATA.mastery.grammar.counts && DATA.mastery.grammar.counts.total) || 190;
+  content.innerHTML = `
+    <div class="dir-sheet-head">
+      <h3 class="dir-sheet-title">${isRevFallback ? "今日巩固语法" : "今日新语法"}</h3>
+      <span class="dir-sheet-meta">N2 第 ${db.n2_day || 1} 天</span>
+    </div>
+    ${lexBoxHTML("gram-modal-inline-lex")}
+    ${listHTML}
+    <div class="ng-foot-row">
+      <button type="button" class="ng-foot-link" id="ng-open-all-ledger-btn" onclick="openAllN2GrammarLedger(event)">全部 ${totalN2} 条 N2 语法 ›</button>
+      <button type="button" class="ng-foot-link" id="ng-open-director-btn" onclick="openDirectorBridgeSheet(event)">外脑设置 ›</button>
+    </div>
+  `;
+}
+
+function toggleTodayGrammarDetail(pid, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const key = String(pid || "");
+  if (!key) return;
+  if (expandedTodayGrammarIds.has(key)) expandedTodayGrammarIds.delete(key);
+  else expandedTodayGrammarIds.add(key);
+  const mc = document.getElementById("modal-content");
+  const prevScroll = mc ? mc.scrollTop : 0;
+  renderTodayGrammarSheetBody();
+  if (mc) mc.scrollTop = prevScroll;
+}
+
+function toggleTodayGrammarLearned(pid, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  if (!pid || !A.pts || !A.pts[pid]) return;
+  const ps = A.pts[pid];
+  const nextVal = !ps.teachSeen;
+  ps.teachSeen = nextVal;
+  if (nextVal) ps.audioPrimed = true;
+  saveAdaptiveState();
+  if (typeof scheduleCloudPush === "function") scheduleCloudPush(120);
+  const mc = document.getElementById("modal-content");
+  const prevScroll = mc ? mc.scrollTop : 0;
+  renderTodayGrammarSheetBody();
+  if (mc) mc.scrollTop = prevScroll;
+  if (activeMode === "tutor") renderTutor();
+  else renderGreenBoard();
+  if (typeof showZenToast === "function") {
+    showZenToast(nextVal ? "已标为已学" : "已取消标记");
+  }
+}
+
+function formatGrammarSlashHTML(raw) {
+  const s = String(raw || "").trim();
+  const parts = s.split(/\s*[/／]\s*/).filter(Boolean);
+  if (parts.length <= 1) return `<span class="ng-part">${escapeHtml(s)}</span>`;
+  return parts.map((p, idx) => `${idx > 0 ? '<span class="ng-slash">/</span><wbr>' : ""}<span class="ng-part">${escapeHtml(p)}</span>`).join("");
+}
+
 function renderTodayGrammarCardHTML(it, isReview) {
   const pt = String(it.point || "").trim();
   const pid = String(it.id || "");
   const ps = pid && A.pts ? A.pts[pid] : null;
-  const isDoneToday = !!(ps && ps.status === "green");
-  const isSeenToday = !!(ps && ps.teachSeen);
-  const cardCls = isDoneToday ? "ng-card is-done" : (isReview ? "ng-card is-review" : "ng-card");
-  const pillCls = isDoneToday ? "ng-pill done" : (isReview ? "ng-pill" : "ng-pill new");
-  const pillTxt = isDoneToday ? "今日已过 ✓" : (isSeenToday ? "已看讲义 · 待测" : (isReview ? "今日巩固" : "今日新学"));
+  const isMarkedLearned = !!(ps && ps.teachSeen);
+  const isOpen = expandedTodayGrammarIds.has(pid);
+  const cardCls = isMarkedLearned ? "ng-card is-done" : (isReview ? "ng-card is-review" : "ng-card");
+  const btnCls = isMarkedLearned ? "ng-mark-btn done" : (isReview ? "ng-mark-btn" : "ng-mark-btn new");
+  const btnInner = isMarkedLearned
+    ? `<span>✓ 已学</span>`
+    : `<span class="ng-mark-ring" aria-hidden="true"></span><span>标为已学</span>`;
   const audUrl = String(it.audio || it.pat_audio || "");
   const exJa = String(it.example_ja || "");
   const exZh = String(it.example_zh || "");
   const gptTextUrl = buildChatGptLaunchUrl("gpt_text", pt);
   const gptVoiceUrl = buildChatGptLaunchUrl("gpt_voice", pt);
+  const detailHTML = isOpen
+    ? `<div class="ng-detail" id="ng-detail-${escapeHtml(pid)}">
+        ${it.connection ? `<div class="ng-conn"><span class="ng-tag">接续</span><span lang="ja">${escapeHtml(it.connection)}</span></div>` : ""}
+        ${exJa ? `
+          <div class="ng-ex-box">
+            <p class="ng-ex-ja" lang="ja">${annotateJapanese(exJa)}</p>
+            ${exZh ? `<p class="ng-ex-zh">${escapeHtml(exZh)}</p>` : ""}
+          </div>` : ""}
+        ${(audUrl || exJa) ? `<div class="ng-audio-row"><button type="button" class="dir-copy-btn" data-audio="${escapeHtml(audUrl)}" data-ja="${escapeHtml(exJa || pt)}" onclick="playTodayGrammarAudio(this, event)">听讲解</button></div>` : ""}
+      </div>`
+    : "";
   return `
     <div class="${cardCls}" data-gid="${escapeHtml(pid)}">
       <div class="ng-card-top">
-        <span class="ng-title" lang="ja">${escapeHtml(pt)}</span>
-        <span class="${pillCls}">${pillTxt}</span>
+        <button type="button" class="ng-title-btn" id="ng-toggle-${escapeHtml(pid)}" aria-expanded="${isOpen ? "true" : "false"}" onclick="toggleTodayGrammarDetail('${escapeHtml(pid)}', event)">
+          <span class="ng-title" lang="ja">${formatGrammarSlashHTML(pt)}</span><span class="ng-chev" aria-hidden="true">${isOpen ? "▴" : "▾"}</span>
+        </button>
+        <button type="button" class="${btnCls}" id="ng-mark-${escapeHtml(pid)}" aria-pressed="${isMarkedLearned ? "true" : "false"}" onclick="toggleTodayGrammarLearned('${escapeHtml(pid)}', event)">${btnInner}</button>
       </div>
-      ${it.connection ? `<div class="ng-conn"><span class="ng-tag">接续</span><span lang="ja">${escapeHtml(it.connection)}</span></div>` : ""}
-      ${it.meaning ? `<p class="ng-meaning">${escapeHtml(it.meaning)}</p>` : ""}
-      ${it.vs_twin ? `<p class="ng-twin">${escapeHtml(it.vs_twin)}</p>` : ""}
-      ${exJa ? `
-        <div class="ng-ex-box">
-          <p class="ng-ex-ja" lang="ja">${annotateJapanese(exJa)}</p>
-          ${exZh ? `<p class="ng-ex-zh">${escapeHtml(exZh)}</p>` : ""}
-        </div>` : ""}
       <div class="ng-acts">
-        <button type="button" class="dir-copy-btn" data-audio="${escapeHtml(audUrl)}" data-ja="${escapeHtml(exJa || pt)}" onclick="playTodayGrammarAudio(this, event)">听讲解</button>
-        <a class="dir-copy-btn primary" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this, '${escapeHtml(pt)}')">ChatGPT 互动练</a>
+        <a class="dir-copy-btn primary" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this, '${escapeHtml(pt)}')">ChatGPT 学</a>
         <a class="dir-copy-btn" href="${escapeHtml(gptVoiceUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this, '${escapeHtml(pt)}')">语音聊</a>
       </div>
+      ${detailHTML}
     </div>`;
 }
 
@@ -29613,28 +29890,9 @@ function openTodayGrammarSheet(ev, focusId) {
   const modal = document.getElementById("app-modal");
   const content = document.getElementById("modal-content");
   if (!modal || !content) return;
-  const db = DATA.director_brief || {};
-  const gm = getTodayGrammarSummaryMeta();
-  const newList = gm.newList || [];
-  const revList = gm.revList || [];
-  const newHTML = newList.length
-    ? newList.map(it => renderTodayGrammarCardHTML(it, false)).join("")
-    : `<p class="ng-guide-line">今日暂无全新语法，重点巩固下方近期易错条目即可。</p>`;
-  const revHTML = revList.length
-    ? `<div class="ng-sec-lbl">今日同步巩固 · ${revList.length} 条</div>${revList.map(it => renderTodayGrammarCardHTML(it, true)).join("")}`
-    : "";
-  const totalN2 = (DATA.mastery && DATA.mastery.grammar && DATA.mastery.grammar.counts && DATA.mastery.grammar.counts.total) || 190;
-  content.innerHTML = `
-    <div class="dir-sheet-head">
-      <h3 class="dir-sheet-title">今日新语法</h3>
-      <span class="dir-sheet-meta">N2 第 ${db.n2_day || 1} 天 · 新学 ${newList.length} 条</span>
-    </div>
-    <p class="ng-guide-line">先在这里看懂接续和例句（点例句任意词可查发音），想开口造句点「ChatGPT 互动练」，回到「做题」会自动换句巩固。</p>
-    ${lexBoxHTML("gram-modal-inline-lex")}
-    ${newHTML}
-    ${revHTML}
-    <button type="button" class="ng-foot-link" id="ng-open-all-ledger-btn" onclick="openAllN2GrammarLedger(event)">查看全部 ${totalN2} 条 N2 语法总册 ›</button>
-  `;
+  expandedTodayGrammarIds.clear();
+  if (focusId) expandedTodayGrammarIds.add(String(focusId));
+  renderTodayGrammarSheetBody();
   showAppModal();
   if (focusId && content.querySelector) {
     const targetCard = content.querySelector(`.ng-card[data-gid="${CSS && CSS.escape ? CSS.escape(focusId) : focusId}"]`);
@@ -29653,73 +29911,70 @@ function openDirectorBridgeSheet(ev, focusGrammarOpt) {
   const gNames = (db.new_grammar || []).map(x => x.point).filter(Boolean);
   const focusList = focusGrammarOpt ? [focusGrammarOpt, ...gNames.filter(x => x !== focusGrammarOpt)].slice(0, 2) : gNames;
   const extCtx = getMergedExtAiContext();
-  const deafs = [];
-  extCtx.pitWords.slice(0, 3).forEach(w => { if (w && !deafs.includes(w)) deafs.push(w); });
-  collectLiveDeafWords(6).forEach(w => { if (w && !deafs.includes(w) && deafs.length < 6) deafs.push(w); });
   const focusArg = focusGrammarOpt ? `, '${escapeHtml(focusGrammarOpt)}'` : "";
   const gptVoiceUrl = buildChatGptLaunchUrl("gpt_voice", focusGrammarOpt);
   const gptTextUrl = buildChatGptLaunchUrl("gpt_text", focusGrammarOpt);
-  const grokSub = db.grok_cadence || "词汇 2×1 分钟 + 语法 1×1 分钟轻提醒（其余 3 个休眠 · 绝不出难题）";
   const gptPulseTxt = (extCtx.gptOk.length || extCtx.gptWeak.length)
-    ? `稳过 ${extCtx.gptOk.length} · 待补 ${extCtx.gptWeak.length}${extCtx.gptWeak.length ? `（${extCtx.gptWeak.slice(0, 3).join(" · ")}）` : ""}`
-    : (extCtx.gptNotes.length
-      ? `已收 ${extCtx.gptNotes.length} 条网盘聊录摘要 · 聊完点末尾链接即入账`
-      : "聊完点末尾「私教Appに同期する」链接，自动回流总账");
+    ? `稳过 ${extCtx.gptOk.length} · 待补 ${extCtx.gptWeak.length}`
+    : "聊完自动同步";
   const gptPulseLive = Boolean(extCtx.gptOk.length || extCtx.gptWeak.length || extCtx.gptNotes.length);
   const grokPulseTxt = (extCtx.grokOk.length || extCtx.grokWeak.length)
-    ? `稳过 ${extCtx.grokOk.length} · 待补 ${extCtx.grokWeak.length}${extCtx.grokWeak.length ? `（${extCtx.grokWeak.slice(0, 4).join(" · ")}）` : ""}`
-    : "每晚 20:45 自动回流总账与网盘日志";
+    ? `稳过 ${extCtx.grokOk.length} · 待补 ${extCtx.grokWeak.length}`
+    : "每晚自动回流";
   const gramChipsHTML = (focusList.length ? focusList : ["〜ざるを得ない", "〜わけにはいかない"])
     .map(g => `<span class="dir-gram-chip" lang="ja">${escapeHtml(g)}</span>`)
     .join("");
   content.innerHTML = `
     <div class="dir-sheet-head">
-      <h3 class="dir-sheet-title">总导演 · 外脑交接</h3>
-      <span class="dir-sheet-meta">N2 第 ${db.n2_day || 1} 天 · 距 7 月考 ${db.days_to_exam || 210} 天</span>
+      <h3 class="dir-sheet-title">外脑</h3>
+      <span class="dir-sheet-meta">N2 第 ${db.n2_day || 1} 天</span>
     </div>
     <button type="button" class="dir-gram-banner" id="dir-open-grammar-btn" onclick="openTodayGrammarSheet(event)">
       <div class="dir-gram-banner-top">
-        <span class="dir-gram-banner-lbl">今日新语法 · 点开先看接续和例句</span>
-        <span class="dir-gram-banner-cta">看讲义 ›</span>
+        <span class="dir-gram-banner-lbl">今日新语法</span>
+        <span class="dir-gram-banner-cta">打开 ›</span>
       </div>
       <div class="dir-gram-chips">${gramChipsHTML}</div>
     </button>
-    <p class="dir-summary">近期读音坑：${escapeHtml(deafs.join(" · ") || "納得 · 常識 · 懸念 · 傾向")}</p>
 
     <div class="dir-slip accent">
       <div class="dir-slip-top">
-        <span class="dir-slip-name">ChatGPT · 新语法活练（交互 UI + 简单日语）</span>
+        <span class="dir-slip-name">ChatGPT</span>
       </div>
-      <p class="dir-slip-sub">看完上方讲义后，在这里用 N3〜N5 简单日语练造句和换场景追问（建议普通模型 + Medium 思考档位，不用 Pro；途中不写网盘，全部练完统一写一次日志）。</p>
-      <div class="dir-btn-row">
-        <a class="dir-copy-btn primary" id="dir-open-gpt-text-btn" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg})">UI 互动练</a>
-        <a class="dir-copy-btn" id="dir-open-gpt-voice-btn" href="${escapeHtml(gptVoiceUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg})">走路语音聊</a>
-        <a class="dir-copy-btn" id="dir-open-gemini-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg}, '已复制全日语指令并打开 Gemini，直接粘贴即可')">Gemini</a>
+      <div class="dir-btn-row" style="margin-top:8px;">
+        <a class="dir-copy-btn primary" id="dir-open-gpt-text-btn" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg})">互动练</a>
+        <a class="dir-copy-btn" id="dir-open-gpt-voice-btn" href="${escapeHtml(gptVoiceUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg})">语音聊</a>
       </div>
-      <button type="button" class="dir-minor-link" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">复制永久记忆指令（发一次覆盖旧规则）</button>
     </div>
 
     <div class="dir-slip">
       <div class="dir-slip-top">
-        <span class="dir-slip-name">Grok · 1 分钟轻快考词</span>
-        <span class="dir-auto-pill"><span class="dir-auto-dot" aria-hidden="true"></span>每日 07:30 自动同步</span>
+        <span class="dir-slip-name">Grok</span>
+        <span class="dir-auto-pill"><span class="dir-auto-dot" aria-hidden="true"></span>每日自动同步</span>
       </div>
-      <p class="dir-slip-sub">${escapeHtml(grokSub)}。总纲与进度表已自动下发，直接上 Grok 答就行，无需手动复制。</p>
-      <p class="dir-grok-words">今日自动下发词池：${escapeHtml(deafs.join(" · ") || "納得 · 常識 · 懸念 · 傾向")}</p>
-      <div class="dir-pulse-list" id="dir-pulse-list">
-        <div class="dir-pulse-row"><span class="dir-pulse-tag${extCtx.grokOk.length || extCtx.grokWeak.length ? " live" : ""}">Grok 回流</span><span>${escapeHtml(grokPulseTxt)}</span></div>
-        <div class="dir-pulse-row"><span class="dir-pulse-tag${gptPulseLive ? " live" : ""}">GPT 回流</span><span>${escapeHtml(gptPulseTxt)}</span></div>
+      <div class="dir-pulse-list" id="dir-pulse-list" style="border-top:0;padding-top:4px;margin-top:4px;">
+        <div class="dir-pulse-row"><span class="dir-pulse-tag${extCtx.grokOk.length || extCtx.grokWeak.length ? " live" : ""}">Grok</span><span>${escapeHtml(grokPulseTxt)}</span></div>
+        <div class="dir-pulse-row"><span class="dir-pulse-tag${gptPulseLive ? " live" : ""}">GPT</span><span>${escapeHtml(gptPulseTxt)}</span></div>
       </div>
     </div>
 
-    <div class="dir-sync-box">
-      <p class="dir-sync-lbl">备用手动入账：如未点末尾链接，也可直接粘 [N2诊断] 一行进来：</p>
-      <textarea class="dir-sync-input" id="dir-diag-input" placeholder="[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜わけにはいかない | 读音坑: 納得, 常識"></textarea>
-      <div class="dir-sync-row">
-        <span class="dir-sync-status" id="dir-sync-status"></span>
-        <button type="button" class="dir-copy-btn primary" id="dir-sync-btn" onclick="parseAndSyncDirectorDiagnosis()">同步进总账</button>
+    <details class="dir-more-fold" id="dir-more-fold">
+      <summary><span>更多设置</span><span>▾</span></summary>
+      <div class="dir-more-body">
+        <div class="dir-btn-row" style="margin-bottom:8px;">
+          <a class="dir-copy-btn" id="dir-open-gemini-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg}, '已复制全日语指令并打开 Gemini，直接粘贴即可')">Gemini</a>
+          <button type="button" class="dir-copy-btn" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">复制永久指令</button>
+        </div>
+        <div class="dir-sync-box" style="margin-top:8px;padding-top:10px;">
+          <p class="dir-sync-lbl">手动粘贴 [N2诊断]</p>
+          <textarea class="dir-sync-input" id="dir-diag-input" placeholder="[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜わけにはいかない"></textarea>
+          <div class="dir-sync-row">
+            <span class="dir-sync-status" id="dir-sync-status"></span>
+            <button type="button" class="dir-copy-btn primary" id="dir-sync-btn" onclick="parseAndSyncDirectorDiagnosis()">同步进总账</button>
+          </div>
+        </div>
       </div>
-    </div>
+    </details>
   `;
   showAppModal();
 }
@@ -32208,7 +32463,7 @@ function buildVocabCardInnerHTML(word, sess, isUnderPreview) {
   const earOrbHTML = (earFirst && !vcRevealed)
     ? `<div class="vc-ear-orb-wrap" id="vc-ear-orb-wrap">
         <button type="button" class="vc-ear-orb" id="vc-ear-orb-btn" aria-label="重听盲听读音" onclick="replayVocabAudio(event)">${earSvg}</button>
-        <span class="vc-ear-hint">先听音辨词 · 轻点卡片掀字</span>
+        <span class="vc-ear-hint">轻点掀字</span>
       </div>`
     : "";
 
@@ -32309,7 +32564,7 @@ function renderVocabStage() {
     : (isGradEar ? "听懂毕业" : (earFirst ? "听出来了" : (kanaRecall ? "想起毕业" : (isKanjiCard ? "读准了" : "记住"))));
   const metaDotsHTML = fastScreen ? `<span>1次过</span>` : renderStreakDotsHTML(eff.streak);
   const isN2TrackPhase = DATA.phase === "n2_climb" || DATA.phase === "n1_sprint";
-  const trackBtnLbl = vcEarTrackMode === "ear" ? "纯盲听" : (vcEarTrackMode === "read" ? "看字考音" : "双轨听词");
+  const trackBtnLbl = vcEarTrackMode === "ear" ? "纯听" : (vcEarTrackMode === "read" ? "看字" : "双轨");
   const showVocabMic = JA_ASR.supported();
   const isLeechWord = Array.isArray(DATA.leech_words) && DATA.leech_words.includes(card.word);
   const metaLabelHTML = `${escapeHtml(leftLabel)}${isLeechWord ? `<span class="vc-leech-cue"><span class="vc-leech-dot"></span>换角度记</span>` : ""}`;
@@ -32415,12 +32670,12 @@ function renderVocabStage() {
     </div>
 
     <div class="vc-aux-row" id="vc-aux-row">
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
         <button type="button" class="vc-aux-btn seal" id="vc-seal-btn" onclick="triggerVocabAction('up')">太熟</button>
         ${isN2TrackPhase ? `<button type="button" class="vc-track-toggle${vcEarTrackMode === "ear" ? " on" : ""}" id="vc-ear-track-btn" onclick="cycleVocabEarTrack(event)">${trackBtnLbl}</button>` : ""}
       </div>
       <div class="vc-aux-right">
-        <button type="button" class="vc-aux-btn voice-entry" id="vc-voice-mode-btn" onclick="switchVocabPracticeMode('voice', event)"><span class="vc-voice-dot" aria-hidden="true"></span>语音对考</button>
+        <button type="button" class="vc-aux-btn voice-entry" id="vc-voice-mode-btn" onclick="switchVocabPracticeMode('voice', event)"><span class="vc-voice-dot" aria-hidden="true"></span>语音</button>
         ${showVocabMic ? `<button type="button" class="vc-aux-btn mic-btn" id="vc-mic-btn" onclick="toggleVocabMicCheck(event)">试读</button>` : ""}
         <button type="button" class="vc-aux-btn replay" id="vc-replay-btn" onclick="replayVocabAudio(event)">重听</button>
       </div>
@@ -38779,6 +39034,16 @@ function openDashToolsSheet() {
     </button>`);
   }
 
+  if (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") {
+    rows.push(`<button type="button" class="dash-tool-row" id="dash-director-row" onclick="openDirectorBridgeSheet(event)">
+      <div class="dash-tool-main">
+        <div class="dash-tool-title">外脑学习</div>
+        <div class="dash-tool-sub">ChatGPT · Grok 同步</div>
+      </div>
+      <span class="dash-tool-go">打开 ›</span>
+    </button>`);
+  }
+
   mc.innerHTML = `
     <h3 class="modal-h">专项练习</h3>
     <div class="dash-tool-list">${rows.join("")}</div>
@@ -38843,10 +39108,9 @@ function renderDashboard(forceRefresh) {
     const vistaSig = `${DATA.plan_date}|${dLeft}|${n2DayNum}|${totalDoneAll}|${totalAllItems}|${totalWip2}|${drHealthCrit ? 1 : 0}|${hasPendingTool ? 1 : 0}`;
     if (forceRefresh || !roiEl.innerHTML || vistaSig !== lastDashVistaSig) {
       lastDashVistaSig = vistaSig;
-      const wipStr = totalWip2 > 0 ? ` · 临门 ${totalWip2}` : "";
       const examLead = isExamDay
-        ? "<b>今日开考</b> · 轻装上阵 ›"
-        : `每日研判${wipStr} ›`;
+        ? "<b>今日开考</b> ›"
+        : "每日研判 ›";
       const totalJourneyDays = isN2 ? Math.max(210, n2DayNum + dLeft - 1) : Math.max(30, dLeft + 15);
       const journeyPct = isExamDay ? 98 : Math.max(4, Math.min(96, Math.round(((totalJourneyDays - dLeft) / Math.max(1, totalJourneyDays)) * 100)));
       const rakkanGlyph = isN1 ? "一" : (isN2 ? "二" : "三");
@@ -38904,11 +39168,10 @@ function renderDashboard(forceRefresh) {
       roiEl.innerHTML = `
         <div class="dash-zen-head">
           <button type="button" class="dash-zen-focus" id="dash-research-btn" onclick="openDailyResearchSheet()" aria-label="打开每日学习研判">
-            <span class="dash-tool-dot${drHealthCrit ? " crit" : ""}" aria-hidden="true"></span>
+            ${drHealthCrit ? '<span class="dash-tool-dot crit" aria-hidden="true"></span>' : ''}
             <span class="dz-txt">${examLead}</span>
           </button>
           <button type="button" class="dash-tool-trigger" id="dash-tools-btn" onclick="openDashToolsSheet()" aria-label="打开专项练习">
-            ${hasPendingTool ? '<span class="dash-tool-dot warn" aria-hidden="true"></span>' : ''}
             <span>专项练习</span>
             <svg class="dash-tool-chev" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.4L6 7.9L9.5 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -39127,13 +39390,26 @@ function playLedgerSub(ev, cgid, slot, btnEl) {
   playLedgerClip(url, fb, btnEl, null);
 }
 
-function buildLedgerExtraHTML(it) {
+function buildLedgerExtraHTML(it, idxOpt) {
   if (!it) return "";
-  const noteHTML = (it.note || it.family)
-    ? `<div class="li-note">${escapeHtml([it.family, it.note].filter(Boolean).join(" · "))}</div>`
+  const rowIdx = (typeof idxOpt === "number" && idxOpt >= 0) ? idxOpt : expandedPt;
+  const isN2Gram = (dashMod === "grammar" && (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") && it.connection);
+  const noteText = isN2Gram
+    ? `接续：${it.connection}`
+    : [it.family, it.note].filter(Boolean).join(" · ");
+  const noteHTML = noteText
+    ? `<div class="li-note">${escapeHtml(noteText)}</div>`
     : "";
   let exHTML = "";
   let gaBarHTML = "";
+  const canSpeak = !!(it.audio || (Array.isArray(it.pat_seq) && it.pat_seq.length) || dashMod === "vocab" || DATA.words[it.name]);
+  const expActs = [];
+  if (canSpeak && typeof rowIdx === "number" && rowIdx >= 0) {
+    expActs.push(`<button type="button" class="li-act" onclick="speakLedgerRow(${rowIdx}, event)">听音</button>`);
+  }
+  if (it.point_id) {
+    expActs.push(`<button type="button" class="li-act" onclick="event.stopPropagation();jumpToPointById('${it.point_id}')">练习</button>`);
+  }
   if (dashMod === "grammar" && it.gid) {
     const splitKids = Array.isArray(GA_SPLIT_MAP[it.gid]) ? GA_SPLIT_MAP[it.gid] : null;
     const gaEff = splitKids ? getEffectiveParentGA(it.gid) : getEffectiveGA(it.gid);
@@ -39190,6 +39466,7 @@ function buildLedgerExtraHTML(it) {
       </button>`;
     }
   }
+  const actsHTML = expActs.length ? `<div class="li-exp-acts">${expActs.join("")}</div>` : "";
   const liClinic = findClinicForText(it.gid || it.point_id || "", it.name || "", dashMod);
   const clinicBtnHTML = liClinic
     ? `<button type="button" class="kb-li-btn" onclick="event.stopPropagation();openBlackboardClinic('${liClinic.id}')">
@@ -39198,7 +39475,7 @@ function buildLedgerExtraHTML(it) {
         <span class="kb-entry-arr">›</span>
       </button>`
     : "";
-  return noteHTML + exHTML + clinicBtnHTML + gaBarHTML;
+  return noteHTML + exHTML + actsHTML + clinicBtnHTML + gaBarHTML;
 }
 
 function togglePtNote(i) {
@@ -39212,7 +39489,7 @@ function togglePtNote(i) {
     }
     if (expandedPt !== null && expandedPt >= 0 && expandedPt < listEl.children.length) {
       const nextSlot = listEl.children[expandedPt].querySelector && listEl.children[expandedPt].querySelector(".li-extra");
-      if (nextSlot) nextSlot.innerHTML = buildLedgerExtraHTML(lastLedgerItems[expandedPt]);
+      if (nextSlot) nextSlot.innerHTML = buildLedgerExtraHTML(lastLedgerItems[expandedPt], expandedPt);
     }
     return;
   }
@@ -39257,10 +39534,10 @@ function renderTodayGrammarDashStripHTML() {
   return `
     <button type="button" class="dash-gram-strip" id="dash-today-gram-strip" onclick="openTodayGrammarSheet(event)">
       <div class="dash-gram-left">
-        <div class="dash-gram-eyebrow">今日新语法 · 点开看接续与例句</div>
-        <div class="dash-gram-names" lang="ja">${escapeHtml(names)}</div>
+        <span class="dash-gram-eyebrow">今日新语法</span>
+        <span class="dash-gram-names" lang="ja">${escapeHtml(names)}</span>
       </div>
-      <span class="dash-gram-go">打开讲义 ›</span>
+      <span class="dash-gram-go">›</span>
     </button>
   `;
 }
@@ -39268,7 +39545,6 @@ function renderTodayGrammarDashStripHTML() {
 let ledgerRenderSeq = 0;
 
 function buildLedgerRowHTML(it, i) {
-  const canSpeak = !!(it.audio || (Array.isArray(it.pat_seq) && it.pat_seq.length) || dashMod === "vocab" || DATA.words[it.name]);
   const bkt = getDashBucket(it);
   const stNum = (it.streak != null && it.streak !== "")
     ? Math.max(0, Math.min(3, Number(it.streak)))
@@ -39283,7 +39559,7 @@ function buildLedgerRowHTML(it, i) {
   const lastD = bkt === "done" ? getEffectiveItemLastDate(it) : "";
   const dStale = lastD ? daysSinceTag(lastD) : 0;
   const staleHTML = (bkt === "done" && dStale >= 10) ? `<span class="li-stale">${dStale}天前·抽查</span>` : "";
-  const extraHTML = expandedPt === i ? buildLedgerExtraHTML(it) : "";
+  const extraHTML = expandedPt === i ? buildLedgerExtraHTML(it, i) : "";
   return `
     <div class="ledger-item" onclick="togglePtNote(${i})">
       <div class="li-row">
@@ -39301,8 +39577,6 @@ function buildLedgerRowHTML(it, i) {
           <span class="li-sub">${escapeHtml(it.sub)}</span>
           ${staleHTML}
           <span class="li-streak ${stCls}" title="${stNum}/3" aria-label="${stNum}/3"><span class="li-pip${stNum >= 1 ? " on" : ""}"></span><span class="li-pip${stNum >= 2 ? " on" : ""}"></span><span class="li-pip${stNum >= 3 ? " on" : ""}"></span></span>
-          ${canSpeak ? `<button type="button" class="li-act" onclick="speakLedgerRow(${i}, event)">听音</button>` : ""}
-          ${it.point_id ? `<button type="button" class="li-act" onclick="event.stopPropagation();jumpToPointById('${it.point_id}')">练习</button>` : ""}
         </div>
       </div>
       <div class="li-extra">${extraHTML}</div>
@@ -43954,8 +44228,8 @@ sb.switchMode('vocab');
 sb.switchVocabSubMode('vocab');
 sb.switchVocabPracticeMode('card');
 const cardModeHtml29 = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
-if (!cardModeHtml29.includes('id="vc-voice-mode-btn"') || !cardModeHtml29.includes('语音对考') || cardModeHtml29.includes('—')) {
-  throw new Error('Self-test 29 failed: swipe vocab screen missing quiet 语音对考 entry or contains em dash');
+if (!cardModeHtml29.includes('id="vc-voice-mode-btn"') || !cardModeHtml29.includes('语音') || cardModeHtml29.includes('—')) {
+  throw new Error('Self-test 29 failed: swipe vocab screen missing quiet 语音 entry or contains em dash');
 }
 sb.switchVocabPracticeMode('voice', null, false);
 const voiceIdleHtml29 = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
@@ -46390,34 +46664,41 @@ vm.runInNewContext(`(() => {
   }
 })();
 
-// Self-test 65 (v148): N2 Teach-First radio immunity, Today's New Grammar Learning Hall, clickable Director banner & 190-item N2 Grammar Ledger
+// Self-test 65 (v149): Jobs x Hasui whole-app minimalist subtraction (N2 Teach Gate, airy New Grammar sheet, manual learned toggle, folded Director & clean Ledger)
 (function() {
   if (DATA.phase !== "n2_climb" && DATA.phase !== "n1_sprint") return;
   const n2g = (DATA.points || []).find(p => p && p.subject === "语法" && p.is_new_n2 && p.teach);
   if (!n2g) throw new Error("Self-test 65 failed: no N2 grammar point in DATA.points");
 
-  // 1) Stale radio audioPrimed=true MUST NOT skip teach stage when teachSeen=false!
+  // 1) Stale radio audioPrimed=true MUST NOT skip N2 gate when teachSeen=false, and N2 gate is radically minimal by default (no textbook dump!)
   const ps = A.pts[n2g.id];
   const prevP = Object.assign({}, ps);
   n2g.teach_first = true;
   ps.greenAt = 0; ps.retestAt = 0; ps.wrongCount = 0;
   ps.audioPrimed = true;
   ps.teachSeen = false;
+  teachPeekOpenId = "";
   recomputeStatusesFromCRDT(A);
   switchMode("tutor");
   setupCurrentTurn(n2g.id);
   if (viewStage !== "teach") {
-    throw new Error("Self-test 65 failed: stale audioPrimed=true skipped N2 teach card! got " + viewStage);
+    throw new Error("Self-test 65 failed: stale audioPrimed=true skipped N2 teach gate! got " + viewStage);
   }
   renderTutor();
   const teachHtml = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
-  if (!teachHtml.includes("teach-conn-row") || !teachHtml.includes("接续") || !teachHtml.includes("teach-all-gram-btn") || teachHtml.includes("—")) {
-    throw new Error("Self-test 65 failed: N2 Teach card missing connection row or Today's Grammar button or contains em-dash");
+  if (!teachHtml.includes("teach-n2-title") || !teachHtml.includes("teach-peek-btn") || !teachHtml.includes("去 ChatGPT 学") || !teachHtml.includes("我学过了") || !teachHtml.includes("teach-all-gram-btn") || teachHtml.includes("teach-peek-panel") || teachHtml.includes("zen-pair") || teachHtml.includes("—")) {
+    throw new Error("Self-test 65 failed: N2 Teach gate not minimal or leaked forced textbook dump");
   }
   const teachMeta = (teachHtml.match(/<div class="meta-bar">[\\s\\S]*?<\\/div>/) || [""])[0];
   if (teachMeta.includes("<button")) {
     throw new Error("Self-test 65 failed: Teach meta-bar must not contain buttons");
   }
+  toggleTeachPeek(n2g.id, null);
+  const peekHtml = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
+  if (!peekHtml.includes("teach-peek-panel") || !peekHtml.includes("接续")) {
+    throw new Error("Self-test 65 failed: toggleTeachPeek did not unfold optional example panel");
+  }
+  teachPeekOpenId = "";
 
   // 2) CRDT schedTuple round-trip preserves teachSeen (bit 4)
   ps.teachSeen = true;
@@ -46429,52 +46710,81 @@ vm.runInNewContext(`(() => {
     throw new Error("Self-test 65 failed: applySchedTuple lost teachSeen bit 4");
   }
 
-  // 3) Non-listening quiz card renders #quiz-new-gram-btn in meta-bar
+  // 3) Non-listening quiz card renders #quiz-new-gram-btn, clean 不会, and zero cluttering quiz-director-entry-btn
   setupCurrentTurn(n2g.id);
   if (viewStage !== "quiz") {
     throw new Error("Self-test 65 failed: teachSeen=true did not enter quiz stage");
   }
   renderTutor();
   const quizHtml = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
-  if (!quizHtml.includes('id="quiz-new-gram-btn"')) {
-    throw new Error("Self-test 65 failed: non-listening N2 quiz card missing #quiz-new-gram-btn");
+  if (!quizHtml.includes('id="quiz-new-gram-btn"') || quizHtml.includes('id="quiz-director-entry-btn"') || !quizHtml.includes("不会")) {
+    throw new Error("Self-test 65 failed: N2 quiz card missing #quiz-new-gram-btn or leaked quiz-director-entry-btn");
   }
 
-  // 4) Today's New Grammar Hall modal renders cards, connection, example, ChatGPT link, and #gram-modal-inline-lex routing
-  openTodayGrammarSheet(null);
+  // 4) Today's New Grammar modal: radically minimal by default (ONLY grammar names + manual mark toggle + ChatGPT/Voice buttons; ZERO unrequested details/reminders!)
+  const firstNew = (DATA.director_brief && DATA.director_brief.new_grammar && DATA.director_brief.new_grammar[0]) || null;
+  if (firstNew && A.pts[firstNew.id]) {
+    const fps = A.pts[firstNew.id];
+    const prevF = Object.assign({}, fps);
+    fps.teachSeen = false;
+    fps.wrongCount = 1;
+    fps.retestAt = Math.floor(Date.now() / 1000) - 60;
+    fps.greenAt = Math.floor(Date.now() / 1000);
+    recomputeStatusesFromCRDT(A);
+    openTodayGrammarSheet(null);
+    const mBox = document.getElementById("modal-content");
+    const mHtml = (mBox && mBox.innerHTML) || "";
+    if (!mHtml.includes("今日新语法") || !mHtml.includes('id="gram-modal-inline-lex"') || !mHtml.includes("标为已学") || !mHtml.includes("ChatGPT 学") || !mHtml.includes("语音聊") || mHtml.includes("ng-detail") || mHtml.includes("ng-status-line") || mHtml.includes("ng-guide-line") || mHtml.includes("今日已过") || !mHtml.includes("ng-open-all-ledger-btn") || mHtml.includes("—")) {
+      throw new Error("Self-test 65 failed: Today's New Grammar modal leaked dense detail/reminders or missing manual toggle");
+    }
+    const lexRoute = getActiveInlineLexBoxId(null);
+    if (lexRoute !== "gram-modal-inline-lex") {
+      throw new Error("Self-test 65 failed: modal inline-lex routing expected gram-modal-inline-lex, got " + lexRoute);
+    }
+    toggleTodayGrammarDetail(firstNew.id, null);
+    const mOpenHtml = (mBox && mBox.innerHTML) || "";
+    if (!mOpenHtml.includes("ng-detail") || !mOpenHtml.includes("接续")) {
+      throw new Error("Self-test 65 failed: toggleTodayGrammarDetail did not unfold detail on demand");
+    }
+    toggleTodayGrammarLearned(firstNew.id, null);
+    if (!A.pts[firstNew.id].teachSeen) {
+      throw new Error("Self-test 65 failed: toggleTodayGrammarLearned did not mark teachSeen=true");
+    }
+    toggleTodayGrammarLearned(firstNew.id, null);
+    if (A.pts[firstNew.id].teachSeen) {
+      throw new Error("Self-test 65 failed: toggleTodayGrammarLearned did not toggle teachSeen back to false");
+    }
+    Object.assign(fps, prevF);
+    recomputeStatusesFromCRDT(A);
+  } else {
+    openTodayGrammarSheet(null);
+  }
   const mBox = document.getElementById("modal-content");
-  const mHtml = (mBox && mBox.innerHTML) || "";
-  if (!mHtml.includes("今日新语法") || !mHtml.includes('id="gram-modal-inline-lex"') || !mHtml.includes("ng-card") || !mHtml.includes("ChatGPT 互动练") || !mHtml.includes("ng-open-all-ledger-btn") || mHtml.includes("—")) {
-    throw new Error("Self-test 65 failed: Today's New Grammar modal incomplete or contains em-dash");
-  }
-  const lexRoute = getActiveInlineLexBoxId(null);
-  if (lexRoute !== "gram-modal-inline-lex") {
-    throw new Error("Self-test 65 failed: modal inline-lex routing expected gram-modal-inline-lex, got " + lexRoute);
-  }
 
-  // 5) Director sheet includes clickable #dir-open-grammar-btn banner
+  // 5) Director sheet includes clickable #dir-open-grammar-btn and folds secondary settings in #dir-more-fold
   openDirectorBridgeSheet(null);
   const dHtml = (mBox && mBox.innerHTML) || "";
-  if (!dHtml.includes('id="dir-open-grammar-btn"') || !dHtml.includes("dir-gram-banner") || dHtml.includes("—")) {
-    throw new Error("Self-test 65 failed: Director drawer missing clickable #dir-open-grammar-btn");
+  if (!dHtml.includes('id="dir-open-grammar-btn"') || !dHtml.includes('id="dir-more-fold"') || dHtml.includes("建议普通模型") || dHtml.includes("—")) {
+    throw new Error("Self-test 65 failed: Director drawer missing #dir-open-grammar-btn / #dir-more-fold or leaked instruction bloat");
   }
   closeModal(false);
 
-  // 6) Dashboard Grammar ledger has 190 items all with ex_ja+connection, top strip & ChatGPT link
+  // 6) Dashboard Grammar ledger: 190 items with ex_ja+connection, slim top strip, ZERO boxed .li-act on collapsed rows, full actions in expanded row
   const gItems = (DATA.mastery && DATA.mastery.grammar && DATA.mastery.grammar.items) || [];
   const missingEx = gItems.filter(x => !x.ex_ja || !x.connection);
   if (gItems.length < 180 || missingEx.length > 0) {
     throw new Error("Self-test 65 failed: N2 grammar ledger missing ex_ja/connection on " + missingEx.length + " items");
   }
   dashMod = "grammar";
+  expandedPt = null;
   renderMasteryList();
   const ptListHtml = (document.getElementById("point-list") && document.getElementById("point-list").innerHTML) || "";
-  if (!ptListHtml.includes('id="dash-today-gram-strip"')) {
-    throw new Error("Self-test 65 failed: Dashboard grammar tab missing #dash-today-gram-strip");
+  if (!ptListHtml.includes('id="dash-today-gram-strip"') || ptListHtml.includes('class="li-act"')) {
+    throw new Error("Self-test 65 failed: Dashboard grammar tab missing #dash-today-gram-strip or leaked boxed .li-act on collapsed rows");
   }
-  const exExtra = buildLedgerExtraHTML(gItems[0]);
-  if (!exExtra.includes("li-ex-btn") || !exExtra.includes("li-gpt-btn")) {
-    throw new Error("Self-test 65 failed: Expanded N2 grammar ledger row missing playable example or ChatGPT link");
+  const exExtra = buildLedgerExtraHTML(gItems[0], 0);
+  if (!exExtra.includes("li-ex-btn") || !exExtra.includes("li-gpt-btn") || !exExtra.includes("li-exp-acts")) {
+    throw new Error("Self-test 65 failed: Expanded N2 grammar ledger row missing playable example, ChatGPT link, or action buttons");
   }
 
   Object.assign(ps, prevP);
