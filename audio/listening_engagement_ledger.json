@@ -1,38 +1,55 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-09 03:06 PT",
-  "study_date": "2026-12-08",
-  "days_tracked": 25,
+  "updated_at_pt": "2026-12-09 08:51 PT",
+  "study_date": "2026-12-09",
+  "days_tracked": 26,
   "summary_7d": {
     "days": [
-      "2026-12-01",
       "2026-12-02",
       "2026-12-03",
       "2026-12-04",
       "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
     "deep_chapters": 18,
     "skimmed_chapters": 2,
     "skipped_chapters": 0,
     "unheard_chapters": 24,
-    "real_listened_min": 152.5
+    "real_listened_min": 145.3
   },
   "taste_profile": {
     "deep_favorites": [
       "成都伊藤",
-      "豆沙革命",
-      "闭店泪目",
-      "小新圣地",
-      "泪别鸽标",
-      "资本棋局",
       "浅间山庄",
-      "三亿悬案"
+      "三亿悬案",
+      "时效成谜",
+      "巅峰隐退",
+      "常盘庄梦",
+      "松叶拉面",
+      "泡沫狂潮"
     ],
     "skipped_topics": []
   },
   "encore_queue": [
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi14_s3a_kaiten_sushi_part1",
+        "uchi14_s3b_kaiten_sushi_part2"
+      ],
+      "is_world": false,
+      "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
+      "short_tab": "回转寿司梦",
+      "last_aired": "2026-12-06",
+      "age_days": 3,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 156,
+      "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
+    },
     {
       "mode": "full_encore",
       "story_ids": [
@@ -43,11 +60,11 @@
       "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
       "short_tab": "平成元年",
       "last_aired": "2026-12-05",
-      "age_days": 3,
+      "age_days": 4,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 156,
+      "encore_score": 154,
       "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -60,11 +77,11 @@
       "title": "穷出来的世界神技：一九五六大野耐一逛美国超市，悟出改写工业史的「看板方式」",
       "short_tab": "丰田看板术",
       "last_aired": "2026-12-05",
-      "age_days": 3,
+      "age_days": 4,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 156,
+      "encore_score": 154,
       "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -77,11 +94,11 @@
       "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
       "short_tab": "北斋与透视",
       "last_aired": "2026-12-04",
-      "age_days": 4,
+      "age_days": 5,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 154,
+      "encore_score": 152,
       "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -94,29 +111,12 @@
       "title": "一九三三年 Bruno Taut 流亡日本初见桂离宫泪流满面：结构诚实与留白比例",
       "short_tab": "陶特桂离宫",
       "last_aired": "2026-12-04",
-      "age_days": 4,
+      "age_days": 5,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 154,
+      "encore_score": 152,
       "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "uchi14_s3a_kaiten_sushi_part1",
-        "uchi14_s3b_kaiten_sushi_part2"
-      ],
-      "is_world": false,
-      "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
-      "short_tab": "回转寿司梦",
-      "last_aired": "2026-12-06",
-      "age_days": 2,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 154,
-      "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
@@ -128,11 +128,11 @@
       "title": "一千一百五十五条生命催生的执念：二十四年挖穿津轻海峡的青函海底隧道",
       "short_tab": "洞爷丸海难",
       "last_aired": "2026-12-03",
-      "age_days": 5,
+      "age_days": 6,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 152,
+      "encore_score": 150,
       "reason_zh": "12/03 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -145,12 +145,28 @@
       "title": "负债二点三兆日元轰然倒下：七十八岁稻盛和夫为什么零薪水接手破产日航",
       "short_tab": "日航破产",
       "last_aired": "2026-12-03",
-      "age_days": 5,
+      "age_days": 6,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 152,
+      "encore_score": 150,
       "reason_zh": "12/03 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi14_s4_world_quantum_crypto"
+      ],
+      "is_world": true,
+      "title": "从日本看世界：全球量子计算机纠错突破倒逼银行重写密码，日本理研与金融厅如何抢跑后量子时代",
+      "short_tab": "日本看世界",
+      "last_aired": "2026-12-06",
+      "age_days": 3,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 150,
+      "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
@@ -161,11 +177,11 @@
       "title": "从日本看世界：欧美初创与欧洲大工程加速人造太阳核聚变竞赛，日本为何押注高温超导线圈",
       "short_tab": "日本看世界",
       "last_aired": "2026-12-05",
-      "age_days": 3,
+      "age_days": 4,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 150,
+      "encore_score": 148,
       "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -177,28 +193,12 @@
       "title": "从日本看世界：大阪大学坂口志文坐冷板凳发现免疫刹车细胞，改写全球过敏、自免与抗癌版图",
       "short_tab": "免疫刹车",
       "last_aired": "2026-12-04",
-      "age_days": 4,
+      "age_days": 5,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 148,
+      "encore_score": 146,
       "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "uchi14_s4_world_quantum_crypto"
-      ],
-      "is_world": true,
-      "title": "从日本看世界：全球量子计算机纠错突破倒逼银行重写密码，日本理研与金融厅如何抢跑后量子时代",
-      "short_tab": "日本看世界",
-      "last_aired": "2026-12-06",
-      "age_days": 2,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 148,
-      "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
@@ -209,64 +209,32 @@
       "title": "从日本看世界：美中俄核对话让东京惊呼被晾在一边，另一头却在月球并肩造车",
       "short_tab": "核谈与登月",
       "last_aired": "2026-12-03",
-      "age_days": 5,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 146,
-      "reason_zh": "12/03 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "uchi30_s4_world_keiko_thirdplace"
-      ],
-      "is_world": true,
-      "title": "从日本看世界：神经科学「具身认知」与欧美孤独危机，为何都在重读日本的「稽古」与「型」",
-      "short_tab": "稽古与心",
-      "last_aired": "2026-12-02",
       "age_days": 6,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
       "encore_score": 144,
-      "reason_zh": "12/02 没播到这节，高口碑专题值得完整返场"
+      "reason_zh": "12/03 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi5_s3a_yamaichi_part1",
+        "uchi5_s3b_yamaichi_part2"
+      ],
+      "is_world": false,
+      "title": "一九九七年百年四大证券一夜谢幕：两千六百亿隐匿黑洞是怎么捂不住的",
+      "short_tab": "山一破产",
+      "last_aired": "2026-11-19",
+      "age_days": 20,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 142,
+      "reason_zh": "11/19 没播到这节，高口碑专题值得完整返场"
     }
   ],
   "daily_channels": {
-    "2026-11-25": {
-      "date": "2026-11-25",
-      "radio_chapters": {
-        "total": 6,
-        "deep": 5,
-        "skimmed": 1,
-        "skipped": 0,
-        "unheard": 0,
-        "real_min": 37.9,
-        "has_exact_telemetry": false
-      },
-      "jp_video": {
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "jp_deep": {
-        "ep_id": "",
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "gpod": {
-        "heard": 0,
-        "deep": 0
-      },
-      "sleep": {
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "eng_events": 0
-    },
     "2026-11-26": {
       "date": "2026-11-26",
       "radio_chapters": {
@@ -695,309 +663,42 @@
         "sec": 0
       },
       "eng_events": 1
+    },
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "radio_chapters": {
+        "total": 7,
+        "deep": 0,
+        "skimmed": 0,
+        "skipped": 0,
+        "unheard": 7,
+        "real_min": 0.0,
+        "has_exact_telemetry": false
+      },
+      "jp_video": {
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "jp_deep": {
+        "ep_id": "",
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "gpod": {
+        "heard": 0,
+        "deep": 0
+      },
+      "sleep": {
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "eng_events": 0
     }
   },
   "stories": {
-    "uchi4_winter_subsidy_furusato": {
-      "story_id": "uchi4_winter_subsidy_furusato",
-      "title": "冬季水电补贴断档猫腻、东京超市米价寒意，与十二月中产抢搭「故乡纳税」末班车奇观",
-      "short_tab": "今日时局",
-      "tier": "uchi_intellectual",
-      "quality_score": 10,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": true,
-      "is_world": false,
-      "est_sec": 254,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "deep",
-      "best_cov_pct": 90,
-      "listened_sec": 228,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi4_habatsu_kantei_power": {
-      "story_id": "uchi4_habatsu_kantei_power",
-      "title": "自民党「派阀解散」为何纸面散伙群没退？扒开麻生派与赤坂鳗鱼屋数人头的权力潜规则",
-      "short_tab": "派阀暗流",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 263,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "deep",
-      "best_cov_pct": 90,
-      "listened_sec": 236,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi4_fukuzawa_modern_paradox": {
-      "story_id": "uchi4_fukuzawa_modern_paradox",
-      "title": "福泽谕吉《劝学篇》的百年悖论：高喊「一身独立而后一国独立」，为何养出了最抱团的公司顺民？",
-      "short_tab": "福泽谕吉",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 257,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "deep",
-      "best_cov_pct": 90,
-      "listened_sec": 230,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi4_murakami_jazz_solitude": {
-      "story_id": "uchi4_murakami_jazz_solitude",
-      "title": "从国分寺爵士酒吧老板到《挪威的森林》：村上春树为何拒混文坛圈子，却抚平了一代都市人的孤独？",
-      "short_tab": "村上春树",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 254,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "deep",
-      "best_cov_pct": 90,
-      "listened_sec": 228,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi4_quartet_karuizawa_script": {
-      "story_id": "uchi4_quartet_karuizawa_script",
-      "title": "坂元裕二《四重奏》轻井泽残酷物语：当定情诗集被垫在海鲜饭锅底，以及「爱她却不再迷恋她」",
-      "short_tab": "四重奏",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 297,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "deep",
-      "best_cov_pct": 90,
-      "listened_sec": 267,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi4_edo_shunga_hokusai": {
-      "story_id": "uchi4_edo_shunga_hokusai",
-      "title": "江户浮世绘「春画」与葛饰北斋：原本出嫁压箱底的欢愉博物学，为何明治维新后突然羞于启齿？",
-      "short_tab": "江户春画",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 263,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "deep",
-      "best_cov_pct": 90,
-      "listened_sec": 236,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi4_shukatsu_gakureki_filter": {
-      "story_id": "uchi4_shukatsu_gakureki_filter",
-      "title": "大三全员黑西装的成人礼：扒开日本名企「学历筛子」暗门，与人事部握咖啡逼签内定的心理战",
-      "short_tab": "名校就活",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 240,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "deep",
-      "best_cov_pct": 90,
-      "listened_sec": 216,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi4_silicon_valley_chuzai": {
-      "story_id": "uchi4_silicon_valley_chuzai",
-      "title": "驻美日企精英的围城：外派旧金山硅谷拿美元补贴风光无限，为何调回东京总部反倒水土不服？",
-      "short_tab": "驻美围城",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 237,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "deep",
-      "best_cov_pct": 90,
-      "listened_sec": 212,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi4_shazai_kaiken_bow": {
-      "story_id": "uchi4_shazai_kaiken_bow",
-      "title": "日本企业丑闻「谢罪记者会」的精密剧场：九十度鞠躬停几秒、禁系什么领带，与场面话里的太极拳",
-      "short_tab": "谢罪剧场",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 249,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "deep",
-      "best_cov_pct": 90,
-      "listened_sec": 224,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi4_tokyo_solo_meiwaku": {
-      "story_id": "uchi4_tokyo_solo_meiwaku",
-      "title": "东京超四成家庭只有一个人：不添「迷惑」的极致体面、深夜百元小份菜，与独自发烧的脆弱瞬间",
-      "short_tab": "独居东京",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 242,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "skimmed",
-      "best_cov_pct": 18,
-      "listened_sec": 43,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": false
-    },
-    "uchi4_yakan_clinic_honne": {
-      "story_id": "uchi4_yakan_clinic_honne",
-      "title": "东京车站前的深夜内科诊所：电车静音漏接的电话、大夫温柔的戒酒令，与年底拒喝第二场的觉醒",
-      "short_tab": "深夜诊所",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 260,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": false
-    },
-    "uchi4_kichijoji_jazz_epilogue": {
-      "story_id": "uchi4_kichijoji_jazz_epilogue",
-      "title": "吉祥寺地下爵士吃茶店的黑胶唱针与苦咖啡：在算计不完的世道里，留出半小时发呆的余白",
-      "short_tab": "吉祥寺夜色",
-      "tier": "uchi_intellectual",
-      "quality_score": 94,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 300,
-      "aired_dates": [
-        "2026-11-18"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "inferred",
-      "fb_boost": 0,
-      "retired": false
-    },
     "uchi5_s1_news_20261119": {
       "story_id": "uchi5_s1_news_20261119",
       "title": "陪伴东京通勤族二十五年的 Suica 企鹅突然退位，日本人为什么集体破防",
@@ -3858,7 +3559,7 @@
       "pair_part": 0,
       "is_news": true,
       "is_world": false,
-      "est_sec": 397,
+      "est_sec": 502,
       "aired_dates": [
         "2026-12-08"
       ],
@@ -3883,7 +3584,7 @@
       "pair_part": 1,
       "is_news": false,
       "is_world": false,
-      "est_sec": 449,
+      "est_sec": 553,
       "aired_dates": [
         "2026-12-08"
       ],
@@ -3908,7 +3609,7 @@
       "pair_part": 2,
       "is_news": false,
       "is_world": false,
-      "est_sec": 384,
+      "est_sec": 473,
       "aired_dates": [
         "2026-12-08"
       ],
@@ -3933,7 +3634,7 @@
       "pair_part": 1,
       "is_news": false,
       "is_world": false,
-      "est_sec": 299,
+      "est_sec": 377,
       "aired_dates": [
         "2026-12-08"
       ],
@@ -3958,7 +3659,7 @@
       "pair_part": 2,
       "is_news": false,
       "is_world": false,
-      "est_sec": 374,
+      "est_sec": 469,
       "aired_dates": [
         "2026-12-08"
       ],
@@ -3983,7 +3684,7 @@
       "pair_part": 0,
       "is_news": false,
       "is_world": true,
-      "est_sec": 447,
+      "est_sec": 564,
       "aired_dates": [
         "2026-12-08"
       ],
@@ -3997,6 +3698,181 @@
       "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": true
+    },
+    "live_nhk_news_2026-12-09": {
+      "story_id": "live_nhk_news_2026-12-09",
+      "title": "live_nhk_news_2026-12-09",
+      "short_tab": "",
+      "tier": "",
+      "quality_score": 40,
+      "pair_group": "",
+      "pair_part": 0,
+      "is_news": true,
+      "is_world": false,
+      "est_sec": 476,
+      "aired_dates": [
+        "2026-12-09"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": true
+    },
+    "n2_v2_s1_news_fallback": {
+      "story_id": "n2_v2_s1_news_fallback",
+      "title": "北海道夕张市破产二十年镜鉴：中田铁治的「煤炭换观光」豪赌，与三十岁铃木直道的削薪苦守",
+      "short_tab": "夕张警示",
+      "tier": "n2_cross_border_world",
+      "quality_score": 10,
+      "pair_group": "",
+      "pair_part": 0,
+      "is_news": true,
+      "is_world": false,
+      "est_sec": 562,
+      "aired_dates": [
+        "2026-12-09"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": true
+    },
+    "n2_v2_s2a": {
+      "story_id": "n2_v2_s2a",
+      "title": "同一家便利店，三种亚洲城市灵魂（上）：曼谷帕蓬街口的叮咚冷气，与台北连亏七年的徐重仁",
+      "short_tab": "曼谷七十一",
+      "tier": "n2_cross_border_world",
+      "quality_score": 100,
+      "pair_group": "n2_v2_s2",
+      "pair_part": 1,
+      "is_news": false,
+      "is_world": false,
+      "est_sec": 543,
+      "aired_dates": [
+        "2026-12-09"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "n2_v2_s2b": {
+      "story_id": "n2_v2_s2b",
+      "title": "同一家便利店，三种亚洲城市灵魂（下）：台北的街坊客厅，与东大阪店主松本实敏撕开二十四小时铁律",
+      "short_tab": "大阪店主",
+      "tier": "n2_cross_border_world",
+      "quality_score": 100,
+      "pair_group": "n2_v2_s2",
+      "pair_part": 2,
+      "is_news": false,
+      "is_world": false,
+      "est_sec": 522,
+      "aired_dates": [
+        "2026-12-09"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "n2_v2_s3a": {
+      "story_id": "n2_v2_s3a",
+      "title": "托起明治工业化半壁江山的黑金之城（上）：六十六岁守夜老矿工山本作兵卫，与六百九十七幅炭坑遗画",
+      "short_tab": "筑丰煤海",
+      "tier": "n2_cross_border_world",
+      "quality_score": 100,
+      "pair_group": "n2_v2_s3",
+      "pair_part": 1,
+      "is_news": false,
+      "is_world": false,
+      "est_sec": 534,
+      "aired_dates": [
+        "2026-12-09"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "n2_v2_s3b": {
+      "story_id": "n2_v2_s3b",
+      "title": "托起明治工业化半壁江山的黑金之城（下）：住在钢铁厂社宅里的七千名北九州主妇，如何拿对数纸赢回蓝天",
+      "short_tab": "铁火转身",
+      "tier": "n2_cross_border_world",
+      "quality_score": 100,
+      "pair_group": "n2_v2_s3",
+      "pair_part": 2,
+      "is_news": false,
+      "is_world": false,
+      "est_sec": 553,
+      "aired_dates": [
+        "2026-12-09"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "n2_v2_s4_world_collider": {
+      "story_id": "n2_v2_s4_world_collider",
+      "title": "日本看世界 · 前沿物理：日内瓦百公里超级对撞机与东北北上山地直线对撞机，人类还盖得起下一个物理圣殿吗",
+      "short_tab": "对撞机账",
+      "tier": "world_from_japan",
+      "quality_score": 100,
+      "pair_group": "",
+      "pair_part": 0,
+      "is_news": false,
+      "is_world": true,
+      "est_sec": 547,
+      "aired_dates": [
+        "2026-12-09"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
     }
   }
 }

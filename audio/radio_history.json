@@ -1,19 +1,5 @@
 {
   "recent_days": {
-    "2026-11-18": [
-      "uchi4_winter_subsidy_furusato",
-      "uchi4_habatsu_kantei_power",
-      "uchi4_fukuzawa_modern_paradox",
-      "uchi4_murakami_jazz_solitude",
-      "uchi4_quartet_karuizawa_script",
-      "uchi4_edo_shunga_hokusai",
-      "uchi4_shukatsu_gakureki_filter",
-      "uchi4_silicon_valley_chuzai",
-      "uchi4_shazai_kaiken_bow",
-      "uchi4_tokyo_solo_meiwaku",
-      "uchi4_yakan_clinic_honne",
-      "uchi4_kichijoji_jazz_epilogue"
-    ],
     "2026-11-19": [
       "uchi5_s1_news_20261119",
       "uchi5_s2a_asama_sanso_part1",
@@ -173,7 +159,16 @@
       "n2_v2cd_s3a",
       "n2_v2cd_s3b",
       "n2_v2cd_s4_world_bain"
+    ],
+    "2026-12-09": [
+      "live_nhk_news_2026-12-09",
+      "n2_v2_s1_news_fallback",
+      "n2_v2_s2a",
+      "n2_v2_s2b",
+      "n2_v2_s3a",
+      "n2_v2_s3b",
+      "n2_v2_s4_world_collider"
     ]
   },
-  "last_date": "2026-12-08"
+  "last_date": "2026-12-09"
 }
