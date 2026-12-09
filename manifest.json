@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "JLPT N3 · 体律",
-  "short_name": "N3",
-  "description": "JLPT N3 · 做题 · 随身听 · 单手记词 · 体律",
+  "name": "JLPT N2 · 体律",
+  "short_name": "N2",
+  "description": "JLPT N2 · 做题 · 随身听 · 单手记词 · 体律",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -16,8 +16,8 @@
     ]
   },
   "orientation": "any",
-  "background_color": "#F5F1E8",
-  "theme_color": "#D5E0EC",
+  "background_color": "#080E17",
+  "theme_color": "#142945",
   "icons": [
     {
       "src": "./icon-192.png",

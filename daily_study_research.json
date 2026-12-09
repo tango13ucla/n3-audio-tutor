@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-08",
-  "generated_at_pt": "2026-12-08 22:25 PT",
+  "generated_at_pt": "2026-12-08 22:32 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -33,10 +33,10 @@
     "grammar": {
       "label": "语法",
       "total": 190,
-      "green": 15,
-      "wip": 48,
+      "green": 16,
+      "wip": 49,
       "wip2": 15,
-      "todo": 16,
+      "todo": 14,
       "gray": 111,
       "graduated_yesterday": 0
     },
@@ -54,19 +54,19 @@
       "label": "听力",
       "total": 419,
       "green": 29,
-      "wip": 30,
+      "wip": 31,
       "wip2": 11,
-      "todo": 11,
+      "todo": 10,
       "gray": 349,
       "graduated_yesterday": 0
     },
     "vocab": {
       "label": "词汇",
-      "total": 160,
+      "total": 161,
       "green": 71,
       "wip": 51,
       "wip2": 9,
-      "todo": 38,
+      "todo": 39,
       "gray": 0,
       "graduated_yesterday": 1
     }
@@ -93,16 +93,6 @@
       ]
     },
     {
-      "family": "被迫与底线",
-      "signal_score": 71,
-      "examples": [
-        "〜わけにはいかない",
-        "〜ざるを得ない",
-        "〜ほかない / 〜ほかはない",
-        "〜ないわけにはいかない"
-      ]
-    },
-    {
       "family": "听力·縮約",
       "signal_score": 36,
       "examples": [
@@ -110,6 +100,13 @@
         "〜んない",
         "〜なんて",
         "〜なんか"
+      ]
+    },
+    {
+      "family": "听力·問題2 · ポイント理解",
+      "signal_score": 34,
+      "examples": [
+        "ポイント理解 · 抓决策背后的真正原因"
       ]
     }
   ],
@@ -264,16 +261,16 @@
     "stage": 1,
     "code": "dictation_foundation",
     "label": "一阶 · 短句逐句精听",
-    "dict_ok": 1,
-    "dict_total": 5,
-    "dict_acc": 0.2,
-    "recent_n": 0,
+    "dict_ok": 7,
+    "dict_total": 13,
+    "dict_acc": 0.75,
+    "recent_n": 8,
     "next_goal_ok": 24,
     "next_goal_acc": 0.7,
     "hint": "每天只精听 2 篇 10 到 15 秒短对话（逐句必做听写 + 盲听验收），听准 24 词且正确率 ≥70% 自动解锁 N2 分段精听"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-08 22:25 PT",
+    "updated_at_pt": "2026-12-08 22:32 PT",
     "deep_chapters_7d": 18,
     "skimmed_chapters_7d": 2,
     "skipped_chapters_7d": 0,
@@ -363,19 +360,19 @@
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
-      "被迫与底线"
+      "听力·縮約"
     ],
     "boost_points": [
       "〜どころか",
       "〜てばかりいる",
       "N3L-169",
-      "N3L-212",
       "N3L-192",
       "N3L-020",
       "N3L-021",
       "N3L-039",
       "V-086",
       "〜ごとに",
+      "〜とともに",
       "〜ほかない／〜ほかはない",
       "〜ないわけにはいかない"
     ],
@@ -496,7 +493,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-08T22:25-0800"
+    "updated_at_pt": "2026-12-08T22:32-0800"
   },
   "daily_ledger": [
     {
@@ -601,14 +598,14 @@
       "词汇": 6,
       "听力": 2
     },
-    "overlap_vs_yesterday": 5,
-    "fresh_total_pct": 62,
+    "overlap_vs_yesterday": 4,
+    "fresh_total_pct": 69,
     "grammar_count": 4,
-    "grammar_fresh_count": 1,
-    "grammar_fresh_pct": 25,
+    "grammar_fresh_count": 2,
+    "grammar_fresh_pct": 50,
     "bounced_clean_count": 0,
     "bounced_clean": [],
-    "untouched_verbatim_repeat_count": 1,
+    "untouched_verbatim_repeat_count": 0,
     "untouched_listening_repeat_count": 0,
     "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",
@@ -618,12 +615,12 @@
     "verified": true,
     "safety_runway_target": 2,
     "n3_exhausted_0_unseen": 13,
-    "n3_listening_under2": 4,
+    "n3_listening_under2": 6,
     "n3_henkei_low_streak_under2": 4,
     "n2_upcoming_window_max_day": 25,
-    "n2_upcoming_under2": 4,
+    "n2_upcoming_under2": 3,
     "n2_long_listening_unseen": 14,
-    "n2_kanji_reading_unseen": 20,
+    "n2_kanji_reading_unseen": 19,
     "jpdeep_runway_days": 5,
     "status": "REFILL_QUEUED"
   }

@@ -1,6 +1,10 @@
-const CACHE_NAME = "n3-studio-tutor-v152";
+const CACHE_NAME = "n3-studio-tutor-v153";
 const IMMUTABLE_CACHE = "zen-immutable-v1";
-const BUILD_STAMP = "2026-12-08_bb7b5ec922fc60_9add1911_f34ada_8b2b6515";
+<<<<<<< Updated upstream
+const BUILD_STAMP = "2026-12-08_bb7b5ec922fc60_9add1911_f34ada_15778f80";
+=======
+const BUILD_STAMP = "2026-12-08_bb7b5ec922fc60_63d7c9a9_f34ada_245aabf8";
+>>>>>>> Stashed changes
 const CORE_SHELL = [
   "./",
   "./index.html",

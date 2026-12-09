@@ -2957,7 +2957,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v152"
+SW_CACHE_NAME = "n3-studio-tutor-v153"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -3247,6 +3247,9 @@ html = r"""<!DOCTYPE html>
       --vista-snow-rim: rgba(196, 222, 248, 0.38);
       --vista-ink: #F4EFE4;
       --vista-ink-sub: rgba(214, 226, 242, 0.78);
+    }
+    html {
+      background-color: #080E17;
     }
   }
 
@@ -3645,7 +3648,16 @@ html = r"""<!DOCTYPE html>
   }
   .focal-space > * { flex-shrink: 0; }
   .focal-space::-webkit-scrollbar { display: none; }
-  .stage-quiz .focal-space > :first-child,
+  .stage-quiz .focal-space {
+    padding-top: clamp(18px, 4.5vh, 40px);
+  }
+  @media (max-height: 700px) {
+    .stage-quiz .focal-space { padding-top: 6px; }
+    .stage-quiz .quiz-ja { font-size: 20px; line-height: 1.48; }
+    .stage-quiz .zen-choice { min-height: 44px; padding: 9px 14px; }
+    .stage-quiz .choice-list { gap: 7px; }
+    .stage-quiz .lex-anchor > .inline-lex { bottom: 4px; padding: 6px 10px 6px 11px; }
+  }
   .stage-done .focal-space > :first-child { margin-top: auto; }
   .stage-quiz .focal-space > :last-child,
   .stage-done .focal-space > :last-child { margin-bottom: auto; }
@@ -3655,14 +3667,11 @@ html = r"""<!DOCTYPE html>
     padding-top: 10px;
   }
 
-  /* Right-Handed Single-Hand Mobile Ergonomics (<860px) · 上看下点:
-     The top of a tall phone is for READING only (zero taps needed there).
-     Everything tappable lives in the right-thumb arc (~58-88% height) plus a quiet bottom-right nav,
-     so the hand never shifts up to the top corners and never curls down into the bezel. */
+  /* Single-Hand Mobile Ergonomics (<860px) · 上看下点 with evenly aligned 5-tab bottom bar */
   .thumb-nav { display: none; }
   @media (max-width: 859px), (max-height: 520px) {
     body {
-      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
     }
     .zen-header { display: none; }
     .zen-horizon { padding-top: 4px; }
@@ -3675,17 +3684,19 @@ html = r"""<!DOCTYPE html>
       background: transparent;
       flex-shrink: 0;
       display: flex;
-      justify-content: flex-end;
+      justify-content: center;
       align-items: center;
       border-top: 1px solid var(--hairline);
     }
     .thumb-tabs {
       display: flex;
       align-items: stretch;
-      margin-right: -10px;
+      justify-content: space-between;
+      width: 100%;
+      margin-right: 0;
       position: relative;
     }
-    /* Kawase Hasui Vermilion Rakkan Seal Indicator (巴水朱印 · sits cleanly beneath active tab, never collides above) */
+    /* Kawase Hasui Vermilion Rakkan Seal Indicator (巴水朱印 · centered cleanly beneath each equal tab) */
     .thumb-ink-bar {
       position: absolute;
       top: auto;
@@ -3701,13 +3712,19 @@ html = r"""<!DOCTYPE html>
     }
     .thumb-link {
       position: relative;
+      flex: 1 1 0;
       height: 54px;
-      min-width: 50px;
-      padding: 0 9px;
+      min-width: 0;
+      padding: 0 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       font-size: 15px;
       font-weight: 500;
       color: var(--ink-3);
       letter-spacing: 0.04em;
+      white-space: nowrap;
       transition: color 0.16s ease, opacity 0.12s ease;
     }
     .thumb-link.active {
@@ -3773,8 +3790,8 @@ html = r"""<!DOCTYPE html>
       padding-bottom: 56px;
     }
     #tutor-view .stage-quiz .focal-space {
-      justify-content: center;
-      padding: 8px 0 26px;
+      justify-content: flex-start;
+      padding: clamp(18px, 4.5vh, 42px) 0 18px;
       -webkit-mask-image: none;
       mask-image: none;
     }
@@ -3784,11 +3801,11 @@ html = r"""<!DOCTYPE html>
       margin-bottom: 0;
     }
     #tutor-view .stage-quiz .quiz-focal {
-      min-height: 84px;
-      justify-content: center;
+      min-height: 0;
+      justify-content: flex-start;
     }
     #tutor-view .stage-quiz .listen-medallion-wrap {
-      padding: 12px 0 8px;
+      padding: 18px 0 8px;
     }
   }
 
@@ -3805,12 +3822,18 @@ html = r"""<!DOCTYPE html>
       -webkit-mask-image: none;
       mask-image: none;
     }
+    #tutor-view .stage-quiz .focal-space {
+      padding: 18px 0 102px;
+    }
     #tutor-view .stage-quiz .focal-space,
     #tutor-view .stage-done .focal-space {
       margin-top: auto;
     }
     #tutor-view .action-dock {
       padding-top: 26px;
+    }
+    #tutor-view .stage-quiz .action-dock {
+      padding-top: 6px;
     }
     #tutor-view .stage-quiz .action-dock,
     #tutor-view .stage-done .action-dock {
@@ -4595,13 +4618,20 @@ html = r"""<!DOCTYPE html>
     opacity: 0;
   }
 
+  .lex-anchor {
+    position: relative;
+    height: 0;
+    flex-shrink: 0;
+    z-index: 22;
+    overflow: visible;
+  }
   .inline-lex {
     position: relative;
     flex-shrink: 0;
     z-index: 6;
     min-height: 0;
     margin: 4px 0 6px;
-    padding: 7px 10px 7px 11px;
+    padding: 8px 11px 8px 12px;
     border-radius: 6px;
     background: var(--slip-bg);
     border: 1px solid var(--hairline-strong);
@@ -4616,25 +4646,36 @@ html = r"""<!DOCTYPE html>
     opacity: 1;
     transition: opacity 0.14s ease, background-color 0.14s ease;
   }
+  .lex-anchor > .inline-lex {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    margin: 0;
+    background: var(--sheet);
+    box-shadow: var(--sheet-shadow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
   .inline-lex:active {
     background: var(--soft-bg);
   }
-  #radio-inline-lex,
   #gpod-inline-lex,
-  #jpdeep-inline-lex,
-  #sleep-inline-lex {
+  #jpdeep-inline-lex {
     margin: 6px 0 4px;
     box-shadow: none;
   }
-  @media (min-width: 860px) and (min-height: 521px) {
-    #tutor-inline-lex {
-      position: relative;
-      margin: 12px 0 0;
-      box-shadow: none;
-    }
-  }
   .inline-lex.empty {
     display: none;
+  }
+  @media (max-height: 700px) {
+    #tutor-view .stage-quiz .focal-space { padding-top: 8px; padding-bottom: 10px; }
+    #tutor-view .stage-quiz .quiz-ja { font-size: 19.5px; line-height: 1.46; }
+    #tutor-view .stage-quiz .choice-list,
+    #tutor-view .stage-quiz .choice-list.stack-4 { gap: 6px; }
+    #tutor-view .stage-quiz .zen-choice,
+    #tutor-view .stage-quiz .choice-list.stack-4 .zen-choice { min-height: 44px; padding: 8px 14px; }
+    #tutor-view .stage-quiz .lex-anchor > .inline-lex { bottom: 4px; padding: 6px 10px 6px 11px; }
   }
   .ilex-top {
     min-height: 24px;
@@ -14132,6 +14173,9 @@ html = r"""<!DOCTYPE html>
             </div>
             <p class="radio-ja" id="radio-live-ja" lang="ja"></p>
           </div>
+        </div>
+
+        <div class="lex-anchor">
           <div class="inline-lex empty" id="radio-inline-lex" data-surface="">
             <div class="ilex-top">
               <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
@@ -14239,6 +14283,9 @@ html = r"""<!DOCTYPE html>
               <p class="sleep-veil-zh hidden" id="sleep-veil-zh"></p>
             </div>
           </div>
+        </div>
+
+        <div class="lex-anchor">
           <div class="inline-lex empty" id="sleep-inline-lex" data-surface="">
             <div class="ilex-top">
               <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
@@ -28681,7 +28728,7 @@ function renderGreenBoard() {
 }
 
 function lexBoxHTML(id) {
-  return `
+  const inner = `
     <div class="inline-lex empty" id="${id}" data-surface="">
       <div class="ilex-top">
         <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
@@ -28690,6 +28737,8 @@ function lexBoxHTML(id) {
       <div class="ilex-zh"></div>
       <div class="ilex-meta"></div>
     </div>`;
+  if (id === "gram-modal-inline-lex" || id === "mr-inline-lex") return inner;
+  return `<div class="lex-anchor">${inner}</div>`;
 }
 
 function getTodayGrammarSummaryMeta() {
@@ -46677,12 +46726,15 @@ vm.runInNewContext(`(() => {
   }
 })()`, sb);
 
-// Self-test 61 (v141): Slim in-flow Kawase Hasui .inline-lex reading bar (zero floating overlay over .action-dock)
-if (/\.inline-lex\s*\{[^}]*position:\s*absolute/.test(html)) {
-  throw new Error('Self-test 61 failed: .inline-lex regressed to position:absolute floating overlay covering .action-dock');
+// Self-test 61 (v152): Zero-shift fixed-anchor Kawase Hasui .inline-lex bar above .action-dock + evenly aligned bottom tabs
+if (/^\s*\.inline-lex\s*\{[^}]*position:\s*absolute/m.test(html)) {
+  throw new Error('Self-test 61 failed: base .inline-lex must stay relative (only .lex-anchor > .inline-lex floats strictly above .action-dock)');
 }
-if (!html.includes('class="ilex-close"')) {
-  throw new Error('Self-test 61 failed: .inline-lex missing .ilex-close button');
+if (!html.includes('.lex-anchor') || !html.includes('height: 0;') || !html.includes('class="ilex-close"')) {
+  throw new Error('Self-test 61 failed: missing zero-shift .lex-anchor wrapper or .ilex-close button');
+}
+if (/\.thumb-nav\s*\{[^}]*justify-content:\s*flex-end/.test(html)) {
+  throw new Error('Self-test 61 failed: .thumb-nav regressed to right-aligned flex-end instead of evenly aligned full-width tabs');
 }
 vm.runInNewContext(`(() => {
   const shortPt61 = DATA.points.find(p => p.primary && p.primary.is_listening);
@@ -46694,10 +46746,11 @@ vm.runInNewContext(`(() => {
   lastPick = activeQuizObj.answer;
   renderTutor();
   const h61 = document.getElementById("voice-card").innerHTML;
+  const ancIdx = h61.indexOf('class="lex-anchor"');
   const lexIdx = h61.indexOf('id="tutor-inline-lex"');
   const dockIdx = h61.indexOf('class="action-dock"');
-  if (lexIdx < 0 || dockIdx < 0 || lexIdx > dockIdx) {
-    throw new Error("Self-test 61 failed: tutor-inline-lex must be rendered before .action-dock in result stage");
+  if (ancIdx < 0 || lexIdx < ancIdx || dockIdx < 0 || lexIdx > dockIdx) {
+    throw new Error("Self-test 61 failed: tutor-inline-lex must sit inside .lex-anchor strictly before .action-dock");
   }
 })()`, sb);
 
