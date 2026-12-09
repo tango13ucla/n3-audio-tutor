@@ -2729,6 +2729,10 @@ from dialogue_blackboard_clinic import build_clinics_payload as _build_clinics_p
 dialogue_clinics_payload = _build_clinics_payload(audio_manifest, plan_date_str)
 
 RETIRE_GPOD_UI = True
+RETIRE_CLINIC_UI = True
+RETIRE_JPDEEP_UI = True
+RETIRE_RADIO_REVIEW_UI = True
+RETIRE_LEGACY_N3_TOOLS = True
 grammar_pods_payload = {"hosts": "文涛 · 文道 · 子东", "episodes": [], "heard": dict(live_state.get("gpod_heard") or {}), "retired": RETIRE_GPOD_UI}
 _gpod_mf_path = os.path.join(BASE_DIR, "audio", "grammar_pods", "manifest.json")
 if (not RETIRE_GPOD_UI) and os.path.exists(_gpod_mf_path):
@@ -2953,7 +2957,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v150"
+SW_CACHE_NAME = "n3-studio-tutor-v151"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -2989,6 +2993,10 @@ payload = json.dumps({
     "track_label": track_label,
     "n2_day": n2_day_idx,
     "is_travel_floor": is_travel_floor,
+    "retire_clinic_ui": RETIRE_CLINIC_UI,
+    "retire_jpdeep_ui": RETIRE_JPDEEP_UI,
+    "retire_radio_review_ui": RETIRE_RADIO_REVIEW_UI,
+    "retire_legacy_tools": RETIRE_LEGACY_N3_TOOLS,
     "listening_ladder": _listening_ladder_payload,
     "n3_real_score": live_state.get("n3_real_score"),
     "exam_date": exam_date_str,
@@ -5172,8 +5180,15 @@ html = r"""<!DOCTYPE html>
     -webkit-tap-highlight-color: transparent;
     transition: opacity 0.15s ease, transform 0.12s ease;
   }
+  .transport-row.is-4 {
+    gap: 10px;
+  }
+  .transport-row.is-4 .play-toggle-btn {
+    max-width: none;
+  }
   @media (max-width: 390px) {
     .transport-row { gap: 6px; }
+    .transport-row.is-4 { gap: 8px; }
     .radio-spd-pill, .step-time-btn { padding: 0 9px; font-size: 13px; }
     .play-toggle-btn { min-width: 78px; font-size: 15px; }
   }
@@ -8280,6 +8295,20 @@ html = r"""<!DOCTYPE html>
   }
   .dr-ledger-grad { color: var(--moss); text-align: right; font-weight: 500; }
   .dr-ledger-vc { color: var(--ink-3); text-align: right; }
+  .dr-n3-score-link {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 2px;
+    margin: 2px 0 12px;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    text-align: left;
+  }
+  .dr-n3-score-link:active { color: var(--ink); }
 
   /* Kawase Hasui Mounted Woodblock Journey Vista (《远山行旅图》· 5px 挂轴表装) */
   .hasui-dash-vista {
@@ -13876,11 +13905,12 @@ html = r"""<!DOCTYPE html>
     align-items: center;
     text-decoration: none;
     margin-left: auto;
-    padding: 3px 8px;
-    border-radius: 5px;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 6px;
     border: 1px solid var(--hairline-strong);
     color: var(--ink-soft);
-    font-size: 11.5px;
+    font-size: 12px;
     white-space: nowrap;
   }
   .li-gpt-btn:hover { color: var(--ink); }
@@ -13940,12 +13970,11 @@ html = r"""<!DOCTYPE html>
     <div class="stage-wrap" id="voice-card"></div>
   </main>
 
-  <!-- 3B. THREE-HOST CULTURAL SALON SANCTUARY ("随身听" · 今日夜话 / 纯日深聊 / 睡前故事) -->
+  <!-- 3B. THREE-HOST CULTURAL SALON SANCTUARY ("随身听" · 今日夜话 / 睡前故事) -->
   <section class="zen-panel hidden" id="radio-view">
     <div class="radio-subnav" id="radio-subnav" style="display:none;">
       <div class="radio-subtabs">
         <button type="button" class="radio-subtab active" id="rsub-daily" onclick="switchRadioChannel('daily')">今日夜话</button>
-        <button type="button" class="radio-subtab" id="rsub-jpdeep" onclick="switchRadioChannel('jpdeep')">纯日深聊</button>
         <button type="button" class="radio-subtab" id="rsub-sleep" onclick="switchRadioChannel('sleep')">睡前故事</button>
       </div>
       <div class="radio-submeta" id="radio-submeta"></div>
@@ -13954,7 +13983,7 @@ html = r"""<!DOCTYPE html>
       <div id="radio-player-stage">
         <div class="meta-bar">
           <span class="overline" id="radio-date-pill">锵锵三人行</span>
-          <span class="overline ok" id="radio-status-pill" style="flex-shrink:0;cursor:pointer;" onclick="if(this.textContent==='待复盘')openRadioReview()"></span>
+          <span class="overline ok" id="radio-status-pill" style="flex-shrink:0;" onclick="if(!DATA.retire_radio_review_ui&&this.textContent==='待复盘')openRadioReview()"></span>
         </div>
 
         <div class="radio-body-wrap">
@@ -13992,12 +14021,12 @@ html = r"""<!DOCTYPE html>
             </div>
           </div>
 
-          <div class="transport-row">
+          <div class="transport-row is-4">
             <button class="radio-spd-pill" id="radio-spd-btn" onclick="cycleRadioSpeed()">1.0x</button>
             <button class="step-time-btn" onclick="seekRadioBy(-15)">-15s</button>
             <button class="play-toggle-btn" id="radio-play-btn" onclick="toggleRadioPlay()">播放</button>
             <button class="step-time-btn" onclick="seekRadioBy(15)">+15s</button>
-            <button class="radio-spd-pill radio-pin-pill" id="radio-pin-btn" onclick="pinCurrentRadioMoment()">记一句</button>
+            <button class="radio-spd-pill radio-pin-pill" id="radio-pin-btn" style="display:none;" onclick="pinCurrentRadioMoment()">记一句</button>
           </div>
         </div>
       </div>
@@ -16860,7 +16889,8 @@ function computeGrammarAuditStats() {
   const sessTotal = (A.gaSess && A.gaSess.date === DATA.plan_date) ? Math.floor(A.gaSess.total || 0) : 0;
   const gaSeen = Math.max(0, Math.floor(gp[0] || 0), sessCleared, todayAudited);
   const availableToday = gaSeen + remaining;
-  const requiredToday = (DATA.plan_date >= activeFrom) && dailyBase > 0 && total > 0 && availableToday > 0;
+  const retiredGA = !!(DATA.retire_legacy_tools && (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint"));
+  const requiredToday = !retiredGA && (DATA.plan_date >= activeFrom) && dailyBase > 0 && total > 0 && availableToday > 0;
   const defaultTgt = Math.min(dailyBase, Math.max(0, availableToday));
   const gaDone = total > 0 && (
     remaining === 0 ||
@@ -16872,7 +16902,7 @@ function computeGrammarAuditStats() {
     ? Math.max(gaSeen, sessTotal || Math.floor(gp[1] || 0) || defaultTgt)
     : Math.max(gaSeen, sessTotal || Math.floor(gp[1] || 0) || defaultTgt);
   const gaRatio = gaDone ? 1.0 : (gaSeen > 0 && gaTarget > 0 ? Math.min(0.96, gaSeen / gaTarget) : 0);
-  const showSubNav = total > 0 && (remaining > 0 || todayAudited > 0);
+  const showSubNav = !retiredGA && total > 0 && (remaining > 0 || todayAudited > 0);
   return {
     total,
     audited,
@@ -16904,13 +16934,13 @@ function computeDaily120Metrics() {
   const rvItemsList = (DATA.radio && Array.isArray(DATA.radio.review_items)) ? DATA.radio.review_items : [];
   const rvTotal = rvItemsList.length;
   const rvSt = (A.radioReview && A.radioReview.sig === RADIO_SIG && A.radioReview.date === DATA.plan_date) ? A.radioReview : null;
-  const radioReviewDone = rvTotal === 0 || !!(rvSt && rvSt.done);
+  const radioReviewDone = !!DATA.retire_radio_review_ui || rvTotal === 0 || !!(rvSt && rvSt.done);
   const rvCleared = rvSt ? Math.min(rvTotal, Math.max(0, (rvSt.triageIdx || 0) - ((rvSt.tailQueue && rvSt.tailQueue.length) || 0))) : 0;
   const rvRatio = radioReviewDone ? 1.0 : (rvTotal > 0 ? Math.min(0.95, rvCleared / rvTotal) : 1.0);
-  // Podcast integrity + Active Retrieval closure: 85% for full 60m audio + 15% for the closing 5-min review chapter!
-  const radioRatio = rvTotal > 0
+  // Podcast integrity + Active Retrieval closure (or direct 100% seal when Radio Review UI is retired)
+  const radioRatio = (!DATA.retire_radio_review_ui && rvTotal > 0)
     ? Math.min(1.0, (radioAudioDone ? 1.0 : radioAudioRatio) * 0.85 + rvRatio * 0.15)
-    : radioAudioRatio;
+    : (radioAudioDone ? 1.0 : radioAudioRatio);
   const radioDone = radioAudioDone && radioReviewDone;
 
   const vItems = (DATA.mastery && DATA.mastery.vocab && DATA.mastery.vocab.items) ? DATA.mastery.vocab.items : [];
@@ -21363,7 +21393,7 @@ function paintRadioSeekProgress(t, isScrubbing) {
   if (!isScrubbing) {
     const rvItemsList = (DATA.radio && Array.isArray(DATA.radio.review_items)) ? DATA.radio.review_items : [];
     const rvSt = (A.radioReview && A.radioReview.sig === RADIO_SIG && A.radioReview.date === DATA.plan_date) ? A.radioReview : null;
-    const radioReviewDone = rvItemsList.length === 0 || !!(rvSt && rvSt.done);
+    const radioReviewDone = !!DATA.retire_radio_review_ui || rvItemsList.length === 0 || !!(rvSt && rvSt.done);
     const radioDone = radioAudioDone && radioReviewDone;
     const pillEl = document.getElementById("radio-date-pill");
     if (pillEl) {
@@ -21895,7 +21925,7 @@ function renderRadioChapters(activeChapIdx) {
   const chaps = DATA.radio.chapters || [];
   const jpVid = (DATA.radio && DATA.radio.jp_video && DATA.radio.jp_video.video_url) ? DATA.radio.jp_video : null;
   const spkList = (DATA.radio && Array.isArray(DATA.radio.speaking_prompts)) ? DATA.radio.speaking_prompts : [];
-  const rvMeta = getReviewClosingChapMeta();
+  const rvMeta = DATA.retire_radio_review_ui ? null : getReviewClosingChapMeta();
   const fbDone = !!getTodayRadioFeedback();
   const strip = document.getElementById("radio-chap-pills");
   if (!strip) return;
@@ -22428,7 +22458,7 @@ function renderRadioSubnav() {
   if (!nav) return;
   const hasGpod = GPOD_LIST.length > 0;
   const hasSleep = typeof SLEEP_LIST !== "undefined" && SLEEP_LIST.length > 0;
-  const hasJpDeep = typeof JPDEEP_LIST !== "undefined" && JPDEEP_LIST.length > 0;
+  const hasJpDeep = !DATA.retire_jpdeep_ui && typeof JPDEEP_LIST !== "undefined" && JPDEEP_LIST.length > 0;
   if (!hasGpod && !hasSleep && !hasJpDeep) {
     nav.style.display = "none";
     return;
@@ -22760,7 +22790,7 @@ function switchRadioChannel(ch, opts) {
   if (ch !== "daily" && ch !== "jpdeep" && ch !== "gpod" && ch !== "sleep") return;
   if (ch === "gpod" && !GPOD_LIST.length) return;
   if (ch === "sleep" && (typeof SLEEP_LIST === "undefined" || !SLEEP_LIST.length)) return;
-  if (ch === "jpdeep" && (typeof JPDEEP_LIST === "undefined" || !JPDEEP_LIST.length)) return;
+  if (ch === "jpdeep" && (DATA.retire_jpdeep_ui || typeof JPDEEP_LIST === "undefined" || !JPDEEP_LIST.length)) return;
   const prevCh = radioChannel;
   const hasExplicitOpts = !!(opts && (opts.id || opts.gid || opts.date || opts.autoPlay));
   if (prevCh === ch && !radioReviewOpen && !hasExplicitOpts) return;
@@ -25491,6 +25521,7 @@ function ensureRadioReviewState(forceReset) {
 }
 
 function getReviewClosingChapMeta() {
+  if (DATA.retire_radio_review_ui) return null;
   const items = getRadioReviewItems();
   if (!items.length) return null;
   const st = ensureRadioReviewState(false);
@@ -26474,8 +26505,8 @@ function renderRadioJpVideoStage(host) {
   const ytList = Array.isArray(jpv.archival_youtube) ? jpv.archival_youtube : [];
   const hasSummaryVid = !!jpv.video_url;
   if (jpvViewMode === "archive" && !ytList.length) jpvViewMode = "summary";
-  const ctaAction = st.done ? "openRadioSpeaking(0)" : "openRadioReview(false)";
-  const ctaLabel = st.done ? "开口跟读 2 句" : "去重点过点";
+  const ctaAction = (DATA.retire_radio_review_ui || st.done) ? "openRadioSpeaking(0)" : "openRadioReview(false)";
+  const ctaLabel = (DATA.retire_radio_review_ui || st.done) ? "开口跟读 2 句" : "去重点过点";
 
   const modeSwitchHTML = (ytList.length > 0 && hasSummaryVid)
     ? `<div class="jpv-mode-switch" role="tablist" aria-label="影像切换">
@@ -27766,7 +27797,7 @@ function renderRadioReviewStage() {
             : `<span>4/3/2 提速复述（2 分钟练流利度）›</span>`}
         </button>
         ${(() => {
-          const fc = getFeaturedClinic();
+          const fc = DATA.retire_clinic_ui ? null : getFeaturedClinic();
           if (!fc) return "";
           const fcDone = isClinicDone(fc.id);
           return `<button type="button" class="rfb-done-link${fcDone ? " is-saved" : ""}" id="rv-done-clinic-btn" onclick="openBlackboardClinic('${fc.id}')">
@@ -29174,7 +29205,7 @@ function renderTutor() {
   const storyEchoHTML = (activeStoryEcho && activeStoryEcho.tab && activeStoryEcho.hook)
     ? `<div class="res-cue res-echo" id="res-story-echo"><span class="cue-tag">锵锵</span><span class="cue-txt">「${escapeHtml(activeStoryEcho.tab)}」${escapeHtml(activeStoryEcho.hook)}</span></div>`
     : "";
-  const matchedClinic = (!isCorrect || isUnsure) ? findClinicForQuiz(p, q) : null;
+  const matchedClinic = (!DATA.retire_clinic_ui && (!isCorrect || isUnsure)) ? findClinicForQuiz(p, q) : null;
   const clinicHintHTML = matchedClinic
     ? `<button type="button" class="kb-entry-btn${isClinicDone(matchedClinic.id) ? " is-done" : ""}" id="res-clinic-btn" onclick="openBlackboardClinic('${matchedClinic.id}')">
         <span class="kb-entry-dot"></span>
@@ -32456,7 +32487,7 @@ function buildVocabCardInnerHTML(word, sess, isUnderPreview) {
   }
 
   const isLeechWord = Array.isArray(DATA.leech_words) && DATA.leech_words.includes(card.word);
-  const vcClinic = (isLeechWord || isRequeued) ? findClinicForText(card.key || "", `${card.word || ""} ${card.target || ""}`, "vocab") : null;
+  const vcClinic = (!DATA.retire_clinic_ui && (isLeechWord || isRequeued)) ? findClinicForText(card.key || "", `${card.word || ""} ${card.target || ""}`, "vocab") : null;
   const vcClinicBtnHTML = vcClinic
     ? `<button type="button" class="kb-vc-btn" id="vc-clinic-btn" onclick="event.stopPropagation();openBlackboardClinic('${vcClinic.id}')"><span class="kb-entry-dot"></span><span>换角度听对谈（${Math.round(vcClinic.duration || 28)}秒）›</span></button>`
     : "";
@@ -38909,6 +38940,14 @@ function openDailyResearchSheet() {
         `).join("")}
       </div>
     ` : ""}
+    ${(() => {
+      if (DATA.phase !== "n2_climb" && DATA.phase !== "n1_sprint") return "";
+      const n3Sc = getLocalN3RealScore();
+      return `<button type="button" class="dr-n3-score-link" id="dr-n3-score-btn" onclick="openN3ScoreModal()">
+        <span>${n3Sc ? `N3 实考 ${n3Sc.total} / 180` : "记下 N3 实考分"}</span>
+        <span>${n3Sc ? "修改 ›" : "出分后记 ›"}</span>
+      </button>`;
+    })()}
     ${quizDone ? "" : `<div class="dock-row"><button type="button" class="sumi-btn" style="flex:1;" onclick="closeModal();switchMode('tutor')">开始今日 ${(DATA.points || []).length} 题</button></div>`}
   `;
   showAppModal();
@@ -39171,10 +39210,12 @@ function renderDashboard(forceRefresh) {
             ${drHealthCrit ? '<span class="dash-tool-dot crit" aria-hidden="true"></span>' : ''}
             <span class="dz-txt">${examLead}</span>
           </button>
-          <button type="button" class="dash-tool-trigger" id="dash-tools-btn" onclick="openDashToolsSheet()" aria-label="打开专项练习">
+          ${DATA.retire_legacy_tools
+            ? `<button type="button" class="dash-tool-trigger" id="dash-tools-btn" onclick="openDirectorBridgeSheet(event)" aria-label="打开外脑学习"><span>外脑 ›</span></button>`
+            : `<button type="button" class="dash-tool-trigger" id="dash-tools-btn" onclick="openDashToolsSheet()" aria-label="打开专项练习">
             <span>专项练习</span>
             <svg class="dash-tool-chev" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.4L6 7.9L9.5 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+          </button>`}
         </div>
         <button type="button" class="hasui-dash-vista" id="dash-hasui-vista" onclick="openDailyResearchSheet()" aria-label="查看学习研判与行程全景">
           <div class="hasui-vista-frame">
@@ -39446,7 +39487,12 @@ function buildLedgerExtraHTML(it, idxOpt) {
       const rowGptBtn = (!rowPodBtn && (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") && it.name)
         ? `<a class="li-gpt-btn" href="${escapeHtml(buildChatGptLaunchUrl("gpt_text", it.name))}" target="_blank" rel="noopener" onclick="event.stopPropagation();onDirectAiLaunch('gpt_text', this, '${escapeHtml(it.name)}')">ChatGPT 练 ›</a>`
         : "";
-      gaBarHTML = `<div class="li-ga-bar">
+      if (DATA.retire_legacy_tools && (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint")) {
+        if (rowPodBtn) expActs.push(rowPodBtn);
+        if (rowGptBtn) expActs.push(rowGptBtn);
+        gaBarHTML = "";
+      } else {
+        gaBarHTML = `<div class="li-ga-bar">
         <span class="li-ga-lbl">盘点</span>
         ${[1, 2, 3, 4].map(c => {
           const sp = GA_SPECTRUM[c];
@@ -39454,6 +39500,7 @@ function buildLedgerExtraHTML(it, idxOpt) {
         }).join("")}
         ${rowPodBtn}${rowGptBtn}
       </div>`;
+      }
     }
   } else if (dashMod === "vocab") {
     const vcRef = DATA.vocab_cards && DATA.vocab_cards[it.name];
@@ -39467,7 +39514,7 @@ function buildLedgerExtraHTML(it, idxOpt) {
     }
   }
   const actsHTML = expActs.length ? `<div class="li-exp-acts">${expActs.join("")}</div>` : "";
-  const liClinic = findClinicForText(it.gid || it.point_id || "", it.name || "", dashMod);
+  const liClinic = DATA.retire_clinic_ui ? null : findClinicForText(it.gid || it.point_id || "", it.name || "", dashMod);
   const clinicBtnHTML = liClinic
     ? `<button type="button" class="kb-li-btn" onclick="event.stopPropagation();openBlackboardClinic('${liClinic.id}')">
         <span class="kb-entry-dot"></span>
@@ -43196,16 +43243,25 @@ sb.revealQuizChoicesNow();
 if (vm.runInNewContext('quizChoicesRevealed', sb) !== true) {
   throw new Error('Self-test 8 failed: revealQuizChoicesNow did not unveil choices');
 }
-// 8.7 Podcast closing-chapter review gates Enso Ring #2 (85% after 60m audio -> 100% after review) + sync pkt.rv
+// 8.7 Podcast closing-chapter review gates Enso Ring #2 (or direct 100% seal when Radio Review UI is retired) + sync pkt.rv
 sb.ensureRadioReviewState(true);
 vm.runInNewContext('A.radioMaxSec = DATA.radio.duration_sec || 3600;', sb);
+const rvRetired87 = vm.runInNewContext('!!DATA.retire_radio_review_ui', sb);
 const mAudOnly = sb.computeDaily120Metrics();
-if (!mAudOnly.radioAudioDone || mAudOnly.radioReviewDone || mAudOnly.radioDone || mAudOnly.radioRatio < 0.84 || mAudOnly.radioRatio > 0.86) {
+if (rvRetired87) {
+  if (!mAudOnly.radioAudioDone || !mAudOnly.radioReviewDone || !mAudOnly.radioDone || mAudOnly.radioRatio !== 1.0) {
+    throw new Error('Self-test 8 failed: retired Radio Review must seal Enso #2 to 100% upon episode finish: ' + JSON.stringify(mAudOnly));
+  }
+} else if (!mAudOnly.radioAudioDone || mAudOnly.radioReviewDone || mAudOnly.radioDone || mAudOnly.radioRatio < 0.84 || mAudOnly.radioRatio > 0.86) {
   throw new Error('Self-test 8 failed: 60m audio done without closing review must leave Enso #2 at ~85% open: ' + JSON.stringify(mAudOnly));
 }
 sb.renderRadioChapters(0);
 const chapHtml = (els['radio-chap-pills'] && els['radio-chap-pills'].innerHTML) || '';
-if (!chapHtml.includes('radio-review-chap') || !chapHtml.includes('听后复盘') || chapHtml.includes('—')) {
+if (rvRetired87) {
+  if (chapHtml.includes('radio-review-chap') || chapHtml.includes('听后复盘') || chapHtml.includes('—')) {
+    throw new Error('Self-test 8 failed: retired 听后复盘 leaked into chapter strip or contains em dash');
+  }
+} else if (!chapHtml.includes('radio-review-chap') || !chapHtml.includes('听后复盘') || chapHtml.includes('—')) {
   throw new Error('Self-test 8 failed: chapter strip missing closing 听后复盘 chapter or contains em dash');
 }
 vm.runInNewContext('A.radioReview.done = true; A.radioReview.triageIdx = (DATA.radio.review_items || []).length; A.radioReview.updatedAt = Math.floor(Date.now()/1000);', sb);
@@ -43624,14 +43680,23 @@ vm.runInNewContext(`(() => {
   A.radioMaxSec = Math.ceil((DATA.radio.duration_sec || 2370) * 0.99);
   A.radioReview = { sig: RADIO_SIG, triageIdx: 0, tailQueue: [], doneIds: [], tailDoneIds: [], spokenIds: [], done: false };
   paintRadioSeekProgress(2100);
+  updateRadioReviewEntryBadge();
 })()`, sb);
+const rvRetired16 = vm.runInNewContext('!!DATA.retire_radio_review_ui', sb);
+const ctaDisp16 = vm.runInNewContext('(document.getElementById("radio-review-cta") && document.getElementById("radio-review-cta").style.display) || ""', sb);
 const ctaTxtMid16 = vm.runInNewContext('(document.getElementById("radio-review-cta-txt") && document.getElementById("radio-review-cta-txt").textContent) || ""', sb);
-if (!ctaTxtMid16.includes('今日已听完')) {
-  throw new Error('Self-test 16 failed: mid-episode seek while audioDone should show non-contradictory copy, got: ' + ctaTxtMid16);
-}
 const statusTxt16 = vm.runInNewContext('(document.getElementById("radio-status-pill") && document.getElementById("radio-status-pill").textContent) || ""', sb);
-if (statusTxt16 !== '待复盘') {
-  throw new Error('Self-test 16 failed: #radio-status-pill should show 待复盘, got: ' + statusTxt16);
+if (rvRetired16) {
+  if (statusTxt16 !== '已圆满 ✓' || ctaDisp16 !== 'none') {
+    throw new Error('Self-test 16 failed: retired Radio Review must seal status to 已圆满 ✓ and keep CTA hidden, got: ' + JSON.stringify({ statusTxt16, ctaDisp16 }));
+  }
+} else {
+  if (!ctaTxtMid16.includes('今日已听完')) {
+    throw new Error('Self-test 16 failed: mid-episode seek while audioDone should show non-contradictory copy, got: ' + ctaTxtMid16);
+  }
+  if (statusTxt16 !== '待复盘') {
+    throw new Error('Self-test 16 failed: #radio-status-pill should show 待复盘, got: ' + statusTxt16);
+  }
 }
 // Self-test 17: Exam-day falsy-zero fix, lang="ja" Japanese phrase wrapping, 100% 4-choice non-listening,
 // local-tz + long-trip hotel maintenance + stale watch date hints + offline JP video/audio pre-caching!
@@ -44709,10 +44774,15 @@ if (!isPostN3_35) {
   }
   sb.closeModal();
   const exLedger36 = vm.runInNewContext('buildLedgerExtraHTML({ gid: "G-015", name: "〜くせに", sub: "明明却" })', sb);
-  if (!exLedger36.includes('kb-li-btn') || !exLedger36.includes('CB03')) {
+  const clinicRetired36 = vm.runInNewContext('!!DATA.retire_clinic_ui', sb);
+  if (clinicRetired36) {
+    if (exLedger36.includes('kb-li-btn')) {
+      throw new Error('Self-test 36 failed: retired clinic leaked kb-li-btn into expanded ledger row');
+    }
+  } else if (!exLedger36.includes('kb-li-btn') || !exLedger36.includes('CB03')) {
     throw new Error('Self-test 36 failed: expanded ledger row missing CB03 blackboard button');
   }
-  // Verify wrong quiz answer shows quiet trigger, while correct fast-pass stays 100% clean
+  // Verify wrong quiz answer shows quiet trigger when active, or stays 100% clean when retired
   const pKeigoIdx36 = vm.runInNewContext('DATA.points.findIndex(p => p && p.id === "N3-H19")', sb);
   if (pKeigoIdx36 >= 0) {
     vm.runInNewContext(`
@@ -44724,7 +44794,11 @@ if (!isPostN3_35) {
       renderTutor();
     `, sb);
     const wrongHtml36 = (els['voice-card'] && els['voice-card'].innerHTML) || '';
-    if (!wrongHtml36.includes('res-clinic-btn') || !wrongHtml36.includes('CB01')) {
+    if (clinicRetired36) {
+      if (wrongHtml36.includes('res-clinic-btn')) {
+        throw new Error('Self-test 36 failed: retired clinic leaked res-clinic-btn onto wrong quiz answer');
+      }
+    } else if (!wrongHtml36.includes('res-clinic-btn') || !wrongHtml36.includes('CB01')) {
       throw new Error('Self-test 36 failed: wrong quiz answer missing quiet CB01 blackboard trigger');
     }
     vm.runInNewContext(`
@@ -45549,12 +45623,20 @@ vm.runInNewContext(`(() => {
     throw new Error("Self-test 52 failed: DATA.jp_deep contains em-dash or private Doc ID");
   }
   switchMode("radio");
-  switchRadioChannel("jpdeep");
-  const jpdTitle = document.getElementById("jpdeep-title-ja");
-  if (radioChannel !== "jpdeep" || !jpdTitle || !String(jpdTitle.textContent || "").trim()) {
-    throw new Error("Self-test 52 failed: switchRadioChannel('jpdeep') did not render active episode title");
+  if (DATA.retire_jpdeep_ui) {
+    switchRadioChannel("daily");
+    switchRadioChannel("jpdeep");
+    if (radioChannel !== "daily") {
+      throw new Error("Self-test 52 failed: retired jpdeep channel must not activate via switchRadioChannel");
+    }
+  } else {
+    switchRadioChannel("jpdeep");
+    const jpdTitle = document.getElementById("jpdeep-title-ja");
+    if (radioChannel !== "jpdeep" || !jpdTitle || !String(jpdTitle.textContent || "").trim()) {
+      throw new Error("Self-test 52 failed: switchRadioChannel('jpdeep') did not render active episode title");
+    }
+    switchRadioChannel("daily");
   }
-  switchRadioChannel("daily");
 
   // Director Bridge zero-PII 1-tap ChatGPT ?q= auto-prefill + [N2诊断] parser + auto-managed Grok slip
   const pVoice = buildDirectorPromptText("gpt_voice");
@@ -45859,13 +45941,14 @@ vm.runInNewContext(`(() => {
 
   // Self-test 55 (v129): App-Wide Zero-Flicker & Zero-Jump Regression Guard
   switchMode("radio");
-  switchRadioChannel("jpdeep");
+  const altCh55 = DATA.retire_jpdeep_ui ? "sleep" : "jpdeep";
+  switchRadioChannel(altCh55);
   switchMode("tutor");
   switchMode("radio");
   const rPlay55 = document.getElementById("radio-player-stage");
-  const rJpd55 = document.getElementById("radio-jpdeep-stage");
-  if (!rPlay55 || !rPlay55.classList.contains("hidden") || !rJpd55 || rJpd55.classList.contains("hidden")) {
-    throw new Error("Self-test 55 failed: returning to radio while on jpdeep stacked radio-player-stage and radio-jpdeep-stage!");
+  const rAlt55 = document.getElementById(altCh55 === "sleep" ? "radio-sleep-stage" : "radio-jpdeep-stage");
+  if (!rPlay55 || !rPlay55.classList.contains("hidden") || !rAlt55 || rAlt55.classList.contains("hidden")) {
+    throw new Error("Self-test 55 failed: returning to radio while on " + altCh55 + " stacked radio-player-stage and secondary stage!");
   }
   switchRadioChannel("daily");
   switchMode("tutor");
@@ -46783,14 +46866,36 @@ vm.runInNewContext(`(() => {
     throw new Error("Self-test 65 failed: Dashboard grammar tab missing #dash-today-gram-strip or leaked boxed .li-act on collapsed rows");
   }
   const exExtra = buildLedgerExtraHTML(gItems[0], 0);
-  if (!exExtra.includes("li-ex-btn") || !exExtra.includes("li-gpt-btn") || !exExtra.includes("li-exp-acts")) {
-    throw new Error("Self-test 65 failed: Expanded N2 grammar ledger row missing playable example, ChatGPT link, or action buttons");
+  if (!exExtra.includes("li-ex-btn") || !exExtra.includes("li-gpt-btn") || !exExtra.includes("li-exp-acts") || exExtra.includes("li-ga-bar") || exExtra.includes("setLedgerGrammarSpectrum") || exExtra.includes("kb-li-btn")) {
+    throw new Error("Self-test 65 failed: Expanded N2 grammar ledger row missing playable example/ChatGPT link/actions or leaked retired audit/clinic controls");
+  }
+
+  // 7) v151 Return-to-Core ("回归本心"): verify all 7 unused legacy tools stay absent from live UI
+  if (!DATA.retire_clinic_ui || !DATA.retire_jpdeep_ui || !DATA.retire_radio_review_ui || !DATA.retire_legacy_tools) {
+    throw new Error("Self-test 65 failed: v151 retirement flags must all be enabled");
+  }
+  const roiV151 = (document.getElementById("dash-roi-focus") && document.getElementById("dash-roi-focus").innerHTML) || "";
+  if (!roiV151.includes("外脑 ›") || !roiV151.includes("openDirectorBridgeSheet") || roiV151.includes("专项练习")) {
+    throw new Error("Self-test 65 failed: Dashboard top bar must replace 专项练习 with direct 外脑 ›");
+  }
+  openDailyResearchSheet();
+  const drHtml151 = (mBox && mBox.innerHTML) || "";
+  if (!drHtml151.includes('id="dr-n3-score-btn"') || !drHtml151.includes("openN3ScoreModal")) {
+    throw new Error("Self-test 65 failed: Daily Research sheet missing quiet post-N3 real score link");
+  }
+  closeModal(false);
+  const m151 = computeDaily120Metrics();
+  if (m151.ga && (m151.ga.showSubNav || m151.ga.requiredToday)) {
+    throw new Error("Self-test 65 failed: retired N2 Grammar Audit subnav leaked into computeDaily120Metrics");
   }
 
   Object.assign(ps, prevP);
   recomputeStatusesFromCRDT(A);
   switchMode("tutor");
 })();`, sb);
+if (html.includes('id="rsub-jpdeep"')) {
+  throw new Error('Self-test 65 failed: retired #rsub-jpdeep tab leaked into compiled index.html');
+}
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)
 
