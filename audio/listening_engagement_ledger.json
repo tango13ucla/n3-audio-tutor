@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-09 08:51 PT",
+  "updated_at_pt": "2026-12-09 10:11 PT",
   "study_date": "2026-12-09",
   "days_tracked": 26,
   "summary_7d": {
@@ -22,13 +22,13 @@
   "taste_profile": {
     "deep_favorites": [
       "成都伊藤",
+      "曼谷七十一",
       "浅间山庄",
       "三亿悬案",
       "时效成谜",
       "巅峰隐退",
       "常盘庄梦",
-      "松叶拉面",
-      "泡沫狂潮"
+      "松叶拉面"
     ],
     "skipped_topics": []
   },
@@ -668,12 +668,12 @@
       "date": "2026-12-09",
       "radio_chapters": {
         "total": 7,
-        "deep": 0,
-        "skimmed": 0,
+        "deep": 3,
+        "skimmed": 1,
         "skipped": 0,
-        "unheard": 7,
-        "real_min": 0.0,
-        "has_exact_telemetry": false
+        "unheard": 3,
+        "real_min": 26.9,
+        "has_exact_telemetry": true
       },
       "jp_video": {
         "status": "unheard",
@@ -3714,13 +3714,13 @@
         "2026-12-09"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 476,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": true
     },
@@ -3739,13 +3739,13 @@
         "2026-12-09"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 562,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": true
     },
@@ -3764,15 +3764,15 @@
         "2026-12-09"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 543,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_v2_s2b": {
       "story_id": "n2_v2_s2b",
@@ -3789,13 +3789,13 @@
         "2026-12-09"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "skimmed",
+      "best_cov_pct": 8,
+      "listened_sec": 31,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": false
     },
@@ -3820,7 +3820,7 @@
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": false
     },
@@ -3845,7 +3845,7 @@
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": false
     },
@@ -3870,7 +3870,7 @@
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": false
     }
