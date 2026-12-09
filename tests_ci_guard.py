@@ -3852,7 +3852,56 @@ def test_v49_n2_triple_listening_echo_and_dual_read_guard() -> None:
                 f"Expected 2026-12-08 yesterday echo on 2026-12-09, got:\n{res.stdout}"
             )
 
-    print("[PASS 58/58] v50 《锵锵三人行》 N2 Triple-Listening (6 extended JA->ZH->JA act echoes x 8 beats + slow-natural quotes + 40s yesterday opener + 2026-12-08 lock) verified!")
+    print("[PASS 58/59] v50 《锵锵三人行》 N2 Triple-Listening (6 extended JA->ZH->JA act echoes x 8 beats + slow-natural quotes + 40s yesterday opener + 2026-12-08 lock) verified!")
+
+
+def test_v148_n2_new_grammar_hall_and_teach_first_guard() -> None:
+    """Gate 59: Guard v148 N2 Teach-First radio immunity (teachSeen), Today's New Grammar Learning Hall, clickable Director banner, and 190-item N2 Grammar Ledger examples."""
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
+    assert m_sw and int(m_sw.group(1)) >= 148, "build_html.py must set SW_CACHE_NAME >= n3-studio-tutor-v148"
+    for req in (
+        "teachSeen: false",
+        "ps.teachSeen = true",
+        "function openTodayGrammarSheet(",
+        "function renderTodayGrammarCardHTML(",
+        "function renderTodayGrammarMetaBtnHTML(",
+        "function renderTodayGrammarDashStripHTML(",
+        "dir-open-grammar-btn",
+        "gram-modal-inline-lex",
+        "teach-conn-row",
+        "Self-test 65 (v148)",
+    ):
+        assert req in bh_txt, f"build_html.py missing v148 token: {req}"
+
+    eng_txt = (BASE_DIR / "n2_prep" / "n2_curriculum_engine.py").read_text(encoding="utf-8")
+    assert '"connection": conn' in eng_txt and '"is_today_new_grammar"] = True' in eng_txt, (
+        "n2_curriculum_engine.py must populate teach.connection and is_today_new_grammar"
+    )
+
+    html_path = BASE_DIR / "index.html"
+    if html_path.exists():
+        html = html_path.read_text(encoding="utf-8")
+        m_data = re.search(r"const DATA = (\{.*?\});\n", html, re.S)
+        assert m_data, "index.html missing DATA payload"
+        data = json.loads(m_data.group(1))
+        if data.get("phase") in ("n2_climb", "n1_sprint"):
+            db = data.get("director_brief") or {}
+            ng_list = db.get("new_grammar") or []
+            assert len(ng_list) >= 1, "director_brief.new_grammar must be non-empty in N2/N1"
+            for ng in ng_list:
+                assert ng.get("connection"), f"director_brief.new_grammar missing connection: {ng}"
+                assert ng.get("example_ja"), f"director_brief.new_grammar missing example_ja: {ng}"
+            g_items = ((data.get("mastery") or {}).get("grammar") or {}).get("items") or []
+            assert len(g_items) >= 180, f"Expected >=180 N2 grammar ledger items, got {len(g_items)}"
+            miss_ex = [x.get("gid") for x in g_items if not x.get("ex_ja") or not x.get("connection")]
+            assert not miss_ex, f"N2 grammar ledger items missing ex_ja/connection: {miss_ex[:5]}"
+            n2_today = [p for p in (data.get("points") or []) if p.get("is_today_new_grammar")]
+            assert len(n2_today) >= 1 and all(p.get("teach_first") for p in n2_today), (
+                f"Today's new N2 grammar points must have teach_first=True: {[(p.get('id'), p.get('teach_first')) for p in n2_today]}"
+            )
+
+    print("[PASS 59/59] v148 N2 Teach-First radio immunity, Today's New Grammar Learning Hall, clickable Director banner & 190-item N2 Grammar Ledger verified!")
 
 
 def main() -> int:
@@ -3914,7 +3963,8 @@ def main() -> int:
     test_v146_zero_miss_tap_to_lookup_and_morph_engine_guard()
     test_v147_adversarial_sre_resilience_guard()
     test_v49_n2_triple_listening_echo_and_dual_read_guard()
-    print("[ALL PASS] tests_ci_guard.py 58/58 gates green!")
+    test_v148_n2_new_grammar_hall_and_teach_first_guard()
+    print("[ALL PASS] tests_ci_guard.py 59/59 gates green!")
     return 0
 
 

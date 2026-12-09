@@ -1467,16 +1467,19 @@ for _p in raw_points:
         if _new_prim["id"] != _prim_id:
             _p["primary"] = _new_prim
             _p["variants"] = [_c for _c in _all_cards if _c["id"] != _new_prim["id"]]
-            if _p.get("teach"):
+            if _p.get("teach") and not _p.get("is_new_n2"):
                 _p["teach"]["example_ja"] = _new_prim.get("full_ja") or _p["teach"].get("example_ja", "")
                 _p["teach"]["zh_meaning"] = _new_prim.get("zh_meaning") or _p["teach"].get("zh_meaning", "")
                 _p["teach"]["audio"] = _new_prim.get("exp_audio") or _p["teach"].get("audio", "")
+            elif _p.get("teach") and _p.get("is_new_n2"):
+                if not _p["teach"].get("audio"):
+                    _p["teach"]["audio"] = _new_prim.get("exp_audio") or ""
 
 buckets = {"语法": [], "活用": [], "词汇": [], "听力": []}
 for p in raw_points:
     if active_phase in ("n2_climb", "n1_sprint") and p.get("is_new_n2"):
         _n2_st = (n2_status_map.get(p.get("point_key", "")) or {}).get("status", "gray")
-        if _n2_st in ("gray", "red", "orange"):
+        if _n2_st in ("gray", "red", "orange") or (p.get("is_today_new_grammar") and _n2_st != "green"):
             p["teach_first"] = True
     else:
         g_st_ref = g_state_map.get(p.get("point_key", "")) or {}
@@ -2053,6 +2056,31 @@ if active_phase in ("n2_climb", "n1_sprint") and _N2_SYLLABUS and _build_n2_vcar
     grammar_items = []
     grammar_audit_items = []
     ga_split_map = {}
+    _today_new_gram_ids = {
+        str(_p.get("id") or "")
+        for _p in ordered_points
+        if _p.get("subject") == "语法" and _p.get("is_today_new_grammar")
+    }
+    if not _today_new_gram_ids:
+        _today_new_gram_ids = {
+            str(_p.get("id") or "")
+            for _p in ordered_points
+            if _p.get("subject") == "语法" and str(_p.get("id") or "").startswith("N2G-")
+        }
+        _today_new_gram_ids = set(list(_today_new_gram_ids)[:2])
+
+    def _resolve_n2_pat_audio(pt_str: str) -> tuple[str, list[str]]:
+        hl_list: list[str] = []
+        aud_u = ""
+        for raw_part in re.split(r"\s*[/／・]\s*", str(pt_str or "")):
+            cleaned = re.sub(r"[（(][^）)]*[）)]", "", raw_part).replace("〜", "").replace("～", "").strip()
+            cleaned = re.sub(r"\s+", "", cleaned)
+            if cleaned and cleaned not in hl_list:
+                hl_list.append(cleaned)
+            if cleaned and not aud_u:
+                aud_u = resolve_word_audio(cleaned) or ""
+        return aud_u, hl_list
+
     for _g in _N2_SYLLABUS:
         _gid = _g["id"]
         _nm = _g["point"]
@@ -2064,12 +2092,28 @@ if active_phase in ("n2_climb", "n1_sprint") and _N2_SYLLABUS and _build_n2_vcar
         _twin = clean_zen_text(str(_g.get("vs_twin") or _g.get("twin_contrast") or ""))
         _note_parts = [p for p in [_co_note, f"接续：{_conn}" if _conn else "", _twin] if p]
         _full_note = " · ".join(_note_parts)
+        _ex_ja = clean_zen_text(str(_g.get("example_ja") or ""))
+        _ex_zh = clean_zen_text(str(_g.get("example_zh") or ""))
+        _pat_aud, _hl_toks = _resolve_n2_pat_audio(_nm)
+        _gm_meta = audio_manifest.get(f"meta:{_gid}", {})
+        _g_exp_aud = _gm_meta.get("exp_audio") or _resolve_optional_mp3(f"./audio/{_gid}_exp.mp3")
+        _g_ex_aud = _gm_meta.get("q_audio") or _resolve_optional_mp3(f"./audio/{_gid}_q.mp3") or _g_exp_aud
         grammar_items.append({
             "gid": _gid,
             "key": _nm,
             "name": _nm,
             "sub": clean_zen_text(_g.get("soul_meaning", "")),
             "family": clean_zen_text(_g.get("family", "")),
+            "day": int(_g.get("day") or 0),
+            "connection": _conn,
+            "vs_twin": _twin,
+            "ex_ja": _ex_ja,
+            "ex_zh": _ex_zh,
+            "hl": _hl_toks,
+            "audio": _pat_aud,
+            "ex_audio": _g_ex_aud,
+            "exp_audio": _g_exp_aud,
+            "is_today_new": bool(_gid in _today_new_gram_ids),
             "tier": _tier,
             "mstate": _mstate,
             "streak": _streak,
@@ -2843,18 +2887,57 @@ except Exception:
     jp_deep_payload = {"episodes": []}
 
 _dir_new_grammar = []
-for _pt_d in ordered_points:
-    if _pt_d.get("subject") == "语法" and (_pt_d.get("is_new_n2") or str(_pt_d.get("id") or "").startswith("N2G-")):
-        _t_d = _pt_d.get("teach") or {}
-        _pr_d = _pt_d.get("primary") or {}
-        _dir_new_grammar.append({
-            "id": str(_pt_d.get("id") or ""),
-            "point": clean_zen_text(str(_pt_d.get("point") or "")),
-            "meaning": clean_zen_text(str((_t_d.get("left") or {}).get("sub") or _pr_d.get("why_line") or ""))[:60],
-            "example_ja": clean_zen_text(str(_pr_d.get("full_ja") or _t_d.get("example_ja") or ""))[:70],
-        })
-        if len(_dir_new_grammar) >= 2:
-            break
+_dir_review_grammar = []
+_syl_by_id = {str(_sg.get("id") or ""): _sg for _sg in (_N2_SYLLABUS or []) if isinstance(_sg, dict)}
+
+def _build_dir_grammar_entry(_pt_d: dict, _is_new_flag: bool) -> dict:
+    _gid_d = str(_pt_d.get("id") or "")
+    _t_d = _pt_d.get("teach") or {}
+    _pr_d = _pt_d.get("primary") or {}
+    _sg_d = _syl_by_id.get(_gid_d) or {}
+    _pt_nm = clean_zen_text(str(_pt_d.get("point") or _sg_d.get("point") or ""))
+    _conn_d = clean_zen_text(str(_t_d.get("connection") or _sg_d.get("connection") or ""))
+    if not _conn_d and _t_d.get("rule"):
+        _conn_d = clean_zen_text(str(_t_d.get("rule") or "").split("。")[0])
+    _twin_d = clean_zen_text(str(_t_d.get("vs_twin") or _sg_d.get("vs_twin") or (_t_d.get("right") or {}).get("sub") or ""))
+    _ex_ja_d = clean_zen_text(str(_t_d.get("example_ja") or _sg_d.get("example_ja") or _pr_d.get("full_ja") or ""))
+    _ex_zh_d = clean_zen_text(str(_t_d.get("zh_meaning") or _sg_d.get("example_zh") or _pr_d.get("zh_meaning") or ""))
+    _aud_d = str(_t_d.get("audio") or _pr_d.get("exp_audio") or "")
+    _pat_aud_d = ""
+    for _rp in re.split(r"\s*[/／・]\s*", _pt_nm):
+        _cl = re.sub(r"[（(][^）)]*[）)]", "", _rp).replace("〜", "").replace("～", "").strip()
+        _cl = re.sub(r"\s+", "", _cl)
+        if _cl and not _pat_aud_d:
+            _pat_aud_d = resolve_word_audio(_cl) or ""
+    return {
+        "id": _gid_d,
+        "point": _pt_nm,
+        "family": clean_zen_text(str(_pt_d.get("family") or _sg_d.get("family") or "")),
+        "day": int(_pt_d.get("day") or _sg_d.get("day") or 0),
+        "connection": _conn_d,
+        "meaning": clean_zen_text(str((_t_d.get("left") or {}).get("sub") or _sg_d.get("soul_meaning") or _pr_d.get("why_line") or ""))[:90],
+        "vs_twin": _twin_d[:110],
+        "example_ja": _ex_ja_d[:90],
+        "example_zh": _ex_zh_d[:90],
+        "audio": _aud_d,
+        "pat_audio": _pat_aud_d,
+        "is_today_new": bool(_is_new_flag),
+    }
+
+_n2g_pts_today = [
+    _pt_d for _pt_d in ordered_points
+    if _pt_d.get("subject") == "语法" and (_pt_d.get("is_new_n2") or str(_pt_d.get("id") or "").startswith("N2G-"))
+]
+_primary_new_pts = [_p for _p in _n2g_pts_today if _p.get("is_today_new_grammar")]
+if not _primary_new_pts:
+    _primary_new_pts = _n2g_pts_today[:2]
+_primary_new_ids = {str(_p.get("id") or "") for _p in _primary_new_pts}
+for _pt_d in _primary_new_pts[:2]:
+    _dir_new_grammar.append(_build_dir_grammar_entry(_pt_d, True))
+for _pt_d in _n2g_pts_today:
+    if str(_pt_d.get("id") or "") not in _primary_new_ids:
+        _dir_review_grammar.append(_build_dir_grammar_entry(_pt_d, False))
+
 _ext_ai_sum = live_state.get("external_ai_summary") or {}
 _dir_reading_words = []
 for _ew_d in list(_ext_ai_sum.get("pit_words") or []) + list((_ext_ai_sum.get("grok") or {}).get("weak") or []) + list((_ext_ai_sum.get("chatgpt") or {}).get("weak") or []):
@@ -2870,7 +2953,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 10:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v146"
+SW_CACHE_NAME = "n3-studio-tutor-v148"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -2889,6 +2972,7 @@ director_brief_payload = {
     "exam_date": exam_date_str,
     "days_to_exam": _days_to_exam,
     "new_grammar": _dir_new_grammar,
+    "review_grammar": _dir_review_grammar,
     "reading_words": _dir_reading_words[:8],
     "external_ai": _ext_ai_sum,
     "log_doc_title": "N2 外脑学习日志（GPT · Gemini · Grok 同步给总导演）",
@@ -13350,6 +13434,314 @@ html = r"""<!DOCTYPE html>
     gap: 6px;
   }
 
+  /* v148 Kawase Hasui N2 New Grammar Learning Hall & Teach-First Strip */
+  .teach-conn-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 11px;
+    margin: 0 0 12px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline);
+    border-left: 2.5px solid var(--ochre);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    text-align: left;
+  }
+  .teach-conn-tag {
+    flex: 0 0 auto;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ochre);
+    font-weight: 500;
+  }
+  .teach-conn-txt {
+    font-family: var(--sans-jp);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .meta-gram-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 2px;
+    min-height: 28px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-family: var(--sans);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.16s ease;
+  }
+  .meta-gram-btn:hover { color: var(--ink); }
+  .meta-gram-btn.has-new { color: var(--ink); font-weight: 500; }
+  .meta-gram-btn .mg-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ochre);
+    flex: 0 0 auto;
+  }
+  .dir-gram-banner {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    padding: 10px 12px;
+    margin: 0 0 10px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline-strong);
+    border-left: 2.5px solid var(--ochre);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    cursor: pointer;
+    display: block;
+    font-family: var(--sans);
+  }
+  .dir-gram-banner-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .dir-gram-banner-lbl {
+    font-size: 12px;
+    color: var(--ochre);
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+  .dir-gram-banner-cta {
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .dir-gram-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dir-gram-chip {
+    font-family: var(--serif-jp);
+    font-size: 14px;
+    color: var(--ink);
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline);
+    background: transparent;
+  }
+  .ng-guide-line {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 11px;
+    text-align: left;
+  }
+  .ng-card {
+    padding: 12px 13px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline-strong);
+    border-left: 2.5px solid var(--ochre);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    margin-bottom: 10px;
+    text-align: left;
+  }
+  .ng-card.is-review { border-left-color: var(--ink-soft); }
+  .ng-card.is-done { border-left-color: var(--moss); }
+  .ng-card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .ng-title {
+    font-family: var(--serif-jp);
+    font-size: 16.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.35;
+    word-break: auto-phrase;
+  }
+  .ng-pill {
+    flex: 0 0 auto;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline-strong);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .ng-pill.new {
+    color: var(--ochre);
+    border-color: var(--ochre);
+  }
+  .ng-pill.done {
+    color: var(--moss);
+    border-color: var(--moss-border);
+    background: var(--moss-soft);
+  }
+  .ng-conn {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .ng-tag {
+    flex: 0 0 auto;
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+  .ng-meaning {
+    font-size: 13px;
+    line-height: 1.52;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+  .ng-twin {
+    font-size: 12px;
+    line-height: 1.48;
+    color: var(--ink-muted);
+    margin: 0 0 8px;
+  }
+  .ng-ex-box {
+    padding-top: 8px;
+    border-top: 1px dashed var(--hairline);
+    margin: 0 0 10px;
+  }
+  .ng-ex-ja {
+    font-family: var(--serif-jp);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0 0 3px;
+    word-break: auto-phrase;
+  }
+  .ng-ex-zh {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .ng-acts {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .ng-acts .dir-copy-btn {
+    padding: 6px 10px;
+    min-height: 33px;
+    font-size: 12px;
+  }
+  .ng-sec-lbl {
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin: 12px 0 7px;
+    text-align: left;
+  }
+  .ng-foot-link {
+    width: 100%;
+    margin-top: 6px;
+    padding: 9px 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-family: var(--sans);
+    cursor: pointer;
+    text-align: center;
+  }
+  .ng-foot-link:hover { color: var(--ink); border-color: var(--hairline-strong); }
+  .dash-gram-strip {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 0 0 10px;
+    border-radius: 6px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline-strong);
+    border-left: 2.5px solid var(--ochre);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--sans);
+  }
+  .dash-gram-left { min-width: 0; flex: 1; }
+  .dash-gram-eyebrow {
+    font-size: 11px;
+    color: var(--ochre);
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+  .dash-gram-names {
+    font-family: var(--serif-jp);
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dash-gram-go {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .li-today-tag {
+    display: inline-block;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin-left: 6px;
+    padding: 1px 5px;
+    font-size: 10.5px;
+    line-height: 1.3;
+    border-radius: 4px;
+    color: var(--ochre);
+    border: 1px solid var(--ochre);
+    vertical-align: middle;
+  }
+  .li-gpt-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-left: auto;
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline-strong);
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .li-gpt-btn:hover { color: var(--ink); }
+  #gram-modal-inline-lex {
+    margin: 0 0 10px;
+  }
+  @media (max-width: 390px) {
+    .ng-card { padding: 10px 11px; }
+    .ng-title { font-size: 14.5px; word-break: keep-all; overflow-wrap: break-word; }
+    .ng-ex-ja { font-size: 13.5px; }
+    .ng-acts .dir-copy-btn { padding: 6px 8px; font-size: 11.5px; }
+    .teach-conn-row { padding: 6px 9px; margin-bottom: 8px; }
+    .teach-conn-txt { font-size: 12.5px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -14417,6 +14809,7 @@ function createFreshAdaptiveState() {
       greenAt: 0,
       retestAt: 0,
       audioPrimed: false,
+      teachSeen: false,
       variantIdx: 0,
       useVariant: false,
       retryCardId: "",
@@ -15135,10 +15528,11 @@ function loadAdaptiveState() {
             }
             if (typeof sp.lt === "number" && sp.lt > 0) {
               if (sp.lt > (cur.lt || 0)) {
-                applySchedTuple(cur, [sp.dueStep || 0, (sp.audioPrimed ? 1 : 0) | (sp.useVariant ? 2 : 0), sp.wrongCount || 0, sp.variantIdx || 0, sp.lt], 0);
+                applySchedTuple(cur, [sp.dueStep || 0, (sp.audioPrimed ? 1 : 0) | (sp.useVariant ? 2 : 0) | (sp.teachSeen ? 4 : 0), sp.wrongCount || 0, sp.variantIdx || 0, sp.lt], 0);
               }
             } else if (!(cur.lt > 0)) {
               cur.audioPrimed = cur.audioPrimed || !!sp.audioPrimed;
+              cur.teachSeen = cur.teachSeen || !!sp.teachSeen;
               cur.variantIdx = Math.max(cur.variantIdx || 0, sp.variantIdx || 0);
               cur.useVariant = cur.useVariant || !!sp.useVariant;
               cur.dueStep = Math.max(cur.dueStep || 0, sp.dueStep || 0);
@@ -15203,7 +15597,7 @@ function syncNowMs() {
   return syncLastIssuedMs;
 }
 function ptSig(ps) {
-  return `${ps.dueStep || 0}|${ps.useVariant ? 1 : 0}|${ps.audioPrimed ? 1 : 0}|${ps.wrongCount || 0}|${ps.variantIdx || 0}`;
+  return `${ps.dueStep || 0}|${ps.useVariant ? 1 : 0}|${ps.audioPrimed ? 1 : 0}|${ps.teachSeen ? 1 : 0}|${ps.wrongCount || 0}|${ps.variantIdx || 0}`;
 }
 function cursorSig() {
   return `${curPointId || ""}|${A.step || 0}|${A.lastPointId || ""}|${A.hotFamily || ""}`;
@@ -15243,7 +15637,7 @@ function saveAdaptiveState() {
 }
 
 function schedTupleOf(ps) {
-  return [ps.dueStep || 0, (ps.audioPrimed ? 1 : 0) | (ps.useVariant ? 2 : 0), ps.wrongCount || 0, ps.variantIdx || 0, ps.lt || 0];
+  return [ps.dueStep || 0, (ps.audioPrimed ? 1 : 0) | (ps.useVariant ? 2 : 0) | (ps.teachSeen ? 4 : 0), ps.wrongCount || 0, ps.variantIdx || 0, ps.lt || 0];
 }
 // Last-writer-wins per point; equal stamps resolve deterministically so every copy converges
 function applySchedTuple(ps, v, resetAtSec) {
@@ -15257,6 +15651,7 @@ function applySchedTuple(ps, v, resetAtSec) {
   ps.dueStep = Math.floor(v[0] || 0);
   ps.audioPrimed = !!((v[1] || 0) & 1);
   ps.useVariant = !!((v[1] || 0) & 2);
+  ps.teachSeen = !!((v[1] || 0) & 4);
   ps.wrongCount = Math.floor(v[2] || 0);
   ps.variantIdx = Math.floor(v[3] || 0);
   ps.lt = lt;
@@ -16761,11 +17156,13 @@ function setupCurrentTurn(forcedId) {
   }
   const p = getPointById(curPointId);
   const ps = A.pts[curPointId];
+  const _isN2Phase = (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint");
   const _gpMatch = getGpodForPoint(p);
-  if (_gpMatch && isGpodHeard(_gpMatch.gid) && ps && !ps.audioPrimed) {
+  if (!_isN2Phase && _gpMatch && isGpodHeard(_gpMatch.gid) && ps && !ps.audioPrimed) {
     ps.audioPrimed = true;
   }
-  viewStage = (p && p.teach_first && ps && ps.status === "unseen" && !ps.audioPrimed && p.teach) ? "teach" : "quiz";
+  const _teachDone = _isN2Phase ? !!(ps && ps.teachSeen) : !!(ps && ps.audioPrimed);
+  viewStage = (p && p.teach_first && ps && ps.status === "unseen" && !_teachDone && p.teach) ? "teach" : "quiz";
   activeQuizObj = getQuizForPoint(p, ps);
   const attemptSalt = (ps.wrongCount || 0) * 7 + (ps.passStreak || 0) * 3 + 1;
   currentChoices = prepareChoices(activeQuizObj, attemptSalt, ps);
@@ -21470,7 +21867,7 @@ function updateRadioLiveDisplay(t) {
       const segPids = Array.isArray(curSeg.point_ids) && curSeg.point_ids.length
         ? curSeg.point_ids
         : (curSeg.point_id ? [curSeg.point_id] : []);
-      if (segPids.length && t >= curSeg.end - 12) {
+      if (DATA.phase !== "n2_climb" && DATA.phase !== "n1_sprint" && segPids.length && t >= curSeg.end - 12) {
         let changed = false;
         for (const pid of segPids) {
           const ps = A.pts[pid];
@@ -27361,6 +27758,7 @@ function completeTeachCard() {
   if (p) {
     const ps = A.pts[p.id];
     ps.audioPrimed = true;
+    ps.teachSeen = true;
     ps.dueStep = A.step + 4;
     A.step += 1;
     A.lastPointId = p.id;
@@ -27827,7 +28225,8 @@ function scheduleWarmUpcomingQuiz() {
       const pool = (due.length ? due : cands).slice(0, 2);
       pool.forEach(pt => {
         const ps = A.pts[pt.id];
-        if (pt.teach_first && ps && ps.status === "unseen" && !ps.audioPrimed && pt.teach && pt.teach.audio) {
+        const _wTeachDone = (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") ? !!(ps && ps.teachSeen) : !!(ps && ps.audioPrimed);
+        if (pt.teach_first && ps && ps.status === "unseen" && !_wTeachDone && pt.teach && pt.teach.audio) {
           warmAudio(pt.teach.audio);
         }
         const q = getQuizForPoint(pt, ps);
@@ -27854,7 +28253,7 @@ function getTutorRenderSig() {
     viewStage || "",
     pickedVal == null ? "" : String(pickedVal),
     A.step || 0,
-    ps ? `${ps.status}:${ps.wrongCount || 0}:${ps.passStreak || 0}:${ps.useVariant ? 1 : 0}` : "",
+    ps ? `${ps.status}:${ps.wrongCount || 0}:${ps.passStreak || 0}:${ps.useVariant ? 1 : 0}:${ps.teachSeen ? 1 : 0}` : "",
     (currentChoices || []).join("|"),
     expSpeed
   ].join("\x1f");
@@ -27966,6 +28365,31 @@ function lexBoxHTML(id) {
     </div>`;
 }
 
+function getTodayGrammarSummaryMeta() {
+  const db = DATA.director_brief || {};
+  const newList = Array.isArray(db.new_grammar) ? db.new_grammar : [];
+  const revList = Array.isArray(db.review_grammar) ? db.review_grammar : [];
+  const hasAny = newList.length > 0 || revList.length > 0;
+  let hasUnseen = false;
+  for (let i = 0; i < newList.length; i++) {
+    const it = newList[i];
+    const ps = it && it.id ? A.pts[it.id] : null;
+    if (ps && ps.status === "unseen" && !ps.teachSeen) {
+      hasUnseen = true;
+      break;
+    }
+  }
+  return { newList, revList, hasAny, hasUnseen };
+}
+
+function renderTodayGrammarMetaBtnHTML() {
+  if (DATA.phase !== "n2_climb" && DATA.phase !== "n1_sprint") return "";
+  const gm = getTodayGrammarSummaryMeta();
+  if (!gm.hasAny) return "";
+  const cnt = gm.newList.length || gm.revList.length;
+  return `<button type="button" class="meta-gram-btn${gm.hasUnseen ? " has-new" : ""}" id="quiz-new-gram-btn" onclick="openTodayGrammarSheet(event)">${gm.hasUnseen ? '<span class="mg-dot" aria-hidden="true"></span>' : ""}<span>今日新语法 ${cnt} ›</span></button>`;
+}
+
 function renderTutor() {
   clearQuizRecallTimer();
   quizChoicesRevealed = true;
@@ -28002,7 +28426,7 @@ function renderTutor() {
           ? `<button class="sumi-btn" onclick="switchMode('vocab')">${(!m.flashDone ? "去单手记词" : "去语法盘点")}</button>`
           : `<button class="sumi-btn" onclick="switchMode('dash')">查看总表</button>`);
     box.innerHTML = `
-      <div class="meta-bar"><span class="overline ok">${m.allThreeDone ? "今日日语三修圆满 · 稳过 120 分" : `今日 ${m.totalCards} 道题已全部过关`}</span></div>
+      <div class="meta-bar"><span class="overline ok">${m.allThreeDone ? "今日日语三修圆满 · 稳过 120 分" : `今日 ${m.totalCards} 道题已全部过关`}</span>${renderTodayGrammarMetaBtnHTML()}</div>
       <div class="focal-space">
         <h2 class="point-heading" style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>${m.allThreeDone ? "今日三样皆已圆满" : `${m.totalCards} 道题已全部过关`}</span><span class="hasui-rakkan sm" aria-hidden="true">${m.allThreeDone ? "圆" : "完"}</span></h2>
         <p class="logic-line">${m.allThreeDone
@@ -28030,6 +28454,13 @@ function renderTutor() {
     const _ptM = _ptRaw.match(/^(.+?)\s*[（(]([^）)]+)[）)]$/);
     const _ptMain = _ptM ? _ptM[1].trim() : _ptRaw;
     const _ptSub = _ptM ? _ptM[2].trim() : "";
+    const _teachConn = String((p.teach && p.teach.connection) || (p.teach && p.teach.rule ? String(p.teach.rule).split("。")[0] : "") || "").trim();
+    const _teachConnHTML = (_teachConn && (p.is_new_n2 || _teachConn.includes("+") || _teachConn.includes("＋")))
+      ? `<div class="teach-conn-row" id="teach-conn-row"><span class="teach-conn-tag">接续</span><span class="teach-conn-txt" lang="ja">${escapeHtml(_teachConn)}</span></div>`
+      : "";
+    const _teachEyebrow = p.is_today_new_grammar
+      ? `${escapeHtml(p.subject)} · 今日新语法`
+      : (p.is_new_n2 ? `${escapeHtml(p.subject)} · 先学后练` : `${escapeHtml(p.subject)} · 考点梳理`);
     const _teachPod = getGpodForPoint(p);
     const _teachPodHTML = _teachPod
       ? `<button type="button" class="teach-gpod-strip" id="teach-gpod-strip" data-gid="${escapeHtml(_teachPod.gid)}" onclick="toggleTeachGpod('${escapeHtml(_teachPod.gid)}', event)">
@@ -28042,15 +28473,16 @@ function renderTutor() {
         </button>`
       : "";
     box.innerHTML = `
-      <div class="tutor-stamp right" id="tutor-st-right">开始做题</div>
-      <div class="tutor-stamp left moss-tone" id="tutor-st-left">开始做题</div>
+      <div class="tutor-stamp right" id="tutor-st-right">学完了</div>
+      <div class="tutor-stamp left moss-tone" id="tutor-st-left">学完了</div>
       <div class="meta-bar">
-        <span class="overline warm">${escapeHtml(p.subject)} · 考点梳理</span>
+        <span class="overline warm">${_teachEyebrow}</span>
       </div>
 
       <div class="focal-space">
         <h2 class="point-heading${_ptSub ? " has-sub" : ""}" lang="ja">${escapeHtml(_ptMain)}</h2>
         ${_ptSub ? `<p class="point-sub">${escapeHtml(_ptSub)}</p>` : ""}
+        ${_teachConnHTML}
         <div class="zen-pair">
           <div class="zen-pair-row">
             <div class="zp-ja" lang="ja"><span class="zp-dot"></span><span>${annotateJapanese(p.teach.left.ja)}</span></div>
@@ -28071,12 +28503,15 @@ function renderTutor() {
       ${lexBoxHTML("tutor-inline-lex")}
       <div class="action-dock">
         <div class="tutor-aux-row">
-          <a class="dir-entry-link" id="teach-director-btn" style="text-decoration:none" href="${escapeHtml(buildChatGptLaunchUrl('gpt_text', _ptMain))}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this, '${escapeHtml(_ptMain)}')">打开 ChatGPT 互动练 ›</a>
-          <button class="rate-btn" id="ans-spd-btn" onclick="cycleExpSpeed()">${expSpeed}x</button>
+          <a class="dir-entry-link" id="teach-director-btn" style="text-decoration:none" href="${escapeHtml(buildChatGptLaunchUrl('gpt_text', _ptMain))}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this, '${escapeHtml(_ptMain)}')">去 ChatGPT 互动练 ›</a>
+          <div style="display:flex;align-items:center;gap:12px;">
+            ${(DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") ? `<button type="button" class="dir-entry-link" id="teach-all-gram-btn" onclick="openTodayGrammarSheet(event)">今日全部新语法</button>` : ""}
+            <button class="rate-btn" id="ans-spd-btn" onclick="cycleExpSpeed()">${expSpeed}x</button>
+          </div>
         </div>
         <div class="dock-row">
-          <button class="dock-replay-btn" id="dock-exp-btn" onclick="playMainClip('${p.teach.audio}', 'teach', true)">讲解</button>
-          <button class="sumi-btn" onclick="completeTeachCard()"><span>开始做题</span><span class="desk-hint">滚轮下滑 · Enter</span></button>
+          <button class="dock-replay-btn" id="dock-exp-btn" onclick="playMainClip('${p.teach.audio}', 'teach', true)">听讲解</button>
+          <button class="sumi-btn" onclick="completeTeachCard()"><span>学完了 · 继续</span><span class="desk-hint">滚轮下滑 · Enter</span></button>
         </div>
       </div>
     `;
@@ -28135,7 +28570,8 @@ function renderTutor() {
     else if (isFinalGrad && isStarQ) label += " · 语序终审";
     else if (isFinalGrad) label += " · 终审";
     else if (isStarQ) label += " · 语序排列";
-    else if (ps.audioPrimed) label += (_qPod && isGpodHeard(_qPod.gid)) ? " · 微课已聊" : " · 随身听已聊";
+    else if (ps.teachSeen) label += " · 刚学完";
+    else if (ps.audioPrimed) label += (_qPod && isGpodHeard(_qPod.gid)) ? " · 微课已聊" : " · 随身听聊过";
 
     const shortLisDict = !canMicroLis && !intActive && !!activeQuizObj.is_listening && (lisDictOpen || mandatoryDict);
     const intPillTxt = intPlan
@@ -28159,7 +28595,7 @@ function renderTutor() {
                           <button type="button" class="lis-mode-btn${!lisDictOpen ? " is-on" : ""}" id="lis-mode-mcq-btn" onclick="setShortListeningDictMode(false)">听选</button>
                           <button type="button" class="lis-mode-btn${lisDictOpen ? " is-on" : ""}" id="lis-mode-dict-btn" onclick="setShortListeningDictMode(true)">轻听写</button>
                         </div>`)))
-          : "");
+          : renderTodayGrammarMetaBtnHTML());
 
     const _is4Choices = !activeQuizObj.is_listening && currentChoices.length >= 4;
     const _choiceGridCls = _is4Choices ? " stack-4" : "";
@@ -29114,6 +29550,100 @@ function parseAndSyncDirectorDiagnosis() {
   showZenToast("已记入总账，次日自动排课与同步给 Grok");
 }
 
+function playTodayGrammarAudio(btnEl, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const url = (btnEl && btnEl.dataset && btnEl.dataset.audio) || "";
+  const fb = (btnEl && btnEl.dataset && btnEl.dataset.ja) || "";
+  if (typeof playLedgerClip === "function") {
+    playLedgerClip(url, fb, btnEl, null);
+  } else if (url && typeof playDirectUrl === "function") {
+    playDirectUrl(url, fb);
+  } else if (fb) {
+    speakJapaneseFallback(fb);
+  }
+}
+
+function openAllN2GrammarLedger(ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  closeModal(false);
+  dashMod = "grammar";
+  dashTierManual = false;
+  switchMode("dash");
+  if (typeof renderDashboard === "function") renderDashboard(true);
+}
+
+function renderTodayGrammarCardHTML(it, isReview) {
+  const pt = String(it.point || "").trim();
+  const pid = String(it.id || "");
+  const ps = pid && A.pts ? A.pts[pid] : null;
+  const isDoneToday = !!(ps && ps.status === "green");
+  const isSeenToday = !!(ps && ps.teachSeen);
+  const cardCls = isDoneToday ? "ng-card is-done" : (isReview ? "ng-card is-review" : "ng-card");
+  const pillCls = isDoneToday ? "ng-pill done" : (isReview ? "ng-pill" : "ng-pill new");
+  const pillTxt = isDoneToday ? "今日已过 ✓" : (isSeenToday ? "已看讲义 · 待测" : (isReview ? "今日巩固" : "今日新学"));
+  const audUrl = String(it.audio || it.pat_audio || "");
+  const exJa = String(it.example_ja || "");
+  const exZh = String(it.example_zh || "");
+  const gptTextUrl = buildChatGptLaunchUrl("gpt_text", pt);
+  const gptVoiceUrl = buildChatGptLaunchUrl("gpt_voice", pt);
+  return `
+    <div class="${cardCls}" data-gid="${escapeHtml(pid)}">
+      <div class="ng-card-top">
+        <span class="ng-title" lang="ja">${escapeHtml(pt)}</span>
+        <span class="${pillCls}">${pillTxt}</span>
+      </div>
+      ${it.connection ? `<div class="ng-conn"><span class="ng-tag">接续</span><span lang="ja">${escapeHtml(it.connection)}</span></div>` : ""}
+      ${it.meaning ? `<p class="ng-meaning">${escapeHtml(it.meaning)}</p>` : ""}
+      ${it.vs_twin ? `<p class="ng-twin">${escapeHtml(it.vs_twin)}</p>` : ""}
+      ${exJa ? `
+        <div class="ng-ex-box">
+          <p class="ng-ex-ja" lang="ja">${annotateJapanese(exJa)}</p>
+          ${exZh ? `<p class="ng-ex-zh">${escapeHtml(exZh)}</p>` : ""}
+        </div>` : ""}
+      <div class="ng-acts">
+        <button type="button" class="dir-copy-btn" data-audio="${escapeHtml(audUrl)}" data-ja="${escapeHtml(exJa || pt)}" onclick="playTodayGrammarAudio(this, event)">听讲解</button>
+        <a class="dir-copy-btn primary" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this, '${escapeHtml(pt)}')">ChatGPT 互动练</a>
+        <a class="dir-copy-btn" href="${escapeHtml(gptVoiceUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this, '${escapeHtml(pt)}')">语音聊</a>
+      </div>
+    </div>`;
+}
+
+function openTodayGrammarSheet(ev, focusId) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const modal = document.getElementById("app-modal");
+  const content = document.getElementById("modal-content");
+  if (!modal || !content) return;
+  const db = DATA.director_brief || {};
+  const gm = getTodayGrammarSummaryMeta();
+  const newList = gm.newList || [];
+  const revList = gm.revList || [];
+  const newHTML = newList.length
+    ? newList.map(it => renderTodayGrammarCardHTML(it, false)).join("")
+    : `<p class="ng-guide-line">今日暂无全新语法，重点巩固下方近期易错条目即可。</p>`;
+  const revHTML = revList.length
+    ? `<div class="ng-sec-lbl">今日同步巩固 · ${revList.length} 条</div>${revList.map(it => renderTodayGrammarCardHTML(it, true)).join("")}`
+    : "";
+  const totalN2 = (DATA.mastery && DATA.mastery.grammar && DATA.mastery.grammar.counts && DATA.mastery.grammar.counts.total) || 190;
+  content.innerHTML = `
+    <div class="dir-sheet-head">
+      <h3 class="dir-sheet-title">今日新语法</h3>
+      <span class="dir-sheet-meta">N2 第 ${db.n2_day || 1} 天 · 新学 ${newList.length} 条</span>
+    </div>
+    <p class="ng-guide-line">先在这里看懂接续和例句（点例句任意词可查发音），想开口造句点「ChatGPT 互动练」，回到「做题」会自动换句巩固。</p>
+    ${lexBoxHTML("gram-modal-inline-lex")}
+    ${newHTML}
+    ${revHTML}
+    <button type="button" class="ng-foot-link" id="ng-open-all-ledger-btn" onclick="openAllN2GrammarLedger(event)">查看全部 ${totalN2} 条 N2 语法总册 ›</button>
+  `;
+  showAppModal();
+  if (focusId && content.querySelector) {
+    const targetCard = content.querySelector(`.ng-card[data-gid="${CSS && CSS.escape ? CSS.escape(focusId) : focusId}"]`);
+    if (targetCard && targetCard.scrollIntoView) {
+      setTimeout(() => { try { targetCard.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} }, 60);
+    }
+  }
+}
+
 function openDirectorBridgeSheet(ev, focusGrammarOpt) {
   if (ev && ev.stopPropagation) ev.stopPropagation();
   const modal = document.getElementById("app-modal");
@@ -29139,18 +29669,28 @@ function openDirectorBridgeSheet(ev, focusGrammarOpt) {
   const grokPulseTxt = (extCtx.grokOk.length || extCtx.grokWeak.length)
     ? `稳过 ${extCtx.grokOk.length} · 待补 ${extCtx.grokWeak.length}${extCtx.grokWeak.length ? `（${extCtx.grokWeak.slice(0, 4).join(" · ")}）` : ""}`
     : "每晚 20:45 自动回流总账与网盘日志";
+  const gramChipsHTML = (focusList.length ? focusList : ["〜ざるを得ない", "〜わけにはいかない"])
+    .map(g => `<span class="dir-gram-chip" lang="ja">${escapeHtml(g)}</span>`)
+    .join("");
   content.innerHTML = `
     <div class="dir-sheet-head">
       <h3 class="dir-sheet-title">总导演 · 外脑交接</h3>
       <span class="dir-sheet-meta">N2 第 ${db.n2_day || 1} 天 · 距 7 月考 ${db.days_to_exam || 210} 天</span>
     </div>
-    <p class="dir-summary">今日新语法：${escapeHtml(focusList.join(" · ") || "〜ざるを得ない · 〜わけにはいかない")}<br>近期读音坑：${escapeHtml(deafs.join(" · ") || "納得 · 常識 · 懸念 · 傾向")}</p>
+    <button type="button" class="dir-gram-banner" id="dir-open-grammar-btn" onclick="openTodayGrammarSheet(event)">
+      <div class="dir-gram-banner-top">
+        <span class="dir-gram-banner-lbl">今日新语法 · 点开先看接续和例句</span>
+        <span class="dir-gram-banner-cta">看讲义 ›</span>
+      </div>
+      <div class="dir-gram-chips">${gramChipsHTML}</div>
+    </button>
+    <p class="dir-summary">近期读音坑：${escapeHtml(deafs.join(" · ") || "納得 · 常識 · 懸念 · 傾向")}</p>
 
     <div class="dir-slip accent">
       <div class="dir-slip-top">
-        <span class="dir-slip-name">ChatGPT · 交互 UI + 简单日语</span>
+        <span class="dir-slip-name">ChatGPT · 新语法活练（交互 UI + 简单日语）</span>
       </div>
-      <p class="dir-slip-sub">建议用普通模型 + Medium 思考档位（不用 Pro），默认全程 N3〜N5 简单日语并尽量用交互式 UI 卡片练；途中不写网盘，全部练完后再统一写入一次《N2 外脑学习日志》。</p>
+      <p class="dir-slip-sub">看完上方讲义后，在这里用 N3〜N5 简单日语练造句和换场景追问（建议普通模型 + Medium 思考档位，不用 Pro；途中不写网盘，全部练完统一写一次日志）。</p>
       <div class="dir-btn-row">
         <a class="dir-copy-btn primary" id="dir-open-gpt-text-btn" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg})">UI 互动练</a>
         <a class="dir-copy-btn" id="dir-open-gpt-voice-btn" href="${escapeHtml(gptVoiceUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg})">走路语音聊</a>
@@ -29348,9 +29888,10 @@ function getActiveInlineLexBoxId(tokEl) {
   const modalEl = document.getElementById("app-modal");
   if (modalEl && modalEl.classList.contains("open")) {
     const inModal = !!(tokEl && tokEl.closest && tokEl.closest("#modal-content"));
-    if (inModal || document.getElementById("mr-inline-lex")) {
+    if (inModal || document.getElementById("mr-inline-lex") || document.getElementById("gram-modal-inline-lex")) {
       const mLex = modalEl.querySelector && modalEl.querySelector(".inline-lex");
       if (mLex && mLex.id) return mLex.id;
+      if (document.getElementById("gram-modal-inline-lex")) return "gram-modal-inline-lex";
       if (document.getElementById("mr-inline-lex")) return "mr-inline-lex";
     }
   }
@@ -38626,13 +39167,16 @@ function buildLedgerExtraHTML(it) {
       const rowPodBtn = rowPod
         ? `<button type="button" class="li-gpod-btn${isGpodHeard(rowPod.gid) ? " heard" : ""}" onclick="openGpodFromLedger('${escapeHtml(rowPod.gid)}', event)">${isGpodHeard(rowPod.gid) ? "微课已听 ✓" : `锵锵微课 ${escapeHtml(rowPod.duration_label || "2:30")} ›`}</button>`
         : "";
+      const rowGptBtn = (!rowPodBtn && (DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") && it.name)
+        ? `<a class="li-gpt-btn" href="${escapeHtml(buildChatGptLaunchUrl("gpt_text", it.name))}" target="_blank" rel="noopener" onclick="event.stopPropagation();onDirectAiLaunch('gpt_text', this, '${escapeHtml(it.name)}')">ChatGPT 练 ›</a>`
+        : "";
       gaBarHTML = `<div class="li-ga-bar">
         <span class="li-ga-lbl">盘点</span>
         ${[1, 2, 3, 4].map(c => {
           const sp = GA_SPECTRUM[c];
           return `<button type="button" class="li-ga-btn ${sp.cls}${gaEff && gaEff.code === c ? " on" : ""}" onclick="setLedgerGrammarSpectrum('${it.gid}', ${c}, event)">${sp.label}</button>`;
         }).join("")}
-        ${rowPodBtn}
+        ${rowPodBtn}${rowGptBtn}
       </div>`;
     }
   } else if (dashMod === "vocab") {
@@ -38702,6 +39246,25 @@ function speakLedgerRow(i, ev) {
   speakLedgerItem(it.name, it.audio || "");
 }
 
+function renderTodayGrammarDashStripHTML() {
+  if (DATA.phase !== "n2_climb" && DATA.phase !== "n1_sprint") return "";
+  const gm = getTodayGrammarSummaryMeta();
+  if (!gm.hasAny) return "";
+  const names = (gm.newList.length ? gm.newList : gm.revList)
+    .map(x => String((x && x.point) || "").split(/\s*[/／]\s*/)[0].trim())
+    .filter(Boolean)
+    .join(" · ");
+  return `
+    <button type="button" class="dash-gram-strip" id="dash-today-gram-strip" onclick="openTodayGrammarSheet(event)">
+      <div class="dash-gram-left">
+        <div class="dash-gram-eyebrow">今日新语法 · 点开看接续与例句</div>
+        <div class="dash-gram-names" lang="ja">${escapeHtml(names)}</div>
+      </div>
+      <span class="dash-gram-go">打开讲义 ›</span>
+    </button>
+  `;
+}
+
 let ledgerRenderSeq = 0;
 
 function buildLedgerRowHTML(it, i) {
@@ -38715,6 +39278,7 @@ function buildLedgerRowHTML(it, i) {
   const gaEff = (dashMod === "grammar" && it.gid) ? (splitKids ? getEffectiveParentGA(it.gid) : getEffectiveGA(it.gid)) : null;
   const gaSpec = (gaEff && gaEff.code >= 1 && gaEff.code <= 4) ? GA_SPECTRUM[gaEff.code] : null;
   const gaTagHTML = gaSpec ? `<span class="li-ga-tag ${gaSpec.cls}">${gaSpec.label}</span>` : "";
+  const todayTagHTML = (dashMod === "grammar" && it.is_today_new) ? `<span class="li-today-tag">今日</span>` : "";
   const hesHTML = isItemHesitant(it) ? `<span class="li-hes">略生</span>` : "";
   const lastD = bkt === "done" ? getEffectiveItemLastDate(it) : "";
   const dStale = lastD ? daysSinceTag(lastD) : 0;
@@ -38728,7 +39292,7 @@ function buildLedgerRowHTML(it, i) {
           <div class="li-name-stack">
             <div class="li-name-line">
               <span class="li-name" lang="ja">${escapeHtml(displayPointName(it.name))}</span>
-              ${gaTagHTML}${hesHTML}
+              ${todayTagHTML}${gaTagHTML}${hesHTML}
             </div>
             ${it.sub ? `<span class="li-sub-mob">${escapeHtml(it.sub)}</span>` : ""}
           </div>
@@ -38766,7 +39330,9 @@ function renderMasteryList() {
   lastLedgerItems = items;
 
   const listEl = document.getElementById("point-list");
-  const ladderBannerHTML = (dashMod === "listening" && !q) ? renderListeningLadderStripHTML() : "";
+  const ladderBannerHTML = (dashMod === "listening" && !q)
+    ? renderListeningLadderStripHTML()
+    : ((dashMod === "grammar" && !q) ? renderTodayGrammarDashStripHTML() : "");
   if (!items.length) {
     const cc = DATA.mastery[dashMod].counts || {};
     const altTier = !q ? (
@@ -44415,7 +44981,7 @@ if (teachPt45) {
     if (gp45 && typeof gpodHeardSet !== "undefined" && gpodHeardSet && gpodHeardSet.delete) gpodHeardSet.delete(gp45.gid);
     tp45.teach_first = true;
     const tps45 = A.pts[tp45.id];
-    tps45.greenAt = 0; tps45.retestAt = 0; tps45.wrongCount = 0; tps45.audioPrimed = false; tps45.dueStep = 0;
+    tps45.greenAt = 0; tps45.retestAt = 0; tps45.wrongCount = 0; tps45.audioPrimed = false; tps45.teachSeen = false; tps45.dueStep = 0;
     BASE_MSTATE_MAP[tp45.point_key] = "todo:20261125";
     BASE_MSTATE_MAP[tp45.point] = "todo:20261125";
     A.masteryOverrides[tp45.point_key] = "todo:20261125";
@@ -44430,9 +44996,9 @@ if (teachPt45) {
     throw new Error('Self-test 45 failed: expected teach stage before completeTeachCard, got ' + stBefore45);
   }
   sb.completeTeachCard();
-  const afterTeach45 = vm.runInNewContext(`({ primed: !!A.pts[${JSON.stringify(teachPt45.id)}].audioPrimed, retestAt: A.pts[${JSON.stringify(teachPt45.id)}].retestAt || 0, dueStep: A.pts[${JSON.stringify(teachPt45.id)}].dueStep || 0 })`, sb);
-  if (!afterTeach45.primed || afterTeach45.retestAt !== 0 || afterTeach45.dueStep <= 0) {
-    throw new Error('Self-test 45 failed: completeTeachCard must prime without setting retestAt: ' + JSON.stringify(afterTeach45));
+  const afterTeach45 = vm.runInNewContext(`({ primed: !!A.pts[${JSON.stringify(teachPt45.id)}].audioPrimed, teachSeen: !!A.pts[${JSON.stringify(teachPt45.id)}].teachSeen, retestAt: A.pts[${JSON.stringify(teachPt45.id)}].retestAt || 0, dueStep: A.pts[${JSON.stringify(teachPt45.id)}].dueStep || 0 })`, sb);
+  if (!afterTeach45.primed || !afterTeach45.teachSeen || afterTeach45.retestAt !== 0 || afterTeach45.dueStep <= 0) {
+    throw new Error('Self-test 45 failed: completeTeachCard must set primed+teachSeen without setting retestAt: ' + JSON.stringify(afterTeach45));
   }
   vm.runInNewContext(`setupCurrentTurn(${JSON.stringify(teachPt45.id)});`, sb);
   const stAfterTeach45 = vm.runInNewContext('viewStage', sb);
@@ -45818,6 +46384,98 @@ vm.runInNewContext(`(() => {
   if (cov < 0.98) {
     throw new Error("Self-test 64 failed: active deck Kanji+Katakana tap coverage dropped to " + (cov * 100).toFixed(1) + "% (<98%)");
   }
+})();
+
+// Self-test 65 (v148): N2 Teach-First radio immunity, Today's New Grammar Learning Hall, clickable Director banner & 190-item N2 Grammar Ledger
+(function() {
+  if (DATA.phase !== "n2_climb" && DATA.phase !== "n1_sprint") return;
+  const n2g = (DATA.points || []).find(p => p && p.subject === "语法" && p.is_new_n2 && p.teach);
+  if (!n2g) throw new Error("Self-test 65 failed: no N2 grammar point in DATA.points");
+
+  // 1) Stale radio audioPrimed=true MUST NOT skip teach stage when teachSeen=false!
+  const ps = A.pts[n2g.id];
+  const prevP = Object.assign({}, ps);
+  n2g.teach_first = true;
+  ps.greenAt = 0; ps.retestAt = 0; ps.wrongCount = 0;
+  ps.audioPrimed = true;
+  ps.teachSeen = false;
+  recomputeStatusesFromCRDT(A);
+  switchMode("tutor");
+  setupCurrentTurn(n2g.id);
+  if (viewStage !== "teach") {
+    throw new Error("Self-test 65 failed: stale audioPrimed=true skipped N2 teach card! got " + viewStage);
+  }
+  renderTutor();
+  const teachHtml = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
+  if (!teachHtml.includes("teach-conn-row") || !teachHtml.includes("接续") || !teachHtml.includes("teach-all-gram-btn") || teachHtml.includes("—")) {
+    throw new Error("Self-test 65 failed: N2 Teach card missing connection row or Today's Grammar button or contains em-dash");
+  }
+  const teachMeta = (teachHtml.match(/<div class="meta-bar">[\\s\\S]*?<\\/div>/) || [""])[0];
+  if (teachMeta.includes("<button")) {
+    throw new Error("Self-test 65 failed: Teach meta-bar must not contain buttons");
+  }
+
+  // 2) CRDT schedTuple round-trip preserves teachSeen (bit 4)
+  ps.teachSeen = true;
+  ps.lt = Date.now() + 5000;
+  const tup = schedTupleOf(ps);
+  const clonePs = { dueStep: 0, audioPrimed: false, useVariant: false, teachSeen: false, wrongCount: 0, variantIdx: 0, lt: 0 };
+  applySchedTuple(clonePs, tup, 0);
+  if (!clonePs.teachSeen) {
+    throw new Error("Self-test 65 failed: applySchedTuple lost teachSeen bit 4");
+  }
+
+  // 3) Non-listening quiz card renders #quiz-new-gram-btn in meta-bar
+  setupCurrentTurn(n2g.id);
+  if (viewStage !== "quiz") {
+    throw new Error("Self-test 65 failed: teachSeen=true did not enter quiz stage");
+  }
+  renderTutor();
+  const quizHtml = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
+  if (!quizHtml.includes('id="quiz-new-gram-btn"')) {
+    throw new Error("Self-test 65 failed: non-listening N2 quiz card missing #quiz-new-gram-btn");
+  }
+
+  // 4) Today's New Grammar Hall modal renders cards, connection, example, ChatGPT link, and #gram-modal-inline-lex routing
+  openTodayGrammarSheet(null);
+  const mBox = document.getElementById("modal-content");
+  const mHtml = (mBox && mBox.innerHTML) || "";
+  if (!mHtml.includes("今日新语法") || !mHtml.includes('id="gram-modal-inline-lex"') || !mHtml.includes("ng-card") || !mHtml.includes("ChatGPT 互动练") || !mHtml.includes("ng-open-all-ledger-btn") || mHtml.includes("—")) {
+    throw new Error("Self-test 65 failed: Today's New Grammar modal incomplete or contains em-dash");
+  }
+  const lexRoute = getActiveInlineLexBoxId(null);
+  if (lexRoute !== "gram-modal-inline-lex") {
+    throw new Error("Self-test 65 failed: modal inline-lex routing expected gram-modal-inline-lex, got " + lexRoute);
+  }
+
+  // 5) Director sheet includes clickable #dir-open-grammar-btn banner
+  openDirectorBridgeSheet(null);
+  const dHtml = (mBox && mBox.innerHTML) || "";
+  if (!dHtml.includes('id="dir-open-grammar-btn"') || !dHtml.includes("dir-gram-banner") || dHtml.includes("—")) {
+    throw new Error("Self-test 65 failed: Director drawer missing clickable #dir-open-grammar-btn");
+  }
+  closeModal(false);
+
+  // 6) Dashboard Grammar ledger has 190 items all with ex_ja+connection, top strip & ChatGPT link
+  const gItems = (DATA.mastery && DATA.mastery.grammar && DATA.mastery.grammar.items) || [];
+  const missingEx = gItems.filter(x => !x.ex_ja || !x.connection);
+  if (gItems.length < 180 || missingEx.length > 0) {
+    throw new Error("Self-test 65 failed: N2 grammar ledger missing ex_ja/connection on " + missingEx.length + " items");
+  }
+  dashMod = "grammar";
+  renderMasteryList();
+  const ptListHtml = (document.getElementById("point-list") && document.getElementById("point-list").innerHTML) || "";
+  if (!ptListHtml.includes('id="dash-today-gram-strip"')) {
+    throw new Error("Self-test 65 failed: Dashboard grammar tab missing #dash-today-gram-strip");
+  }
+  const exExtra = buildLedgerExtraHTML(gItems[0]);
+  if (!exExtra.includes("li-ex-btn") || !exExtra.includes("li-gpt-btn")) {
+    throw new Error("Self-test 65 failed: Expanded N2 grammar ledger row missing playable example or ChatGPT link");
+  }
+
+  Object.assign(ps, prevP);
+  recomputeStatusesFromCRDT(A);
+  switchMode("tutor");
 })();`, sb);
 """
     subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, check=True)

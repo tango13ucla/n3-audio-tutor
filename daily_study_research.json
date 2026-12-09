@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-08",
-  "generated_at_pt": "2026-12-08 07:33 PT",
+  "generated_at_pt": "2026-12-08 21:00 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -34,9 +34,9 @@
       "label": "语法",
       "total": 190,
       "green": 15,
-      "wip": 48,
+      "wip": 47,
       "wip2": 14,
-      "todo": 16,
+      "todo": 17,
       "gray": 111,
       "graduated_yesterday": 0
     },
@@ -44,9 +44,9 @@
       "label": "活用",
       "total": 250,
       "green": 19,
-      "wip": 38,
+      "wip": 39,
       "wip2": 16,
-      "todo": 2,
+      "todo": 1,
       "gray": 191,
       "graduated_yesterday": 0
     },
@@ -64,9 +64,9 @@
       "label": "词汇",
       "total": 147,
       "green": 73,
-      "wip": 49,
+      "wip": 50,
       "wip2": 8,
-      "todo": 25,
+      "todo": 24,
       "gray": 0,
       "graduated_yesterday": 1
     }
@@ -160,7 +160,7 @@
   "auto_repairs": [],
   "external_ai": {
     "chatgpt": {
-      "days": 5,
+      "days": 6,
       "ok": [
         "この一文の「行くわけにはいかない」は正しい",
         "未確認",
@@ -204,7 +204,7 @@
         "本人の文字起こし「三卡十ないは君は行かない。」は不明瞭。「参加しないわけにはいかない」の可能性を確認し、参加する必要がある場合と",
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261207"
+      "last_date": "20261208"
     },
     "grok": {
       "days": 2,
@@ -273,12 +273,12 @@
     "hint": "每天只精听 2 篇 10 到 15 秒短对话（逐句必做听写 + 盲听验收），听准 24 词且正确率 ≥70% 自动解锁 N2 分段精听"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-08 07:33 PT",
+    "updated_at_pt": "2026-12-08 21:00 PT",
     "deep_chapters_7d": 18,
     "skimmed_chapters_7d": 2,
     "skipped_chapters_7d": 0,
     "unheard_chapters_7d": 24,
-    "real_listened_min_7d": 133.7,
+    "real_listened_min_7d": 152.5,
     "encore_queue_top5": [
       {
         "mode": "full_encore",
@@ -348,13 +348,13 @@
     ],
     "deep_favorites": [
       "成都伊藤",
+      "豆沙革命",
+      "闭店泪目",
+      "小新圣地",
+      "泪别鸽标",
+      "资本棋局",
       "浅间山庄",
-      "三亿悬案",
-      "时效成谜",
-      "巅峰隐退",
-      "常盘庄梦",
-      "松叶拉面",
-      "泡沫狂潮"
+      "三亿悬案"
     ],
     "skipped_topics": []
   },
@@ -486,17 +486,17 @@
     "listening_taste": {
       "deep_favorites": [
         "成都伊藤",
+        "豆沙革命",
+        "闭店泪目",
+        "小新圣地",
+        "泪别鸽标",
+        "资本棋局",
         "浅间山庄",
-        "三亿悬案",
-        "时效成谜",
-        "巅峰隐退",
-        "常盘庄梦",
-        "松叶拉面",
-        "泡沫狂潮"
+        "三亿悬案"
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-08T07:33-0800"
+    "updated_at_pt": "2026-12-08T21:00-0800"
   },
   "daily_ledger": [
     {
@@ -601,14 +601,14 @@
       "词汇": 6,
       "听力": 2
     },
-    "overlap_vs_yesterday": 9,
-    "fresh_total_pct": 31,
+    "overlap_vs_yesterday": 7,
+    "fresh_total_pct": 46,
     "grammar_count": 4,
     "grammar_fresh_count": 1,
     "grammar_fresh_pct": 25,
     "bounced_clean_count": 0,
     "bounced_clean": [],
-    "untouched_verbatim_repeat_count": 6,
+    "untouched_verbatim_repeat_count": 4,
     "untouched_listening_repeat_count": 0,
     "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",
@@ -621,9 +621,9 @@
     "n3_listening_under2": 4,
     "n3_henkei_low_streak_under2": 4,
     "n2_upcoming_window_max_day": 25,
-    "n2_upcoming_under2": 2,
+    "n2_upcoming_under2": 3,
     "n2_long_listening_unseen": 14,
-    "n2_kanji_reading_unseen": 21,
+    "n2_kanji_reading_unseen": 20,
     "jpdeep_runway_days": 5,
     "status": "REFILL_QUEUED"
   }

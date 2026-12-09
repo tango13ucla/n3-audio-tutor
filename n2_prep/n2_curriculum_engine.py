@@ -879,6 +879,8 @@ def build_n2_question_bank() -> list[dict[str, Any]]:
         teach_obj = {
             "left": {"ja": teach_left_ja, "sub": soul},
             "right": {"ja": teach_right_ja, "sub": teach_right_sub},
+            "connection": conn,
+            "vs_twin": twin,
             "example_ja": ex_ja,
             "zh_meaning": ex_zh,
             "rule": f"{conn}。{soul}",
@@ -1557,9 +1559,13 @@ def select_n2_daily_quiz_deck(
             return c
         return p
 
-    def _add(p: dict[str, Any]) -> None:
+    def _add(p: dict[str, Any], is_today_new: bool = False) -> None:
         if p and p["id"] not in chosen_ids and len(chosen) < cap:
-            chosen.append(_prepare_card(p))
+            card = _prepare_card(p)
+            if is_today_new:
+                card = dict(card)
+                card["is_today_new_grammar"] = True
+            chosen.append(card)
             chosen_ids.add(p["id"])
 
     # 1. Today's 1-2 brand-new N2 grammar points (Teach-First, capped strictly at 2/day so never overwhelming!)
@@ -1572,7 +1578,7 @@ def select_n2_daily_quiz_deck(
             _st_obj_new = n2_status_map.get(g["point"]) or {}
             if _status_priority_tier(_st_obj_new) in (3, 4):
                 continue
-            _add(by_id[g["id"]])
+            _add(by_id[g["id"]], is_today_new=True)
             gram_added += 1
     if gram_added < min(2, n2_gram_budget):
         for p in sorted(n2_bank, key=lambda x: (abs(int(x.get("day") or 999) - clamped_day), int(x.get("day") or 999), x["id"])):
@@ -1583,7 +1589,7 @@ def select_n2_daily_quiz_deck(
             _st_obj_cand = n2_status_map.get(p["point_key"]) or {}
             if _status_priority_tier(_st_obj_cand) in (3, 4):
                 continue
-            _add(p)
+            _add(p, is_today_new=True)
             gram_added += 1
 
     # 2. Due spaced callbacks (+1 / +5 / +14 days) up to grammar budget (respect zero-bounceback!)
