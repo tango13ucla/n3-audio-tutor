@@ -4255,7 +4255,51 @@ def test_v158_radio_live_ja_original_text_guard() -> None:
     assert len(dual_cues) == 1 and dual_cues[0]["start"] == 10.0 and dual_cues[0]["end"] == 19.0, (
         f"Gate 65 failed: standalone dual-read JA sentence did not merge cleanly: {dual_cues}"
     )
-    print(f"[PASS 65/65] v158 《锵锵三人行》 Live Synced Japanese Original Text ({len(full_cues)} full + {len(term_cues)} terms) + Transcript Folio Sheet verified!")
+    print(f"[PASS 65/66] v158 《锵锵三人行》 Live Synced Japanese Original Text ({len(full_cues)} full + {len(term_cues)} terms) + Transcript Folio Sheet verified!")
+
+
+def test_v159_context_tokenizer_and_unified_quiz_voice_dock_guard() -> None:
+    """Gate 66 (v159): Guard context-aware Viterbi lattice tokenizer, clean N2R kanji glosses, unified Quiz/Vocab [普通|语音] mode dock, and compact speaker icon replay buttons."""
+    bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_src)
+    assert m_sw and int(m_sw.group(1)) >= 159, f"Gate 66 failed: SW_CACHE_NAME must be >= v159, got {m_sw}"
+    for tok in (
+        "function tokenizeJapaneseLattice(",
+        "function isDecomposableClause(",
+        "function disambiguateWordInContext(",
+        "function extractTokenContext(",
+        "function renderQuizModeDockHTML(",
+        "function switchQuizPracticeMode(",
+        "quiz-replay-ic-btn",
+        "_CANONICAL_GENERAL_OVERRIDES",
+        "Self-test 68 (v159)",
+    ):
+        assert tok in bh_src, f"Gate 66 failed: build_html.py missing {tok}"
+    idx_src = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    assert ">发音</button>" not in idx_src, "Gate 66 failed: verbose >发音</button> leaked into index.html"
+    # Verify renderQuizVoiceStage uses unified renderQuizModeDockHTML and zero vc-aux-row
+    m_qv = re.search(r"function renderQuizVoiceStage\(box\)\s*\{.*?\n\}\n", bh_src, re.DOTALL)
+    assert m_qv, "Gate 66 failed: renderQuizVoiceStage not found"
+    assert "renderQuizModeDockHTML" in m_qv.group(0), "Gate 66 failed: renderQuizVoiceStage missing renderQuizModeDockHTML"
+    assert "vc-aux-row" not in m_qv.group(0), "Gate 66 failed: renderQuizVoiceStage leaked vc-aux-row"
+    assert "切回做题" not in m_qv.group(0), "Gate 66 failed: renderQuizVoiceStage leaked 切回做题"
+
+    # Verify N2R kanji listening lexicon entries have crisp word glosses (never full example sentences!)
+    import n2_prep.n2_listening_studio as n2ls
+    import n2_prep.n2_full_lexicon as n2fl
+    lis_lex = n2ls.get_all_n2_listening_lexicon()
+    for word in ("油断", "懸念", "傾向", "象徴", "出世", "納得"):
+        if word in lis_lex:
+            zh_val = str(lis_lex[word].get("zh") or "")
+            assert len(zh_val) <= 24 and "。" not in zh_val, (
+                f"Gate 66 failed: N2R word {word} has sentence-length gloss: {zh_val!r}"
+            )
+    for req_comp in ("取り返し", "つかない", "責任者", "人一倍", "革靴", "かかと", "短縮", "混み合って", "送り終わり", "かもしれません"):
+        assert req_comp in n2fl.N2_FULL_LEXICON, f"Gate 66 failed: compound {req_comp} missing from N2_FULL_LEXICON"
+    for k, v in n2fl.N2_FULL_LEXICON.items():
+        zh_v = str((v or {}).get("zh") or "")
+        assert "—" not in zh_v and "——" not in zh_v, f"Gate 66 failed: em dash in N2_FULL_LEXICON[{k!r}]: {zh_v!r}"
+    print("[PASS 66/66] v159 Context-Aware Viterbi Tokenizer + Unified Quiz/Vocab Voice Dock + Compact Icon Replay verified!")
 
 
 def main() -> int:
@@ -4324,7 +4368,8 @@ def main() -> int:
     test_v156_sw_integrity_zero_conflict_markers_and_vocab_queue_stability_guard()
     test_v157_retire_video_and_v51_sweetspot_radio_guard()
     test_v158_radio_live_ja_original_text_guard()
-    print("[ALL PASS] tests_ci_guard.py 65/65 gates green!")
+    test_v159_context_tokenizer_and_unified_quiz_voice_dock_guard()
+    print("[ALL PASS] tests_ci_guard.py 66/66 gates green!")
     return 0
 
 

@@ -1253,14 +1253,28 @@ def get_all_n2_listening_lexicon() -> dict[str, dict[str, Any]]:
                 ws = str(w or "").strip()
                 if ws and ws not in merged and isinstance(meta, dict) and meta.get("kana") and meta.get("zh"):
                     merged[ws] = meta
+    # Pull crisp word-level glosses for N2R kanji reading bank (NEVER dump full example sentence zh_meaning as a word's meaning!)
+    _vocab_gloss_map: dict[str, dict[str, Any]] = {}
+    try:
+        from n2_curriculum_engine import build_n2_vocab_cards as _bn2vc
+        _vocab_gloss_map = _bn2vc() or {}
+    except Exception:
+        try:
+            from n2_prep.n2_curriculum_engine import build_n2_vocab_cards as _bn2vc
+            _vocab_gloss_map = _bn2vc() or {}
+        except Exception:
+            _vocab_gloss_map = {}
     for it in get_all_n2_kanji_reading_bank():
         w = str(it.get("word") or "").strip()
         if w and w not in merged and it.get("kana"):
-            merged[w] = {
-                "kana": str(it["kana"]),
-                "zh": str(it.get("zh_meaning") or it.get("why_line") or w),
-                "pos": "名",
-            }
+            vc_spec = _vocab_gloss_map.get(w) or {}
+            crisp_zh = str(vc_spec.get("zh") or it.get("word_zh") or "").strip()
+            if crisp_zh:
+                merged[w] = {
+                    "kana": str(it["kana"]),
+                    "zh": crisp_zh.replace("——", "：").replace("—", "："),
+                    "pos": str(vc_spec.get("pos") or "名"),
+                }
     return merged
 
 

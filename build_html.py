@@ -225,6 +225,23 @@ try:
 except Exception:
     pass
 
+# v159 Canonical general-meaning overrides: ensure single-sentence N3/N2 glosses never poison everyday words
+_CANONICAL_GENERAL_OVERRIDES = {
+    "さん": {"head": "〜さん", "kana": "さん", "pos": "敬称接尾词", "zh": "……先生 / 女士 / 店（亲切礼貌敬称）"},
+    "こと": {"head": "事（こと）", "kana": "こと", "pos": "形式名词", "zh": "事情；将前文名词化（……这件事）"},
+    "もの": {"head": "物・者（もの）", "kana": "もの", "pos": "名词・形式名词", "zh": "东西，事物；人；表常理感叹"},
+    "ため": {"head": "為（ため）", "kana": "ため", "pos": "形式名词", "zh": "为了……；因为……"},
+    "ほど": {"head": "程（ほど）", "kana": "ほど", "pos": "副助词", "zh": "大约，左右；达到……的程度；越……越……"},
+    "返し": {"head": "返す（连用形）", "kana": "かえし", "pos": "五段他动词连用", "zh": "归还；回礼；反过来"},
+    "いる": {"head": "居る", "kana": "いる", "pos": "一段自动词", "zh": "在，有（人/动物）；接て形表正在……着"},
+    "いない": {"head": "いる（否定形）", "kana": "いない", "pos": "一段自动词否定", "zh": "不在，没有（指人或动物）"},
+    "し": {"head": "し", "kana": "し", "pos": "助词・连用", "zh": "又……又……（并列原因）；或 する 连用形"},
+    "乗る": {"head": "乗る", "kana": "のる", "pos": "五段自动词", "zh": "乘坐；响应参与（相談に乗る = 商量出主意）"},
+    "せざるを得ない": {"head": "〜ざるを得ない", "kana": "せざるをえない", "pos": "N2语法", "zh": "不得不做（する＋ざるを得ない）"},
+}
+for _cw, _cinfo in _CANONICAL_GENERAL_OVERRIDES.items():
+    merged_raw_words[_cw] = {**(merged_raw_words.get(_cw) or {}), **_cinfo}
+
 _vc_word_audio_early = audio_manifest.get("vocab_cards", {})
 rich_words = {}
 for surf, info in merged_raw_words.items():
@@ -3028,7 +3045,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 12:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v158"
+SW_CACHE_NAME = "n3-studio-tutor-v159"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -3841,7 +3858,8 @@ html = r"""<!DOCTYPE html>
       padding-bottom: clamp(16px, 4.4vh, 44px);
       padding-bottom: clamp(16px, 4.4dvh, 44px);
     }
-    .vc-dock.vc-dock-voice {
+    .vc-dock.vc-dock-voice,
+    .action-dock.has-mode-dock {
       padding-bottom: 6px;
     }
     .radio-dock {
@@ -3855,7 +3873,8 @@ html = r"""<!DOCTYPE html>
     .zen-shell.has-mini-bar .ga-spec-wrap {
       padding-bottom: 8px;
     }
-    .zen-shell.has-mini-bar .vc-dock.vc-dock-voice {
+    .zen-shell.has-mini-bar .vc-dock.vc-dock-voice,
+    .zen-shell.has-mini-bar .action-dock.has-mode-dock {
       padding-bottom: 4px;
     }
     .zen-shell.has-mini-bar .ledger-scroll {
@@ -4822,19 +4841,28 @@ html = r"""<!DOCTYPE html>
   }
   .ilex-speak {
     flex-shrink: 0;
-    height: 24px;
-    font-size: 12px;
-    font-weight: 500;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     color: var(--moss);
-    padding: 0 9px;
+    padding: 0;
     border-radius: 6px;
     border: 1px solid var(--moss-border);
     background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: opacity 0.15s ease, background 0.15s ease;
+  }
+  .ilex-speak:active {
+    opacity: 0.6;
+    background: var(--moss-soft);
   }
   .ilex-close {
     flex-shrink: 0;
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -4845,6 +4873,8 @@ html = r"""<!DOCTYPE html>
     border: 1px solid var(--hairline);
     background: transparent;
     padding: 0;
+    cursor: pointer;
+    touch-action: manipulation;
   }
   .ilex-close:active {
     color: var(--sumi);
@@ -10141,6 +10171,61 @@ html = r"""<!DOCTYPE html>
     pointer-events: none;
   }
   .vc-undo-btn:active { opacity: 0.5; }
+  /* v159 Unified Quiz Mode Dock Left Action & Compact Carved Replay Icon Button */
+  .quiz-dock-left {
+    grid-column: 1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 10px 0 2px;
+    border: none;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    cursor: pointer;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: opacity 0.16s ease, color 0.16s ease;
+  }
+  .quiz-dock-left.is-picker { color: var(--ink-2); }
+  .quiz-dock-left:active { opacity: 0.5; }
+  .quiz-replay-ic-btn {
+    grid-column: 3;
+    justify-self: end;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 7px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--slip-bg);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, opacity 0.15s ease, transform 0.12s ease;
+  }
+  .quiz-replay-ic-btn.playing {
+    color: var(--moss);
+    border-color: var(--moss-border);
+    background: var(--moss-soft);
+  }
+  .quiz-replay-ic-btn:active { opacity: 0.65; transform: scale(0.95); }
+  @media (min-width: 860px) and (min-height: 521px) and (hover: hover) {
+    .quiz-dock-left:hover { color: var(--sumi); }
+    .quiz-replay-ic-btn:hover { color: var(--sumi); border-color: var(--ink-3); }
+  }
   .vc-done-undo-btn {
     margin-top: 14px;
     display: inline-flex;
@@ -13781,11 +13866,14 @@ html = r"""<!DOCTYPE html>
     .vc-ear-hint { font-size: 12px; }
     .vc-onyomi-pill { margin-top: 7px; padding: 6px 9px; font-size: 11.8px; line-height: 1.42; }
     .vc-aux-btn { height: 40px; min-height: 40px; }
-    .vc-dock.vc-dock-voice { padding-top: 2px; padding-bottom: 4px; }
+    .vc-dock.vc-dock-voice,
+    .action-dock.has-mode-dock { padding-top: 2px; padding-bottom: 4px; }
     .vc-dock.vc-dock-voice .vc-btn { height: 44px; font-size: 14.5px; }
     .vc-mode-dock { padding: 4px 0 6px; }
     .vc-mode-btn { min-width: 64px; height: 31px; padding: 0 13px; font-size: 13px; }
-    .vc-undo-btn { height: 36px; min-height: 36px; font-size: 13px; }
+    .vc-undo-btn,
+    .quiz-dock-left { height: 36px; min-height: 36px; font-size: 13px; }
+    .quiz-replay-ic-btn { width: 35px; height: 35px; min-width: 35px; min-height: 35px; }
   }
   .vc-track-toggle {
     border: none;
@@ -14678,7 +14766,7 @@ html = r"""<!DOCTYPE html>
           <div class="inline-lex empty" id="radio-inline-lex" data-surface="">
             <div class="ilex-top">
               <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
-              <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
+              <div class="ilex-acts"><button class="ilex-speak" type="button" aria-label="再读一次" title="再读一次"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
             </div>
             <div class="ilex-zh"></div>
             <div class="ilex-meta"></div>
@@ -14731,7 +14819,7 @@ html = r"""<!DOCTYPE html>
           <div class="inline-lex empty" id="gpod-inline-lex" data-surface="">
             <div class="ilex-top">
               <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
-              <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
+              <div class="ilex-acts"><button class="ilex-speak" type="button" aria-label="再读一次" title="再读一次"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
             </div>
             <div class="ilex-zh"></div>
             <div class="ilex-meta"></div>
@@ -14788,7 +14876,7 @@ html = r"""<!DOCTYPE html>
           <div class="inline-lex empty" id="sleep-inline-lex" data-surface="">
             <div class="ilex-top">
               <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
-              <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
+              <div class="ilex-acts"><button class="ilex-speak" type="button" aria-label="再读一次" title="再读一次"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
             </div>
             <div class="ilex-zh"></div>
             <div class="ilex-meta"></div>
@@ -14844,7 +14932,7 @@ html = r"""<!DOCTYPE html>
           <div class="inline-lex empty" id="jpdeep-inline-lex" data-surface="">
             <div class="ilex-top">
               <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
-              <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
+              <div class="ilex-acts"><button class="ilex-speak" type="button" aria-label="再读一次" title="再读一次"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
             </div>
             <div class="ilex-zh"></div>
             <div class="ilex-meta"></div>
@@ -18415,8 +18503,12 @@ const SHORT_DEFER_TO_NEXT = new Set([
 ]);
 const TTE_TE_AUX_AFTER_RE = /^(?:い[るたてっなま]|おり|おら|しま|く[るだ]|き[たて]|も[らっ]|あ[げ]|や[るっ]|ほし|たま|なら|ばか)/;
 
-// ================= ZERO-MISS MORPHOLOGICAL DE-CONJUGATOR & NUMBER-COUNTER ENGINE (v145) =================
+// ================= v159 CONTEXT-AWARE VITERBI LATTICE TOKENIZER, CLEAN SINGLE-WORD MORPHOLOGY & COUNTER ENGINE =================
 const DYNAMIC_WORD_CACHE = new Map();
+const JA_WORD_SEGMENTER = (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function")
+  ? new Intl.Segmenter("ja", { granularity: "word" })
+  : null;
+
 const GODAN_CONJ_MAP = {
   "う": { a: "わ", i: "い", e: "え", o: "お", te: "って", ta: "った", tc: "っちゃ" },
   "く": { a: "か", i: "き", e: "け", o: "こ", te: "いて", ta: "いた", tc: "いちゃ" },
@@ -18432,90 +18524,52 @@ const GODAN_IRU_ERU_EXCEPTIONS = new Set([
   "帰る", "走る", "切る", "知る", "入る", "要る", "減る", "滑る", "喋る", "焦る",
   "限る", "握る", "混じる", "散る", "照る", "練る", "蹴る", "参る", "覆る", "裏切る",
   "乗り切る", "割り切る", "遮る", "甦る", "茂る", "湿る", "しゃべる", "かえる", "はしる",
-  "きる", "しる", "はいる", "いる", "へる", "すべる", "あせる", "かぎる", "にぎる",
+  "きる", "しる", "はいる", "いる", "へる", "すべる", "あせる", "かぎる", "にぎる", "まいる",
+  "ちる", "てる", "ねる", "ける", "まじる", "かえる", "しめる",
 ]);
 const ICHIDAN_PREV_KANA = new Set("いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ".split(""));
 
+// Core single-word verb inflections ONLY (never swallow separate auxiliary verbs ている/ていく/てしまう/ざるを得ない or particles ても/ては!)
 const ICHIDAN_SUF_LIST = [
   ["させられて", "させられて", "使役受身・て形"], ["させられた", "させられた", "使役受身・た形"],
-  ["させられる", "させられる", "使役受身形"], ["ざるを得なくなる", "ざるをえなくなる", "不得不（变化）"],
-  ["ざるを得なかった", "ざるをえなかった", "不得不（过去）"], ["ざるを得ません", "ざるをえません", "不得不（礼貌）"],
-  ["ざるを得ない", "ざるをえない", "不得不"], ["てしまいました", "てしまいました", "完结/遗憾"],
-  ["てしまった", "てしまった", "完结/遗憾"], ["てしまう", "てしまう", "完结/遗憾"],
-  ["ていました", "ていました", "过去进行"], ["ております", "ております", "郑重进行"],
-  ["ています", "ています", "正在进行"], ["ませんでした", "ませんでした", "礼貌过去否定"],
-  ["られていました", "られていました", "受身过去进行"], ["られています", "られています", "受身进行"],
-  ["られている", "られている", "受身/状态持续"], ["られない", "られない", "可能/受身否定"],
-  ["られました", "られました", "受身礼貌过去"], ["られます", "られます", "受身/可能礼貌"],
+  ["させられる", "させられる", "使役受身形"],
+  ["ませんでした", "ませんでした", "礼貌过去否定"],
+  ["られません", "られません", "受身/可能礼貌否定"], ["られました", "られました", "受身/可能礼貌过去"],
+  ["られます", "られます", "受身/可能礼貌"], ["られない", "られない", "受身/可能否定"],
+  ["られなかった", "られなかった", "受身/可能过去否定"], ["られなく", "られなく", "受身/可能否定连用"],
   ["られて", "られて", "受身・て形"], ["られた", "られた", "受身・た形"], ["られる", "られる", "受身/可能形"],
-  ["られず", "られず", "未能……"], ["させて", "させて", "使役・て形"], ["させた", "させた", "使役・た形"],
-  ["させる", "させる", "使役形"], ["ておいた", "ておいた", "提前做好"], ["ておく", "ておく", "提前做好"],
-  ["ていた", "ていた", "过去进行"], ["ている", "ている", "正在进行/持续"], ["ており", "ており", "书面持续"],
-  ["てきた", "てきた", "渐渐……过来"], ["てくる", "てくる", "……过来"], ["ていった", "ていった", "渐渐……下去"],
-  ["ていく", "ていく", "……下去"], ["てみた", "てみた", "试着做了"], ["てみる", "てみる", "试着做"],
-  ["ちゃいけない", "ちゃいけない", "不可以……"], ["ちゃおう", "ちゃおう", "干脆……吧"],
-  ["ちゃった", "ちゃった", "不小心/彻底……了"], ["ちゃって", "ちゃって", "不小心/彻底……（て形）"],
-  ["ちゃう", "ちゃう", "干脆/彻底……"], ["っぱなし", "っぱなし", "一直放任……不管"],
-  ["つつある", "つつある", "正在逐渐……"], ["つつ", "つつ", "一边……一边……"],
-  ["かねます", "かねます", "不便/难以……"], ["かねない", "かねない", "说不定会……"],
+  ["られず", "られず", "未能……"], ["させない", "させない", "使役否定"],
+  ["させて", "させて", "使役・て形"], ["させた", "させた", "使役・た形"], ["させる", "させる", "使役形"],
   ["なかった", "なかった", "过去否定"], ["なければ", "なければ", "如果不……"],
   ["なくて", "なくて", "否定・て形"], ["ません", "ません", "礼貌否定"], ["ました", "ました", "礼貌过去"],
   ["ましょう", "ましょう", "提议（……吧）"], ["たかった", "たかった", "曾经想……"],
-  ["ながら", "ながら", "一边……一边"], ["やすい", "やすい", "容易……"], ["にくい", "にくい", "难以……"],
-  ["すぎる", "すぎる", "过于……"], ["すぎた", "すぎた", "过于……了"],
-  ["ない", "ない", "否定形"], ["ます", "ます", "礼貌形"], ["てる", "てる", "口语进行"],
-  ["てた", "てた", "口语过去进行"], ["とく", "とく", "提前……（口语）"], ["といた", "といた", "提前……了"],
-  ["ても", "ても", "即使……也"], ["ては", "ては", "如果……的话"], ["たら", "たら", "如果/……之后"],
-  ["たり", "たり", "又……又……"], ["れば", "れば", "假定条件形"], ["たい", "たい", "想……"],
-  ["そう", "そう", "看起来……"], ["ずに", "ずに", "没有……就"], ["よう", "よう", "意志形"],
-  ["られ", "られ", "受身/可能连用"], ["せ", "せ", "使役连用"],
+  ["ない", "ない", "否定形"], ["なく", "なく", "否定连用"], ["ます", "ます", "礼貌形"],
+  ["たら", "たら", "如果/……之后"], ["たり", "たり", "又……又……"], ["れば", "れば", "假定条件形"],
+  ["たい", "たい", "想……"], ["ずに", "ずに", "没有……就"], ["よう", "よう", "意志形"],
+  ["られ", "られ", "受身/可能连用"], ["させ", "させ", "使役连用"],
   ["て", "て", "て形"], ["た", "た", "た形"], ["ず", "ず", "书面否定"], ["", "", "连用形"],
-];
-
-const SURU_SUF_LIST = [
-  ["せざるを得なくなる", "せざるをえなくなる", "不得不（变化）"],
-  ["せざるを得なかった", "せざるをえなかった", "不得不（过去）"],
-  ["せざるを得ませんでした", "せざるをえませんでした", "不得不（礼貌过去）"],
-  ["せざるを得ない", "せざるをえない", "不得不"],
-  ["されてきました", "されてきました", "一直被……"], ["されてきた", "されてきた", "一直被……"],
-  ["されています", "されています", "正被……（礼貌）"], ["されている", "されている", "正被……"],
-  ["されない", "されない", "不被……"], ["されました", "されました", "被……了（礼貌）"],
-  ["されます", "されます", "被……（礼貌）"], ["されて", "されて", "被动・て形"],
-  ["された", "された", "被动・た形"], ["される", "される", "被动形"],
-  ["しています", "しています", "正在进行"], ["していた", "していた", "过去进行"],
-  ["している", "している", "正在进行"], ["してる", "してる", "口语进行"],
-  ["しました", "しました", "礼貌过去"], ["します", "します", "礼貌形"],
-  ["しない", "しない", "否定形"], ["できる", "できる", "能够……"],
-  ["できた", "できた", "做到了"], ["できず", "できず", "没能……"],
-  ["する", "する", "サ变动词"], ["した", "した", "过去形"], ["して", "して", "て形"], ["せず", "せず", "没有……"],
 ];
 
 const IADJ_SUF_LIST = [
   ["くなかった", "くなかった", "过去否定"], ["くなければ", "くなければ", "如果不……"],
-  ["くても", "くても", "即使……也"], ["かったら", "かったら", "如果……的话"],
-  ["すぎる", "すぎる", "过于……"], ["すぎて", "すぎて", "太……以至于"], ["すぎた", "すぎた", "太……了"],
+  ["かったら", "かったら", "如果……的话"],
   ["かった", "かった", "过去形"], ["くない", "くない", "否定形"], ["ければ", "ければ", "条件形"],
-  ["くて", "くて", "て形并列"], ["そう", "そう", "看起来……"], ["く", "く", "副词/连用形"], ["さ", "さ", "名词化"],
+  ["くて", "くて", "て形并列"], ["く", "く", "副词/连用形"], ["さ", "さ", "名词化"],
 ];
 
 function buildGodanSuffixes(row, isIku) {
   const te = isIku ? "って" : row.te;
   const ta = isIku ? "った" : row.ta;
-  const tc = isIku ? "っちゃ" : row.tc;
   const a = row.a, i = row.i, e = row.e, o = row.o;
-  const td = te.endsWith("で") ? "ど" : "と";
   return [
     [a + "せられて", a + "せられて", "使役受身・て形"], [a + "せられた", a + "せられた", "使役受身・た形"],
     [a + "せられる", a + "せられる", "使役受身形"], [a + "されて", a + "されて", "使役受身缩约・て形"],
     [a + "された", a + "された", "使役受身缩约・た形"], [a + "される", a + "される", "使役受身缩约"],
-    [a + "ざるを得なくなる", a + "ざるをえなくなる", "不得不（变化）"],
-    [a + "ざるを得なかった", a + "ざるをえなかった", "不得不（过去）"],
-    [a + "ざるを得ません", a + "ざるをえません", "不得不（礼貌）"],
-    [a + "ざるを得ない", a + "ざるをえない", "不得不"],
-    [a + "れています", a + "れています", "受身进行（礼貌）"], [a + "れている", a + "れている", "受身进行"],
-    [a + "れない", a + "れない", "受身否定"], [a + "れました", a + "れました", "受身礼貌过去"],
-    [a + "れます", a + "れます", "受身礼貌"], [a + "れて", a + "れて", "受身・て形"],
-    [a + "れた", a + "れた", "受身・た形"], [a + "れる", a + "れる", "受身形"], [a + "れず", a + "れず", "没被……"],
+    [a + "れません", a + "れません", "受身礼貌否定"], [a + "れました", a + "れました", "受身礼貌过去"],
+    [a + "れます", a + "れます", "受身礼貌"], [a + "れない", a + "れない", "受身否定"],
+    [a + "れなかった", a + "れなかった", "受身过去否定"],
+    [a + "れて", a + "れて", "受身・て形"], [a + "れた", a + "れた", "受身・た形"],
+    [a + "れる", a + "れる", "受身形"], [a + "れず", a + "れず", "没被……"],
     [a + "せて", a + "せて", "使役・て形"], [a + "せた", a + "せた", "使役・た形"], [a + "せる", a + "せる", "使役形"],
     [a + "なかった", a + "なかった", "过去否定"], [a + "なければ", a + "なければ", "如果不……"],
     [a + "なくて", a + "なくて", "否定・て形"], [a + "ない", a + "ない", "否定形"],
@@ -18523,29 +18577,13 @@ function buildGodanSuffixes(row, isIku) {
     [i + "ませんでした", i + "ませんでした", "礼貌过去否定"], [i + "ました", i + "ました", "礼貌过去"],
     [i + "ません", i + "ません", "礼貌否定"], [i + "ましょう", i + "ましょう", "提议（……吧）"],
     [i + "ます", i + "ます", "礼貌形"], [i + "たかった", i + "たかった", "曾经想……"],
-    [i + "たい", i + "たい", "想……"], [i + "ながら", i + "ながら", "一边……一边"],
-    [i + "やすい", i + "やすい", "容易……"], [i + "にくい", i + "にくい", "难以……"],
-    [i + "すぎる", i + "すぎる", "过于……"], [i + "そう", i + "そう", "看起来……"],
-    [e + "なくなった", e + "なくなった", "变得不能……了"], [e + "なくなって", e + "なくなって", "变得不能……"],
-    [e + "なくなる", e + "なくなる", "变得不能……"], [e + "ません", e + "ません", "不能……（礼貌）"],
-    [e + "ます", e + "ます", "能够……（礼貌）"], [e + "ない", e + "ない", "不能……"],
+    [i + "たい", i + "たい", "想……"],
+    [e + "ませんでした", e + "ませんでした", "不能……（礼貌过去）"],
+    [e + "ません", e + "ません", "不能……（礼貌）"], [e + "ました", e + "ました", "能够……（礼貌过去）"],
+    [e + "ます", e + "ます", "能够……（礼貌）"], [e + "なかった", e + "なかった", "没能……"],
+    [e + "ない", e + "ない", "不能……"], [e + "なく", e + "なく", "可能否定连用"],
     [e + "る", e + "る", "可能形"], [e + "た", e + "た", "可能过去"], [e + "て", e + "て", "可能・て形"],
     [e + "ず", e + "ず", "无法……"], [e + "ば", e + "ば", "条件形"], [e + "よう", e + "よう", "可能意志"],
-    [te + "しまいました", te + "しまいました", "完结/遗憾"], [te + "しまった", te + "しまった", "完结/遗憾"],
-    [te + "しまう", te + "しまう", "完结/遗憾"], [te + "いました", te + "いました", "过去进行"],
-    [te + "おります", te + "おります", "郑重持续"], [te + "います", te + "います", "正在进行"],
-    [te + "おいた", te + "おいた", "提前做好"], [te + "おく", te + "おく", "提前做好"],
-    [te + "いた", te + "いた", "过去进行"], [te + "いる", te + "いる", "正在进行/持续"],
-    [te + "おり", te + "おり", "书面持续"], [te + "きた", te + "きた", "渐渐……过来"],
-    [te + "くる", te + "くる", "……过来"], [te + "いった", te + "いった", "渐渐……下去"],
-    [te + "いく", te + "いく", "……下去"], [te + "みた", te + "みた", "试着做了"],
-    [te + "みる", te + "みる", "试着做"], [te + "る", te + "る", "口语进行"],
-    [te + "た", te + "た", "口语过去进行"], [te + "も", te + "も", "即使……也"],
-    [te + "は", te + "は", "如果……的话"],
-    [tc + "いけない", tc + "いけない", "不可以……"], [tc + "おう", tc + "おう", "干脆……吧"],
-    [tc + "った", tc + "った", "彻底/不小心……了"], [tc + "う", tc + "う", "口语完结"],
-    [te.slice(0, -1) + td + "く", te.slice(0, -1) + td + "く", "提前……（口语）"],
-    [te.slice(0, -1) + td + "いた", te.slice(0, -1) + td + "いた", "提前……了"],
     [ta + "ら", ta + "ら", "如果/……之后"], [ta + "り", ta + "り", "又……又……"],
     [te, te, "て形"], [ta, ta, "た形"], [o + "う", o + "う", "意志形"],
     [i, i, "连用形"],
@@ -18575,22 +18613,7 @@ const MORPH_BY_CH = new Map();
     const pos = String(info.pos || "");
     const kana = String(info.kana || w).trim();
     const last = w[w.length - 1];
-    if ((pos.includes("サ変") || pos.includes("サ变")) && !w.endsWith("する")) {
-      const k = "S:" + w;
-      if (!seenKey.has(k)) {
-        seenKey.add(k);
-        pushItem(w, { kind: "suru", stem: w, kStem: kana, base: w, kana, pos, zh: info.zh, sufs: SURU_SUF_LIST });
-      }
-    }
-    if (w.endsWith("する") && w.length >= 3 && kana.endsWith("する")) {
-      const st = w.slice(0, -2);
-      const ks = kana.slice(0, -2);
-      const k = "S:" + st;
-      if (!seenKey.has(k)) {
-        seenKey.add(k);
-        pushItem(st, { kind: "suru", stem: st, kStem: ks, base: w, kana, pos, zh: info.zh, sufs: SURU_SUF_LIST });
-      }
-    }
+    // Standalone サ変 nouns (油断/上昇/一時停止/避難) stay clean standalone nouns; never glue する/した/している onto them!
     if (last === "い" && (pos.includes("形容") || pos.includes("い形")) && !pos.includes("な形") && kana.endsWith("い")) {
       const st = w.slice(0, -1);
       const ks = kana.slice(0, -1);
@@ -18604,6 +18627,8 @@ const MORPH_BY_CH = new Map();
     }
     if (GODAN_CONJ_MAP[last] && !w.endsWith("する") && (pos.includes("动") || pos.includes("動") || pos.includes("五段") || pos.includes("一段") || pos.includes("自") || pos.includes("他"))) {
       if (!kana.endsWith(last)) continue;
+      // Skip compound/multi-word phrase entries so morphological index only conjugates true single verbs
+      if (/[をがにではとも]/.test(w.slice(0, -1)) && w.length >= 5) continue;
       const st = w.slice(0, -1);
       const ks = kana.slice(0, -1);
       if (!st || !ks) continue;
@@ -18647,6 +18672,7 @@ function readJpNumeralStr(ns) {
   const map = { "一": "いち", "二": "に", "三": "さん", "四": "よん", "五": "ご", "六": "ろく", "七": "なな", "八": "はち", "九": "きゅう", "十": "じゅう", "百": "ひゃく", "千": "せん", "万": "まん", "何": "なん", "数": "すう", "0": "ぜろ", "1": "いち", "2": "に", "3": "さん", "4": "よん", "5": "ご", "6": "ろく", "7": "なな", "8": "はち", "9": "きゅう" };
   let out = "";
   for (let k = 0; k < ns.length; k++) out += map[ns[k]] || ns[k];
+  out = out.replace(/さんひゃく/g, "さんびゃく").replace(/ろくひゃく/g, "ろっぴゃく").replace(/はちひゃく/g, "はっぴゃく");
   return out;
 }
 
@@ -18669,14 +18695,35 @@ function matchNumberCounterAt(src, pos) {
     else if (numPart.endsWith("三") || numPart.endsWith("四") || numPart.endsWith("3") || numPart.endsWith("4")) { uKana = uKana.replace(/^ふん/, "ぷん"); }
   } else if (unit === "週間" && (numPart === "一" || numPart === "1")) {
     nKana = "いっ";
-  } else if ((unit === "階" || unit === "階建て" || unit === "回" || unit === "回目") && (numPart.endsWith("一") || numPart.endsWith("十"))) {
-    nKana = nKana.replace(/いち$/, "いっ").replace(/じゅう$/, "じゅっ");
+  } else if (unit === "階" || unit === "階建て") {
+    if (numPart.endsWith("一") || numPart.endsWith("1")) nKana = nKana.replace(/いち$/, "いっ");
+    else if (numPart.endsWith("十") || numPart.endsWith("0")) nKana = nKana.replace(/じゅう$/, "じゅっ");
+    else if (numPart.endsWith("三") || numPart.endsWith("3")) uKana = uKana.replace(/^かい/, "がい");
+  } else if (unit === "回" || unit === "回目") {
+    if (numPart.endsWith("一") || numPart.endsWith("1")) nKana = nKana.replace(/いち$/, "いっ");
+    else if (numPart.endsWith("六") || numPart.endsWith("6")) nKana = nKana.replace(/ろく$/, "ろっ");
+    else if (numPart.endsWith("八") || numPart.endsWith("8")) nKana = nKana.replace(/はち$/, "はっ");
+    else if (numPart.endsWith("十") || numPart.endsWith("0")) nKana = nKana.replace(/じゅう$/, "じゅっ");
+  } else if (unit === "本") {
+    if (numPart.endsWith("一") || numPart.endsWith("1")) { nKana = nKana.replace(/いち$/, "いっ"); uKana = "ぽん"; }
+    else if (numPart.endsWith("三") || numPart.endsWith("3")) { uKana = "ぼん"; }
+    else if (numPart.endsWith("六") || numPart.endsWith("6")) { nKana = nKana.replace(/ろく$/, "ろっ"); uKana = "ぽん"; }
+    else if (numPart.endsWith("八") || numPart.endsWith("8")) { nKana = nKana.replace(/はち$/, "はっ"); uKana = "ぽん"; }
+    else if (numPart.endsWith("十") || numPart.endsWith("0")) { nKana = nKana.replace(/じゅう$/, "じゅっ"); uKana = "ぽん"; }
   } else if (unit === "時間" && numPart.endsWith("四")) {
     nKana = nKana.replace(/よん$/, "よ");
-  } else if (unit === "人" && numPart === "一") {
-    nKana = "ひと"; uKana = "り";
-  } else if (unit === "人" && numPart === "二") {
-    nKana = "ふた"; uKana = "り";
+  } else if (unit === "時" || unit === "時半") {
+    if (numPart === "四" || numPart === "4") nKana = "よ";
+    else if (numPart === "七" || numPart === "7") nKana = "しち";
+    else if (numPart === "九" || numPart === "9") nKana = "く";
+  } else if (unit === "月") {
+    if (numPart === "四" || numPart === "4") nKana = "し";
+    else if (numPart === "七" || numPart === "7") nKana = "しち";
+    else if (numPart === "九" || numPart === "9") nKana = "く";
+  } else if (unit === "人") {
+    if (numPart === "一" || numPart === "1") { nKana = "ひと"; uKana = "り"; }
+    else if (numPart === "二" || numPart === "2") { nKana = "ふた"; uKana = "り"; }
+    else if (numPart === "四" || numPart === "4") { nKana = "よ"; }
   }
   const kana = nKana + uKana;
   const zhNum = numPart.replace("何", "几").replace("数", "数");
@@ -18698,11 +18745,13 @@ function matchInflectedWordAt(src, pos) {
     if (!src.startsWith(rec.stem, pos)) continue;
     const afterPos = pos + rec.stem.length;
     const sufs = rec.sufs;
+    const stemHasKanji = /[\u4e00-\u9faf]/.test(rec.stem);
     for (let j = 0; j < sufs.length; j++) {
       const sf = sufs[j][0];
-      if (sf === "" && rec.stem.length < 2) continue;
+      // Never allow empty ichidan renyoukei "" on pure-hiragana stems (blocks ため->貯める, まい->参る!)
+      if (sf === "" && (!stemHasKanji || rec.stem.length < 2)) continue;
       if (!src.startsWith(sf, afterPos)) continue;
-      if (rec.kind === "godan" && sf.length === 1 && rec.stem.length === 1 && !/[\u4e00-\u9faf]/.test(rec.stem)) continue;
+      if (rec.kind === "godan" && sf.length === 1 && !stemHasKanji && rec.stem.length <= 2) continue;
       const totLen = rec.stem.length + sf.length;
       if (best && best.surface.length >= totLen) continue;
       const surface = src.slice(pos, pos + totLen);
@@ -18721,24 +18770,336 @@ function matchInflectedWordAt(src, pos) {
   return best;
 }
 
-function resolveWordEntry(surface) {
-  if (!surface) return null;
-  if (DATA.words[surface]) return DATA.words[surface];
-  if (DYNAMIC_WORD_CACHE.has(surface)) return DYNAMIC_WORD_CACHE.get(surface);
-  const nc = matchNumberCounterAt(surface, 0);
-  if (nc && nc.surface === surface) {
-    DYNAMIC_WORD_CACHE.set(surface, nc);
-    return nc;
+function matchAllInflectedAt(src, pos) {
+  const bucket = MORPH_BY_CH.get(src[pos]);
+  if (!bucket) return [];
+  const byLen = new Map();
+  for (let i = 0; i < bucket.length; i++) {
+    const rec = bucket[i];
+    if (!src.startsWith(rec.stem, pos)) continue;
+    const afterPos = pos + rec.stem.length;
+    const sufs = rec.sufs;
+    const stemHasKanji = /[\u4e00-\u9faf]/.test(rec.stem);
+    for (let j = 0; j < sufs.length; j++) {
+      const sf = sufs[j][0];
+      if (sf === "" && (!stemHasKanji || rec.stem.length < 2)) continue;
+      if (!src.startsWith(sf, afterPos)) continue;
+      if (rec.kind === "godan" && sf.length === 1 && !stemHasKanji && rec.stem.length <= 2) continue;
+      const totLen = rec.stem.length + sf.length;
+      if (!byLen.has(totLen)) {
+        const surface = src.slice(pos, pos + totLen);
+        byLen.set(totLen, {
+          surface,
+          head: rec.base,
+          kana: rec.kStem + sufs[j][1],
+          pos: rec.pos,
+          zh: rec.zh,
+          tip: `${sufs[j][2]}`,
+          isDynamic: true,
+        });
+      }
+    }
   }
-  const mf = matchInflectedWordAt(surface, 0);
-  if (mf && mf.surface === surface) {
-    DYNAMIC_WORD_CACHE.set(surface, mf);
-    return mf;
-  }
-  return null;
+  return Array.from(byLen.values());
 }
 
-// Tokenize full sentence first using O(1) first-char indexed buckets + morphological & counter resolver so multi-character words never split!
+const RENTAISHI_NA_SET = new Set(["小さな", "大きな", "おかしな", "いろんな", "細かな", "こんな", "そんな", "あんな", "どんな"]);
+const PRESERVE_LEXICAL_SET = new Set([
+  "手荷物検査", "長蛇の列", "社会保障費", "テレビ離れ", "取り返し", "使い勝手", "思い通り",
+  "人一倍", "若くして", "目の前", "気の毒", "気をつける", "気をつけて", "気がつく", "気がついた",
+  "間に合う", "間に合った", "間に合わない", "最中に", "一分前", "このまま", "そのまま",
+  "これまで", "これから", "それなら", "それほど", "どれほど", "これだけ", "それだけ", "そのもの",
+  "だからといって", "にもかかわらず", "どころか", "わけにはいかない", "ざるを得ない", "せざるを得ない",
+  "せざるを得なかった", "せざるを得ません", "せざるを得なくなる", "かもしれない", "かもしれません",
+  "に違いない", "に決まっている", "にすぎない", "に限らず", "に限って", "に伴って", "に伴い",
+  "にしたがって", "にしたがい", "に基づいて", "をめぐって", "に対して", "に対する", "にとって",
+  "について", "につきまして", "において", "における", "によって", "による", "により",
+  "を通じて", "を通して", "をもとに", "を中心に", "をはじめ", "おかげで", "せいで", "のせいで",
+  "今のうちに", "今日のうちに", "ものの", "ものだ", "ことだ", "はずだ", "わけだ", "どころではない",
+  "ことはない", "ことにした", "ことになった", "ことになっている", "ことにしている",
+  "しなくてもいい", "なくてもいい", "てはいけない", "ちゃいけない", "なければならない",
+  "ばかりか", "ばかりだ", "一方だ", "つつある", "かねない", "かねます", "おそれがある",
+  "恐れがある", "にほかならない", "に他ならない", "わけではない", "とは限らない",
+  "ありがとう", "ありがとうございます", "ありがとうございました", "すみません", "お疲れ様",
+  "はじめまして", "申し上げる", "申し訳", "お忙しい", "お待たせ", "太陽の塔",
+  "子どもの頃", "若い頃", "心から", "時刻表どおり", "お腹いっぱい", "海外出張中", "ダイエット中",
+  "並ばされて", "くたくた", "くださる", "ください", "いただきます",
+]);
+const PURE_KANJI_KATA_RE = /^[\u4e00-\u9faf\u30a1-\u30f6ー]+$/;
+const DECOMP_AUX_TAIL_RE = /^(?:する|した|して|しない|します|しました|している|していた|されている|される|された|しなくてもいい|しとかないと|しとこう|しておこう|しておく|しておきます|しておいて|することはない|することになった|せざるを得ない|せざるを得なかった|せざるを得ません|せざるを得なくなる|できる|できない|になる|になった|になります|なりました)$/;
+const DECOMP_CLAUSE_INNER_RE = /(?:ている|ていた|ています|ていました|てしまう|てしまった|ていく|ていった|てきた|てくる|ておく|ておいた|てみる|てみた|しなくてもいい|することはない|ことになっている|いただけない|いただけません)/;
+
+const DECOMPOSABLE_WORD_CACHE = new Map();
+function isDecomposableClause(w) {
+  if (!w || w.length <= 2) return false;
+  if (DECOMPOSABLE_WORD_CACHE.has(w)) return DECOMPOSABLE_WORD_CACHE.get(w);
+  let res = false;
+  if (!PRESERVE_LEXICAL_SET.has(w) && !PURE_KANJI_KATA_RE.test(w)) {
+    // 1) Split な-adj + な (e.g. 大切な -> 大切 + な, 曖昧な -> 曖昧 + な) unless true 連体詞
+    if (w.length >= 3 && w.endsWith("な") && !RENTAISHI_NA_SET.has(w)) {
+      const stem = w.slice(0, -1);
+      if (stem.length >= 2 && /[\u4e00-\u9faf\u30a1-\u30f6]/.test(stem) && DATA.words[stem]) {
+        res = true;
+      }
+    }
+    // 2) Split standalone Kanji/Kata noun + する/した/して/できる/になる/せざるを得ない (e.g. 上昇した, 避難して, お渡しできる, 相談しなくてもいい)
+    if (!res && w.length >= 4) {
+      for (let cut = 2; cut <= Math.min(w.length - 2, 5); cut++) {
+        const pre = w.slice(0, cut);
+        const tail = w.slice(cut);
+        if (DATA.words[pre] && /[\u4e00-\u9faf\u30a1-\u30f6]/.test(pre) && !/[をがにではとも]/.test(pre) && DECOMP_AUX_TAIL_RE.test(tail)) {
+          res = true;
+          break;
+        }
+      }
+    }
+    // 3) Split over-long multi-word clauses containing auxiliary verb chains or >= 7 chars
+    if (!res && w.length >= 6 && DECOMP_CLAUSE_INNER_RE.test(w)) {
+      res = true;
+    }
+    if (!res && w.length >= 7 && /[をがにではともの]/.test(w.slice(1, -1))) {
+      res = true;
+    }
+  }
+  DECOMPOSABLE_WORD_CACHE.set(w, res);
+  return res;
+}
+
+function disambiguateWordInContext(surface, baseInfo, ctx) {
+  if (!baseInfo || !ctx) return baseInfo;
+  const prev = String(ctx.prev || "");
+  const prev2 = String(ctx.prev2 || "");
+  const next = String(ctx.next || "");
+  const sent = String(ctx.sentence || "");
+  const prevIsTe = /(?:て|で)$/.test(prev) && !/^(?:まで|ので)$/.test(prev);
+  const prevIsKanjiNoun = prev.length >= 1 && /[\u4e00-\u9faf]/.test(prev) && !PARTICLE_FALLBACK[prev];
+  const prevInfo = prev ? DATA.words[prev] : null;
+  const prevIsSuruNoun = !!(prevInfo && /サ変|サ变/.test(String(prevInfo.pos || "")));
+  const prevIsNumber = /^[一二三四五六七八九十百千万0-9０-９]/.test(prev);
+
+  if (surface === "さん" && prevIsKanjiNoun) {
+    return Object.assign({}, baseInfo, { head: "〜さん", pos: "敬称接尾词", zh: "……先生 / 女士 / 店（亲切礼貌敬称）" });
+  }
+  if (surface === "し" && (prevIsSuruNoun || (prevIsKanjiNoun && (next === "" || /^[（(＿_]/.test(next))))) {
+    return Object.assign({}, baseInfo, { head: "する（连用形）", pos: "サ变动词连用", zh: "做……（连用形，接后续句型）" });
+  }
+  if ((surface === "つかない" || surface === "付かない") && (prev2 === "取り返し" || sent.includes("取り返し"))) {
+    return Object.assign({}, baseInfo, { head: "付く（否定）", pos: "惯用搭配", zh: "无法挽回，收不了场（取り返しのつかない）" });
+  }
+  if ((surface === "乗って" || surface === "乗る" || surface === "乗った") && (prev2 === "相談" || sent.includes("相談に乗"))) {
+    return Object.assign({}, baseInfo, { head: "相談に乗る", pos: "惯用搭配", zh: "倾听商量，帮忙出主意（相談に乗る）" });
+  }
+  if (surface === "ほど" && prevIsNumber) {
+    return Object.assign({}, baseInfo, { head: "程（ほど）", pos: "副助词", zh: "大约，左右（接数量词表概数）" });
+  }
+  if (surface === "こと" && next !== "だ" && next !== "です") {
+    return Object.assign({}, baseInfo, { head: "事（こと）", pos: "形式名词", zh: "事情；将前文名词化（……这件事）" });
+  }
+  if ((surface === "いる" || surface === "いた" || surface === "います" || surface === "いました") && prevIsTe) {
+    return Object.assign({}, baseInfo, { head: "〜ている", pos: "补助动词", zh: "正在……着；状态一直持续" });
+  }
+  if ((surface === "いる" || surface === "いた" || surface === "います") && !prevIsTe) {
+    return Object.assign({}, baseInfo, { head: "居る", pos: "一段自动词", zh: "在，有（指人或动物存在）" });
+  }
+  if ((surface === "いない" || surface === "いません") && prevIsTe) {
+    return Object.assign({}, baseInfo, { head: "〜ていない", pos: "补助动词否定", zh: "没有正在……；尚未……" });
+  }
+  if ((surface === "いく" || surface === "いった" || surface === "いきます") && prevIsTe) {
+    return Object.assign({}, baseInfo, { head: "〜ていく", pos: "补助动词", zh: "渐渐……下去（往未来趋势延伸）" });
+  }
+  if ((surface === "くる" || surface === "きた" || surface === "きて" || surface === "きます") && prevIsTe) {
+    return Object.assign({}, baseInfo, { head: "〜てくる", pos: "补助动词", zh: "渐渐……过来（从过去延续到现在）" });
+  }
+  if ((surface === "しまう" || surface === "しまい" || surface === "しまった" || surface === "しまって") && (prevIsTe || !prev || /[）)＿_]$/.test(prev))) {
+    return Object.assign({}, baseInfo, { head: "〜てしまう", pos: "补助动词", zh: "完结；不小心/遗憾地……了" });
+  }
+  if ((surface === "もらえる" || surface === "もらえません" || surface === "もらえます" || surface === "もらった") && prevIsTe) {
+    return Object.assign({}, baseInfo, { head: "〜てもらう", pos: "授受补助动词", zh: "请对方为自己…… / 得到对方帮助" });
+  }
+  return baseInfo;
+}
+
+function resolveWordEntry(surface, ctx) {
+  if (!surface) return null;
+  let base = null;
+  if (DATA.words[surface]) {
+    base = DATA.words[surface];
+  } else if (DYNAMIC_WORD_CACHE.has(surface)) {
+    base = DYNAMIC_WORD_CACHE.get(surface);
+  } else {
+    const nc = matchNumberCounterAt(surface, 0);
+    if (nc && nc.surface === surface) {
+      DYNAMIC_WORD_CACHE.set(surface, nc);
+      base = nc;
+    } else {
+      const mf = matchInflectedWordAt(surface, 0);
+      if (mf && mf.surface === surface) {
+        DYNAMIC_WORD_CACHE.set(surface, mf);
+        base = mf;
+      }
+    }
+  }
+  return (base && ctx) ? disambiguateWordInContext(surface, base, ctx) : base;
+}
+
+const JP_CHAR_RE = /[\u4e00-\u9faf\u3040-\u309f\u30a1-\u30f6ー]/;
+const KANJI_CHAR_RE = /[\u4e00-\u9faf]/;
+const HIRA_ONLY_RE = /^[\u3040-\u309f]+$/;
+
+function tokenizeJapaneseLattice(src) {
+  const n = src.length;
+  if (!n) return [];
+  const segBounds = new Set([0, n]);
+  const segSpans = new Set();
+  const insideHiraSeg = new Uint8Array(n);
+  if (JA_WORD_SEGMENTER) {
+    try {
+      for (const part of JA_WORD_SEGMENTER.segment(src)) {
+        const s = part.index;
+        const e = s + part.segment.length;
+        segBounds.add(s);
+        segBounds.add(e);
+        if (part.isWordLike) {
+          segSpans.add(`${s}:${e}`);
+          if (part.segment.length >= 3 && HIRA_ONLY_RE.test(part.segment)) {
+            for (let p = s; p < e; p++) insideHiraSeg[p] = 1;
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  // dp[i] = best score to tokenize src[0..i], back[i] = { from, surface, dynEntry }
+  const NEG_INF = -1e9;
+  const dp = new Float64Array(n + 1);
+  dp.fill(NEG_INF);
+  dp[0] = 0;
+  const back = new Array(n + 1);
+
+  const relax = (i, j, score, surface, dynEntry) => {
+    const cand = dp[i] + score;
+    if (cand > dp[j]) {
+      dp[j] = cand;
+      back[j] = { from: i, surface, dynEntry };
+    }
+  };
+
+  for (let i = 0; i < n; i++) {
+    if (dp[i] <= NEG_INF * 0.5) continue;
+    const ch = src[i];
+    const isJp = JP_CHAR_RE.test(ch);
+    // 1) Fallback single-char raw skip (cheap for punctuation/spaces, heavily penalized for JP letters)
+    relax(i, i + 1, isJp ? -26 : 0, null, null);
+    if (!isJp) continue;
+
+    const seenEnd = new Map(); // endPos -> { score, surface, dynEntry }
+    const offer = (j, score, surface, dynEntry) => {
+      const ex = seenEnd.get(j);
+      if (!ex || score > ex.score) seenEnd.set(j, { score, surface, dynEntry });
+    };
+
+    const scoreCandidate = (w, endPos, kind) => {
+      const len = endPos - i;
+      const isParticle = !!PARTICLE_FALLBACK[w];
+      const hasKanji = KANJI_CHAR_RE.test(w);
+      const isPureHira = HIRA_ONLY_RE.test(w);
+      // Strict parsimony-invariant Viterbi score: per-token cost (-12) strictly exceeds max per-token bonus (+8)
+      // so true lexical units (でした/混み合って/送り終わり/間に合った/取り返し/手荷物検査) stay intact!
+      let sc = 0;
+      if (isParticle && len === 1) {
+        sc = 12 * len - 12;
+      } else if (isParticle && len === 2) {
+        sc = 12 * len - 10;
+      } else if (kind === "counter") {
+        sc = 12 * len - 9;
+      } else if (kind === "exact") {
+        sc = 12 * len - 12 + (hasKanji ? 2 : 0);
+        if (PRESERVE_LEXICAL_SET.has(w)) sc += 3;
+        if (PURE_KANJI_KATA_RE.test(w) && len >= 2) sc += 2;
+      } else {
+        // Clean single-word morphological inflection
+        sc = 11.8 * len - 12 + (hasKanji ? 2 : 0);
+      }
+
+      // Context alignment with Intl.Segmenter("ja") word boundaries (max +6 < parsimony 12)
+      if (segBounds.has(i)) sc += 1.5;
+      if (segBounds.has(endPos)) sc += 1.5;
+      if (segSpans.has(`${i}:${endPos}`)) sc += 3;
+
+      // Penalize cutting inside a contiguous Kanji run (e.g. splitting 手荷物検査 / 責任者 / 革靴 / 出発前)
+      if (i > 0 && KANJI_CHAR_RE.test(src[i - 1]) && KANJI_CHAR_RE.test(ch)) sc -= 8;
+      if (endPos < n && KANJI_CHAR_RE.test(src[endPos - 1]) && KANJI_CHAR_RE.test(src[endPos])) sc -= 8;
+
+      // Strongly penalize 1-char particles/words cutting inside a multi-char pure hiragana word (かかと, ください, かかる, しまい, よければ)
+      if (len === 1 && insideHiraSeg[i] && (!segBounds.has(i) || !segBounds.has(endPos))) {
+        sc -= 22;
+      }
+      if (len === 2 && isPureHira && insideHiraSeg[i] && !segSpans.has(`${i}:${endPos}`) && (!segBounds.has(i) || !segBounds.has(endPos))) {
+        sc -= 10;
+      }
+      return sc;
+    };
+
+    // 2) Exact dictionary candidates
+    const bucket = DICT_BY_CH.get(ch);
+    if (bucket) {
+      for (let k = 0; k < bucket.length; k++) {
+        const w = bucket[k];
+        if (!src.startsWith(w, i)) continue;
+        const endPos = i + w.length;
+        if (INTERJECTION_SET.has(w) && i > 0 && !"「『（(、。！？!? \n\t：:".includes(src[i - 1])) continue;
+        if (isDecomposableClause(w)) continue;
+        // Context guard: って is quoting/topic particle ONLY when not inside verb te-form or before te-aux
+        if (w === "って") {
+          const prevCh = i > 0 ? src[i - 1] : "";
+          const afterStr = src.slice(endPos);
+          if (i === 0 || (!KANJI_CHAR_RE.test(prevCh) && !"」』）)".includes(prevCh) && !/[\u30a1-\u30f6ー]/.test(prevCh)) || TTE_TE_AUX_AFTER_RE.test(afterStr)) {
+            continue;
+          }
+        }
+        // Context guard: んだ/まず/きた/なる/つい never hijack verb okurigana directly after a Kanji
+        if ((w === "んだ" || w === "まず" || w === "きた" || w === "なる") && i > 0 && KANJI_CHAR_RE.test(src[i - 1])) continue;
+        if (w === "つい" && i > 0 && /[\u4e00-\u9faf\u3040-\u309f]/.test(src[i - 1]) && !segBounds.has(i)) continue;
+        offer(endPos, scoreCandidate(w, endPos, "exact"), w, null);
+      }
+    }
+
+    // 3) Number + counter candidate
+    const ncMatch = matchNumberCounterAt(src, i);
+    if (ncMatch) {
+      const endPos = i + ncMatch.surface.length;
+      offer(endPos, scoreCandidate(ncMatch.surface, endPos, "counter"), ncMatch.surface, ncMatch);
+    }
+
+    // 4) Single-word morphological inflection candidates
+    const morphList = matchAllInflectedAt(src, i);
+    for (let mi = 0; mi < morphList.length; mi++) {
+      const mf = morphList[mi];
+      const endPos = i + mf.surface.length;
+      offer(endPos, scoreCandidate(mf.surface, endPos, "morph"), mf.surface, mf);
+    }
+
+    seenEnd.forEach((v, endPos) => relax(i, endPos, v.score, v.surface, v.dynEntry));
+  }
+
+  // Backtrack optimal lattice path
+  const rev = [];
+  let cur = n;
+  while (cur > 0) {
+    const step = back[cur];
+    if (!step) {
+      rev.push({ start: cur - 1, end: cur, surface: null, dynEntry: null });
+      cur -= 1;
+    } else {
+      rev.push({ start: step.from, end: cur, surface: step.surface, dynEntry: step.dynEntry });
+      cur = step.from;
+    }
+  }
+  rev.reverse();
+  return rev;
+}
+
+// Tokenize full sentence via Context-Aware Viterbi Lattice + Intl.Segmenter("ja") so compounds never split & 2-char words never over-eat!
 function renderJapaneseWithHighlight(text, highlightTarget, noTapList) {
   const src = String(text || "");
   const target = String(highlightTarget || "").split("（")[0].trim();
@@ -18767,82 +19128,16 @@ function renderJapaneseWithHighlight(text, highlightTarget, noTapList) {
     return false;
   };
 
+  const tokens = tokenizeJapaneseLattice(src);
   let out = "";
-  let i = 0;
-  let prevTok = "";
-  while (i < src.length) {
-    let exactW = null;
-    const bucket = DICT_BY_CH.get(src[i]);
-    if (bucket) {
-      for (let k = 0; k < bucket.length; k++) {
-        const w = bucket[k];
-        if (!src.startsWith(w, i)) continue;
-        if (INTERJECTION_SET.has(w) && i > 0 && !"「『（(、。！？!? \n\t：:".includes(src[i - 1])) {
-          continue;
-        }
-        // Defer 2-char particles/auxiliaries when a 3+ char content word starts at i+1 (e.g. 起こしかねない -> かねない, not しか!)
-        if (w.length === 2 && (PARTICLE_FALLBACK[w] || SHORT_DEFER_TO_NEXT.has(w)) && hasLongerContentWordAt(src, i + 1)) {
-          continue;
-        }
-        // Guard colloquial quoting/topic って from hijacking godan verb te-forms (に伴って/に限って/をめぐって/待って/残って/変わって)!
-        if (w === "って") {
-          const prevCh = i > 0 ? src[i - 1] : "";
-          const afterStr = src.slice(i + 2);
-          if (
-            i === 0 ||
-            (!prevTok && !"」』）)".includes(prevCh)) ||
-            (prevTok && PARTICLE_FALLBACK[prevTok]) ||
-            (prevTok && prevTok.length === 1 && /[\u4e00-\u9faf]/.test(prevTok)) ||
-            TTE_TE_AUX_AFTER_RE.test(afterStr)
-          ) {
-            continue;
-          }
-        }
-        // Guard colloquial んだ from hijacking verb past tense after Kanji (進んだ/沈んだ/遊んだ/申し込んだ)
-        if (w === "んだ" && !prevTok && i > 0 && /[\u4e00-\u9faf]/.test(src[i - 1])) {
-          continue;
-        }
-        // Guard まず/きた/なる from hijacking Kanji verb okurigana (休まず/焼きたて/異なる)
-        if ((w === "まず" || w === "きた" || w === "なる") && i > 0 && /[\u4e00-\u9faf]/.test(src[i - 1])) {
-          continue;
-        }
-        // Guard adverb つい from hijacking mid-verb strings (思いついた/追いついた/気づいた)
-        if (w === "つい" && i > 0 && /[\u4e00-\u9faf\u3040-\u309f]/.test(src[i - 1]) && !(prevTok && PARTICLE_FALLBACK[prevTok])) {
-          continue;
-        }
-        exactW = w;
-        break;
-      }
-    }
-    const ncMatch = matchNumberCounterAt(src, i);
-    const morphMatch = matchInflectedWordAt(src, i);
-
-    // Pick strictly longest match; tie-break: exact DATA.words > number+counter > morphological inflection
-    let matched = exactW;
-    let dynEntry = null;
-    const exactLen = exactW ? exactW.length : 0;
-    if (ncMatch && ncMatch.surface.length > exactLen) {
-      matched = ncMatch.surface;
-      dynEntry = ncMatch;
-    }
-    if (morphMatch && morphMatch.surface.length > (matched ? matched.length : 0)) {
-      matched = morphMatch.surface;
-      dynEntry = morphMatch;
-    }
-
-    if (matched) {
-      const tStart = i;
-      const tEnd = i + matched.length;
-      if (overlapsNoTap(tStart, tEnd)) {
-        // Protected spoiler range: emit plain text character-by-character with zero .w-tok wrapper
-        const ch = escapeHtml(src[i]);
-        out += (hlIdx >= 0 && i >= hlIdx && i < hlEnd) ? `<span class="ans-hl">${ch}</span>` : ch;
-        prevTok = "";
-        i += 1;
-        continue;
-      }
-      if (dynEntry && !DATA.words[matched]) {
-        DYNAMIC_WORD_CACHE.set(matched, dynEntry);
+  for (let ti = 0; ti < tokens.length; ti++) {
+    const tk = tokens[ti];
+    const tStart = tk.start;
+    const tEnd = tk.end;
+    const matched = tk.surface;
+    if (matched && !overlapsNoTap(tStart, tEnd)) {
+      if (tk.dynEntry && !DATA.words[matched]) {
+        DYNAMIC_WORD_CACHE.set(matched, tk.dynEntry);
       }
       const escW = escapeHtml(matched);
       let innerHtml = "";
@@ -18858,17 +19153,11 @@ function renderJapaneseWithHighlight(text, highlightTarget, noTapList) {
       }
       const mkCls = isWordMarkedForReading(matched) ? " marked-tok" : "";
       out += `<span class="w-tok${mkCls}" data-w="${escW}">${innerHtml}</span>`;
-      prevTok = matched;
-      i = tEnd;
     } else {
-      const ch = escapeHtml(src[i]);
-      if (hlIdx >= 0 && i >= hlIdx && i < hlEnd) {
-        out += `<span class="ans-hl">${ch}</span>`;
-      } else {
-        out += ch;
+      for (let pi = tStart; pi < tEnd; pi++) {
+        const ch = escapeHtml(src[pi]);
+        out += (hlIdx >= 0 && pi >= hlIdx && pi < hlEnd) ? `<span class="ans-hl">${ch}</span>` : ch;
       }
-      prevTok = "";
-      i += 1;
     }
   }
   return out;
@@ -22105,6 +22394,9 @@ player.addEventListener("ended", () => {
   syncListeningStudioUI();
 });
 
+const QUIZ_REPLAY_SVG = `<svg width="16.5" height="16.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>`;
+const QUIZ_PAUSE_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+
 function syncAudioButtons() {
   const onQ = activeKind === "q" && (!player.paused || listenSeqQueue.length > 0 || !!listenSeqTimer);
   const orb = document.getElementById("voice-orb");
@@ -22112,7 +22404,16 @@ function syncAudioButtons() {
   const qBtn = document.getElementById("q-play-btn");
   if (qBtn) {
     qBtn.classList.toggle("playing", onQ);
-    qBtn.textContent = onQ ? "暂停" : "读题";
+    if (qBtn.classList && qBtn.classList.contains("quiz-replay-ic-btn")) {
+      const wantPlay = onQ ? "1" : "0";
+      if (!qBtn.dataset || qBtn.dataset.icPlay !== wantPlay) {
+        if (qBtn.dataset) qBtn.dataset.icPlay = wantPlay;
+        qBtn.innerHTML = onQ ? QUIZ_PAUSE_SVG : QUIZ_REPLAY_SVG;
+        if (typeof qBtn.setAttribute === "function") qBtn.setAttribute("aria-label", onQ ? "暂停" : "再读一次");
+      }
+    } else {
+      qBtn.textContent = onQ ? "暂停" : "读题";
+    }
   }
   const qOrigBtn = document.getElementById("res-orig-btn");
   if (qOrigBtn) {
@@ -23425,7 +23726,7 @@ function openRadioJaTranscriptModal() {
           <div class="inline-lex empty" id="radio-tr-inline-lex" data-surface="">
             <div class="ilex-top">
               <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
-              <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
+              <div class="ilex-acts"><button class="ilex-speak" type="button" aria-label="再读一次" title="再读一次"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
             </div>
             <div class="ilex-zh"></div>
             <div class="ilex-meta"></div>
@@ -30016,7 +30317,7 @@ function lexBoxHTML(id) {
     <div class="inline-lex empty" id="${id}" data-surface="">
       <div class="ilex-top">
         <div class="ilex-head"><span class="ilex-surf" lang="ja"></span><span class="ilex-kana"></span></div>
-        <div class="ilex-acts"><button class="ilex-speak" type="button">发音</button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
+        <div class="ilex-acts"><button class="ilex-speak" type="button" aria-label="再读一次" title="再读一次"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button><button class="ilex-close" type="button" aria-label="收起">×</button></div>
       </div>
       <div class="ilex-zh"></div>
       <div class="ilex-meta"></div>
@@ -30308,9 +30609,11 @@ function renderTutor() {
 
     let quizFocalHTML = "";
     let controlsHTML = "";
-    let quizAuxHTML = "";
+    let dockLeftHTML = "";
+    let dockReplayOnclick = "playQuizQuestionAudio(activeQuizObj, true)";
 
     if (intActive && intPlan && intPlan.turns.length) {
+      dockReplayOnclick = "replayDictationTurn()";
       if (lisIntStepIdx < 0) {
         // Stage 0: Pure Audio-Only First Listen (空耳 · 零文字先抓语流与大意)
         const introDurSec = Math.max(1, Math.floor(intPlan.dialogueEnd));
@@ -30320,19 +30623,12 @@ function renderTutor() {
               <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
               <div class="med-waves"><span></span><span></span><span></span></div>
             </button>
-            <div class="int-blind-cap">第 1 遍纯空耳，先不看字抓语流与大意（${introDurSec} 秒）</div>
+            <div class="int-blind-cap">先空耳听大意（${introDurSec} 秒）</div>
             ${renderListeningScrubberHTML(activeQuizObj, true)}
           </div>
         </div>`;
         controlsHTML = `<div class="dock-row">
-          <button type="button" class="ghost-btn" onclick="replayDictationTurn()">再空耳听</button>
           <button type="button" class="sumi-btn" id="int-intro-next-btn" onclick="advanceIntensiveStep()"><span>听完了 · 逐句拆听</span></button>
-        </div>`;
-        quizAuxHTML = `<div class="quiz-aux-row">
-          <span class="dict-util-hint">先空耳不看字，再逐句渐进手写听写</span>
-          <div class="quiz-aux-right">
-            <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
-          </div>
         </div>`;
       } else if (intTurn) {
         if (intTurn.target) {
@@ -30357,16 +30653,10 @@ function renderTutor() {
             ${renderListeningScrubberHTML(activeQuizObj, true)}
           </div>`;
           controlsHTML = "";
-          quizAuxHTML = `<div class="quiz-aux-row">
-            <span class="dict-util-hint">${resObj ? "点句中不熟词查音，全懂再进下一句" : "逐句精听 · 必做轻听写"}</span>
-            <div class="quiz-aux-right">
-              <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
-            </div>
-          </div>`;
         } else {
           const lineRev = !!lisIntLineRevealed[lisIntStepIdx] || !!(lisIntTurnDone[lisIntStepIdx]);
           const isLastTurn = lisIntStepIdx + 1 >= intPlan.turns.length;
-          const nextLbl = isLastTurn ? "这句全懂了 · 盲听验收" : `这句全懂了 · 下一句 (${lisIntStepIdx + 2}/${intPlan.turns.length})`;
+          const nextLbl = isLastTurn ? "盲听验收" : `下一句 (${lisIntStepIdx + 2}/${intPlan.turns.length})`;
           if (!lineRev) {
             quizFocalHTML = `<div class="lis-micro-stage" id="lis-micro-stage">
               <div class="int-blind-wrap">
@@ -30374,34 +30664,25 @@ function renderTutor() {
                   <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
                   <div class="med-waves"><span></span><span></span><span></span></div>
                 </button>
-                <div class="int-blind-cap">先盲听这 ${Math.max(1, Math.round(intTurn.dur))} 秒，听清每个词后再亮原文核对</div>
+                <div class="int-blind-cap">先盲听这 ${Math.max(1, Math.round(intTurn.dur))} 秒，再亮原文核对</div>
                 ${renderListeningScrubberHTML(activeQuizObj, true)}
               </div>
             </div>`;
             controlsHTML = `<div class="dock-row">
-              <button type="button" class="ghost-btn" onclick="replayDictationTurn()">再听这句</button>
-              <button type="button" class="sumi-btn" id="int-reveal-line-btn" onclick="revealIntensiveLineOnly()"><span>亮原文核对这句</span></button>
+              <button type="button" class="sumi-btn" id="int-reveal-line-btn" onclick="revealIntensiveLineOnly()"><span>亮原文核对</span></button>
             </div>`;
           } else {
             quizFocalHTML = `<div class="lis-micro-stage" id="lis-micro-stage">
               <div class="int-line-card" id="int-line-card" data-no-swipe="1">
                 <div class="int-line-ja" lang="ja">${intTurn.who ? `<span style="color:var(--ochre);margin-right:4px;">${escapeHtml(intTurn.who)}：</span>` : ""}${annotateJapanese(intTurn.text)}</div>
                 ${intTurn.zh ? `<div class="int-line-zh">${escapeHtml(intTurn.zh)}</div>` : ""}
-                <div class="int-confirm-cue">点句中任意不熟的词查音，确认这句全懂再继续</div>
               </div>
               ${renderListeningScrubberHTML(activeQuizObj, true)}
             </div>`;
             controlsHTML = `<div class="dock-row">
-              <button type="button" class="ghost-btn" onclick="replayDictationTurn()">再听这句</button>
               <button type="button" class="sumi-btn" id="int-next-step-btn" onclick="advanceIntensiveStep()"><span>${escapeHtml(nextLbl)}</span></button>
             </div>`;
           }
-          quizAuxHTML = `<div class="quiz-aux-row">
-            <span class="dict-util-hint">逐句拆透 · 每处都要听懂</span>
-            <div class="quiz-aux-right">
-              <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
-            </div>
-          </div>`;
         }
       } else {
         // Final Step: Full-Dialogue Blind Integration Verification
@@ -30420,20 +30701,14 @@ function renderTutor() {
                 <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
                 <div class="med-waves"><span></span><span></span><span></span></div>
               </button>
-              <div class="int-blind-cap">逐句已拆透，现在无字盲听整段（${blindDurSec} 秒），确认每个地方都听清</div>
+              <div class="int-blind-cap">无字盲听整段（${blindDurSec} 秒），确认全听清</div>
               ${renderListeningScrubberHTML(activeQuizObj, true)}
             </div>
           </div>`;
         }
         controlsHTML = `<div class="dock-row">
-          <button type="button" class="ghost-btn" id="int-final-text-btn" onclick="toggleIntensiveFinalText()">${lisIntFinalTextOpen ? "收起再盲听" : "有处模糊 · 看字"}</button>
-          <button type="button" class="sumi-btn" id="int-complete-btn" onclick="completeIntensiveListeningUnit()"><span>每处都听懂了 · 过关</span></button>
-        </div>`;
-        quizAuxHTML = `<div class="quiz-aux-row">
-          <span class="dict-util-hint">听写全准直接记分过关，有错拍 3 题后重考</span>
-          <div class="quiz-aux-right">
-            <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
-          </div>
+          <button type="button" class="ghost-btn" id="int-final-text-btn" onclick="toggleIntensiveFinalText()">${lisIntFinalTextOpen ? "再盲听" : "看字"}</button>
+          <button type="button" class="sumi-btn" id="int-complete-btn" onclick="completeIntensiveListeningUnit()"><span>全听懂 · 过关</span></button>
         </div>`;
       }
     } else if (microLisOn && microInfo && microChunk) {
@@ -30441,7 +30716,7 @@ function renderTutor() {
       const curSec = Math.max(1, Math.round(microChunk.dur));
       const blindCap = microChunk.isQ
         ? "听问题与三个选项，下面选 1 / 2 / 3"
-        : `第 ${microInfo.idx + 1}/${dlgTotal} 段 · 仅 ${curSec} 秒 · 先盲听，再轻听写或看字`;
+        : `第 ${microInfo.idx + 1}/${dlgTotal} 段 · ${curSec} 秒`;
       let microStageInner = "";
       if (!microChunk.isQ && lisDictOpen) {
         const scD = getListeningDictationScope(activeQuizObj);
@@ -30479,15 +30754,7 @@ function renderTutor() {
             <button class="listen-num-btn" onclick="submitAnswer(currentChoices[${cIdx}])">${cIdx + 1}</button>
           `).join("")}
         </div>`;
-        quizAuxHTML = `<div class="quiz-aux-row">
-          <button class="unsure-btn" onclick="revealWithoutGuess()">
-            <span>不会</span>
-            <span class="kbd-tag">0</span>
-          </button>
-          <div class="quiz-aux-right">
-            <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
-          </div>
-        </div>`;
+        dockLeftHTML = `<button type="button" class="quiz-dock-left" onclick="revealWithoutGuess()"><span>不会</span><span class="kbd-tag">0</span></button>`;
       } else {
         const nextChunk = microInfo.chunks[microInfo.idx + 1];
         const nextLabel = (nextChunk && nextChunk.isQ)
@@ -30499,14 +30766,10 @@ function renderTutor() {
               ${microInfo.idx > 0 ? `<button type="button" class="ghost-btn" id="lis-prev-chunk-btn" onclick="stepListeningChunk(-1)">上一段</button>` : ""}
               <button type="button" class="sumi-btn" id="lis-next-chunk-btn" onclick="stepListeningChunk(1)"><span>${escapeHtml(nextLabel)}</span></button>
             </div>`;
-        quizAuxHTML = `<div class="quiz-aux-row">
-          <button type="button" class="lis-micro-jump-link" id="lis-jump-q-btn" onclick="jumpToListeningQuestionChunk()">直接去选答案 ›</button>
-          <div class="quiz-aux-right">
-            <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
-          </div>
-        </div>`;
+        dockLeftHTML = `<button type="button" class="quiz-dock-left is-picker" id="lis-jump-q-btn" onclick="jumpToListeningQuestionChunk()">去选答案 ›</button>`;
       }
     } else if (shortLisDict) {
+      dockReplayOnclick = "replayDictationTurn()";
       const scS = getListeningDictationScope(activeQuizObj);
       const tgtS = getActiveListeningDictationTarget(activeQuizObj);
       quizFocalHTML = `<div class="lis-micro-stage" id="lis-micro-stage">
@@ -30527,22 +30790,13 @@ function renderTutor() {
         ${renderListeningScrubberHTML(activeQuizObj, true)}
       </div>`;
       controlsHTML = "";
-      const leftAuxHTML = mandatoryDict
-        ? `<span class="dict-util-hint">${lisTask === "dictation_only" ? "听准这 1 词直接过关记分" : "先抓准 1 词，随即听选 1 / 2 / 3"}</span>`
-        : `<button class="unsure-btn" onclick="revealWithoutGuess()">
-            <span>不会</span>
-            <span class="kbd-tag">0</span>
-          </button>`;
-      quizAuxHTML = `<div class="quiz-aux-row">
-        ${leftAuxHTML}
-        <div class="quiz-aux-right">
-          <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
-        </div>
-      </div>`;
+      dockLeftHTML = mandatoryDict
+        ? ""
+        : `<button type="button" class="quiz-dock-left" onclick="revealWithoutGuess()"><span>不会</span><span class="kbd-tag">0</span></button>`;
     } else {
       quizFocalHTML = activeQuizObj.is_listening
         ? `<div class="listen-medallion-wrap">
-            ${activeQuizObj.is_long_listening ? `<div class="n2-qtype-eyebrow">盲听整段 · 模拟考场</div>` : (lisTask === "dictation_then_mcq" && lisDictWarmupDone ? `<div class="n2-qtype-eyebrow">热身完成 · 听整段短对话选 1 / 2 / 3</div>` : "")}
+            ${activeQuizObj.is_long_listening ? `<div class="n2-qtype-eyebrow">盲听整段 · 模拟考场</div>` : (lisTask === "dictation_then_mcq" && lisDictWarmupDone ? `<div class="n2-qtype-eyebrow">听整段选 1 / 2 / 3</div>` : "")}
             <button class="listen-medallion" id="voice-orb" onclick="playQuizQuestionAudio(activeQuizObj, true)" aria-label="播放">
               <svg class="med-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
               <div class="med-waves"><span></span><span></span><span></span></div>
@@ -30569,17 +30823,15 @@ function renderTutor() {
             </div>
           </div>`;
 
-      quizAuxHTML = `<div class="quiz-aux-row">
-          <button class="unsure-btn" onclick="revealWithoutGuess()">
-            <span>不会</span>
-            <span class="kbd-tag">0</span>
-          </button>
-          <div class="quiz-aux-right">
-            <button type="button" class="aux-voice-btn" id="quiz-voice-entry-btn" onclick="openQuizVoiceSheet(event)"><span class="v-dot" aria-hidden="true"></span>语音练</button>
-            ${!activeQuizObj.is_listening ? `<button class="dock-replay-btn aux-read-btn" id="q-play-btn" onclick="playQuizQuestionAudio(activeQuizObj, true)">读题</button>` : ""}
-          </div>
-        </div>`;
+      dockLeftHTML = `<button type="button" class="quiz-dock-left" onclick="revealWithoutGuess()"><span>不会</span><span class="kbd-tag">0</span></button>`;
     }
+
+    const quizModeDockHTML = renderQuizModeDockHTML({
+      isVoice: false,
+      leftHTML: dockLeftHTML,
+      replayId: "q-play-btn",
+      replayOnclick: dockReplayOnclick
+    });
 
     box.innerHTML = `
       <div class="meta-bar">
@@ -30595,10 +30847,8 @@ function renderTutor() {
       </div>
 
       ${lexBoxHTML("tutor-inline-lex")}
-      <div class="action-dock">
-        ${controlsHTML}
-        ${quizAuxHTML}
-      </div>
+      ${controlsHTML ? `<div class="action-dock has-mode-dock">${controlsHTML}</div>` : ""}
+      ${quizModeDockHTML}
     `;
     syncAudioButtons();
     if (activeQuizObj.is_listening) {
@@ -31715,8 +31965,46 @@ function getActiveInlineLexBoxId(tokEl) {
     : "tutor-inline-lex";
 }
 
+function extractTokenContext(tokEl) {
+  if (!tokEl || typeof tokEl !== "object") return null;
+  let prev = "";
+  let prev2 = "";
+  let next = "";
+  let sentence = "";
+  try {
+    const parent = tokEl.parentElement || tokEl.parentNode;
+    if (parent && typeof parent.textContent === "string") {
+      sentence = parent.textContent.trim();
+    }
+    const readSibTok = (node, dir) => {
+      let cur = node ? node[dir] : null;
+      while (cur) {
+        if (cur.nodeType === 1 && cur.classList && cur.classList.contains("w-tok")) {
+          return { el: cur, text: (cur.dataset && cur.dataset.w) || cur.textContent || "" };
+        }
+        if (cur.nodeType === 3) {
+          const t = String(cur.textContent || "").trim();
+          if (t) return { el: cur, text: t };
+        }
+        cur = cur[dir];
+      }
+      return null;
+    };
+    const p1 = readSibTok(tokEl, "previousSibling");
+    if (p1) {
+      prev = p1.text;
+      const p2 = readSibTok(p1.el, "previousSibling");
+      if (p2) prev2 = p2.text;
+    }
+    const n1 = readSibTok(tokEl, "nextSibling");
+    if (n1) next = n1.text;
+  } catch (e) {}
+  return { prev, prev2, next, sentence };
+}
+
 function showInlineWordMeaning(surface, tokEl) {
-  const info = resolveWordEntry(surface);
+  const ctx = extractTokenContext(tokEl);
+  const info = resolveWordEntry(surface, ctx);
   if (!info) return;
 
   const targetBoxId = getActiveInlineLexBoxId(tokEl);
@@ -34431,7 +34719,7 @@ let vcVoiceState = {
   revealed: false,
   cardWord: "",
   asrRetries: 0,
-  statusText: "开车或走路时免看屏对考",
+  statusText: "听提示说日语",
   heardText: "",
   verdictTone: "",
   silentStreak: 0,
@@ -34498,7 +34786,7 @@ function resetVocabVoiceState(phaseName) {
     revealed: false,
     cardWord: "",
     asrRetries: 0,
-    statusText: !JA_ASR.supported() ? "当前浏览器切为免看屏听答模式" : "开车或走路时免看屏对考",
+    statusText: !JA_ASR.supported() ? "免看屏听答" : "听提示说日语",
     heardText: "",
     verdictTone: "",
     silentStreak: 0,
@@ -35453,7 +35741,7 @@ function renderVocabVoiceStage(box, sess) {
 
   let dockHTML = "";
   if (st.running) {
-    const rightLbl = (st.phase === "listening" || st.phase === "asking" || st.phase === "retrying") ? "不会 · 听讲解" : "下一词";
+    const rightLbl = (st.phase === "listening" || st.phase === "asking" || st.phase === "retrying") ? "不会" : "下一词";
     dockHTML = canRescue
       ? `
         <button type="button" class="vc-btn rescue" id="vc-voice-override-btn" onclick="voiceCoachOverridePass(event)">我读对了</button>
@@ -35464,9 +35752,7 @@ function renderVocabVoiceStage(box, sess) {
         <button type="button" class="vc-btn voice-exhale" id="vc-voice-skip-btn" onclick="voiceCoachSkipToExplain(event)">${rightLbl}</button>
       `;
   } else {
-    const startLbl = st.audioOnly
-      ? (st.everStarted ? "继续听答" : "开始免看屏听答")
-      : (st.everStarted ? "继续语音对考" : "开始语音对考");
+    const startLbl = st.everStarted ? "继续语音" : "开始语音";
     dockHTML = canRescue
       ? `
         <button type="button" class="vc-btn rescue" id="vc-voice-override-btn" onclick="voiceCoachOverridePass(event)">我读对了</button>
@@ -35486,7 +35772,7 @@ function renderVocabVoiceStage(box, sess) {
     </div>
 
     <div class="vc-voice-stage" id="vc-voice-stage">
-      <button type="button" class="${orbCls}" id="vc-voice-orb" onclick="onVoiceCoachOrbTap(event)" aria-label="${st.running ? "暂停或结束回答" : "开始语音对考"}">${orbSvg}</button>
+      <button type="button" class="${orbCls}" id="vc-voice-orb" onclick="onVoiceCoachOrbTap(event)" aria-label="${st.running ? "暂停或结束回答" : "开始语音"}">${orbSvg}</button>
       <div class="${statusCls}" id="vc-voice-status">${escapeHtml(st.statusText || "")}</div>
       ${centerBodyHTML}
     </div>
@@ -35497,9 +35783,48 @@ function renderVocabVoiceStage(box, sess) {
   `;
 }
 
-// ================= v85 WHOLE-APP HANDS-FREE VOICE STUDIO (LISTENING · CONJUGATION · POST-RADIO WRAP-UP) =================
-let quizVoiceMode = ""; // "" | "listen" | "conj"
+// ================= v85 / v159 UNIFIED HANDS-FREE VOICE STUDIO (CONSISTENT WITH VOCAB "普通 | 语音") =================
+let quizVoiceMode = ""; // "" | "listen" | "conj" | "slip" | "mp"
+let lastQuizVoiceSubMode = ""; // remembers last voice drill when toggling 普通 | 语音
 let qvToken = 0;
+
+function renderQuizModeDockHTML(opts) {
+  const o = opts || {};
+  const isVoice = !!o.isVoice;
+  const leftHTML = o.leftHTML || "";
+  const replayId = o.replayId || (isVoice ? "qv-replay-btn" : "q-play-btn");
+  const replayOnclick = o.replayOnclick || (isVoice ? "quizVoiceRepeatCurrent(1.0, event)" : "playQuizQuestionAudio(activeQuizObj, true)");
+  const hideReplay = !!o.hideReplay;
+  const isPlaying = !!o.isPlaying;
+  const replayHTML = hideReplay
+    ? ""
+    : `<button type="button" class="quiz-replay-ic-btn${isPlaying ? " playing" : ""}" id="${replayId}" onclick="${replayOnclick}" aria-label="再读一次" title="再读一次">${QUIZ_REPLAY_SVG}</button>`;
+  return `
+    <div class="vc-mode-dock" id="quiz-mode-dock">
+      ${leftHTML}
+      <div class="vc-mode-seg" role="tablist" aria-label="做题模式">
+        <button type="button" role="tab" aria-selected="${!isVoice ? "true" : "false"}" class="vc-mode-btn${!isVoice ? " active" : ""}" id="quiz-card-mode-btn" onclick="switchQuizPracticeMode('card', event)">普通</button>
+        <button type="button" role="tab" aria-selected="${isVoice ? "true" : "false"}" class="vc-mode-btn${isVoice ? " active" : ""}" id="quiz-voice-mode-btn" onclick="switchQuizPracticeMode('voice', event)">语音</button>
+      </div>
+      ${replayHTML}
+    </div>
+  `;
+}
+
+function switchQuizPracticeMode(mode, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  if (mode === "card") {
+    if (quizVoiceMode) exitQuizVoiceMode(ev);
+    return;
+  }
+  if (quizVoiceMode) return;
+  const hasL = (DATA.points || []).some(p => p && p.primary && p.primary.is_listening);
+  let target = lastQuizVoiceSubMode;
+  if (!target || (target === "listen" && !hasL)) {
+    target = hasL ? "listen" : "conj";
+  }
+  startQuizVoiceMode(target, ev);
+}
 let qvTimer = null;
 let qvState = {
   running: false,
@@ -35694,71 +36019,35 @@ function openQuizVoiceSheet(ev) {
   if (!mc || !mm) return;
   const allL = (DATA.points || []).filter(p => p && p.primary && p.primary.is_listening);
   const pendL = allL.filter(p => A.pts[p.id] && A.pts[p.id].status !== "green");
-  const listenDesc = pendL.length
-    ? `剩 ${pendL.length} 题，听完口答 1、2、3，同步今日进度`
-    : (allL.length ? `今日 ${allL.length} 道听力已过关，可免看屏再刷一遍` : "当前题库暂无听力题");
+  const listenDesc = pendL.length ? `剩 ${pendL.length} 题` : (allL.length ? `已过关 · 可重刷` : "");
   const listenDisabled = allL.length === 0;
   const conjCount = Math.min(12, (DATA.conj_drills || []).length);
   const slipCount = Math.min(10, (DATA.fossil_slips || []).length);
   const mpCount = Math.min(12, (DATA.minimal_pairs || []).length);
+  const curM = quizVoiceMode || lastQuizVoiceSubMode || (listenDisabled ? "conj" : "listen");
+  const rowHTML = (id, key, title, desc) => {
+    const active = curM === key;
+    return `
+      <div class="zb-sheet-block">
+        <button type="button" class="zb-sheet-row${active ? " is-active" : ""}" id="${id}" onclick="startQuizVoiceMode('${key}')">
+          <div class="zb-sheet-main">
+            <span class="zb-sheet-dot${active ? " is-on" : ""}" style="${active ? "background:var(--moss);border-color:var(--moss);" : ""}"></span>
+            <div>
+              <div class="zb-sheet-title">${escapeHtml(title)}</div>
+              ${desc ? `<div class="zb-sheet-desc">${escapeHtml(desc)}</div>` : ""}
+            </div>
+          </div>
+          <span class="zb-sheet-check" style="color:${active ? "var(--moss)" : "var(--ink-3)"};font-size:15px;">${active ? "✓" : "›"}</span>
+        </button>
+      </div>`;
+  };
   mc.innerHTML = `
     <h3 class="modal-h">语音练习</h3>
-    <p class="zb-sheet-sub">开车或走路时免看屏练，只放适合用耳朵和嘴巴练的题。</p>
     <div class="zb-sheet-list">
-      ${!listenDisabled ? `
-      <div class="zb-sheet-block">
-        <button type="button" class="zb-sheet-row" id="qv-sheet-listen" onclick="startQuizVoiceMode('listen')">
-          <div class="zb-sheet-main">
-            <span class="zb-sheet-dot"></span>
-            <div>
-              <div class="zb-sheet-title">免看屏刷听力</div>
-              <div class="zb-sheet-desc">${escapeHtml(listenDesc)}</div>
-            </div>
-          </div>
-          <span class="zb-sheet-check" style="color:var(--ink-3);font-size:16px;">›</span>
-        </button>
-      </div>` : ""}
-      <div class="zb-sheet-block">
-        <button type="button" class="zb-sheet-row" id="qv-sheet-conj" onclick="startQuizVoiceMode('conj')">
-          <div class="zb-sheet-main">
-            <span class="zb-sheet-dot"></span>
-            <div>
-              <div class="zb-sheet-title">动词变形快问</div>
-              <div class="zb-sheet-desc">今日 ${conjCount} 组高频变形与敬语，报原形直接口答并纠偏</div>
-            </div>
-          </div>
-          <span class="zb-sheet-check" style="color:var(--ink-3);font-size:16px;">›</span>
-        </button>
-      </div>
-      ${slipCount ? `
-      <div class="zb-sheet-block">
-        <button type="button" class="zb-sheet-row" id="qv-sheet-slip" onclick="startQuizVoiceMode('slip')">
-          <div class="zb-sheet-main">
-            <span class="zb-sheet-dot"></span>
-            <div>
-              <div class="zb-sheet-title">老口误 3 秒快答</div>
-              <div class="zb-sheet-desc">${slipCount} 组个人高频口语顽疾，脱口而出破除石化</div>
-            </div>
-          </div>
-          <span class="zb-sheet-check" style="color:var(--ink-3);font-size:16px;">›</span>
-        </button>
-      </div>` : ""}
-      ${mpCount ? `
-      <div class="zb-sheet-block">
-        <button type="button" class="zb-sheet-row" id="qv-sheet-mp" onclick="startQuizVoiceMode('mp')">
-          <div class="zb-sheet-main">
-            <span class="zb-sheet-dot"></span>
-            <div>
-              <div class="zb-sheet-title">辨音盲听</div>
-              <div class="zb-sheet-desc">${mpCount} 组清浊、促音、长短音与声调，多声线对比辨音</div>
-            </div>
-          </div>
-          <span class="zb-sheet-check" style="color:var(--ink-3);font-size:16px;">›</span>
-        </button>
-      </div>` : ""}
-    </div>
-    <div class="dock-row" style="margin-top:14px;">
-      <button type="button" class="ghost-btn" style="flex:1;" onclick="closeModal()">返回</button>
+      ${!listenDisabled ? rowHTML("qv-sheet-listen", "listen", "听力", listenDesc) : ""}
+      ${rowHTML("qv-sheet-conj", "conj", "动词变形快问", `${conjCount} 组变形与敬语`)}
+      ${slipCount ? rowHTML("qv-sheet-slip", "slip", "老口误快答", `${slipCount} 组 3 秒改口`) : ""}
+      ${mpCount ? rowHTML("qv-sheet-mp", "mp", "辨音盲听", `${mpCount} 组清浊促长音`) : ""}
     </div>
   `;
   showAppModal();
@@ -35863,6 +36152,7 @@ function startQuizVoiceMode(mode, ev) {
   stopAllHandsFreeVoice();
   stopQuizAudio();
   quizVoiceMode = (mode === "conj" || mode === "slip" || mode === "mp") ? mode : "listen";
+  lastQuizVoiceSubMode = quizVoiceMode;
   pushNavLayer("quiz_voice");
   qvToken += 1;
   const baseState = {
@@ -35890,7 +36180,7 @@ function startQuizVoiceMode(mode, ev) {
     const queue = (replay ? allL : pendL).map(p => p.id);
     qvState = Object.assign(baseState, {
       phase: queue.length ? "idle" : "done",
-      statusText: !JA_ASR.supported() ? "免看屏听题模式" : "听完说「选一」「选二」或「选三」",
+      statusText: !JA_ASR.supported() ? "听完轻点 1 / 2 / 3" : "听完说「选一」「选二」「选三」",
       replayMode: replay,
       listenQueue: queue,
       listenTotal: queue.length
@@ -35903,7 +36193,7 @@ function startQuizVoiceMode(mode, ev) {
     const drills = buildConjDrillSession(12);
     qvState = Object.assign(baseState, {
       phase: drills.length ? "idle" : "done",
-      statusText: !JA_ASR.supported() ? "免看屏听答模式" : "听中文提示，直接说日语变形",
+      statusText: !JA_ASR.supported() ? "免看屏听答" : "听提示说日语变形",
       conjQueue: drills,
       conjTotal: drills.length
     });
@@ -35911,7 +36201,7 @@ function startQuizVoiceMode(mode, ev) {
     const slips = buildFossilSlipSession(10);
     qvState = Object.assign(baseState, {
       phase: slips.length ? "idle" : "done",
-      statusText: !JA_ASR.supported() ? "免看屏 3 秒默答模式" : "听中文情境，3 秒内直接说日语",
+      statusText: !JA_ASR.supported() ? "3 秒默答" : "3 秒内说日语",
       slipQueue: slips,
       slipTotal: slips.length
     });
@@ -35919,7 +36209,7 @@ function startQuizVoiceMode(mode, ev) {
     const pairs = buildMinimalPairSession(12);
     qvState = Object.assign(baseState, {
       phase: pairs.length ? "idle" : "done",
-      statusText: !JA_ASR.supported() ? "盲听双声线辨音，轻点 1 或 2" : "听完直接说「选一」或「选二」",
+      statusText: !JA_ASR.supported() ? "听完轻点 1 或 2" : "听完说「选一」或「选二」",
       mpQueue: pairs,
       mpTotal: pairs.length
     });
@@ -36995,14 +37285,15 @@ function renderQuizVoiceStage(box) {
     : (isSlip ? (!st.slipQueue.length && !hasRevealedSlip)
     : (!st.mpQueue.length && !hasRevealedMp)));
 
+  const shortModeName = isListen ? "听力" : (isConj ? "变形" : (isSlip ? "口误" : "辨音"));
+  const modePickerHTML = `<button type="button" class="quiz-dock-left is-picker" id="qv-mode-pick-btn" onclick="openQuizVoiceSheet(event)"><span>${shortModeName}</span><span style="opacity:0.65;font-size:11px;">▾</span></button>`;
+
   if (st.phase === "done" || queueEmpty) {
-    const doneTitle = isListen ? `今日 ${totalCnt} 道听力已全部过关`
-      : (isConj ? `这组 ${totalCnt} 个动词变形已全部顺口`
-      : (isSlip ? `这组 ${totalCnt} 个老口误已成功改口` : `这组 ${totalCnt} 组多声线辨音已完成`));
-    const doneDesc = isListen ? "所有成绩已实时同步进今日做题进度，随时可切回看屏继续语法题。"
-      : (isConj ? "高频变形与敬语已经跑通一遍，开车或走路随时都能再来一轮。"
-      : (isSlip ? "把陈述规则压进 3 秒肌肉记忆，真实聊天时自然不再滑嘴。" : "多声线对比练出真清浊与拍长耳感，随时可再来一轮。"));
-    const doneBar = isListen ? "语音刷听力 · 圆满" : (isConj ? "动词变形快问 · 圆满" : (isSlip ? "老口误快答 · 圆满" : "辨音盲听 · 圆满"));
+    const doneTitle = isListen ? `今日 ${totalCnt} 道听力已过关`
+      : (isConj ? `${totalCnt} 组动词变形已完成`
+      : (isSlip ? `${totalCnt} 组老口误已改口` : `${totalCnt} 组辨音已完成`));
+    const doneDesc = isListen ? "成绩已同步进今日做题进度。" : "随时可以换一项或切回普通做题。";
+    const doneBar = `${shortModeName} · 圆满`;
     box.innerHTML = `
       <div class="meta-bar">
         <span class="overline ok">${doneBar}</span>
@@ -37011,10 +37302,10 @@ function renderQuizVoiceStage(box) {
         <h2 class="point-heading">${doneTitle}</h2>
         <p class="logic-line">${doneDesc}</p>
       </div>
-      <div class="vc-dock">
-        <button type="button" class="vc-btn mid" onclick="exitQuizVoiceMode(event)">回到做题</button>
-        <button type="button" class="vc-btn ok" onclick="openQuizVoiceSheet(event)">换一项练</button>
+      <div class="vc-dock vc-dock-voice">
+        <button type="button" class="vc-btn ok" onclick="openQuizVoiceSheet(event)">换一项</button>
       </div>
+      ${renderQuizModeDockHTML({ isVoice: true, leftHTML: modePickerHTML, hideReplay: true })}
     `;
     return;
   }
@@ -37052,16 +37343,15 @@ function renderQuizVoiceStage(box) {
     if (st.revealed && q) {
       centerHTML = `
         <div class="voice-num-row">${pillsHTML}</div>
-        <div class="voice-model-ja" lang="ja">${escapeHtml(ansChoice)}</div>
+        <div class="voice-model-ja vc-tap-zone vc-live" lang="ja" onclick="quizVoiceRepeatCurrent(1.0, event)">${escapeHtml(ansChoice)}</div>
         ${q.why_line ? `<div class="voice-rule-line">${escapeHtml(q.why_line)}</div>` : ""}
         <div class="vc-voice-heard ${st.verdictTone}" id="qv-voice-heard">${escapeHtml(st.heardText || "")}</div>
       `;
     } else {
       centerHTML = `
-        <div class="vc-voice-cue-zh">${st.running ? "专注听对话与三个选项" : "开车或走路时免看屏刷听力"}</div>
         <div class="voice-num-row">${pillsHTML}</div>
         <div class="vc-voice-heard" id="qv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip quiet">可说 <b>重听</b> · <b>慢听</b> · <b>跳过</b> · <b>暂停</b></span></div>` : ""}
+        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip quiet"><b>重听</b> · <b>慢听</b> · <b>跳过</b> · <b>暂停</b></span></div>` : ""}
       `;
     }
   } else if (isConj) {
@@ -37069,8 +37359,8 @@ function renderQuizVoiceStage(box) {
     if (st.revealed && d) {
       centerHTML = `
         <span class="voice-conj-tag">${escapeHtml(d.base_ja)} → ${escapeHtml(d.family_zh)}</span>
-        <div class="vc-voice-cue-kanji" lang="ja">${escapeHtml(d.target_ja)}</div>
-        <div class="vc-voice-cue-zh sub">${escapeHtml(d.target_kana)}</div>
+        <div class="vc-voice-cue-kanji vc-tap-zone vc-live" lang="ja" onclick="quizVoiceRepeatCurrent(1.0, event)">${escapeHtml(d.target_ja)}</div>
+        <div class="vc-voice-cue-zh sub vc-tap-zone vc-live" onclick="quizVoiceRepeatCurrent(1.0, event)">${escapeHtml(d.target_kana)}</div>
         <div class="voice-rule-line">${escapeHtml(d.rule_zh)}</div>
         <div class="voice-model-zh" lang="ja">${escapeHtml(d.chunk_ja)} · ${escapeHtml(d.chunk_zh)}</div>
         ${st.heardText ? `<div class="vc-voice-heard ${st.verdictTone}" id="qv-voice-heard">${escapeHtml(st.heardText)}</div>` : ""}
@@ -37078,8 +37368,8 @@ function renderQuizVoiceStage(box) {
     } else if (d) {
       centerHTML = `
         <span class="voice-conj-tag">${escapeHtml(d.ask_label)}</span>
-        <div class="vc-voice-cue-kanji" lang="ja">${escapeHtml(d.base_ja)}</div>
-        <div class="vc-voice-cue-zh sub">${escapeHtml(d.base_zh)}</div>
+        <div class="vc-voice-cue-kanji vc-tap-zone vc-live" lang="ja" onclick="quizVoiceRepeatCurrent(1.0, event)">${escapeHtml(d.base_ja)}</div>
+        <div class="vc-voice-cue-zh sub vc-tap-zone vc-live" onclick="quizVoiceRepeatCurrent(1.0, event)">${escapeHtml(d.base_zh)}</div>
         <div class="vc-voice-heard" id="qv-voice-heard">${escapeHtml(st.heardText || "")}</div>
         ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>もういちど</b>重问</span><span class="voice-kw-chip"><b>わからない</b>听讲</span><span class="voice-kw-chip"><b>とめて</b>暂停</span></div>` : ""}
       `;
@@ -37089,9 +37379,9 @@ function renderQuizVoiceStage(box) {
     if (st.revealed && d) {
       const latCls = st.slipLatencySec > 0 ? (st.slipLatencySec <= 3.5 ? "fast" : "slow") : "";
       centerHTML = `
-        <div class="voice-model-ja" lang="ja">${escapeHtml(d.target_ja)}</div>
-        <div class="vc-voice-cue-zh sub">${escapeHtml(d.target_kana)}</div>
-        ${st.slipLatencySec > 0 ? `<div class="slip-reflex-pill ${latCls}">本次反应 ${st.slipLatencySec} 秒（目标 3.5 秒内）</div>` : ""}
+        <div class="voice-model-ja vc-tap-zone vc-live" lang="ja" onclick="quizVoiceRepeatCurrent(1.0, event)">${escapeHtml(d.target_ja)}</div>
+        <div class="vc-voice-cue-zh sub vc-tap-zone vc-live" onclick="quizVoiceRepeatCurrent(1.0, event)">${escapeHtml(d.target_kana)}</div>
+        ${st.slipLatencySec > 0 ? `<div class="slip-reflex-pill ${latCls}">反应 ${st.slipLatencySec} 秒（目标 3.5 秒内）</div>` : ""}
         <div class="voice-rule-line">${escapeHtml(st.slipRuleTip || d.rule_zh)}</div>
         ${st.heardText ? `<div class="vc-voice-heard ${st.verdictTone}" id="qv-voice-heard">${escapeHtml(st.heardText)}</div>` : ""}
       `;
@@ -37099,10 +37389,10 @@ function renderQuizVoiceStage(box) {
       const cueHtml = escapeHtml(d.cue_zh).replace(/：「/, "：<br>「").replace(/」\s*用\s*/, "」<br>用 ");
       centerHTML = `
         <span class="voice-conj-tag">${escapeHtml(d.category)}</span>
-        <div class="vc-voice-cue-zh slip-cue-bal">${cueHtml}</div>
-        <div class="vc-voice-cue-zh sub" lang="ja">${escapeHtml(d.prompt_hint)}</div>
+        <div class="vc-voice-cue-zh slip-cue-bal vc-tap-zone vc-live" onclick="quizVoiceRepeatCurrent(1.0, event)">${cueHtml}</div>
+        <div class="vc-voice-cue-zh sub vc-tap-zone vc-live" lang="ja" onclick="quizVoiceRepeatCurrent(1.0, event)">${escapeHtml(d.prompt_hint)}</div>
         <div class="vc-voice-heard" id="qv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>直接说日语</b></span><span class="voice-kw-chip quiet"><b>もういちど</b>重问</span><span class="voice-kw-chip quiet"><b>とめて</b>暂停</span></div>` : ""}
+        ${!st.audioOnly ? `<div class="vc-voice-hint"><span class="voice-kw-chip"><b>もういちど</b>重问</span><span class="voice-kw-chip quiet"><b>とめて</b>暂停</span></div>` : ""}
       `;
     }
   } else {
@@ -37125,7 +37415,7 @@ function renderQuizVoiceStage(box) {
           </button>
         </div>
         <div class="vc-voice-heard ${st.verdictTone}" id="qv-voice-heard">${escapeHtml(st.heardText || "")}</div>
-        ${st.revealed ? `<div class="voice-rule-line">${escapeHtml(pair.tip)}</div>` : `<div class="vc-voice-hint"><span class="voice-kw-chip quiet">可说 <b>重听</b> · <b>暂停</b></span></div>`}
+        ${st.revealed ? `<div class="voice-rule-line">${escapeHtml(pair.tip)}</div>` : `<div class="vc-voice-hint"><span class="voice-kw-chip quiet"><b>重听</b> · <b>暂停</b></span></div>`}
       `;
     }
   }
@@ -37134,16 +37424,13 @@ function renderQuizVoiceStage(box) {
   if (st.running) {
     const rightLbl = (st.phase === "feedback" || st.phase === "shadow")
       ? (isListen ? "下一题" : "下一组")
-      : (isMp ? "看答案" : "不会 · 听讲解");
+      : (isMp ? "看答案" : "不会");
     dockHTML = `
       <button type="button" class="vc-btn mid" id="qv-pause-btn" onclick="pauseQuizVoiceRun('已暂停', event)">暂停</button>
       <button type="button" class="vc-btn voice-exhale" id="qv-skip-btn" onclick="quizVoiceSkipOrNext(event)">${rightLbl}</button>
     `;
   } else {
-    const startLbl = isListen ? (st.everStarted ? "继续语音听题" : "开始语音听题")
-      : (isConj ? (st.everStarted ? "继续动词变形" : "开始动词变形")
-      : (isSlip ? (st.everStarted ? "继续老口误快答" : "开始 3 秒快答")
-      : (st.everStarted ? "继续辨音盲听" : "开始多声线盲听")));
+    const startLbl = st.everStarted ? "继续语音" : "开始语音";
     dockHTML = `<button type="button" class="vc-btn ok" id="qv-start-btn" onclick="startQuizVoiceRun(event)">${startLbl}</button>`;
   }
 
@@ -37151,32 +37438,23 @@ function renderQuizVoiceStage(box) {
     : (isConj ? `动词变形 · ${shownIdx} / ${totalCnt}`
     : (isSlip ? `老口误快答 · ${shownIdx} / ${totalCnt}`
     : `辨音盲听 · ${shownIdx} / ${totalCnt}`));
-  const rightOverline = isListen ? (st.replayMode ? "重刷巩固" : "同步今日进度")
-    : (isConj ? (st.conjQueue[0] ? st.conjQueue[0].family_zh : "")
-    : (isSlip ? "3 秒脱口" : "多声线盲听"));
+  const rightOverline = isConj ? (st.conjQueue[0] ? st.conjQueue[0].family_zh : "") : "";
 
   box.innerHTML = `
     <div class="meta-bar">
       <span class="overline">${escapeHtml(leftOverline)}</span>
-      <span class="overline">${escapeHtml(rightOverline)}</span>
+      ${rightOverline ? `<span class="overline">${escapeHtml(rightOverline)}</span>` : ""}
     </div>
 
     <div class="vc-voice-stage" id="qv-voice-stage">
-      <button type="button" class="${orbCls}" id="qv-voice-orb" onclick="onQuizVoiceOrbTap(event)" aria-label="${st.running ? "暂停或结束回答" : "开始语音练习"}">${orbSvg}</button>
+      <button type="button" class="${orbCls}" id="qv-voice-orb" onclick="onQuizVoiceOrbTap(event)" aria-label="${st.running ? "暂停或结束回答" : "开始语音"}">${orbSvg}</button>
       <div class="${statusCls}" id="qv-voice-status">${escapeHtml(st.statusText || "")}</div>
       ${centerHTML}
     </div>
 
-    <div class="vc-aux-row">
-      <button type="button" class="vc-aux-btn seal" id="qv-back-btn" onclick="exitQuizVoiceMode(event)">切回做题</button>
-      <div class="vc-aux-right">
-        <button type="button" class="vc-aux-btn" onclick="openQuizVoiceSheet(event)">换项目</button>
-        ${isListen ? `<button type="button" class="vc-aux-btn" onclick="quizVoiceRepeatCurrent(0.85, event)">0.85x</button>` : ""}
-        <button type="button" class="vc-aux-btn replay" onclick="quizVoiceRepeatCurrent(1.0, event)">${isListen || isMp ? "重听" : "重问"}</button>
-      </div>
-    </div>
+    <div class="vc-dock vc-dock-voice">${dockHTML}</div>
 
-    <div class="vc-dock">${dockHTML}</div>
+    ${renderQuizModeDockHTML({ isVoice: true, leftHTML: modePickerHTML, replayId: "qv-replay-btn", replayOnclick: "quizVoiceRepeatCurrent(1.0, event)", isPlaying: st.phase === "asking" })}
   `;
 }
 
@@ -45933,7 +46211,7 @@ if (!cardModeHtml29.includes('id="vc-card-mode-btn"') || !cardModeHtml29.include
 sb.switchVocabPracticeMode('voice', null, false);
 const voiceIdleHtml29 = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
 const voiceMeta29 = voiceIdleHtml29.split('vc-voice-stage')[0] || '';
-if (!voiceIdleHtml29.includes('id="vc-voice-orb"') || !voiceIdleHtml29.includes('id="vc-card-mode-btn"') || !voiceIdleHtml29.includes('id="vc-undo-btn"') || !voiceIdleHtml29.includes('开始语音对考') || voiceIdleHtml29.includes('vc-aux-row') || voiceIdleHtml29.includes('切回刷卡') || voiceMeta29.includes('<button') || voiceIdleHtml29.includes('—')) {
+if (!voiceIdleHtml29.includes('id="vc-voice-orb"') || !voiceIdleHtml29.includes('id="vc-card-mode-btn"') || !voiceIdleHtml29.includes('id="vc-undo-btn"') || !voiceIdleHtml29.includes('开始语音') || voiceIdleHtml29.includes('vc-aux-row') || voiceIdleHtml29.includes('切回刷卡') || voiceMeta29.includes('<button') || voiceIdleHtml29.includes('—')) {
   throw new Error('Self-test 29 failed: Voice Coach idle sanctuary broken, leaked vc-aux-row, violates 上看下点, or contains em dash');
 }
 // Simulate live voice response -> try #1 wild miss (calm auto-retry) -> try #2 miss (coaching + deferred requeue + rescue) & pass (honest green + deferred pop)
@@ -45971,7 +46249,7 @@ sb.window.SpeechRecognition = undefined;
 sb.window.webkitSpeechRecognition = undefined;
 sb.switchVocabPracticeMode('voice', null, false);
 const audioOnlyHtml29 = (els['vocab-stage-box'] && els['vocab-stage-box'].innerHTML) || '';
-if (!audioOnlyHtml29.includes('开始免看屏听答') || audioOnlyHtml29.includes('—')) {
+if (!audioOnlyHtml29.includes('免看屏听答') || !audioOnlyHtml29.includes('开始语音') || audioOnlyHtml29.includes('—')) {
   throw new Error('Self-test 29 failed: unsupported browser did not fall back to 免看屏听答 cleanly');
 }
 sb.window.webkitSpeechRecognition = function() {};
@@ -46038,8 +46316,8 @@ if (hasListening30) {
   sb.startQuizVoiceMode('listen');
   const qvListenHtml30 = (els['voice-card'] && els['voice-card'].innerHTML) || '';
   const qvMeta30 = qvListenHtml30.split('qv-voice-stage')[0] || '';
-  if (!qvListenHtml30.includes('id="qv-voice-orb"') || !qvListenHtml30.includes('切回做题') || qvMeta30.includes('<button') || qvListenHtml30.includes('—')) {
-    throw new Error('Self-test 30 failed: Listening Voice stage broken or violates 上看下点');
+  if (!qvListenHtml30.includes('id="qv-voice-orb"') || !qvListenHtml30.includes('id="quiz-mode-dock"') || !qvListenHtml30.includes('id="qv-replay-btn"') || qvListenHtml30.includes('vc-aux-row') || qvListenHtml30.includes('切回做题') || qvMeta30.includes('<button') || qvListenHtml30.includes('—')) {
+    throw new Error('Self-test 30 failed: Listening Voice stage broken, leaked vc-aux-row, or violates 上看下点');
   }
   const lPid30 = vm.runInNewContext('curPointId', sb);
   const lReq30 = vm.runInNewContext(`Math.max(1, (A.pts[${JSON.stringify(lPid30)}] && A.pts[${JSON.stringify(lPid30)}].reqPasses) || 1)`, sb);
@@ -46184,8 +46462,8 @@ sb.closeRadioReview();
 sb.switchMode('tutor');
 sb.openQuizVoiceSheet();
 const qvSheet33 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
-if (!qvSheet33.includes('老口误 3 秒快答') || !qvSheet33.includes('辨音盲听') || qvSheet33.includes('—')) {
-  throw new Error('Self-test 33 failed: Quiz voice sheet missing 老口误 3 秒快答 or 辨音盲听');
+if (!qvSheet33.includes('老口误快答') || !qvSheet33.includes('辨音盲听') || qvSheet33.includes('—')) {
+  throw new Error('Self-test 33 failed: Quiz voice sheet missing 老口误快答 or 辨音盲听');
 }
 sb.closeModal();
 const slips33 = vm.runInNewContext('DATA.fossil_slips || []', sb);
@@ -48392,13 +48670,13 @@ vm.runInNewContext(`(() => {
     throw new Error("Self-test 64 failed: 四十分 must read よんじゅっぷん (not 十分 じゅうぶん), got " + JSON.stringify(ent40));
   }
 
-  // 2) Dynamic morphological de-conjugation & compound verbs across real N2 sentences
+  // 2) Dynamic morphological de-conjugation & clean single-word boundaries across real N2 sentences (no over-eating auxiliaries!)
   const morphCases = [
     ["主要道路が土砂崩れで塞がれたため、大きく迂回せざるを得ない。", "塞がれた", "塞ぐ"],
-    ["駅前の古い時計台は、長年にわたり市民に親しまれている。", "親しまれている", "親しむ"],
-    ["景気後退への懸念が市場全体に広がっている。", "広がっている", "広がる"],
-    ["このクーポンは来月末で使えなくなる。", "使えなくなる", "使う"],
-    ["システム障害により、一時停止せざるを得ない状況だ。", "一時停止せざるを得ない", "一時停止"],
+    ["駅前の古い時計台は、長年にわたり市民に親しまれている。", "親しまれて", "親しむ"],
+    ["景気後退への懸念が市場全体に広がっている。", "広がって", "広がる"],
+    ["このクーポンは来月末で使えなくなる。", "使えなく", "使う"],
+    ["システム障害により、一時停止せざるを得ない状況だ。", "一時停止", "一時停止"],
   ];
   for (const [sent, expectSurf, expectHead] of morphCases) {
     const ann = annotateJapanese(sent);
@@ -48880,6 +49158,116 @@ vm.runInNewContext(`(function() {
     if (s0) renderRadioJaCue(0, s0);
     lastRadioJaRenderSig = origSig67;
     lastRadioJaTextKey = origKey67;
+  }
+})();
+
+// Self-test 68 (v159): Context-Aware Viterbi Tokenizer + Sense Disambiguator + Unified Quiz/Vocab [ 普通 | 语音 ] + Compact Replay Icon Buttons
+(() => {
+  const getToks68 = (s) => {
+    const h = annotateJapanese(s);
+    const out = [];
+    const re = /data-w="([^"]+)"/g;
+    let m;
+    while ((m = re.exec(h)) !== null) out.push(m[1]);
+    return out;
+  };
+  // 1) Exact user-reported sentence: 取り返し (4 chars intact), 油断 (crisp gloss, not full sentence), つかない, 事故, 起こし; zero 返し split
+  const t1 = getToks68("このまま油断していると、取り返しのつかない事故を起こし（　　）。");
+  for (const w of ["油断", "取り返し", "つかない", "事故", "起こし"]) {
+    if (!t1.includes(w)) throw new Error("Self-test 68 failed: missing token " + w + " in " + JSON.stringify(t1));
+  }
+  if (t1.includes("返し")) throw new Error("Self-test 68 failed: 取り返し split into 返し -> " + JSON.stringify(t1));
+  const yd68 = resolveWordEntry("油断");
+  if (!yd68 || !yd68.zh || yd68.zh.length > 22 || yd68.zh.includes("。")) {
+    throw new Error("Self-test 68 failed: 油断 gloss polluted by example sentence: " + JSON.stringify(yd68));
+  }
+
+  // 2) Intact compounds & zero over-eating across real N2/N3 sentences
+  const t2 = getToks68("責任者が人一倍努力して、革靴のかかとが壊れてしまった。");
+  for (const w of ["責任者", "人一倍", "努力", "革靴", "かかと"]) {
+    if (!t2.includes(w)) throw new Error("Self-test 68 failed: compound split -> missing " + w + " in " + JSON.stringify(t2));
+  }
+  const t3 = getToks68("相談に乗ってもらえませんか。大切なことなのでお渡しできるはずです。");
+  for (const w of ["相談", "乗って", "もらえません", "大切", "お渡し"]) {
+    if (!t3.includes(w)) throw new Error("Self-test 68 failed: boundary error -> missing " + w + " in " + JSON.stringify(t3));
+  }
+  for (const bad of ["乗っても", "大切な", "お渡しできる"]) {
+    if (t3.includes(bad)) throw new Error("Self-test 68 failed: over-eating leaked " + bad + " in " + JSON.stringify(t3));
+  }
+  const t4 = getToks68("気温が上昇した。混み合って送り終わり、間に合った。なんだか雨かもしれません。");
+  for (const w of ["上昇", "混み合って", "送り終わり", "間に合った", "なんだか", "かもしれません"]) {
+    if (!t4.includes(w)) throw new Error("Self-test 68 failed: missing compound/verb " + w + " in " + JSON.stringify(t4));
+  }
+  if (t4.includes("上昇した")) throw new Error("Self-test 68 failed: over-ate 上昇した -> " + JSON.stringify(t4));
+
+  // 3) Irregular counter readings
+  for (const [surf, wantKana] of [["四時", "よじ"], ["九時", "くじ"], ["四月", "しがつ"], ["四人", "よにん"]]) {
+    const ci = resolveWordEntry(surf);
+    if (!ci || ci.kana !== wantKana) {
+      throw new Error("Self-test 68 failed: counter reading mismatch on " + surf + " -> " + JSON.stringify(ci));
+    }
+  }
+
+  // 4) Context-aware sense disambiguation
+  const ctxSan = resolveWordEntry("さん", { prev: "歯医者", prev2: "", next: "に", sentence: "歯医者さんに行く" });
+  if (!ctxSan || !String(ctxSan.zh || "").includes("敬称")) {
+    throw new Error("Self-test 68 failed: 歯医者+さん did not disambiguate to 敬称 -> " + JSON.stringify(ctxSan));
+  }
+  const ctxShi = resolveWordEntry("し", { prev: "発展", prev2: "", next: "、", sentence: "技術が発展し、生活が変わった" });
+  if (!ctxShi || !String(ctxShi.head || "").includes("する")) {
+    throw new Error("Self-test 68 failed: 発展+し did not disambiguate to する连用形 -> " + JSON.stringify(ctxShi));
+  }
+  const ctxTsu = resolveWordEntry("つかない", { prev: "の", prev2: "取り返し", next: "事故", sentence: "取り返しのつかない事故" });
+  if (!ctxTsu || !String(ctxTsu.zh || "").includes("挽回")) {
+    throw new Error("Self-test 68 failed: 取り返しの+つかない did not disambiguate -> " + JSON.stringify(ctxTsu));
+  }
+  const ctxNoru = resolveWordEntry("乗って", { prev: "に", prev2: "相談", next: "もらえません", sentence: "相談に乗ってもらえません" });
+  if (!ctxNoru || !String(ctxNoru.zh || "").includes("商量")) {
+    throw new Error("Self-test 68 failed: 相談に+乗って did not disambiguate -> " + JSON.stringify(ctxNoru));
+  }
+  const ctxHodo = resolveWordEntry("ほど", { prev: "三日", prev2: "", next: "かかる", sentence: "三日ほどかかる" });
+  if (!ctxHodo || !String(ctxHodo.zh || "").includes("大约")) {
+    throw new Error("Self-test 68 failed: 三日+ほど did not disambiguate -> " + JSON.stringify(ctxHodo));
+  }
+  const ctxTame = resolveWordEntry("ため", { prev: "する", prev2: "短縮", next: "に", sentence: "時間を短縮するために" });
+  if (!ctxTame || !String(ctxTame.zh || "").includes("为了")) {
+    throw new Error("Self-test 68 failed: 短縮する+ため did not disambiguate -> " + JSON.stringify(ctxTame));
+  }
+
+  // 5) Unified Quiz [ 普通 | 语音 ] mode dock + compact icon replay buttons + icon-only .ilex-speak
+  switchMode("tutor");
+  const firstPt68 = (DATA.points || []).find(p => p && p.primary && !p.primary.is_listening);
+  if (firstPt68) {
+    exitQuizVoiceMode();
+    viewStage = "quiz";
+    curPointId = firstPt68.id;
+    activeQuizObj = firstPt68.primary;
+    currentChoices = (firstPt68.primary.options || []).slice();
+    renderTutor();
+    const qHtml68 = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
+    if (!qHtml68.includes('id="quiz-mode-dock"') || !qHtml68.includes('id="quiz-card-mode-btn"') || !qHtml68.includes('id="quiz-voice-mode-btn"') || !qHtml68.includes('id="q-play-btn"') || !qHtml68.includes("quiz-replay-ic-btn")) {
+      throw new Error("Self-test 68 failed: Quiz normal screen missing unified mode dock or icon replay button");
+    }
+    for (const bannedQ of ["quiz-aux-row", "读题</button>", "语音练</button>", ">发音</button>"]) {
+      if (qHtml68.includes(bannedQ)) throw new Error("Self-test 68 failed: Quiz screen leaked legacy verbose control " + bannedQ);
+    }
+    // Direct 1-tap toggle into Voice mode (zero blocking modal) and round-trip back to 普通
+    switchQuizPracticeMode("voice");
+    const qvHtml68 = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
+    if (!quizVoiceMode || !qvHtml68.includes('id="quiz-mode-dock"') || !qvHtml68.includes('id="qv-mode-pick-btn"') || !qvHtml68.includes('id="qv-replay-btn"') || qvHtml68.includes("vc-aux-row") || qvHtml68.includes("切回做题")) {
+      throw new Error("Self-test 68 failed: 1-tap Quiz voice mode broken or leaked vc-aux-row");
+    }
+    switchQuizPracticeMode("card");
+    if (quizVoiceMode !== "") {
+      throw new Error("Self-test 68 failed: switchQuizPracticeMode('card') did not exit quizVoiceMode");
+    }
+  }
+  if (typeof document !== "undefined" && typeof HTML_STR_GUARD === "undefined") {
+    // Also verify no verbose >发音</button> anywhere in generated HTML via lexBoxHTML
+    const lb68 = lexBoxHTML("tutor-inline-lex");
+    if (lb68.includes(">发音</button>") || !lb68.includes('aria-label="再读一次"')) {
+      throw new Error("Self-test 68 failed: lexBoxHTML .ilex-speak is not an icon-only replay button");
+    }
   }
 })();`, sb);
 """
