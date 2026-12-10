@@ -1,45 +1,57 @@
 {
-  "closed_study_day": "2026-12-08",
+  "closed_study_day": "2026-12-09",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-09T08:46:22-08:00",
-  "day_events_count": 202,
+  "summarized_at_pt": "2026-12-10T02:02:03-08:00",
+  "day_events_count": 424,
   "missed_or_unsure_points": [
-    "〜にしたがって / 〜にしたがい",
     "行く",
-    "金融",
-    "報道",
-    "割合",
-    "現実",
-    "T-013",
-    "傾向",
-    "切手",
-    "N3L-020",
-    "普及",
-    "把握",
-    "気をつけて",
-    "出世"
+    "词汇 常識",
+    "経緯",
+    "象徴",
+    "语法 〜にしたがって",
+    "せっかく",
+    "すっきり",
+    "そっくり",
+    "ぎりぎり",
+    "徹底",
+    "発見",
+    "現象",
+    "実施",
+    "台所",
+    "圧倒",
+    "執着",
+    "執筆",
+    "基準",
+    "妥協",
+    "出世",
+    "〜限り（は）",
+    "勉強法",
+    "資格",
+    "N3L-281",
+    "待ち合わせ",
+    "混んで",
+    "N3L-368",
+    "正解"
   ],
   "missed_vocab_words": [
-    "おまけに",
-    "ぐっすり",
-    "わざと",
-    "傾向",
-    "徹底",
-    "省く",
-    "落ち着く",
-    "やり直す",
-    "ぎりぎり",
-    "象徴",
-    "利益",
-    "いきなり",
-    "いっそ",
-    "いつの間にか",
+    "そっくり",
+    "せっかく",
     "すっきり",
-    "不可欠",
-    "不採算",
-    "促進",
-    "偏見",
-    "円滑"
+    "ぎりぎり",
+    "徹底",
+    "発見",
+    "現象",
+    "実施",
+    "台所",
+    "圧倒",
+    "執着",
+    "執筆",
+    "基準",
+    "妥協",
+    "影響",
+    "整備",
+    "制度",
+    "政策"
   ],
   "external_ai_summary": {
     "chatgpt": {
@@ -184,6 +196,12 @@
       "last_date": "20261127"
     },
     {
+      "point": "出世",
+      "wrong_choice": "しゅっせい",
+      "count": 5,
+      "last_date": "20261209"
+    },
+    {
       "point": "〜てたまらない",
       "wrong_choice": "かまわない",
       "count": 5,
@@ -222,12 +240,6 @@
     {
       "point": "傾向",
       "wrong_choice": "けこう",
-      "count": 4,
-      "last_date": "20261208"
-    },
-    {
-      "point": "出世",
-      "wrong_choice": "しゅせ",
       "count": 4,
       "last_date": "20261208"
     },
@@ -271,9 +283,9 @@
   "leech_words": [
     {
       "word": "象徴",
-      "wrong": 27,
-      "seen": 39,
-      "err_pct": 69,
+      "wrong": 29,
+      "seen": 41,
+      "err_pct": 71,
       "status": "red"
     },
     {
@@ -305,6 +317,13 @@
       "status": "green"
     },
     {
+      "word": "そっくり",
+      "wrong": 12,
+      "seen": 27,
+      "err_pct": 44,
+      "status": "red"
+    },
+    {
       "word": "ぼろぼろ",
       "wrong": 12,
       "seen": 29,
@@ -331,16 +350,16 @@
       "seen": 26,
       "err_pct": 42,
       "status": "green"
-    },
-    {
-      "word": "囲む",
-      "wrong": 11,
-      "seen": 28,
-      "err_pct": 39,
-      "status": "yellow"
     }
   ],
   "leech_points": [
+    {
+      "id": "N3L-281",
+      "point": "相談への返答",
+      "lapses": 12,
+      "d": 10.0,
+      "status": "red"
+    },
     {
       "id": "N3L-009",
       "point": "〜ちゃう",
@@ -365,13 +384,6 @@
     {
       "id": "N3L-190",
       "point": "お渡しできます",
-      "lapses": 7,
-      "d": 10.0,
-      "status": "red"
-    },
-    {
-      "id": "N3L-281",
-      "point": "相談への返答",
       "lapses": 7,
       "d": 10.0,
       "status": "red"
@@ -413,22 +425,50 @@
     }
   ],
   "looked_up_expressions": [
-    "N2V-003",
-    "N3-H49",
-    "N2G-004C",
-    "VAR14-L30",
-    "N2V-001",
-    "VAR14-L09",
-    "N2R-007",
-    "VAR-V06",
-    "VAR9-14"
+    "chatgpt_pit",
+    "VAR14-H34",
+    "N2G-007",
+    "N2G-015",
+    "VAR14-L40",
+    "VAR15-L39",
+    "VAR14-L41"
   ],
-  "looked_up_words_count": 66,
+  "looked_up_words_count": 82,
   "top_looked_up_words": [
     {
       "surface": "未確認",
       "count": 21,
       "last_ts": "2026-12-07T19:07:59-08:00"
+    },
+    {
+      "surface": "資格",
+      "count": 12,
+      "last_ts": "2026-12-10T07:51:22.000Z"
+    },
+    {
+      "surface": "勉強法",
+      "count": 10,
+      "last_ts": "2026-12-10T07:49:52.000Z"
+    },
+    {
+      "surface": "混んで",
+      "count": 6,
+      "last_ts": "2026-12-10T07:50:33.000Z"
+    },
+    {
+      "surface": "常識",
+      "count": 4,
+      "last_ts": "2026-12-09T21:40:14Z"
+    },
+    {
+      "surface": "経緯",
+      "count": 3,
+      "last_ts": "2026-12-09T21:40:15Z"
+    },
+    {
+      "surface": "象徴",
+      "count": 3,
+      "last_ts": "2026-12-09T21:40:16Z"
     },
     {
       "surface": "こっそり",
@@ -491,9 +531,14 @@
       "last_ts": "2026-12-09T06:23:14.000Z"
     },
     {
-      "surface": "常識",
+      "surface": "待ち合わせ",
       "count": 2,
-      "last_ts": "2026-12-09T08:19:10-08:00"
+      "last_ts": "2026-12-10T07:47:20.000Z"
+    },
+    {
+      "surface": "正解",
+      "count": 2,
+      "last_ts": "2026-12-10T07:52:32.000Z"
     },
     {
       "surface": "おく",
@@ -589,51 +634,16 @@
       "surface": "だった",
       "count": 1,
       "last_ts": "2026-11-28T03:07:44.000Z"
-    },
-    {
-      "surface": "なかった",
-      "count": 1,
-      "last_ts": "2026-11-28T03:07:45.000Z"
-    },
-    {
-      "surface": "慰める",
-      "count": 1,
-      "last_ts": "2026-12-07T06:37:49Z"
-    },
-    {
-      "surface": "都合",
-      "count": 1,
-      "last_ts": "2026-12-07T06:37:50Z"
-    },
-    {
-      "surface": "納得",
-      "count": 1,
-      "last_ts": "2026-12-07T06:37:51Z"
-    },
-    {
-      "surface": "断る",
-      "count": 1,
-      "last_ts": "2026-12-07T06:37:53Z"
-    },
-    {
-      "surface": "省く",
-      "count": 1,
-      "last_ts": "2026-12-07T06:37:54Z"
-    },
-    {
-      "surface": "奪う",
-      "count": 1,
-      "last_ts": "2026-12-07T06:37:55Z"
     }
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-09 08:46 PT",
+    "updated_at_pt": "2026-12-10 02:02 PT",
     "deep_chapters_7d": 18,
-    "skimmed_chapters_7d": 2,
+    "skimmed_chapters_7d": 1,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 24,
-    "real_listened_min_7d": 145.3,
+    "unheard_chapters_7d": 22,
+    "real_listened_min_7d": 164.8,
     "encore_queue_top5": [
       {
         "mode": "full_encore",
@@ -645,7 +655,7 @@
         "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
         "last_aired": "2026-12-06",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -658,7 +668,7 @@
         "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -671,7 +681,7 @@
         "title": "穷出来的世界神技：一九五六大野耐一逛美国超市，悟出改写工业史的「看板方式」",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -684,7 +694,7 @@
         "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
         "last_aired": "2026-12-04",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -697,7 +707,7 @@
         "title": "一九三三年 Bruno Taut 流亡日本初见桂离宫泪流满面：结构诚实与留白比例",
         "last_aired": "2026-12-04",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
       }
     ],
@@ -713,5 +723,5 @@
     ],
     "skipped_topics": []
   },
-  "ever_seen_cards_count": 762
+  "ever_seen_cards_count": 778
 }
