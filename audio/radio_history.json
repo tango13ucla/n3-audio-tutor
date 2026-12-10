@@ -1,12 +1,5 @@
 {
   "recent_days": {
-    "2026-11-19": [
-      "uchi5_s1_news_20261119",
-      "uchi5_s2a_asama_sanso_part1",
-      "uchi5_s2b_asama_sanso_part2",
-      "uchi5_s3a_yamaichi_part1",
-      "uchi5_s3b_yamaichi_part2"
-    ],
     "2026-11-20": [
       "uchi6_s1_news_fallback",
       "uchi6_s2a_300million_part1",
@@ -165,7 +158,11 @@
       "n2_v3_onoue_s1a",
       "n2_v3_onoue_s1b",
       "n2_v3_onoue_s2_world"
+    ],
+    "2026-12-10": [
+      "n2_auto_20261210_2",
+      "n2_auto_20261210_1"
     ]
   },
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-10"
 }

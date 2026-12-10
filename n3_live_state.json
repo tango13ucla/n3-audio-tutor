@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-10 02:02 PT",
+  "updated_at": "2026-12-10 08:29 PT",
   "exam_date": "2027-07-04",
-  "days_left": 207,
+  "days_left": 206,
   "target_score": "120+ / 180",
   "mocks": [
     {
@@ -136,9 +136,9 @@
         "red": 5,
         "gray": 0
       },
-      "green": 74,
+      "green": 75,
       "yellow": 53,
-      "red": 51,
+      "red": 50,
       "total": 178,
       "orange": 0,
       "gray": 0
@@ -18178,13 +18178,13 @@
     {
       "word": "うっかり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
-      "status": "yellow",
-      "seen": 26,
+      "status": "green",
+      "seen": 27,
       "wrong": 10,
-      "streak": 2,
+      "streak": 3,
       "due": "2026-11-12",
       "note": "累计见 4 次｜错 3 次｜当前连对 0",
-      "last_ok_date": "20261209",
+      "last_ok_date": "20261210",
       "last_ng_date": "20261207",
       "fsrs": {
         "s": 1.05,
@@ -20407,11 +20407,11 @@
       "word": "象徴",
       "category": "汉字读音与训读",
       "status": "red",
-      "seen": 41,
-      "wrong": 29,
+      "seen": 42,
+      "wrong": 30,
       "streak": 0,
       "classroom_note": "同音对比：省庁(しょうちょう · 中央省厅) · 所長(しょちょう · 短音)",
-      "last_ng_date": "20261209",
+      "last_ng_date": "20261210",
       "last_ok_date": "20261128",
       "fsrs": {
         "s": 0.6,
@@ -20666,11 +20666,11 @@
       "word": "行く",
       "category": "核心词汇",
       "status": "red",
-      "seen": 5,
-      "wrong": 5,
+      "seen": 6,
+      "wrong": 6,
       "streak": 0,
       "classroom_note": "去，前往",
-      "last_ng_date": "20261209",
+      "last_ng_date": "20261210",
       "fsrs": {
         "s": 0.7,
         "d": 9.2,
@@ -20954,11 +20954,11 @@
       "word": "経緯",
       "category": "N2汉字读音狙击",
       "status": "red",
-      "seen": 3,
-      "wrong": 3,
+      "seen": 4,
+      "wrong": 4,
       "streak": 0,
       "classroom_note": "【双 い 连读】「経(けい)」+「緯(い)」，合起来必须清清楚楚念出两声 い（けい・い），区别于単拍 けい，与 敬意(けいい) 同音。",
-      "last_ng_date": "20261209",
+      "last_ng_date": "20261210",
       "fsrs": {
         "s": 0.7,
         "d": 9.2,
@@ -21079,10 +21079,10 @@
     {
       "word": "妥協",
       "category": "N2汉字读音狙击",
-      "status": "red",
-      "seen": 4,
+      "status": "yellow",
+      "seen": 5,
       "wrong": 3,
-      "streak": 0,
+      "streak": 1,
       "classroom_note": "【开头浊音 + 拗长】「妥」固定浊音 だ（妥当 だとう）；「協」永远读长音 きょう（協力 きょうりょく・協会 きょうかい）。",
       "last_ng_date": "20261209",
       "fsrs": {
@@ -21092,7 +21092,8 @@
         "lapses": 4,
         "last_review": "20261209",
         "due": "20261210"
-      }
+      },
+      "last_ok_date": "20261210"
     },
     {
       "word": "妥当",
@@ -25189,6 +25190,18 @@
     "2026-12-10T07:52:02.000Z|LK:なる|VAR14-L41|なる",
     "2026-12-10T07:52:32.000Z|DICT:VAR14-L41|正解|耳聋盲区:せいかい",
     "2026-12-10T07:52:32.000Z|LK:正解|VAR14-L41|正解",
+    "2026-12-10T08:13:34-08:00|GPT_OK:妥協|妥協|ChatGPT稳过",
+    "2026-12-10T08:13:35-08:00|GPT_OK:うっかり|うっかり|ChatGPT稳过",
+    "2026-12-10T08:13:36-08:00|GPT_OK:文化 終戦の日|文化 終戦の日|ChatGPT稳过",
+    "2026-12-10T08:13:59-08:00|GPT_WEAK:行く|行く|ChatGPT待补",
+    "2026-12-10T08:14:04-08:00|GPT_WEAK:词汇 常識|词汇 常識|ChatGPT待补",
+    "2026-12-10T08:14:05-08:00|GPT_WEAK:経緯|経緯|ChatGPT待补",
+    "2026-12-10T08:14:06-08:00|GPT_WEAK:象徴|象徴|ChatGPT待补",
+    "2026-12-10T08:14:07-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-10T08:14:34-08:00|LK:常識|chatgpt_pit|常識",
+    "2026-12-10T08:14:35-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-10T08:14:36-08:00|LK:象徴|chatgpt_pit|象徴",
+    "2026-12-10T08:14:59-08:00|GPT_LOG:2026-12-07:chatgpt|chatgpt|本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り",
     "grok:463:2026-11-13 23:15",
     "grok:463:2026-11-13 23:15|GROK-463|V-030|",
     "grok:466:2026-11-14 10:00",
@@ -25710,19 +25723,19 @@
     "経済": 1796888763
   },
   "daily_rituals": {
-    "date": "2026-12-09",
-    "quiz_green": 9,
-    "radio_max_sec": 1639,
-    "flash_seen": 28,
-    "flash_target": 28,
-    "flash_done": true,
+    "date": "2026-12-10",
+    "quiz_green": 0,
+    "radio_max_sec": 0,
+    "flash_seen": 0,
+    "flash_target": 0,
+    "flash_done": false,
     "ga_seen": 0,
     "ga_target": 0,
     "ga_done": false,
     "ga_total_audited": 156
   },
-  "study_date": "2026-12-09",
-  "_baked_epoch": 1796896960,
+  "study_date": "2026-12-10",
+  "_baked_epoch": 1796920172,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -25917,8 +25930,8 @@
       ]
     },
     "常識": {
-      "count": 4,
-      "last_ts": "2026-12-09T21:40:14Z",
+      "count": 5,
+      "last_ts": "2026-12-10T08:14:34-08:00",
       "contexts": [
         "grok_pit",
         "chatgpt_pit"
@@ -26177,15 +26190,15 @@
       ]
     },
     "経緯": {
-      "count": 3,
-      "last_ts": "2026-12-09T21:40:15Z",
+      "count": 4,
+      "last_ts": "2026-12-10T08:14:35-08:00",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "象徴": {
-      "count": 3,
-      "last_ts": "2026-12-09T21:40:16Z",
+      "count": 4,
+      "last_ts": "2026-12-10T08:14:36-08:00",
       "contexts": [
         "chatgpt_pit"
       ]
@@ -27653,7 +27666,7 @@
   },
   "phase": "n2_climb",
   "track_label": "N2",
-  "n2_day": 4,
+  "n2_day": 5,
   "is_travel_floor": false,
   "sla_telemetry": {
     "fossil_slips": {},
@@ -32483,11 +32496,74 @@
       "kind": "weak",
       "point": "语法 〜にしたがって",
       "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261210",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "行く",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261210",
+      "source": "chatgpt",
+      "kind": "note",
+      "point": "chatgpt",
+      "note": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
+    },
+    {
+      "date": "20261210",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "妥協",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261210",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "うっかり",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261210",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "文化 終戦の日",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261210",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "词汇 常識",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261210",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "経緯",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261210",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "象徴",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261210",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "语法 〜にしたがって",
+      "note": "ChatGPT待补"
     }
   ],
   "external_ai_summary": {
     "chatgpt": {
-      "days": 7,
+      "days": 8,
       "ok": [
         "この一文の「行くわけにはいかない」は正しい",
         "未確認",
@@ -32534,7 +32610,7 @@
         "本人の文字起こし「三卡十ないは君は行かない。」は不明瞭。「参加しないわけにはいかない」の可能性を確認し、参加する必要がある場合と",
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261209"
+      "last_date": "20261210"
     },
     "grok": {
       "days": 2,

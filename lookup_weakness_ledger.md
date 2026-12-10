@@ -1,7 +1,7 @@
 # Cloud Lookup & Weakness Telemetry Ledger
 
-- Updated: `2026-12-10 02:02 PT`
-- Closed Study Day: `2026-12-09`
+- Updated: `2026-12-10 08:29 PT`
+- Study Date: `2026-12-10`
 - Total Looked-Up Words/Phrases: `82`
 
 | Word / Phrase | Lookups | Last Seen | Contexts |
@@ -10,9 +10,9 @@
 | `資格` | 12 | `2026-12-10 07:51` | VAR14-L40 |
 | `勉強法` | 10 | `2026-12-10 07:49` | VAR14-L40 |
 | `混んで` | 6 | `2026-12-10 07:50` | VAR15-L39 |
-| `常識` | 4 | `2026-12-09 21:40` | grok_pit, chatgpt_pit |
-| `経緯` | 3 | `2026-12-09 21:40` | chatgpt_pit |
-| `象徴` | 3 | `2026-12-09 21:40` | chatgpt_pit |
+| `常識` | 5 | `2026-12-10 08:14` | grok_pit, chatgpt_pit |
+| `経緯` | 4 | `2026-12-10 08:14` | chatgpt_pit |
+| `象徴` | 4 | `2026-12-10 08:14` | chatgpt_pit |
 | `こっそり` | 2 | `2026-11-23 01:21` | N3-V11 |
 | `ところ` | 2 | `2026-11-28 05:16` | VAR8-09, VAR8-11 |
 | `し` | 2 | `2026-12-07 06:38` | VAR14-L04, N2L-001 |

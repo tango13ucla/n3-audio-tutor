@@ -1,7 +1,7 @@
 {
   "closed_study_day": "2026-12-09",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-10T02:02:39-08:00",
+  "summarized_at_pt": "2026-12-10T08:29:28-08:00",
   "day_events_count": 424,
   "missed_or_unsure_points": [
     "行く",
@@ -55,7 +55,7 @@
   ],
   "external_ai_summary": {
     "chatgpt": {
-      "days": 7,
+      "days": 8,
       "ok": [
         "この一文の「行くわけにはいかない」は正しい",
         "未確認",
@@ -102,7 +102,7 @@
         "本人の文字起こし「三卡十ないは君は行かない。」は不明瞭。「参加しないわけにはいかない」の可能性を確認し、参加する必要がある場合と",
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261209"
+      "last_date": "20261210"
     },
     "grok": {
       "days": 2,
@@ -283,8 +283,8 @@
   "leech_words": [
     {
       "word": "象徴",
-      "wrong": 29,
-      "seen": 41,
+      "wrong": 30,
+      "seen": 42,
       "err_pct": 71,
       "status": "red"
     },
@@ -457,18 +457,18 @@
     },
     {
       "surface": "常識",
-      "count": 4,
-      "last_ts": "2026-12-09T21:40:14Z"
+      "count": 5,
+      "last_ts": "2026-12-10T08:14:34-08:00"
     },
     {
       "surface": "経緯",
-      "count": 3,
-      "last_ts": "2026-12-09T21:40:15Z"
+      "count": 4,
+      "last_ts": "2026-12-10T08:14:35-08:00"
     },
     {
       "surface": "象徴",
-      "count": 3,
-      "last_ts": "2026-12-09T21:40:16Z"
+      "count": 4,
+      "last_ts": "2026-12-10T08:14:36-08:00"
     },
     {
       "surface": "こっそり",
@@ -638,7 +638,7 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-10 02:02 PT",
+    "updated_at_pt": "2026-12-10 08:29 PT",
     "deep_chapters_7d": 18,
     "skimmed_chapters_7d": 1,
     "skipped_chapters_7d": 0,

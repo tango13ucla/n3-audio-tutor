@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796889152,
+  "updatedAt": 1796919056,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -7290,7 +7290,7 @@
       "resetAt": 0,
       "radioMaxSec": 1639,
       "radioPos": [
-        0,
+        1620,
         1796883642
       ],
       "radioSig": "361d2a37",
@@ -7411,6 +7411,19 @@
       ],
       "radioDone": 1796883622,
       "radioChapEng": "3:100:621:0:0:10,3:100:1107:0:0:10,3:100:715:0:0:10,3:100:479:0:0:10,0:0:0:0:0:10,0:0:0:0:0:10,0:0:0:0:0:10"
+    },
+    "2026-12-10": {
+      "resetAt": 0,
+      "radioMaxSec": 0,
+      "radioPos": [
+        0,
+        0
+      ],
+      "radioSig": "",
+      "greenAt": {},
+      "retestAt": {},
+      "learning": {},
+      "sched": {}
     }
   },
   "masteryOverrides": {
@@ -11198,8 +11211,8 @@
       ]
     },
     "常識": {
-      "count": 4,
-      "last_ts": "2026-12-09T21:40:14Z",
+      "count": 5,
+      "last_ts": "2026-12-10T08:14:34-08:00",
       "contexts": [
         "grok_pit",
         "chatgpt_pit"
@@ -11458,15 +11471,15 @@
       ]
     },
     "経緯": {
-      "count": 3,
-      "last_ts": "2026-12-09T21:40:15Z",
+      "count": 4,
+      "last_ts": "2026-12-10T08:14:35-08:00",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "象徴": {
-      "count": 3,
-      "last_ts": "2026-12-09T21:40:16Z",
+      "count": 4,
+      "last_ts": "2026-12-10T08:14:36-08:00",
       "contexts": [
         "chatgpt_pit"
       ]
