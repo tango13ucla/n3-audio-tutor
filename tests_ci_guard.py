@@ -1446,7 +1446,7 @@ def test_v86_native_pixel_fluidity_guard() -> None:
         "bindBottomSheetDragDismiss",
         't.classList.add("is-pressed")',
         'rel="preload" as="style"',
-        "bindInstantThumbTabs",
+        "bindSwipeSafeThumbTabs",
         "function applySingleMasteryUpdate(",
         "function onRadioScrubPreview(",
         "function onRadioScrubCommit(",
@@ -3401,19 +3401,19 @@ def test_v139_retire_gpod_and_historical_footage_first_guard() -> None:
 
 
 def test_v138_kawase_hasui_micro_dictation_guard() -> None:
-    """Gate 51 (v138->v150): Guard Kawase Hasui Blind-First Intensive Listening (空耳 -> 渐进前后文 -> 默认手写), Mandatory Micro-Dictation, 3-Stage Listening Ladder, Pure-JP Deep Talk 逐句停 & DICT: telemetry isolation."""
+    """Gate 51 (v138->v159): Guard Kawase Hasui Blind-First Intensive Listening (空耳 -> 逐句听音打字 1-3 空 -> 盲听验收), Mandatory Micro-Dictation, 3-Stage Listening Ladder, Pure-JP Deep Talk 逐句停 & DICT: telemetry isolation."""
     html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
     for tok in (
         "function splitJapaneseMoras(",
         "function romajiToHiraganaLive(",
         "function isValidDictBoundary(",
-        "function buildDictationTileRack(",
+        "function extractTurnDictationCandidates(",
         "function extractDictationTargets(",
+        "function extractInstantTurnZh(",
         "function diagnoseDictationAnswer(",
-        "function buildHandwriteSvgHTML(",
-        "function bindDictationHandwriteCanvas(",
-        "function confirmHandwriteDictation(",
-        "function undoDictationStroke(",
+        "function buildMultiBlankSentenceHTML(",
+        "function selectDictationBlank(",
+        "function onDictationPrimaryAction(",
         "function toggleListeningDictation(",
         "function setShortListeningDictMode(",
         "function openJpDeepDictationSheet(",
@@ -3424,20 +3424,20 @@ def test_v138_kawase_hasui_micro_dictation_guard() -> None:
         "function renderListeningLadderStripHTML(",
         "function toggleJpDeepStepMode(",
         'id="int-intro-wrap"',
-        ".dict-hw-pad",
-        ".dict-hw-compare",
-        ".dict-tile",
+        ".dict-type-row",
+        ".dict-blank-pill",
+        ".dict-verdict-list",
         ".dict-blank",
         ".int-nav",
         ".lis-ladder-strip",
         "jpdeep-dict-btn",
         "jpdeep-step-btn",
     ):
-        assert tok in html, f"Gate 51 failed: compiled index.html missing v150 Intensive Dictation token {tok!r}"
+        assert tok in html, f"Gate 51 failed: compiled index.html missing v159 Intensive Dictation token {tok!r}"
 
     sw_src = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
     m_sw51 = re.search(r'n3-studio-tutor-v(\d+)', sw_src)
-    assert m_sw51 and int(m_sw51.group(1)) >= 154, f"Gate 51 failed: sw.js cache must be >= v154, got {m_sw51}"
+    assert m_sw51 and int(m_sw51.group(1)) >= 159, f"Gate 51 failed: sw.js cache must be >= v159, got {m_sw51}"
 
     # Verify DICT: telemetry is cleanly isolated from quiz stats across all backend pipelines
     for fname in ("run_brain_algorithm.py", "sync_cloud_store.py", "daily_progress_researcher.py", "auto_author_daily_content.py"):
@@ -4302,6 +4302,76 @@ def test_v159_context_tokenizer_and_unified_quiz_voice_dock_guard() -> None:
     print("[PASS 66/66] v159 Context-Aware Viterbi Tokenizer + Unified Quiz/Vocab Voice Dock + Compact Icon Replay verified!")
 
 
+def test_v160_swipe_safe_tabs_instant_audio_sync_and_multi_blank_typing_guard() -> None:
+    """Gate 67 (v160): Guard OS app-switcher swipe-safe bottom tabs, 100% WYSIWYG instant-response 2-turn opt audio sync, pure-typing 1-3 multi-blank dictation (zero handwriting), and dead-whitespace elimination."""
+    html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    sw_src = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
+
+    # 1) Cache version >= v160
+    m_sw = re.search(r'n3-studio-tutor-v(\d+)', sw_src)
+    assert m_sw and int(m_sw.group(1)) >= 160, f"Gate 67 failed: sw.js cache must be >= v160, got {m_sw}"
+
+    # 2) Swipe-safe bottom tabs: ZERO eager pointerdown->switchMode + sessionStorage tab restore
+    assert "function bindSwipeSafeThumbTabs(" in html, "Gate 67 failed: missing bindSwipeSafeThumbTabs"
+    assert "function bindInstantThumbTabs(" not in html, "Gate 67 failed: eager pointerdown bindInstantThumbTabs must be removed"
+    assert "n3_active_mode_v1" in html, "Gate 67 failed: activeMode sessionStorage restore missing"
+    m_fn = re.search(r"function bindSwipeSafeThumbTabs\([\s\S]*?\n\}", html)
+    assert m_fn, "Gate 67 failed: could not locate bindSwipeSafeThumbTabs body"
+    assert "pointercancel" in m_fn.group(0) and "dy < -5" in m_fn.group(0), (
+        "Gate 67 failed: bindSwipeSafeThumbTabs must cancel tab switching on upward OS app-switcher swipe / pointercancel"
+    )
+
+    # 3) Zero retired handwriting canvas or kana-tile rack in compiled index.html
+    for forbidden in ('id="dict-hw-canvas"', 'class="dict-hw-pad"', 'id="dict-rack"', "拼假名", "buildHandwriteSvgHTML"):
+        assert forbidden not in html, f"Gate 67 failed: retired handwriting/tile token {forbidden!r} leaked into index.html"
+
+    # 4) Dead-whitespace elimination CSS & keyboard-open guard
+    for css_tok in (
+        "#tutor-view .stage-quiz .focal-space:has(.lis-micro-stage) > .quiz-focal",
+        "html.kb-open #tutor-view .stage-quiz .focal-space:has(.lis-micro-stage) > .quiz-focal",
+        'root.classList.toggle("kb-open"',
+    ):
+        assert css_tok in html, f"Gate 67 failed: missing balanced listening spacing token {css_tok!r}"
+
+    # 5) 100% of instant-response listening cards in audio/audio_manifest.json have matching opt MP3 files on disk
+    manifest = json.loads((BASE_DIR / "audio" / "audio_manifest.json").read_text(encoding="utf-8"))
+    checked_lp = 0
+    missing_opt_files = []
+    for k, v in manifest.items():
+        if not isinstance(v, dict) or not isinstance(v.get("listen_parts"), dict):
+            continue
+        lp = v["listen_parts"]
+        opts = lp.get("opts") or {}
+        if not opts:
+            continue
+        checked_lp += 1
+        for opt_txt, rel_url in opts.items():
+            clean_rel = str(rel_url or "").split("?", 1)[0].lstrip("./")
+            if not clean_rel or not (BASE_DIR / clean_rel).is_file():
+                missing_opt_files.append((k, opt_txt, rel_url))
+    assert checked_lp >= 40, f"Gate 67 failed: expected >=40 listen_parts entries, found {checked_lp}"
+    assert not missing_opt_files, f"Gate 67 failed: missing listening option MP3 files on disk: {missing_opt_files[:5]}"
+
+    # 6) Active listening cards with listen_parts in compiled DATA carry exact opt_durs for accurate Turn 2 scrubber duration
+    m_data = re.search(r"const DATA = (\{[\s\S]*?\});\n", html)
+    assert m_data, "Gate 67 failed: could not parse DATA JSON from index.html"
+    data_obj = json.loads(m_data.group(1))
+    lp_cards_checked = 0
+    for pt in data_obj.get("points") or []:
+        prim = pt.get("primary") or {}
+        lp = prim.get("listen_parts") or {}
+        if prim.get("is_listening") and isinstance(lp, dict) and lp.get("opts"):
+            lp_cards_checked += 1
+            opt_durs = lp.get("opt_durs") or {}
+            ans = prim.get("answer") or ""
+            assert ans in lp["opts"], f"Gate 67 failed: active listening card {prim.get('id')} answer missing from listen_parts.opts"
+            assert ans in opt_durs and float(opt_durs[ans]) >= 0.8, (
+                f"Gate 67 failed: active listening card {prim.get('id')} missing valid opt_durs[{ans!r}]: {opt_durs}"
+            )
+    assert lp_cards_checked >= 1, "Gate 67 failed: expected >=1 active listening card with listen_parts.opt_durs"
+    print(f"[PASS 67/67] v160 Swipe-Safe Bottom Tabs, 100% Instant-Response Opt Audio Sync ({checked_lp} cards, {lp_cards_checked} active opt_durs) & Pure-Typing Multi-Blank Dictation verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -4369,7 +4439,8 @@ def main() -> int:
     test_v157_retire_video_and_v51_sweetspot_radio_guard()
     test_v158_radio_live_ja_original_text_guard()
     test_v159_context_tokenizer_and_unified_quiz_voice_dock_guard()
-    print("[ALL PASS] tests_ci_guard.py 66/66 gates green!")
+    test_v160_swipe_safe_tabs_instant_audio_sync_and_multi_blank_typing_guard()
+    print("[ALL PASS] tests_ci_guard.py 67/67 gates green!")
     return 0
 
 

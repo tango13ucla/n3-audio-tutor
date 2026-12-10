@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-09",
-  "generated_at_pt": "2026-12-09 13:58 PT",
+  "generated_at_pt": "2026-12-10 00:28 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -34,19 +34,19 @@
       "label": "语法",
       "total": 190,
       "green": 16,
-      "wip": 49,
-      "wip2": 15,
+      "wip": 51,
+      "wip2": 16,
       "todo": 14,
-      "gray": 111,
+      "gray": 109,
       "graduated_yesterday": 1
     },
     "henkei": {
       "label": "活用",
       "total": 250,
       "green": 19,
-      "wip": 39,
+      "wip": 40,
       "wip2": 16,
-      "todo": 1,
+      "todo": 0,
       "gray": 191,
       "graduated_yesterday": 0
     },
@@ -62,11 +62,11 @@
     },
     "vocab": {
       "label": "词汇",
-      "total": 162,
-      "green": 71,
-      "wip": 51,
-      "wip2": 10,
-      "todo": 40,
+      "total": 178,
+      "green": 74,
+      "wip": 53,
+      "wip2": 9,
+      "todo": 51,
       "gray": 0,
       "graduated_yesterday": 1
     }
@@ -264,16 +264,16 @@
     "stage": 1,
     "code": "dictation_foundation",
     "label": "一阶 · 短句逐句精听",
-    "dict_ok": 7,
-    "dict_total": 13,
-    "dict_acc": 0.75,
-    "recent_n": 8,
+    "dict_ok": 11,
+    "dict_total": 33,
+    "dict_acc": 0.2,
+    "recent_n": 20,
     "next_goal_ok": 24,
     "next_goal_acc": 0.7,
     "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-09 13:58 PT",
+    "updated_at_pt": "2026-12-10 00:28 PT",
     "deep_chapters_7d": 18,
     "skimmed_chapters_7d": 2,
     "skipped_chapters_7d": 0,
@@ -382,10 +382,10 @@
     "vocab_spotlight": [
       "さっと",
       "象徴",
-      "省く",
       "諦める",
       "記憶",
-      "納得",
+      "断る",
+      "奪う",
       "慰める",
       "都合"
     ],
@@ -496,7 +496,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-09T13:58-0800"
+    "updated_at_pt": "2026-12-10T00:28-0800"
   },
   "daily_ledger": [
     {
@@ -608,7 +608,7 @@
     "grammar_fresh_pct": 75,
     "bounced_clean_count": 0,
     "bounced_clean": [],
-    "untouched_verbatim_repeat_count": 5,
+    "untouched_verbatim_repeat_count": 4,
     "untouched_listening_repeat_count": 0,
     "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",
@@ -617,13 +617,13 @@
   "variant_runway": {
     "verified": true,
     "safety_runway_target": 2,
-    "n3_exhausted_0_unseen": 14,
-    "n3_listening_under2": 6,
+    "n3_exhausted_0_unseen": 16,
+    "n3_listening_under2": 8,
     "n3_henkei_low_streak_under2": 4,
     "n2_upcoming_window_max_day": 25,
-    "n2_upcoming_under2": 3,
+    "n2_upcoming_under2": 5,
     "n2_long_listening_unseen": 14,
-    "n2_kanji_reading_unseen": 20,
+    "n2_kanji_reading_unseen": 18,
     "jpdeep_runway_days": 4,
     "status": "REFILL_QUEUED"
   }
