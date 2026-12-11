@@ -7426,6 +7426,19 @@
       "sched": {},
       "radioDone": 1796942570,
       "radioChapEng": "3:100:385:0:0:10,3:100:390:0:0:10"
+    },
+    "2026-12-11": {
+      "resetAt": 0,
+      "radioMaxSec": 0,
+      "radioPos": [
+        0,
+        0
+      ],
+      "radioSig": "",
+      "greenAt": {},
+      "retestAt": {},
+      "learning": {},
+      "sched": {}
     }
   },
   "masteryOverrides": {

@@ -1,7 +1,391 @@
 {
   "schema": "kyoto-sleep-library/1",
-  "updated_at": "2026-12-10T00:31:45-08:00",
+  "updated_at": "2026-12-11T04:07:49-08:00",
   "episodes": [
+    {
+      "date": "2026-12-11",
+      "slug": "rainy_night_train",
+      "story_id": "rainy_night_train_2026-12-09",
+      "night": 3,
+      "night_mode": "pure",
+      "night_label": "第3晚 纯日文",
+      "night_about": "前两晚已听熟，今晚安心只听日语",
+      "title_ja": "雨の 夜の 静かな 電車",
+      "title_zh": "雨夜的小电车",
+      "subtitle_zh": "靠窗坐着，听雨声慢慢到站",
+      "ambience": "soft_rain",
+      "outro_tail_sec": 90.0,
+      "voice": "Nanami+Xiaoxiao(silk)",
+      "voice_engine": "edge-silk/Nanami+Xiaoxiao",
+      "acts": [
+        {
+          "act": 1,
+          "name_ja": "夜の 駅",
+          "name_zh": "安静的车站"
+        },
+        {
+          "act": 2,
+          "name_ja": "窓の そと",
+          "name_zh": "窗外的灯光"
+        },
+        {
+          "act": 3,
+          "name_ja": "おうちへ",
+          "name_zh": "到站回家"
+        },
+        {
+          "act": 4,
+          "name_ja": "ゆっくり おやすみ",
+          "name_zh": "安心入睡"
+        }
+      ],
+      "timeline": [
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 11.0,
+          "end_sec": 15.37,
+          "text_ja": "こんばんは。今日も一日、おつかれさまでした。",
+          "hint_zh": "晚上好，今天工作辛苦了。"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 20.57,
+          "end_sec": 24.38,
+          "text_ja": "雨の夜です。静かな駅に来ました。",
+          "hint_zh": "雨夜里，来到安静的小车站。"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 29.57,
+          "end_sec": 34.2,
+          "text_ja": "電車が、ゆっくり来ました。中に入りましょう。",
+          "hint_zh": "一列温暖的电车慢慢进站了。"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 39.4,
+          "end_sec": 45.19,
+          "text_ja": "電車の中は、人が少ないです。席がたくさん空いています。",
+          "hint_zh": "车厢里人很少，座位都是空的。"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 50.39,
+          "end_sec": 55.07,
+          "text_ja": "窓の近くの席に座ります。とても静かです。",
+          "hint_zh": "选一个靠窗的位置坐下。"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 60.27,
+          "end_sec": 65.75,
+          "text_ja": "電車が、ゆっくり動き出します。やさしい音が聞こえます。",
+          "hint_zh": "电车轻轻开动了，声音很稳。"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 70.95,
+          "end_sec": 75.88,
+          "text_ja": "窓ガラスに、雨がついています。とてもきれいです。",
+          "hint_zh": "车窗上挂着小小的雨滴。"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 81.08,
+          "end_sec": 86.36,
+          "text_ja": "外には、町のあかりが見えます。オレンジ色の光です。",
+          "hint_zh": "窗外闪过一盏盏温暖的灯。"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 91.56,
+          "end_sec": 96.93,
+          "text_ja": "電車の中は、あたたかいです。少し眠くなりますね。",
+          "hint_zh": "电车里很暖和，一点也不冷。"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 102.13,
+          "end_sec": 107.43,
+          "text_ja": "ゆっくり座っています。今日はもう、考えなくていいですよ。",
+          "hint_zh": "靠着椅背，什么都不用想。"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 112.63,
+          "end_sec": 117.96,
+          "text_ja": "電車は、静かに走ります。とても安心する音です。",
+          "hint_zh": "一站又一站，电车稳稳地开着。"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 123.16,
+          "end_sec": 126.5,
+          "text_ja": "外の雨の音も、やさしく聞こえます。",
+          "hint_zh": "远处的雨声轻轻陪着你。"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 131.7,
+          "end_sec": 136.81,
+          "text_ja": "もうすぐ、うちの駅に着きます。ゆっくり立ち上がります。",
+          "hint_zh": "快到家附近那一站了。"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 142.01,
+          "end_sec": 145.34,
+          "text_ja": "電車を降ります。傘をさします。",
+          "hint_zh": "下了电车，撑起雨伞。"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 150.54,
+          "end_sec": 155.48,
+          "text_ja": "駅からうちまで、すぐ近くです。ゆっくり歩きます。",
+          "hint_zh": "从车站走回家只要几分钟。"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 160.68,
+          "end_sec": 165.96,
+          "text_ja": "うちに着きました。傘を置きます。部屋に入ります。",
+          "hint_zh": "回到家，收起雨伞，进屋。"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 171.16,
+          "end_sec": 175.1,
+          "text_ja": "顔を洗います。やわらかいパジャマを着ます。",
+          "hint_zh": "洗完脸，换上软软的睡衣。"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 180.3,
+          "end_sec": 185.08,
+          "text_ja": "部屋は静かであたたかいです。ベッドに入りましょう。",
+          "hint_zh": "房间里暖暖的，可以睡觉了。"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 190.28,
+          "end_sec": 194.65,
+          "text_ja": "こんばんは。今日も一日、おつかれさまでした。",
+          "hint_zh": "晚上好，今天工作辛苦了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 198.85,
+          "end_sec": 202.65,
+          "text_ja": "雨の夜です。静かな駅に来ました。",
+          "hint_zh": "雨夜里，来到安静的小车站。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 206.85,
+          "end_sec": 211.48,
+          "text_ja": "電車が、ゆっくり来ました。中に入りましょう。",
+          "hint_zh": "一列温暖的电车慢慢进站了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 215.68,
+          "end_sec": 221.47,
+          "text_ja": "電車の中は、人が少ないです。席がたくさん空いています。",
+          "hint_zh": "车厢里人很少，座位都是空的。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 225.67,
+          "end_sec": 230.35,
+          "text_ja": "窓の近くの席に座ります。とても静かです。",
+          "hint_zh": "选一个靠窗的位置坐下。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 234.55,
+          "end_sec": 240.02,
+          "text_ja": "電車が、ゆっくり動き出します。やさしい音が聞こえます。",
+          "hint_zh": "电车轻轻开动了，声音很稳。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 244.22,
+          "end_sec": 249.16,
+          "text_ja": "窓ガラスに、雨がついています。とてもきれいです。",
+          "hint_zh": "车窗上挂着小小的雨滴。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 253.36,
+          "end_sec": 258.64,
+          "text_ja": "外には、町のあかりが見えます。オレンジ色の光です。",
+          "hint_zh": "窗外闪过一盏盏温暖的灯。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 262.84,
+          "end_sec": 268.21,
+          "text_ja": "電車の中は、あたたかいです。少し眠くなりますね。",
+          "hint_zh": "电车里很暖和，一点也不冷。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 272.41,
+          "end_sec": 277.71,
+          "text_ja": "ゆっくり座っています。今日はもう、考えなくていいですよ。",
+          "hint_zh": "靠着椅背，什么都不用想。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 281.91,
+          "end_sec": 287.24,
+          "text_ja": "電車は、静かに走ります。とても安心する音です。",
+          "hint_zh": "一站又一站，电车稳稳地开着。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 291.44,
+          "end_sec": 294.78,
+          "text_ja": "外の雨の音も、やさしく聞こえます。",
+          "hint_zh": "远处的雨声轻轻陪着你。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 298.98,
+          "end_sec": 304.09,
+          "text_ja": "もうすぐ、うちの駅に着きます。ゆっくり立ち上がります。",
+          "hint_zh": "快到家附近那一站了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 308.29,
+          "end_sec": 311.62,
+          "text_ja": "電車を降ります。傘をさします。",
+          "hint_zh": "下了电车，撑起雨伞。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 315.82,
+          "end_sec": 320.76,
+          "text_ja": "駅からうちまで、すぐ近くです。ゆっくり歩きます。",
+          "hint_zh": "从车站走回家只要几分钟。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 324.96,
+          "end_sec": 330.24,
+          "text_ja": "うちに着きました。傘を置きます。部屋に入ります。",
+          "hint_zh": "回到家，收起雨伞，进屋。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 334.44,
+          "end_sec": 338.38,
+          "text_ja": "顔を洗います。やわらかいパジャマを着ます。",
+          "hint_zh": "洗完脸，换上软软的睡衣。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 342.58,
+          "end_sec": 347.36,
+          "text_ja": "部屋は静かであたたかいです。ベッドに入りましょう。",
+          "hint_zh": "房间里暖暖的，可以睡觉了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 18,
+          "act": 4,
+          "start_sec": 351.56,
+          "end_sec": 356.97,
+          "text_ja": "お布団に入ります。外で静かな雨が降っています。",
+          "hint_zh": "盖好被子，听着窗外的小雨。"
+        },
+        {
+          "idx": 19,
+          "act": 4,
+          "start_sec": 363.47,
+          "end_sec": 368.04,
+          "text_ja": "ゆっくり息を吸って。ゆっくり吐き出します。",
+          "hint_zh": "深吸一口气，再慢慢呼出来。"
+        },
+        {
+          "idx": 20,
+          "act": 4,
+          "start_sec": 374.54,
+          "end_sec": 380.53,
+          "text_ja": "体が、とてもあたたかいです。目が、静かに閉じます。",
+          "hint_zh": "全身越来越轻，越来越暖。"
+        },
+        {
+          "idx": 21,
+          "act": 4,
+          "start_sec": 387.03,
+          "end_sec": 394.04,
+          "text_ja": "もう、大丈夫ですよ。いい夢を見てください。おやすみなさい。",
+          "hint_zh": "安心睡吧，晚安。"
+        }
+      ],
+      "zh_share_pct": 0.0,
+      "duration_sec": 484.0,
+      "audio_file": "sleep_2026-12-11.mp3",
+      "audio_url": "./audio/sleep/sleep_2026-12-11.mp3",
+      "audio_sha": "c4cd04d809",
+      "mastered_at": "2026-12-11T04:07:49-08:00"
+    },
     {
       "date": "2026-12-10",
       "slug": "rainy_night_train",

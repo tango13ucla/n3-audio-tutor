@@ -1,12 +1,5 @@
 {
   "recent_days": {
-    "2026-11-20": [
-      "uchi6_s1_news_fallback",
-      "uchi6_s2a_300million_part1",
-      "uchi6_s2b_300million_part2",
-      "uchi6_s3a_momoe_part1",
-      "uchi6_s3b_momoe_part2"
-    ],
     "2026-11-21": [
       "uchi7_s1_news_fallback",
       "uchi7_s2a_tokiwaso_part1",
@@ -162,7 +155,12 @@
     "2026-12-10": [
       "n2_auto_20261210_2",
       "n2_auto_20261210_1"
+    ],
+    "2026-12-11": [
+      "n2_auto_20261211_2",
+      "n2_auto_20261211_1",
+      "n2_world_auto_20261211"
     ]
   },
-  "last_date": "2026-12-10"
+  "last_date": "2026-12-11"
 }

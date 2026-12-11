@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-11 02:02 PT",
+  "updated_at": "2026-12-11 04:05 PT",
   "exam_date": "2027-07-04",
-  "days_left": 206,
+  "days_left": 205,
   "target_score": "120+ / 180",
   "mocks": [
     {
@@ -25727,9 +25727,9 @@
     "経済": 1796888763
   },
   "daily_rituals": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "quiz_green": 0,
-    "radio_max_sec": 775,
+    "radio_max_sec": 0,
     "flash_seen": 0,
     "flash_target": 0,
     "flash_done": false,
@@ -25738,8 +25738,8 @@
     "ga_done": false,
     "ga_total_audited": 156
   },
-  "study_date": "2026-12-10",
-  "_baked_epoch": 1796983379,
+  "study_date": "2026-12-11",
+  "_baked_epoch": 1796990737,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -27670,7 +27670,7 @@
   },
   "phase": "n2_climb",
   "track_label": "N2",
-  "n2_day": 5,
+  "n2_day": 6,
   "is_travel_floor": false,
   "sla_telemetry": {
     "fossil_slips": {},
