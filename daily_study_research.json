@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-10",
-  "generated_at_pt": "2026-12-10 08:30 PT",
+  "generated_at_pt": "2026-12-11 02:02 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -275,7 +275,7 @@
     "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-10 08:30 PT",
+    "updated_at_pt": "2026-12-11 02:02 PT",
     "deep_chapters_7d": 18,
     "skimmed_chapters_7d": 1,
     "skipped_chapters_7d": 0,
@@ -350,13 +350,13 @@
     ],
     "deep_favorites": [
       "成都伊藤",
+      "五十五亿",
+      "地面诈骗",
       "三亿悬案",
       "时效成谜",
       "巅峰隐退",
       "常盘庄梦",
-      "松叶拉面",
-      "泡沫狂潮",
-      "新干线赌局"
+      "松叶拉面"
     ],
     "skipped_topics": []
   },
@@ -488,17 +488,17 @@
     "listening_taste": {
       "deep_favorites": [
         "成都伊藤",
+        "五十五亿",
+        "地面诈骗",
         "三亿悬案",
         "时效成谜",
         "巅峰隐退",
         "常盘庄梦",
-        "松叶拉面",
-        "泡沫狂潮",
-        "新干线赌局"
+        "松叶拉面"
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-10T08:30-0800"
+    "updated_at_pt": "2026-12-11T02:02-0800"
   },
   "daily_ledger": [
     {

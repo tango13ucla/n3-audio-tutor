@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-10 08:30 PT",
+  "updated_at_pt": "2026-12-11 02:02 PT",
   "study_date": "2026-12-10",
   "days_tracked": 27,
   "summary_7d": {
@@ -22,13 +22,13 @@
   "taste_profile": {
     "deep_favorites": [
       "成都伊藤",
+      "五十五亿",
+      "地面诈骗",
       "三亿悬案",
       "时效成谜",
       "巅峰隐退",
       "常盘庄梦",
-      "松叶拉面",
-      "泡沫狂潮",
-      "新干线赌局"
+      "松叶拉面"
     ],
     "skipped_topics": []
   },
@@ -667,12 +667,12 @@
       "date": "2026-12-10",
       "radio_chapters": {
         "total": 2,
-        "deep": 0,
+        "deep": 2,
         "skimmed": 0,
         "skipped": 0,
-        "unheard": 2,
-        "real_min": 0.0,
-        "has_exact_telemetry": false
+        "unheard": 0,
+        "real_min": 12.9,
+        "has_exact_telemetry": true
       },
       "jp_video": {
         "status": "unheard",
@@ -3688,15 +3688,15 @@
         "2026-12-10"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 385,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_auto_20261210_1": {
       "story_id": "n2_auto_20261210_1",
@@ -3713,15 +3713,15 @@
         "2026-12-10"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 390,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     }
   }
 }

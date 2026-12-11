@@ -1,58 +1,16 @@
 {
-  "closed_study_day": "2026-12-09",
+  "closed_study_day": "2026-12-10",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-10T08:29:28-08:00",
-  "day_events_count": 424,
+  "summarized_at_pt": "2026-12-11T02:02:02-08:00",
+  "day_events_count": 64,
   "missed_or_unsure_points": [
     "行く",
     "词汇 常識",
     "経緯",
     "象徴",
-    "语法 〜にしたがって",
-    "せっかく",
-    "すっきり",
-    "そっくり",
-    "ぎりぎり",
-    "徹底",
-    "発見",
-    "現象",
-    "実施",
-    "台所",
-    "圧倒",
-    "執着",
-    "執筆",
-    "基準",
-    "妥協",
-    "出世",
-    "〜限り（は）",
-    "勉強法",
-    "資格",
-    "N3L-281",
-    "待ち合わせ",
-    "混んで",
-    "N3L-368",
-    "正解"
+    "语法 〜にしたがって"
   ],
-  "missed_vocab_words": [
-    "そっくり",
-    "せっかく",
-    "すっきり",
-    "ぎりぎり",
-    "徹底",
-    "発見",
-    "現象",
-    "実施",
-    "台所",
-    "圧倒",
-    "執着",
-    "執筆",
-    "基準",
-    "妥協",
-    "影響",
-    "整備",
-    "制度",
-    "政策"
-  ],
+  "missed_vocab_words": [],
   "external_ai_summary": {
     "chatgpt": {
       "days": 8,
@@ -425,13 +383,7 @@
     }
   ],
   "looked_up_expressions": [
-    "chatgpt_pit",
-    "VAR14-H34",
-    "N2G-007",
-    "N2G-015",
-    "VAR14-L40",
-    "VAR15-L39",
-    "VAR14-L41"
+    "chatgpt_pit"
   ],
   "looked_up_words_count": 82,
   "top_looked_up_words": [
@@ -638,12 +590,12 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-10 08:29 PT",
-    "deep_chapters_7d": 18,
+    "updated_at_pt": "2026-12-11 02:02 PT",
+    "deep_chapters_7d": 19,
     "skimmed_chapters_7d": 1,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 22,
-    "real_listened_min_7d": 164.8,
+    "unheard_chapters_7d": 17,
+    "real_listened_min_7d": 171.0,
     "encore_queue_top5": [
       {
         "mode": "full_encore",
@@ -655,7 +607,7 @@
         "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
         "last_aired": "2026-12-06",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -668,7 +620,7 @@
         "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -681,7 +633,7 @@
         "title": "穷出来的世界神技：一九五六大野耐一逛美国超市，悟出改写工业史的「看板方式」",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -694,7 +646,7 @@
         "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
         "last_aired": "2026-12-04",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -707,19 +659,19 @@
         "title": "一九三三年 Bruno Taut 流亡日本初见桂离宫泪流满面：结构诚实与留白比例",
         "last_aired": "2026-12-04",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
       "成都伊藤",
-      "浅间山庄",
       "三亿悬案",
       "时效成谜",
       "巅峰隐退",
       "常盘庄梦",
       "松叶拉面",
-      "泡沫狂潮"
+      "泡沫狂潮",
+      "新干线赌局"
     ],
     "skipped_topics": []
   },
