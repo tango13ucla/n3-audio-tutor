@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796942646,
+  "updatedAt": 1796967316,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -7416,8 +7416,8 @@
       "resetAt": 0,
       "radioMaxSec": 775,
       "radioPos": [
-        0,
-        1796942646
+        767,
+        1796967316
       ],
       "radioSig": "8f8cc8b2",
       "greenAt": {},
@@ -7425,7 +7425,7 @@
       "learning": {},
       "sched": {},
       "radioDone": 1796942570,
-      "radioChapEng": "3:100:385:0:0:10,3:100:388:0:0:10"
+      "radioChapEng": "3:100:385:0:0:10,3:100:390:0:0:10"
     }
   },
   "masteryOverrides": {
