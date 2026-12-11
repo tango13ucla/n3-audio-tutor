@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1796919056,
+  "updatedAt": 1796942646,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -7291,7 +7291,7 @@
       "radioMaxSec": 1639,
       "radioPos": [
         1620,
-        1796883642
+        1796919065
       ],
       "radioSig": "361d2a37",
       "greenAt": {
@@ -7414,16 +7414,18 @@
     },
     "2026-12-10": {
       "resetAt": 0,
-      "radioMaxSec": 0,
+      "radioMaxSec": 775,
       "radioPos": [
         0,
-        0
+        1796942646
       ],
-      "radioSig": "",
+      "radioSig": "8f8cc8b2",
       "greenAt": {},
       "retestAt": {},
       "learning": {},
-      "sched": {}
+      "sched": {},
+      "radioDone": 1796942570,
+      "radioChapEng": "3:100:385:0:0:10,3:100:388:0:0:10"
     }
   },
   "masteryOverrides": {
@@ -11604,38 +11606,6 @@
       "choice": "记词:没记住",
       "correct": "false",
       "ask_again": "false",
-      "ts": "2026-12-09T06:08:28.000Z"
-    },
-    {
-      "id": "VC-いつの間にか",
-      "point": "いつの間にか",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-09T06:08:34.000Z"
-    },
-    {
-      "id": "VC-うっかり",
-      "point": "うっかり",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-09T06:08:36.000Z"
-    },
-    {
-      "id": "VC-象徴",
-      "point": "象徴",
-      "choice": "记词:记住",
-      "correct": "true",
-      "ask_again": "false",
-      "ts": "2026-12-09T06:08:38.000Z"
-    },
-    {
-      "id": "VC-いっそ",
-      "point": "いっそ",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
       "ts": "2026-12-09T06:08:40.000Z"
     },
     {
@@ -13997,6 +13967,38 @@
       "correct": "true",
       "ask_again": "false",
       "ts": "2026-12-10T07:52:32.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_auto_20261210_2",
+      "point": "五十五亿",
+      "choice": "略听(8%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-10T22:28:42.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_auto_20261210_2",
+      "point": "五十五亿",
+      "choice": "认真听(72%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-10T22:32:47.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_auto_20261210_1",
+      "point": "地面诈骗",
+      "choice": "略听(8%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-10T22:35:07.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_auto_20261210_1",
+      "point": "地面诈骗",
+      "choice": "认真听(72%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-10T22:42:07.000Z"
     }
   ]
 }
