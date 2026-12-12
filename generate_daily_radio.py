@@ -2963,9 +2963,25 @@ async def main():
     story_by_id = {st["id"]: st for st in candidate_pool}
 
     # If today_str already has a Uchi volume assigned in radio_history.json, keep that cohesive volume
-    # (auto-including all sibling chapters of the same uchiN_ volume and stripping stray non-Uchi story_* tails)
+    # (unless FORCE_RADIO_REGEN=1 or fresh Day 4+ N2 auto salon chapters are available to replace an uchi fallback!)
+    _day_compact = today_str.replace("-", "")
+    _n2_auto_acts = sorted(
+        [
+            st for st in candidate_pool
+            if str(st.get("id") or "").startswith(f"n2_auto_{_day_compact}_")
+            and not _is_world_finale_story(st)
+        ],
+        key=lambda s: str(s.get("id") or ""),
+    )
+    _n2_auto_worlds = [
+        st for st in candidate_pool
+        if str(st.get("id") or "").startswith(f"n2_world_auto_{_day_compact}")
+    ]
+    _force_regen = os.environ.get("FORCE_RADIO_REGEN") == "1"
+    _has_fresh_n2_auto = _phase_info.get("phase") in ("n2_climb", "n1_sprint") and len(_n2_auto_acts) >= 2
+
     pinned_today_ids: list[str] = []
-    if os.path.exists(RADIO_HISTORY_PATH):
+    if not _force_regen and not _has_fresh_n2_auto and os.path.exists(RADIO_HISTORY_PATH):
         try:
             _rh = json.load(open(RADIO_HISTORY_PATH, encoding="utf-8")).get("recent_days") or {}
             _tids = [str(x) for x in (_rh.get(today_str) or []) if x]
@@ -2988,17 +3004,6 @@ async def main():
         except Exception:
             pinned_today_ids = []
 
-    _day_compact = today_str.replace("-", "")
-    _n2_auto_acts = [
-        st for st in candidate_pool
-        if str(st.get("id") or "").startswith(f"n2_auto_{_day_compact}_")
-        and not _is_world_finale_story(st)
-    ]
-    _n2_auto_worlds = [
-        st for st in candidate_pool
-        if str(st.get("id") or "").startswith(f"n2_world_auto_{_day_compact}")
-    ]
-
     if _n2_radio_bundle and _n2_radio_bundle.get("stories") and not pinned_today_ids:
         _n2_acts = list(_n2_radio_bundle["stories"])
         _n2_meta_dict = _n2_radio_bundle.get("metadata") or {}
@@ -3009,7 +3014,7 @@ async def main():
             elif any(st.get("is_news_slot") for st in _n2_acts):
                 _n2_acts = [live_news_story] + [st for st in _n2_acts if not st.get("is_news_slot")]
         selected_stories = _n2_acts
-    elif _phase_info.get("phase") in ("n2_climb", "n1_sprint") and len(_n2_auto_acts) >= 2 and not pinned_today_ids:
+    elif _has_fresh_n2_auto and not pinned_today_ids:
         # Day 4+ automated N2/N1 pedagogy-anchored episode (`n2_auto_{YYYYMMDD}_1..4` + live news & world finale)
         # If private Gemini bridge has NOT already woven an Encore gem today, rescue 1 completely unheard
         # high-craft masterpiece pair (e.g. Ukiyo-e/Katsura, Seikan, Toyota Kanban, Kaiten-Sushi, or N2 flagship)

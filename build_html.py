@@ -3099,7 +3099,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 12:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v160"
+SW_CACHE_NAME = "n3-studio-tutor-v162"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -32865,6 +32865,10 @@ function switchMode(m, autoPlayRadio) {
   if (m === activeMode && m === lastThumbPointerMode && (performance.now() - lastThumbPointerSwitchAt) < 900) {
     return;
   }
+  if (typeof pendingEditionReload !== "undefined" && pendingEditionReload && typeof pendingEditionIsNewDay !== "undefined" && pendingEditionIsNewDay && typeof radioPlayer !== "undefined" && radioPlayer.paused && !activeKind) {
+    flushPendingEditionReload(true);
+    return;
+  }
   const _zt = document.getElementById("zb-toast");
   if (_zt && m !== activeMode) _zt.classList.remove("show");
   if (m === "radio" && activeMode === "radio" && radioReviewOpen) {
@@ -42096,10 +42100,19 @@ window.addEventListener("hashchange", () => {
 
 let editionCheckBusy = false;
 let pendingEditionReload = false;
+let pendingEditionIsNewDay = false;
+let pendingEditionTargetKey = "";
 let pendingEditionVerTag = "";
 let lastEditionCheckMs = 0;
 
-function reloadFreshEdition(verTag) {
+function reloadFreshEdition(verTag, targetKey) {
+  if (targetKey) {
+    try {
+      const stampVal = `${targetKey}@${Date.now()}`;
+      sessionStorage.setItem("n3_edition_reload", stampVal);
+      localStorage.setItem("n3_edition_reload", stampVal);
+    } catch (e) {}
+  }
   persistRadioPositionNow(true);
   let done = false;
   const go = () => {
@@ -42120,21 +42133,24 @@ function flushPendingEditionReload(allowDuringActiveRadioSession) {
   if (!pendingEditionReload) return;
   // Never reload while backgrounded/screen-off or during an active study/audio turn
   if (document.visibilityState !== "visible") return;
-  if (!allowDuringActiveRadioSession && typeof radioHasPlayedOnce !== "undefined" && radioHasPlayedOnce) return;
+  const allowForNewDay = Boolean(pendingEditionIsNewDay && radioPlayer.paused);
+  if (!allowDuringActiveRadioSession && !allowForNewDay && typeof radioHasPlayedOnce !== "undefined" && radioHasPlayedOnce) return;
   const gpodBusy = typeof gpodPlayer !== "undefined" && !gpodPlayer.paused;
   const sleepBusy = typeof sleepPlayer !== "undefined" && !sleepPlayer.paused;
   const jpdeepBusy = typeof jpdeepPlayer !== "undefined" && !jpdeepPlayer.paused;
   if (!activeKind && radioPlayer.paused && !gpodBusy && !sleepBusy && !jpdeepBusy) {
     const vTag = pendingEditionVerTag;
+    const tKey = pendingEditionTargetKey;
     pendingEditionReload = false;
-    reloadFreshEdition(vTag);
+    pendingEditionIsNewDay = false;
+    reloadFreshEdition(vTag, tKey);
   }
 }
 radioPlayer.addEventListener("ended", () => setTimeout(() => flushPendingEditionReload(true), 400));
 
 function checkNewDailyEdition(forceNow) {
   const nowMs = Date.now();
-  if (!forceNow && lastEditionCheckMs && (nowMs - lastEditionCheckMs) < 180000) return;
+  if (!forceNow && lastEditionCheckMs && (nowMs - lastEditionCheckMs) < 120000) return;
   lastEditionCheckMs = nowMs;
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.getRegistration().then(reg => { if (reg) reg.update().catch(() => {}); }).catch(() => {});
@@ -42166,10 +42182,11 @@ function checkNewDailyEdition(forceNow) {
       try {
         const prev = sessionStorage.getItem("n3_edition_reload") || localStorage.getItem("n3_edition_reload") || "";
         const parts = prev.split("@");
-        if (parts[0] === targetKey && (Date.now() - Number(parts[1] || 0)) < 300000) return;
+        if (parts[0] === targetKey && (Date.now() - Number(parts[1] || 0)) < 180000) return;
       } catch (e) {}
       // Preflight-verify that index.html on the CDN actually has the new version BEFORE ever reloading (zero reload loops!)
-      const verTag = remoteCacheVer || ((rm && rm.date) || "fresh");
+      const sigShort = String((rm && rm.script_sig) || "").slice(0, 8);
+      const verTag = `${remoteCacheVer || curCacheVer || "fresh"}_${(rm && rm.date) || "day"}${sigShort ? "_" + sigShort : ""}`;
       return fetch("./index.html?v=" + encodeURIComponent(verTag) + "&_=" + Date.now(), { cache: "no-store" })
         .then(res => (res && res.ok ? res.text().then(txt => ({ res, txt })) : null))
         .then(pack => {
@@ -42187,16 +42204,18 @@ function checkNewDailyEdition(forceNow) {
               ).catch(() => {})
             : Promise.resolve();
           return cachePrime.then(() => {
-            try {
-              const stampVal = `${targetKey}@${Date.now()}`;
-              sessionStorage.setItem("n3_edition_reload", stampVal);
-              localStorage.setItem("n3_edition_reload", stampVal);
-            } catch (e) {}
             pendingEditionVerTag = verTag;
+            pendingEditionTargetKey = targetKey;
+            pendingEditionIsNewDay = Boolean(isNewerDay || isNewerAudio);
             const radioSessionLive = typeof radioHasPlayedOnce !== "undefined" && radioHasPlayedOnce;
-            // Only auto-reload immediately at cold open before user started interacting; otherwise wait until next app resume
-            if (!userInteractedThisSession && document.visibilityState === "visible" && !activeKind && radioPlayer.paused && !radioSessionLive) {
-              reloadFreshEdition(verTag);
+            const gpodBusy = typeof gpodPlayer !== "undefined" && !gpodPlayer.paused;
+            const sleepBusy = typeof sleepPlayer !== "undefined" && !sleepPlayer.paused;
+            const jpdeepBusy = typeof jpdeepPlayer !== "undefined" && !jpdeepPlayer.paused;
+            const allAudioPaused = radioPlayer.paused && !gpodBusy && !sleepBusy && !jpdeepBusy;
+            // Reload immediately when a newer calendar day (or refreshed episode) is ready and audio is paused,
+            // or at cold open before interaction. Never interrupt actively playing audio!
+            if (document.visibilityState === "visible" && !activeKind && allAudioPaused && (isNewerDay || (!userInteractedThisSession && !radioSessionLive))) {
+              reloadFreshEdition(verTag, targetKey);
             } else {
               pendingEditionReload = true;
             }
@@ -42216,10 +42235,10 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
     tryLockPortrait();
     const awayMs = lastHiddenAtMs ? (Date.now() - lastHiddenAtMs) : 0;
-    if (pendingEditionReload && awayMs > 90000 && radioPlayer.paused && (!radioHasPlayedOnce || (Date.now() - lastRadioPauseMs) > 90000)) {
+    if (pendingEditionReload && radioPlayer.paused && (pendingEditionIsNewDay || (awayMs > 15000 && (!radioHasPlayedOnce || (Date.now() - lastRadioPauseMs) > 15000)))) {
       flushPendingEditionReload(true);
     }
-    checkNewDailyEdition(false);
+    checkNewDailyEdition(awayMs > 60000);
     pullCloudSync(true);
     connectCloudSSE();
     if (activeMode === "body" && window.ZB) window.ZB.onResume();
@@ -46287,14 +46306,19 @@ if (pts23.length >= 2) {
     throw new Error('Self-test 23 failed: live SSE hijacked active quiz or shuffled choices under thumb: ' + JSON.stringify({ curAfter23, expected: pA23.id, cBefore23, cAfter23 }));
   }
 }
+const h23Synth = sb.formatQuizPromptHTML('雨が降った（　　）。', null);
+if (!h23Synth.includes('<span class="quiz-blank-unit"><span class="quiz-blank" aria-label="空栏"></span>。</span>')) {
+  throw new Error('Self-test 23 failed: formatQuizPromptHTML did not glue trailing Japanese period to quiz-blank via .quiz-blank-unit: ' + h23Synth.slice(0, 320));
+}
 const g38Pt23 = (data20.points || []).find(p => p && p.primary && !p.primary.is_listening && /（[\s\u3000]*）。/.test(String(p.primary.prompt || '')));
 if (g38Pt23) {
   sb.setupCurrentTurn(g38Pt23.id);
   vm.runInNewContext('viewStage = "quiz";', sb);
   sb.renderTutor();
+  const activePrompt23 = vm.runInNewContext('(activeQuizObj && activeQuizObj.prompt) || ""', sb);
   const h23 = (els['voice-card'] && els['voice-card'].innerHTML) || '';
-  // v161: only judge period-gluing when the quiz blank actually rendered (some days/sim dates route this point to a teach/listen stage)
-  if (h23.includes('class="quiz-blank"') && !h23.includes('<span class="quiz-blank-unit"><span class="quiz-blank" aria-label="空栏"></span>。</span>')) {
+  // v162: only judge period-gluing on the live card when the rendered variant prompt itself ends with （　　）。
+  if (/（[\s\u3000]*）。/.test(String(activePrompt23)) && h23.includes('class="quiz-blank"') && !h23.includes('<span class="quiz-blank-unit"><span class="quiz-blank" aria-label="空栏"></span>。</span>')) {
     throw new Error('Self-test 23 failed: trailing Japanese period not glued to quiz-blank via .quiz-blank-unit: ' + h23.slice(0, 320));
   }
 }

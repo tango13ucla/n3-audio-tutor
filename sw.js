@@ -1,6 +1,6 @@
-const CACHE_NAME = "n3-studio-tutor-v160";
+const CACHE_NAME = "n3-studio-tutor-v162";
 const IMMUTABLE_CACHE = "zen-immutable-v1";
-const BUILD_STAMP = "2026-12-12_70a527de4242eb_04abb12c_878fac_f2a5558c";
+const BUILD_STAMP = "2026-12-12_70a527de4242eb_04abb12c_878fac_cf1487f0";
 const CORE_SHELL = [
   "./",
   "./index.html",
@@ -112,16 +112,44 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // 0ms Instant Launch (Stale-While-Revalidate) for HTML shell & manifest + silent background refresh
+  // Fast Network-First (2.2s timeout -> offline cache fallback) for HTML document navigation so daily updates appear on first paint; SWR for manifest
   const isDocNav = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+  if (isDocNav) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async cache => {
+        const netFetch = fetch("./index.html", { cache: "no-cache" })
+          .then(res => {
+            if (res && res.status === 200) {
+              cache.put("./index.html", res.clone()).catch(() => {});
+              cache.put("./", res.clone()).catch(() => {});
+              return res;
+            }
+            return null;
+          })
+          .catch(() => null);
+        const cached = await cache.match("./index.html", { ignoreSearch: true });
+        if (!cached) {
+          const fresh = await netFetch;
+          if (fresh) return fresh;
+          return fetch(req);
+        }
+        const timer = new Promise(resolve => setTimeout(() => resolve(null), 2200));
+        const winner = await Promise.race([netFetch, timer]);
+        if (winner) return winner;
+        event.waitUntil(netFetch);
+        return cached;
+      })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.open(CACHE_NAME).then(async cache => {
-      const matchKey = isDocNav ? "./index.html" : req;
-      const cached = await cache.match(matchKey, { ignoreSearch: isDocNav });
-      const netFetch = fetch(isDocNav ? "./index.html" : req, { cache: "no-cache" })
+      const cached = await cache.match(req);
+      const netFetch = fetch(req, { cache: "no-cache" })
         .then(res => {
           if (res && res.status === 200) {
-            cache.put(matchKey, res.clone()).catch(() => {});
+            cache.put(req, res.clone()).catch(() => {});
           }
           return res;
         })

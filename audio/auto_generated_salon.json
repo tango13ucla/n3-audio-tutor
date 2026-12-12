@@ -135,7 +135,8 @@
         "gender": "M",
         "kind": "n2_study"
       }
-    ]
+    ],
+    "catalog_topic_id": "wfj_39_lee_kuan_yew_east_asia_modernity"
   },
   {
     "id": "n2_auto_20261211_2",
@@ -231,7 +232,8 @@
         "gender": "M",
         "kind": "n2_study"
       }
-    ]
+    ],
+    "catalog_topic_id": "pm_101_sekisui_house_jimenshi_2017"
   },
   {
     "id": "n2_auto_20261211_1",
@@ -339,7 +341,8 @@
         "gender": "M",
         "kind": "quote"
       }
-    ]
+    ],
+    "catalog_topic_id": "pm_101_sekisui_house_jimenshi_2017"
   },
   {
     "id": "n2_world_auto_20261210",
@@ -472,7 +475,8 @@
         "gender": "M",
         "kind": "n2_study"
       }
-    ]
+    ],
+    "catalog_topic_id": "wfj_39_lee_kuan_yew_east_asia_modernity"
   },
   {
     "id": "n2_auto_20261210_2",
@@ -603,7 +607,8 @@
         "gender": "M",
         "kind": "n2_study"
       }
-    ]
+    ],
+    "catalog_topic_id": "pm_101_sekisui_house_jimenshi_2017"
   },
   {
     "id": "n2_auto_20261210_1",
@@ -742,6 +747,7 @@
         "gender": "M",
         "kind": "n2_study"
       }
-    ]
+    ],
+    "catalog_topic_id": "pm_101_sekisui_house_jimenshi_2017"
   }
 ]

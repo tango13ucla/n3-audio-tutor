@@ -1,7 +1,7 @@
 {
   "schema": "n3-tutor-prefs/3",
-  "generated_at": "2026-12-12T04:05-0800",
-  "exam_date": "2027-07-04",
+  "generated_at": "2026-12-12T15:05-0800",
+  "exam_date": "2026-12-06",
   "daily_load": {
     "2026-12-02": {
       "load": "light",

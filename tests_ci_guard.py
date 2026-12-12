@@ -4372,6 +4372,71 @@ def test_v160_swipe_safe_tabs_instant_audio_sync_and_multi_blank_typing_guard() 
     print(f"[PASS 67/67] v160 Swipe-Safe Bottom Tabs, 100% Instant-Response Opt Audio Sync ({checked_lp} cards, {lp_cards_checked} active opt_durs) & Pure-Typing Multi-Blank Dictation verified!")
 
 
+def test_v162_pwa_fresh_launch_topic_dedup_and_v51_validator_guard() -> None:
+    """Gate 68 (v162): Guard Fast Network-First SW HTML nav, stale-day auto-refresh, semantic/ID topic dedup, and v51 bilingual anchor validation."""
+    sw_txt = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    m_sw = re.search(r'SW_CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', bh_txt)
+    assert m_sw and int(m_sw.group(1)) >= 162, f"Gate 68 failed: SW_CACHE_NAME must be >= v162, got {m_sw}"
+    assert "Promise.race([netFetch, timer])" in sw_txt, "Gate 68 failed: sw.js must use Fast Network-First with timeout for HTML doc nav!"
+    assert "pendingEditionIsNewDay" in bh_txt, "Gate 68 failed: build_html.py missing stale-day auto-refresh guard!"
+
+    import daily_news_salon_gen as dnsg
+    import auto_author_daily_content as aadc
+
+    # v51 story with >=2 bilingual n2_quote_anchors must pass without needing literal '日语' repeated twice in Chinese chat
+    sample_v51 = {
+        "id": "n2_auto_20261212_1",
+        "title": "东京台传奇",
+        "n2_quote_anchors": [
+            {"kind": "n2_study", "after_turn_contains": "淡定", "ja": "地震が起きても放送を続けざるを得ない。", "zh": "哪怕地震了也只能继续播。", "gender": "M"},
+            {"kind": "quote", "after_turn_contains": "经费", "ja": "予算がないからこそ工夫が生まれる。", "zh": "正因为没预算才逼出好点子。", "gender": "F"},
+        ],
+        "turns": [
+            ("W", "咱们今天聊一个特别淡定的电视台，叫东京电视台。"),
+            ("D", "其实你想想看啊，别家大台都在切特别新闻，他们照样放动画片。"),
+            ("X", "不不不，我的问题是，没经费反而成了他们最大的护城河，对不对？"),
+            ("W", "当年台长就是咬着牙把钱省下来，专门拍深夜里一个人吃饭的戏。"),
+            ("D", "结果松重丰演的五郎一吃就吃了十几年，把全亚洲的深夜观众都看饿了。"),
+            ("X", "而且你看他们做节目从来不装高大上，专拍街头普通人最真实的活法。"),
+            ("W", "这就叫穷则思变，越是预算捉襟见肘，越能逼出让人拍案叫绝的奇招。"),
+            ("D", "某种程度上讲，这种反其道而行之的韧劲，正是日本电视史最迷人的地方。"),
+        ],
+    }
+    ok_v51, diag_v51 = dnsg.diagnose_generated_story(sample_v51, require_light_explain=True, min_chars=120)
+    assert ok_v51, f"Gate 68 failed: valid v51 story with >=2 bilingual anchors rejected: {diag_v51}"
+
+    bad_glue = dict(sample_v51, turns=list(sample_v51["turns"]) + [("W", "这就是東京の故事啊。")])
+    ok_bad, diag_bad = dnsg.diagnose_generated_story(bad_glue, require_light_explain=True, min_chars=120)
+    assert not ok_bad and "kanji glued to kana" in diag_bad, f"Gate 68 failed: expected kanji-kana diagnostic, got ({ok_bad}, {diag_bad})"
+
+    # Semantic + catalog_topic_id dedup must permanently exclude already-aired 地面师 & 李光耀 topics without over-filtering!
+    assert aadc._topic_already_covered(
+        "pm_101_sekisui_house_jimenshi_2017",
+        "五十五亿地面师",
+        "积水房屋五十五亿日元「地面师」惊天骗局：假老太太与假护照如何戏耍日本建筑巨头",
+        set(),
+        ["五十五亿日元地面师骗局：假老太太戏耍建筑巨头"],
+    ), "Gate 68 failed: semantic dedup missed 地面师 repeat!"
+    assert not aadc._topic_already_covered(
+        "pm_999_synthetic_fresh",
+        "冷门新题",
+        "从未播过的合成校验专题：东京老书店与活字印刷匠人",
+        set(),
+        ["五十五亿日元地面师骗局：假老太太戏耍建筑巨头"],
+    ), "Gate 68 failed: semantic dedup falsely blocked unrelated fresh topic!"
+    unused_pm = aadc._load_unused_public_memory_topics_with_ids(set(), set())
+    unused_pm_ids = {x[3] for x in unused_pm}
+    assert "pm_101_sekisui_house_jimenshi_2017" not in unused_pm_ids, "Gate 68 failed: already-aired 地面师 topic leaked back into unused pool!"
+    assert len(unused_pm_ids) >= 20, f"Gate 68 failed: topic dedup over-filtered public memory catalog ({len(unused_pm_ids)} left)!"
+
+    unused_wp = aadc._load_unused_world_topics_with_ids(set(), set())
+    unused_wp_ids = {x[3] for x in unused_wp}
+    assert "wfj_39_lee_kuan_yew_east_asia_modernity" not in unused_wp_ids, "Gate 68 failed: already-aired Lee Kuan Yew topic leaked back into unused pool!"
+    assert len(unused_wp_ids) >= 10, f"Gate 68 failed: topic dedup over-filtered world catalog ({len(unused_wp_ids)} left)!"
+    print(f"[PASS 68/68] v162 Fast Network-First PWA Fresh Launch, Stale-Day Auto-Refresh, Semantic Topic Dedup ({len(unused_pm)}/{len(unused_wp)} fresh) & v51 Diagnostic Validator verified!")
+
+
 def main() -> int:
     test_all_python_files_syntax_and_names()
     test_apply_practice_logs_all_event_types()
@@ -4440,7 +4505,8 @@ def main() -> int:
     test_v158_radio_live_ja_original_text_guard()
     test_v159_context_tokenizer_and_unified_quiz_voice_dock_guard()
     test_v160_swipe_safe_tabs_instant_audio_sync_and_multi_blank_typing_guard()
-    print("[ALL PASS] tests_ci_guard.py 67/67 gates green!")
+    test_v162_pwa_fresh_launch_topic_dedup_and_v51_validator_guard()
+    print("[ALL PASS] tests_ci_guard.py 68/68 gates green!")
     return 0
 
 

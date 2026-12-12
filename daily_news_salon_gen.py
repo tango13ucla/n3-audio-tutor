@@ -251,8 +251,11 @@ def _strip_json_fence(text: str) -> str:
 _DIGIT_ZH = str.maketrans("0123456789", "零一二三四五六七八九")
 
 
+_FULLWIDTH_DIGIT_ZH = str.maketrans("０１２３４５６７８９", "零一二三四五六七八九")
+
+
 def _sanitize_generated_turns(turns: list) -> list[tuple[str, str]]:
-    """Lightly normalize harmless LLM formatting slips (em-dashes, digits, Katakana spacing) without masking Kanji+Hiragana errors."""
+    """Lightly normalize harmless LLM formatting slips (em-dashes, digits, Katakana spacing, banned translits) without masking Kanji+Hiragana errors."""
     cleaned: list[tuple[str, str]] = []
     for entry in turns or []:
         if not isinstance(entry, (list, tuple)) or len(entry) != 2:
@@ -261,6 +264,10 @@ def _sanitize_generated_turns(turns: list) -> list[tuple[str, str]]:
         txt = str(entry[1]).strip()
         txt = txt.replace("——", "，").replace("—", "，")
         txt = re.sub(r"哈哈+", "哎呀", txt)
+        txt = txt.replace("噗嗤", "笑出声").replace("噗", "哎")
+        txt = txt.replace("人工智能", "AI").replace("油管", "YouTube").replace("脸书", "Facebook")
+        txt = txt.replace("蓝光二极管", "蓝光 LED").replace("发光二极管", "LED")
+        txt = txt.translate(_FULLWIDTH_DIGIT_ZH)
         txt = re.sub(r"(\d+)%", lambda m: "百分之" + m.group(1).translate(_DIGIT_ZH), txt)
         txt = re.sub(r"(?<![A-Za-z-])\d+(?![A-Za-z])", lambda m: m.group(0).translate(_DIGIT_ZH), txt)
         txt = re.sub(r"([\u4e00-\u9fff])([\u30a0-\u30ff])", r"\1 \2", txt)
@@ -277,46 +284,65 @@ BANNED_AWKWARD_TRANSLIT_RE = re.compile(
 )
 
 
-def validate_generated_story(st: dict, require_light_explain: bool = True, min_chars: int = 0) -> bool:
+def diagnose_generated_story(st: dict, require_light_explain: bool = True, min_chars: int = 0) -> tuple[bool, str]:
+    """Validate an auto-authored 《锵锵》 chapter and return (ok, diagnostic_reason)."""
     if not isinstance(st, dict):
-        return False
+        return False, "story is not a dict"
     turns = st.get("turns")
     if not isinstance(turns, list) or not (8 <= len(turns) <= 160):
-        return False
+        return False, f"turns length out of range (8..160): {len(turns) if isinstance(turns, list) else type(turns)}"
     if min_chars > 0:
         tot_chars = sum(len(str(e[1])) for e in turns if isinstance(e, (list, tuple)) and len(e) == 2)
         if tot_chars < min_chars:
-            return False
+            return False, f"total chars {tot_chars} < min_chars {min_chars}"
     explain_hits = 0
-    for entry in turns:
+    # v51 mid-story woven bilingual anchors explicitly deliver the N2 teaching moments!
+    q_anchors = st.get("n2_quote_anchors") or []
+    valid_v51_anchors = sum(
+        1 for a in q_anchors
+        if isinstance(a, dict) and str(a.get("ja") or "").strip() and str(a.get("zh") or "").strip()
+    )
+    if valid_v51_anchors >= 2:
+        explain_hits += 2
+    for idx, entry in enumerate(turns):
         if not isinstance(entry, (list, tuple)) or len(entry) != 2:
-            return False
+            return False, f"turn[{idx}] malformed"
         spk, txt = str(entry[0]).strip(), str(entry[1]).strip()
         if spk not in ("W", "D", "X") or len(txt) < 2:
-            return False
-        if re.search(r"哈哈|噗|倒计时|还有\d+天考试|—|(?<![A-Za-z-])\d+(?![A-Za-z])", txt):
-            return False
-        if BANNED_AWKWARD_TRANSLIT_RE.search(txt):
-            return False
-        if BANNED_CLASSROOM_RE.search(txt):
-            return False
-        if BANNED_TOURIST_CLICHE_RE.search(txt):
-            return False
+            return False, f"turn[{idx}] invalid speaker/len: spk={spk!r} len={len(txt)}"
+        m_ban = re.search(r"哈哈|噗|倒计时|还有\d+天考试|—|(?<![A-Za-z-])\d+(?![A-Za-z])", txt)
+        if m_ban:
+            return False, f"turn[{idx}] forbidden token {m_ban.group(0)!r} in {txt[:40]!r}"
+        m_tr = BANNED_AWKWARD_TRANSLIT_RE.search(txt)
+        if m_tr:
+            return False, f"turn[{idx}] banned awkward translit {m_tr.group(0)!r}"
+        m_cls = BANNED_CLASSROOM_RE.search(txt)
+        if m_cls:
+            return False, f"turn[{idx}] banned classroom tone {m_cls.group(0)!r}"
+        m_cliche = BANNED_TOURIST_CLICHE_RE.search(txt)
+        if m_cliche:
+            return False, f"turn[{idx}] banned tourist cliche {m_cliche.group(0)!r}"
         if LIGHT_EXPLAIN_CUE_RE.search(txt):
             explain_hits += 1
         # Zero Kanji immediately glued to Kana (guarantees clean multilingual G2P)
-        if re.search(r"[\u4e00-\u9fff][\u3040-\u30ff]+|[\u3040-\u30ff]+[\u4e00-\u9fff]", txt):
-            return False
+        m_glue = re.search(r"[\u4e00-\u9fff][\u3040-\u30ff]+|[\u3040-\u30ff]+[\u4e00-\u9fff]", txt)
+        if m_glue:
+            return False, f"turn[{idx}] kanji glued to kana: {m_glue.group(0)!r} (must use pure hiragana/katakana with spaces!)"
         # Zero single-character Mandarin orphans between Japanese spans
         parts = re.split(r"([\u3040-\u30ffー・]+(?:[、。！？\s]+[\u3040-\u30ffー・]+)*[。！？]?)", txt)
         for p_i, pt in enumerate(parts):
             if p_i % 2 == 0:
                 zh_core = re.sub(r"[^\u4e00-\u9fffA-Za-z]", "", pt)
                 if 0 < len(zh_core) <= 1:
-                    return False
+                    return False, f"turn[{idx}] single-char Mandarin orphan {pt.strip()!r} next to kana in {txt[:50]!r}"
     if require_light_explain and explain_hits < 2:
-        return False
-    return True
+        return False, f"explain_hits={explain_hits} < 2 (include natural Japanese wording reference or >=2 bilingual n2_quote_anchors)"
+    return True, "ok"
+
+
+def validate_generated_story(st: dict, require_light_explain: bool = True, min_chars: int = 0) -> bool:
+    ok, _ = diagnose_generated_story(st, require_light_explain=require_light_explain, min_chars=min_chars)
+    return ok
 
 
 def _discover_gemini_models(api_key: str) -> list[str]:

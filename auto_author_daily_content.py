@@ -39,6 +39,7 @@ from daily_news_salon_gen import (
     _format_n2_pedagogy_instruction,
     _sanitize_generated_turns,
     bilingual_ramp_guidance,
+    diagnose_generated_story,
     fetch_live_nhk_news,
     load_cloud_qq_style_exemplars,
     load_qq_corpus_exemplars,
@@ -555,15 +556,26 @@ def pull_relayed_n2_assets_from_ntfy(study_today: str, lookback_days: int = 14, 
 
 
 def pull_relayed_n2_salon_from_ntfy(study_today: str, lookback_days: int = 5, timeout: float = 10.0) -> list[dict]:
-    """Pull validated Day 4+ N2 《锵锵》 & World-from-Japan chapters authored in private workspace."""
+    """Pull validated Day 4+ N2 《锵锵》 & World-from-Japan chapters authored in private workspace (newest/fullest batch wins per date)."""
     topic = _load_n2_salon_relay_ntfy_topic()
     if not topic:
         return []
     min_date = (datetime.date.fromisoformat(str(study_today)[:10]) - datetime.timedelta(days=lookback_days)).isoformat()
     lines = _poll_ntfy_lines(topic, timeout=timeout, user_agent="N2SalonRelay/1.0")
+    batches = decode_ntfy_chunked_batches(lines, expected_schema="n2_salon_v1", min_date=min_date)
+    latest_by_date: dict[str, dict] = {}
+    for batch in batches:
+        bdate = str(batch.get("date") or "")[:10]
+        if not bdate:
+            continue
+        prev = latest_by_date.get(bdate)
+        prev_n = len((prev or {}).get("stories") or [])
+        cur_n = len(batch.get("stories") or [])
+        if prev is None or cur_n >= prev_n or cur_n >= 2 or batch.get("force"):
+            latest_by_date[bdate] = batch
     stories: list[dict] = []
-    for batch in decode_ntfy_chunked_batches(lines, expected_schema="n2_salon_v1", min_date=min_date):
-        for st in (batch.get("stories") or []):
+    for bdate in sorted(latest_by_date.keys()):
+        for st in (latest_by_date[bdate].get("stories") or []):
             if isinstance(st, dict) and st.get("id"):
                 stories.append(st)
     return stories
@@ -912,8 +924,77 @@ def _interleave_taste_and_horizon(
     return out
 
 
-def _load_unused_public_memory_topics(used_ids: set[str], existing_titles: set[str]) -> list[tuple[str, str, list[str]]]:
-    entries: list[tuple[int, bool, int, tuple[str, str, list[str]]]] = []
+_GENERIC_TOPIC_SUBSTRS = frozenset({
+    "日本看", "看世界", "日本人", "日本社", "日本的", "为什么", "如何靠", "如何改",
+    "怎样用", "怎么变", "怎么看", "全球科", "公共记", "跨国镜", "大地震", "现代医",
+})
+
+
+def _collect_existing_salon_signals(used_ids: set[str], existing_titles: set[str]) -> tuple[set[str], list[str]]:
+    """Merge explicit IDs/titles with persisted catalog_topic_id, catalog_title, title, and short_tab from auto_generated_salon.json."""
+    ids_out = {str(x).strip() for x in (used_ids or set()) if x}
+    titles_out = [str(x).strip() for x in (existing_titles or set()) if str(x).strip()]
+    if AUTO_SALON_JSON.exists():
+        try:
+            arr = json.loads(AUTO_SALON_JSON.read_text(encoding="utf-8"))
+            if isinstance(arr, list):
+                for st in arr:
+                    if not isinstance(st, dict):
+                        continue
+                    for k in ("id", "catalog_topic_id"):
+                        v = str(st.get(k) or "").strip()
+                        if v:
+                            ids_out.add(v)
+                    for k in ("title", "catalog_title", "short_tab"):
+                        v = str(st.get(k) or "").strip()
+                        if v and v not in titles_out:
+                            titles_out.append(v)
+        except Exception:
+            pass
+    return ids_out, titles_out
+
+
+def _topic_already_covered(tid: str, tab: str, title: str, used_ids: set[str], existing_titles: list[str]) -> bool:
+    if not title:
+        return True
+    if tid and (tid in used_ids or any(tid in uid for uid in used_ids)):
+        return True
+    if title in existing_titles:
+        return True
+    # Quoted distinctive names/terms (len >= 3) inside 「...」 / 『...』 / 《...》
+    quoted = [
+        q.strip() for q in re.findall(r"[「『《]([^」』》]{3,16})[」』》]", title)
+        if q.strip() and q.strip() not in ("日本", "东京", "世界", "中国", "美国")
+    ]
+    # Distinctive 3-char CJK tokens from title (strip punctuation/digits)
+    cjk_title = re.sub(r"[^\u4e00-\u9fff]", "", title)
+    tri_set = {
+        cjk_title[i : i + 3]
+        for i in range(max(0, len(cjk_title) - 2))
+        if cjk_title[i : i + 3] not in _GENERIC_TOPIC_SUBSTRS
+    }
+    clean_tab = re.sub(r"[^\u4e00-\u9fffA-Za-z]", "", tab or "")
+    for et in existing_titles:
+        if not et:
+            continue
+        if clean_tab and len(clean_tab) >= 4 and clean_tab not in ("公共记忆", "跨国镜像", "日本看世界") and clean_tab in et:
+            return True
+        if any(q in et for q in quoted):
+            return True
+        if tri_set:
+            cjk_et = re.sub(r"[^\u4e00-\u9fff]", "", et)
+            if len(cjk_et) >= 4:
+                hits = sum(1 for tri in tri_set if tri in cjk_et)
+                if hits >= 2:
+                    return True
+    return False
+
+
+def _load_unused_public_memory_topics_with_ids(
+    used_ids: set[str], existing_titles: set[str]
+) -> list[tuple[str, str, list[str], str, str]]:
+    all_used_ids, all_titles = _collect_existing_salon_signals(used_ids, existing_titles)
+    entries: list[tuple[int, bool, int, tuple[str, str, list[str], str, str]]] = []
     seq = 0
     cat_path = BASE_DIR / "public_memory_catalog.json"
     if cat_path.exists():
@@ -928,11 +1009,11 @@ def _load_unused_public_memory_topics(used_ids: set[str], existing_titles: set[s
                 title = str(tp.get("title") or "")
                 summary = str(tp.get("real_facts") or tp.get("summary") or "")
                 targets = list(tp.get("n3_targets") or [])
-                if not title or any(tid and tid in uid for uid in used_ids) or title in existing_titles:
+                if _topic_already_covered(tid, tab, title, all_used_ids, all_titles):
                     continue
                 prio = int(tp.get("priority", 2))
                 is_h = bool(tp.get("growth_horizon", False))
-                entries.append((prio, is_h, seq, (tab, f"{title}：{summary}", targets)))
+                entries.append((prio, is_h, seq, (tab, f"{title}：{summary}", targets, tid, title)))
                 seq += 1
         except Exception:
             pass
@@ -949,11 +1030,11 @@ def _load_unused_public_memory_topics(used_ids: set[str], existing_titles: set[s
                     tid = str(tp.get("id") or "")
                     title = str(tp.get("title") or "")
                     angle = str(tp.get("angle") or "")
-                    if not title or any(tid and tid in uid for uid in used_ids) or title in existing_titles:
+                    if _topic_already_covered(tid, "跨国镜像", title, all_used_ids, all_titles):
                         continue
                     prio = int(tp.get("priority", 1))
                     is_h = bool(tp.get("growth_horizon", False))
-                    entries.append((prio, is_h, seq, ("跨国镜像", f"{title}：{angle}", [])))
+                    entries.append((prio, is_h, seq, ("跨国镜像", f"{title}：{angle}", [], tid, title)))
                     seq += 1
         except Exception:
             pass
@@ -961,14 +1042,24 @@ def _load_unused_public_memory_topics(used_ids: set[str], existing_titles: set[s
     return _interleave_taste_and_horizon(entries)
 
 
-def _load_unused_world_topics(used_ids: set[str], existing_titles: set[str]) -> list[tuple[str, str, list[str]]]:
+def _load_unused_public_memory_topics(used_ids: set[str], existing_titles: set[str]) -> list[tuple[str, str, list[str]]]:
+    return [
+        (tab, desc, targets)
+        for tab, desc, targets, _tid, _raw_t in _load_unused_public_memory_topics_with_ids(used_ids, existing_titles)
+    ]
+
+
+def _load_unused_world_topics_with_ids(
+    used_ids: set[str], existing_titles: set[str]
+) -> list[tuple[str, str, list[str], str, str]]:
     cat_path = BASE_DIR / "world_perspective_catalog.json"
     if not cat_path.exists():
         return []
+    all_used_ids, all_titles = _collect_existing_salon_signals(used_ids, existing_titles)
     try:
         raw_cat = json.loads(cat_path.read_text(encoding="utf-8"))
         topics = raw_cat.get("topics") if isinstance(raw_cat, dict) else raw_cat
-        entries: list[tuple[int, bool, int, tuple[str, str, list[str]]]] = []
+        entries: list[tuple[int, bool, int, tuple[str, str, list[str], str, str]]] = []
         for idx, tp in enumerate(topics or []):
             if tp.get("deprecated_tourist_cliche"):
                 continue
@@ -977,14 +1068,21 @@ def _load_unused_world_topics(used_ids: set[str], existing_titles: set[str]) -> 
             title = str(tp.get("title") or "")
             angle = str(tp.get("japan_angle") or "")
             targets = list(tp.get("n3_targets") or [])
-            if not title or any(tid and tid in uid for uid in used_ids) or title in existing_titles:
+            if _topic_already_covered(tid, tab, title, all_used_ids, all_titles):
                 continue
             prio = int(tp.get("priority", 2))
             is_h = bool(tp.get("growth_horizon", False))
-            entries.append((prio, is_h, idx, (tab, f"{title}（日本视角：{angle}）", targets)))
+            entries.append((prio, is_h, idx, (tab, f"{title}（日本视角：{angle}）", targets, tid, title)))
         return _interleave_taste_and_horizon(entries)
     except Exception:
         return []
+
+
+def _load_unused_world_topics(used_ids: set[str], existing_titles: set[str]) -> list[tuple[str, str, list[str]]]:
+    return [
+        (tab, desc, targets)
+        for tab, desc, targets, _tid, _raw_t in _load_unused_world_topics_with_ids(used_ids, existing_titles)
+    ]
 
 
 def _author_world_finale_chapter(
@@ -1188,10 +1286,14 @@ def run_morning_prepare() -> int:
     # Priority A for Day 4+ N2 Salon: Pull pre-authored Gemini N2 《锵锵》 & World chapters from private workspace relay!
     if is_post_n3 and not has_curated_n2_today:
         relayed_salon = pull_relayed_n2_salon_from_ntfy(study_today)
-        pulled_salon_n = 0
+        force_replace_today = os.environ.get("FORCE_RADIO_REGEN") == "1"
+        pulled_valid: list[dict] = []
         for rst in relayed_salon:
             rcid = str(rst.get("id") or "").strip()
-            if not rcid or rcid in existing_ids:
+            if not rcid:
+                continue
+            is_today_rcid = rcid.startswith(f"n2_auto_{day_compact}_") or rcid.startswith(f"n2_world_auto_{day_compact}")
+            if rcid in existing_ids and not (force_replace_today and is_today_rcid):
                 continue
             rst["turns"] = _sanitize_generated_turns(rst.get("turns") or [])
             try:
@@ -1202,14 +1304,20 @@ def run_morning_prepare() -> int:
                     rst["n2_quote_anchors"] = _n2le.sanitize_n2_quote_anchors(rst.get("n2_quote_anchors"))
             except Exception:
                 pass
-            if validate_generated_story(rst, require_light_explain=(ja_pct < 45), min_chars=650) and not contains_pii(json.dumps(rst, ensure_ascii=False)):
-                existing_auto.insert(0, rst)
+            ok_st, diag_st = diagnose_generated_story(rst, require_light_explain=(ja_pct < 45), min_chars=650)
+            if ok_st and not contains_pii(json.dumps(rst, ensure_ascii=False)):
+                if force_replace_today and is_today_rcid:
+                    existing_auto = [x for x in existing_auto if not (isinstance(x, dict) and str(x.get("id") or "") == rcid)]
+                pulled_valid.append(rst)
                 existing_ids.add(rcid)
                 existing_titles.add(str(rst.get("title") or ""))
                 added_chapters += 1
-                pulled_salon_n += 1
-        if pulled_salon_n > 0:
-            print(f"[morning-prepare] Pulled +{pulled_salon_n} validated Day 4+ N2 Salon chapters from private cloud relay!")
+            else:
+                print(f"[morning-prepare] Skipped relayed salon {rcid}: {diag_st}")
+        if pulled_valid:
+            # Prepend in original authored order so Part 1 always precedes Part 2!
+            existing_auto = pulled_valid + existing_auto
+            print(f"[morning-prepare] Pulled +{len(pulled_valid)} validated Day 4+ N2 Salon chapters from private cloud relay!")
 
     if is_post_n3 and not has_curated_n2_today:
         today_n2_auto_ids = [sid for sid in existing_ids if str(sid).startswith(f"n2_auto_{day_compact}_")]
