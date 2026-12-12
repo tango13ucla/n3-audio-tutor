@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-12 04:10 PT",
+  "updated_at_pt": "2026-12-12 15:16 PT",
   "study_date": "2026-12-12",
   "days_tracked": 29,
   "summary_7d": {
@@ -667,11 +667,11 @@
     "2026-12-12": {
       "date": "2026-12-12",
       "radio_chapters": {
-        "total": 7,
+        "total": 3,
         "deep": 0,
         "skimmed": 0,
         "skipped": 0,
-        "unheard": 7,
+        "unheard": 3,
         "real_min": 0.0,
         "has_exact_telemetry": false
       },
@@ -3549,67 +3549,17 @@
       "fb_boost": 0,
       "retired": false
     },
-    "live_nhk_news_2026-12-12": {
-      "story_id": "live_nhk_news_2026-12-12",
-      "title": "live_nhk_news_2026-12-12",
-      "short_tab": "",
-      "tier": "",
-      "quality_score": 40,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": true,
-      "is_world": false,
-      "est_sec": 107,
-      "aired_dates": [
-        "2026-12-12"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "unheard",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi25_s1_news_fallback": {
-      "story_id": "uchi25_s1_news_fallback",
-      "title": "埼玉地底二十二米深的「地下神殿」：首都圈外郭放水路与日本百年防灾的枯燥细节",
-      "short_tab": "地下神殿",
-      "tier": "uchi_intellectual",
-      "quality_score": 10,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": true,
-      "is_world": false,
-      "est_sec": 377,
-      "aired_dates": [
-        "2026-12-12"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "unheard",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi25_s2a_nemawashi_ringi_part1": {
-      "story_id": "uchi25_s2a_nemawashi_ringi_part1",
-      "title": "解散财阀却没散魂：战后日本「主银行制」「护送船团」与交叉持股七十年（上）",
-      "short_tab": "主银行暗网",
+    "n2_auto_20261212_1": {
+      "story_id": "n2_auto_20261212_1",
+      "title": "锵锵三人行：日本最穷电视台，凭什么大地震还在播动画片？",
+      "short_tab": "东电传奇",
       "tier": "uchi_intellectual",
       "quality_score": 100,
-      "pair_group": "uchi25_s2",
+      "pair_group": "n2_auto_20261212_pair1",
       "pair_part": 1,
       "is_news": false,
       "is_world": false,
-      "est_sec": 347,
+      "est_sec": 297,
       "aired_dates": [
         "2026-12-12"
       ],
@@ -3624,17 +3574,17 @@
       "fb_boost": 0,
       "retired": false
     },
-    "uchi25_s2b_keigo_workplace_part2": {
-      "story_id": "uchi25_s2b_keigo_workplace_part2",
-      "title": "官僚「天下り」空降、春斗默契戏与东证破净革命：七十年日式公司治理堡垒怎么裂开（下）",
-      "short_tab": "官商与东证",
+    "n2_auto_20261212_2": {
+      "story_id": "n2_auto_20261212_2",
+      "title": "下半场：最穷电视台靠大叔干饭和老头坐公交封神",
+      "short_tab": "穷台封神",
       "tier": "uchi_intellectual",
       "quality_score": 100,
-      "pair_group": "uchi25_s2",
+      "pair_group": "n2_auto_20261212_pair1",
       "pair_part": 2,
       "is_news": false,
       "is_world": false,
-      "est_sec": 322,
+      "est_sec": 548,
       "aired_dates": [
         "2026-12-12"
       ],
@@ -3649,67 +3599,17 @@
       "fb_boost": 0,
       "retired": false
     },
-    "uchi25_s3a_hidden_champions_part1": {
-      "story_id": "uchi25_s3a_hidden_champions_part1",
-      "title": "德国「隐形冠军」对照日本东大阪町工厂：几十人作坊如何靠千分之一毫米良率造出卫星与医疗件（上）",
-      "short_tab": "隐形冠军厂",
-      "tier": "uchi_intellectual",
-      "quality_score": 100,
-      "pair_group": "uchi25_s3",
-      "pair_part": 1,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 406,
-      "aired_dates": [
-        "2026-12-12"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "unheard",
-      "fb_boost": 0,
-      "retired": false
-    },
-    "uchi25_s3b_craft_finance_part2": {
-      "story_id": "uchi25_s3b_craft_finance_part2",
-      "title": "没有宏大叙事的百年护城河：零负债财务纪律、拒绝盲目扩张的老铺教训与全球供应链咽喉（下）",
-      "short_tab": "零债老铺律",
-      "tier": "uchi_intellectual",
-      "quality_score": 100,
-      "pair_group": "uchi25_s3",
-      "pair_part": 2,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 384,
-      "aired_dates": [
-        "2026-12-12"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "unheard",
-      "fb_boost": 0,
-      "retired": false
-    },
-    "uchi25_s4_world_microbiome": {
-      "story_id": "uchi25_s4_world_microbiome",
-      "title": "从日本看世界：肠道菌群与「肠脑轴」改写现代医学，为何千年发酵研究最早把人体视作共生生态",
-      "short_tab": "肠脑微生态",
+    "n2_world_auto_20261212": {
+      "story_id": "n2_world_auto_20261212",
+      "title": "从圣索菲亚到野兽派废墟：当单一文明撞上折叠帝国",
+      "short_tab": "帝国折叠",
       "tier": "world_from_japan",
-      "quality_score": 100,
+      "quality_score": 98,
       "pair_group": "",
       "pair_part": 0,
       "is_news": false,
       "is_world": true,
-      "est_sec": 497,
+      "est_sec": 464,
       "aired_dates": [
         "2026-12-12"
       ],
