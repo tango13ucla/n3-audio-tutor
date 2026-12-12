@@ -1,7 +1,724 @@
 {
   "schema": "kyoto-sleep-library/1",
-  "updated_at": "2026-12-11T04:07:49-08:00",
+  "updated_at": "2026-12-12T04:10:19-08:00",
   "episodes": [
+    {
+      "date": "2026-12-12",
+      "slug": "seaside_quiet_night",
+      "story_id": "seaside_quiet_night_2026-12-12",
+      "night": 1,
+      "night_mode": "beat_twice",
+      "night_label": "第1晚 逐句引路",
+      "night_about": "每句先轻声中文点一下，再听两遍日语",
+      "title_ja": "海の 近くの 静かな 夜",
+      "title_zh": "海边安静的夜晚",
+      "subtitle_zh": "听着轻轻的海浪声慢慢入睡",
+      "ambience": "night_breeze",
+      "outro_tail_sec": 90.0,
+      "voice": "Nanami+Xiaoxiao(silk)",
+      "voice_engine": "edge-silk/Nanami+Xiaoxiao",
+      "acts": [
+        {
+          "act": 1,
+          "name_ja": "海の 部屋",
+          "name_zh": "海边的小屋"
+        },
+        {
+          "act": 2,
+          "name_ja": "波の 音",
+          "name_zh": "温柔的海浪"
+        },
+        {
+          "act": 3,
+          "name_ja": "おやすみの 準備",
+          "name_zh": "准备睡觉"
+        },
+        {
+          "act": 4,
+          "name_ja": "ゆっくり おやすみ",
+          "name_zh": "安心入睡"
+        }
+      ],
+      "timeline": [
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 11.0,
+          "end_sec": 14.08,
+          "text_ja": "",
+          "hint_zh": "晚上好，今晚我们在海边休息。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 15.03,
+          "end_sec": 20.57,
+          "text_ja": "こんばんは。今夜は、海の近くの静かな部屋にいます。",
+          "hint_zh": "晚上好，今晚我们在海边休息。"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 22.02,
+          "end_sec": 27.56,
+          "text_ja": "こんばんは。今夜は、海の近くの静かな部屋にいます。",
+          "hint_zh": "晚上好，今晚我们在海边休息。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 31.76,
+          "end_sec": 34.66,
+          "text_ja": "",
+          "hint_zh": "这是一个干净又安静的小房间。",
+          "kind": "zh"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 35.61,
+          "end_sec": 40.54,
+          "text_ja": "きれいで、静かな部屋です。木のいい匂いがします。",
+          "hint_zh": "这是一个干净又安静的小房间。"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 41.99,
+          "end_sec": 47.01,
+          "text_ja": "きれいで、静かな部屋です。木のいい匂いがします。",
+          "hint_zh": "这是一个干净又安静的小房间。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 51.21,
+          "end_sec": 54.47,
+          "text_ja": "",
+          "hint_zh": "走到窗边，轻轻推开一点窗户。",
+          "kind": "zh"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 55.42,
+          "end_sec": 60.5,
+          "text_ja": "窓の所へ行きます。少しだけ、窓を開けます。",
+          "hint_zh": "走到窗边，轻轻推开一点窗户。"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 61.95,
+          "end_sec": 67.12,
+          "text_ja": "窓の所へ行きます。少しだけ、窓を開けます。",
+          "hint_zh": "走到窗边，轻轻推开一点窗户。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 71.32,
+          "end_sec": 73.56,
+          "text_ja": "",
+          "hint_zh": "大海就在不远的前方。",
+          "kind": "zh"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 74.51,
+          "end_sec": 80.96,
+          "text_ja": "すぐ前に、広い海があります。暗い海が、とても静かです。",
+          "hint_zh": "大海就在不远的前方。"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 82.41,
+          "end_sec": 88.86,
+          "text_ja": "すぐ前に、広い海があります。暗い海が、とても静かです。",
+          "hint_zh": "大海就在不远的前方。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 93.06,
+          "end_sec": 95.52,
+          "text_ja": "",
+          "hint_zh": "柔和的海风吹进房间。",
+          "kind": "zh"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 96.47,
+          "end_sec": 101.57,
+          "text_ja": "やさしい風が、部屋に入ります。気持ちがいいですね。",
+          "hint_zh": "柔和的海风吹进房间。"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 103.02,
+          "end_sec": 108.22,
+          "text_ja": "やさしい風が、部屋に入ります。気持ちがいいですね。",
+          "hint_zh": "柔和的海风吹进房间。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 112.42,
+          "end_sec": 114.7,
+          "text_ja": "",
+          "hint_zh": "可以听见轻轻的海浪声。",
+          "kind": "zh"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 115.65,
+          "end_sec": 120.96,
+          "text_ja": "静かな波の音が聞こえます。行ったり来たりする音です。",
+          "hint_zh": "可以听见轻轻的海浪声。"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 122.41,
+          "end_sec": 127.77,
+          "text_ja": "静かな波の音が聞こえます。行ったり来たりする音です。",
+          "hint_zh": "可以听见轻轻的海浪声。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 131.97,
+          "end_sec": 134.56,
+          "text_ja": "",
+          "hint_zh": "一样的节奏，一遍又一遍。",
+          "kind": "zh"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 135.51,
+          "end_sec": 140.75,
+          "text_ja": "同じ音が、ゆっくり続きます。心が落ち着きます。",
+          "hint_zh": "一样的节奏，一遍又一遍。"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 142.2,
+          "end_sec": 147.55,
+          "text_ja": "同じ音が、ゆっくり続きます。心が落ち着きます。",
+          "hint_zh": "一样的节奏，一遍又一遍。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 151.75,
+          "end_sec": 154.23,
+          "text_ja": "",
+          "hint_zh": "天空中挂着明亮的月亮。",
+          "kind": "zh"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 155.18,
+          "end_sec": 158.27,
+          "text_ja": "空には、明るい月が出ています。",
+          "hint_zh": "天空中挂着明亮的月亮。"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 159.72,
+          "end_sec": 162.63,
+          "text_ja": "空には、明るい月が出ています。",
+          "hint_zh": "天空中挂着明亮的月亮。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 166.83,
+          "end_sec": 169.9,
+          "text_ja": "",
+          "hint_zh": "月光照在海面上，亮晶晶的。",
+          "kind": "zh"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 170.85,
+          "end_sec": 176.5,
+          "text_ja": "月の光が、海の上で光っています。とてもきれいです。",
+          "hint_zh": "月光照在海面上，亮晶晶的。"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 177.95,
+          "end_sec": 183.62,
+          "text_ja": "月の光が、海の上で光っています。とてもきれいです。",
+          "hint_zh": "月光照在海面上，亮晶晶的。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 187.82,
+          "end_sec": 191.01,
+          "text_ja": "",
+          "hint_zh": "你在椅子上坐下，慢慢看着海。",
+          "kind": "zh"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 191.96,
+          "end_sec": 196.67,
+          "text_ja": "椅子に座ります。静かな海を、ゆっくり見ます。",
+          "hint_zh": "你在椅子上坐下，慢慢看着海。"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 198.12,
+          "end_sec": 202.91,
+          "text_ja": "椅子に座ります。静かな海を、ゆっくり見ます。",
+          "hint_zh": "你在椅子上坐下，慢慢看着海。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 207.11,
+          "end_sec": 209.59,
+          "text_ja": "",
+          "hint_zh": "泡一杯热茶，拿在手里。",
+          "kind": "zh"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 210.54,
+          "end_sec": 215.4,
+          "text_ja": "あたたかいお茶を入れました。両手でカップを持ちます。",
+          "hint_zh": "泡一杯热茶，拿在手里。"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 216.85,
+          "end_sec": 221.71,
+          "text_ja": "あたたかいお茶を入れました。両手でカップを持ちます。",
+          "hint_zh": "泡一杯热茶，拿在手里。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 225.91,
+          "end_sec": 228.57,
+          "text_ja": "",
+          "hint_zh": "喝一口热茶，听一会儿海浪。",
+          "kind": "zh"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 229.52,
+          "end_sec": 235.04,
+          "text_ja": "お茶を一口飲みます。波の音を聞きながら、休みます。",
+          "hint_zh": "喝一口热茶，听一会儿海浪。"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 236.49,
+          "end_sec": 242.03,
+          "text_ja": "お茶を一口飲みます。波の音を聞きながら、休みます。",
+          "hint_zh": "喝一口热茶，听一会儿海浪。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 246.23,
+          "end_sec": 248.98,
+          "text_ja": "",
+          "hint_zh": "这里没有噪音，也没有忙碌。",
+          "kind": "zh"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 249.93,
+          "end_sec": 255.49,
+          "text_ja": "ここには、うるさい音はありません。急ぐこともありません。",
+          "hint_zh": "这里没有噪音，也没有忙碌。"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 256.94,
+          "end_sec": 262.54,
+          "text_ja": "ここには、うるさい音はありません。急ぐこともありません。",
+          "hint_zh": "这里没有噪音，也没有忙碌。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 266.74,
+          "end_sec": 269.9,
+          "text_ja": "",
+          "hint_zh": "把窗户留一条小缝，拉好窗帘。",
+          "kind": "zh"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 270.85,
+          "end_sec": 276.39,
+          "text_ja": "カーテンを閉めます。波の音は、まだやさしく聞こえます。",
+          "hint_zh": "把窗户留一条小缝，拉好窗帘。"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 277.84,
+          "end_sec": 283.43,
+          "text_ja": "カーテンを閉めます。波の音は、まだやさしく聞こえます。",
+          "hint_zh": "把窗户留一条小缝，拉好窗帘。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 287.63,
+          "end_sec": 290.84,
+          "text_ja": "",
+          "hint_zh": "走回床边，床单干净又柔软。",
+          "kind": "zh"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 291.79,
+          "end_sec": 297.15,
+          "text_ja": "ベッドの所へ行きます。シーツは白くて、きれいです。",
+          "hint_zh": "走回床边，床单干净又柔软。"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 298.6,
+          "end_sec": 303.99,
+          "text_ja": "ベッドの所へ行きます。シーツは白くて、きれいです。",
+          "hint_zh": "走回床边，床单干净又柔软。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 308.19,
+          "end_sec": 310.93,
+          "text_ja": "",
+          "hint_zh": "关掉房间的灯，准备休息。",
+          "kind": "zh"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 311.88,
+          "end_sec": 316.06,
+          "text_ja": "電気を消します。もう眠る時間ですね。",
+          "hint_zh": "关掉房间的灯，准备休息。"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 317.51,
+          "end_sec": 321.8,
+          "text_ja": "電気を消します。もう眠る時間ですね。",
+          "hint_zh": "关掉房间的灯，准备休息。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 326.0,
+          "end_sec": 328.69,
+          "text_ja": "",
+          "hint_zh": "躺下去，身体完全放松。",
+          "kind": "zh"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 329.64,
+          "end_sec": 333.69,
+          "text_ja": "ベッドに横になります。とても楽ですね。",
+          "hint_zh": "躺下去，身体完全放松。"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 335.14,
+          "end_sec": 339.32,
+          "text_ja": "ベッドに横になります。とても楽ですね。",
+          "hint_zh": "躺下去，身体完全放松。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 343.52,
+          "end_sec": 346.39,
+          "text_ja": "",
+          "hint_zh": "海浪声像摇篮一样陪伴着你。",
+          "kind": "zh"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 347.34,
+          "end_sec": 352.62,
+          "text_ja": "波の音が、ゆっくり聞こえます。とても安心します。",
+          "hint_zh": "海浪声像摇篮一样陪伴着你。"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 354.07,
+          "end_sec": 359.44,
+          "text_ja": "波の音が、ゆっくり聞こえます。とても安心します。",
+          "hint_zh": "海浪声像摇篮一样陪伴着你。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 900,
+          "act": 3,
+          "start_sec": 363.64,
+          "end_sec": 371.27,
+          "text_ja": "",
+          "hint_zh": "接下来，闭上眼睛，安静地把刚才的故事用纯日语再听一遍，慢慢睡吧。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 373.67,
+          "end_sec": 379.2,
+          "text_ja": "こんばんは。今夜は、海の近くの静かな部屋にいます。",
+          "hint_zh": "晚上好，今晚我们在海边休息。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 382.6,
+          "end_sec": 387.54,
+          "text_ja": "きれいで、静かな部屋です。木のいい匂いがします。",
+          "hint_zh": "这是一个干净又安静的小房间。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 390.94,
+          "end_sec": 396.02,
+          "text_ja": "窓の所へ行きます。少しだけ、窓を開けます。",
+          "hint_zh": "走到窗边，轻轻推开一点窗户。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 399.42,
+          "end_sec": 405.87,
+          "text_ja": "すぐ前に、広い海があります。暗い海が、とても静かです。",
+          "hint_zh": "大海就在不远的前方。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 409.27,
+          "end_sec": 414.37,
+          "text_ja": "やさしい風が、部屋に入ります。気持ちがいいですね。",
+          "hint_zh": "柔和的海风吹进房间。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 417.77,
+          "end_sec": 423.07,
+          "text_ja": "静かな波の音が聞こえます。行ったり来たりする音です。",
+          "hint_zh": "可以听见轻轻的海浪声。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 426.47,
+          "end_sec": 431.72,
+          "text_ja": "同じ音が、ゆっくり続きます。心が落ち着きます。",
+          "hint_zh": "一样的节奏，一遍又一遍。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 435.12,
+          "end_sec": 438.21,
+          "text_ja": "空には、明るい月が出ています。",
+          "hint_zh": "天空中挂着明亮的月亮。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 441.61,
+          "end_sec": 447.26,
+          "text_ja": "月の光が、海の上で光っています。とてもきれいです。",
+          "hint_zh": "月光照在海面上，亮晶晶的。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 450.66,
+          "end_sec": 455.38,
+          "text_ja": "椅子に座ります。静かな海を、ゆっくり見ます。",
+          "hint_zh": "你在椅子上坐下，慢慢看着海。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 458.78,
+          "end_sec": 463.64,
+          "text_ja": "あたたかいお茶を入れました。両手でカップを持ちます。",
+          "hint_zh": "泡一杯热茶，拿在手里。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 467.04,
+          "end_sec": 472.56,
+          "text_ja": "お茶を一口飲みます。波の音を聞きながら、休みます。",
+          "hint_zh": "喝一口热茶，听一会儿海浪。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 475.96,
+          "end_sec": 481.53,
+          "text_ja": "ここには、うるさい音はありません。急ぐこともありません。",
+          "hint_zh": "这里没有噪音，也没有忙碌。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 484.93,
+          "end_sec": 490.46,
+          "text_ja": "カーテンを閉めます。波の音は、まだやさしく聞こえます。",
+          "hint_zh": "把窗户留一条小缝，拉好窗帘。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 493.86,
+          "end_sec": 499.23,
+          "text_ja": "ベッドの所へ行きます。シーツは白くて、きれいです。",
+          "hint_zh": "走回床边，床单干净又柔软。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 502.63,
+          "end_sec": 506.81,
+          "text_ja": "電気を消します。もう眠る時間ですね。",
+          "hint_zh": "关掉房间的灯，准备休息。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 510.21,
+          "end_sec": 514.26,
+          "text_ja": "ベッドに横になります。とても楽ですね。",
+          "hint_zh": "躺下去，身体完全放松。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 517.66,
+          "end_sec": 522.94,
+          "text_ja": "波の音が、ゆっくり聞こえます。とても安心します。",
+          "hint_zh": "海浪声像摇篮一样陪伴着你。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 18,
+          "act": 4,
+          "start_sec": 526.34,
+          "end_sec": 531.88,
+          "text_ja": "目を閉じます。ゆっくり息を吸って、ゆっくり吐きます。",
+          "hint_zh": "轻轻合上眼睛，慢慢呼吸。"
+        },
+        {
+          "idx": 19,
+          "act": 4,
+          "start_sec": 538.38,
+          "end_sec": 544.56,
+          "text_ja": "お布団の中は、あたたかいです。心がとても静かです。",
+          "hint_zh": "被子暖暖的，心里很平静。"
+        },
+        {
+          "idx": 20,
+          "act": 4,
+          "start_sec": 551.06,
+          "end_sec": 557.11,
+          "text_ja": "もう、何も考えなくていいですよ。ゆっくり休んでください。",
+          "hint_zh": "什么都不用管，安心睡吧。"
+        },
+        {
+          "idx": 21,
+          "act": 4,
+          "start_sec": 563.61,
+          "end_sec": 568.04,
+          "text_ja": "いい夢を見てくださいね。おやすみなさい。",
+          "hint_zh": "晚安，祝你好梦。"
+        }
+      ],
+      "zh_share_pct": 8.8,
+      "duration_sec": 658.0,
+      "audio_file": "sleep_2026-12-12.mp3",
+      "audio_url": "./audio/sleep/sleep_2026-12-12.mp3",
+      "audio_sha": "e24e1b044d",
+      "mastered_at": "2026-12-12T04:10:19-08:00"
+    },
     {
       "date": "2026-12-11",
       "slug": "rainy_night_train",

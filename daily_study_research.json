@@ -1,14 +1,14 @@
 {
   "schema": "n3-daily-study-research/1",
-  "plan_date": "2026-12-11",
-  "generated_at_pt": "2026-12-12 02:03 PT",
+  "plan_date": "2026-12-12",
+  "generated_at_pt": "2026-12-12 04:10 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
-  "days_to_exam": 205,
+  "days_to_exam": 204,
   "health_verdict": "GREEN",
   "synthesized_by": "deterministic-analyst",
-  "headline": "距 N2 剩 205 天，昨日稳住 0% 正确率，今日扩大新点覆盖",
+  "headline": "距 N2 剩 204 天，昨日稳住 0% 正确率，今日扩大新点覆盖",
   "findings": [
     "近 7 天做题最高频卡点在「核心词汇」（如 する、行く、台所），今天优先安排异句辨析巩固。",
     "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 工夫、象徴、記憶），昨日共记下 0 次犹豫，正逼近反应自动化。",
@@ -68,7 +68,7 @@
       "wip2": 8,
       "todo": 50,
       "gray": 0,
-      "graduated_yesterday": 1
+      "graduated_yesterday": 0
     }
   },
   "bottlenecks": [
@@ -121,35 +121,35 @@
       "key": "T-021",
       "name": "上がる ↔ 上げる",
       "section": "henkei_points",
-      "days_since": 16,
+      "days_since": 17,
       "hesitant": true
     },
     {
       "key": "V-033",
       "name": "一段动词 受身形（词干＋られる）",
       "section": "henkei_points",
-      "days_since": 16,
+      "days_since": 17,
       "hesitant": true
     },
     {
       "key": "V-085",
       "name": "一段／五段「る」结尾判别（見る一段 vs 帰る五段）",
       "section": "henkei_points",
-      "days_since": 16,
+      "days_since": 17,
       "hesitant": true
     },
     {
       "key": "K-025",
       "name": "お＋ます词干＋になる（尊敬）",
       "section": "henkei_points",
-      "days_since": 13,
+      "days_since": 14,
       "hesitant": true
     },
     {
       "key": "K-035",
       "name": "れる／られる尊敬与受身／可能的辨析",
       "section": "henkei_points",
-      "days_since": 13,
+      "days_since": 14,
       "hesitant": true
     }
   ],
@@ -272,11 +272,11 @@
     "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-12 02:03 PT",
+    "updated_at_pt": "2026-12-12 04:10 PT",
     "deep_chapters_7d": 19,
     "skimmed_chapters_7d": 1,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 17,
+    "unheard_chapters_7d": 14,
     "real_listened_min_7d": 171.0,
     "encore_queue_top5": [
       {
@@ -289,8 +289,21 @@
         "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
         "last_aired": "2026-12-06",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "n2_auto_20261211_1",
+          "n2_auto_20261211_2"
+        ],
+        "short_tab": "五反田骗局",
+        "title": "地面师：五十五亿日元的『老戏骨』演技",
+        "last_aired": "2026-12-11",
+        "status": "unheard",
+        "encore_score": 150,
+        "reason_zh": "12/11 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -302,7 +315,7 @@
         "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -315,7 +328,7 @@
         "title": "穷出来的世界神技：一九五六大野耐一逛美国超市，悟出改写工业史的「看板方式」",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -328,37 +341,24 @@
         "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
         "last_aired": "2026-12-04",
         "status": "unheard",
-        "encore_score": 148,
-        "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi24_s3a_katsura_taut_part1",
-          "uchi24_s3b_taut_modernism_part2"
-        ],
-        "short_tab": "陶特桂离宫",
-        "title": "一九三三年 Bruno Taut 流亡日本初见桂离宫泪流满面：结构诚实与留白比例",
-        "last_aired": "2026-12-04",
-        "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 146,
         "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
       "成都伊藤",
-      "常盘庄梦",
-      "松叶拉面",
-      "泡沫狂潮",
       "新干线赌局",
       "十八号站台",
       "砍掉录音键",
-      "山手线奇迹"
+      "山手线奇迹",
+      "太阳之塔",
+      "生命之树",
+      "怪人二十一面相"
     ],
     "skipped_topics": []
   },
   "steering_directives": {
-    "plan_date": "2026-12-11",
+    "plan_date": "2026-12-12",
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
@@ -426,8 +426,21 @@
         "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
         "last_aired": "2026-12-06",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "n2_auto_20261211_1",
+          "n2_auto_20261211_2"
+        ],
+        "short_tab": "五反田骗局",
+        "title": "地面师：五十五亿日元的『老戏骨』演技",
+        "last_aired": "2026-12-11",
+        "status": "unheard",
+        "encore_score": 150,
+        "reason_zh": "12/11 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -439,7 +452,7 @@
         "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -452,7 +465,7 @@
         "title": "穷出来的世界神技：一九五六大野耐一逛美国超市，悟出改写工业史的「看板方式」",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -465,37 +478,24 @@
         "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
         "last_aired": "2026-12-04",
         "status": "unheard",
-        "encore_score": 148,
-        "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi24_s3a_katsura_taut_part1",
-          "uchi24_s3b_taut_modernism_part2"
-        ],
-        "short_tab": "陶特桂离宫",
-        "title": "一九三三年 Bruno Taut 流亡日本初见桂离宫泪流满面：结构诚实与留白比例",
-        "last_aired": "2026-12-04",
-        "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 146,
         "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "listening_taste": {
       "deep_favorites": [
         "成都伊藤",
-        "常盘庄梦",
-        "松叶拉面",
-        "泡沫狂潮",
         "新干线赌局",
         "十八号站台",
         "砍掉录音键",
-        "山手线奇迹"
+        "山手线奇迹",
+        "太阳之塔",
+        "生命之树",
+        "怪人二十一面相"
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-12T02:03-0800"
+    "updated_at_pt": "2026-12-12T04:10-0800"
   },
   "daily_ledger": [
     {
@@ -592,7 +592,7 @@
   ],
   "today_deck_audit": {
     "verified": true,
-    "plan_date": "2026-12-11",
+    "plan_date": "2026-12-12",
     "total_points": 15,
     "subject_counts": {
       "语法": 4,
@@ -619,7 +619,7 @@
     "n3_exhausted_0_unseen": 15,
     "n3_listening_under2": 8,
     "n3_henkei_low_streak_under2": 4,
-    "n2_upcoming_window_max_day": 27,
+    "n2_upcoming_window_max_day": 28,
     "n2_upcoming_under2": 0,
     "n2_long_listening_unseen": 14,
     "n2_kanji_reading_unseen": 20,
