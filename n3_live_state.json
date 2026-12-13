@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 13:49 PT",
+  "updated_at": "2026-12-13 14:01 PT",
   "exam_date": "2027-07-04",
   "days_left": 203,
   "target_score": "120+ / 180",
@@ -136,8 +136,8 @@
         "red": 5,
         "gray": 0
       },
-      "green": 75,
-      "yellow": 52,
+      "green": 76,
+      "yellow": 51,
       "red": 53,
       "total": 180,
       "orange": 0,
@@ -18179,12 +18179,12 @@
       "word": "うっかり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 29,
+      "seen": 31,
       "wrong": 10,
       "streak": 3,
       "due": "2026-11-12",
       "note": "累计见 4 次｜错 3 次｜当前连对 0",
-      "last_ok_date": "20261212",
+      "last_ok_date": "20261213",
       "last_ng_date": "20261207",
       "fsrs": {
         "s": 1.05,
@@ -19630,8 +19630,8 @@
       "word": "工夫",
       "category": "汉字读音与训读",
       "status": "red",
-      "seen": 20,
-      "wrong": 14,
+      "seen": 26,
+      "wrong": 20,
       "streak": 0,
       "classroom_note": "假朋友：不是武术功夫，指花心思琢磨窍门",
       "last_ok_date": "20261208",
@@ -19643,7 +19643,7 @@
         "last_review": "20261208",
         "due": "20261209"
       },
-      "last_ng_date": "20261212"
+      "last_ng_date": "20261213"
     },
     {
       "word": "納得",
@@ -20407,11 +20407,11 @@
       "word": "象徴",
       "category": "汉字读音与训读",
       "status": "red",
-      "seen": 44,
-      "wrong": 32,
+      "seen": 46,
+      "wrong": 34,
       "streak": 0,
       "classroom_note": "同音对比：省庁(しょうちょう · 中央省厅) · 所長(しょちょう · 短音)",
-      "last_ng_date": "20261212",
+      "last_ng_date": "20261213",
       "last_ok_date": "20261128",
       "fsrs": {
         "s": 0.6,
@@ -20666,11 +20666,11 @@
       "word": "行く",
       "category": "核心词汇",
       "status": "red",
-      "seen": 8,
-      "wrong": 8,
+      "seen": 10,
+      "wrong": 10,
       "streak": 0,
       "classroom_note": "去，前往",
-      "last_ng_date": "20261212",
+      "last_ng_date": "20261213",
       "fsrs": {
         "s": 0.7,
         "d": 9.2,
@@ -20954,11 +20954,11 @@
       "word": "経緯",
       "category": "N2汉字读音狙击",
       "status": "red",
-      "seen": 6,
-      "wrong": 6,
+      "seen": 8,
+      "wrong": 8,
       "streak": 0,
       "classroom_note": "【双 い 连读】「経(けい)」+「緯(い)」，合起来必须清清楚楚念出两声 い（けい・い），区别于単拍 けい，与 敬意(けいい) 同音。",
-      "last_ng_date": "20261212",
+      "last_ng_date": "20261213",
       "fsrs": {
         "s": 0.7,
         "d": 9.2,
@@ -21079,10 +21079,10 @@
     {
       "word": "妥協",
       "category": "N2汉字读音狙击",
-      "status": "yellow",
-      "seen": 7,
+      "status": "green",
+      "seen": 9,
       "wrong": 3,
-      "streak": 2,
+      "streak": 3,
       "classroom_note": "【开头浊音 + 拗长】「妥」固定浊音 だ（妥当 だとう）；「協」永远读长音 きょう（協力 きょうりょく・協会 きょうかい）。",
       "last_ng_date": "20261209",
       "fsrs": {
@@ -21093,7 +21093,7 @@
         "last_review": "20261209",
         "due": "20261210"
       },
-      "last_ok_date": "20261212"
+      "last_ok_date": "20261213"
     },
     {
       "word": "妥当",
@@ -21261,11 +21261,11 @@
       "word": "物価",
       "category": "N2汉字读音狙击",
       "status": "red",
-      "seen": 4,
-      "wrong": 4,
+      "seen": 10,
+      "wrong": 10,
       "streak": 0,
       "classroom_note": "【古入声促音 + 清音 か】「物(粤语 mat6)」读 ぶつ，遇 k 行「価(か)」必促音化成 ぶっか。同族连记：物件(ぶっけん)・物質(ぶっしつ)。",
-      "last_ng_date": "20261212",
+      "last_ng_date": "20261213",
       "fsrs": {
         "s": 0.7,
         "d": 9.2,
@@ -21279,11 +21279,11 @@
       "word": "せいぜい",
       "category": "假名副词与接续",
       "status": "red",
-      "seen": 4,
-      "wrong": 4,
+      "seen": 10,
+      "wrong": 10,
       "streak": 0,
       "classroom_note": "顶多只等十分钟",
-      "last_ng_date": "20261212",
+      "last_ng_date": "20261213",
       "fsrs": {
         "s": 0.7,
         "d": 9.2,
@@ -25312,6 +25312,92 @@
     "2026-12-13T02:20:28.000Z|ENG:RADIO:n2_auto_20261212_2|穷台封神|认真听(73%,1.0x)",
     "2026-12-13T02:23:30.000Z|ENG:RADIO:n2_world_auto_20261212|帝国折叠|略听(6%,1.0x)",
     "2026-12-13T06:13:31.000Z|ENG:RADIO:n2_world_auto_20261212|帝国折叠|认真听(72%,1.0x)",
+    "2026-12-13T13:50:26-08:00|GPT_OK:妥協|妥協|ChatGPT稳过",
+    "2026-12-13T13:50:27-08:00|GPT_OK:うっかり|うっかり|ChatGPT稳过",
+    "2026-12-13T13:50:28-08:00|GPT_OK:文化 終戦の日|文化 終戦の日|ChatGPT稳过",
+    "2026-12-13T13:50:31-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-13T13:50:36-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-13T13:50:41-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-13T13:50:51-08:00|GPT_WEAK:行く|行く|ChatGPT待补",
+    "2026-12-13T13:50:56-08:00|GPT_WEAK:词汇 常識|词汇 常識|ChatGPT待补",
+    "2026-12-13T13:50:57-08:00|GPT_WEAK:経緯|経緯|ChatGPT待补",
+    "2026-12-13T13:50:58-08:00|GPT_WEAK:象徴|象徴|ChatGPT待补",
+    "2026-12-13T13:50:59-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-13T13:51:01-08:00|GPT_WEAK:词汇早间 経緯|词汇早间 経緯|ChatGPT待补",
+    "2026-12-13T13:51:02-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-13T13:51:03-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-13T13:51:04-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-13T13:51:05-08:00|GPT_WEAK:语法与下午词汇轮次 缺失|语法与下午词汇轮次 缺失|ChatGPT待补",
+    "2026-12-13T13:51:06-08:00|GPT_WEAK:文化 po016 就職氷河期 题卡|文化 po016 就職氷河期 题卡|ChatGPT待补",
+    "2026-12-13T13:51:06-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-13T13:51:07-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-13T13:51:08-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-13T13:51:09-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-13T13:51:10-08:00|GPT_WEAK:语法 13|语法 13|ChatGPT待补",
+    "2026-12-13T13:51:11-08:00|GPT_WEAK:文化 po016 就職氷河期 题卡未答|文化 po016 就職氷河期 题卡未答|ChatGPT待补",
+    "2026-12-13T13:51:11-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-13T13:51:12-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-13T13:51:13-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-13T13:51:14-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-13T13:51:15-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-13T13:51:16-08:00|GPT_WEAK:文化 sp014 题卡 t45s461|文化 sp014 题卡 t45s461|ChatGPT待补",
+    "2026-12-13T13:51:17-08:00|GPT_WEAK:po016 题卡均未答|po016 题卡均未答|ChatGPT待补",
+    "2026-12-13T13:51:26-08:00|LK:常識|chatgpt_pit|常識",
+    "2026-12-13T13:51:27-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-13T13:51:28-08:00|LK:象徴|chatgpt_pit|象徴",
+    "2026-12-13T13:51:31-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-13T13:51:32-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-13T13:51:33-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-13T13:51:36-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-13T13:51:37-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-13T13:51:38-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-13T13:51:41-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-13T13:51:42-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-13T13:51:43-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-13T13:51:51-08:00|GPT_LOG:2026-12-07:chatgpt|chatgpt|本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り",
+    "2026-12-13T21:50:26Z|GPT_OK:妥協|妥協|ChatGPT稳过",
+    "2026-12-13T21:50:27Z|GPT_OK:うっかり|うっかり|ChatGPT稳过",
+    "2026-12-13T21:50:28Z|GPT_OK:文化 終戦の日|文化 終戦の日|ChatGPT稳过",
+    "2026-12-13T21:50:31Z|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-13T21:50:36Z|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-13T21:50:41Z|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-13T21:50:51Z|GPT_WEAK:行く|行く|ChatGPT待补",
+    "2026-12-13T21:50:56Z|GPT_WEAK:词汇 常識|词汇 常識|ChatGPT待补",
+    "2026-12-13T21:50:57Z|GPT_WEAK:経緯|経緯|ChatGPT待补",
+    "2026-12-13T21:50:58Z|GPT_WEAK:象徴|象徴|ChatGPT待补",
+    "2026-12-13T21:50:59Z|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-13T21:51:01Z|GPT_WEAK:词汇早间 経緯|词汇早间 経緯|ChatGPT待补",
+    "2026-12-13T21:51:02Z|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-13T21:51:03Z|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-13T21:51:04Z|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-13T21:51:05Z|GPT_WEAK:语法与下午词汇轮次 缺失|语法与下午词汇轮次 缺失|ChatGPT待补",
+    "2026-12-13T21:51:06Z|GPT_WEAK:文化 po016 就職氷河期 题卡|文化 po016 就職氷河期 题卡|ChatGPT待补",
+    "2026-12-13T21:51:06Z|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-13T21:51:07Z|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-13T21:51:08Z|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-13T21:51:09Z|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-13T21:51:10Z|GPT_WEAK:语法 13|语法 13|ChatGPT待补",
+    "2026-12-13T21:51:11Z|GPT_WEAK:文化 po016 就職氷河期 题卡未答|文化 po016 就職氷河期 题卡未答|ChatGPT待补",
+    "2026-12-13T21:51:11Z|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-13T21:51:12Z|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-13T21:51:13Z|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-13T21:51:14Z|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-13T21:51:15Z|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-13T21:51:16Z|GPT_WEAK:文化 sp014 题卡 t45s461|文化 sp014 题卡 t45s461|ChatGPT待补",
+    "2026-12-13T21:51:17Z|GPT_WEAK:po016 题卡均未答|po016 题卡均未答|ChatGPT待补",
+    "2026-12-13T21:51:26Z|LK:常識|chatgpt_pit|常識",
+    "2026-12-13T21:51:27Z|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-13T21:51:28Z|LK:象徴|chatgpt_pit|象徴",
+    "2026-12-13T21:51:31Z|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-13T21:51:32Z|LK:物価|chatgpt_pit|物価",
+    "2026-12-13T21:51:33Z|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-13T21:51:36Z|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-13T21:51:37Z|LK:物価|chatgpt_pit|物価",
+    "2026-12-13T21:51:38Z|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-13T21:51:41Z|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-13T21:51:42Z|LK:物価|chatgpt_pit|物価",
+    "2026-12-13T21:51:43Z|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-13T21:51:51Z|GPT_LOG:2026-12-07:chatgpt|chatgpt|本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り",
     "grok:463:2026-11-13 23:15",
     "grok:463:2026-11-13 23:15|GROK-463|V-030|",
     "grok:466:2026-11-14 10:00",
@@ -25845,7 +25931,7 @@
     "ga_total_audited": 156
   },
   "study_date": "2026-12-13",
-  "_baked_epoch": 1797198582,
+  "_baked_epoch": 1797199271,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -26040,8 +26126,8 @@
       ]
     },
     "常識": {
-      "count": 7,
-      "last_ts": "2026-12-12T23:06:48Z",
+      "count": 9,
+      "last_ts": "2026-12-13T21:51:26Z",
       "contexts": [
         "grok_pit",
         "chatgpt_pit"
@@ -26300,15 +26386,15 @@
       ]
     },
     "経緯": {
-      "count": 10,
-      "last_ts": "2026-12-12T23:06:58Z",
+      "count": 18,
+      "last_ts": "2026-12-13T21:51:41Z",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "象徴": {
-      "count": 6,
-      "last_ts": "2026-12-12T23:06:50Z",
+      "count": 8,
+      "last_ts": "2026-12-13T21:51:28Z",
       "contexts": [
         "chatgpt_pit"
       ]
@@ -26426,15 +26512,15 @@
       ]
     },
     "物価": {
-      "count": 4,
-      "last_ts": "2026-12-12T23:06:59Z",
+      "count": 10,
+      "last_ts": "2026-12-13T21:51:42Z",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "工夫": {
-      "count": 4,
-      "last_ts": "2026-12-12T23:07:00Z",
+      "count": 10,
+      "last_ts": "2026-12-13T21:51:43Z",
       "contexts": [
         "chatgpt_pit"
       ]
@@ -32816,11 +32902,158 @@
       "kind": "weak",
       "point": "文化 po016 就職氷河期 题卡未答",
       "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "行く",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "note",
+      "point": "chatgpt",
+      "note": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "妥協",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "うっかり",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "文化 終戦の日",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "词汇 常識",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "経緯",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "象徴",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "语法 〜にしたがって",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "缺失",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "词汇早间 経緯",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "物価",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "工夫",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "せいぜい",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "语法与下午词汇轮次 缺失",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 po016 就職氷河期 题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "词汇 経緯",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "语法 13",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 po016 就職氷河期 题卡未答",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 sp014 题卡 t45s461",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261213",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "po016 题卡均未答",
+      "note": "ChatGPT待补"
     }
   ],
   "external_ai_summary": {
     "chatgpt": {
-      "days": 9,
+      "days": 10,
       "ok": [
         "この一文の「行くわけにはいかない」は正しい",
         "未確認",
@@ -32844,8 +33077,6 @@
         "缺失"
       ],
       "weak": [
-        "文頭の不要な「先」",
-        "〜ないわけにはいかないの形と意味",
         "〜わけにはいかないとの区別",
         "行く",
         "词汇 常識",
@@ -32859,7 +33090,9 @@
         "文化 po016 就職氷河期 题卡",
         "词汇 経緯",
         "语法 13",
-        "文化 po016 就職氷河期 题卡未答"
+        "文化 po016 就職氷河期 题卡未答",
+        "文化 sp014 题卡 t45s461",
+        "po016 题卡均未答"
       ],
       "notes": [
         "本人は続行を希望。友達の都合が悪く、一人で食べる場面で「ほかない」の造句を出題。前問の再回答はなし。",
@@ -32868,7 +33101,7 @@
         "本人の文字起こし「三卡十ないは君は行かない。」は不明瞭。「参加しないわけにはいかない」の可能性を確認し、参加する必要がある場合と",
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261212"
+      "last_date": "20261213"
     },
     "grok": {
       "days": 2,

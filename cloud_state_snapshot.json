@@ -11254,8 +11254,8 @@
       ]
     },
     "常識": {
-      "count": 7,
-      "last_ts": "2026-12-12T23:06:48Z",
+      "count": 8,
+      "last_ts": "2026-12-13T21:51:26Z",
       "contexts": [
         "grok_pit",
         "chatgpt_pit"
@@ -11514,15 +11514,15 @@
       ]
     },
     "経緯": {
-      "count": 10,
-      "last_ts": "2026-12-12T23:06:58Z",
+      "count": 14,
+      "last_ts": "2026-12-13T21:51:41Z",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "象徴": {
-      "count": 6,
-      "last_ts": "2026-12-12T23:06:50Z",
+      "count": 7,
+      "last_ts": "2026-12-13T21:51:28Z",
       "contexts": [
         "chatgpt_pit"
       ]
@@ -11640,15 +11640,15 @@
       ]
     },
     "物価": {
-      "count": 4,
-      "last_ts": "2026-12-12T23:06:59Z",
+      "count": 7,
+      "last_ts": "2026-12-13T21:51:42Z",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "工夫": {
-      "count": 4,
-      "last_ts": "2026-12-12T23:07:00Z",
+      "count": 7,
+      "last_ts": "2026-12-13T21:51:43Z",
       "contexts": [
         "chatgpt_pit"
       ]
