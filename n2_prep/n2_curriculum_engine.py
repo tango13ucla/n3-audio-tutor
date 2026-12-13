@@ -83,6 +83,29 @@ N2_TARGET_DATE = datetime.date(2027, 7, 4)
 N1_TARGET_DATE = datetime.date(2027, 12, 5)
 TRAVEL_START_DATE = datetime.date(2026, 12, 14)
 TRAVEL_END_DATE = datetime.date(2027, 1, 9)
+# Weekly busiest-day light-touch schedule (Tue=1, Wed=2; confirmed by user 2026-12-12, effective 2026-12-13+)
+BUSY_WEEKDAYS: tuple[int, ...] = (1, 2)
+BUSY_WEEKDAY_START_DATE = datetime.date(2026, 12, 13)
+_WEEKDAY_ZH = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
+
+
+def is_busy_weekday_date(dt_or_str: datetime.date | str | None = None) -> bool:
+    """Return True when the date is a scheduled busy weekday (Tue/Wed, effective 2026-12-13+)."""
+    if isinstance(dt_or_str, datetime.date):
+        dt = dt_or_str
+    else:
+        s = str(dt_or_str or "").strip()
+        if not s:
+            s = os.environ.get("FORCE_STUDY_DATE", "").strip()
+        if s:
+            compact = s.replace("-", "")[:8]
+            if len(compact) == 8 and compact.isdigit():
+                dt = datetime.date(int(compact[:4]), int(compact[4:6]), int(compact[6:8]))
+            else:
+                dt = datetime.date.fromisoformat(s[:10])
+        else:
+            dt = datetime.date.today()
+    return bool(dt >= BUSY_WEEKDAY_START_DATE and dt.weekday() in BUSY_WEEKDAYS)
 
 
 def get_n2_radio_day(study_date_str: str | None = None) -> int:
@@ -107,6 +130,10 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
     else:
         dt = datetime.date.today()
 
+    wd = dt.weekday()
+    wd_zh = _WEEKDAY_ZH[wd]
+    is_busy_wd = is_busy_weekday_date(dt)
+
     if dt < N3_EXAM_DATE:
         return {
             "study_date": dt.isoformat(),
@@ -117,6 +144,9 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
             "n2_day": 0,
             "n2_radio_day": 0,
             "is_travel_floor": False,
+            "is_busy_weekday": False,
+            "weekday": wd,
+            "weekday_zh": wd_zh,
             "target_score": 120,
         }
     if dt <= N2_TARGET_DATE:
@@ -130,6 +160,9 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
             "n2_day": n2_day,
             "n2_radio_day": get_n2_radio_day(dt.isoformat()),
             "is_travel_floor": TRAVEL_START_DATE <= dt <= TRAVEL_END_DATE,
+            "is_busy_weekday": is_busy_wd,
+            "weekday": wd,
+            "weekday_zh": wd_zh,
             "target_score": 130,
         }
     return {
@@ -141,6 +174,9 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
         "n2_day": (N2_TARGET_DATE - N2_START_DATE).days + 1,
         "n2_radio_day": get_n2_radio_day(dt.isoformat()),
         "is_travel_floor": False,
+        "is_busy_weekday": is_busy_wd,
+        "weekday": wd,
+        "weekday_zh": wd_zh,
         "target_score": 120,
     }
 
@@ -1461,6 +1497,7 @@ def get_today_canonical_n2_grammar_plan(
     is_travel_floor: bool = False,
     is_final_sprint: bool = False,
     study_date_tag: str = "",
+    is_busy_weekday: bool | None = None,
 ) -> dict[str, Any]:
     """
     SINGLE SOURCE OF TRUTH for today's JLPT N2 daily grammar plan across:
@@ -1470,7 +1507,8 @@ def get_today_canonical_n2_grammar_plan(
       4) Grok daily brief (grok_daily_brief.md / .json) & Google Drive Master Doc/Sheet
 
     Crystal-clear daily rhythm (zero split-brain, zero surprise rogue teach gates):
-      - Normal day: 2 New N2 Grammar + 2 Review Grammar (4 total)
+      - Normal day (Mon/Thu/Fri/Sat/Sun): 2 New N2 Grammar + 2 Review Grammar (4 total)
+      - Tue/Wed light-touch busy day (2026-12-13+): 1 New N2 Grammar + 1 Review Grammar (2 total; 1+2 in final sprint)
       - Europe Travel floor: 1 New N2 Grammar + 1 Review Grammar (2 total)
       - Final 21-day sprint: 2 Priority/New N2 Grammar + 4 Review Grammar (6 total)
 
@@ -1494,8 +1532,12 @@ def get_today_canonical_n2_grammar_plan(
         str(study_date_tag or "").replace("-", "")[:8]
         or (N2_START_DATE + datetime.timedelta(days=max(0, raw_day - 1))).strftime("%Y%m%d")
     )
+    busy_wd = is_busy_weekday_date(day_tag) if is_busy_weekday is None else bool(is_busy_weekday)
 
-    if is_travel_floor:
+    if busy_wd and is_final_sprint:
+        new_quota = 1
+        n2_gram_budget = 3
+    elif busy_wd or is_travel_floor:
         new_quota = 1
         n2_gram_budget = 2
     elif is_final_sprint:
@@ -1729,18 +1771,22 @@ def select_n2_daily_quiz_deck(
     listening_status_map: dict[str, dict[str, Any]] | None = None,
     vocab_status_map: dict[str, dict[str, Any]] | None = None,
     sla_telemetry: dict[str, Any] | None = None,
+    is_busy_weekday: bool | None = None,
 ) -> list[dict[str, Any]]:
     """
     Build the ultra-focused July-2027 JLPT N2 daily quiz deck with high-frequency interleaved short-burst listening:
       - Stage 1 (dictation_foundation, default until 24 accurate sentence dictations @ >=70%):
           Normal (15 cards): 4 grammar (2 canonical new + 2 review) + 5 Kanji reading + 4 interleaved 10-25s intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
           Travel (10 cards): 2 grammar (1 canonical new + 1 review) + 3 Kanji reading + 3 intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab.
+          Tue/Wed Busy (8 cards): 2 grammar (1 canonical new + 1 review) + 2 Kanji reading + 2 intensive_dictation dialogues (0 forced N2L!) + 1 henkei + 1 vocab (all 4 subjects touched!).
       - Stage 2 (bridge_unlock, auto-unlocked once dict_ok >= 24 @ >=70%):
           Normal (15 cards): 4 grammar + 5 Kanji reading + 3 short intensive_dictation + 1 N2L segmented micro-listening (last) + 1 henkei + 1 vocab.
           Travel (10 cards): 2 grammar + 3 Kanji reading + 2 short intensive_dictation + 1 N2L segmented (last) + 1 henkei + 1 vocab.
+          Tue/Wed Busy (8 cards): 2 grammar + 2 Kanji reading + 1 short intensive_dictation + 1 N2L segmented (last) + 1 henkei + 1 vocab.
       - Stage 3 (n2_exam_ready / Final 21-day sprint):
           Normal (15 cards): 4 grammar + 5 Kanji reading + 2 short intensive_dictation + 2 N2L + 1 henkei + 1 vocab.
-          Sprint (24 cards): 6 grammar + 6 Kanji reading + 4 short intensive_dictation + 4 N2L + 2 henkei + 2 vocab.
+          Tue/Wed Busy (8 cards): 2 grammar + 2 Kanji reading + 1 short intensive_dictation + 1 N2L + 1 henkei + 1 vocab.
+          Sprint (24 cards; Tue/Wed Sprint 12 cards): 6/3 grammar + 6/3 Kanji reading + 4/2 short + 4/2 N2L + 2/1 henkei + 2/1 vocab.
     """
     try:
         from fsrs_engine import is_leech_item
@@ -1754,6 +1800,7 @@ def select_n2_daily_quiz_deck(
         ("20270613" <= day_tag <= "20270704")
         or ("20271115" <= day_tag <= "20271205")
     )
+    busy_wd = is_busy_weekday_date(day_tag) if is_busy_weekday is None else bool(is_busy_weekday)
     ladder = compute_listening_ladder_stage(
         sla_telemetry=sla_telemetry,
         study_date_tag=day_tag,
@@ -1761,7 +1808,23 @@ def select_n2_daily_quiz_deck(
     )
     ladder_stage = int(ladder["stage"])
 
-    if is_travel_floor:
+    if busy_wd and is_final_sprint:
+        cap = 12
+        kanji_read_quota = 3
+        long_lis_quota = 2
+        short_int_quota = 2
+        bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
+    elif busy_wd:
+        cap = 8
+        kanji_read_quota = 2
+        if ladder_stage == 1:
+            long_lis_quota = 0
+            short_int_quota = 2
+        else:
+            long_lis_quota = 1
+            short_int_quota = 1
+        bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
+    elif is_travel_floor:
         cap = 10
         kanji_read_quota = 3
         if ladder_stage == 1:
@@ -1849,6 +1912,7 @@ def select_n2_daily_quiz_deck(
         is_travel_floor=is_travel_floor,
         is_final_sprint=is_final_sprint,
         study_date_tag=day_tag,
+        is_busy_weekday=busy_wd,
     )
     for p in g_plan["new_grammar"]:
         _add(p, is_today_new=True)

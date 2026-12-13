@@ -1,7 +1,7 @@
 {
   "schema": "n3-tutor-prefs/3",
-  "generated_at": "2026-12-12T15:15-0800",
-  "exam_date": "2027-07-04",
+  "generated_at": "2026-12-12T16:17-0800",
+  "exam_date": "2026-12-06",
   "daily_load": {
     "2026-12-02": {
       "load": "light",
@@ -31,8 +31,13 @@
   "load_caps": {
     "normal": 15,
     "light": 10,
+    "busy": 8,
     "off": 10
   },
+  "busy_weekdays": [
+    1,
+    2
+  ],
   "vocab_daily_count": 28,
   "focus_points": [
     "行く",

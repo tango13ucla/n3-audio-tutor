@@ -4434,7 +4434,101 @@ def test_v162_pwa_fresh_launch_topic_dedup_and_v51_validator_guard() -> None:
     unused_wp_ids = {x[3] for x in unused_wp}
     assert "wfj_39_lee_kuan_yew_east_asia_modernity" not in unused_wp_ids, "Gate 68 failed: already-aired Lee Kuan Yew topic leaked back into unused pool!"
     assert len(unused_wp_ids) >= 10, f"Gate 68 failed: topic dedup over-filtered world catalog ({len(unused_wp_ids)} left)!"
-    print(f"[PASS 68/68] v162 Fast Network-First PWA Fresh Launch, Stale-Day Auto-Refresh, Semantic Topic Dedup ({len(unused_pm)}/{len(unused_wp)} fresh) & v51 Diagnostic Validator verified!")
+    print(f"[PASS 68/69] v162 Fast Network-First PWA Fresh Launch, Stale-Day Auto-Refresh, Semantic Topic Dedup ({len(unused_pm)}/{len(unused_wp)} fresh) & v51 Diagnostic Validator verified!")
+
+
+def test_v163_tue_wed_light_touch_rhythm_guard() -> None:
+    """Gate 69 (v163): Permanently guard weekly Tue/Wed busiest-day light-touch rhythm (effective 2026-12-13+):
+      - Tue/Wed normal & travel: 8 quiz cards touching all 4 subjects (2 grammar 1new+1rev + 2 Kanji + 2 listening + 1 henkei + 1 vocab), 14 vocab (10 deep + 4 fast-screen), Grok 1 round (6 vocab + 2 grammar), ChatGPT 5-min light note.
+      - Tue/Wed final 21-day sprint: 12 quiz cards (halved from 24) + 14 vocab.
+      - Historical days <= 2026-12-12 stay untouched.
+      - Full build_html.py subprocess dry-runs on Tue 2026-12-15 & Tue 2027-01-12 pass all 68+ Node self-tests with zero regressions."""
+    import os as _os
+    import subprocess as _subprocess
+    import tempfile as _tempfile
+    import run_brain_algorithm as rba
+    import tutor_prefs as tp
+    from n2_prep import n2_curriculum_engine as n2ce
+
+    # 1. Phase & busy weekday detection across historical, normal, travel, Tue/Wed, sprint, and N1 dates
+    assert not n2ce.get_phase_info("2026-12-08")["is_busy_weekday"], "Gate 69 failed: historical Tue 2026-12-08 must stay untouched"
+    assert not n2ce.get_phase_info("2026-12-12")["is_busy_weekday"], "Gate 69 failed: Sat 2026-12-12 is not busy weekday"
+    assert not n2ce.get_phase_info("2026-12-14")["is_busy_weekday"], "Gate 69 failed: Mon 2026-12-14 is not busy weekday"
+    for busy_d, wd_zh in (("2026-12-15", "周二"), ("2026-12-16", "周三"), ("2027-01-12", "周二"), ("2027-01-13", "周三"), ("2027-06-15", "周二"), ("2027-07-06", "周二")):
+        pi = n2ce.get_phase_info(busy_d)
+        assert pi["is_busy_weekday"] is True and pi["weekday_zh"] == wd_zh, f"Gate 69 failed: {busy_d} expected busy {wd_zh}, got {pi}"
+    assert not n2ce.get_phase_info("2027-01-14")["is_busy_weekday"], "Gate 69 failed: Thu 2027-01-14 must be normal day"
+
+    # 2. tutor_prefs exact quotas across all day types
+    assert (tp.deck_cap(day="2026-12-12"), tp.vocab_daily_count(day="2026-12-12"), tp.vocab_fast_screen_quota(day="2026-12-12")) == (15, 28, 8)
+    assert (tp.deck_cap(day="2026-12-14"), tp.vocab_daily_count(day="2026-12-14"), tp.vocab_fast_screen_quota(day="2026-12-14")) == (10, 20, 6)
+    assert (tp.deck_cap(day="2026-12-15"), tp.vocab_daily_count(day="2026-12-15"), tp.vocab_fast_screen_quota(day="2026-12-15")) == (8, 14, 4)
+    assert (tp.deck_cap(day="2026-12-16"), tp.vocab_daily_count(day="2026-12-16"), tp.vocab_fast_screen_quota(day="2026-12-16")) == (8, 14, 4)
+    assert (tp.deck_cap(day="2027-01-12"), tp.vocab_daily_count(day="2027-01-12"), tp.vocab_fast_screen_quota(day="2027-01-12")) == (8, 14, 4)
+    assert (tp.deck_cap(day="2027-01-14"), tp.vocab_daily_count(day="2027-01-14"), tp.vocab_fast_screen_quota(day="2027-01-14")) == (15, 28, 8)
+    assert (tp.deck_cap(day="2027-06-15"), tp.vocab_daily_count(day="2027-06-15"), tp.vocab_fast_screen_quota(day="2027-06-15")) == (12, 14, 0)
+    assert (tp.deck_cap(day="2027-06-20"), tp.vocab_daily_count(day="2027-06-20"), tp.vocab_fast_screen_quota(day="2027-06-20")) == (24, 28, 0)
+    assert (tp.deck_cap(day="2027-07-06"), tp.vocab_daily_count(day="2027-07-06"), tp.vocab_fast_screen_quota(day="2027-07-06")) == (8, 14, 4)
+
+    # 3. select_n2_daily_quiz_deck all-4-subject light-touch composition across Stages 1, 2, 3 & Final Sprint
+    qbank69 = n2ce.build_n2_question_bank()
+    synth_bridge69 = [
+        {"id": f"SH69-L{i}", "point_key": f"SH69-L{i}", "subject": "听力", "primary": {"id": f"SH69-L{i}", "is_listening": True}}
+        for i in range(1, 7)
+    ] + [
+        {"id": f"SH69-H{i}", "point_key": f"SH69-H{i}", "subject": "活用", "primary": {"id": f"SH69-H{i}"}}
+        for i in range(1, 4)
+    ] + [
+        {"id": f"SH69-V{i}", "point_key": f"SH69-V{i}", "subject": "词汇", "primary": {"id": f"SH69-V{i}"}}
+        for i in range(1, 4)
+    ]
+    d_tue_s1 = n2ce.select_n2_daily_quiz_deck(10, qbank69, {}, synth_bridge69, is_travel_floor=False, study_date_tag="2027-01-12", sla_telemetry={"dictation": {"ok": 0, "total": 0, "recent": []}})
+    d_tue_s2 = n2ce.select_n2_daily_quiz_deck(10, qbank69, {}, synth_bridge69, is_travel_floor=False, study_date_tag="2027-01-12", sla_telemetry={"dictation": {"ok": 24, "total": 30, "recent": [1] * 16 + [0] * 4}})
+    d_tue_sp = n2ce.select_n2_daily_quiz_deck(90, qbank69, {}, synth_bridge69, is_travel_floor=False, study_date_tag="2027-06-15", sla_telemetry={"dictation": {"ok": 80, "total": 100, "recent": [1] * 16 + [0] * 4}})
+    assert len(d_tue_s1) == 8, f"Gate 69 failed: Tue Stage 1 expected 8 cards, got {len(d_tue_s1)}"
+    assert {p["subject"] for p in d_tue_s1} == {"语法", "听力", "活用", "词汇"}, "Gate 69 failed: Tue light-touch deck must still touch all 4 subjects!"
+    assert sum(1 for p in d_tue_s1 if p.get("subject") == "语法") == 2 and sum(1 for p in d_tue_s1 if p.get("is_today_new_grammar")) == 1, "Gate 69 failed: Tue grammar must be 1 new + 1 review!"
+    assert sum(1 for p in d_tue_s1 if (p.get("primary") or {}).get("listening_task") == "intensive_dictation") == 2, "Gate 69 failed: Tue Stage 1 must have 2 short intensive listening!"
+    assert not any((p.get("primary") or {}).get("is_long_listening") for p in d_tue_s1), "Gate 69 failed: Tue Stage 1 leaked N2L!"
+    assert len(d_tue_s2) == 8 and sum(1 for p in d_tue_s2 if p.get("subject") == "听力") == 2 and sum(1 for p in d_tue_s2 if (p.get("primary") or {}).get("is_long_listening")) == 1, "Gate 69 failed: Tue Stage 2 expected 1 short + 1 N2L!"
+    assert len(d_tue_sp) == 12 and sum(1 for p in d_tue_sp if p.get("subject") == "语法") == 3 and sum(1 for p in d_tue_sp if p.get("is_today_new_grammar")) == 1, f"Gate 69 failed: Tue Sprint expected 12 cards (3 grammar, 1 new), got {len(d_tue_sp)}"
+
+    # 4. Isolated build_html.py dry-runs on Tue 2026-12-15 (travel+busy) and Tue 2027-01-12 (normal+busy) + Grok brief parity
+    live_state = json.loads((BASE_DIR / "n3_live_state.json").read_text(encoding="utf-8"))
+    with _tempfile.TemporaryDirectory(prefix="n2_gate69_") as td:
+        for test_d in ("2026-12-15", "2027-01-12"):
+            out_h = _os.path.join(td, f"sim_{test_d}.html")
+            env = dict(_os.environ, FORCE_STUDY_DATE=test_d, OUTPUT_HTML_PATH=out_h)
+            _subprocess.run([sys.executable, str(BASE_DIR / "build_html.py")], cwd=str(BASE_DIR), env=env, check=True, stdout=_subprocess.DEVNULL)
+            raw_h = open(out_h, encoding="utf-8").read()
+            m_d = re.search(r"const DATA = (\{.*?\});\n", raw_h, re.S)
+            assert m_d, f"Gate 69 failed: missing DATA in {test_d}"
+            d_obj = json.loads(m_d.group(1))
+            assert d_obj.get("is_busy_weekday") is True and d_obj.get("weekday_zh") == "周二", f"Gate 69 failed: {test_d} missing busy weekday flags"
+            assert len(d_obj.get("points") or []) == 8, f"Gate 69 failed: {test_d} expected 8 points, got {len(d_obj.get('points') or [])}"
+            assert d_obj.get("vocab_daily_count") == 14 and d_obj.get("vocab_fast_screen_quota") == 4, f"Gate 69 failed: {test_d} expected 14/4 vocab, got {d_obj.get('vocab_daily_count')}/{d_obj.get('vocab_fast_screen_quota')}"
+            db = d_obj.get("director_brief") or {}
+            assert len(db.get("new_grammar") or []) == 1 and len(db.get("review_grammar") or []) == 1, f"Gate 69 failed: {test_d} expected 1 new + 1 review grammar"
+
+            # Verify Grok brief generated for the same Tuesday matches App canonical grammar and uses 1-round light-touch cadence
+            st_copy = json.loads(json.dumps(live_state))
+            st_copy["study_date"] = test_d
+            orig_md, orig_js = rba.GROK_BRIEF_MD_PATH, rba.GROK_BRIEF_JSON_PATH
+            tmp_md = _os.path.join(td, f"grok_{test_d}.md")
+            tmp_js = _os.path.join(td, f"grok_{test_d}.json")
+            rba.GROK_BRIEF_MD_PATH, rba.GROK_BRIEF_JSON_PATH = tmp_md, tmp_js
+            try:
+                rba.write_cloud_grok_brief(st_copy)
+            finally:
+                rba.GROK_BRIEF_MD_PATH, rba.GROK_BRIEF_JSON_PATH = orig_md, orig_js
+            gb_j = json.loads(open(tmp_js, encoding="utf-8").read())
+            gb_m = open(tmp_md, encoding="utf-8").read()
+            assert gb_j.get("is_busy_weekday") is True, f"Gate 69 failed: Grok JSON missing is_busy_weekday on {test_d}"
+            assert [x["id"] for x in (gb_j.get("n2_grok_plan") or {}).get("today_light_grammar") or []] == [x["id"] for x in db["new_grammar"]], f"Gate 69 failed: Grok/App new_grammar mismatch on {test_d}"
+            assert "周二最忙轻触日" in gb_m and "仅推 1 轮 6 题" in gb_m and "3 轮" in gb_m and "2 轮" in gb_m, f"Gate 69 failed: Grok MD missing Tue light-touch cadence on {test_d}"
+            assert "—" not in gb_m and "——" not in gb_m, f"Gate 69 failed: em dash in Grok MD on {test_d}"
+
+    print("[PASS 69/69] v163 Weekly Tue/Wed Light-Touch Rhythm (8 quiz all-4-subject / 14 vocab 10+4 / 1 new+1 review / Grok 1-round / Sprint half-cap) verified!")
 
 
 def main() -> int:
@@ -4506,7 +4600,8 @@ def main() -> int:
     test_v159_context_tokenizer_and_unified_quiz_voice_dock_guard()
     test_v160_swipe_safe_tabs_instant_audio_sync_and_multi_blank_typing_guard()
     test_v162_pwa_fresh_launch_topic_dedup_and_v51_validator_guard()
-    print("[ALL PASS] tests_ci_guard.py 68/68 gates green!")
+    test_v163_tue_wed_light_touch_rhythm_guard()
+    print("[ALL PASS] tests_ci_guard.py 69/69 gates green!")
     return 0
 
 

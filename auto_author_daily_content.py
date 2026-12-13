@@ -263,8 +263,9 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
             prefs["exam_date"] = str(_get_pi_sum(closed_study_day).get("exam_date") or "2027-07-04")
         except Exception:
             prefs["exam_date"] = "2027-07-04"
-        prefs["load_caps"] = {"normal": 15, "light": 10, "off": 10}
+        prefs["load_caps"] = {"normal": 15, "light": 10, "busy": 8, "off": 10}
         prefs["vocab_daily_count"] = 28
+        prefs.setdefault("busy_weekdays", [1, 2])
         prefs["grammar_audit_daily_count"] = 0
     _dl = dict(prefs.get("daily_load") or {})
     _dl[prefs["exam_date"]] = {"load": "off", "why": "exam_day"}

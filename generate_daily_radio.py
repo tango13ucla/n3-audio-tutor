@@ -2724,6 +2724,8 @@ async def main():
                     n2_day=int(_phase_info.get("n2_day") or _radio_n2_day),
                     grammar_pool=_n2_gpool,
                     n2_status_map=_n2_smap,
+                    is_travel_floor=bool(_phase_info.get("is_travel_floor")),
+                    is_busy_weekday=bool(_phase_info.get("is_busy_weekday")),
                     study_date_tag=today_str.replace("-", ""),
                 )
                 if isinstance(_n2_radio_bundle.get("pedagogy"), dict) and isinstance(_canon_plan, dict):

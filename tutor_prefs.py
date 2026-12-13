@@ -50,7 +50,28 @@ def _resolve_phase_for_day(cur_day: str) -> dict:
         from n2_prep.n2_curriculum_engine import get_phase_info
         return get_phase_info(cur_day)
     except Exception:
-        return {"phase": "n3_sprint", "is_travel_floor": False}
+        return {"phase": "n3_sprint", "is_travel_floor": False, "is_busy_weekday": False}
+
+
+def is_busy_weekday(prefs: dict | None = None, day: str | None = None) -> bool:
+    """Return True on weekly busiest light-touch days (default Tue=1, Wed=2, effective 2026-12-13+)."""
+    prefs = load_prefs() if prefs is None else prefs
+    cur_day = (day or study_date())[:10]
+    if cur_day < "2026-12-13":
+        return False
+    pinfo = _resolve_phase_for_day(cur_day)
+    if pinfo.get("phase") not in ("n2_climb", "n1_sprint"):
+        return False
+    raw_days = prefs.get("busy_weekdays")
+    if isinstance(raw_days, list) and raw_days:
+        busy_set = {int(x) for x in raw_days if isinstance(x, (int, float)) and 0 <= int(x) <= 6}
+    else:
+        busy_set = {1, 2}
+    try:
+        dt = datetime.date.fromisoformat(cur_day)
+        return dt.weekday() in busy_set
+    except Exception:
+        return bool(pinfo.get("is_busy_weekday"))
 
 
 def deck_cap(prefs: dict | None = None, day: str | None = None) -> int:
@@ -61,9 +82,15 @@ def deck_cap(prefs: dict | None = None, day: str | None = None) -> int:
     pinfo = _resolve_phase_for_day(cur_day)
     if pinfo.get("phase") in ("n2_climb", "n1_sprint"):
         day_tag = cur_day.replace("-", "")[:8]
+        is_sprint = ("20270613" <= day_tag <= "20270704") or ("20271115" <= day_tag <= "20271205")
+        is_busy = is_busy_weekday(prefs, cur_day)
+        if is_sprint and is_busy:
+            return 12
+        if is_busy:
+            return 8
         if pinfo.get("is_travel_floor"):
             return 10
-        if ("20270613" <= day_tag <= "20270704") or ("20271115" <= day_tag <= "20271205"):
+        if is_sprint:
             return 24
         return 15
     lv, _ = today_load(prefs, cur_day)
@@ -85,8 +112,11 @@ def vocab_daily_count(prefs: dict | None = None, day: str | None = None) -> int:
     pinfo = _resolve_phase_for_day(cur_day)
     if pinfo.get("phase") in ("n2_climb", "n1_sprint"):
         # N2/N1 3-Track High-Throughput Low-Time Budget:
-        # Normal: 20 deep FSRS cards + 8 one-tap regular Kanji fast-screen = 28 (~5 min total)
-        # Travel: 14 deep FSRS cards + 6 one-tap fast-screen = 20 (~3.5 min total)
+        # Normal:  20 deep FSRS cards + 8 one-tap regular Kanji fast-screen = 28 (~5 min total)
+        # Travel:  14 deep FSRS cards + 6 one-tap fast-screen = 20 (~3.5 min total)
+        # Tue/Wed: 10 deep FSRS cards + 4 one-tap fast-screen = 14 (~2.5 min light-touch)
+        if is_busy_weekday(prefs, cur_day):
+            return 14
         return 20 if pinfo.get("is_travel_floor") else 28
     lv, why = today_load(prefs, cur_day)
     if lv == "off":
@@ -100,7 +130,8 @@ def vocab_daily_count(prefs: dict | None = None, day: str | None = None) -> int:
 
 
 def vocab_fast_screen_quota(prefs: dict | None = None, day: str | None = None) -> int:
-    """Dedicated 1-tap fast-screen Kanji slot count inside N2/N1 daily vocab batch (takes ~35-45s)."""
+    """Dedicated 1-tap fast-screen Kanji slot count inside N2/N1 daily vocab batch (takes ~25-45s)."""
+    prefs = load_prefs() if prefs is None else prefs
     cur_day = day or study_date()
     pinfo = _resolve_phase_for_day(cur_day)
     if pinfo.get("phase") not in ("n2_climb", "n1_sprint"):
@@ -108,6 +139,8 @@ def vocab_fast_screen_quota(prefs: dict | None = None, day: str | None = None) -
     day_tag = cur_day.replace("-", "")[:8]
     if ("20270613" <= day_tag <= "20270704") or ("20271115" <= day_tag <= "20271205"):
         return 0
+    if is_busy_weekday(prefs, cur_day):
+        return 4
     return 6 if pinfo.get("is_travel_floor") else 8
 
 
