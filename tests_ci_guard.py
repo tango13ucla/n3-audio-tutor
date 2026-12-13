@@ -4601,8 +4601,33 @@ def main() -> int:
     test_v160_swipe_safe_tabs_instant_audio_sync_and_multi_blank_typing_guard()
     test_v162_pwa_fresh_launch_topic_dedup_and_v51_validator_guard()
     test_v163_tue_wed_light_touch_rhythm_guard()
-    print("[ALL PASS] tests_ci_guard.py 69/69 gates green!")
+    test_v164_airplane_mode_offline_audio_guard()
+    print("[ALL PASS] tests_ci_guard.py 70/70 gates green!")
     return 0
+
+
+def test_v164_airplane_mode_offline_audio_guard() -> None:
+    """Gate 70 (v164): Permanently guard Airplane Mode / offline study integrity:
+      - sw.js intercepts same-origin .mp3 HTTP Range requests from CacheStorage with 206 Partial Content (so Chrome Android <audio> works in Airplane Mode!)
+      - sw.js still excludes /audio/sleep/ and /audio/jpdeep/ from IMMUTABLE_CACHE auto-bloat
+      - build_html.py prioritizes today's core flight pack (15 quiz + new grammar + active 28 vocab + lookup words + radio + tonight's sleep blob), requests persistent storage, and exposes a clean Kawase Hasui flight-offline status row inside 今日四修."""
+    sw_txt = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
+    assert 'CACHE_NAME = "n3-studio-tutor-v164"' in sw_txt or int(re.search(r'CACHE_NAME = "n3-studio-tutor-v(\d+)"', sw_txt).group(1)) >= 164, "Gate 70 failed: sw.js CACHE_NAME must be >= v164"
+    assert 'req.headers.has("range")' in sw_txt and "status: 206" in sw_txt and "Content-Range" in sw_txt, "Gate 70 failed: sw.js must serve cached .mp3 Range requests with 206 Partial Content for Airplane Mode <audio> playback!"
+    assert 'if (req.method !== "GET" || req.headers.has("range")) return;' not in sw_txt, "Gate 70 failed: sw.js still blindly bypasses Range requests!"
+    assert '"/audio/sleep/"' in sw_txt and '"/audio/jpdeep/"' in sw_txt, "Gate 70 failed: sw.js lost /audio/sleep/ or /audio/jpdeep/ IMMUTABLE_CACHE exclusion!"
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    for tok in (
+        "SLEEP_BLOB_CACHE_NAME",
+        "primeSleepLocalBlob",
+        "collectFlightCoreAudioUrls",
+        "prepareFlightOfflinePack",
+        "verifyFlightOfflineStatus",
+        "flight-offline-status-line",
+        "navigator.storage.persist",
+    ):
+        assert tok in bh_txt, f"Gate 70 failed: build_html.py missing flight offline contract token: {tok}"
+    print("[PASS 70/70] v164 Airplane Mode Offline Audio (SW HTTP Range 206, Prioritized Core Pack, Sleep Blob Cache & Persistent Storage) verified!")
 
 
 if __name__ == "__main__":

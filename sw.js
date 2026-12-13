@@ -1,6 +1,6 @@
-const CACHE_NAME = "n3-studio-tutor-v163";
+const CACHE_NAME = "n3-studio-tutor-v164";
 const IMMUTABLE_CACHE = "zen-immutable-v1";
-const BUILD_STAMP = "2026-12-13_609de816e7b6d9_31bae912_f8b11d_5d94a655";
+const BUILD_STAMP = "2026-12-13_609de816e7b6d9_31bae912_0535eb_9548fbdb";
 const CORE_SHELL = [
   "./",
   "./index.html",
@@ -42,7 +42,7 @@ self.addEventListener("message", event => {
 
 self.addEventListener("fetch", event => {
   const req = event.request;
-  if (req.method !== "GET" || req.headers.has("range")) return;
+  if (req.method !== "GET") return;
   const url = new URL(req.url);
 
   // Permanent Cache-First for Google Fonts (survives daily app updates -> 0ms offline typography!)
@@ -64,6 +64,46 @@ self.addEventListener("fetch", event => {
   }
 
   if (url.origin !== self.location.origin) return;
+
+  // Serve HTTP Range requests (always sent by Chrome/Android <audio>!) from CacheStorage when already cached -> 100% Airplane Mode playback
+  if (req.headers.has("range")) {
+    if (!url.pathname.endsWith(".mp3")) return;
+    event.respondWith(
+      caches.match(req.url).then(hit => hit || caches.match(url.pathname)).then(hit => {
+        if (!hit) return fetch(req);
+        return hit.arrayBuffer().then(buf => {
+          const total = buf.byteLength;
+          const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get("range") || "");
+          let start = 0;
+          let end = total - 1;
+          if (m) {
+            if (m[1] === "" && m[2] !== "") {
+              const suffix = parseInt(m[2], 10);
+              start = Math.max(0, total - suffix);
+            } else {
+              start = m[1] ? parseInt(m[1], 10) : 0;
+              end = m[2] ? Math.min(total - 1, parseInt(m[2], 10)) : total - 1;
+            }
+          }
+          if (total <= 0 || start >= total || start > end) {
+            return new Response("", { status: 416, headers: { "Content-Range": `bytes */${total}` } });
+          }
+          return new Response(buf.slice(start, end + 1), {
+            status: 206,
+            statusText: "Partial Content",
+            headers: {
+              "Content-Type": hit.headers.get("Content-Type") || "audio/mpeg",
+              "Content-Range": `bytes ${start}-${end}/${total}`,
+              "Accept-Ranges": "bytes",
+              "Content-Length": String(end - start + 1)
+            }
+          });
+        });
+      })
+    );
+    return;
+  }
+
   if (url.pathname.includes("/api/") || url.pathname.includes("/audio/sleep/") || url.pathname.includes("/audio/jpdeep/") || url.pathname.endsWith("daily_radio.mp3") || url.pathname.endsWith(".mp4") || url.pathname.endsWith("daily_radio_meta.json")) return;
 
   // Network-First with offline fallback for encrypted body_vault.enc (always fresh online, resilient on flights)
@@ -84,7 +124,7 @@ self.addEventListener("fetch", event => {
   if (url.pathname.endsWith(".mp3") || url.pathname.endsWith(".png") || url.pathname.endsWith(".jpg") || url.pathname.endsWith(".webp") || url.pathname.endsWith(".vtt")) {
     const targetCache = (url.searchParams.has("v") || url.pathname.endsWith(".mp3") || url.pathname.endsWith(".vtt")) ? IMMUTABLE_CACHE : CACHE_NAME;
     event.respondWith(
-      caches.match(req).then(cached => {
+      caches.match(req.url).then(cached => cached || caches.match(req)).then(cached => {
         if (cached) return cached;
         return fetch(req, { cache: "no-store" }).then(res => {
           if (res && res.status === 200) {

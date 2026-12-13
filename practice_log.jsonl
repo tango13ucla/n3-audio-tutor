@@ -5524,3 +5524,46 @@
 {"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-12T15:06:58-08:00", "choice": "経緯"}
 {"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-12T15:06:59-08:00", "choice": "物価"}
 {"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-12T15:07:00-08:00", "choice": "工夫"}
+{"ts": "2026-12-13T21:50:51Z", "id": "GPT_WEAK:行く", "point": "行く", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:51Z", "id": "GPT_LOG:2026-12-07:chatgpt", "point": "chatgpt", "choice": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り", "correct": true, "source": "chatgpt"}
+{"ts": "2026-12-13T21:50:26Z", "id": "GPT_OK:妥協", "point": "妥協", "choice": "ChatGPT稳过", "correct": true, "source": "chatgpt"}
+{"ts": "2026-12-13T21:50:27Z", "id": "GPT_OK:うっかり", "point": "うっかり", "choice": "ChatGPT稳过", "correct": true, "source": "chatgpt"}
+{"ts": "2026-12-13T21:50:28Z", "id": "GPT_OK:文化 終戦の日", "point": "文化 終戦の日", "choice": "ChatGPT稳过", "correct": true, "source": "chatgpt"}
+{"ts": "2026-12-13T21:50:56Z", "id": "GPT_WEAK:词汇 常識", "point": "词汇 常識", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:50:57Z", "id": "GPT_WEAK:経緯", "point": "経緯", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:50:58Z", "id": "GPT_WEAK:象徴", "point": "象徴", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:50:59Z", "id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:26Z", "id": "LK:常識", "point": "chatgpt_pit", "choice": "常識", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:27Z", "id": "LK:経緯", "point": "chatgpt_pit", "choice": "経緯", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:28Z", "id": "LK:象徴", "point": "chatgpt_pit", "choice": "象徴", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:50:31Z", "id": "GPT_OK:缺失", "point": "缺失", "choice": "ChatGPT稳过", "correct": true, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:01Z", "id": "GPT_WEAK:词汇早间 経緯", "point": "词汇早间 経緯", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:02Z", "id": "GPT_WEAK:物価", "point": "物価", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:03Z", "id": "GPT_WEAK:工夫", "point": "工夫", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:04Z", "id": "GPT_WEAK:せいぜい", "point": "せいぜい", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:05Z", "id": "GPT_WEAK:语法与下午词汇轮次 缺失", "point": "语法与下午词汇轮次 缺失", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:06Z", "id": "GPT_WEAK:文化 po016 就職氷河期 题卡", "point": "文化 po016 就職氷河期 题卡", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:31Z", "id": "LK:経緯", "point": "chatgpt_pit", "choice": "経緯", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:32Z", "id": "LK:物価", "point": "chatgpt_pit", "choice": "物価", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:33Z", "id": "LK:工夫", "point": "chatgpt_pit", "choice": "工夫", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:50:36Z", "id": "GPT_OK:缺失", "point": "缺失", "choice": "ChatGPT稳过", "correct": true, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:06Z", "id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:07Z", "id": "GPT_WEAK:物価", "point": "物価", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:08Z", "id": "GPT_WEAK:工夫", "point": "工夫", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:09Z", "id": "GPT_WEAK:せいぜい", "point": "せいぜい", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:10Z", "id": "GPT_WEAK:语法 13", "point": "语法 13", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:11Z", "id": "GPT_WEAK:文化 po016 就職氷河期 题卡未答", "point": "文化 po016 就職氷河期 题卡未答", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:36Z", "id": "LK:経緯", "point": "chatgpt_pit", "choice": "経緯", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:37Z", "id": "LK:物価", "point": "chatgpt_pit", "choice": "物価", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:38Z", "id": "LK:工夫", "point": "chatgpt_pit", "choice": "工夫", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:50:41Z", "id": "GPT_OK:缺失", "point": "缺失", "choice": "ChatGPT稳过", "correct": true, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:11Z", "id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:12Z", "id": "GPT_WEAK:物価", "point": "物価", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:13Z", "id": "GPT_WEAK:工夫", "point": "工夫", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:14Z", "id": "GPT_WEAK:せいぜい", "point": "せいぜい", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:15Z", "id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:16Z", "id": "GPT_WEAK:文化 sp014 题卡 t45s461", "point": "文化 sp014 题卡 t45s461", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:17Z", "id": "GPT_WEAK:po016 题卡均未答", "point": "po016 题卡均未答", "choice": "ChatGPT待补", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:41Z", "id": "LK:経緯", "point": "chatgpt_pit", "choice": "経緯", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:42Z", "id": "LK:物価", "point": "chatgpt_pit", "choice": "物価", "correct": false, "source": "chatgpt"}
+{"ts": "2026-12-13T21:51:43Z", "id": "LK:工夫", "point": "chatgpt_pit", "choice": "工夫", "correct": false, "source": "chatgpt"}

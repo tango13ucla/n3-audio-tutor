@@ -3104,7 +3104,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 12:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v163"
+SW_CACHE_NAME = "n3-studio-tutor-v164"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -9494,6 +9494,7 @@ html = r"""<!DOCTYPE html>
     flex-shrink: 0;
   }
   .sync-row-zen .sync-btn.copied { color: var(--moss); }
+  .sync-row-zen + .sync-row-zen { margin-top: -6px; padding-top: 10px; border-top: 1px solid var(--hairline); }
   .modal-promise { margin: 0 0 16px; padding-top: 12px; border-top: 1px solid var(--hairline); font-size: 14.5px; color: var(--moss); line-height: 1.65; font-weight: 400; }
   .sync-box {
     margin: 0 0 16px;
@@ -22896,11 +22897,109 @@ function upgradeRadioToLocalBlobIfPaused() {
   return true;
 }
 
+const SLEEP_BLOB_CACHE_NAME = "n3-daily-sleep-v1";
+const sleepBlobUrlMap = new Map();
+let sleepCacheFetchInFlight = false;
+let flightPersistRequested = false;
+
+const flightOfflineState = {
+  status: "idle", // "idle" | "loading" | "ready" | "partial" | "offline"
+  coreDone: 0,
+  coreTotal: 0,
+  radioReady: false,
+  sleepReady: false,
+  sleepCount: 0,
+  manualBusy: false
+};
+
+function requestPersistentOfflineStorage() {
+  if (flightPersistRequested) return;
+  flightPersistRequested = true;
+  try {
+    if (typeof navigator !== "undefined" && navigator.storage && typeof navigator.storage.persist === "function") {
+      navigator.storage.persist().catch(() => {});
+    }
+  } catch (e) {}
+}
+
+function updateFlightOfflineBadge() {
+  const line = document.getElementById("flight-offline-status-line");
+  const btn = document.getElementById("flight-offline-btn");
+  if (!line && !btn) return;
+  const online = (typeof navigator === "undefined" || navigator.onLine !== false);
+  const st = flightOfflineState;
+  const coreTotal = Math.max(1, st.coreTotal || 1);
+  const hasRadio = !!(DATA.radio && DATA.radio.audio_url);
+  const hasSleep = !!(DATA.sleep_stories && Array.isArray(DATA.sleep_stories.episodes) && DATA.sleep_stories.episodes.length > 0);
+  const mediaTotal = coreTotal + (hasRadio ? 1 : 0) + (hasSleep ? 1 : 0);
+  const mediaDone = Math.min(coreTotal, st.coreDone || 0) + (hasRadio && st.radioReady ? 1 : 0) + (hasSleep && st.sleepReady ? 1 : 0);
+  const pct = Math.min(100, Math.round((mediaDone / Math.max(1, mediaTotal)) * 100));
+  const allReady = (st.coreTotal > 0 && st.coreDone >= st.coreTotal) && (!hasRadio || st.radioReady) && (!hasSleep || st.sleepReady);
+
+  if (allReady) {
+    st.status = "ready";
+    if (line) {
+      line.textContent = online
+        ? "飞行离线：做题 · 记词 · 锵锵 · 睡前"
+        : "飞行离线：离线可学，落地自动同步";
+    }
+    if (btn) {
+      btn.textContent = online ? "已备好 ✓" : "已就绪 ✓";
+      btn.classList.add("copied");
+      btn.disabled = false;
+    }
+    return;
+  }
+
+  if (!online) {
+    if (line) {
+      line.textContent = mediaDone > 0
+        ? "当前离线：已缓存内容可学，落地同步"
+        : "当前离线：进度存本机，联网后同步";
+    }
+    if (btn) {
+      btn.textContent = mediaDone > 0 ? `${pct}%` : "已离线";
+      btn.classList.remove("copied");
+      btn.disabled = false;
+    }
+    return;
+  }
+
+  if (st.manualBusy || st.status === "loading") {
+    if (line) {
+      line.textContent = "飞行离线：正在缓存今日全套音频";
+    }
+    if (btn) {
+      btn.textContent = `${pct}%`;
+      btn.classList.remove("copied");
+      btn.disabled = true;
+    }
+    return;
+  }
+
+  if (line) {
+    line.textContent = mediaDone > 0
+      ? "飞行离线：登机前可一键补齐缓存"
+      : "飞行离线：登机前可缓存今日全套";
+  }
+  if (btn) {
+    btn.textContent = "备离线 ›";
+    btn.classList.remove("copied");
+    btn.disabled = false;
+  }
+}
+
 function primeRadioLocalBlob(allowNetworkDownload) {
-  if (cachedRadioBlobUrl || !DATA.radio || !DATA.radio.audio_url) return;
-  if (typeof caches === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return;
+  if (cachedRadioBlobUrl) {
+    flightOfflineState.radioReady = true;
+    updateFlightOfflineBadge();
+    return Promise.resolve(true);
+  }
+  if (!DATA.radio || !DATA.radio.audio_url) return Promise.resolve(true);
+  if (typeof caches === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return Promise.resolve(false);
   const audioUrl = DATA.radio.audio_url;
-  caches.open(RADIO_BLOB_CACHE_NAME).then(cache => {
+  return caches.open(RADIO_BLOB_CACHE_NAME).then(cache => {
+    if (!cache || typeof cache.match !== "function") return false;
     return cache.match(audioUrl).then(hit => {
       if (hit) {
         return hit.blob().then(blob => {
@@ -22908,38 +23007,126 @@ function primeRadioLocalBlob(allowNetworkDownload) {
             cachedRadioBlobUrl = URL.createObjectURL(blob);
             upgradeRadioToLocalBlobIfPaused();
           }
+          flightOfflineState.radioReady = true;
+          updateFlightOfflineBadge();
+          return true;
         });
       }
-      if (!allowNetworkDownload || radioCacheFetchStarted) return;
+      if (!allowNetworkDownload || radioCacheFetchStarted || (typeof navigator !== "undefined" && navigator.onLine === false)) return false;
       radioCacheFetchStarted = true;
       return fetch(audioUrl, { cache: "force-cache" }).then(res => {
-        if (!res || !res.ok) return;
+        if (!res || !res.ok) {
+          radioCacheFetchStarted = false;
+          return false;
+        }
         const copy = res.clone();
-        // Evict previous days' daily_radio.mp3 so phone storage stays fixed at 1 episode (~26MB)
-        const cleanup = cache.keys().then(keys =>
-          Promise.all(keys.map(k => (k.url && !k.url.endsWith(audioUrl.replace(/^\.\//, ""))) ? cache.delete(k) : null))
-        ).catch(() => {});
+        // Evict previous days' daily_radio.mp3 so phone storage stays fixed at 1 episode (~29MB)
+        const cleanup = (typeof cache.keys === "function")
+          ? cache.keys().then(keys =>
+              Promise.all(keys.map(k => (k.url && !k.url.endsWith(audioUrl.replace(/^\.\//, ""))) ? cache.delete(k) : null))
+            ).catch(() => {})
+          : Promise.resolve();
         return Promise.all([cleanup, cache.put(audioUrl, copy).catch(() => {}), res.blob()]).then(([, , blob]) => {
           if (blob && blob.size > 100000 && !cachedRadioBlobUrl) {
             cachedRadioBlobUrl = URL.createObjectURL(blob);
             upgradeRadioToLocalBlobIfPaused();
           }
+          flightOfflineState.radioReady = true;
+          updateFlightOfflineBadge();
+          return true;
         });
-      }).catch(() => { radioCacheFetchStarted = false; });
+      }).catch(() => {
+        radioCacheFetchStarted = false;
+        return false;
+      });
     });
-  }).catch(() => {});
+  }).catch(() => false);
 }
 
-// Immediately check local CacheStorage on page open (~5ms, 0 network); background-cache today's MP3 once idle
-primeRadioLocalBlob(false);
-setTimeout(() => primeRadioLocalBlob(true), 400);
+function primeSleepLocalBlob(allowNetworkDownload, maxEpisodes) {
+  const eps = (DATA.sleep_stories && Array.isArray(DATA.sleep_stories.episodes)) ? DATA.sleep_stories.episodes : [];
+  if (!eps.length) {
+    flightOfflineState.sleepReady = true;
+    return Promise.resolve(true);
+  }
+  if (typeof caches === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return Promise.resolve(false);
+  const keepN = Math.max(1, Math.min(3, Number(maxEpisodes) || 1));
+  const targetEps = eps.slice(0, keepN).filter(e => e && e.audio_url);
+  if (!targetEps.length) return Promise.resolve(false);
+  const keepSuffixes = eps.slice(0, 3).filter(e => e && e.audio_url).map(e => String(e.audio_url).replace(/^\.\//, ""));
 
-// Silent flight & road-trip offline readiness: background-cache today's JP short video + today's quiz/vocab/speaking MP3s
+  return caches.open(SLEEP_BLOB_CACHE_NAME).then(async cache => {
+    if (!cache || typeof cache.match !== "function") return false;
+    let cachedCount = 0;
+    for (let i = 0; i < targetEps.length; i++) {
+      const u = targetEps[i].audio_url;
+      if (sleepBlobUrlMap.has(u)) {
+        cachedCount++;
+        if (i === 0) flightOfflineState.sleepReady = true;
+        continue;
+      }
+      const hit = await cache.match(u).catch(() => null);
+      if (hit) {
+        const blob = await hit.blob().catch(() => null);
+        if (blob && blob.size > 50000) {
+          sleepBlobUrlMap.set(u, URL.createObjectURL(blob));
+          cachedCount++;
+          if (i === 0) flightOfflineState.sleepReady = true;
+          continue;
+        }
+      }
+      if (!allowNetworkDownload || (typeof navigator !== "undefined" && navigator.onLine === false)) continue;
+      if (sleepCacheFetchInFlight && i > 0) continue;
+      sleepCacheFetchInFlight = true;
+      try {
+        const res = await fetch(u, { cache: "force-cache" });
+        if (res && res.ok) {
+          const copy = res.clone();
+          await cache.put(u, copy).catch(() => {});
+          const blob = await res.blob().catch(() => null);
+          if (blob && blob.size > 50000) {
+            sleepBlobUrlMap.set(u, URL.createObjectURL(blob));
+            cachedCount++;
+            if (i === 0) flightOfflineState.sleepReady = true;
+          }
+        }
+      } catch (e) {}
+      sleepCacheFetchInFlight = false;
+    }
+    if (allowNetworkDownload && typeof cache.keys === "function") {
+      try {
+        const keys = await cache.keys();
+        await Promise.all(keys.map(k => {
+          const ku = (k && k.url) ? k.url : "";
+          return keepSuffixes.some(sf => ku.endsWith(sf)) ? null : cache.delete(k);
+        }));
+      } catch (e) {}
+    }
+    flightOfflineState.sleepCount = Math.max(flightOfflineState.sleepCount || 0, cachedCount);
+    updateFlightOfflineBadge();
+    return !!flightOfflineState.sleepReady;
+  }).catch(() => {
+    sleepCacheFetchInFlight = false;
+    return false;
+  });
+}
+
+// Immediately check local CacheStorage on page open (~5ms, 0 network); background-cache today's MP3s once idle
+primeRadioLocalBlob(false);
+primeSleepLocalBlob(false, 3);
+setTimeout(() => {
+  requestPersistentOfflineStorage();
+  primeRadioLocalBlob(true);
+  primeSleepLocalBlob(true, 1);
+}, 400);
+
+// Silent flight & road-trip offline readiness: background-cache today's JP short video + today's quiz/vocab/speaking/grammar/lookup MP3s
 const JPV_BLOB_CACHE_NAME = "n3-daily-jpv-v1";
 const DAILY_OFFLINE_AUDIO_CACHE = "n3-daily-offline-audio-v1";
 let cachedJpvBlobUrl = "";
 let jpvCacheFetchStarted = false;
 let dailyAudioBundleStarted = false;
+let dailyExtraBundleStarted = false;
 
 function isSaveDataEnabled() {
   try { return !!(navigator.connection && navigator.connection.saveData); } catch (e) { return false; }
@@ -22951,6 +23138,7 @@ function primeJpVideoLocalBlob(allowNetworkDownload) {
   if (typeof caches === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return;
   const videoUrl = jpv.video_url;
   caches.open(JPV_BLOB_CACHE_NAME).then(cache => {
+    if (!cache || typeof cache.match !== "function") return;
     return cache.match(videoUrl).then(hit => {
       if (hit) {
         return hit.blob().then(blob => {
@@ -22964,9 +23152,11 @@ function primeJpVideoLocalBlob(allowNetworkDownload) {
       return fetch(videoUrl, { cache: "force-cache" }).then(res => {
         if (!res || !res.ok) return;
         const copy = res.clone();
-        const cleanup = cache.keys().then(keys =>
-          Promise.all(keys.map(k => (k.url && !k.url.endsWith(videoUrl.replace(/^\.\//, ""))) ? cache.delete(k) : null))
-        ).catch(() => {});
+        const cleanup = (typeof cache.keys === "function")
+          ? cache.keys().then(keys =>
+              Promise.all(keys.map(k => (k.url && !k.url.endsWith(videoUrl.replace(/^\.\//, ""))) ? cache.delete(k) : null))
+            ).catch(() => {})
+          : Promise.resolve();
         return Promise.all([cleanup, cache.put(videoUrl, copy).catch(() => {}), res.blob()]).then(([, , blob]) => {
           if (blob && blob.size > 100000 && !cachedJpvBlobUrl) {
             cachedJpvBlobUrl = URL.createObjectURL(blob);
@@ -22977,19 +23167,78 @@ function primeJpVideoLocalBlob(allowNetworkDownload) {
   }).catch(() => {});
 }
 
-function primeDailyAudioBundle() {
-  if (dailyAudioBundleStarted || isSaveDataEnabled()) return;
-  if (typeof caches === "undefined" || typeof navigator === "undefined" || navigator.onLine === false) return;
-  dailyAudioBundleStarted = true;
+function collectFlightCoreAudioUrls() {
   const urls = [];
   const seen = new Set();
   const addU = u => {
     const s = String(u || "").trim();
-    if (!s || seen.has(s) || (!s.includes(".mp3") && !s.includes(".jpg") && !s.includes(".vtt"))) return;
+    if (!s || seen.has(s) || (!s.includes(".mp3") && !s.includes(".jpg") && !s.includes(".png") && !s.includes(".webp") && !s.includes(".vtt"))) return;
     seen.add(s);
     urls.push(s);
   };
-  // Priority 1: Speaking prompts, review clips, story images & video captions
+  const addVocabCard = c => {
+    if (!c) return;
+    addU(c.ask_audio);
+    addU(c.rev_audio);
+    addU(c.phrase_audio);
+    addU(c.hook_audio);
+    addU(c.word_audio);
+    addU(c.front_audio);
+  };
+
+  // Tier 1A: Today's 15 quiz items (primary + variants + listening splits + completion chime)
+  addU(DATA.done_audio);
+  const todayJaChunks = [];
+  (DATA.points || []).forEach(p => {
+    if (!p) return;
+    if (p.teach) {
+      addU(p.teach.audio);
+      if (p.teach.ex_ja) todayJaChunks.push(String(p.teach.ex_ja));
+    }
+    const cards = [p.primary].concat(p.variants || []).filter(Boolean);
+    cards.forEach(c => {
+      addU(c.q_audio);
+      addU(c.exp_audio);
+      if (c.prompt) todayJaChunks.push(String(c.prompt));
+      if (c.full_ja) todayJaChunks.push(String(c.full_ja));
+      if (Array.isArray(c.choices)) c.choices.forEach(ch => todayJaChunks.push(String(ch || "")));
+      if (c.listen_parts) {
+        addU(c.listen_parts.stem);
+        (Array.isArray(c.listen_parts.nums) ? c.listen_parts.nums : []).forEach(addU);
+        const lpOpts = c.listen_parts.opts;
+        if (Array.isArray(lpOpts)) lpOpts.forEach(addU);
+        else if (lpOpts && typeof lpOpts === "object") Object.values(lpOpts).forEach(addU);
+      }
+    });
+  });
+
+  // Tier 1B: Today's new & review N2 grammar director mini-lessons
+  const db = DATA.director_brief || {};
+  (db.new_grammar || []).concat(db.review_grammar || []).forEach(g => {
+    if (!g) return;
+    addU(g.audio);
+    addU(g.pat_audio);
+    addU(g.ex_audio);
+    addU(g.hook_audio);
+    if (g.pattern) todayJaChunks.push(String(g.pattern));
+    if (g.ex_ja) todayJaChunks.push(String(g.ex_ja));
+  });
+
+  // Tier 1C: Today's EXACT active 28 vocab cards FIRST (instead of waiting behind 3,000+ archive clips!)
+  try {
+    if (typeof ensureVocabSession === "function") ensureVocabSession(false);
+  } catch (e) {}
+  const vcObj = DATA.vocab_cards || {};
+  const activeVocabWords = [];
+  if (typeof A !== "undefined" && A && A.vocabSess) {
+    if (Array.isArray(A.vocabSess.queue)) A.vocabSess.queue.forEach(w => activeVocabWords.push(w));
+    if (Array.isArray(A.vocabSess.failedWords)) A.vocabSess.failedWords.forEach(w => activeVocabWords.push(w));
+    if (Array.isArray(A.vocabSess.refreshWords)) A.vocabSess.refreshWords.forEach(w => activeVocabWords.push(w));
+  }
+  const activeList = activeVocabWords.length ? activeVocabWords : Object.keys(vcObj).slice(0, Number(DATA.vocab_daily_count || 28));
+  activeList.forEach(w => addVocabCard(vcObj[w]));
+
+  // Tier 1D: Radio chapter/story art, speaking/review clips, sleep cover, and voice coach cues
   ((DATA.radio && DATA.radio.speaking_prompts) || []).forEach(sp => {
     if (!sp) return;
     addU(sp.model_audio);
@@ -23005,55 +23254,70 @@ function primeDailyAudioBundle() {
     addU(rv.ex_audio);
     addU(rv.demo_audio);
   });
+  ((DATA.radio && DATA.radio.chapters) || []).forEach(ch => addU(ch && ch.img));
   ((DATA.radio && DATA.radio.story_arts) || []).forEach(a => addU(a && a.img));
   if (DATA.radio && DATA.radio.jp_video) {
     addU(DATA.radio.jp_video.vtt_url);
     addU(DATA.radio.jp_video.poster_url);
   }
-  // Priority 2: Today's 60 quiz items (q_audio + exp_audio + listening split clips)
-  (DATA.points || []).forEach(p => {
-    if (p && p.teach) addU(p.teach.audio);
-    const cards = [p && p.primary].concat((p && p.variants) || []).filter(Boolean);
-    cards.forEach(c => {
-      addU(c.q_audio);
-      addU(c.exp_audio);
-      if (c.listen_parts) {
-        addU(c.listen_parts.stem);
-        (Array.isArray(c.listen_parts.nums) ? c.listen_parts.nums : []).forEach(addU);
-        const lpOpts = c.listen_parts.opts;
-        if (Array.isArray(lpOpts)) lpOpts.forEach(addU);
-        else if (lpOpts && typeof lpOpts === "object") Object.values(lpOpts).forEach(addU);
+  ((DATA.sleep_stories && DATA.sleep_stories.episodes) || []).slice(0, 3).forEach(ep => addU(ep && ep.cover_img));
+  Object.values(DATA.voice_coach || {}).forEach(addU);
+
+  // Tier 1E: Tap-to-lookup word audio for Japanese words appearing in today's questions & new grammar
+  const todayBlob = todayJaChunks.join("\n");
+  if (todayBlob && DATA.words && typeof DATA.words === "object") {
+    let lkAdded = 0;
+    const wKeys = Object.keys(DATA.words);
+    for (let i = 0; i < wKeys.length && lkAdded < 140; i++) {
+      const wk = wKeys[i];
+      if (!wk || wk.length < 2) continue;
+      const wObj = DATA.words[wk];
+      if (wObj && wObj.audio && todayBlob.includes(wk)) {
+        addU(wObj.audio);
+        lkAdded++;
       }
-    });
-  });
-  // Priority 3: Active vocab cards, conjugation drills & Hands-Free Voice Coach clips (instant 0ms & offline driving!)
-  const vcCoachObj = DATA.voice_coach || {};
-  Object.values(vcCoachObj).forEach(addU);
+    }
+  }
+  return { urls, seen };
+}
+
+function collectFlightExtraAudioUrls(alreadySeen) {
+  const urls = [];
+  const seen = new Set(alreadySeen || []);
+  const addU = u => {
+    const s = String(u || "").trim();
+    if (!s || seen.has(s) || (!s.includes(".mp3") && !s.includes(".jpg") && !s.includes(".vtt"))) return;
+    seen.add(s);
+    urls.push(s);
+  };
+  // Extra 80 vocab cards for long-flight "再来一轮" practice
+  const vcObj = DATA.vocab_cards || {};
+  const vcKeys = Object.keys(vcObj);
+  let extraVocabAdded = 0;
+  for (let i = 0; i < vcKeys.length && extraVocabAdded < 80; i++) {
+    const c = vcObj[vcKeys[i]];
+    if (!c) continue;
+    const before = urls.length;
+    addU(c.ask_audio);
+    addU(c.rev_audio);
+    addU(c.phrase_audio);
+    addU(c.hook_audio);
+    addU(c.word_audio);
+    addU(c.front_audio);
+    if (urls.length > before) extraVocabAdded++;
+  }
   (DATA.conj_drills || []).forEach(cd => {
     if (!cd) return;
     addU(cd.ask_audio);
     addU(cd.teach_audio);
     addU(cd.model_audio);
   });
-  const vcObj = DATA.vocab_cards || {};
-  Object.keys(vcObj).forEach(k => {
-    const c = vcObj[k];
-    if (c) {
-      addU(c.ask_audio);
-      addU(c.rev_audio);
-      addU(c.phrase_audio);
-      addU(c.hook_audio);
-      addU(c.word_audio);
-      addU(c.front_audio);
-    }
-  });
-  // Priority 4: Active Grammar Audit 3-beat studio cards (prioritize current session queue first)
   const gaItemsAll = (DATA.grammar_audit && DATA.grammar_audit.items) || [];
-  const gaQueueIds = (A.gaSess && Array.isArray(A.gaSess.queue)) ? A.gaSess.queue : [];
+  const gaQueueIds = (typeof A !== "undefined" && A && A.gaSess && Array.isArray(A.gaSess.queue)) ? A.gaSess.queue : [];
   const gaPriorityList = gaQueueIds
     .map(g => (typeof GA_BY_GID !== "undefined" ? GA_BY_GID[g] : null))
     .filter(Boolean)
-    .concat(gaItemsAll.slice(0, 60));
+    .concat(gaItemsAll.slice(0, 40));
   gaPriorityList.forEach(it => {
     if (!it) return;
     addU(it.rev_audio);
@@ -23061,12 +23325,47 @@ function primeDailyAudioBundle() {
     addU(it.pat_audio);
     addU(it.hook_audio);
   });
-  if (!urls.length) return;
-  caches.open(DAILY_OFFLINE_AUDIO_CACHE).then(async cache => {
+  return urls;
+}
+
+function verifyFlightOfflineStatus() {
+  if (typeof caches === "undefined") {
+    updateFlightOfflineBadge();
+    return Promise.resolve(flightOfflineState);
+  }
+  const { urls } = collectFlightCoreAudioUrls();
+  flightOfflineState.coreTotal = urls.length;
+  const radioUrl = (DATA.radio && DATA.radio.audio_url) || "";
+  const sleep0Url = (DATA.sleep_stories && Array.isArray(DATA.sleep_stories.episodes) && DATA.sleep_stories.episodes[0] && DATA.sleep_stories.episodes[0].audio_url) || "";
+  return Promise.all([
+    Promise.all(urls.map(u => caches.match(u).then(h => !!h).catch(() => false))),
+    radioUrl ? (cachedRadioBlobUrl ? Promise.resolve(true) : caches.match(radioUrl).then(h => !!h).catch(() => false)) : Promise.resolve(true),
+    sleep0Url ? (sleepBlobUrlMap.has(sleep0Url) ? Promise.resolve(true) : caches.match(sleep0Url).then(h => !!h).catch(() => false)) : Promise.resolve(true)
+  ]).then(([coreHits, radioHit, sleepHit]) => {
+    flightOfflineState.coreDone = coreHits.filter(Boolean).length;
+    flightOfflineState.radioReady = !!radioHit;
+    flightOfflineState.sleepReady = !!sleepHit;
+    updateFlightOfflineBadge();
+    return flightOfflineState;
+  }).catch(() => {
+    updateFlightOfflineBadge();
+    return flightOfflineState;
+  });
+}
+
+function primeFlightExtraBundle(coreSeen) {
+  if (dailyExtraBundleStarted || isSaveDataEnabled()) return;
+  if (typeof caches === "undefined" || typeof navigator === "undefined" || navigator.onLine === false) return;
+  dailyExtraBundleStarted = true;
+  // Also pre-cache 2 extra recent sleep stories (~11MB total) for overnight flights
+  primeSleepLocalBlob(true, 3);
+  const extraUrls = collectFlightExtraAudioUrls(coreSeen);
+  if (!extraUrls.length) return;
+  caches.open(DAILY_OFFLINE_AUDIO_CACHE).then(cache => {
     let idx = 0;
-    const pump = async () => {
-      if (navigator.onLine === false) return;
-      const batch = urls.slice(idx, idx + 4);
+    const pumpExtra = async () => {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      const batch = extraUrls.slice(idx, idx + 4);
       idx += 4;
       await Promise.all(batch.map(async u => {
         try {
@@ -23076,14 +23375,102 @@ function primeDailyAudioBundle() {
           if (res && res.ok) await cache.put(u, res);
         } catch (e) {}
       }));
-      if (idx < urls.length) setTimeout(pump, 350);
+      if (idx < extraUrls.length) setTimeout(pumpExtra, 260);
     };
-    pump();
+    setTimeout(pumpExtra, 500);
   }).catch(() => {});
 }
 
+function primeDailyAudioBundle(opts) {
+  const force = !!(opts && opts.force);
+  const fast = !!(opts && opts.fast);
+  if (!force && (dailyAudioBundleStarted || isSaveDataEnabled())) return Promise.resolve(false);
+  if (typeof caches === "undefined" || typeof navigator === "undefined" || navigator.onLine === false) {
+    updateFlightOfflineBadge();
+    return Promise.resolve(false);
+  }
+  dailyAudioBundleStarted = true;
+  requestPersistentOfflineStorage();
+  const { urls, seen } = collectFlightCoreAudioUrls();
+  flightOfflineState.coreTotal = urls.length;
+  if (!urls.length) {
+    flightOfflineState.coreDone = 0;
+    updateFlightOfflineBadge();
+    return Promise.resolve(true);
+  }
+  flightOfflineState.status = "loading";
+  updateFlightOfflineBadge();
+
+  return caches.open(DAILY_OFFLINE_AUDIO_CACHE).then(async cache => {
+    let doneCount = 0;
+    const batchSize = fast ? 8 : 6;
+    const gapMs = fast ? 10 : 40;
+    for (let idx = 0; idx < urls.length; idx += batchSize) {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        flightOfflineState.status = "offline";
+        updateFlightOfflineBadge();
+        return false;
+      }
+      const batch = urls.slice(idx, idx + batchSize);
+      await Promise.all(batch.map(async u => {
+        try {
+          const hit = await caches.match(u);
+          if (hit) {
+            doneCount++;
+            return;
+          }
+          const res = await fetch(u, { cache: "force-cache" });
+          if (res && res.ok) {
+            await cache.put(u, res);
+            doneCount++;
+          }
+        } catch (e) {}
+      }));
+      flightOfflineState.coreDone = doneCount;
+      updateFlightOfflineBadge();
+      if (idx + batchSize < urls.length && gapMs > 0) {
+        await new Promise(r => setTimeout(r, gapMs));
+      }
+    }
+    flightOfflineState.coreDone = doneCount;
+    flightOfflineState.status = doneCount >= urls.length ? "ready" : "partial";
+    updateFlightOfflineBadge();
+    // After Tier 1 core pack hits 100%, quietly top up long-flight extra sleep stories & extra vocab round
+    if (doneCount >= urls.length) primeFlightExtraBundle(seen);
+    return doneCount >= urls.length;
+  }).catch(() => {
+    flightOfflineState.status = "partial";
+    updateFlightOfflineBadge();
+    return false;
+  });
+}
+
+function prepareFlightOfflinePack(btn) {
+  requestPersistentOfflineStorage();
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    verifyFlightOfflineStatus();
+    if (typeof showToast === "function") showToast("当前离线，已缓存内容可直接学");
+    return;
+  }
+  if (flightOfflineState.manualBusy) return;
+  flightOfflineState.manualBusy = true;
+  flightOfflineState.status = "loading";
+  updateFlightOfflineBadge();
+  Promise.all([
+    primeRadioLocalBlob(true),
+    primeSleepLocalBlob(true, 3),
+    primeDailyAudioBundle({ force: true, fast: true })
+  ]).then(() => verifyFlightOfflineStatus()).finally(() => {
+    flightOfflineState.manualBusy = false;
+    updateFlightOfflineBadge();
+    if (flightOfflineState.status === "ready" && typeof showToast === "function") {
+      showToast("今日飞行离线包已备好，可放心开飞行模式");
+    }
+  });
+}
+
 primeJpVideoLocalBlob(false);
-setTimeout(() => { primeJpVideoLocalBlob(true); primeDailyAudioBundle(); }, 2600);
+setTimeout(() => { primeJpVideoLocalBlob(true); primeDailyAudioBundle(); }, 1400);
 
 function applyRadioSeek(sec) {
   const dur = getEffectiveRadioDuration();
@@ -25482,9 +25869,10 @@ function renderSleepStage() {
 
 function ensureSleepLoaded(ep) {
   if (!ep || !ep.audio_url) return;
-  if (sleepLoadedDate !== ep.date) {
+  const wantSrc = (typeof sleepBlobUrlMap !== "undefined" && sleepBlobUrlMap.get(ep.audio_url)) || ep.audio_url;
+  if (sleepLoadedDate !== ep.date || (wantSrc.startsWith("blob:") && sleepPlayer.src !== wantSrc && sleepPlayer.paused)) {
     sleepLoadedDate = ep.date;
-    sleepPlayer.src = ep.audio_url;
+    sleepPlayer.src = wantSrc;
     const savedPos = Number(getSleepRec(ep.date).pos || 0);
     sleepPendingSeekSec = (savedPos > 4 && savedPos < (ep.duration_sec || 1200) - 20) ? savedPos : null;
     try { sleepPlayer.load(); } catch (e) {}
@@ -42108,6 +42496,10 @@ function openSessionModal() {
       <p class="sync-note" id="cloud-sync-status-line">正在对齐云端进度…</p>
       <button type="button" class="sync-btn" onclick="manualCloudSync(this)">对齐 ›</button>
     </div>
+    <div class="sync-row-zen">
+      <p class="sync-note" id="flight-offline-status-line">飞行离线：正在检查缓存…</p>
+      <button type="button" class="sync-btn" id="flight-offline-btn" onclick="prepareFlightOfflinePack(this)">备离线 ›</button>
+    </div>
     ${installRow}
     <div class="dock-row">
       ${modalLeftBtn}
@@ -42115,6 +42507,8 @@ function openSessionModal() {
     </div>
   `;
   updateSyncModalBadge();
+  if (typeof updateFlightOfflineBadge === "function") updateFlightOfflineBadge();
+  if (typeof verifyFlightOfflineStatus === "function") verifyFlightOfflineStatus();
   showAppModal();
 }
 
@@ -42294,7 +42688,19 @@ window.addEventListener("online", () => {
   checkNewDailyEdition(false);
   pullCloudSync(true);
   connectCloudSSE();
+  if (typeof primeRadioLocalBlob === "function") primeRadioLocalBlob(true);
+  if (typeof primeSleepLocalBlob === "function") primeSleepLocalBlob(true, 1);
+  if (typeof flightOfflineState !== "undefined" && flightOfflineState.status !== "ready" && typeof primeDailyAudioBundle === "function") {
+    primeDailyAudioBundle({ force: true });
+  }
+  if (typeof updateFlightOfflineBadge === "function") updateFlightOfflineBadge();
   if (activeMode === "body" && window.ZB) window.ZB.onResume();
+});
+
+window.addEventListener("offline", () => {
+  if (typeof cloudSyncState !== "undefined") cloudSyncState = "offline";
+  if (typeof updateSyncModalBadge === "function") updateSyncModalBadge();
+  if (typeof updateFlightOfflineBadge === "function") updateFlightOfflineBadge();
 });
 
 window.addEventListener("pagehide", () => {
@@ -49752,6 +50158,35 @@ vm.runInNewContext(`(function() {
       throw new Error("Self-test 68 failed: lexBoxHTML .ilex-speak is not an icon-only replay button");
     }
   }
+})();`, sb);
+
+// Self-test 69 (v164): Bulletproof Airplane Mode Flight Offline Pack (Tier 1 prioritized core, sleep blob map, & borderless modal row)
+vm.runInNewContext(`(() => {
+  if (typeof collectFlightCoreAudioUrls !== "function" || typeof prepareFlightOfflinePack !== "function" || typeof primeSleepLocalBlob !== "function" || typeof verifyFlightOfflineStatus !== "function") {
+    throw new Error("Self-test 69 failed: flight offline API functions missing");
+  }
+  const core69 = collectFlightCoreAudioUrls();
+  if (!core69 || !Array.isArray(core69.urls) || core69.urls.length < 40) {
+    throw new Error("Self-test 69 failed: collectFlightCoreAudioUrls returned too few URLs: " + (core69 && core69.urls && core69.urls.length));
+  }
+  if (core69.urls.length > 700) {
+    throw new Error("Self-test 69 failed: Tier 1 flight core pack bloated by full vocab archive (" + core69.urls.length + " urls)");
+  }
+  if (DATA.done_audio && !core69.urls.includes(DATA.done_audio)) {
+    throw new Error("Self-test 69 failed: Tier 1 core pack missing done_audio");
+  }
+  const ng69 = (DATA.director_brief && DATA.director_brief.new_grammar) || [];
+  for (const g of ng69) {
+    if (g && g.audio && !core69.urls.includes(g.audio)) {
+      throw new Error("Self-test 69 failed: Tier 1 core pack missing today's new_grammar audio " + g.audio);
+    }
+  }
+  openSessionModal();
+  const sess69 = (document.getElementById("modal-content") && document.getElementById("modal-content").innerHTML) || "";
+  if (!sess69.includes('id="flight-offline-status-line"') || !sess69.includes('id="flight-offline-btn"') || sess69.includes("—")) {
+    throw new Error("Self-test 69 failed: Session modal missing clean borderless flight-offline row or leaked em dash");
+  }
+  closeModal();
 })();`, sb);
 """
     _smoke_proc = subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, capture_output=True)
