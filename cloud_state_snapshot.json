@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1797128753,
+  "updatedAt": 1797142545,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -7442,17 +7442,18 @@
     },
     "2026-12-12": {
       "resetAt": 0,
-      "radioMaxSec": 1011,
+      "radioMaxSec": 1309,
       "radioPos": [
-        1011,
-        1797128753
+        0,
+        1797142545
       ],
       "radioSig": "3c26e64e",
       "greenAt": {},
       "retestAt": {},
       "learning": {},
       "sched": {},
-      "radioChapEng": "3:100:296:0:0:10,3:100:548:0:0:10,2:36:167:0:0:10"
+      "radioDone": 1797142416,
+      "radioChapEng": "3:100:296:0:0:10,3:100:548:0:0:10,3:100:464:0:0:10"
     }
   },
   "masteryOverrides": {
@@ -11642,14 +11643,6 @@
   },
   "records": [
     {
-      "id": "VC-不採算",
-      "point": "不採算",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-09T06:09:10.000Z"
-    },
-    {
       "id": "VC-いつの間にか",
       "point": "いつの間にか",
       "choice": "记词:没记住",
@@ -14040,6 +14033,14 @@
       "correct": "false",
       "ask_again": "false",
       "ts": "2026-12-13T02:23:30.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_world_auto_20261212",
+      "point": "帝国折叠",
+      "choice": "认真听(72%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-13T06:13:31.000Z"
     }
   ]
 }
