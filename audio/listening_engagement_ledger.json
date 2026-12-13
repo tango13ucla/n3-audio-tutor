@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-12 15:16 PT",
+  "updated_at_pt": "2026-12-13 02:02 PT",
   "study_date": "2026-12-12",
   "days_tracked": 29,
   "summary_7d": {
@@ -22,13 +22,13 @@
   "taste_profile": {
     "deep_favorites": [
       "成都伊藤",
+      "东电传奇",
+      "穷台封神",
       "新干线赌局",
       "十八号站台",
       "砍掉录音键",
       "山手线奇迹",
-      "太阳之塔",
-      "生命之树",
-      "怪人二十一面相"
+      "太阳之塔"
     ],
     "skipped_topics": []
   },
@@ -668,12 +668,12 @@
       "date": "2026-12-12",
       "radio_chapters": {
         "total": 3,
-        "deep": 0,
+        "deep": 3,
         "skimmed": 0,
         "skipped": 0,
-        "unheard": 3,
-        "real_min": 0.0,
-        "has_exact_telemetry": false
+        "unheard": 0,
+        "real_min": 21.8,
+        "has_exact_telemetry": true
       },
       "jp_video": {
         "status": "unheard",
@@ -3564,15 +3564,15 @@
         "2026-12-12"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 296,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_auto_20261212_2": {
       "story_id": "n2_auto_20261212_2",
@@ -3589,15 +3589,15 @@
         "2026-12-12"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 548,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "n2_world_auto_20261212": {
       "story_id": "n2_world_auto_20261212",
@@ -3614,15 +3614,15 @@
         "2026-12-12"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
+      "status": "deep",
+      "best_cov_pct": 100,
+      "listened_sec": 464,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     }
   }
 }

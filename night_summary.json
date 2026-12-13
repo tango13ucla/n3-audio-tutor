@@ -1,14 +1,23 @@
 {
-  "closed_study_day": "2026-12-11",
+  "closed_study_day": "2026-12-12",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-12T15:15:23-08:00",
-  "day_events_count": 0,
+  "summarized_at_pt": "2026-12-13T02:02:02-08:00",
+  "day_events_count": 390,
   "missed_or_unsure_points": [
     "行く",
     "词汇 常識",
     "経緯",
     "象徴",
-    "语法 〜にしたがって"
+    "语法 〜にしたがって",
+    "词汇早间 経緯",
+    "物価",
+    "工夫",
+    "せいぜい",
+    "语法与下午词汇轮次 缺失",
+    "文化 po016 就職氷河期 题卡",
+    "词汇 経緯",
+    "语法 13",
+    "文化 po016 就職氷河期 题卡未答"
   ],
   "missed_vocab_words": [],
   "external_ai_summary": {
@@ -383,7 +392,9 @@
       "status": "red"
     }
   ],
-  "looked_up_expressions": [],
+  "looked_up_expressions": [
+    "chatgpt_pit"
+  ],
   "looked_up_words_count": 84,
   "top_looked_up_words": [
     {
@@ -589,26 +600,13 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-12 15:15 PT",
-    "deep_chapters_7d": 19,
+    "updated_at_pt": "2026-12-13 02:02 PT",
+    "deep_chapters_7d": 22,
     "skimmed_chapters_7d": 1,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 14,
-    "real_listened_min_7d": 171.0,
+    "unheard_chapters_7d": 8,
+    "real_listened_min_7d": 192.8,
     "encore_queue_top5": [
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi14_s3a_kaiten_sushi_part1",
-          "uchi14_s3b_kaiten_sushi_part2"
-        ],
-        "short_tab": "回转寿司梦",
-        "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
-        "last_aired": "2026-12-06",
-        "status": "unheard",
-        "encore_score": 150,
-        "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
-      },
       {
         "mode": "full_encore",
         "story_ids": [
@@ -619,8 +617,21 @@
         "title": "地面师：五十五亿日元的『老戏骨』演技",
         "last_aired": "2026-12-11",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 152,
         "reason_zh": "12/11 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi14_s3a_kaiten_sushi_part1",
+          "uchi14_s3b_kaiten_sushi_part2"
+        ],
+        "short_tab": "回转寿司梦",
+        "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
+        "last_aired": "2026-12-06",
+        "status": "unheard",
+        "encore_score": 148,
+        "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -632,7 +643,7 @@
         "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 146,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -645,21 +656,20 @@
         "title": "穷出来的世界神技：一九五六大野耐一逛美国超市，悟出改写工业史的「看板方式」",
         "last_aired": "2026-12-05",
         "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 146,
         "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "uchi24_s2a_renaissance_ukiyoe_part1",
-          "uchi24_s2b_impressionism_echo_part2"
+          "n2_world_auto_20261211"
         ],
-        "short_tab": "北斋与透视",
-        "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
-        "last_aired": "2026-12-04",
+        "short_tab": "狮城实验",
+        "title": "从弟子到教父：李光耀的新加坡实验与日本治理沉思",
+        "last_aired": "2026-12-11",
         "status": "unheard",
         "encore_score": 146,
-        "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/11 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
@@ -674,5 +684,5 @@
     ],
     "skipped_topics": []
   },
-  "ever_seen_cards_count": 778
+  "ever_seen_cards_count": 787
 }
