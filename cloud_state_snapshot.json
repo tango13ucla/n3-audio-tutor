@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1797119984,
+  "updatedAt": 1797128753,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -7442,16 +7442,17 @@
     },
     "2026-12-12": {
       "resetAt": 0,
-      "radioMaxSec": 0,
+      "radioMaxSec": 1011,
       "radioPos": [
-        0,
-        0
+        1011,
+        1797128753
       ],
-      "radioSig": "",
+      "radioSig": "3c26e64e",
       "greenAt": {},
       "retestAt": {},
       "learning": {},
-      "sched": {}
+      "sched": {},
+      "radioChapEng": "3:100:296:0:0:10,3:100:548:0:0:10,2:36:167:0:0:10"
     }
   },
   "masteryOverrides": {
@@ -11641,46 +11642,6 @@
   },
   "records": [
     {
-      "id": "VC-いっそ",
-      "point": "いっそ",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-09T06:08:40.000Z"
-    },
-    {
-      "id": "VC-すっきり",
-      "point": "すっきり",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-09T06:08:49.000Z"
-    },
-    {
-      "id": "VC-いつの間にか",
-      "point": "いつの間にか",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-09T06:08:52.000Z"
-    },
-    {
-      "id": "VC-不可欠",
-      "point": "不可欠",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-09T06:08:57.000Z"
-    },
-    {
-      "id": "VC-いっそ",
-      "point": "いっそ",
-      "choice": "记词:没记住",
-      "correct": "false",
-      "ask_again": "false",
-      "ts": "2026-12-09T06:08:59.000Z"
-    },
-    {
       "id": "VC-不採算",
       "point": "不採算",
       "choice": "记词:没记住",
@@ -14039,6 +14000,46 @@
       "correct": "true",
       "ask_again": "false",
       "ts": "2026-12-10T22:42:07.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_auto_20261212_1",
+      "point": "东电传奇",
+      "choice": "略听(10%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-13T02:09:26.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_auto_20261212_1",
+      "point": "东电传奇",
+      "choice": "认真听(73%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-13T02:12:31.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_auto_20261212_2",
+      "point": "穷台封神",
+      "choice": "略听(5%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-13T02:14:22.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_auto_20261212_2",
+      "point": "穷台封神",
+      "choice": "认真听(73%,1.0x)",
+      "correct": "true",
+      "ask_again": "false",
+      "ts": "2026-12-13T02:20:28.000Z"
+    },
+    {
+      "id": "ENG:RADIO:n2_world_auto_20261212",
+      "point": "帝国折叠",
+      "choice": "略听(6%,1.0x)",
+      "correct": "false",
+      "ask_again": "false",
+      "ts": "2026-12-13T02:23:30.000Z"
     }
   ]
 }
