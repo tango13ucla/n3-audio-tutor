@@ -1,8 +1,8 @@
 {
   "closed_study_day": "2026-12-12",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-13T02:02:48-08:00",
-  "day_events_count": 390,
+  "summarized_at_pt": "2026-12-13T04:05:35-08:00",
+  "day_events_count": 422,
   "missed_or_unsure_points": [
     "行く",
     "词汇 常識",
@@ -600,7 +600,7 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-13 02:02 PT",
+    "updated_at_pt": "2026-12-13 04:05 PT",
     "deep_chapters_7d": 22,
     "skimmed_chapters_7d": 1,
     "skipped_chapters_7d": 0,
