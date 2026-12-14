@@ -1,7 +1,7 @@
 {
   "v": 15,
   "app": "n3-zen",
-  "updatedAt": 1797150406,
+  "updatedAt": 1797199915,
   "dates": {
     "2026-11-14": {
       "resetAt": 0,
@@ -11254,7 +11254,7 @@
       ]
     },
     "常識": {
-      "count": 8,
+      "count": 9,
       "last_ts": "2026-12-13T21:51:26Z",
       "contexts": [
         "grok_pit",
@@ -11514,14 +11514,14 @@
       ]
     },
     "経緯": {
-      "count": 14,
+      "count": 18,
       "last_ts": "2026-12-13T21:51:41Z",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "象徴": {
-      "count": 7,
+      "count": 8,
       "last_ts": "2026-12-13T21:51:28Z",
       "contexts": [
         "chatgpt_pit"
@@ -11640,14 +11640,14 @@
       ]
     },
     "物価": {
-      "count": 7,
+      "count": 10,
       "last_ts": "2026-12-13T21:51:42Z",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "工夫": {
-      "count": 7,
+      "count": 10,
       "last_ts": "2026-12-13T21:51:43Z",
       "contexts": [
         "chatgpt_pit"
