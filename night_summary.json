@@ -1,7 +1,7 @@
 {
   "closed_study_day": "2026-12-13",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-14T02:02:41-08:00",
+  "summarized_at_pt": "2026-12-14T04:05:31-08:00",
   "day_events_count": 172,
   "missed_or_unsure_points": [
     "行く",
@@ -602,7 +602,7 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-14 02:02 PT",
+    "updated_at_pt": "2026-12-14 04:05 PT",
     "deep_chapters_7d": 20,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
