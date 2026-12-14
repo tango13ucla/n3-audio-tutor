@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-13",
-  "generated_at_pt": "2026-12-13 13:58 PT",
+  "generated_at_pt": "2026-12-14 02:02 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -12,7 +12,7 @@
   "findings": [
     "近 7 天做题最高频卡点在「核心词汇」（如 する、行く、台所），今天优先安排异句辨析巩固。",
     "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 工夫、象徴、記憶），昨日共记下 0 次犹豫，正逼近反应自动化。",
-    "全科共有 52 项停在 2/3 临门一脚（おっしゃる、上がる ↔ 上げる、一段动词 受身形（词干＋られる） 等已到期），今天干脆答对一次即可永久变真绿。"
+    "全科共有 51 项停在 2/3 临门一脚（おっしゃる、上がる ↔ 上げる、一段动词 受身形（词干＋られる） 等已到期），今天干脆答对一次即可永久变真绿。"
   ],
   "today_focus": "今日 15 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、4 篇短对话穿插精听与打字听写与 2/3 到期收割题；20 张 FSRS 精磨 + 8 张规律汉字快筛（读准一次直过，读错转精磨）。",
   "radio_note": "明日顺口带出「核心词汇」核心辨析（する、行く）",
@@ -27,7 +27,7 @@
     "lookup_count": 117,
     "spk_count": 0,
     "rv_count": 0,
-    "graduated": 1
+    "graduated": 0
   },
   "pillars": {
     "grammar": {
@@ -63,18 +63,18 @@
     "vocab": {
       "label": "词汇",
       "total": 180,
-      "green": 75,
-      "wip": 52,
-      "wip2": 9,
+      "green": 76,
+      "wip": 51,
+      "wip2": 8,
       "todo": 53,
       "gray": 0,
-      "graduated_yesterday": 1
+      "graduated_yesterday": 0
     }
   },
   "bottlenecks": [
     {
       "family": "汉字读音与长短促音",
-      "signal_score": 794,
+      "signal_score": 786,
       "examples": [
         "工夫",
         "象徴",
@@ -156,7 +156,7 @@
   "auto_repairs": [],
   "external_ai": {
     "chatgpt": {
-      "days": 9,
+      "days": 10,
       "ok": [
         "この一文の「行くわけにはいかない」は正しい",
         "未確認",
@@ -180,8 +180,6 @@
         "缺失"
       ],
       "weak": [
-        "文頭の不要な「先」",
-        "〜ないわけにはいかないの形と意味",
         "〜わけにはいかないとの区別",
         "行く",
         "词汇 常識",
@@ -195,7 +193,9 @@
         "文化 po016 就職氷河期 题卡",
         "词汇 経緯",
         "语法 13",
-        "文化 po016 就職氷河期 题卡未答"
+        "文化 po016 就職氷河期 题卡未答",
+        "文化 sp014 题卡 t45s461",
+        "po016 题卡均未答"
       ],
       "notes": [
         "本人は続行を希望。友達の都合が悪く、一人で食べる場面で「ほかない」の造句を出題。前問の再回答はなし。",
@@ -204,7 +204,7 @@
         "本人の文字起こし「三卡十ないは君は行かない。」は不明瞭。「参加しないわけにはいかない」の可能性を確認し、参加する必要がある場合と",
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261212"
+      "last_date": "20261213"
     },
     "grok": {
       "days": 2,
@@ -273,7 +273,7 @@
     "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-13 13:58 PT",
+    "updated_at_pt": "2026-12-14 02:02 PT",
     "deep_chapters_7d": 22,
     "skimmed_chapters_7d": 1,
     "skipped_chapters_7d": 0,
@@ -375,7 +375,6 @@
       "N3L-009",
       "N3L-039",
       "N3L-192",
-      "〜ないわけにはいかないの形と意味",
       "〜わけにはいかないとの区別"
     ],
     "vocab_spotlight": [
@@ -494,7 +493,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-13T13:58-0800"
+    "updated_at_pt": "2026-12-14T02:02-0800"
   },
   "daily_ledger": [
     {
@@ -586,7 +585,7 @@
       "lookup_count": 117,
       "spk_count": 0,
       "rv_count": 0,
-      "graduated": 1
+      "graduated": 0
     }
   ],
   "today_deck_audit": {
@@ -621,7 +620,7 @@
     "n2_upcoming_window_max_day": 29,
     "n2_upcoming_under2": 2,
     "n2_long_listening_unseen": 14,
-    "n2_kanji_reading_unseen": 20,
+    "n2_kanji_reading_unseen": 19,
     "jpdeep_runway_days": 3,
     "status": "REFILL_QUEUED"
   }
