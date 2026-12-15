@@ -1,8 +1,8 @@
 {
-  "closed_study_day": "2026-12-13",
+  "closed_study_day": "2026-12-14",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-14T04:05:31-08:00",
-  "day_events_count": 172,
+  "summarized_at_pt": "2026-12-15T02:02:01-08:00",
+  "day_events_count": 0,
   "missed_or_unsure_points": [
     "行く",
     "词汇 常識",
@@ -253,16 +253,16 @@
   "leech_words": [
     {
       "word": "象徴",
-      "wrong": 34,
-      "seen": 46,
-      "err_pct": 74,
+      "wrong": 43,
+      "seen": 56,
+      "err_pct": 77,
       "status": "red"
     },
     {
       "word": "工夫",
-      "wrong": 20,
-      "seen": 26,
-      "err_pct": 77,
+      "wrong": 21,
+      "seen": 28,
+      "err_pct": 75,
       "status": "red"
     },
     {
@@ -273,11 +273,25 @@
       "status": "green"
     },
     {
+      "word": "執着",
+      "wrong": 19,
+      "seen": 21,
+      "err_pct": 90,
+      "status": "red"
+    },
+    {
       "word": "こっそり",
       "wrong": 17,
       "seen": 36,
       "err_pct": 47,
       "status": "green"
+    },
+    {
+      "word": "物価",
+      "wrong": 16,
+      "seen": 17,
+      "err_pct": 94,
+      "status": "red"
     },
     {
       "word": "わざと",
@@ -301,25 +315,11 @@
       "status": "red"
     },
     {
-      "word": "ぼろぼろ",
+      "word": "めったに",
       "wrong": 12,
-      "seen": 29,
-      "err_pct": 41,
-      "status": "green"
-    },
-    {
-      "word": "沈む",
-      "wrong": 11,
-      "seen": 19,
-      "err_pct": 58,
-      "status": "yellow"
-    },
-    {
-      "word": "余る",
-      "wrong": 11,
-      "seen": 21,
-      "err_pct": 52,
-      "status": "green"
+      "seen": 28,
+      "err_pct": 43,
+      "status": "red"
     }
   ],
   "leech_points": [
@@ -394,9 +394,7 @@
       "status": "red"
     }
   ],
-  "looked_up_expressions": [
-    "chatgpt_pit"
-  ],
+  "looked_up_expressions": [],
   "looked_up_words_count": 84,
   "top_looked_up_words": [
     {
@@ -602,12 +600,12 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-14 04:05 PT",
-    "deep_chapters_7d": 20,
+    "updated_at_pt": "2026-12-15 02:02 PT",
+    "deep_chapters_7d": 22,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 12,
-    "real_listened_min_7d": 174.1,
+    "unheard_chapters_7d": 9,
+    "real_listened_min_7d": 123.1,
     "encore_queue_top5": [
       {
         "mode": "full_encore",
@@ -619,34 +617,34 @@
         "title": "地面师：五十五亿日元的『老戏骨』演技",
         "last_aired": "2026-12-11",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/11 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "uchi25_s2a_nemawashi_ringi_part1",
-          "uchi25_s2b_keigo_workplace_part2"
+          "uchi8_s2a_shinkansen_part1",
+          "uchi8_s2b_shinkansen_part2"
         ],
-        "short_tab": "主银行暗网",
-        "title": "解散财阀却没散魂：战后日本「主银行制」「护送船团」与交叉持股七十年",
-        "last_aired": "2026-12-13",
+        "short_tab": "新干线赌局",
+        "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
+        "last_aired": "2026-12-14",
         "status": "unheard",
         "encore_score": 152,
-        "reason_zh": "12/13 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "uchi25_s3a_hidden_champions_part1",
-          "uchi25_s3b_craft_finance_part2"
+          "uchi8_s3a_walkman_part1",
+          "uchi8_s3b_walkman_part2"
         ],
-        "short_tab": "隐形冠军厂",
-        "title": "德国「隐形冠军」对照日本东大阪町工厂：几十人作坊如何靠千分之一毫米良率造出卫星与医疗件",
-        "last_aired": "2026-12-13",
+        "short_tab": "砍掉录音键",
+        "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
+        "last_aired": "2026-12-14",
         "status": "unheard",
         "encore_score": 152,
-        "reason_zh": "12/13 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -657,32 +655,31 @@
         "title": "从弟子到教父：李光耀的新加坡实验与日本治理沉思",
         "last_aired": "2026-12-11",
         "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 146,
         "reason_zh": "12/11 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "uchi14_s3a_kaiten_sushi_part1",
-          "uchi14_s3b_kaiten_sushi_part2"
+          "uchi8_s4_world_ai_math"
         ],
-        "short_tab": "回转寿司梦",
-        "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
-        "last_aired": "2026-12-06",
+        "short_tab": "日本看世界",
+        "title": "从日本看世界：AI 挑战百年黎曼猜想与日内瓦 AI 武器僵局，世界科技的冰与火",
+        "last_aired": "2026-12-14",
         "status": "unheard",
         "encore_score": 146,
-        "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
       "成都伊藤",
-      "太阳之塔",
-      "生命之树",
-      "怪人二十一面相",
-      "狐狸眼之谜",
       "黑猫宅急便",
       "硬刚运输省",
-      "任天堂红白机"
+      "任天堂红白机",
+      "超级马里奥",
+      "卫生纸骚动",
+      "省油逆袭",
+      "东京塔传奇"
     ],
     "skipped_topics": []
   },

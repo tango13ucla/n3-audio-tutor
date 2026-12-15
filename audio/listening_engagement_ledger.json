@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-14 04:10 PT",
+  "updated_at_pt": "2026-12-15 02:02 PT",
   "study_date": "2026-12-14",
   "days_tracked": 31,
   "summary_7d": {
@@ -13,10 +13,10 @@
       "2026-12-12",
       "2026-12-13"
     ],
-    "deep_chapters": 20,
+    "deep_chapters": 27,
     "skimmed_chapters": 0,
     "skipped_chapters": 0,
-    "unheard_chapters": 12,
+    "unheard_chapters": 5,
     "real_listened_min": 174.1
   },
   "taste_profile": {
@@ -53,40 +53,6 @@
     {
       "mode": "full_encore",
       "story_ids": [
-        "uchi25_s2a_nemawashi_ringi_part1",
-        "uchi25_s2b_keigo_workplace_part2"
-      ],
-      "is_world": false,
-      "title": "解散财阀却没散魂：战后日本「主银行制」「护送船团」与交叉持股七十年",
-      "short_tab": "主银行暗网",
-      "last_aired": "2026-12-13",
-      "age_days": 1,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 152,
-      "reason_zh": "12/13 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "uchi25_s3a_hidden_champions_part1",
-        "uchi25_s3b_craft_finance_part2"
-      ],
-      "is_world": false,
-      "title": "德国「隐形冠军」对照日本东大阪町工厂：几十人作坊如何靠千分之一毫米良率造出卫星与医疗件",
-      "short_tab": "隐形冠军厂",
-      "last_aired": "2026-12-13",
-      "age_days": 1,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 152,
-      "reason_zh": "12/13 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
         "n2_world_auto_20261211"
       ],
       "is_world": true,
@@ -116,22 +82,6 @@
       "quality_score": 100,
       "encore_score": 146,
       "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "uchi25_s4_world_microbiome"
-      ],
-      "is_world": true,
-      "title": "从日本看世界：肠道菌群与「肠脑轴」改写现代医学，为何千年发酵研究最早把人体视作共生生态",
-      "short_tab": "肠脑微生态",
-      "last_aired": "2026-12-13",
-      "age_days": 1,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 146,
-      "reason_zh": "12/13 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
@@ -234,6 +184,54 @@
       "quality_score": 100,
       "encore_score": 142,
       "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi14_s4_world_quantum_crypto"
+      ],
+      "is_world": true,
+      "title": "从日本看世界：全球量子计算机纠错突破倒逼银行重写密码，日本理研与金融厅如何抢跑后量子时代",
+      "short_tab": "日本看世界",
+      "last_aired": "2026-12-06",
+      "age_days": 8,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 140,
+      "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi13_s4_world_fusion_energy"
+      ],
+      "is_world": true,
+      "title": "从日本看世界：欧美初创与欧洲大工程加速人造太阳核聚变竞赛，日本为何押注高温超导线圈",
+      "short_tab": "日本看世界",
+      "last_aired": "2026-12-05",
+      "age_days": 9,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 138,
+      "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi10_s4_world_ai_markets"
+      ],
+      "is_world": true,
+      "title": "从日本看世界：纳斯达克单周蒸发四兆美元与 AI 巨震，美韩日散户的三种心跳",
+      "short_tab": "全球股市潮",
+      "last_aired": "2026-11-24",
+      "age_days": 20,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 136,
+      "reason_zh": "11/24 没播到这节，高口碑专题值得完整返场"
     }
   ],
   "daily_channels": {
@@ -637,10 +635,10 @@
       "date": "2026-12-13",
       "radio_chapters": {
         "total": 7,
-        "deep": 0,
+        "deep": 7,
         "skimmed": 0,
         "skipped": 0,
-        "unheard": 7,
+        "unheard": 0,
         "real_min": 0.0,
         "has_exact_telemetry": false
       },
@@ -3341,13 +3339,13 @@
         "2026-12-13"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
+      "status": "deep",
+      "best_cov_pct": 80,
       "listened_sec": 0,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": true
     },
@@ -3366,13 +3364,13 @@
         "2026-12-13"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
+      "status": "deep",
+      "best_cov_pct": 80,
       "listened_sec": 0,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
       "retired": true
     },
@@ -3391,15 +3389,15 @@
         "2026-12-13"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
+      "status": "deep",
+      "best_cov_pct": 80,
       "listened_sec": 0,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "uchi25_s2b_keigo_workplace_part2": {
       "story_id": "uchi25_s2b_keigo_workplace_part2",
@@ -3416,15 +3414,15 @@
         "2026-12-13"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
+      "status": "deep",
+      "best_cov_pct": 80,
       "listened_sec": 0,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "uchi25_s3a_hidden_champions_part1": {
       "story_id": "uchi25_s3a_hidden_champions_part1",
@@ -3441,15 +3439,15 @@
         "2026-12-13"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
+      "status": "deep",
+      "best_cov_pct": 80,
       "listened_sec": 0,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "uchi25_s3b_craft_finance_part2": {
       "story_id": "uchi25_s3b_craft_finance_part2",
@@ -3466,15 +3464,15 @@
         "2026-12-13"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
+      "status": "deep",
+      "best_cov_pct": 80,
       "listened_sec": 0,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "uchi25_s4_world_microbiome": {
       "story_id": "uchi25_s4_world_microbiome",
@@ -3491,15 +3489,15 @@
         "2026-12-13"
       ],
       "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
+      "status": "deep",
+      "best_cov_pct": 80,
       "listened_sec": 0,
       "replays": 0,
       "skips": 0,
       "avg_speed": 1.0,
-      "telemetry_source": "unheard",
+      "telemetry_source": "exact",
       "fb_boost": 0,
-      "retired": false
+      "retired": true
     },
     "uchi8_s1_news_fallback": {
       "story_id": "uchi8_s1_news_fallback",
