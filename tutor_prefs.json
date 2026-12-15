@@ -1,6 +1,6 @@
 {
   "schema": "n3-tutor-prefs/3",
-  "generated_at": "2026-12-15T02:02-0800",
+  "generated_at": "2026-12-15T04:05-0800",
   "exam_date": "2027-07-04",
   "daily_load": {
     "2026-12-02": {
@@ -150,7 +150,7 @@
     "ぎっしり"
   ],
   "research_directives": {
-    "plan_date": "2026-12-14",
+    "plan_date": "2026-12-15",
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
@@ -217,8 +217,34 @@
         "title": "地面师：五十五亿日元的『老戏骨』演技",
         "last_aired": "2026-12-11",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/11 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi8_s2a_shinkansen_part1",
+          "uchi8_s2b_shinkansen_part2"
+        ],
+        "short_tab": "新干线赌局",
+        "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
+        "last_aired": "2026-12-14",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi8_s3a_walkman_part1",
+          "uchi8_s3b_walkman_part2"
+        ],
+        "short_tab": "砍掉录音键",
+        "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
+        "last_aired": "2026-12-14",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -229,62 +255,35 @@
         "title": "从弟子到教父：李光耀的新加坡实验与日本治理沉思",
         "last_aired": "2026-12-11",
         "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 146,
         "reason_zh": "12/11 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "uchi14_s3a_kaiten_sushi_part1",
-          "uchi14_s3b_kaiten_sushi_part2"
+          "uchi8_s4_world_ai_math"
         ],
-        "short_tab": "回转寿司梦",
-        "title": "啤酒瓶流水线上转出的灵感：一九五八东大阪小店主白石义明发明回转寿司",
-        "last_aired": "2026-12-06",
+        "short_tab": "日本看世界",
+        "title": "从日本看世界：AI 挑战百年黎曼猜想与日内瓦 AI 武器僵局，世界科技的冰与火",
+        "last_aired": "2026-12-14",
         "status": "unheard",
         "encore_score": 146,
-        "reason_zh": "12/06 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi13_s2a_heisei_1989_part1",
-          "uchi13_s2b_heisei_1989_part2"
-        ],
-        "short_tab": "平成元年",
-        "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
-        "last_aired": "2026-12-05",
-        "status": "unheard",
-        "encore_score": 144,
-        "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi13_s3a_toyota_kanban_part1",
-          "uchi13_s3b_toyota_kanban_part2"
-        ],
-        "short_tab": "丰田看板术",
-        "title": "穷出来的世界神技：一九五六大野耐一逛美国超市，悟出改写工业史的「看板方式」",
-        "last_aired": "2026-12-05",
-        "status": "unheard",
-        "encore_score": 144,
-        "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "listening_taste": {
       "deep_favorites": [
         "成都伊藤",
-        "黑猫宅急便",
-        "硬刚运输省",
-        "任天堂红白机",
-        "超级马里奥",
         "卫生纸骚动",
         "省油逆袭",
-        "东京塔传奇"
+        "东京塔传奇",
+        "红白铁塔",
+        "半泽与梨园",
+        "四重奏台词",
+        "小林正树"
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-15T02:02-0800"
+    "updated_at_pt": "2026-12-15T04:09-0800"
   }
 }
