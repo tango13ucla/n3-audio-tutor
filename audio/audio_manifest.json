@@ -3940,7 +3940,21 @@
     "期待に応えて": "./audio/words/w_8143492f09.mp3",
     "取り扱う": "./audio/words/w_7999a05048.mp3",
     "事情にわたって": "./audio/words/w_007bdec9de.mp3",
-    "要求に従って": "./audio/words/w_cf532f322b.mp3"
+    "要求に従って": "./audio/words/w_cf532f322b.mp3",
+    "苦情": "./audio/words/w_3d58fb8dcc.mp3",
+    "平等": "./audio/words/w_9f02972294.mp3",
+    "短縮": "./audio/words/w_7c95b5a029.mp3",
+    "しがみついた末に": "./audio/words/w_5f9554223e.mp3",
+    "断絶": "./audio/words/w_e69fc0fb21.mp3",
+    "しがみついたきりでは": "./audio/words/w_af3af1336e.mp3",
+    "発足": "./audio/words/w_a7c2f26865.mp3",
+    "しがみつかないまでも": "./audio/words/w_f98cd22d03.mp3",
+    "気配": "./audio/words/w_bd4051e85e.mp3",
+    "思いつく": "./audio/words/w_ca18691cbd.mp3",
+    "動き回る": "./audio/words/w_7be9c287e6.mp3",
+    "しがみついてばかりいては": "./audio/words/w_09c1d8d690.mp3",
+    "引っかかる": "./audio/words/w_31670c3f0f.mp3",
+    "地道": "./audio/words/w_b0629b2577.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -10332,6 +10346,126 @@
       "word": "./audio/words/vc_7b1949988c_word.mp3?v=8586e06a",
       "clean": "./audio/words/vc_7b1949988c_clean.mp3?v=3f09fdd7",
       "ask": "./audio/words/vc_7b1949988c_ask.mp3?v=5ece9d8d"
+    },
+    "閉店": {
+      "front": "",
+      "rev": "./audio/words/vc_62237eea9a_rev.mp3?v=48ec0ca3",
+      "full": "./audio/words/vc_62237eea9a_rev.mp3?v=48ec0ca3",
+      "hook": "./audio/words/vc_62237eea9a_hook.mp3?v=174a2513",
+      "phrase": "./audio/words/vc_62237eea9a_phrase.mp3?v=108951b4",
+      "word": "./audio/words/vc_62237eea9a_word.mp3?v=b6aefafc",
+      "clean": "./audio/words/vc_62237eea9a_clean.mp3?v=17bd3cfc",
+      "ask": "./audio/words/vc_62237eea9a_ask.mp3?v=bf6242e2"
+    },
+    "平等": {
+      "front": "",
+      "rev": "./audio/words/vc_14dd2491a3_rev.mp3?v=27f4f665",
+      "full": "./audio/words/vc_14dd2491a3_rev.mp3?v=27f4f665",
+      "hook": "./audio/words/vc_14dd2491a3_hook.mp3?v=e6489fa6",
+      "phrase": "./audio/words/vc_14dd2491a3_phrase.mp3?v=5539b4e5",
+      "word": "./audio/words/vc_14dd2491a3_word.mp3?v=d518f616",
+      "clean": "./audio/words/vc_14dd2491a3_clean.mp3?v=7cdd3d45",
+      "ask": "./audio/words/vc_14dd2491a3_ask.mp3?v=3cf187e0"
+    },
+    "断絶": {
+      "front": "",
+      "rev": "./audio/words/vc_75b897e3c3_rev.mp3?v=1dc49e25",
+      "full": "./audio/words/vc_75b897e3c3_rev.mp3?v=1dc49e25",
+      "hook": "./audio/words/vc_75b897e3c3_hook.mp3?v=8c30321b",
+      "phrase": "./audio/words/vc_75b897e3c3_phrase.mp3?v=4f313b4b",
+      "word": "./audio/words/vc_75b897e3c3_word.mp3?v=89d0fb12",
+      "clean": "./audio/words/vc_75b897e3c3_clean.mp3?v=1cec425b",
+      "ask": "./audio/words/vc_75b897e3c3_ask.mp3?v=1a630042"
+    },
+    "短縮": {
+      "front": "",
+      "rev": "./audio/words/vc_f357de5889_rev.mp3?v=1c5c1e1c",
+      "full": "./audio/words/vc_f357de5889_rev.mp3?v=1c5c1e1c",
+      "hook": "./audio/words/vc_f357de5889_hook.mp3?v=64926d79",
+      "phrase": "./audio/words/vc_f357de5889_phrase.mp3?v=0e25c395",
+      "word": "./audio/words/vc_f357de5889_word.mp3?v=ad3faa76",
+      "clean": "./audio/words/vc_f357de5889_clean.mp3?v=69041b78",
+      "ask": "./audio/words/vc_f357de5889_ask.mp3?v=afd75636"
+    },
+    "苦情": {
+      "front": "",
+      "rev": "./audio/words/vc_786ebf133f_rev.mp3?v=65480eac",
+      "full": "./audio/words/vc_786ebf133f_rev.mp3?v=65480eac",
+      "hook": "./audio/words/vc_786ebf133f_hook.mp3?v=be28dc11",
+      "phrase": "./audio/words/vc_786ebf133f_phrase.mp3?v=33a04f50",
+      "word": "./audio/words/vc_786ebf133f_word.mp3?v=713c30ef",
+      "clean": "./audio/words/vc_786ebf133f_clean.mp3?v=f3d99c21",
+      "ask": "./audio/words/vc_786ebf133f_ask.mp3?v=2bcf9c9c"
+    },
+    "動き回る": {
+      "front": "",
+      "rev": "./audio/words/vc_39603d6141_rev.mp3?v=3e04fd5e",
+      "full": "./audio/words/vc_39603d6141_rev.mp3?v=3e04fd5e",
+      "hook": "./audio/words/vc_39603d6141_hook.mp3?v=474097a8",
+      "phrase": "./audio/words/vc_39603d6141_phrase.mp3?v=67798f4a",
+      "word": "./audio/words/vc_39603d6141_word.mp3?v=ad41520d",
+      "clean": "./audio/words/vc_39603d6141_clean.mp3?v=4f8988e5",
+      "ask": "./audio/words/vc_39603d6141_ask.mp3?v=8a21a7a9"
+    },
+    "結論": {
+      "front": "",
+      "rev": "./audio/words/vc_020119a97c_word.mp3?v=7177308c",
+      "full": "./audio/words/vc_020119a97c_word.mp3?v=7177308c",
+      "hook": "./audio/words/vc_020119a97c_hook.mp3?v=c455d3fa",
+      "phrase": "./audio/words/vc_020119a97c_word.mp3?v=7177308c",
+      "word": "./audio/words/vc_020119a97c_word.mp3?v=7177308c",
+      "clean": "./audio/words/vc_020119a97c_word.mp3?v=7177308c",
+      "ask": "./audio/words/vc_020119a97c_ask.mp3?v=92b8c9d4"
+    },
+    "発足": {
+      "front": "",
+      "rev": "./audio/words/vc_2d9a99c174_rev.mp3?v=4f6542d5",
+      "full": "./audio/words/vc_2d9a99c174_rev.mp3?v=4f6542d5",
+      "hook": "./audio/words/vc_2d9a99c174_hook.mp3?v=a983a064",
+      "phrase": "./audio/words/vc_2d9a99c174_phrase.mp3?v=4637f721",
+      "word": "./audio/words/vc_2d9a99c174_word.mp3?v=eb0a431f",
+      "clean": "./audio/words/vc_2d9a99c174_clean.mp3?v=5ea42532",
+      "ask": "./audio/words/vc_2d9a99c174_ask.mp3?v=8c525cf0"
+    },
+    "気配": {
+      "front": "",
+      "rev": "./audio/words/vc_8e9135457f_rev.mp3?v=2fcfcdb6",
+      "full": "./audio/words/vc_8e9135457f_rev.mp3?v=2fcfcdb6",
+      "hook": "./audio/words/vc_8e9135457f_hook.mp3?v=4d88124e",
+      "phrase": "./audio/words/vc_8e9135457f_phrase.mp3?v=57d33a59",
+      "word": "./audio/words/vc_8e9135457f_word.mp3?v=6d723d76",
+      "clean": "./audio/words/vc_8e9135457f_clean.mp3?v=b554b352",
+      "ask": "./audio/words/vc_8e9135457f_ask.mp3?v=32dd29d5"
+    },
+    "地道": {
+      "front": "",
+      "rev": "./audio/words/vc_2ec8402acf_rev.mp3?v=72d5c12e",
+      "full": "./audio/words/vc_2ec8402acf_rev.mp3?v=72d5c12e",
+      "hook": "./audio/words/vc_2ec8402acf_hook.mp3?v=4fba653d",
+      "phrase": "./audio/words/vc_2ec8402acf_phrase.mp3?v=88d41687",
+      "word": "./audio/words/vc_2ec8402acf_word.mp3?v=d88c8088",
+      "clean": "./audio/words/vc_2ec8402acf_clean.mp3?v=5a430e23",
+      "ask": "./audio/words/vc_2ec8402acf_ask.mp3?v=22fc9a2d"
+    },
+    "引っかかる": {
+      "front": "",
+      "rev": "./audio/words/vc_2b6edc395f_rev.mp3?v=2301e082",
+      "full": "./audio/words/vc_2b6edc395f_rev.mp3?v=2301e082",
+      "hook": "./audio/words/vc_2b6edc395f_hook.mp3?v=8ed67fcb",
+      "phrase": "./audio/words/vc_2b6edc395f_phrase.mp3?v=f8be613f",
+      "word": "./audio/words/vc_2b6edc395f_word.mp3?v=b330c0ec",
+      "clean": "./audio/words/vc_2b6edc395f_clean.mp3?v=0831b7cf",
+      "ask": "./audio/words/vc_2b6edc395f_ask.mp3?v=a85be7f2"
+    },
+    "思いつく": {
+      "front": "",
+      "rev": "./audio/words/vc_5fa5091a17_rev.mp3?v=8031fabd",
+      "full": "./audio/words/vc_5fa5091a17_rev.mp3?v=8031fabd",
+      "hook": "./audio/words/vc_5fa5091a17_hook.mp3?v=541e020f",
+      "phrase": "./audio/words/vc_5fa5091a17_phrase.mp3?v=d9d1f7a6",
+      "word": "./audio/words/vc_5fa5091a17_word.mp3?v=9ec59e18",
+      "clean": "./audio/words/vc_5fa5091a17_clean.mp3?v=c2226caf",
+      "ask": "./audio/words/vc_5fa5091a17_ask.mp3?v=79f280be"
     }
   },
   "vocab_card_hashes": {
@@ -13837,7 +13971,76 @@
     "vc_7b1949988c_phrase.mp3": "90ab44fc67",
     "vc_7b1949988c_word.mp3": "8586e06a12",
     "vc_7b1949988c_clean.mp3": "3f09fdd738",
-    "vc_7b1949988c_ask.mp3": "5ece9d8d44"
+    "vc_7b1949988c_ask.mp3": "5ece9d8d44",
+    "vc_62237eea9a_rev.mp3": "48ec0ca385",
+    "vc_62237eea9a_hook.mp3": "174a251365",
+    "vc_62237eea9a_phrase.mp3": "108951b436",
+    "vc_62237eea9a_word.mp3": "b6aefafc1f",
+    "vc_62237eea9a_clean.mp3": "17bd3cfc3d",
+    "vc_62237eea9a_ask.mp3": "bf6242e276",
+    "vc_14dd2491a3_rev.mp3": "27f4f665fe",
+    "vc_14dd2491a3_hook.mp3": "e6489fa60a",
+    "vc_14dd2491a3_phrase.mp3": "5539b4e51f",
+    "vc_14dd2491a3_word.mp3": "d518f616c5",
+    "vc_14dd2491a3_clean.mp3": "7cdd3d457c",
+    "vc_14dd2491a3_ask.mp3": "3cf187e0df",
+    "vc_75b897e3c3_rev.mp3": "1dc49e251b",
+    "vc_75b897e3c3_hook.mp3": "8c30321bd4",
+    "vc_75b897e3c3_phrase.mp3": "4f313b4bcd",
+    "vc_75b897e3c3_word.mp3": "89d0fb12fa",
+    "vc_75b897e3c3_clean.mp3": "1cec425b47",
+    "vc_75b897e3c3_ask.mp3": "1a630042a2",
+    "vc_f357de5889_rev.mp3": "1c5c1e1c13",
+    "vc_f357de5889_hook.mp3": "64926d79b7",
+    "vc_f357de5889_phrase.mp3": "0e25c39528",
+    "vc_f357de5889_word.mp3": "ad3faa7690",
+    "vc_f357de5889_clean.mp3": "69041b784a",
+    "vc_f357de5889_ask.mp3": "afd75636ed",
+    "vc_786ebf133f_rev.mp3": "65480eac42",
+    "vc_786ebf133f_hook.mp3": "be28dc11fc",
+    "vc_786ebf133f_phrase.mp3": "33a04f50fa",
+    "vc_786ebf133f_word.mp3": "713c30ef6d",
+    "vc_786ebf133f_clean.mp3": "f3d99c21fc",
+    "vc_786ebf133f_ask.mp3": "2bcf9c9c7c",
+    "vc_39603d6141_rev.mp3": "3e04fd5e33",
+    "vc_39603d6141_hook.mp3": "474097a8d4",
+    "vc_39603d6141_phrase.mp3": "67798f4a81",
+    "vc_39603d6141_word.mp3": "ad41520d24",
+    "vc_39603d6141_clean.mp3": "4f8988e513",
+    "vc_39603d6141_ask.mp3": "8a21a7a9c3",
+    "vc_020119a97c_word.mp3": "7177308c61",
+    "vc_020119a97c_hook.mp3": "c455d3fa47",
+    "vc_020119a97c_ask.mp3": "92b8c9d465",
+    "vc_2d9a99c174_rev.mp3": "4f6542d584",
+    "vc_2d9a99c174_hook.mp3": "a983a06496",
+    "vc_2d9a99c174_phrase.mp3": "4637f72119",
+    "vc_2d9a99c174_word.mp3": "eb0a431f2d",
+    "vc_2d9a99c174_clean.mp3": "5ea4253225",
+    "vc_2d9a99c174_ask.mp3": "8c525cf053",
+    "vc_8e9135457f_rev.mp3": "2fcfcdb63d",
+    "vc_8e9135457f_hook.mp3": "4d88124ee1",
+    "vc_8e9135457f_phrase.mp3": "57d33a5987",
+    "vc_8e9135457f_word.mp3": "6d723d76bd",
+    "vc_8e9135457f_clean.mp3": "b554b352a4",
+    "vc_8e9135457f_ask.mp3": "32dd29d53c",
+    "vc_2ec8402acf_rev.mp3": "72d5c12eff",
+    "vc_2ec8402acf_hook.mp3": "4fba653d9d",
+    "vc_2ec8402acf_phrase.mp3": "88d416870f",
+    "vc_2ec8402acf_word.mp3": "d88c80882a",
+    "vc_2ec8402acf_clean.mp3": "5a430e239f",
+    "vc_2ec8402acf_ask.mp3": "22fc9a2d10",
+    "vc_2b6edc395f_rev.mp3": "2301e0827a",
+    "vc_2b6edc395f_hook.mp3": "8ed67fcb18",
+    "vc_2b6edc395f_phrase.mp3": "f8be613fa8",
+    "vc_2b6edc395f_word.mp3": "b330c0ec3d",
+    "vc_2b6edc395f_clean.mp3": "0831b7cf6a",
+    "vc_2b6edc395f_ask.mp3": "a85be7f233",
+    "vc_5fa5091a17_rev.mp3": "8031fabdc2",
+    "vc_5fa5091a17_hook.mp3": "541e020f4d",
+    "vc_5fa5091a17_phrase.mp3": "d9d1f7a653",
+    "vc_5fa5091a17_word.mp3": "9ec59e18d3",
+    "vc_5fa5091a17_clean.mp3": "c2226caf41",
+    "vc_5fa5091a17_ask.mp3": "79f280be0f"
   },
   "ga_cards": {
     "G-001": {
@@ -31647,6 +31850,27 @@
     "exp_audio": "./audio/N2G-069C_exp.mp3?v=5b51407e",
     "spoken_text": "受大雪影响不仅电车停运了，连高速公路都封路了。 电车停运已经是真实发生的坏事，高速封路雪上加霜同向叠加，用「ばかりか…まで」。 ばかりか 既可叠两件好事，也可叠两件实打实都发生的坏事（祸不单行）。"
   },
+  "N2G-072_q.mp3": "bfeabe21d17a",
+  "N2G-072_exp.mp3": "1dbdbd19584c",
+  "meta:N2G-072": {
+    "q_audio": "./audio/N2G-072_q.mp3?v=bfeabe21",
+    "exp_audio": "./audio/N2G-072_exp.mp3?v=1dbdbd19",
+    "spoken_text": "无论天气如何，比赛都将如期举行。 【必辨双胞胎】① にかかわらず = 不论（晴雨/经验/赞否）；② にもかかわらず = 尽管（逆接） 接续：N / V辞书形+ない形 + にかかわらず。一字之差（有没有 も）意思完全不同！考场最经典陷阱"
+  },
+  "N2G-072B_q.mp3": "08818da67584",
+  "N2G-072B_exp.mp3": "f69b4768841e",
+  "meta:N2G-072B": {
+    "q_audio": "./audio/N2G-072B_q.mp3?v=08818da6",
+    "exp_audio": "./audio/N2G-072B_exp.mp3?v=f69b4768",
+    "spoken_text": "这项奖学金不论专业领域，只要成绩与研究计划出色谁都能申请。 「N＋にかかわらず」表「不论、无关乎（无条件）」；千万别和表转折的「にもかかわらず」弄混！ にかかわらず＝不论、无论；にもかかわらず＝尽管…却…（一字之差意思天壤之别）。"
+  },
+  "N2G-072C_q.mp3": "7d988f78cb8f",
+  "N2G-072C_exp.mp3": "0fde07b86252",
+  "meta:N2G-072C": {
+    "q_audio": "./audio/N2G-072C_q.mp3?v=7d988f78",
+    "exp_audio": "./audio/N2G-072C_exp.mp3?v=0fde07b8",
+    "spoken_text": "无论有无经验，我们广泛招募有干劲的员工。 正反对立词（有無／男女／昼夜／晴雨）＋「にかかわらず」是 N2 最经典黄金搭配。 有無／男女／年齢＋にかかわらず＝不论有无、不限条件。"
+  },
   "N2G-074_q.mp3": "fb44198fa186",
   "N2G-074_exp.mp3": "648bfc6ab540",
   "meta:N2G-074": {
@@ -31709,6 +31933,27 @@
     "q_audio": "./audio/N2G-090C_q.mp3?v=cf202949",
     "exp_audio": "./audio/N2G-090C_exp.mp3?v=2f438498",
     "spoken_text": "因目前正受强风影响进行安全确认，暂缓开放屋顶展望台入场。 公告牌「〜中につき（因正在…之中）」是 JLPT N2 必考高频实景句式。 改装中／確認中／清掃中＋につき＝因正在进行某作业，请谅解。"
+  },
+  "N2G-093_q.mp3": "09cc3f06d483",
+  "N2G-093_exp.mp3": "11fcdda753fe",
+  "meta:N2G-093": {
+    "q_audio": "./audio/N2G-093_q.mp3?v=09cc3f06",
+    "exp_audio": "./audio/N2G-093_exp.mp3?v=11fcdda7",
+    "spoken_text": "恰恰正是因为基础难，才更需要在最初扎实学透。 恰恰正是因为这个理由（排他性强调），才格外如此 接续：普通形（Na・Nだ去だ） + からこそ。常配 だからこそ 放句首强调深层因果"
+  },
+  "N2G-093B_q.mp3": "3d12669efd9b",
+  "N2G-093B_exp.mp3": "0cc414ce4823",
+  "meta:N2G-093B": {
+    "q_audio": "./audio/N2G-093B_q.mp3?v=3d12669e",
+    "exp_audio": "./audio/N2G-093B_exp.mp3?v=0cc414ce",
+    "spoken_text": "正因为彼此能够敞开心扉坦诚交锋，整个团队的信任才一下子加深了。 「〜からこそ」强烈肯定并聚焦正面唯一深层原因「正因为…才…」。 普通形＋からこそ＝正因为前项，才换来后项宝贵结果。"
+  },
+  "N2G-093C_q.mp3": "e2778e6067b5",
+  "N2G-093C_exp.mp3": "87cddf970ea7",
+  "meta:N2G-093C": {
+    "q_audio": "./audio/N2G-093C_q.mp3?v=e2778e60",
+    "exp_audio": "./audio/N2G-093C_exp.mp3?v=87cddf97",
+    "spoken_text": "正因为置身于与平日迥异的环境里，有时才能体会到寻常日子的可贵。 强调「只有放在异乡/新环境里，才能顿悟日常珍贵」，用「からこそ」。 からこそ 可接过去事实，也可接普遍感悟「V原形＋からこそ」。"
   },
   "done.mp3": "94a98c1616ad"
 }

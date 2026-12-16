@@ -1,7 +1,562 @@
 {
   "schema": "kyoto-sleep-library/1",
-  "updated_at": "2026-12-15T04:09:15-08:00",
+  "updated_at": "2026-12-16T04:07:46-08:00",
   "episodes": [
+    {
+      "date": "2026-12-16",
+      "slug": "warm_soup_evening",
+      "story_id": "warm_soup_evening_2026-12-15",
+      "night": 2,
+      "night_mode": "beat_once",
+      "night_label": "第2晚 轻点一下",
+      "night_about": "每句先轻声中文点一下，再听一遍日语",
+      "title_ja": "寒い 夜の あたたかい スープ",
+      "title_zh": "寒夜里的一碗热汤",
+      "subtitle_zh": "喝完暖暖的汤，舒舒服服睡觉",
+      "ambience": "hearth_tea",
+      "outro_tail_sec": 90.0,
+      "voice": "Nanami+Xiaoxiao(silk)",
+      "voice_engine": "edge-silk/Nanami+Xiaoxiao",
+      "acts": [
+        {
+          "act": 1,
+          "name_ja": "寒い 夜",
+          "name_zh": "凉凉的夜晚"
+        },
+        {
+          "act": 2,
+          "name_ja": "あたたかい スープ",
+          "name_zh": "煮一碗热汤"
+        },
+        {
+          "act": 3,
+          "name_ja": "ぽかぽかの 体",
+          "name_zh": "全身暖起来"
+        },
+        {
+          "act": 4,
+          "name_ja": "ゆっくり おやすみ",
+          "name_zh": "安心入睡"
+        }
+      ],
+      "timeline": [
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 11.0,
+          "end_sec": 13.77,
+          "text_ja": "",
+          "hint_zh": "晚上好，今晚外面有点凉。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 14.72,
+          "end_sec": 19.43,
+          "text_ja": "こんばんは。今夜は、外が少し寒いですね。",
+          "hint_zh": "晚上好，今晚外面有点凉。"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 23.93,
+          "end_sec": 26.76,
+          "text_ja": "",
+          "hint_zh": "不过回到家里，屋里很暖和。",
+          "kind": "zh"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 27.71,
+          "end_sec": 31.39,
+          "text_ja": "でも、うちの中はとてもあたたかいです。",
+          "hint_zh": "不过回到家里，屋里很暖和。"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 35.89,
+          "end_sec": 38.73,
+          "text_ja": "",
+          "hint_zh": "今天一天，你也认真度过了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 39.68,
+          "end_sec": 42.68,
+          "text_ja": "今日も一日、よくがんばりましたね。",
+          "hint_zh": "今天一天，你也认真度过了。"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 47.18,
+          "end_sec": 50.03,
+          "text_ja": "",
+          "hint_zh": "现在去厨房，做一点热汤吧。",
+          "kind": "zh"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 50.98,
+          "end_sec": 54.9,
+          "text_ja": "キッチンに行って、あたたかいスープを作りましょう。",
+          "hint_zh": "现在去厨房，做一点热汤吧。"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 59.4,
+          "end_sec": 62.23,
+          "text_ja": "",
+          "hint_zh": "把锅放到炉子上，加上水。",
+          "kind": "zh"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 63.18,
+          "end_sec": 67.29,
+          "text_ja": "お鍋に水を入れます。ゆっくりあたためます。",
+          "hint_zh": "把锅放到炉子上，加上水。"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 71.79,
+          "end_sec": 74.58,
+          "text_ja": "",
+          "hint_zh": "切一点胡萝卜和土豆放进去。",
+          "kind": "zh"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 75.53,
+          "end_sec": 79.72,
+          "text_ja": "にんじんとじゃがいもを切ります。お鍋に入れます。",
+          "hint_zh": "切一点胡萝卜和土豆放进去。"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 84.22,
+          "end_sec": 87.45,
+          "text_ja": "",
+          "hint_zh": "再加一点甜玉米，颜色真好看。",
+          "kind": "zh"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 88.4,
+          "end_sec": 92.28,
+          "text_ja": "とうもろこしも入れます。きれいな色ですね。",
+          "hint_zh": "再加一点甜玉米，颜色真好看。"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 96.78,
+          "end_sec": 99.57,
+          "text_ja": "",
+          "hint_zh": "慢慢煮着，屋里都是香味。",
+          "kind": "zh"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 100.52,
+          "end_sec": 105.59,
+          "text_ja": "ゆっくり煮ます。部屋に、おいしい匂いが広がります。",
+          "hint_zh": "慢慢煮着，屋里都是香味。"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 110.09,
+          "end_sec": 113.04,
+          "text_ja": "",
+          "hint_zh": "稍微加一点盐，尝一下味道。",
+          "kind": "zh"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 113.99,
+          "end_sec": 119.51,
+          "text_ja": "少しだけ塩を入れます。味を見ます。ちょうどいいです。",
+          "hint_zh": "稍微加一点盐，尝一下味道。"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 124.01,
+          "end_sec": 126.83,
+          "text_ja": "",
+          "hint_zh": "热汤做好了，盛进大碗里。",
+          "kind": "zh"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 127.78,
+          "end_sec": 131.82,
+          "text_ja": "スープができました。白いお皿に入れます。",
+          "hint_zh": "热汤做好了，盛进大碗里。"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 136.32,
+          "end_sec": 139.15,
+          "text_ja": "",
+          "hint_zh": "端到餐桌上，慢慢坐下来。",
+          "kind": "zh"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 140.1,
+          "end_sec": 143.78,
+          "text_ja": "テーブルに運びます。椅子に座ります。",
+          "hint_zh": "端到餐桌上，慢慢坐下来。"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 148.28,
+          "end_sec": 150.86,
+          "text_ja": "",
+          "hint_zh": "吹一吹，喝一小口热汤。",
+          "kind": "zh"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 151.81,
+          "end_sec": 157.58,
+          "text_ja": "ふうっと冷まします。一口飲みます。とてもおいしいです。",
+          "hint_zh": "吹一吹，喝一小口热汤。"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 162.08,
+          "end_sec": 164.85,
+          "text_ja": "",
+          "hint_zh": "暖暖的汤让全身都舒服起来。",
+          "kind": "zh"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 165.8,
+          "end_sec": 171.64,
+          "text_ja": "体が中から、あたたかくなります。とても幸せな気持ちです。",
+          "hint_zh": "暖暖的汤让全身都舒服起来。"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 176.14,
+          "end_sec": 178.85,
+          "text_ja": "",
+          "hint_zh": "慢慢喝完汤，收拾好碗。",
+          "kind": "zh"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 179.8,
+          "end_sec": 184.59,
+          "text_ja": "スープを全部飲みました。お皿をきれいに洗います。",
+          "hint_zh": "慢慢喝完汤，收拾好碗。"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 189.09,
+          "end_sec": 192.05,
+          "text_ja": "",
+          "hint_zh": "回到房间，听着安静的音乐。",
+          "kind": "zh"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 193.0,
+          "end_sec": 197.51,
+          "text_ja": "部屋に戻ります。静かな音楽が流れています。",
+          "hint_zh": "回到房间，听着安静的音乐。"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 202.01,
+          "end_sec": 205.09,
+          "text_ja": "",
+          "hint_zh": "肚子暖暖的，眼皮也有点沉了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 206.04,
+          "end_sec": 210.1,
+          "text_ja": "お腹があたたかくて、少し眠くなってきました。",
+          "hint_zh": "肚子暖暖的，眼皮也有点沉了。"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 214.6,
+          "end_sec": 217.34,
+          "text_ja": "",
+          "hint_zh": "换上暖和的睡衣，关掉灯。",
+          "kind": "zh"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 218.29,
+          "end_sec": 222.82,
+          "text_ja": "あたたかいパジャマを着ます。部屋の電気を消します。",
+          "hint_zh": "换上暖和的睡衣，关掉灯。"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 227.32,
+          "end_sec": 229.28,
+          "text_ja": "",
+          "hint_zh": "钻进温暖的被窝里。",
+          "kind": "zh"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 230.23,
+          "end_sec": 234.24,
+          "text_ja": "お布団に入ります。とてもあたたかいです。",
+          "hint_zh": "钻进温暖的被窝里。"
+        },
+        {
+          "idx": 900,
+          "act": 3,
+          "start_sec": 238.74,
+          "end_sec": 246.37,
+          "text_ja": "",
+          "hint_zh": "接下来，闭上眼睛，安静地把刚才的故事用纯日语再听一遍，慢慢睡吧。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 248.77,
+          "end_sec": 253.48,
+          "text_ja": "こんばんは。今夜は、外が少し寒いですね。",
+          "hint_zh": "晚上好，今晚外面有点凉。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 256.88,
+          "end_sec": 260.56,
+          "text_ja": "でも、うちの中はとてもあたたかいです。",
+          "hint_zh": "不过回到家里，屋里很暖和。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 263.96,
+          "end_sec": 266.96,
+          "text_ja": "今日も一日、よくがんばりましたね。",
+          "hint_zh": "今天一天，你也认真度过了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 270.36,
+          "end_sec": 274.29,
+          "text_ja": "キッチンに行って、あたたかいスープを作りましょう。",
+          "hint_zh": "现在去厨房，做一点热汤吧。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 277.69,
+          "end_sec": 281.8,
+          "text_ja": "お鍋に水を入れます。ゆっくりあたためます。",
+          "hint_zh": "把锅放到炉子上，加上水。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 285.2,
+          "end_sec": 289.39,
+          "text_ja": "にんじんとじゃがいもを切ります。お鍋に入れます。",
+          "hint_zh": "切一点胡萝卜和土豆放进去。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 292.79,
+          "end_sec": 296.67,
+          "text_ja": "とうもろこしも入れます。きれいな色ですね。",
+          "hint_zh": "再加一点甜玉米，颜色真好看。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 300.07,
+          "end_sec": 305.14,
+          "text_ja": "ゆっくり煮ます。部屋に、おいしい匂いが広がります。",
+          "hint_zh": "慢慢煮着，屋里都是香味。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 308.54,
+          "end_sec": 314.06,
+          "text_ja": "少しだけ塩を入れます。味を見ます。ちょうどいいです。",
+          "hint_zh": "稍微加一点盐，尝一下味道。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 317.46,
+          "end_sec": 321.51,
+          "text_ja": "スープができました。白いお皿に入れます。",
+          "hint_zh": "热汤做好了，盛进大碗里。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 324.91,
+          "end_sec": 328.59,
+          "text_ja": "テーブルに運びます。椅子に座ります。",
+          "hint_zh": "端到餐桌上，慢慢坐下来。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 331.99,
+          "end_sec": 337.76,
+          "text_ja": "ふうっと冷まします。一口飲みます。とてもおいしいです。",
+          "hint_zh": "吹一吹，喝一小口热汤。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 341.16,
+          "end_sec": 347.0,
+          "text_ja": "体が中から、あたたかくなります。とても幸せな気持ちです。",
+          "hint_zh": "暖暖的汤让全身都舒服起来。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 350.4,
+          "end_sec": 355.2,
+          "text_ja": "スープを全部飲みました。お皿をきれいに洗います。",
+          "hint_zh": "慢慢喝完汤，收拾好碗。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 358.6,
+          "end_sec": 363.11,
+          "text_ja": "部屋に戻ります。静かな音楽が流れています。",
+          "hint_zh": "回到房间，听着安静的音乐。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 366.51,
+          "end_sec": 370.57,
+          "text_ja": "お腹があたたかくて、少し眠くなってきました。",
+          "hint_zh": "肚子暖暖的，眼皮也有点沉了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 373.97,
+          "end_sec": 378.5,
+          "text_ja": "あたたかいパジャマを着ます。部屋の電気を消します。",
+          "hint_zh": "换上暖和的睡衣，关掉灯。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 381.9,
+          "end_sec": 385.9,
+          "text_ja": "お布団に入ります。とてもあたたかいです。",
+          "hint_zh": "钻进温暖的被窝里。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 18,
+          "act": 4,
+          "start_sec": 389.3,
+          "end_sec": 394.72,
+          "text_ja": "手も足も、あたたかいです。体がとても楽です。",
+          "hint_zh": "脚尖和手指都暖暖的。"
+        },
+        {
+          "idx": 19,
+          "act": 4,
+          "start_sec": 401.22,
+          "end_sec": 406.5,
+          "text_ja": "ゆっくり息を吸います。そして、ゆっくり吐きます。",
+          "hint_zh": "轻轻吸气，慢慢呼气。"
+        },
+        {
+          "idx": 20,
+          "act": 4,
+          "start_sec": 413.0,
+          "end_sec": 417.91,
+          "text_ja": "目を閉じます。もう何も考えなくていいですよ。",
+          "hint_zh": "闭上眼睛，什么都不用想。"
+        },
+        {
+          "idx": 21,
+          "act": 4,
+          "start_sec": 424.41,
+          "end_sec": 428.98,
+          "text_ja": "ゆっくり休んでくださいね。おやすみなさい。",
+          "hint_zh": "安心睡个好觉，晚安。"
+        }
+      ],
+      "zh_share_pct": 11.2,
+      "duration_sec": 519.0,
+      "audio_file": "sleep_2026-12-16.mp3",
+      "audio_url": "./audio/sleep/sleep_2026-12-16.mp3",
+      "audio_sha": "03375af3fe",
+      "mastered_at": "2026-12-16T04:07:46-08:00"
+    },
     {
       "date": "2026-12-15",
       "slug": "warm_soup_evening",
