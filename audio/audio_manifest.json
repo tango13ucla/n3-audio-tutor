@@ -3954,7 +3954,12 @@
     "動き回る": "./audio/words/w_7be9c287e6.mp3",
     "しがみついてばかりいては": "./audio/words/w_09c1d8d690.mp3",
     "引っかかる": "./audio/words/w_31670c3f0f.mp3",
-    "地道": "./audio/words/w_b0629b2577.mp3"
+    "地道": "./audio/words/w_b0629b2577.mp3",
+    "気をつける": "./audio/words/w_efd7698bce.mp3",
+    "おそらく": "./audio/words/w_f02ad95692.mp3",
+    "具合": "./audio/words/w_9c215ec064.mp3",
+    "刺激": "./audio/words/w_e3754b5578.mp3",
+    "取り戻す": "./audio/words/w_85bfc46b0b.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -10466,6 +10471,96 @@
       "word": "./audio/words/vc_5fa5091a17_word.mp3?v=9ec59e18",
       "clean": "./audio/words/vc_5fa5091a17_clean.mp3?v=c2226caf",
       "ask": "./audio/words/vc_5fa5091a17_ask.mp3?v=79f280be"
+    },
+    "単純": {
+      "front": "",
+      "rev": "./audio/words/vc_e0e49dec42_rev.mp3?v=a32c4e3f",
+      "full": "./audio/words/vc_e0e49dec42_rev.mp3?v=a32c4e3f",
+      "hook": "./audio/words/vc_e0e49dec42_hook.mp3?v=5e9b4a95",
+      "phrase": "./audio/words/vc_e0e49dec42_phrase.mp3?v=5ce93dc7",
+      "word": "./audio/words/vc_e0e49dec42_word.mp3?v=abd96931",
+      "clean": "./audio/words/vc_e0e49dec42_clean.mp3?v=0f49d659",
+      "ask": "./audio/words/vc_e0e49dec42_ask.mp3?v=9cace7d8"
+    },
+    "空き状況": {
+      "front": "",
+      "rev": "./audio/words/vc_294877cb2b_rev.mp3?v=e4f75c37",
+      "full": "./audio/words/vc_294877cb2b_rev.mp3?v=e4f75c37",
+      "hook": "./audio/words/vc_294877cb2b_hook.mp3?v=5b1fe55e",
+      "phrase": "./audio/words/vc_294877cb2b_phrase.mp3?v=a8101d98",
+      "word": "./audio/words/vc_294877cb2b_word.mp3?v=bc1cb004",
+      "clean": "./audio/words/vc_294877cb2b_clean.mp3?v=03e9ca6f",
+      "ask": "./audio/words/vc_294877cb2b_ask.mp3?v=307f7ca2"
+    },
+    "一番大事": {
+      "front": "",
+      "rev": "./audio/words/vc_9f2d79d55b_rev.mp3?v=c22e94dc",
+      "full": "./audio/words/vc_9f2d79d55b_rev.mp3?v=c22e94dc",
+      "hook": "./audio/words/vc_9f2d79d55b_hook.mp3?v=035e5951",
+      "phrase": "./audio/words/vc_9f2d79d55b_phrase.mp3?v=6143922c",
+      "word": "./audio/words/vc_9f2d79d55b_word.mp3?v=c009727a",
+      "clean": "./audio/words/vc_9f2d79d55b_clean.mp3?v=3ca9a210",
+      "ask": "./audio/words/vc_9f2d79d55b_ask.mp3?v=5f4f5704"
+    },
+    "具合": {
+      "front": "",
+      "rev": "./audio/words/vc_8d28b6c730_rev.mp3?v=027cd2a3",
+      "full": "./audio/words/vc_8d28b6c730_rev.mp3?v=027cd2a3",
+      "hook": "./audio/words/vc_8d28b6c730_hook.mp3?v=8e142f0e",
+      "phrase": "./audio/words/vc_8d28b6c730_phrase.mp3?v=1af123c9",
+      "word": "./audio/words/vc_8d28b6c730_word.mp3?v=da23933c",
+      "clean": "./audio/words/vc_8d28b6c730_clean.mp3?v=2d7e794d",
+      "ask": "./audio/words/vc_8d28b6c730_ask.mp3?v=0ebfc2bc"
+    },
+    "気をつける": {
+      "front": "",
+      "rev": "./audio/words/vc_4271563fde_rev.mp3?v=a05c5e2c",
+      "full": "./audio/words/vc_4271563fde_rev.mp3?v=a05c5e2c",
+      "hook": "./audio/words/vc_4271563fde_hook.mp3?v=c5549660",
+      "phrase": "./audio/words/vc_4271563fde_phrase.mp3?v=e2f76471",
+      "word": "./audio/words/vc_4271563fde_word.mp3?v=d17b3883",
+      "clean": "./audio/words/vc_4271563fde_clean.mp3?v=c4c0caf3",
+      "ask": "./audio/words/vc_4271563fde_ask.mp3?v=9b42a8aa"
+    },
+    "刺激": {
+      "front": "",
+      "rev": "./audio/words/vc_9cb9e6c587_word.mp3?v=24028dbd",
+      "full": "./audio/words/vc_9cb9e6c587_word.mp3?v=24028dbd",
+      "hook": "./audio/words/vc_9cb9e6c587_hook.mp3?v=eeec714f",
+      "phrase": "./audio/words/vc_9cb9e6c587_word.mp3?v=24028dbd",
+      "word": "./audio/words/vc_9cb9e6c587_word.mp3?v=24028dbd",
+      "clean": "./audio/words/vc_9cb9e6c587_word.mp3?v=24028dbd",
+      "ask": "./audio/words/vc_9cb9e6c587_ask.mp3?v=5e23d8bd"
+    },
+    "今月末": {
+      "front": "",
+      "rev": "./audio/words/vc_2c84e720e4_rev.mp3?v=ee08ea4e",
+      "full": "./audio/words/vc_2c84e720e4_rev.mp3?v=ee08ea4e",
+      "hook": "./audio/words/vc_2c84e720e4_hook.mp3?v=9256bce3",
+      "phrase": "./audio/words/vc_2c84e720e4_phrase.mp3?v=f35d581d",
+      "word": "./audio/words/vc_2c84e720e4_word.mp3?v=1276d682",
+      "clean": "./audio/words/vc_2c84e720e4_clean.mp3?v=591825e5",
+      "ask": "./audio/words/vc_2c84e720e4_ask.mp3?v=bc6aab7a"
+    },
+    "取り戻す": {
+      "front": "",
+      "rev": "./audio/words/vc_afb57ce609_rev.mp3?v=19391341",
+      "full": "./audio/words/vc_afb57ce609_rev.mp3?v=19391341",
+      "hook": "./audio/words/vc_afb57ce609_hook.mp3?v=3f91593b",
+      "phrase": "./audio/words/vc_afb57ce609_phrase.mp3?v=81e3522e",
+      "word": "./audio/words/vc_afb57ce609_word.mp3?v=e2abe607",
+      "clean": "./audio/words/vc_afb57ce609_clean.mp3?v=5ee6449a",
+      "ask": "./audio/words/vc_afb57ce609_ask.mp3?v=5d66e473"
+    },
+    "おそらく": {
+      "front": "./audio/words/vc_f02ad95692_word.mp3?v=246fd021",
+      "rev": "./audio/words/vc_f02ad95692_rev.mp3?v=15a736b4",
+      "full": "./audio/words/vc_f02ad95692_rev.mp3?v=15a736b4",
+      "hook": "./audio/words/vc_f02ad95692_hook.mp3?v=239814ae",
+      "phrase": "./audio/words/vc_f02ad95692_phrase.mp3?v=a1714b21",
+      "word": "./audio/words/vc_f02ad95692_word.mp3?v=246fd021",
+      "clean": "./audio/words/vc_f02ad95692_clean.mp3?v=5151463d",
+      "ask": "./audio/words/vc_f02ad95692_ask.mp3?v=f0341b2d"
     }
   },
   "vocab_card_hashes": {
@@ -14040,7 +14135,58 @@
     "vc_5fa5091a17_phrase.mp3": "d9d1f7a653",
     "vc_5fa5091a17_word.mp3": "9ec59e18d3",
     "vc_5fa5091a17_clean.mp3": "c2226caf41",
-    "vc_5fa5091a17_ask.mp3": "79f280be0f"
+    "vc_5fa5091a17_ask.mp3": "79f280be0f",
+    "vc_e0e49dec42_rev.mp3": "a32c4e3fb1",
+    "vc_e0e49dec42_hook.mp3": "5e9b4a951b",
+    "vc_e0e49dec42_phrase.mp3": "5ce93dc7b0",
+    "vc_e0e49dec42_word.mp3": "abd969312a",
+    "vc_e0e49dec42_clean.mp3": "0f49d6590c",
+    "vc_e0e49dec42_ask.mp3": "9cace7d863",
+    "vc_294877cb2b_rev.mp3": "e4f75c37c7",
+    "vc_294877cb2b_hook.mp3": "5b1fe55e3f",
+    "vc_294877cb2b_phrase.mp3": "a8101d9839",
+    "vc_294877cb2b_word.mp3": "bc1cb004bc",
+    "vc_294877cb2b_clean.mp3": "03e9ca6f24",
+    "vc_294877cb2b_ask.mp3": "307f7ca20d",
+    "vc_9f2d79d55b_rev.mp3": "c22e94dc97",
+    "vc_9f2d79d55b_hook.mp3": "035e595160",
+    "vc_9f2d79d55b_phrase.mp3": "6143922cc1",
+    "vc_9f2d79d55b_word.mp3": "c009727ada",
+    "vc_9f2d79d55b_clean.mp3": "3ca9a21053",
+    "vc_9f2d79d55b_ask.mp3": "5f4f570428",
+    "vc_8d28b6c730_rev.mp3": "027cd2a340",
+    "vc_8d28b6c730_hook.mp3": "8e142f0e02",
+    "vc_8d28b6c730_phrase.mp3": "1af123c9a7",
+    "vc_8d28b6c730_word.mp3": "da23933c82",
+    "vc_8d28b6c730_clean.mp3": "2d7e794da0",
+    "vc_8d28b6c730_ask.mp3": "0ebfc2bc8e",
+    "vc_4271563fde_rev.mp3": "a05c5e2c7a",
+    "vc_4271563fde_hook.mp3": "c55496607a",
+    "vc_4271563fde_phrase.mp3": "e2f764715f",
+    "vc_4271563fde_word.mp3": "d17b38838c",
+    "vc_4271563fde_clean.mp3": "c4c0caf3b5",
+    "vc_4271563fde_ask.mp3": "9b42a8aa25",
+    "vc_9cb9e6c587_word.mp3": "24028dbd46",
+    "vc_9cb9e6c587_hook.mp3": "eeec714fbb",
+    "vc_9cb9e6c587_ask.mp3": "5e23d8bd8b",
+    "vc_2c84e720e4_rev.mp3": "ee08ea4eda",
+    "vc_2c84e720e4_hook.mp3": "9256bce342",
+    "vc_2c84e720e4_phrase.mp3": "f35d581d8d",
+    "vc_2c84e720e4_word.mp3": "1276d68260",
+    "vc_2c84e720e4_clean.mp3": "591825e57f",
+    "vc_2c84e720e4_ask.mp3": "bc6aab7a98",
+    "vc_afb57ce609_rev.mp3": "1939134116",
+    "vc_afb57ce609_hook.mp3": "3f91593bd3",
+    "vc_afb57ce609_phrase.mp3": "81e3522e8a",
+    "vc_afb57ce609_word.mp3": "e2abe6075a",
+    "vc_afb57ce609_clean.mp3": "5ee6449aed",
+    "vc_afb57ce609_ask.mp3": "5d66e47352",
+    "vc_f02ad95692_rev.mp3": "15a736b469",
+    "vc_f02ad95692_hook.mp3": "239814aeb6",
+    "vc_f02ad95692_phrase.mp3": "a1714b2156",
+    "vc_f02ad95692_word.mp3": "246fd021eb",
+    "vc_f02ad95692_clean.mp3": "5151463d65",
+    "vc_f02ad95692_ask.mp3": "f0341b2d15"
   },
   "ga_cards": {
     "G-001": {
@@ -31325,6 +31471,27 @@
     "exp_audio": "./audio/N2G-016C_exp.mp3?v=8600f3fd",
     "spoken_text": "就目前分析过的用户问卷范围来看，操作简洁性获得了最高评价。 「分析した限りでは」严谨限定结论仅基于已分析的数据范围。 「調べた／分析した＋限りでは」是商务汇报最严谨的措辞。"
   },
+  "N2G-017_q.mp3": "3582c0634bf9",
+  "N2G-017_exp.mp3": "479cbb364988",
+  "meta:N2G-017": {
+    "q_audio": "./audio/N2G-017_q.mp3?v=3582c063",
+    "exp_audio": "./audio/N2G-017_exp.mp3?v=479cbb36",
+    "spoken_text": "动画不限于日本，在法国和拉美也极受欢迎。 不光局限于 A，连 B、C 也全都一样（不仅限于…） 接续：N + に限らず。vs 〜だけでなく（口语通用）；に限らず偏书面且后常呼应 誰でも/どこでも"
+  },
+  "N2G-017B_q.mp3": "68906ee7afc6",
+  "N2G-017B_exp.mp3": "727d4c5e7f28",
+  "meta:N2G-017B": {
+    "q_audio": "./audio/N2G-017B_q.mp3?v=68906ee7",
+    "exp_audio": "./audio/N2G-017B_exp.mp3?v=727d4c5e",
+    "spoken_text": "这款新健康软件不仅限于年轻一代，在银发群体中也广受喜爱。 「Nに限らず」表示「不仅局限于A，范围扩大到B也同样如此」。 Aに限らずBも＝不仅限于A，连B也广泛涵盖。"
+  },
+  "N2G-017C_q.mp3": "68c099925b13",
+  "N2G-017C_exp.mp3": "4de36a2fc590",
+  "meta:N2G-017C": {
+    "q_audio": "./audio/N2G-017C_q.mp3?v=68c09992",
+    "exp_audio": "./audio/N2G-017C_exp.mp3?v=4de36a2f",
+    "spoken_text": "那家老字号的和果子不仅在当地人当中，在远道而来的游客中也颇具口碑。 受众从「地元の人々」向外延伸至「観光客にも」，选「に限らず」。 区分「に限らず（不只限于）」vs「に限って（偏偏/仅限）」。"
+  },
   "N2G-021_q.mp3": "669069770f15",
   "N2G-021_exp.mp3": "7fa8412229e2",
   "meta:N2G-021": {
@@ -31513,6 +31680,27 @@
     "q_audio": "./audio/N2G-037C_q.mp3?v=f135d9c7",
     "exp_audio": "./audio/N2G-037C_exp.mp3?v=afd82295",
     "spoken_text": "退一步讲，哪怕是在再忙的时期，过度压缩睡眠时间也会适得其反。 「N＋にしても」接名词直接表让步「就算是在再忙的时期，也不该那样」。 N＋にしても＝就算承认前项处境，后项原则依旧成立。"
+  },
+  "N2G-038_q.mp3": "c46f31c28f5f",
+  "N2G-038_exp.mp3": "85edf4356635",
+  "meta:N2G-038": {
+    "q_audio": "./audio/N2G-038_q.mp3?v=c46f31c2",
+    "exp_audio": "./audio/N2G-038_exp.mp3?v=85edf435",
+    "spoken_text": "无论赞成还是反对，首先都应该把自己的观点说清楚。 ① 就算退一步说；② 无论是 A 还是 B（〜にしろ〜にしろ，无论哪种都一样） 接续：普通形（Na・N直接接） + にしろ / にせよ。AにしろBにしろ 双并列结构是 N2 阅读和语法大热门"
+  },
+  "N2G-038B_q.mp3": "47ff27877f49",
+  "N2G-038B_exp.mp3": "3df175dea96f",
+  "meta:N2G-038B": {
+    "q_audio": "./audio/N2G-038B_q.mp3?v=47ff2787",
+    "exp_audio": "./audio/N2G-038B_exp.mp3?v=3df175de",
+    "spoken_text": "无论是跳槽还是留在现在的公司，我都想自己想通再做决定免得后悔。 「AにせよBにせよ（／にしろ…にしろ）」列举两个对立选择，表示无论选哪边后项原则不变。 AにせよBにせよ＝无论是A还是B，都同样…。"
+  },
+  "N2G-038C_q.mp3": "f5871198ba21",
+  "N2G-038C_exp.mp3": "72b9eecaa6ae",
+  "meta:N2G-038C": {
+    "q_audio": "./audio/N2G-038C_q.mp3?v=f5871198",
+    "exp_audio": "./audio/N2G-038C_exp.mp3?v=72b9eeca",
+    "spoken_text": "不管有什么理由，不打招呼就放鸽子都是不对的。 「にしろ／にせよ」也可单独使用，接「どんな〜」表「不管如何，底线不容突破」。 どんなN／普通形＋にしろ＝退一万步不管有什么理由都…。"
   },
   "N2G-039_q.mp3": "ee10d1f8aac2",
   "N2G-039_exp.mp3": "e94a1c606bce",
