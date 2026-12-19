@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18 02:02 PT",
+  "updated_at": "2026-12-19 02:02 PT",
   "exam_date": "2027-07-04",
-  "days_left": 199,
+  "days_left": 198,
   "target_score": "120+ / 180",
   "mocks": [
     {
@@ -26329,8 +26329,8 @@
     "ga_done": false,
     "ga_total_audited": 156
   },
-  "study_date": "2026-12-17",
-  "_baked_epoch": 1797588166,
+  "study_date": "2026-12-18",
+  "_baked_epoch": 1797674523,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -28275,7 +28275,7 @@
   },
   "phase": "n2_climb",
   "track_label": "N2",
-  "n2_day": 12,
+  "n2_day": 13,
   "is_travel_floor": true,
   "sla_telemetry": {
     "fossil_slips": {},
@@ -33452,7 +33452,7 @@
   ],
   "external_ai_summary": {
     "chatgpt": {
-      "days": 9,
+      "days": 8,
       "ok": [
         "この一文の「行くわけにはいかない」は正しい",
         "未確認",

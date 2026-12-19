@@ -1,6 +1,6 @@
 {
   "schema": "n3-tutor-prefs/3",
-  "generated_at": "2026-12-18T02:02-0800",
+  "generated_at": "2026-12-19T02:02-0800",
   "exam_date": "2027-07-04",
   "daily_load": {
     "2026-12-02": {
@@ -150,7 +150,7 @@
     "ぎっしり"
   ],
   "research_directives": {
-    "plan_date": "2026-12-17",
+    "plan_date": "2026-12-18",
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
@@ -210,6 +210,19 @@
       {
         "mode": "full_encore",
         "story_ids": [
+          "n2_auto_20261215_1",
+          "n2_auto_20261215_2"
+        ],
+        "short_tab": "巴西日裔",
+        "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
+        "last_aired": "2026-12-15",
+        "status": "unheard",
+        "encore_score": 156,
+        "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
           "uchi8_s2a_shinkansen_part1",
           "uchi8_s2b_shinkansen_part2"
         ],
@@ -217,7 +230,7 @@
         "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
         "last_aired": "2026-12-14",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -230,21 +243,8 @@
         "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
         "last_aired": "2026-12-14",
         "status": "unheard",
-        "encore_score": 156,
-        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "n2_auto_20261215_1",
-          "n2_auto_20261215_2"
-        ],
-        "short_tab": "巴西日裔",
-        "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
-        "last_aired": "2026-12-15",
-        "status": "unheard",
         "encore_score": 154,
-        "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -256,20 +256,21 @@
         "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
         "last_aired": "2026-12-16",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "uchi8_s4_world_ai_math"
+          "n2_auto_20261217_1",
+          "n2_auto_20261217_2"
         ],
-        "short_tab": "日本看世界",
-        "title": "从日本看世界：AI 挑战百年黎曼猜想与日内瓦 AI 武器僵局，世界科技的冰与火",
-        "last_aired": "2026-12-14",
+        "short_tab": "电诈鼻祖",
+        "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
+        "last_aired": "2026-12-17",
         "status": "unheard",
-        "encore_score": 150,
-        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
+        "encore_score": 152,
+        "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "listening_taste": {
@@ -285,6 +286,6 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-18T02:02-0800"
+    "updated_at_pt": "2026-12-19T02:02-0800"
   }
 }
