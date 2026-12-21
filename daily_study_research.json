@@ -1,14 +1,14 @@
 {
   "schema": "n3-daily-study-research/1",
-  "plan_date": "2026-12-19",
-  "generated_at_pt": "2026-12-20 02:02 PT",
+  "plan_date": "2026-12-20",
+  "generated_at_pt": "2026-12-21 02:02 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
-  "days_to_exam": 197,
+  "days_to_exam": 196,
   "health_verdict": "GREEN",
   "synthesized_by": "deterministic-analyst",
-  "headline": "距 N2 剩 197 天，昨日稳住 0% 正确率，今日扩大新点覆盖",
+  "headline": "距 N2 剩 196 天，昨日稳住 0% 正确率，今日扩大新点覆盖",
   "findings": [
     "近 7 天做题最高频卡点在「核心词汇」（如 する、行く、台所），今天优先安排异句辨析巩固。",
     "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 工夫、象徴、記憶），昨日共记下 0 次犹豫，正逼近反应自动化。",
@@ -124,35 +124,35 @@
       "key": "T-021",
       "name": "上がる ↔ 上げる",
       "section": "henkei_points",
-      "days_since": 24,
+      "days_since": 25,
       "hesitant": true
     },
     {
       "key": "V-033",
       "name": "一段动词 受身形（词干＋られる）",
       "section": "henkei_points",
-      "days_since": 24,
+      "days_since": 25,
       "hesitant": true
     },
     {
       "key": "V-085",
       "name": "一段／五段「る」结尾判别（見る一段 vs 帰る五段）",
       "section": "henkei_points",
-      "days_since": 24,
+      "days_since": 25,
       "hesitant": true
     },
     {
       "key": "K-025",
       "name": "お＋ます词干＋になる（尊敬）",
       "section": "henkei_points",
-      "days_since": 21,
+      "days_since": 22,
       "hesitant": true
     },
     {
       "key": "K-035",
       "name": "れる／られる尊敬与受身／可能的辨析",
       "section": "henkei_points",
-      "days_since": 21,
+      "days_since": 22,
       "hesitant": true
     }
   ],
@@ -276,13 +276,26 @@
     "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-20 02:02 PT",
-    "deep_chapters_7d": 10,
+    "updated_at_pt": "2026-12-21 02:02 PT",
+    "deep_chapters_7d": 7,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
     "unheard_chapters_7d": 15,
-    "real_listened_min_7d": 21.8,
+    "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "n2_auto_20261217_1",
+          "n2_auto_20261217_2"
+        ],
+        "short_tab": "电诈鼻祖",
+        "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
+        "last_aired": "2026-12-17",
+        "status": "unheard",
+        "encore_score": 156,
+        "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
+      },
       {
         "mode": "full_encore",
         "story_ids": [
@@ -293,7 +306,7 @@
         "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
         "last_aired": "2026-12-16",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -306,21 +319,8 @@
         "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
         "last_aired": "2026-12-15",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "n2_auto_20261217_1",
-          "n2_auto_20261217_2"
-        ],
-        "short_tab": "电诈鼻祖",
-        "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
-        "last_aired": "2026-12-17",
-        "status": "unheard",
-        "encore_score": 154,
-        "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -332,7 +332,7 @@
         "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
         "last_aired": "2026-12-14",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -345,7 +345,7 @@
         "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
         "last_aired": "2026-12-14",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       }
     ],
@@ -362,7 +362,7 @@
     "skipped_topics": []
   },
   "steering_directives": {
-    "plan_date": "2026-12-19",
+    "plan_date": "2026-12-20",
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
@@ -422,6 +422,19 @@
       {
         "mode": "full_encore",
         "story_ids": [
+          "n2_auto_20261217_1",
+          "n2_auto_20261217_2"
+        ],
+        "short_tab": "电诈鼻祖",
+        "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
+        "last_aired": "2026-12-17",
+        "status": "unheard",
+        "encore_score": 156,
+        "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
           "n2_auto_20261216_1",
           "n2_auto_20261216_2"
         ],
@@ -429,7 +442,7 @@
         "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
         "last_aired": "2026-12-16",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -442,21 +455,8 @@
         "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
         "last_aired": "2026-12-15",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "n2_auto_20261217_1",
-          "n2_auto_20261217_2"
-        ],
-        "short_tab": "电诈鼻祖",
-        "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
-        "last_aired": "2026-12-17",
-        "status": "unheard",
-        "encore_score": 154,
-        "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -468,7 +468,7 @@
         "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
         "last_aired": "2026-12-14",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -481,7 +481,7 @@
         "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
         "last_aired": "2026-12-14",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       }
     ],
@@ -498,7 +498,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-20T02:02-0800"
+    "updated_at_pt": "2026-12-21T02:02-0800"
   },
   "daily_ledger": [
     {
@@ -622,11 +622,11 @@
     "n3_exhausted_0_unseen": 16,
     "n3_listening_under2": 8,
     "n3_henkei_low_streak_under2": 4,
-    "n2_upcoming_window_max_day": 35,
-    "n2_upcoming_under2": 5,
+    "n2_upcoming_window_max_day": 36,
+    "n2_upcoming_under2": 6,
     "n2_long_listening_unseen": 14,
     "n2_kanji_reading_unseen": 20,
-    "jpdeep_runway_days": 2,
+    "jpdeep_runway_days": 1,
     "status": "REFILL_QUEUED"
   }
 }
