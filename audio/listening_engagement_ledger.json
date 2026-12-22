@@ -1,19 +1,19 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-21 02:03 PT",
-  "study_date": "2026-12-20",
-  "days_tracked": 36,
+  "updated_at_pt": "2026-12-22 02:02 PT",
+  "study_date": "2026-12-21",
+  "days_tracked": 37,
   "summary_7d": {
     "days": [
-      "2026-12-13",
       "2026-12-14",
       "2026-12-15",
       "2026-12-16",
       "2026-12-17",
       "2026-12-18",
-      "2026-12-19"
+      "2026-12-19",
+      "2026-12-20"
     ],
-    "deep_chapters": 7,
+    "deep_chapters": 0,
     "skimmed_chapters": 0,
     "skipped_chapters": 0,
     "unheard_chapters": 15,
@@ -43,11 +43,11 @@
       "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
       "short_tab": "电诈鼻祖",
       "last_aired": "2026-12-17",
-      "age_days": 3,
+      "age_days": 4,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 156,
+      "encore_score": 154,
       "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -60,11 +60,11 @@
       "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
       "short_tab": "福岛镇长",
       "last_aired": "2026-12-16",
-      "age_days": 4,
+      "age_days": 5,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 154,
+      "encore_score": 152,
       "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -77,11 +77,11 @@
       "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
       "short_tab": "巴西日裔",
       "last_aired": "2026-12-15",
-      "age_days": 5,
+      "age_days": 6,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 152,
+      "encore_score": 150,
       "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -94,11 +94,11 @@
       "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
       "short_tab": "新干线赌局",
       "last_aired": "2026-12-14",
-      "age_days": 6,
+      "age_days": 7,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 150,
+      "encore_score": 148,
       "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -111,11 +111,11 @@
       "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
       "short_tab": "砍掉录音键",
       "last_aired": "2026-12-14",
-      "age_days": 6,
+      "age_days": 7,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 150,
+      "encore_score": 148,
       "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -127,11 +127,11 @@
       "title": "打一针管半年：精准医学的伦理与算盘",
       "short_tab": "基因降脂",
       "last_aired": "2026-12-17",
-      "age_days": 3,
+      "age_days": 4,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 98,
-      "encore_score": 148,
+      "encore_score": 146,
       "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -143,44 +143,12 @@
       "title": "华尔街桌上的东京教训：为什么救市慢半拍会痛三十年",
       "short_tab": "救市反差",
       "last_aired": "2026-12-16",
-      "age_days": 4,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 98,
-      "encore_score": 146,
-      "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "uchi8_s4_world_ai_math"
-      ],
-      "is_world": true,
-      "title": "从日本看世界：AI 挑战百年黎曼猜想与日内瓦 AI 武器僵局，世界科技的冰与火",
-      "short_tab": "日本看世界",
-      "last_aired": "2026-12-14",
-      "age_days": 6,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 144,
-      "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "n2_world_auto_20261215"
-      ],
-      "is_world": true,
-      "title": "墨西哥首位女总统与东京的尴尬反思",
-      "short_tab": "墨日对照",
-      "last_aired": "2026-12-15",
       "age_days": 5,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 98,
       "encore_score": 144,
-      "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
+      "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
@@ -192,7 +160,7 @@
       "title": "一千一百五十五条生命催生的执念：二十四年挖穿津轻海峡的青函海底隧道",
       "short_tab": "洞爷丸海难",
       "last_aired": "2026-12-03",
-      "age_days": 17,
+      "age_days": 18,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
@@ -209,7 +177,7 @@
       "title": "负债二点三兆日元轰然倒下：七十八岁稻盛和夫为什么零薪水接手破产日航",
       "short_tab": "日航破产",
       "last_aired": "2026-12-03",
-      "age_days": 17,
+      "age_days": 18,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
@@ -226,48 +194,49 @@
       "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
       "short_tab": "北斋与透视",
       "last_aired": "2026-12-04",
-      "age_days": 16,
+      "age_days": 17,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
       "encore_score": 142,
       "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi24_s3a_katsura_taut_part1",
+        "uchi24_s3b_taut_modernism_part2"
+      ],
+      "is_world": false,
+      "title": "一九三三年 Bruno Taut 流亡日本初见桂离宫泪流满面：结构诚实与留白比例",
+      "short_tab": "陶特桂离宫",
+      "last_aired": "2026-12-04",
+      "age_days": 17,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 142,
+      "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi13_s2a_heisei_1989_part1",
+        "uchi13_s2b_heisei_1989_part2"
+      ],
+      "is_world": false,
+      "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
+      "short_tab": "平成元年",
+      "last_aired": "2026-12-05",
+      "age_days": 16,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 142,
+      "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
     }
   ],
   "daily_channels": {
-    "2026-12-06": {
-      "date": "2026-12-06",
-      "radio_chapters": {
-        "total": 6,
-        "deep": 2,
-        "skimmed": 1,
-        "skipped": 0,
-        "unheard": 3,
-        "real_min": 18.7,
-        "has_exact_telemetry": false
-      },
-      "jp_video": {
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "jp_deep": {
-        "ep_id": "",
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "gpod": {
-        "heard": 0,
-        "deep": 0
-      },
-      "sleep": {
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "eng_events": 0
-    },
     "2026-12-07": {
       "date": "2026-12-07",
       "radio_chapters": {
@@ -666,6 +635,39 @@
     },
     "2026-12-19": {
       "date": "2026-12-19",
+      "radio_chapters": {
+        "total": 0,
+        "deep": 0,
+        "skimmed": 0,
+        "skipped": 0,
+        "unheard": 0,
+        "real_min": 0.0,
+        "has_exact_telemetry": false
+      },
+      "jp_video": {
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "jp_deep": {
+        "ep_id": "",
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "gpod": {
+        "heard": 0,
+        "deep": 0
+      },
+      "sleep": {
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "eng_events": 0
+    },
+    "2026-12-20": {
+      "date": "2026-12-20",
       "radio_chapters": {
         "total": 0,
         "deep": 0,
