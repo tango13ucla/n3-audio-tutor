@@ -7,10 +7,10 @@
   "music_mode": "voice_only",
   "display_date": "锵锵三人",
   "days_left": 193,
-  "script_sig": "7a5f9c0abfed63",
-  "audio_url": "./audio/daily_radio.mp3?v=2026-12-23_7a5f9c",
-  "duration_sec": 1043.0,
-  "duration_label": "17 分钟",
+  "script_sig": "f0b64d25e74749",
+  "audio_url": "./audio/daily_radio.mp3?v=2026-12-23_f0b64d",
+  "duration_sec": 1140.8,
+  "duration_label": "19 分钟",
   "hosts": "文涛 · 文道 · 子东",
   "immersion_365": {
     "day_of_365": 39,
@@ -25,7 +25,7 @@
     "graduation_threshold": 8,
     "locked_total": 63,
     "learning_total": 96,
-    "today_new_count": 6,
+    "today_new_count": 7,
     "today_graduated": [
       {
         "kana": "じょうしき",
@@ -59,6 +59,15 @@
         "hits_today": 3,
         "total": 25,
         "days_seen": 15,
+        "status": "learning"
+      },
+      {
+        "kana": "へんか",
+        "kanji": "変化",
+        "zh": "变化",
+        "hits_today": 2,
+        "total": 5,
+        "days_seen": 3,
         "status": "learning"
       },
       {
@@ -116,11 +125,11 @@
         "reason": "今日聚焦"
       },
       {
-        "kana": "かだい",
-        "kanji": "課題",
-        "zh": "课题",
-        "hits_today": 1,
-        "total": 2,
+        "kana": "へんか",
+        "kanji": "変化",
+        "zh": "变化",
+        "hits_today": 2,
+        "total": 5,
         "reason": "今日聚焦"
       },
       {
@@ -148,40 +157,63 @@
         "reason": "重点反刍"
       }
     ],
-    "today_total_inline_hits": 38
+    "today_total_inline_hits": 46
   },
   "chapters": [
     {
       "idx": 0,
-      "story_id": "n2_auto_20261223_1",
-      "title": "罗生门变",
+      "story_id": "live_nhk_news_2026-12-23",
+      "title": "快新闻",
       "start": 0.0,
-      "end": 309.1,
+      "end": 100.4,
       "is_encore": false,
-      "img": "./img/ch_0.jpg?v=2026-12-23_7a5f9c_jp4"
+      "img": "./img/ch_0.jpg?v=2026-12-23_f0b64d_jp4"
     },
     {
       "idx": 1,
-      "story_id": "n2_auto_20261223_2",
-      "title": "金狮反转",
-      "start": 309.1,
-      "end": 602.5,
+      "story_id": "n2_auto_20261223_1",
+      "title": "罗生门变",
+      "start": 100.4,
+      "end": 407.9,
       "is_encore": false,
-      "img": "./img/ch_1.jpg?v=2026-12-23_7a5f9c_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-23_f0b64d_jp4"
     },
     {
       "idx": 2,
+      "story_id": "n2_auto_20261223_2",
+      "title": "金狮反转",
+      "start": 407.9,
+      "end": 701.2,
+      "is_encore": false,
+      "img": "./img/ch_2.jpg?v=2026-12-23_f0b64d_jp4"
+    },
+    {
+      "idx": 3,
       "story_id": "n2_world_auto_20261223",
       "title": "宇宙重写",
-      "start": 602.5,
-      "end": 1043.0,
+      "start": 701.2,
+      "end": 1140.8,
       "is_encore": false,
-      "img": "./img/ch_2.jpg?v=2026-12-23_7a5f9c_jp4"
+      "img": "./img/ch_3.jpg?v=2026-12-23_f0b64d_jp4"
     }
   ],
   "segments": [
     {
       "chapter": 0,
+      "story_id": "live_nhk_news_2026-12-23",
+      "point_id": "N2G-005",
+      "point_ids": [
+        "N2G-005",
+        "N2G-049"
+      ],
+      "title": "丰田日产“世纪握手”：燃油车的黄昏恋？",
+      "ja_focus": "トヨタが日産にエンジン分野での提携を打診しました。",
+      "start": 0.0,
+      "end": 100.4,
+      "is_encore": false
+    },
+    {
+      "chapter": 1,
       "story_id": "n2_auto_20261223_1",
       "point_id": "N2G-042",
       "point_ids": [
@@ -192,12 +224,12 @@
       ],
       "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
       "ja_focus": "こんな複雑な映画、説明のしようがないよ。最近の日本映画は、どこか自信を失い気味だ。",
-      "start": 0.0,
-      "end": 309.1,
+      "start": 100.4,
+      "end": 407.9,
       "is_encore": false
     },
     {
-      "chapter": 1,
+      "chapter": 2,
       "story_id": "n2_auto_20261223_2",
       "point_id": "N2G-042",
       "point_ids": [
@@ -208,12 +240,12 @@
       ],
       "title": "罗生门：从“看不懂”到“真香”的电影神话",
       "ja_focus": "その けいい は だれにも せつめい しようが ない。/ ぶっか が あがって、みんな つかれ ぎみ だ。",
-      "start": 309.1,
-      "end": 602.5,
+      "start": 407.9,
+      "end": 701.2,
       "is_encore": false
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "story_id": "n2_world_auto_20261223",
       "point_id": "N2G-042",
       "point_ids": [
@@ -224,14 +256,135 @@
       ],
       "title": "韦伯打脸全人类：日本昴星团望远镜的‘宇宙崩塌’报告",
       "ja_focus": "もう　せつめい　しようが　ない　くらい　すごい　はっけん　です",
-      "start": 602.5,
-      "end": 1043.0,
+      "start": 701.2,
+      "end": 1140.8,
       "is_encore": false
     }
   ],
   "ja_cues": [
     {
       "chapter": 0,
+      "kind": "term",
+      "ja": "時代",
+      "kana": "じだい",
+      "zh": "时代",
+      "terms": [
+        {
+          "ja": "時代",
+          "kana": "じだい",
+          "zh": "时代"
+        }
+      ],
+      "start": 15.98,
+      "end": 19.03,
+      "id": "jc_0"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "コスト",
+      "kana": "コスト",
+      "zh": "成本",
+      "terms": [
+        {
+          "ja": "コスト",
+          "kana": "コスト",
+          "zh": "成本"
+        }
+      ],
+      "start": 22.95,
+      "end": 26.0,
+      "id": "jc_1"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "ぎじゅつのにっさん",
+      "kana": "ぎじゅつのにっさん",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "ぎじゅつのにっさん",
+          "kana": "ぎじゅつのにっさん",
+          "zh": ""
+        }
+      ],
+      "start": 34.28,
+      "end": 38.27,
+      "id": "jc_2"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "じだいのへんかにともなって",
+      "kana": "じだいのへんかにともなって",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "じだいのへんかにともなって",
+          "kana": "じだいのへんかにともなって",
+          "zh": ""
+        }
+      ],
+      "start": 39.98,
+      "end": 44.84,
+      "id": "jc_3"
+    },
+    {
+      "chapter": 0,
+      "kind": "n2_study",
+      "ja": "じだいの へんかに ともなって、きょうそうの かたちも かわります。",
+      "zh": "随着时代的变化，竞争的形式也会改变。",
+      "start": 50.18,
+      "end": 63.61,
+      "zh_start": 55.41,
+      "id": "jc_4"
+    },
+    {
+      "chapter": 0,
+      "kind": "sentence",
+      "ja": "じだいもかわったものだ。",
+      "zh": "",
+      "start": 65.22,
+      "end": 69.2,
+      "id": "jc_5"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "変化",
+      "kana": "へんか",
+      "zh": "变化",
+      "terms": [
+        {
+          "ja": "変化",
+          "kana": "へんか",
+          "zh": "变化"
+        }
+      ],
+      "start": 75.37,
+      "end": 77.9,
+      "id": "jc_6"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "ルール",
+      "kana": "ルール",
+      "zh": "规则、规矩",
+      "terms": [
+        {
+          "ja": "ルール",
+          "kana": "ルール",
+          "zh": "规则、规矩"
+        }
+      ],
+      "start": 94.47,
+      "end": 97.52,
+      "id": "jc_7"
+    },
+    {
+      "chapter": 1,
       "kind": "term",
       "ja": "常識",
       "kana": "じょうしき",
@@ -243,12 +396,12 @@
           "zh": "常识"
         }
       ],
-      "start": 27.48,
-      "end": 29.36,
-      "id": "jc_0"
+      "start": 125.75,
+      "end": 127.64,
+      "id": "jc_8"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "物価",
       "kana": "ぶっか",
@@ -260,12 +413,12 @@
           "zh": "物价"
         }
       ],
-      "start": 49.0,
-      "end": 52.05,
-      "id": "jc_1"
+      "start": 147.27,
+      "end": 150.32,
+      "id": "jc_9"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "けいい",
       "kana": "けいい",
@@ -277,12 +430,12 @@
           "zh": ""
         }
       ],
-      "start": 60.71,
-      "end": 63.76,
-      "id": "jc_2"
+      "start": 158.98,
+      "end": 162.03,
+      "id": "jc_10"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "実施",
       "kana": "じっし",
@@ -294,12 +447,12 @@
           "zh": "实施、开展 · 开展调查"
         }
       ],
-      "start": 68.22,
-      "end": 71.21,
-      "id": "jc_3"
+      "start": 166.5,
+      "end": 169.49,
+      "id": "jc_11"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "説明",
       "kana": "せつめい",
@@ -311,22 +464,22 @@
           "zh": "解释、说明"
         }
       ],
-      "start": 76.0,
-      "end": 77.72,
-      "id": "jc_4"
+      "start": 174.28,
+      "end": 175.99,
+      "id": "jc_12"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "quote",
       "ja": "こんな わけの わからない えいが、せつめいの しようがない。",
       "zh": "这种莫名其妙的电影，根本没法跟人解释清楚。",
-      "start": 78.17,
-      "end": 91.14,
-      "zh_start": 82.88,
-      "id": "jc_5"
+      "start": 176.44,
+      "end": 189.53,
+      "zh_start": 181.16,
+      "id": "jc_13"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "わけのわからない · せつめいのしようがない",
       "kana": "わけのわからない · せつめいのしようがない",
@@ -343,29 +496,29 @@
           "zh": ""
         }
       ],
-      "start": 95.46,
-      "end": 102.16,
-      "id": "jc_6"
+      "start": 193.84,
+      "end": 200.55,
+      "id": "jc_14"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "課題",
       "kana": "かだい",
-      "zh": "课题、难题",
+      "zh": "难题、课题",
       "terms": [
         {
           "ja": "課題",
           "kana": "かだい",
-          "zh": "课题、难题"
+          "zh": "难题、课题"
         }
       ],
-      "start": 110.86,
-      "end": 112.47,
-      "id": "jc_7"
+      "start": 209.25,
+      "end": 210.86,
+      "id": "jc_15"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "しようがない",
       "kana": "しようがない",
@@ -377,12 +530,12 @@
           "zh": ""
         }
       ],
-      "start": 112.69,
-      "end": 115.83,
-      "id": "jc_8"
+      "start": 211.08,
+      "end": 214.22,
+      "id": "jc_16"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "物価",
       "kana": "ぶっか",
@@ -394,12 +547,12 @@
           "zh": "物价"
         }
       ],
-      "start": 117.43,
-      "end": 120.16,
-      "id": "jc_9"
+      "start": 215.82,
+      "end": 218.55,
+      "id": "jc_17"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "常識",
       "kana": "じょうしき",
@@ -411,12 +564,12 @@
           "zh": "常识"
         }
       ],
-      "start": 123.64,
-      "end": 127.09,
-      "id": "jc_10"
+      "start": 222.01,
+      "end": 225.46,
+      "id": "jc_18"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "ぜいぜい",
       "kana": "ぜいぜい",
@@ -428,12 +581,12 @@
           "zh": ""
         }
       ],
-      "start": 142.6,
-      "end": 145.83,
-      "id": "jc_11"
+      "start": 240.97,
+      "end": 244.2,
+      "id": "jc_19"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "じしんをうしないきみだ",
       "kana": "じしんをうしないきみだ",
@@ -445,22 +598,22 @@
           "zh": ""
         }
       ],
-      "start": 152.47,
-      "end": 157.24,
-      "id": "jc_12"
+      "start": 250.84,
+      "end": 255.61,
+      "id": "jc_20"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "n2_study",
       "ja": "せんごの にほん えいがかいは、どこか じしんを うしない きみだ。",
       "zh": "战后的日本影坛，总觉得隐隐约约有股丧失自信的苗头。",
-      "start": 162.18,
-      "end": 176.77,
-      "zh_start": 167.33,
-      "id": "jc_13"
+      "start": 260.55,
+      "end": 275.53,
+      "zh_start": 265.7,
+      "id": "jc_21"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "きみだ",
       "kana": "きみだ",
@@ -472,12 +625,12 @@
           "zh": ""
         }
       ],
-      "start": 181.03,
-      "end": 182.46,
-      "id": "jc_14"
+      "start": 279.78,
+      "end": 281.2,
+      "id": "jc_22"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "きみだ",
       "kana": "きみだ",
@@ -489,12 +642,12 @@
           "zh": ""
         }
       ],
-      "start": 184.52,
-      "end": 187.57,
-      "id": "jc_15"
+      "start": 283.26,
+      "end": 286.31,
+      "id": "jc_23"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "常識",
       "kana": "じょうしき",
@@ -506,12 +659,12 @@
           "zh": "常识"
         }
       ],
-      "start": 200.64,
-      "end": 203.24,
-      "id": "jc_16"
+      "start": 299.39,
+      "end": 301.98,
+      "id": "jc_24"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "芸術",
       "kana": "げいじゅつ",
@@ -523,12 +676,12 @@
           "zh": "艺术"
         }
       ],
-      "start": 209.52,
-      "end": 212.97,
-      "id": "jc_17"
+      "start": 308.26,
+      "end": 311.71,
+      "id": "jc_25"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "〜ざるを得ない",
       "kana": "ざるをえない",
@@ -540,12 +693,12 @@
           "zh": "不得不……"
         }
       ],
-      "start": 230.28,
-      "end": 233.95,
-      "id": "jc_18"
+      "start": 329.02,
+      "end": 332.69,
+      "id": "jc_26"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "〜わけにはいかない",
       "kana": "わけにはいかない",
@@ -557,12 +710,12 @@
           "zh": "绝不能……"
         }
       ],
-      "start": 246.86,
-      "end": 250.61,
-      "id": "jc_19"
+      "start": 345.6,
+      "end": 349.35,
+      "id": "jc_27"
     },
     {
-      "chapter": 0,
+      "chapter": 1,
       "kind": "term",
       "ja": "印象",
       "kana": "いんしょう",
@@ -574,137 +727,8 @@
           "zh": "印象"
         }
       ],
-      "start": 264.16,
-      "end": 267.55,
-      "id": "jc_20"
-    },
-    {
-      "chapter": 0,
-      "kind": "term",
-      "ja": "実施",
-      "kana": "じっし",
-      "zh": "实施、开展 · 开展调查",
-      "terms": [
-        {
-          "ja": "実施",
-          "kana": "じっし",
-          "zh": "实施、开展 · 开展调查"
-        }
-      ],
-      "start": 273.89,
-      "end": 276.94,
-      "id": "jc_21"
-    },
-    {
-      "chapter": 0,
-      "kind": "term",
-      "ja": "工夫",
-      "kana": "くふう",
-      "zh": "巧思、门道",
-      "terms": [
-        {
-          "ja": "工夫",
-          "kana": "くふう",
-          "zh": "巧思、门道"
-        }
-      ],
-      "start": 280.77,
-      "end": 283.82,
-      "id": "jc_22"
-    },
-    {
-      "chapter": 0,
-      "kind": "term",
-      "ja": "物価",
-      "kana": "ぶっか",
-      "zh": "物价",
-      "terms": [
-        {
-          "ja": "物価",
-          "kana": "ぶっか",
-          "zh": "物价"
-        }
-      ],
-      "start": 297.33,
-      "end": 299.26,
-      "id": "jc_23"
-    },
-    {
-      "chapter": 0,
-      "kind": "term",
-      "ja": "現場",
-      "kana": "げんば",
-      "zh": "现场",
-      "terms": [
-        {
-          "ja": "現場",
-          "kana": "げんば",
-          "zh": "现场"
-        }
-      ],
-      "start": 306.54,
-      "end": 308.8,
-      "id": "jc_24"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "常識",
-      "kana": "じょうしき",
-      "zh": "常识",
-      "terms": [
-        {
-          "ja": "常識",
-          "kana": "じょうしき",
-          "zh": "常识"
-        }
-      ],
-      "start": 323.83,
-      "end": 327.28,
-      "id": "jc_25"
-    },
-    {
-      "chapter": 1,
-      "kind": "quote",
-      "ja": "この えいが は さっぱり わからない。ぜんぜん おもしろくない。",
-      "zh": "这部电影我完全看不明白。一点儿意思都没有。",
-      "start": 357.88,
-      "end": 370.47,
-      "zh_start": 362.53,
-      "id": "jc_26"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "物価",
-      "kana": "ぶっか",
-      "zh": "物价",
-      "terms": [
-        {
-          "ja": "物価",
-          "kana": "ぶっか",
-          "zh": "物价"
-        }
-      ],
-      "start": 374.27,
-      "end": 377.32,
-      "id": "jc_27"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "じだいげき",
-      "kana": "じだいげき",
-      "zh": "",
-      "terms": [
-        {
-          "ja": "じだいげき",
-          "kana": "じだいげき",
-          "zh": ""
-        }
-      ],
-      "start": 380.89,
-      "end": 382.76,
+      "start": 362.9,
+      "end": 366.29,
       "id": "jc_28"
     },
     {
@@ -720,131 +744,26 @@
           "zh": "实施、开展 · 开展调查"
         }
       ],
-      "start": 396.68,
-      "end": 399.7,
+      "start": 372.63,
+      "end": 375.68,
       "id": "jc_29"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "象徴",
-      "kana": "しょうちょう",
-      "zh": "象征",
-      "terms": [
-        {
-          "ja": "象徴",
-          "kana": "しょうちょう",
-          "zh": "象征"
-        }
-      ],
-      "start": 416.83,
-      "end": 419.66,
-      "id": "jc_30"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "しようがない",
-      "kana": "しようがない",
-      "zh": "",
-      "terms": [
-        {
-          "ja": "しようがない",
-          "kana": "しようがない",
-          "zh": ""
-        }
-      ],
-      "start": 431.4,
-      "end": 434.27,
-      "id": "jc_31"
-    },
-    {
-      "chapter": 1,
-      "kind": "n2_study",
-      "ja": "その けいい は、だれにも せつめい しようが ない。",
-      "zh": "那件事情的来龙去脉，谁也没法解释清楚。",
-      "start": 440.63,
-      "end": 451.89,
-      "zh_start": 444.74,
-      "id": "jc_32"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "記者",
-      "kana": "きしゃ",
-      "zh": "记者",
-      "terms": [
-        {
-          "ja": "記者",
-          "kana": "きしゃ",
-          "zh": "记者"
-        }
-      ],
-      "start": 458.68,
-      "end": 461.1,
-      "id": "jc_33"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "経済",
-      "kana": "けいざい",
-      "zh": "经济",
-      "terms": [
-        {
-          "ja": "経済",
-          "kana": "けいざい",
-          "zh": "经济"
-        }
-      ],
-      "start": 469.01,
-      "end": 471.01,
-      "id": "jc_34"
     },
     {
       "chapter": 1,
       "kind": "term",
       "ja": "工夫",
       "kana": "くふう",
-      "zh": "巧思、门道",
+      "zh": "门道、巧思",
       "terms": [
         {
           "ja": "工夫",
           "kana": "くふう",
-          "zh": "巧思、门道"
+          "zh": "门道、巧思"
         }
       ],
-      "start": 471.32,
-      "end": 472.78,
-      "id": "jc_35"
-    },
-    {
-      "chapter": 1,
-      "kind": "n2_study",
-      "ja": "しゃちょう は さいきん、ちょっと おこり ぎみ だ。",
-      "zh": "社长最近，隐隐约约有点儿爱发火的苗头。",
-      "start": 478.94,
-      "end": 489.05,
-      "zh_start": 482.53,
-      "id": "jc_36"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "記憶",
-      "kana": "きおく",
-      "zh": "记忆",
-      "terms": [
-        {
-          "ja": "記憶",
-          "kana": "きおく",
-          "zh": "记忆"
-        }
-      ],
-      "start": 495.09,
-      "end": 496.65,
-      "id": "jc_37"
+      "start": 379.51,
+      "end": 382.56,
+      "id": "jc_30"
     },
     {
       "chapter": 1,
@@ -859,12 +778,246 @@
           "zh": "物价"
         }
       ],
-      "start": 507.97,
-      "end": 510.97,
-      "id": "jc_38"
+      "start": 396.06,
+      "end": 397.99,
+      "id": "jc_31"
     },
     {
       "chapter": 1,
+      "kind": "term",
+      "ja": "現場",
+      "kana": "げんば",
+      "zh": "现场",
+      "terms": [
+        {
+          "ja": "現場",
+          "kana": "げんば",
+          "zh": "现场"
+        }
+      ],
+      "start": 405.28,
+      "end": 407.54,
+      "id": "jc_32"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "常識",
+      "kana": "じょうしき",
+      "zh": "常识",
+      "terms": [
+        {
+          "ja": "常識",
+          "kana": "じょうしき",
+          "zh": "常识"
+        }
+      ],
+      "start": 422.57,
+      "end": 426.02,
+      "id": "jc_33"
+    },
+    {
+      "chapter": 2,
+      "kind": "quote",
+      "ja": "この えいが は さっぱり わからない。ぜんぜん おもしろくない。",
+      "zh": "这部电影我完全看不明白。一点儿意思都没有。",
+      "start": 456.61,
+      "end": 469.1,
+      "zh_start": 461.26,
+      "id": "jc_34"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "物価",
+      "kana": "ぶっか",
+      "zh": "物价",
+      "terms": [
+        {
+          "ja": "物価",
+          "kana": "ぶっか",
+          "zh": "物价"
+        }
+      ],
+      "start": 472.9,
+      "end": 475.95,
+      "id": "jc_35"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "じだいげき",
+      "kana": "じだいげき",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "じだいげき",
+          "kana": "じだいげき",
+          "zh": ""
+        }
+      ],
+      "start": 479.53,
+      "end": 481.4,
+      "id": "jc_36"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "実施",
+      "kana": "じっし",
+      "zh": "实施、开展 · 开展调查",
+      "terms": [
+        {
+          "ja": "実施",
+          "kana": "じっし",
+          "zh": "实施、开展 · 开展调查"
+        }
+      ],
+      "start": 495.32,
+      "end": 498.34,
+      "id": "jc_37"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "象徴",
+      "kana": "しょうちょう",
+      "zh": "象征",
+      "terms": [
+        {
+          "ja": "象徴",
+          "kana": "しょうちょう",
+          "zh": "象征"
+        }
+      ],
+      "start": 515.48,
+      "end": 518.3,
+      "id": "jc_38"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "しようがない",
+      "kana": "しようがない",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "しようがない",
+          "kana": "しようがない",
+          "zh": ""
+        }
+      ],
+      "start": 530.03,
+      "end": 532.9,
+      "id": "jc_39"
+    },
+    {
+      "chapter": 2,
+      "kind": "n2_study",
+      "ja": "その けいい は、だれにも せつめい しようが ない。",
+      "zh": "那件事情的来龙去脉，谁也没法解释清楚。",
+      "start": 539.26,
+      "end": 550.39,
+      "zh_start": 543.38,
+      "id": "jc_40"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "記者",
+      "kana": "きしゃ",
+      "zh": "记者",
+      "terms": [
+        {
+          "ja": "記者",
+          "kana": "きしゃ",
+          "zh": "记者"
+        }
+      ],
+      "start": 557.18,
+      "end": 559.6,
+      "id": "jc_41"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "経済",
+      "kana": "けいざい",
+      "zh": "经济",
+      "terms": [
+        {
+          "ja": "経済",
+          "kana": "けいざい",
+          "zh": "经济"
+        }
+      ],
+      "start": 567.51,
+      "end": 569.51,
+      "id": "jc_42"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "工夫",
+      "kana": "くふう",
+      "zh": "门道、巧思",
+      "terms": [
+        {
+          "ja": "工夫",
+          "kana": "くふう",
+          "zh": "门道、巧思"
+        }
+      ],
+      "start": 569.82,
+      "end": 571.28,
+      "id": "jc_43"
+    },
+    {
+      "chapter": 2,
+      "kind": "n2_study",
+      "ja": "しゃちょう は さいきん、ちょっと おこり ぎみ だ。",
+      "zh": "社长最近，隐隐约约有点儿爱发火的苗头。",
+      "start": 577.44,
+      "end": 587.68,
+      "zh_start": 581.03,
+      "id": "jc_44"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "記憶",
+      "kana": "きおく",
+      "zh": "记忆",
+      "terms": [
+        {
+          "ja": "記憶",
+          "kana": "きおく",
+          "zh": "记忆"
+        }
+      ],
+      "start": 593.72,
+      "end": 595.28,
+      "id": "jc_45"
+    },
+    {
+      "chapter": 2,
+      "kind": "term",
+      "ja": "物価",
+      "kana": "ぶっか",
+      "zh": "物价",
+      "terms": [
+        {
+          "ja": "物価",
+          "kana": "ぶっか",
+          "zh": "物价"
+        }
+      ],
+      "start": 606.6,
+      "end": 609.6,
+      "id": "jc_46"
+    },
+    {
+      "chapter": 2,
       "kind": "term",
       "ja": "〜ざるを得ない",
       "kana": "ざるをえない",
@@ -876,12 +1029,12 @@
           "zh": "不得不……"
         }
       ],
-      "start": 513.91,
-      "end": 517.58,
-      "id": "jc_39"
+      "start": 612.54,
+      "end": 616.21,
+      "id": "jc_47"
     },
     {
-      "chapter": 1,
+      "chapter": 2,
       "kind": "term",
       "ja": "伝統",
       "kana": "でんとう",
@@ -893,12 +1046,12 @@
           "zh": "传统"
         }
       ],
-      "start": 526.43,
-      "end": 529.66,
-      "id": "jc_40"
+      "start": 625.07,
+      "end": 628.3,
+      "id": "jc_48"
     },
     {
-      "chapter": 1,
+      "chapter": 2,
       "kind": "term",
       "ja": "芸術",
       "kana": "げいじゅつ",
@@ -910,12 +1063,12 @@
           "zh": "艺术"
         }
       ],
-      "start": 535.79,
-      "end": 538.79,
-      "id": "jc_41"
+      "start": 634.43,
+      "end": 637.43,
+      "id": "jc_49"
     },
     {
-      "chapter": 1,
+      "chapter": 2,
       "kind": "term",
       "ja": "〜わけにはいかない",
       "kana": "わけにはいかない",
@@ -927,12 +1080,12 @@
           "zh": "绝不能……"
         }
       ],
-      "start": 539.87,
-      "end": 543.98,
-      "id": "jc_42"
+      "start": 638.51,
+      "end": 642.62,
+      "id": "jc_50"
     },
     {
-      "chapter": 1,
+      "chapter": 2,
       "kind": "term",
       "ja": "さいぜい",
       "kana": "さいぜい",
@@ -944,12 +1097,12 @@
           "zh": ""
         }
       ],
-      "start": 548.71,
-      "end": 551.94,
-      "id": "jc_43"
+      "start": 647.36,
+      "end": 650.59,
+      "id": "jc_51"
     },
     {
-      "chapter": 1,
+      "chapter": 2,
       "kind": "term",
       "ja": "〜わけにはいかない",
       "kana": "わけにはいかない",
@@ -961,12 +1114,12 @@
           "zh": "绝不能……"
         }
       ],
-      "start": 570.56,
-      "end": 574.67,
-      "id": "jc_44"
+      "start": 669.21,
+      "end": 673.32,
+      "id": "jc_52"
     },
     {
-      "chapter": 1,
+      "chapter": 2,
       "kind": "term",
       "ja": "ぎみ · しようがない",
       "kana": "ぎみ · しようがない",
@@ -983,12 +1136,12 @@
           "zh": ""
         }
       ],
-      "start": 576.67,
-      "end": 581.54,
-      "id": "jc_45"
+      "start": 675.32,
+      "end": 680.18,
+      "id": "jc_53"
     },
     {
-      "chapter": 1,
+      "chapter": 2,
       "kind": "term",
       "ja": "歴史",
       "kana": "れきし",
@@ -1000,12 +1153,12 @@
           "zh": "历史"
         }
       ],
-      "start": 581.82,
-      "end": 582.87,
-      "id": "jc_46"
+      "start": 680.46,
+      "end": 681.51,
+      "id": "jc_54"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "常識",
       "kana": "じょうしき",
@@ -1017,12 +1170,12 @@
           "zh": "常识"
         }
       ],
-      "start": 617.19,
-      "end": 620.1,
-      "id": "jc_47"
+      "start": 715.84,
+      "end": 718.75,
+      "id": "jc_55"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "発見",
       "kana": "はっけん",
@@ -1034,12 +1187,12 @@
           "zh": "发现"
         }
       ],
-      "start": 638.1,
-      "end": 640.7,
-      "id": "jc_48"
+      "start": 736.74,
+      "end": 739.34,
+      "id": "jc_56"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "すばるぼうえんきょう",
       "kana": "すばるぼうえんきょう",
@@ -1051,12 +1204,12 @@
           "zh": ""
         }
       ],
-      "start": 663.42,
-      "end": 666.02,
-      "id": "jc_49"
+      "start": 762.07,
+      "end": 764.67,
+      "id": "jc_57"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "把握",
       "kana": "はあく",
@@ -1068,48 +1221,48 @@
           "zh": "掌握"
         }
       ],
-      "start": 674.64,
-      "end": 677.5,
-      "id": "jc_50"
+      "start": 773.29,
+      "end": 776.15,
+      "id": "jc_58"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "n2_study",
       "ja": "さいきん　の　てんもんがくしゃ　は　みんな　ぱにっく　ぎみだ。",
       "zh": "最近的天文学家们，大家都有点隐隐约约要陷入恐慌的苗头了。",
-      "start": 689.53,
-      "end": 703.09,
-      "zh_start": 693.92,
-      "id": "jc_51"
+      "start": 788.18,
+      "end": 801.28,
+      "zh_start": 792.57,
+      "id": "jc_59"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "傾向",
       "kana": "けいこう",
-      "zh": "趋势、倾向",
+      "zh": "倾向、趋势",
       "terms": [
         {
           "ja": "傾向",
           "kana": "けいこう",
-          "zh": "趋势、倾向"
+          "zh": "倾向、趋势"
         }
       ],
-      "start": 714.62,
-      "end": 716.23,
-      "id": "jc_52"
+      "start": 812.82,
+      "end": 814.43,
+      "id": "jc_60"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "sentence",
       "ja": "さいきんのてんもんがくしゃはみんなぱにっくぎみだ。",
       "zh": "",
-      "start": 716.68,
-      "end": 724.72,
-      "id": "jc_53"
+      "start": 814.88,
+      "end": 822.92,
+      "id": "jc_61"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "ぎみ",
       "kana": "ぎみ",
@@ -1121,12 +1274,12 @@
           "zh": ""
         }
       ],
-      "start": 730.11,
-      "end": 732.82,
-      "id": "jc_54"
+      "start": 828.3,
+      "end": 831.01,
+      "id": "jc_62"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "けいい",
       "kana": "けいい",
@@ -1138,12 +1291,12 @@
           "zh": ""
         }
       ],
-      "start": 739.84,
-      "end": 742.63,
-      "id": "jc_55"
+      "start": 838.03,
+      "end": 840.81,
+      "id": "jc_63"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "物価",
       "kana": "ぶっか",
@@ -1155,12 +1308,12 @@
           "zh": "物价"
         }
       ],
-      "start": 745.13,
-      "end": 747.9,
-      "id": "jc_56"
+      "start": 843.31,
+      "end": 846.08,
+      "id": "jc_64"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "いまのりろんではもうせつめいしようがない",
       "kana": "いまのりろんではもうせつめいしようがない",
@@ -1172,22 +1325,22 @@
           "zh": ""
         }
       ],
-      "start": 756.26,
-      "end": 763.01,
-      "id": "jc_57"
+      "start": 854.44,
+      "end": 861.19,
+      "id": "jc_65"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "n2_study",
       "ja": "いま　の　りろん　では　もう　せつめい　しようが　ない。",
       "zh": "用现在的理论，已经根本没法解释了（无从下手）。",
-      "start": 764.63,
-      "end": 776.07,
-      "zh_start": 768.44,
-      "id": "jc_58"
+      "start": 862.81,
+      "end": 873.88,
+      "zh_start": 866.62,
+      "id": "jc_66"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "しようがない",
       "kana": "しようがない",
@@ -1199,12 +1352,12 @@
           "zh": ""
         }
       ],
-      "start": 776.79,
-      "end": 779.14,
-      "id": "jc_59"
+      "start": 874.6,
+      "end": 876.95,
+      "id": "jc_67"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "説明",
       "kana": "せつめい",
@@ -1216,29 +1369,29 @@
           "zh": "解释、说明"
         }
       ],
-      "start": 782.83,
-      "end": 785.58,
-      "id": "jc_60"
+      "start": 880.64,
+      "end": 883.39,
+      "id": "jc_68"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "工夫",
       "kana": "くふう",
-      "zh": "巧思、门道",
+      "zh": "门道、巧思",
       "terms": [
         {
           "ja": "工夫",
           "kana": "くふう",
-          "zh": "巧思、门道"
+          "zh": "门道、巧思"
         }
       ],
-      "start": 792.94,
-      "end": 795.99,
-      "id": "jc_61"
+      "start": 890.74,
+      "end": 893.79,
+      "id": "jc_69"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "実施",
       "kana": "じっし",
@@ -1250,12 +1403,12 @@
           "zh": "实施、开展 · 开展调查"
         }
       ],
-      "start": 800.05,
-      "end": 802.88,
-      "id": "jc_62"
+      "start": 897.85,
+      "end": 900.69,
+      "id": "jc_70"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "みとめざるをえない",
       "kana": "みとめざるをえない",
@@ -1267,12 +1420,12 @@
           "zh": ""
         }
       ],
-      "start": 804.53,
-      "end": 808.86,
-      "id": "jc_63"
+      "start": 902.34,
+      "end": 906.67,
+      "id": "jc_71"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "みとめざるをえない",
       "kana": "みとめざるをえない",
@@ -1284,12 +1437,12 @@
           "zh": ""
         }
       ],
-      "start": 812.92,
-      "end": 815.24,
-      "id": "jc_64"
+      "start": 910.73,
+      "end": 913.05,
+      "id": "jc_72"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "〜わけにはいかない",
       "kana": "わけにはいかない",
@@ -1301,12 +1454,12 @@
           "zh": "绝不能……"
         }
       ],
-      "start": 816.02,
-      "end": 820.13,
-      "id": "jc_65"
+      "start": 913.82,
+      "end": 917.93,
+      "id": "jc_73"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "関係",
       "kana": "かんけい",
@@ -1318,12 +1471,12 @@
           "zh": "关系"
         }
       ],
-      "start": 827.38,
-      "end": 830.29,
-      "id": "jc_66"
+      "start": 925.19,
+      "end": 928.1,
+      "id": "jc_74"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "象徴",
       "kana": "しょうちょう",
@@ -1335,12 +1488,12 @@
           "zh": "象征"
         }
       ],
-      "start": 837.74,
-      "end": 839.99,
-      "id": "jc_67"
+      "start": 935.55,
+      "end": 937.8,
+      "id": "jc_75"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "行く",
       "kana": "いく",
@@ -1352,12 +1505,12 @@
           "zh": "去，前往"
         }
       ],
-      "start": 849.87,
-      "end": 852.92,
-      "id": "jc_68"
+      "start": 947.67,
+      "end": 950.72,
+      "id": "jc_76"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "歴史",
       "kana": "れきし",
@@ -1369,12 +1522,12 @@
           "zh": "历史"
         }
       ],
-      "start": 867.72,
-      "end": 869.85,
-      "id": "jc_69"
+      "start": 965.53,
+      "end": 967.66,
+      "id": "jc_77"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "教授",
       "kana": "きょうじゅ",
@@ -1386,12 +1539,12 @@
           "zh": "教授"
         }
       ],
-      "start": 870.07,
-      "end": 872.97,
-      "id": "jc_70"
+      "start": 967.88,
+      "end": 970.78,
+      "id": "jc_78"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "発見",
       "kana": "はっけん",
@@ -1403,12 +1556,12 @@
           "zh": "发现"
         }
       ],
-      "start": 891.94,
-      "end": 895.17,
-      "id": "jc_71"
+      "start": 989.75,
+      "end": 992.98,
+      "id": "jc_79"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "発見",
       "kana": "はっけん",
@@ -1420,12 +1573,12 @@
           "zh": "发现"
         }
       ],
-      "start": 986.73,
-      "end": 989.46,
-      "id": "jc_72"
+      "start": 1084.54,
+      "end": 1087.27,
+      "id": "jc_80"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "せいぜい",
       "kana": "せいぜい",
@@ -1437,12 +1590,12 @@
           "zh": "顶多、充其量"
         }
       ],
-      "start": 999.84,
-      "end": 1003.07,
-      "id": "jc_73"
+      "start": 1097.65,
+      "end": 1100.88,
+      "id": "jc_81"
     },
     {
-      "chapter": 2,
+      "chapter": 3,
       "kind": "term",
       "ja": "論文",
       "kana": "ろんぶん",
@@ -1454,12 +1607,43 @@
           "zh": "论文"
         }
       ],
-      "start": 1022.57,
-      "end": 1025.8,
-      "id": "jc_74"
+      "start": 1120.38,
+      "end": 1123.61,
+      "id": "jc_82"
     }
   ],
   "review_items": [
+    {
+      "id": "RVR-N2G-049",
+      "kind": "grammar",
+      "key": "〜ものだ（本来・感慨・回忆）",
+      "point_id": "N2G-049",
+      "title": "〜ものだ（本来・感慨・回忆）",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "① 世间常理本该如此",
+      "chapter_idx": 0,
+      "chapter_title": "快新闻",
+      "story_cue": "丰田日产“世纪握手”",
+      "speaker": "文涛",
+      "context_line": "真是 じだい も かわった ものだ。以前我们总觉得日本车企各玩各的，特别倔强，感叹时光流逝带来的変化（へんか）真是惊人啊。",
+      "full_context": "真是 じだい も かわった ものだ。以前我们总觉得日本车企各玩各的，特别倔强，感叹时光流逝带来的変化（へんか）真是惊人啊。",
+      "ja_example": "トヨタが日産にエンジン分野での提携を打診しました。",
+      "nuance": "接续：普通形（Naな） + ものだ。① 世间常理本该如此；② 感叹时光/变化真惊人；③ た形+ものだ 回忆当年常常…",
+      "twin": "N2 考场三大义必须一次分清：常理 / 感叹 / 怀旧（よく〜たものだ）",
+      "mnemonic": "",
+      "clip_start": 63.3,
+      "clip_end": 79.1,
+      "demo_audio": "",
+      "hook_audio": "",
+      "is_new_n2": true,
+      "status": "yellow",
+      "streak": 0,
+      "img": "./img/ch_0.jpg?v=2026-12-23_f0b64d_jp4",
+      "story_ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-23_f0b64d_jp4",
+      "ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-23_f0b64d_jp4"
+    },
     {
       "id": "RVR-N2G-046",
       "kind": "grammar",
@@ -1470,7 +1654,7 @@
       "trap_hl": [],
       "trap_tag": "",
       "zh": "连个下手的方法或门路都没有，根本…",
-      "chapter_idx": 0,
+      "chapter_idx": 1,
       "chapter_title": "罗生门变",
       "story_cue": "从“看不懂”到金狮奖",
       "speaker": "文涛",
@@ -1480,16 +1664,16 @@
       "nuance": "接续：Vます形(去ます) + ようがない。连个下手的方法或门路都没有，根本没法做（无从谈起）",
       "twin": "常配 連絡のしようがない、言いようがない、防ぎようがない",
       "mnemonic": "",
-      "clip_start": 90.7,
-      "clip_end": 113.7,
+      "clip_start": 189.1,
+      "clip_end": 212.1,
       "demo_audio": "",
       "hook_audio": "",
       "is_new_n2": true,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_0.jpg?v=2026-12-23_7a5f9c_jp4",
-      "story_ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-23_7a5f9c_jp4",
-      "ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-23_7a5f9c_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-23_f0b64d_jp4",
+      "story_ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-23_f0b64d_jp4",
+      "ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-23_f0b64d_jp4"
     },
     {
       "id": "RVR-N2G-001",
@@ -1501,7 +1685,7 @@
       "trap_hl": [],
       "trap_tag": "",
       "zh": "心里一百个不情愿，但客观形势逼着…",
-      "chapter_idx": 1,
+      "chapter_idx": 2,
       "chapter_title": "金狮反转",
       "story_cue": "罗生门",
       "speaker": "文涛",
@@ -1511,16 +1695,16 @@
       "nuance": "接续：Vない形(去ない)+ざるを得ない / する→せざるを得ない。心里一百个不情愿，但客观形势逼着只能这么做（不得不）",
       "twin": "vs N3 〜なければならない（普通义务）；ざるを得ない带强烈无奈感",
       "mnemonic": "",
-      "clip_start": 488.7,
-      "clip_end": 510.7,
+      "clip_start": 587.3,
+      "clip_end": 609.3,
       "demo_audio": "",
       "hook_audio": "",
       "is_new_n2": true,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_1.jpg?v=2026-12-23_7a5f9c_jp4",
-      "story_ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-23_7a5f9c_jp4",
-      "ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-23_7a5f9c_jp4"
+      "img": "./img/ch_2.jpg?v=2026-12-23_f0b64d_jp4",
+      "story_ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-23_f0b64d_jp4",
+      "ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-23_f0b64d_jp4"
     },
     {
       "id": "RVR-N2G-002",
@@ -1532,7 +1716,7 @@
       "trap_hl": [],
       "trap_tag": "",
       "zh": "于情于理、顾及面子或社会常识，绝…",
-      "chapter_idx": 1,
+      "chapter_idx": 2,
       "chapter_title": "金狮反转",
       "story_cue": "罗生门",
       "speaker": "文道",
@@ -1542,16 +1726,16 @@
       "nuance": "接续：V辞书形 / Vない形 + わけにはいかない。于情于理、顾及面子或社会常识，绝对不能这么做（也不能不…）",
       "twin": "vs 〜ざるを得ない（被迫做）；わけにはいかない强调心理与道义底线",
       "mnemonic": "",
-      "clip_start": 538.0,
-      "clip_end": 561.2,
+      "clip_start": 636.7,
+      "clip_end": 659.8,
       "demo_audio": "",
       "hook_audio": "",
       "is_new_n2": true,
       "status": "yellow",
       "streak": 1,
-      "img": "./img/ch_1.jpg?v=2026-12-23_7a5f9c_jp4",
-      "story_ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-23_7a5f9c_jp4",
-      "ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-23_7a5f9c_jp4"
+      "img": "./img/ch_2.jpg?v=2026-12-23_f0b64d_jp4",
+      "story_ex_audio": "./audio/rv_ex_3.mp3?v=2026-12-23_f0b64d_jp4",
+      "ex_audio": "./audio/rv_ex_3.mp3?v=2026-12-23_f0b64d_jp4"
     },
     {
       "id": "RVR-N2G-042",
@@ -1563,7 +1747,7 @@
       "trap_hl": [],
       "trap_tag": "",
       "zh": "隐隐约约有点那股苗头/稍微偏了一…",
-      "chapter_idx": 1,
+      "chapter_idx": 2,
       "chapter_title": "金狮反转",
       "story_cue": "罗生门",
       "speaker": "文涛",
@@ -1573,16 +1757,16 @@
       "nuance": "接续：Vます形 / N + 気味だ。隐隐约约有点那股苗头/稍微偏了一点（多指身体不适或轻微趋势）",
       "twin": "vs 〜がち（频发习惯）；気味是「当下稍微有点」：風邪気味、太り気味、遅れ気味",
       "mnemonic": "",
-      "clip_start": 559.2,
-      "clip_end": 583.0,
+      "clip_start": 657.8,
+      "clip_end": 681.7,
       "demo_audio": "",
       "hook_audio": "",
       "is_new_n2": true,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_1.jpg?v=2026-12-23_7a5f9c_jp4",
-      "story_ex_audio": "./audio/rv_ex_3.mp3?v=2026-12-23_7a5f9c_jp4",
-      "ex_audio": "./audio/rv_ex_3.mp3?v=2026-12-23_7a5f9c_jp4"
+      "img": "./img/ch_2.jpg?v=2026-12-23_f0b64d_jp4",
+      "story_ex_audio": "./audio/rv_ex_4.mp3?v=2026-12-23_f0b64d_jp4",
+      "ex_audio": "./audio/rv_ex_4.mp3?v=2026-12-23_f0b64d_jp4"
     },
     {
       "id": "RVW-せつめい",
@@ -1597,7 +1781,7 @@
       ],
       "trap_tag": "短+长音",
       "zh": "解释",
-      "chapter_idx": 0,
+      "chapter_idx": 1,
       "chapter_title": "罗生门变",
       "story_cue": "从“看不懂”到金狮奖",
       "speaker": "子东",
@@ -1607,14 +1791,14 @@
       "nuance": "本期播客出现 3 次 · 累计 3 次",
       "twin": "",
       "mnemonic": "“Set(せつ) May(めい)” 摊开讲清，前短 せつ 后长 めい → せつめい",
-      "clip_start": 52.1,
-      "clip_end": 72.1,
+      "clip_start": 150.4,
+      "clip_end": 170.4,
       "demo_audio": "./audio/words/w_9683551a84.mp3",
       "hook_audio": "",
       "is_new_n2": false,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_0.jpg?v=2026-12-23_7a5f9c_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-23_f0b64d_jp4"
     },
     {
       "id": "RVW-かだい",
@@ -1628,7 +1812,7 @@
       ],
       "trap_tag": "连浊",
       "zh": "课题",
-      "chapter_idx": 0,
+      "chapter_idx": 1,
       "chapter_title": "罗生门变",
       "story_cue": "从“看不懂”到金狮奖",
       "speaker": "文涛",
@@ -1638,14 +1822,14 @@
       "nuance": "本期播客出现 1 次 · 累计 2 次",
       "twin": "",
       "mnemonic": "“Car(か) Day(だい)” 摆在案头等攻克的课题，注意后浊 だい → かだい",
-      "clip_start": 90.9,
-      "clip_end": 110.9,
+      "clip_start": 189.3,
+      "clip_end": 209.3,
       "demo_audio": "./audio/words/vc_33b6b4eba5_word.mp3?v=dbe4c226",
       "hook_audio": "./audio/words/vc_33b6b4eba5_hook.mp3?v=bc8dbfa9",
       "is_new_n2": true,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_0.jpg?v=2026-12-23_7a5f9c_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-23_f0b64d_jp4"
     },
     {
       "id": "RVW-けいこう",
@@ -1659,7 +1843,7 @@
       ],
       "trap_tag": "长音",
       "zh": "趋势",
-      "chapter_idx": 2,
+      "chapter_idx": 3,
       "chapter_title": "宇宙重写",
       "story_cue": "韦伯打脸全人类",
       "speaker": "文涛",
@@ -1669,45 +1853,14 @@
       "nuance": "本期播客出现 1 次 · 累计 2 次",
       "twin": "",
       "mnemonic": "“Kay(けい) Call(こう)” 顺势倾斜的趋势走向，双长音 → けいこう",
-      "clip_start": 702.8,
-      "clip_end": 722.8,
+      "clip_start": 801.0,
+      "clip_end": 821.0,
       "demo_audio": "./audio/words/vc_f3c91499f5_word.mp3?v=42ef20af",
       "hook_audio": "./audio/words/vc_f3c91499f5_hook.mp3?v=bb38c369",
       "is_new_n2": true,
       "status": "red",
       "streak": 0,
-      "img": "./img/ch_2.jpg?v=2026-12-23_7a5f9c_jp4"
-    },
-    {
-      "id": "RVW-はっけん",
-      "kind": "vocab",
-      "key": "発見",
-      "point_id": "",
-      "title": "発見",
-      "kana": "はっけん",
-      "trap_hl": [
-        "っ"
-      ],
-      "trap_tag": "促音",
-      "zh": "发现",
-      "chapter_idx": 2,
-      "chapter_title": "宇宙重写",
-      "story_cue": "韦伯打脸全人类",
-      "speaker": "文涛",
-      "context_line": "这种颠覆性的発見（はっけん），往往是百年一遇的革命。",
-      "full_context": "这就是科学的魅力。你本来想去修个水龙头，结果发现地基全是烂的。这种颠覆性的発見（はっけん），往往是百年一遇的革命。其实这背后还涉及到巨大的科研投入，韦伯那是几百亿美元砸出来的，日本的‘昴星团’每年的运行费也是天文数字。在‘物价’飞涨的今天，这种纯粹为了看一眼百亿年前真相的投入，本身就是一种人类浪漫的极致。",
-      "ja_example": "新星を発見する",
-      "nuance": "本期播客出现 3 次 · 累计 25 次",
-      "twin": "注意促音 っ（对比：発言 はつげん 发言，无促音）",
-      "mnemonic": "“Hack(はっ) in(けん)” 一黑进去就发现秘密，促音 っ 顿一下",
-      "clip_start": 884.6,
-      "clip_end": 904.6,
-      "demo_audio": "./audio/words/vc_eff44e759d_word.mp3?v=61d81df9",
-      "hook_audio": "./audio/words/vc_eff44e759d_hook.mp3?v=9a1b4cd0",
-      "is_new_n2": false,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_2.jpg?v=2026-12-23_7a5f9c_jp4"
+      "img": "./img/ch_3.jpg?v=2026-12-23_f0b64d_jp4"
     }
   ],
   "speaking_prompts": [
@@ -1717,7 +1870,7 @@
       "key": "〜わけにはいかない",
       "title": "〜わけにはいかない",
       "zh": "于情于理、顾及面子或社会常识，绝…",
-      "chapter_idx": 1,
+      "chapter_idx": 2,
       "chapter_title": "金狮反转",
       "story_cue": "罗生门",
       "prompt_short": "现在实在不能放弃",
@@ -1740,18 +1893,18 @@
       "model_ja": "ここで諦めるわけにはいきません。",
       "model_zh": "现在实在不能放弃。",
       "coaching_tip": "动词原形 ＋ わけにはいかない",
-      "clip_start": 538.0,
-      "clip_end": 561.2,
+      "clip_start": 636.7,
+      "clip_end": 659.8,
       "demo_audio": "",
       "is_new_n2": true,
-      "img": "./img/ch_1.jpg?v=2026-12-23_7a5f9c_jp4",
-      "model_audio": "./audio/spk_0.mp3?v=2026-12-23_7a5f9c_jp4",
-      "ask_audio": "./audio/spk_0_ask.mp3?v=2026-12-23_7a5f9c_jp4",
+      "img": "./img/ch_2.jpg?v=2026-12-23_f0b64d_jp4",
+      "model_audio": "./audio/spk_0.mp3?v=2026-12-23_f0b64d_jp4",
+      "ask_audio": "./audio/spk_0_ask.mp3?v=2026-12-23_f0b64d_jp4",
       "ask_spoken": "想表达「现在实在不能放弃」，试着用「わけにはいかない」说一句日语。"
     },
     {
-      "id": "SPK-SLIP-39",
-      "point_id": "SLIP-39",
+      "id": "SPK-SLIP-7",
+      "point_id": "SLIP-7",
       "key": "〜からこそ",
       "title": "〜からこそ",
       "zh": "正因为难才值得做",
@@ -1772,8 +1925,8 @@
       "demo_audio": "",
       "is_new_n2": false,
       "img": "",
-      "model_audio": "./audio/spk_1.mp3?v=2026-12-23_7a5f9c_jp4",
-      "ask_audio": "./audio/spk_1_ask.mp3?v=2026-12-23_7a5f9c_jp4",
+      "model_audio": "./audio/spk_1.mp3?v=2026-12-23_f0b64d_jp4",
+      "ask_audio": "./audio/spk_1_ask.mp3?v=2026-12-23_f0b64d_jp4",
       "ask_spoken": "想表达「正因为难才值得做」，试着用「からこそ」说一句日语。"
     }
   ],
@@ -1848,52 +2001,52 @@
           "現代(げんだい)",
           "スマホ(スマホ)",
           "教授(きょうじゅ)",
-          "官僚(かんりょう)",
           "設計(せっけい)",
           "文化(ぶんか)",
+          "官僚(かんりょう)",
           "時間(じかん)",
-          "ルール(ルール)",
-          "新幹線(しんかんせん)",
           "ニュース(ニュース)",
           "建築(けんちく)",
-          "国会(こっかい)",
           "警察(けいさつ)",
+          "ルール(ルール)",
           "会社(かいしゃ)",
           "社長(しゃちょう)",
-          "スーパー(スーパー)",
           "記者(きしゃ)",
+          "国会(こっかい)",
+          "スーパー(スーパー)",
+          "新幹線(しんかんせん)",
           "テレビ(テレビ)",
           "安全(あんぜん)",
           "車(くるま)",
           "新聞(しんぶん)",
           "電車(でんしゃ)",
           "予算(よさん)",
-          "時代(じだい)",
-          "データ(データ)",
           "現場(げんば)",
-          "政治(せいじ)"
+          "時代(じだい)",
+          "政治(せいじ)",
+          "科学(かがく)"
         ],
         "learning_in_progress": [
-          "発見(はっけん:22/8)",
+          "発見(はっけん:25/8)",
           "徹底(てってい:20/8)",
-          "象徴(しょうちょう:14/8)",
-          "工夫(くふう:12/8)",
-          "現実(げんじつ:12/8)",
+          "象徴(しょうちょう:16/8)",
+          "工夫(くふう:15/8)",
           "金融(きんゆう:12/8)",
+          "現実(げんじつ:11/8)",
           "構造(こうぞう:10/8)",
           "社員(しゃいん:10/8)",
           "台風(たいふう:10/8)",
-          "芸術(げいじゅつ:10/8)",
-          "記憶(きおく:8/8)",
+          "記憶(きおく:9/8)",
+          "物価(ぶっか:9/8)",
           "映画(えいが:7/8)",
           "学生(がくせい:7/8)",
-          "未来(みらい:7/8)",
-          "利益(りえき:7/8)",
+          "企業(きぎょう:7/8)",
+          "空港(くうこう:7/8)",
           "飛行機(ひこうき:6/8)",
-          "弁当(べんとう:6/8)",
+          "パン(パン:6/8)",
           "ラーメン(ラーメン:6/8)",
-          "裁判(さいばん:6/8)",
-          "銀行(ぎんこう:5/8)"
+          "未来(みらい:6/8)",
+          "利益(りえき:6/8)"
         ],
         "priority_to_introduce": [
           "図書館(としょかん)",
@@ -1943,33 +2096,41 @@
     "end_of_act_drill": false,
     "cold_yesterday_opener": false,
     "act_echo_count": 0,
-    "quote_anchor_count": 7,
+    "quote_anchor_count": 8,
     "slow_dual_read": true,
     "yesterday_echo": null
   },
-  "artwork_url": "./img/ch_0.jpg?v=2026-12-23_7a5f9c_jp4",
+  "artwork_url": "./img/ch_0.jpg?v=2026-12-23_f0b64d_jp4",
   "story_arts": [
     {
       "chapters": [
         0
       ],
-      "img": "./img/ch_0.jpg?v=2026-12-23_7a5f9c_jp4",
-      "title": "罗生门变",
-      "subtitle": "从“看不懂”到金狮奖：永田雅一的惊天大反转"
+      "img": "./img/ch_0.jpg?v=2026-12-23_f0b64d_jp4",
+      "title": "快新闻",
+      "subtitle": "丰田日产“世纪握手”：燃油车的黄昏恋？"
     },
     {
       "chapters": [
         1
       ],
-      "img": "./img/ch_1.jpg?v=2026-12-23_7a5f9c_jp4",
-      "title": "金狮反转",
-      "subtitle": "罗生门：从“看不懂”到“真香”的电影神话"
+      "img": "./img/ch_1.jpg?v=2026-12-23_f0b64d_jp4",
+      "title": "罗生门变",
+      "subtitle": "从“看不懂”到金狮奖：永田雅一的惊天大反转"
     },
     {
       "chapters": [
         2
       ],
-      "img": "./img/ch_2.jpg?v=2026-12-23_7a5f9c_jp4",
+      "img": "./img/ch_2.jpg?v=2026-12-23_f0b64d_jp4",
+      "title": "金狮反转",
+      "subtitle": "罗生门：从“看不懂”到“真香”的电影神话"
+    },
+    {
+      "chapters": [
+        3
+      ],
+      "img": "./img/ch_3.jpg?v=2026-12-23_f0b64d_jp4",
       "title": "宇宙重写",
       "subtitle": "韦伯打脸全人类：日本昴星团望远镜的‘宇宙崩塌’报告"
     }

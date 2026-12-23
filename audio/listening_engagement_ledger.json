@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-23 04:41 PT",
+  "updated_at_pt": "2026-12-23 04:51 PT",
   "study_date": "2026-12-23",
   "days_tracked": 40,
   "summary_7d": {
@@ -670,11 +670,11 @@
     "2026-12-23": {
       "date": "2026-12-23",
       "radio_chapters": {
-        "total": 3,
+        "total": 4,
         "deep": 0,
         "skimmed": 0,
         "skipped": 0,
-        "unheard": 3,
+        "unheard": 4,
         "real_min": 0.0,
         "has_exact_telemetry": false
       },
@@ -3602,6 +3602,31 @@
       "fb_boost": 0,
       "retired": false
     },
+    "live_nhk_news_2026-12-23": {
+      "story_id": "live_nhk_news_2026-12-23",
+      "title": "live_nhk_news_2026-12-23",
+      "short_tab": "",
+      "tier": "",
+      "quality_score": 40,
+      "pair_group": "",
+      "pair_part": 0,
+      "is_news": true,
+      "is_world": false,
+      "est_sec": 100,
+      "aired_dates": [
+        "2026-12-23"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": true
+    },
     "n2_auto_20261223_1": {
       "story_id": "n2_auto_20261223_1",
       "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
@@ -3612,7 +3637,7 @@
       "pair_part": 1,
       "is_news": false,
       "is_world": false,
-      "est_sec": 309,
+      "est_sec": 308,
       "aired_dates": [
         "2026-12-23"
       ],
