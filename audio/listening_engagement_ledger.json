@@ -1,6 +1,6 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-23 04:10 PT",
+  "updated_at_pt": "2026-12-23 04:41 PT",
   "study_date": "2026-12-23",
   "days_tracked": 40,
   "summary_7d": {
@@ -670,11 +670,11 @@
     "2026-12-23": {
       "date": "2026-12-23",
       "radio_chapters": {
-        "total": 6,
+        "total": 3,
         "deep": 0,
         "skimmed": 0,
         "skipped": 0,
-        "unheard": 6,
+        "unheard": 3,
         "real_min": 0.0,
         "has_exact_telemetry": false
       },
@@ -3602,42 +3602,17 @@
       "fb_boost": 0,
       "retired": false
     },
-    "uchi10_s1_news_fallback": {
-      "story_id": "uchi10_s1_news_fallback",
-      "title": "货车司机加班上限生效后：日本为什么拼命劝大家接受把包裹直接放门口",
-      "short_tab": "快递再配达",
-      "tier": "uchi_intellectual",
-      "quality_score": 10,
-      "pair_group": "",
-      "pair_part": 0,
-      "is_news": true,
-      "is_world": false,
-      "est_sec": 473,
-      "aired_dates": [
-        "2026-12-23"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "unheard",
-      "fb_boost": 0,
-      "retired": true
-    },
-    "uchi10_s2a_yamato_part1": {
-      "story_id": "uchi10_s2a_yamato_part1",
-      "title": "开张第一天全国只接到十一个包裹：小仓昌男怎么靠黑猫宅急便改写日本生活（上）",
-      "short_tab": "黑猫宅急便",
+    "n2_auto_20261223_1": {
+      "story_id": "n2_auto_20261223_1",
+      "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
+      "short_tab": "罗生门变",
       "tier": "uchi_intellectual",
       "quality_score": 100,
-      "pair_group": "uchi10_s2",
+      "pair_group": "n2_auto_20261223_pair1",
       "pair_part": 1,
       "is_news": false,
       "is_world": false,
-      "est_sec": 537,
+      "est_sec": 309,
       "aired_dates": [
         "2026-12-23"
       ],
@@ -3652,17 +3627,17 @@
       "fb_boost": 0,
       "retired": false
     },
-    "uchi10_s2b_yamato_part2": {
-      "story_id": "uchi10_s2b_yamato_part2",
-      "title": "为拿一张跨县牌照把政府告上法庭：黑猫怎么发明了滑雪板与冷链快递（下）",
-      "short_tab": "硬刚运输省",
+    "n2_auto_20261223_2": {
+      "story_id": "n2_auto_20261223_2",
+      "title": "罗生门：从“看不懂”到“真香”的电影神话",
+      "short_tab": "金狮反转",
       "tier": "uchi_intellectual",
-      "quality_score": 100,
-      "pair_group": "uchi10_s2",
+      "quality_score": 95,
+      "pair_group": "n2_auto_20261223_pair1",
       "pair_part": 2,
       "is_news": false,
       "is_world": false,
-      "est_sec": 554,
+      "est_sec": 293,
       "aired_dates": [
         "2026-12-23"
       ],
@@ -3677,67 +3652,17 @@
       "fb_boost": 0,
       "retired": false
     },
-    "uchi10_s3a_nintendo_part1": {
-      "story_id": "uchi10_s3a_nintendo_part1",
-      "title": "京都百年花札老店怎么成了游戏霸主：山内溥一万四千八百日元的生死赌注（上）",
-      "short_tab": "任天堂红白机",
-      "tier": "uchi_intellectual",
-      "quality_score": 100,
-      "pair_group": "uchi10_s3",
-      "pair_part": 1,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 548,
-      "aired_dates": [
-        "2026-12-23"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "unheard",
-      "fb_boost": 0,
-      "retired": false
-    },
-    "uchi10_s3b_nintendo_part2": {
-      "story_id": "uchi10_s3b_nintendo_part2",
-      "title": "四十千字节里装进整个童年：宫本茂与超级马里奥如何救活全球游戏产业（下）",
-      "short_tab": "超级马里奥",
-      "tier": "uchi_intellectual",
-      "quality_score": 100,
-      "pair_group": "uchi10_s3",
-      "pair_part": 2,
-      "is_news": false,
-      "is_world": false,
-      "est_sec": 547,
-      "aired_dates": [
-        "2026-12-23"
-      ],
-      "encore_dates": [],
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "listened_sec": 0,
-      "replays": 0,
-      "skips": 0,
-      "avg_speed": 1.0,
-      "telemetry_source": "unheard",
-      "fb_boost": 0,
-      "retired": false
-    },
-    "uchi10_s4_world_ai_markets": {
-      "story_id": "uchi10_s4_world_ai_markets",
-      "title": "从日本看世界：纳斯达克单周蒸发四兆美元与 AI 巨震，美韩日散户的三种心跳",
-      "short_tab": "全球股市潮",
+    "n2_world_auto_20261223": {
+      "story_id": "n2_world_auto_20261223",
+      "title": "韦伯打脸全人类：日本昴星团望远镜的‘宇宙崩塌’报告",
+      "short_tab": "宇宙重写",
       "tier": "world_from_japan",
-      "quality_score": 100,
+      "quality_score": 98,
       "pair_group": "",
       "pair_part": 0,
       "is_news": false,
       "is_world": true,
-      "est_sec": 604,
+      "est_sec": 440,
       "aired_dates": [
         "2026-12-23"
       ],

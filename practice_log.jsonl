@@ -7625,3 +7625,543 @@
 {"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:25-08:00", "choice": "経緯"}
 {"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:26-08:00", "choice": "物価"}
 {"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:27-08:00", "choice": "工夫"}
+{"id": "GPT_WEAK:行く", "point": "行く", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_LOG:2026-12-07:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"}
+{"id": "GPT_OK:妥協", "point": "妥協", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:25-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_OK:うっかり", "point": "うっかり", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:26-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_OK:文化 終戦の日", "point": "文化 終戦の日", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:27-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 常識", "point": "词汇 常識", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:経緯", "point": "経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:象徴", "point": "象徴", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:57-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:58-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:常識", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "常識"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:26-08:00", "choice": "経緯"}
+{"id": "LK:象徴", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:27-08:00", "choice": "象徴"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:30-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇早间 経緯", "point": "词汇早间 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:00-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:01-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:02-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:03-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法与下午词汇轮次 缺失", "point": "语法与下午词汇轮次 缺失", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:04-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po016 就職氷河期 题卡", "point": "文化 po016 就職氷河期 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:05-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:30-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:31-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:32-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:35-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:05-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:06-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:07-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:08-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 13", "point": "语法 13", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:09-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po016 就職氷河期 题卡未答", "point": "文化 po016 就職氷河期 题卡未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:10-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:35-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:36-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:37-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:40-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:10-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:11-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:12-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:13-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:14-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp014 题卡 t45s461", "point": "文化 sp014 题卡 t45s461", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:15-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡均未答", "point": "po016 题卡均未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:16-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:41-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:42-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:45-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:15-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:16-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:17-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:18-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜に際して", "point": "语法 〜に際して", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:19-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:〜にしたがって", "point": "〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:20-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 hi014 長崎原爆の日 题卡", "point": "文化 hi014 長崎原爆の日 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:21-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:22-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:23-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:47-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:50-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:20-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:21-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:22-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:23-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:24-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po017 ブッチホン 题卡", "point": "文化 po017 ブッチホン 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:26-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:27-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:28-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:55-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:26-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:27-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:28-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:29-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 cm002 ポケモンショック 题卡", "point": "文化 cm002 ポケモンショック 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:30-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:31-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:32-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:33-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:00-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:30-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:31-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:32-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:33-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:34-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 hi015 小倉 题卡", "point": "文化 hi015 小倉 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:35-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:36-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:37-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:38-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:39-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:00-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:01-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:02-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:05-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:35-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:36-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:37-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:38-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:39-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp015 野茂 题卡", "point": "文化 sp015 野茂 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:41-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:42-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:43-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016", "point": "po016", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:44-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015 题卡仍未答", "point": "hi015 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:05-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:06-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:07-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:10-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物价", "point": "物价", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:41-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:42-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:43-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:44-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp015 野茂 题卡", "point": "文化 sp015 野茂 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:47-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:48-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016", "point": "po016", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:49-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015 题卡仍未答", "point": "hi015 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po020 为客观总结与视频", "point": "po020 为客观总结与视频", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:无题", "point": "无题", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:53-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:10-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:11-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:12-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:15-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:47-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:48-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:49-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po020 小泉純一郎 题卡", "point": "文化 po020 小泉純一郎 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp015 野茂", "point": "sp015 野茂", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015", "point": "hi015", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:53-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:54-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:15-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:16-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:17-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:20-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:53-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:54-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp016 松井秀喜 题卡", "point": "文化 sp016 松井秀喜 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po020 小泉純一郎", "point": "po020 小泉純一郎", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp015 野茂", "point": "sp015 野茂", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015", "point": "hi015", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:58-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:59-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:00-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:01-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:02-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:03-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:20-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:21-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:22-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:58-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:59-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 hi017 原爆漫画题卡", "point": "文化 hi017 原爆漫画题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:00-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po020", "point": "po020", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:01-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp015", "point": "sp015", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:02-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp016 题卡仍未答", "point": "sp016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:03-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:25-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:26-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:27-08:00", "choice": "工夫"}
+{"id": "GPT_WEAK:行く", "point": "行く", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_LOG:2026-12-07:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"}
+{"id": "GPT_OK:妥協", "point": "妥協", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:25-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_OK:うっかり", "point": "うっかり", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:26-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_OK:文化 終戦の日", "point": "文化 終戦の日", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:27-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 常識", "point": "词汇 常識", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:経緯", "point": "経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:象徴", "point": "象徴", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:57-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:58-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:常識", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "常識"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:26-08:00", "choice": "経緯"}
+{"id": "LK:象徴", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:27-08:00", "choice": "象徴"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:30-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇早间 経緯", "point": "词汇早间 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:00-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:01-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:02-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:03-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法与下午词汇轮次 缺失", "point": "语法与下午词汇轮次 缺失", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:04-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po016 就職氷河期 题卡", "point": "文化 po016 就職氷河期 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:05-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:30-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:31-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:32-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:35-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:05-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:06-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:07-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:08-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 13", "point": "语法 13", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:09-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po016 就職氷河期 题卡未答", "point": "文化 po016 就職氷河期 题卡未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:10-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:35-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:36-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:37-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:40-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:10-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:11-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:12-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:13-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:14-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp014 题卡 t45s461", "point": "文化 sp014 题卡 t45s461", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:15-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡均未答", "point": "po016 题卡均未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:16-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:41-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:42-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:45-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:15-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:16-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:17-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:18-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜に際して", "point": "语法 〜に際して", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:19-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:〜にしたがって", "point": "〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:20-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 hi014 長崎原爆の日 题卡", "point": "文化 hi014 長崎原爆の日 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:21-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:22-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:23-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:47-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:50-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:20-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:21-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:22-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:23-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:24-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po017 ブッチホン 题卡", "point": "文化 po017 ブッチホン 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:26-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:27-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:28-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:55-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:26-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:27-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:28-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:29-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 cm002 ポケモンショック 题卡", "point": "文化 cm002 ポケモンショック 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:30-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:31-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:32-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:33-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:00-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:30-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:31-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:32-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:33-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:34-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 hi015 小倉 题卡", "point": "文化 hi015 小倉 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:35-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:36-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:37-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:38-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:39-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:00-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:01-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:02-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:05-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:35-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:36-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:37-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:38-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:39-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp015 野茂 题卡", "point": "文化 sp015 野茂 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:41-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:42-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:43-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016", "point": "po016", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:44-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015 题卡仍未答", "point": "hi015 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:05-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:06-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:07-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:10-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物价", "point": "物价", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:41-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:42-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:43-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:44-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp015 野茂 题卡", "point": "文化 sp015 野茂 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:47-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:48-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016", "point": "po016", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:49-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015 题卡仍未答", "point": "hi015 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po020 为客观总结与视频", "point": "po020 为客观总结与视频", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:无题", "point": "无题", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:53-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:10-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:11-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:12-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:15-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:47-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:48-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:49-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po020 小泉純一郎 题卡", "point": "文化 po020 小泉純一郎 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp015 野茂", "point": "sp015 野茂", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015", "point": "hi015", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:53-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:54-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:15-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:16-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:17-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:20-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:53-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:54-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp016 松井秀喜 题卡", "point": "文化 sp016 松井秀喜 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po020 小泉純一郎", "point": "po020 小泉純一郎", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp015 野茂", "point": "sp015 野茂", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015", "point": "hi015", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:58-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:59-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:00-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:01-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:02-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:03-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:20-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:21-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:22-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:58-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:59-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 hi017 原爆漫画题卡", "point": "文化 hi017 原爆漫画题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:00-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po020", "point": "po020", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:01-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp015", "point": "sp015", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:02-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp016 题卡仍未答", "point": "sp016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:03-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:25-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:26-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:27-08:00", "choice": "工夫"}
+{"id": "GPT_WEAK:行く", "point": "行く", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_LOG:2026-12-07:chatgpt", "point": "chatgpt", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"}
+{"id": "GPT_OK:妥協", "point": "妥協", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:25-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_OK:うっかり", "point": "うっかり", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:26-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_OK:文化 終戦の日", "point": "文化 終戦の日", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:27-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 常識", "point": "词汇 常識", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:経緯", "point": "経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:象徴", "point": "象徴", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:57-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:58-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:常識", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "常識"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:26-08:00", "choice": "経緯"}
+{"id": "LK:象徴", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:27-08:00", "choice": "象徴"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:30-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇早间 経緯", "point": "词汇早间 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:00-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:01-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:02-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:03-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法与下午词汇轮次 缺失", "point": "语法与下午词汇轮次 缺失", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:04-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po016 就職氷河期 题卡", "point": "文化 po016 就職氷河期 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:05-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:30-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:31-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:32-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:35-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:05-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:06-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:07-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:08-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 13", "point": "语法 13", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:09-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po016 就職氷河期 题卡未答", "point": "文化 po016 就職氷河期 题卡未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:10-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:35-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:36-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:37-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:40-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:10-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:11-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:12-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:13-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:14-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp014 题卡 t45s461", "point": "文化 sp014 题卡 t45s461", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:15-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡均未答", "point": "po016 题卡均未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:16-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:41-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:42-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:45-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:15-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:16-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:17-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:18-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜に際して", "point": "语法 〜に際して", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:19-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:〜にしたがって", "point": "〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:20-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 hi014 長崎原爆の日 题卡", "point": "文化 hi014 長崎原爆の日 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:21-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:22-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:23-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:47-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:50-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:20-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:21-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:22-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:23-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:24-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po017 ブッチホン 题卡", "point": "文化 po017 ブッチホン 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:26-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:27-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:28-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:37:55-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:26-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:27-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:28-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:29-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 cm002 ポケモンショック 题卡", "point": "文化 cm002 ポケモンショック 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:30-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:31-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:32-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:33-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:34-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:00-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:30-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:31-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:32-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:33-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:34-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 hi015 小倉 题卡", "point": "文化 hi015 小倉 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:35-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:36-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:37-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:38-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:39-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:00-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:01-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:02-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:05-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:35-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:36-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:37-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:38-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:39-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp015 野茂 题卡", "point": "文化 sp015 野茂 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:41-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:42-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:43-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016", "point": "po016", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:44-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015 题卡仍未答", "point": "hi015 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:05-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:06-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:07-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:10-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:40-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物价", "point": "物价", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:41-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:42-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:43-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:44-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp015 野茂 题卡", "point": "文化 sp015 野茂 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:47-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:48-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016", "point": "po016", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:49-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015 题卡仍未答", "point": "hi015 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po020 为客观总结与视频", "point": "po020 为客观总结与视频", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:无题", "point": "无题", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:53-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:10-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:11-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:12-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:15-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:45-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:46-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:47-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:48-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:49-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 po020 小泉純一郎 题卡", "point": "文化 po020 小泉純一郎 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp015 野茂", "point": "sp015 野茂", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015", "point": "hi015", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:53-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:54-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:15-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:16-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:17-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:20-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:50-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:51-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:52-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:53-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:54-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 sp016 松井秀喜 题卡", "point": "文化 sp016 松井秀喜 题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po020 小泉純一郎", "point": "po020 小泉純一郎", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp015 野茂", "point": "sp015 野茂", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi015", "point": "hi015", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:58-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:cm002", "point": "cm002", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:59-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po017", "point": "po017", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:00-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:hi014", "point": "hi014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:01-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp014", "point": "sp014", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:02-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po016 题卡仍未答", "point": "po016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:03-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:20-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:21-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:22-08:00", "choice": "工夫"}
+{"id": "GPT_OK:缺失", "point": "缺失", "correct": true, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:25-08:00", "choice": "ChatGPT稳过"}
+{"id": "GPT_WEAK:词汇 経緯", "point": "词汇 経緯", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:55-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:物価", "point": "物価", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:56-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:工夫", "point": "工夫", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:57-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:せいぜい", "point": "せいぜい", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:58-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:语法 〜にしたがって", "point": "语法 〜にしたがって", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:38:59-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:文化 hi017 原爆漫画题卡", "point": "文化 hi017 原爆漫画题卡", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:00-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:po020", "point": "po020", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:01-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp015", "point": "sp015", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:02-08:00", "choice": "ChatGPT待补"}
+{"id": "GPT_WEAK:sp016 题卡仍未答", "point": "sp016 题卡仍未答", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:03-08:00", "choice": "ChatGPT待补"}
+{"id": "LK:経緯", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:25-08:00", "choice": "経緯"}
+{"id": "LK:物価", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:26-08:00", "choice": "物価"}
+{"id": "LK:工夫", "point": "chatgpt_pit", "correct": false, "ask_again": false, "source": "chatgpt", "ts": "2026-12-22T23:39:27-08:00", "choice": "工夫"}
