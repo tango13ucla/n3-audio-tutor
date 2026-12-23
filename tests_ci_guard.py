@@ -1730,15 +1730,16 @@ def test_v90_nhk_cinema_hd_visual_studio_guard() -> None:
         pass
     try:
         from PIL import Image as _PilCheck  # noqa: F401
-        with tempfile.TemporaryDirectory(prefix="v90_pil_") as td:
-            t_png = os.path.join(td, "title.png")
-            s_png = os.path.join(td, "stamp.png")
-            assert rvs._render_opening_title_png("金沢・辰巳用水と欧州のいま", t_png) and os.path.getsize(t_png) > 2000
-            assert rvs._render_scene_stamp_png("金沢・兼六園", s_png) and os.path.getsize(s_png) > 1000
+        if rvs._find_cjk_fonts()[0]:
+            with tempfile.TemporaryDirectory(prefix="v90_pil_") as td:
+                t_png = os.path.join(td, "title.png")
+                s_png = os.path.join(td, "stamp.png")
+                assert rvs._render_opening_title_png("金沢・辰巳用水と欧州のいま", t_png) and os.path.getsize(t_png) > 2000
+                assert rvs._render_scene_stamp_png("金沢・兼六園", s_png) and os.path.getsize(s_png) > 1000
     except ImportError:
         pass
 
-    # 7. UI theater scrubbable rail, scene overline & v90 cache bump + workflow deps
+    # 7. UI theater scrubbable rail, scene overline & v90 cache bump + resilient workflow deps (video retired v157; no 300MB fonts-noto-cjk apt hang)
     bh_src = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
     sw_src = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
     for sym in ("function scrubJpVideoRail(", 'id="jpv-ch-overline"', "jpv-scrub-rail"):
@@ -1748,11 +1749,17 @@ def test_v90_nhk_cinema_hd_visual_studio_guard() -> None:
     m_sw = re.search(r'CACHE_NAME\s*=\s*"n3-studio-tutor-v(\d+)"', sw_src)
     assert m_sw and int(m_sw.group(1)) >= 90, f"sw.js CACHE_NAME must be >= v90, got {m_sw}"
 
+    ff_helper = BASE_DIR / "scripts" / "ensure_ffmpeg.sh"
+    assert ff_helper.exists(), "Missing scripts/ensure_ffmpeg.sh resilient FFmpeg installer!"
+    ff_src = ff_helper.read_text(encoding="utf-8")
+    for tok in ("Acquire::ForceIPv4=true", "archive.ubuntu.com", "static-ffmpeg", "imageio-ffmpeg"):
+        assert tok in ff_src, f"scripts/ensure_ffmpeg.sh missing failover token: {tok}"
     for wf_name in ("daily-n3-brain.yml", "morning-refresh-alarm.yml", "night-owl-relay.yml"):
         wf_txt = (BASE_DIR / ".github" / "workflows" / wf_name).read_text(encoding="utf-8")
-        assert "fonts-noto-cjk" in wf_txt and "pillow" in wf_txt, f"{wf_name} missing fonts-noto-cjk or pillow for v4.0 HD cinema!"
+        assert "scripts/ensure_ffmpeg.sh" in wf_txt and "pillow" in wf_txt, f"{wf_name} missing scripts/ensure_ffmpeg.sh or pillow!"
+        assert "apt-get install" not in wf_txt, f"{wf_name} still has raw apt-get install instead of scripts/ensure_ffmpeg.sh!"
 
-    print("[PASS 25/25] v90 NHK HD Cinema Studio (1280x720 stereo, 15-beat Vol.23/18 storyboards, era filter, overlays, proper-noun TTS, scrub rail & CI deps) verified")
+    print("[PASS 25/25] v90 NHK HD Cinema Studio & resilient CI FFmpeg failover (1280x720 stereo, era filter, overlays, proper-noun TTS, scrub rail & zero apt-hang) verified")
 
 
 def test_v91_wysiwyg_ledger_and_word_audio_guard():
