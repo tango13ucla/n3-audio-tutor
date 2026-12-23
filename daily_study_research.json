@@ -1,33 +1,33 @@
 {
   "schema": "n3-daily-study-research/1",
-  "plan_date": "2026-12-22",
-  "generated_at_pt": "2026-12-23 02:02 PT",
+  "plan_date": "2026-12-23",
+  "generated_at_pt": "2026-12-23 04:10 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
-  "days_to_exam": 194,
+  "days_to_exam": 193,
   "health_verdict": "GREEN",
   "synthesized_by": "deterministic-analyst",
-  "headline": "距 N2 还有 194 天，先用 6 道熟题轻松找回手感",
+  "headline": "距 N2 还有 193 天，先用 6 道熟题轻松找回手感",
   "findings": [
     "近 7 天做题最高频卡点在「核心词汇」（如 する、行く、台所），今天优先安排异句辨析巩固。",
-    "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 工夫、象徴、記憶），昨日共记下 0 次犹豫，正逼近反应自动化。",
+    "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 工夫、常識、象徴），昨日共记下 0 次犹豫，正逼近反应自动化。",
     "全科共有 51 项停在 2/3 临门一脚（おっしゃる、上がる ↔ 上げる、一段动词 受身形（词干＋られる） 等已到期），今天干脆答对一次即可永久变真绿。"
   ],
   "today_focus": "重启热身期暂不加新语法：今日仅 6 题（优先收割 2/3 临门熟题 + 1 篇短对话精听与打字听写），搭配 6 张 FSRS 精磨 + 4 张规律汉字快筛（读准一次直过，读错转精磨），7 分钟内轻松收工找回节奏。",
   "radio_note": "明日顺口带出「核心词汇」核心辨析（する、行く）",
   "yesterday": {
-    "date": "2026-12-13",
+    "date": "2026-12-22",
     "quiz_total": 0,
     "quiz_ok": 0,
     "quiz_acc": 0,
-    "vocab_total": 115,
-    "vocab_ok": 23,
+    "vocab_total": 0,
+    "vocab_ok": 0,
     "hes_count": 0,
-    "lookup_count": 48,
+    "lookup_count": 390,
     "spk_count": 0,
     "rv_count": 0,
-    "graduated": 1
+    "graduated": 2
   },
   "pillars": {
     "grammar": {
@@ -68,33 +68,33 @@
       "wip2": 8,
       "todo": 68,
       "gray": 0,
-      "graduated_yesterday": 0
+      "graduated_yesterday": 2
     }
   },
   "bottlenecks": [
     {
       "family": "汉字读音与长短促音",
-      "signal_score": 954,
+      "signal_score": 1750,
       "examples": [
         "工夫",
+        "常識",
         "象徴",
-        "記憶",
-        "常識"
+        "省く"
       ]
     },
     {
       "family": "纯假名与拟态副词",
-      "signal_score": 279,
+      "signal_score": 733,
       "examples": [
-        "さっと",
         "ぐっすり",
         "わざと",
-        "いきなり"
+        "いきなり",
+        "いっそ"
       ]
     },
     {
       "family": "核心词汇",
-      "signal_score": 134,
+      "signal_score": 164,
       "examples": [
         "する",
         "行く",
@@ -103,12 +103,10 @@
       ]
     },
     {
-      "family": "N2精听核心词",
-      "signal_score": 72,
+      "family": "変化・比例・習慣化",
+      "signal_score": 40,
       "examples": [
-        "構造",
-        "導入",
-        "評価"
+        "〜にしたがって"
       ]
     }
   ],
@@ -124,42 +122,42 @@
       "key": "T-021",
       "name": "上がる ↔ 上げる",
       "section": "henkei_points",
-      "days_since": 27,
+      "days_since": 28,
       "hesitant": true
     },
     {
       "key": "V-033",
       "name": "一段动词 受身形（词干＋られる）",
       "section": "henkei_points",
-      "days_since": 27,
+      "days_since": 28,
       "hesitant": true
     },
     {
       "key": "V-085",
       "name": "一段／五段「る」结尾判别（見る一段 vs 帰る五段）",
       "section": "henkei_points",
-      "days_since": 27,
+      "days_since": 28,
       "hesitant": true
     },
     {
       "key": "K-025",
       "name": "お＋ます词干＋になる（尊敬）",
       "section": "henkei_points",
-      "days_since": 24,
+      "days_since": 25,
       "hesitant": true
     },
     {
       "key": "K-035",
       "name": "れる／られる尊敬与受身／可能的辨析",
       "section": "henkei_points",
-      "days_since": 24,
+      "days_since": 25,
       "hesitant": true
     }
   ],
   "auto_repairs": [],
   "external_ai": {
     "chatgpt": {
-      "days": 6,
+      "days": 5,
       "ok": [
         "妥協",
         "うっかり"
@@ -212,13 +210,39 @@
     "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-23 02:02 PT",
+    "updated_at_pt": "2026-12-23 04:10 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 9,
+    "unheard_chapters_7d": 13,
     "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi9_s2a_osaka_expo_part1",
+          "uchi9_s2b_osaka_expo_part2"
+        ],
+        "short_tab": "太阳之塔",
+        "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
+        "last_aired": "2026-12-22",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi9_s3a_glico_part1",
+          "uchi9_s3b_glico_part2"
+        ],
+        "short_tab": "怪人二十一面相",
+        "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
+        "last_aired": "2026-12-22",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+      },
       {
         "mode": "full_encore",
         "story_ids": [
@@ -229,7 +253,7 @@
         "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
         "last_aired": "2026-12-17",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -242,7 +266,7 @@
         "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
         "last_aired": "2026-12-16",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -255,34 +279,8 @@
         "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
         "last_aired": "2026-12-15",
         "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 146,
         "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi8_s2a_shinkansen_part1",
-          "uchi8_s2b_shinkansen_part2"
-        ],
-        "short_tab": "新干线赌局",
-        "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
-        "last_aired": "2026-12-14",
-        "status": "unheard",
-        "encore_score": 146,
-        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi8_s3a_walkman_part1",
-          "uchi8_s3b_walkman_part2"
-        ],
-        "short_tab": "砍掉录音键",
-        "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
-        "last_aired": "2026-12-14",
-        "status": "unheard",
-        "encore_score": 146,
-        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
@@ -298,33 +296,33 @@
     "skipped_topics": []
   },
   "steering_directives": {
-    "plan_date": "2026-12-22",
+    "plan_date": "2026-12-23",
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
       "核心词汇"
     ],
     "boost_points": [
-      "T-013",
-      "N2L-001",
-      "N2L-002",
       "V-041",
+      "N2L-002",
       "〜ないわけにはいかない",
       "N3L-009",
       "N3L-039",
       "N3L-192",
       "〜にしたがって / 〜にしたがい",
+      "T-013",
       "N3L-020",
+      "〜限り（は）",
       "〜にしたがって",
       "〜に際して"
     ],
     "vocab_spotlight": [
       "工夫",
-      "象徴",
-      "記憶",
+      "ぐっすり",
       "常識",
-      "諦める",
-      "納得",
+      "象徴",
+      "省く",
+      "傾向",
       "行く",
       "経緯"
     ],
@@ -359,6 +357,32 @@
       {
         "mode": "full_encore",
         "story_ids": [
+          "uchi9_s2a_osaka_expo_part1",
+          "uchi9_s2b_osaka_expo_part2"
+        ],
+        "short_tab": "太阳之塔",
+        "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
+        "last_aired": "2026-12-22",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi9_s3a_glico_part1",
+          "uchi9_s3b_glico_part2"
+        ],
+        "short_tab": "怪人二十一面相",
+        "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
+        "last_aired": "2026-12-22",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
           "n2_auto_20261217_1",
           "n2_auto_20261217_2"
         ],
@@ -366,7 +390,7 @@
         "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
         "last_aired": "2026-12-17",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -379,7 +403,7 @@
         "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
         "last_aired": "2026-12-16",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -392,34 +416,8 @@
         "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
         "last_aired": "2026-12-15",
         "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 146,
         "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi8_s2a_shinkansen_part1",
-          "uchi8_s2b_shinkansen_part2"
-        ],
-        "short_tab": "新干线赌局",
-        "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
-        "last_aired": "2026-12-14",
-        "status": "unheard",
-        "encore_score": 146,
-        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi8_s3a_walkman_part1",
-          "uchi8_s3b_walkman_part2"
-        ],
-        "short_tab": "砍掉录音键",
-        "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
-        "last_aired": "2026-12-14",
-        "status": "unheard",
-        "encore_score": 146,
-        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "listening_taste": {
@@ -435,22 +433,9 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-23T02:02-0800"
+    "updated_at_pt": "2026-12-23T04:10-0800"
   },
   "daily_ledger": [
-    {
-      "date": "2026-12-06",
-      "quiz_total": 17,
-      "quiz_ok": 6,
-      "quiz_acc": 35,
-      "vocab_total": 15,
-      "vocab_ok": 3,
-      "hes_count": 0,
-      "lookup_count": 9,
-      "spk_count": 0,
-      "rv_count": 0,
-      "graduated": 7
-    },
     {
       "date": "2026-12-07",
       "quiz_total": 39,
@@ -528,11 +513,24 @@
       "spk_count": 0,
       "rv_count": 0,
       "graduated": 1
+    },
+    {
+      "date": "2026-12-22",
+      "quiz_total": 0,
+      "quiz_ok": 0,
+      "quiz_acc": 0,
+      "vocab_total": 0,
+      "vocab_ok": 0,
+      "hes_count": 0,
+      "lookup_count": 390,
+      "spk_count": 0,
+      "rv_count": 0,
+      "graduated": 2
     }
   ],
   "today_deck_audit": {
     "verified": true,
-    "plan_date": "2026-12-22",
+    "plan_date": "2026-12-23",
     "total_points": 6,
     "subject_counts": {
       "语法": 2,
@@ -559,11 +557,11 @@
     "n3_exhausted_0_unseen": 16,
     "n3_listening_under2": 8,
     "n3_henkei_low_streak_under2": 4,
-    "n2_upcoming_window_max_day": 38,
-    "n2_upcoming_under2": 4,
+    "n2_upcoming_window_max_day": 39,
+    "n2_upcoming_under2": 6,
     "n2_long_listening_unseen": 14,
     "n2_kanji_reading_unseen": 20,
-    "jpdeep_runway_days": 2,
+    "jpdeep_runway_days": 1,
     "status": "REFILL_QUEUED"
   }
 }

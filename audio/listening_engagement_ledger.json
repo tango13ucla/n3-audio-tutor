@@ -1,22 +1,22 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-23 02:02 PT",
-  "study_date": "2026-12-22",
-  "days_tracked": 39,
+  "updated_at_pt": "2026-12-23 04:10 PT",
+  "study_date": "2026-12-23",
+  "days_tracked": 40,
   "summary_7d": {
     "days": [
-      "2026-12-15",
       "2026-12-16",
       "2026-12-17",
       "2026-12-18",
       "2026-12-19",
       "2026-12-20",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-22"
     ],
     "deep_chapters": 0,
     "skimmed_chapters": 0,
     "skipped_chapters": 0,
-    "unheard_chapters": 9,
+    "unheard_chapters": 13,
     "real_listened_min": 0.0
   },
   "taste_profile": {
@@ -36,6 +36,40 @@
     {
       "mode": "full_encore",
       "story_ids": [
+        "uchi9_s2a_osaka_expo_part1",
+        "uchi9_s2b_osaka_expo_part2"
+      ],
+      "is_world": false,
+      "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
+      "short_tab": "太阳之塔",
+      "last_aired": "2026-12-22",
+      "age_days": 1,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 152,
+      "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi9_s3a_glico_part1",
+        "uchi9_s3b_glico_part2"
+      ],
+      "is_world": false,
+      "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
+      "short_tab": "怪人二十一面相",
+      "last_aired": "2026-12-22",
+      "age_days": 1,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 152,
+      "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
         "n2_auto_20261217_1",
         "n2_auto_20261217_2"
       ],
@@ -43,11 +77,11 @@
       "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
       "short_tab": "电诈鼻祖",
       "last_aired": "2026-12-17",
-      "age_days": 5,
+      "age_days": 6,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 152,
+      "encore_score": 150,
       "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -60,11 +94,11 @@
       "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
       "short_tab": "福岛镇长",
       "last_aired": "2026-12-16",
-      "age_days": 6,
+      "age_days": 7,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 150,
+      "encore_score": 148,
       "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -77,12 +111,28 @@
       "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
       "short_tab": "巴西日裔",
       "last_aired": "2026-12-15",
-      "age_days": 7,
+      "age_days": 8,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 148,
+      "encore_score": 146,
       "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi9_s4_world_perovskite_energy"
+      ],
+      "is_world": true,
+      "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
+      "short_tab": "新能源暗战",
+      "last_aired": "2026-12-22",
+      "age_days": 1,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 146,
+      "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
@@ -94,11 +144,11 @@
       "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
       "short_tab": "新干线赌局",
       "last_aired": "2026-12-14",
-      "age_days": 8,
+      "age_days": 9,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 146,
+      "encore_score": 144,
       "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -111,28 +161,12 @@
       "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
       "short_tab": "砍掉录音键",
       "last_aired": "2026-12-14",
-      "age_days": 8,
+      "age_days": 9,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 146,
-      "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "n2_world_auto_20261217"
-      ],
-      "is_world": true,
-      "title": "打一针管半年：精准医学的伦理与算盘",
-      "short_tab": "基因降脂",
-      "last_aired": "2026-12-17",
-      "age_days": 5,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 98,
       "encore_score": 144,
-      "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
+      "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
@@ -144,7 +178,7 @@
       "title": "一千一百五十五条生命催生的执念：二十四年挖穿津轻海峡的青函海底隧道",
       "short_tab": "洞爷丸海难",
       "last_aired": "2026-12-03",
-      "age_days": 19,
+      "age_days": 20,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
@@ -161,7 +195,7 @@
       "title": "负债二点三兆日元轰然倒下：七十八岁稻盛和夫为什么零薪水接手破产日航",
       "short_tab": "日航破产",
       "last_aired": "2026-12-03",
-      "age_days": 19,
+      "age_days": 20,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
@@ -178,7 +212,7 @@
       "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
       "short_tab": "北斋与透视",
       "last_aired": "2026-12-04",
-      "age_days": 18,
+      "age_days": 19,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
@@ -195,82 +229,15 @@
       "title": "一九三三年 Bruno Taut 流亡日本初见桂离宫泪流满面：结构诚实与留白比例",
       "short_tab": "陶特桂离宫",
       "last_aired": "2026-12-04",
-      "age_days": 18,
+      "age_days": 19,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
       "encore_score": 142,
       "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "uchi13_s2a_heisei_1989_part1",
-        "uchi13_s2b_heisei_1989_part2"
-      ],
-      "is_world": false,
-      "title": "一九八九小渊惠三高举「平成」墨宝：昭和谢幕与百分之三消费税的叮当硬币潮",
-      "short_tab": "平成元年",
-      "last_aired": "2026-12-05",
-      "age_days": 17,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 142,
-      "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "uchi13_s3a_toyota_kanban_part1",
-        "uchi13_s3b_toyota_kanban_part2"
-      ],
-      "is_world": false,
-      "title": "穷出来的世界神技：一九五六大野耐一逛美国超市，悟出改写工业史的「看板方式」",
-      "short_tab": "丰田看板术",
-      "last_aired": "2026-12-05",
-      "age_days": 17,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 142,
-      "reason_zh": "12/05 没播到这节，高口碑专题值得完整返场"
     }
   ],
   "daily_channels": {
-    "2026-12-09": {
-      "date": "2026-12-09",
-      "radio_chapters": {
-        "total": 4,
-        "deep": 4,
-        "skimmed": 0,
-        "skipped": 0,
-        "unheard": 0,
-        "real_min": 48.7,
-        "has_exact_telemetry": true
-      },
-      "jp_video": {
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "jp_deep": {
-        "ep_id": "",
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "gpod": {
-        "heard": 0,
-        "deep": 0
-      },
-      "sleep": {
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "eng_events": 0
-    },
     "2026-12-10": {
       "date": "2026-12-10",
       "radio_chapters": {
@@ -675,6 +642,39 @@
         "skimmed": 0,
         "skipped": 0,
         "unheard": 7,
+        "real_min": 0.0,
+        "has_exact_telemetry": false
+      },
+      "jp_video": {
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "jp_deep": {
+        "ep_id": "",
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "gpod": {
+        "heard": 0,
+        "deep": 0
+      },
+      "sleep": {
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "eng_events": 0
+    },
+    "2026-12-23": {
+      "date": "2026-12-23",
+      "radio_chapters": {
+        "total": 6,
+        "deep": 0,
+        "skimmed": 0,
+        "skipped": 0,
+        "unheard": 6,
         "real_min": 0.0,
         "has_exact_telemetry": false
       },
@@ -3437,7 +3437,7 @@
       "pair_part": 0,
       "is_news": true,
       "is_world": false,
-      "est_sec": 139,
+      "est_sec": 90,
       "aired_dates": [
         "2026-12-22"
       ],
@@ -3462,7 +3462,7 @@
       "pair_part": 0,
       "is_news": true,
       "is_world": false,
-      "est_sec": 522,
+      "est_sec": 651,
       "aired_dates": [
         "2026-12-22"
       ],
@@ -3487,7 +3487,7 @@
       "pair_part": 1,
       "is_news": false,
       "is_world": false,
-      "est_sec": 563,
+      "est_sec": 697,
       "aired_dates": [
         "2026-12-22"
       ],
@@ -3512,7 +3512,7 @@
       "pair_part": 2,
       "is_news": false,
       "is_world": false,
-      "est_sec": 547,
+      "est_sec": 680,
       "aired_dates": [
         "2026-12-22"
       ],
@@ -3537,7 +3537,7 @@
       "pair_part": 1,
       "is_news": false,
       "is_world": false,
-      "est_sec": 535,
+      "est_sec": 669,
       "aired_dates": [
         "2026-12-22"
       ],
@@ -3562,7 +3562,7 @@
       "pair_part": 2,
       "is_news": false,
       "is_world": false,
-      "est_sec": 550,
+      "est_sec": 672,
       "aired_dates": [
         "2026-12-22"
       ],
@@ -3587,9 +3587,159 @@
       "pair_part": 0,
       "is_news": false,
       "is_world": true,
-      "est_sec": 658,
+      "est_sec": 823,
       "aired_dates": [
         "2026-12-22"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "uchi10_s1_news_fallback": {
+      "story_id": "uchi10_s1_news_fallback",
+      "title": "货车司机加班上限生效后：日本为什么拼命劝大家接受把包裹直接放门口",
+      "short_tab": "快递再配达",
+      "tier": "uchi_intellectual",
+      "quality_score": 10,
+      "pair_group": "",
+      "pair_part": 0,
+      "is_news": true,
+      "is_world": false,
+      "est_sec": 473,
+      "aired_dates": [
+        "2026-12-23"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": true
+    },
+    "uchi10_s2a_yamato_part1": {
+      "story_id": "uchi10_s2a_yamato_part1",
+      "title": "开张第一天全国只接到十一个包裹：小仓昌男怎么靠黑猫宅急便改写日本生活（上）",
+      "short_tab": "黑猫宅急便",
+      "tier": "uchi_intellectual",
+      "quality_score": 100,
+      "pair_group": "uchi10_s2",
+      "pair_part": 1,
+      "is_news": false,
+      "is_world": false,
+      "est_sec": 537,
+      "aired_dates": [
+        "2026-12-23"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "uchi10_s2b_yamato_part2": {
+      "story_id": "uchi10_s2b_yamato_part2",
+      "title": "为拿一张跨县牌照把政府告上法庭：黑猫怎么发明了滑雪板与冷链快递（下）",
+      "short_tab": "硬刚运输省",
+      "tier": "uchi_intellectual",
+      "quality_score": 100,
+      "pair_group": "uchi10_s2",
+      "pair_part": 2,
+      "is_news": false,
+      "is_world": false,
+      "est_sec": 554,
+      "aired_dates": [
+        "2026-12-23"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "uchi10_s3a_nintendo_part1": {
+      "story_id": "uchi10_s3a_nintendo_part1",
+      "title": "京都百年花札老店怎么成了游戏霸主：山内溥一万四千八百日元的生死赌注（上）",
+      "short_tab": "任天堂红白机",
+      "tier": "uchi_intellectual",
+      "quality_score": 100,
+      "pair_group": "uchi10_s3",
+      "pair_part": 1,
+      "is_news": false,
+      "is_world": false,
+      "est_sec": 548,
+      "aired_dates": [
+        "2026-12-23"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "uchi10_s3b_nintendo_part2": {
+      "story_id": "uchi10_s3b_nintendo_part2",
+      "title": "四十千字节里装进整个童年：宫本茂与超级马里奥如何救活全球游戏产业（下）",
+      "short_tab": "超级马里奥",
+      "tier": "uchi_intellectual",
+      "quality_score": 100,
+      "pair_group": "uchi10_s3",
+      "pair_part": 2,
+      "is_news": false,
+      "is_world": false,
+      "est_sec": 547,
+      "aired_dates": [
+        "2026-12-23"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "uchi10_s4_world_ai_markets": {
+      "story_id": "uchi10_s4_world_ai_markets",
+      "title": "从日本看世界：纳斯达克单周蒸发四兆美元与 AI 巨震，美韩日散户的三种心跳",
+      "short_tab": "全球股市潮",
+      "tier": "world_from_japan",
+      "quality_score": 100,
+      "pair_group": "",
+      "pair_part": 0,
+      "is_news": false,
+      "is_world": true,
+      "est_sec": 604,
+      "aired_dates": [
+        "2026-12-23"
       ],
       "encore_dates": [],
       "status": "unheard",

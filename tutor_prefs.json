@@ -1,6 +1,6 @@
 {
   "schema": "n3-tutor-prefs/3",
-  "generated_at": "2026-12-23T02:02-0800",
+  "generated_at": "2026-12-23T04:09-0800",
   "exam_date": "2027-07-04",
   "daily_load": {
     "2026-12-02": {
@@ -144,33 +144,33 @@
     "納得"
   ],
   "research_directives": {
-    "plan_date": "2026-12-22",
+    "plan_date": "2026-12-23",
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
       "核心词汇"
     ],
     "boost_points": [
-      "T-013",
-      "N2L-001",
-      "N2L-002",
       "V-041",
+      "N2L-002",
       "〜ないわけにはいかない",
       "N3L-009",
       "N3L-039",
       "N3L-192",
       "〜にしたがって / 〜にしたがい",
+      "T-013",
       "N3L-020",
+      "〜限り（は）",
       "〜にしたがって",
       "〜に際して"
     ],
     "vocab_spotlight": [
       "工夫",
-      "象徴",
-      "記憶",
+      "ぐっすり",
       "常識",
-      "諦める",
-      "納得",
+      "象徴",
+      "省く",
+      "傾向",
       "行く",
       "経緯"
     ],
@@ -205,6 +205,32 @@
       {
         "mode": "full_encore",
         "story_ids": [
+          "uchi9_s2a_osaka_expo_part1",
+          "uchi9_s2b_osaka_expo_part2"
+        ],
+        "short_tab": "太阳之塔",
+        "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
+        "last_aired": "2026-12-22",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi9_s3a_glico_part1",
+          "uchi9_s3b_glico_part2"
+        ],
+        "short_tab": "怪人二十一面相",
+        "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
+        "last_aired": "2026-12-22",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
           "n2_auto_20261217_1",
           "n2_auto_20261217_2"
         ],
@@ -212,7 +238,7 @@
         "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
         "last_aired": "2026-12-17",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -225,7 +251,7 @@
         "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
         "last_aired": "2026-12-16",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -238,34 +264,8 @@
         "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
         "last_aired": "2026-12-15",
         "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 146,
         "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi8_s2a_shinkansen_part1",
-          "uchi8_s2b_shinkansen_part2"
-        ],
-        "short_tab": "新干线赌局",
-        "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
-        "last_aired": "2026-12-14",
-        "status": "unheard",
-        "encore_score": 146,
-        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi8_s3a_walkman_part1",
-          "uchi8_s3b_walkman_part2"
-        ],
-        "short_tab": "砍掉录音键",
-        "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
-        "last_aired": "2026-12-14",
-        "status": "unheard",
-        "encore_score": 146,
-        "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "listening_taste": {
@@ -281,6 +281,6 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-23T02:02-0800"
+    "updated_at_pt": "2026-12-23T04:10-0800"
   }
 }
