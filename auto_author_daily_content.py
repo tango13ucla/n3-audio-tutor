@@ -189,9 +189,11 @@ def collect_study_history(cutoff_study_day: str | None = None) -> tuple[
                 ever_seen_cards.add(cid)
 
             if pt and (not ok or ask_again or choice == "不确定"):
-                pts = missed_by_day.setdefault(sday, [])
-                if not contains_pii(pt) and pt not in pts:
-                    pts.append(pt)
+                _noise_toks = ("缺失", "未答", "题卡", "轮次", "po0", "sp0", "t45s", "早间", "の区別", "の助詞", "文化 ", "语法 ", "词汇 ")
+                if not any(nt in pt for nt in _noise_toks) and len(pt) <= 18 and not contains_pii(pt):
+                    pts = missed_by_day.setdefault(sday, [])
+                    if pt not in pts:
+                        pts.append(pt)
 
     return by_day_events, ever_seen_cards, missed_by_day, missed_vocab_by_day, looked_up_by_day
 
@@ -263,8 +265,8 @@ def run_night_summary(target_closed_day: str | None = None) -> int:
             prefs["exam_date"] = str(_get_pi_sum(closed_study_day).get("exam_date") or "2027-07-04")
         except Exception:
             prefs["exam_date"] = "2027-07-04"
-        prefs["load_caps"] = {"normal": 15, "light": 10, "busy": 8, "off": 10}
-        prefs["vocab_daily_count"] = 28
+        prefs["load_caps"] = {"normal": 10, "light": 7, "busy": 6, "off": 6}
+        prefs["vocab_daily_count"] = 18
         prefs.setdefault("busy_weekdays", [1, 2])
         prefs["grammar_audit_daily_count"] = 0
     _dl = dict(prefs.get("daily_load") or {})

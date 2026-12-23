@@ -656,10 +656,15 @@ def _deterministic_coach_synthesis(fact_sheet: dict) -> dict:
     v = pillars.get("vocab") or {}
     tot_wip2 = sum(int((pillars.get(k) or {}).get("wip2") or 0) for k in ("grammar", "henkei", "listening", "vocab"))
 
+    _is_restart = bool(fact_sheet.get("is_restart_ramp"))
     if d_left == 0:
         headline = f"{track} 今日正式开考，保持手感轻装上阵"
+    elif _is_restart:
+        headline = f"距 {track} 还有 {d_left} 天，先用 6 道熟题轻松找回手感"
     elif d_left <= 3:
         headline = f"距 {track} 仅剩 {d_left} 天，全力收割 {tot_wip2} 项临门提分点"
+    elif int(yday.get("quiz_total") or 0) == 0:
+        headline = f"距 {track} 还有 {d_left} 天，今日轻装上阵稳步推进"
     else:
         headline = f"距 {track} 剩 {d_left} 天，昨日稳住 {yday.get('quiz_acc', 0)}% 正确率，今日扩大新点覆盖"
 
@@ -694,8 +699,8 @@ def _deterministic_coach_synthesis(fact_sheet: dict) -> dict:
     if repairs:
         findings[-1] = f"每日自检已自动追回 {len(repairs)} 项被误压的真实连胜进度，确保每一道做对的题都如实算数。"
 
-    _qcap = int(fact_sheet.get("deck_cap") or (15 if phase in ("n2_climb", "n1_sprint") else 60))
-    _vcap = int(fact_sheet.get("vocab_daily_count") or (28 if phase in ("n2_climb", "n1_sprint") else 24))
+    _qcap = int(fact_sheet.get("deck_cap") or (10 if phase in ("n2_climb", "n1_sprint") else 60))
+    _vcap = int(fact_sheet.get("vocab_daily_count") or (18 if phase in ("n2_climb", "n1_sprint") else 24))
     _vfast = int(fact_sheet.get("vocab_fast_screen_quota") or 0)
     _vdeep = max(1, _vcap - _vfast)
     _is_busy_wd = bool(fact_sheet.get("is_busy_weekday"))
@@ -705,17 +710,23 @@ def _deterministic_coach_synthesis(fact_sheet: dict) -> dict:
         if _vfast > 0 else f"{_vcap} 张记词同步压低隔日重复并优先补齐耳聋词与外脑读音坑"
     )
     _lad = fact_sheet.get("listening_ladder") or {}
-    _short_cnt = 2 if _qcap <= 8 else (3 if _qcap <= 10 else 4)
+    _short_cnt = 1 if _qcap <= 7 else (2 if _qcap <= 10 else 4)
     _lis_desc = (
-        f"{_short_cnt} 篇短对话穿插精听与打字听写"
+        f"{_short_cnt} 篇短对话精听与打字听写"
         if int(_lad.get("stage") or 0) == 1
         else "短对话精听与 N2 分段听辨"
     )
-    _busy_prefix = f"{_wd_zh}最忙轻触日不断档，" if (_is_busy_wd and _wd_zh) else ""
-    today_focus = (
-        f"{_busy_prefix}今日 {_qcap} 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、{_lis_desc}与 2/3 到期收割题；"
-        f"{_vdesc}。"
-    )
+    if _is_restart:
+        today_focus = (
+            f"重启热身期暂不加新语法：今日仅 {_qcap} 题（优先收割 2/3 临门熟题 + {_lis_desc}），"
+            f"搭配 {_vdesc}，7 分钟内轻松收工找回节奏。"
+        )
+    else:
+        _busy_prefix = f"{_wd_zh}最忙轻触日不断档，" if (_is_busy_wd and _wd_zh) else ""
+        today_focus = (
+            f"{_busy_prefix}今日 {_qcap} 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、{_lis_desc}与 2/3 到期收割题；"
+            f"{_vdesc}。"
+        )
     radio_top = quiz_bns[0] if quiz_bns else (bns[0] if bns else None)
     radio_note = (
         f"明日顺口带出「{radio_top['family']}」核心辨析（{'、'.join(radio_top.get('examples', [])[:2])}）"
@@ -1164,11 +1175,13 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         _vocab_cap_fs = int(_tp_fs.vocab_daily_count(day=plan_date))
         _vocab_fast_fs = int(_tp_fs.vocab_fast_screen_quota(day=plan_date))
         _is_busy_wd_fs = bool(_tp_fs.is_busy_weekday(day=plan_date))
+        _is_restart_fs = bool(_tp_fs.is_restart_ramp(day=plan_date))
     except Exception:
-        _deck_cap_fs = 15 if phase in ("n2_climb", "n1_sprint") else 60
-        _vocab_cap_fs = 28 if phase in ("n2_climb", "n1_sprint") else 24
-        _vocab_fast_fs = 8 if phase in ("n2_climb", "n1_sprint") else 0
+        _deck_cap_fs = 10 if phase in ("n2_climb", "n1_sprint") else 60
+        _vocab_cap_fs = 18 if phase in ("n2_climb", "n1_sprint") else 24
+        _vocab_fast_fs = 6 if phase in ("n2_climb", "n1_sprint") else 0
         _is_busy_wd_fs = False
+        _is_restart_fs = False
     try:
         _wd_zh_fs = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][datetime.date.fromisoformat(plan_date).weekday()]
     except Exception:
@@ -1180,6 +1193,7 @@ def run_research(mode: str = "pre-deck", strict: bool = False) -> int:
         "days_to_exam": days_to_exam,
         "phase": phase,
         "track_label": track_label,
+        "is_restart_ramp": _is_restart_fs,
         "is_busy_weekday": _is_busy_wd_fs,
         "weekday_zh": _wd_zh_fs,
         "deck_cap": _deck_cap_fs,

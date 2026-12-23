@@ -1038,6 +1038,24 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
         "chatgpt": {"ok": [], "weak": [], "notes": [], "days": set(), "last_date": ""},
         "grok": {"ok": [], "weak": [], "notes": [], "days": set(), "last_date": ""},
     }
+    def _sanitize_external_point(raw_pt: str) -> str:
+        s = str(raw_pt or "").strip().strip("「」『』()（） ")
+        s = re.sub(r"^(?:词汇早间|词汇晚间|词汇午间|词汇|语法|读音坑|单词)\s+", "", s).strip()
+        if not s or len(s) > 16:
+            return ""
+        noise_tokens = (
+            "缺失", "未答", "题卡", "轮次", "未確認", "新規確認", "造句", "の使い方",
+            "返答", "説明", "の区別", "の助詞", "文化 ", "po0", "sp0", "t45s", "语法", "词汇",
+            "先生は", "この一文", "意味の", "意味は", "文法を使", "无题",
+        )
+        if any(nt in s for nt in noise_tokens):
+            return ""
+        if re.fullmatch(r"\d+", s):
+            return ""
+        if not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", s):
+            return ""
+        return s
+
     pit_words_all: list[str] = []
     for e in ext_diag:
         if not isinstance(e, dict):
@@ -1052,7 +1070,7 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
         esrc = str(e.get("source") or "chatgpt").lower()
         bkt = ext_sum["grok"] if esrc == "grok" else ext_sum["chatgpt"]
         ekind = str(e.get("kind") or "")
-        ept = str(e.get("point") or "").strip()
+        ept = _sanitize_external_point(str(e.get("point") or ""))
         enote = str(e.get("note") or "").strip()
         if ed:
             bkt["days"].add(ed)
@@ -1064,7 +1082,7 @@ def apply_practice_logs(state: dict, fallback_day_tag: str = "") -> int:
         elif ekind == "weak" and ept:
             if ept not in bkt["weak"]:
                 bkt["weak"].append(ept)
-            if len(ept) <= 8 and not ept.startswith(("〜", "～")) and ept not in pit_words_all:
+            if len(ept) <= 8 and not ept.startswith(("〜", "～")) and " " not in ept and ept not in pit_words_all:
                 pit_words_all.append(ept)
         elif ekind == "note" and enote:
             if enote not in bkt["notes"]:
@@ -1518,7 +1536,9 @@ def write_cloud_grok_brief(state: dict) -> None:
     is_n2_mode = phase_info.get("phase") in ("n2_climb", "n1_sprint")
     n2_day_num = max(1, int(phase_info.get("n2_day") or 1)) if is_n2_mode else 0
     is_travel_light = bool(phase_info.get("is_travel_floor"))
+    is_restart_ramp = bool(phase_info.get("is_restart_ramp"))
     is_busy_wd = bool(phase_info.get("is_busy_weekday"))
+    is_lighter_sched = study_date_str >= "2026-12-22"
     weekday_zh = str(phase_info.get("weekday_zh") or "")
     if study_date_str <= "2027-02-28":
         n2_stage_name = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
@@ -1530,9 +1550,9 @@ def write_cloud_grok_brief(state: dict) -> None:
     n2_g_b = bucket(state.get("n2_grammar_points", []), lambda x: str(x.get("point") or x.get("name") or x.get("id") or ""))
     grok_targets = [
         "目标一（清零 600+ 高频汉字读音盲区）：专治看汉字猜意思但读音发虚的 N3 遗留与 N2 职场财经词，练到看字 1 秒报出精确平假名（零长音/促音/清浊音错误），跨 3 天稳过即踢出词池。",
-        "目标二（48 小时清剿手机 App 耳聋词）：用户在手机 App 听写精听与随身听里点出的听卡生词，次日自动进当日词池，48 小时内连抽 2 到 3 轮打熟。",
+        "目标二（48 小时清剿手机 App 耳聋词）：用户在手机 App 听写精听与随身听里点出的听卡生词，次日自动进当日词池，48 小时内连抽打熟。",
         "目标三（250+ 纯假名副词与复合动词 1 秒画面）：每日固定混入纯假名副词与复合动词（占每轮约 30%），练出 1 秒中文画面直觉。",
-        "目标四（紧扣唯一清单巩固 150 条新 N2 语法）：100% 对齐手机 App《今日新语法》与 ChatGPT 当日清单，午间巩固今日新语法、晚间复查近日巩固与红语法（短句接续填空 + 轻快二选一辨析），绝不出 200 字长阅读与偏难四选一。",
+        "目标四（紧扣唯一清单巩固 150 条新 N2 语法）：100% 对齐手机 App 当日语法与 ChatGPT 清单（短句接续填空 + 轻快二选一辨析），绝不出 200 字长阅读与偏难四选一。",
     ]
 
     def _fmt_gram_list(items: list[dict]) -> list[dict]:
@@ -1557,20 +1577,33 @@ def write_cloud_grok_brief(state: dict) -> None:
     gpt_sum_live = ext_sum_live.get("chatgpt") or {}
     grok_sum_live = ext_sum_live.get("grok") or {}
 
+    if is_lighter_sched:
+        _gpt_role_txt = "重启热身期（12/22 至 12/25）休眠免打卡；旅途与常态围绕当日 1 条 N2 新语法走路聊 5 分钟，周二周三选修 3 分钟轻聊"
+        _grok_role_txt = "轻装可持续节奏：重启热身（12/22 至 12/25）仅 1 轮 5 词；欧洲旅途（12/26 至 01/09）词汇 1 轮 5 题 + 语法 1 轮 2 题；回旧金山常态每天仅 2 轮（上午词汇 6 题 + 晚间语法与红词 4 题）；每周二、周三最忙轻触日仅 1 轮 5 题保手感不断档"
+        _active_bots_txt = [
+            "3. JLPT 词汇 Bot（常态上午 1 轮 6 题；周二周三与重启/旅途仅 1 轮 5 题）",
+            "1. JLPT 语法 Bot（常态晚间 1 轮 4 题紧扣当日 1 条新语法与复习；旅途 1 轮 2 题；重启热身 12/22 至 12/25 暂休 3 天）",
+        ]
+    else:
+        _gpt_role_txt = "常态每日 8 到 10 分钟全程 N3〜N5 简单日语互动/走路聊（围绕当日 2 条 N2 新语法）；每周二、周三最忙轻触日缩至 4 到 5 分钟轻聊当日 1 条新语法，聊完回流总账"
+        _grok_role_txt = "常态每天 3 轮词汇读音与假名副词快抽（每轮 6 到 8 题）+ 每天 2 轮今日新语法与近日红点巩固微测（每轮 3 到 4 题）；每周二、周三最忙轻触日自动减为词汇 1 轮 6 题 + 语法 1 轮 2 题保手感不断档"
+        _active_bots_txt = [
+            "3. JLPT 词汇 Bot（常态每日 3 轮 09:00 / 14:00 / 19:00 PT，每轮 6 到 8 题；每周二、周三最忙日仅 1 轮 6 题；旅行期每日 1 轮 5 题）",
+            "1. JLPT 语法 Bot（常态每日 2 轮 11:30 / 20:00 PT，每轮 3 到 4 题，与 App 今日新语法 100% 同步；每周二、周三最忙日与旅行期均仅 1 轮 2 题）",
+        ]
+
     n2_grok_plan = {
         "director": "Antigravity + 手机 App（唯一打卡圆相与总账、听写精听、随身听、记词主阵地）",
-        "chatgpt_role": "常态每日 8 到 10 分钟全程 N3〜N5 简单日语互动/走路聊（围绕当日 2 条 N2 新语法）；每周二、周三最忙轻触日缩至 4 到 5 分钟轻聊当日 1 条新语法，聊完回流总账",
-        "grok_role": "常态每天 3 轮词汇读音与假名副词快抽（每轮 6 到 8 题）+ 每天 2 轮今日新语法与近日红点巩固微测（每轮 3 到 4 题）；每周二、周三最忙轻触日自动减为词汇 1 轮 6 题 + 语法 1 轮 2 题保手感不断档",
+        "chatgpt_role": _gpt_role_txt,
+        "grok_role": _grok_role_txt,
         "grok_targets": grok_targets,
         "stage": n2_stage_name,
+        "is_restart_ramp": is_restart_ramp,
         "is_travel_light": is_travel_light,
         "is_busy_weekday": is_busy_wd,
         "weekday_zh": weekday_zh,
         "busy_weekdays": ["周二", "周三"],
-        "active_bots": [
-            "3. JLPT 词汇 Bot（常态每日 3 轮 09:00 / 14:00 / 19:00 PT，每轮 6 到 8 题；每周二、周三最忙日仅 1 轮 6 题；旅行期每日 1 轮 5 题）",
-            "1. JLPT 语法 Bot（常态每日 2 轮 11:30 / 20:00 PT，每轮 3 到 4 题，与 App 今日新语法 100% 同步；每周二、周三最忙日与旅行期均仅 1 轮 2 题）",
-        ],
+        "active_bots": _active_bots_txt,
         "dormant_bots": ["2. JLPT 单词变形 Bot（休眠）", "4. JLPT 听力 Bot（休眠，听写精听归手机 App）", "5. JLPT 日本文化 Bot（静默）"],
         "today_reading_words": n2_reading_targets,
         "today_light_grammar": formatted_light_grammar,
@@ -1585,6 +1618,7 @@ def write_cloud_grok_brief(state: dict) -> None:
         "exam_date": phase_info.get("exam_date", "2026-12-06"),
         "n2_day": n2_day_num,
         "n2_stage": n2_stage_name if is_n2_mode else "",
+        "is_restart_ramp": is_restart_ramp,
         "is_travel_light": is_travel_light,
         "is_busy_weekday": is_busy_wd,
         "weekday_zh": weekday_zh,
@@ -1615,7 +1649,45 @@ def write_cloud_grok_brief(state: dict) -> None:
         return "、".join(arr) if arr else "（当前无）"
 
     if is_n2_mode:
-        if is_busy_wd:
+        if is_restart_ramp:
+            cadence_txt = (
+                "重启热身期（12/22 至 12/25，找回手感优先）：词汇 Bot 今天仅推 1 轮 5 题（3 汉字读音 + 2 纯假名副词，约 90 秒），"
+                "语法 Bot 暂休 3 天不发新课，绝不叠楼催更。"
+            )
+            vocab_sec_head = f"## 三、 今日 `3. JLPT 词汇 Bot` 优先抽查池（{len(n2_reading_targets)} 词 · 重启热身 1 轮 5 题）"
+            gram_sec_head = "## 四、 今日 `1. JLPT 语法 Bot` 轻热身状态（重启期暂休 3 天 · 仅列 App 复习参考）"
+            gram_r1_head = "### 今日无新语法（重启热身免新课，12/26 起恢复每天 1 条）"
+            gram_r2_head = "### App 今日复习语法参考（不主动推送，避免压力）"
+        elif is_lighter_sched:
+            if is_busy_wd:
+                cadence_txt = (
+                    f"{weekday_zh or '周二/周三'}最忙轻触日（少一些但仍要碰）：今天全天仅推 1 轮 5 题（3 词汇读音 + 2 语法微测紧扣当日 1 条新语法，约 90 秒），"
+                    "轻触不断档、绝不连发刷屏。"
+                )
+                vocab_sec_head = f"## 三、 今日 `3. JLPT 词汇 Bot` 优先抽查池（{len(n2_reading_targets)} 词 · {weekday_zh or '周二/周三'}轻触 1 轮 3 词）"
+                gram_sec_head = f"## 四、 今日 `1. JLPT 语法 Bot` 轻触巩固池（{weekday_zh or '周二/周三'}并入 1 轮 2 题 · 与 App《今日新语法》100% 一致）"
+                gram_r1_head = "### 今日唯一轮（当日 1 条新语法，1 道接续填空 + 1 道二选一辨析，共 2 题）"
+                gram_r2_head = "### 备用复习参考（今日轻触不额外开第 2 轮）"
+            elif is_travel_light:
+                cadence_txt = (
+                    "欧洲旅途轻保鲜模式（12/26 至 01/09）：词汇 Bot 每天 1 轮 5 题（3 汉字读音 + 2 纯假名副词），"
+                    "语法 Bot 每天 1 轮 2 题（围绕当日 1 条新语法），约 2 分钟完成，绝不叠楼催更。"
+                )
+                vocab_sec_head = f"## 三、 今日 `3. JLPT 词汇 Bot` 优先抽查池（{len(n2_reading_targets)} 词 · 旅途轻量 1 轮 5 题）"
+                gram_sec_head = "## 四、 今日 `1. JLPT 语法 Bot` 轻量巩固池（旅途 1 轮 2 题 · 与 App《今日新语法》100% 一致）"
+                gram_r1_head = "### 今日唯一轮（今日 1 条新语法，1 道接续填空 + 1 道二选一辨析，共 2 题）"
+                gram_r2_head = "### 备用复习参考（旅途轻装不额外开第 2 轮）"
+            else:
+                cadence_txt = (
+                    "轻装可持续常态（周一/四/五/六/日）：全天仅 2 轮（约 3 分钟）：上午词汇 Bot 1 轮 6 题（4 汉字读音 + 2 纯假名副词）；"
+                    "晚间语法 Bot 1 轮 4 题（2 题紧扣今日 1 条新语法 + 2 题复查近日巩固与红语法）。"
+                    "（每周二、周三最忙日自动缩至全天仅 1 轮 5 题保手感）"
+                )
+                vocab_sec_head = f"## 三、 今日 `3. JLPT 词汇 Bot` 优先抽查池（{len(n2_reading_targets)} 词 · 上午 1 轮 6 题）"
+                gram_sec_head = "## 四、 今日 `1. JLPT 语法 Bot` 晚间巩固池（晚间 1 轮 4 题 · 与 App《今日新语法》100% 一致）"
+                gram_r1_head = "### 今日新语法（1 条，1 道接续填空 + 1 道二选一辨析，共 2 题）"
+                gram_r2_head = "### 近日巩固与红语法回访（共 2 题）"
+        elif is_busy_wd:
             cadence_txt = (
                 f"{weekday_zh or '周二/周三'}最忙轻触日（少一些但仍要碰）：词汇 Bot 今天仅推 1 轮 6 题（4 汉字读音 + 2 纯假名副词，约 2 分钟），"
                 "语法 Bot 今天仅推 1 轮 2 题（紧扣当日 1 条新语法），轻触不断档、绝不连发刷屏。"
@@ -1647,14 +1719,31 @@ def write_cloud_grok_brief(state: dict) -> None:
             f"  - `{it['word']}`（{it['src']} | 规律提示：{it['rule']}）"
             for it in n2_reading_targets
         ] or ["  - `懸念`、`傾向`、`撤退`、`象徴`、`不採算`、`納得`、`予算`、`実施`"]
-        gram_bullets = [
-            f"  - `{g['point']}`：{g['meaning']}" + (f"（接续：{g['hook']}）" if g["hook"] else "")
-            for g in formatted_light_grammar
-        ] or ["  - `〜ざるを得ない`：心里不情愿但客观形势逼着不得不做", "  - `〜わけにはいかない`：顾及情理责任不能这么做"]
+        if is_restart_ramp:
+            gram_bullets = ["  - （重启热身 12/22 至 12/25 暂不推新语法，把 100% 心力留给找回手感）"]
+        else:
+            gram_bullets = [
+                f"  - `{g['point']}`：{g['meaning']}" + (f"（接续：{g['hook']}）" if g["hook"] else "")
+                for g in formatted_light_grammar
+            ] or ["  - `〜ざるを得ない`：心里不情愿但客观形势逼着不得不做"]
         rev_gram_bullets = [
             f"  - `{g['point']}`：{g['meaning']}" + (f"（接续：{g['hook']}）" if g["hook"] else "")
             for g in formatted_review_grammar
         ]
+        if is_lighter_sched:
+            _redline_txt = (
+                "- **总导演定位红线（铁律）**：Antigravity + 手机 App 负责唯一打卡圆相、总账、听写精听与随身听；ChatGPT（未来 Gemini）负责围绕当日 1 条新语法 5 分钟全程 N3〜N5 简单日语轻聊；**Grok 轻装可持续节奏：常态每天仅 2 轮（上午词汇 1 轮 6 题 + 晚间语法 1 轮 4 题，全天约 3 分钟），每周二、周三最忙轻触日缩至全天仅 1 轮 5 题，重启热身（12/22 至 12/25）仅推 1 轮 5 词且语法暂休 3 天，一次一题、绝不刷屏、严禁 200 字长阅读与偏难怪题。**"
+            )
+            _bot1_line = "- **✅ 主力激活 ① `3. JLPT 词汇 Bot`**：常态（周一/四/五/六/日）上午 **1 轮 6 题**（`09:00 PT`，约 2 分钟）；**重启热身（12/22 至 12/25）、欧洲旅途（12/26 至 01/09）与周二/周三轻触日仅推 1 轮 5 题（周二周三为 3 词 + 2 语法）**。固定配比「汉字精准平假名读音（70%，抓长音/促音/清浊音，答完一句话用普通话/粤语/上海话音读规律点破，题干严禁标假名）」+「纯假名副词与复合动词一秒画面（30%）」。严禁考中文一眼看懂的汉字字义。"
+            _bot2_line = "- **✅ 主力激活 ② `1. JLPT 语法 Bot`**：常态（周一/四/五/六/日）晚间 **1 轮 4 题**（`19:30 PT`，2 题紧扣当日 1 条新语法 + 2 题复查近日巩固与红语法）；欧洲旅途（12/26 至 01/09）仅推 **1 轮 2 题**；周二/周三并入唯一轻触轮（2 题）；**重启热身（12/22 至 12/25）暂休 3 天**。**严禁出 200 字长阅读与复杂易混四选一难题**。"
+            _stage1_line = "1. **阶段一 · 轻装重启与筑基清坑期（2026-12 至 2027-02）**：`12/22 至 12/25` 重启热身仅推 1 轮 5 词；`12/26 至 01/09` 欧洲旅途每天词汇 1 轮 5 题 + 语法 1 轮 2 题；`01/10` 回旧金山后每天仅 2 轮（上午词汇 6 题 + 晚间语法 4 题），周二周三仅 1 轮 5 题保手感。"
+        else:
+            _redline_txt = (
+                "- **总导演定位红线（铁律）**：Antigravity + 手机 App 负责唯一打卡圆相、总账、听写精听与随身听；ChatGPT（未来 Gemini）负责全程 N3〜N5 简单日语互动/走路聊深挖新语法；**Grok 常态负责每天 3 轮词读音与假名副词快抽 + 每天 2 轮语法微测巩固（与 App《今日新语法》100% 同源对齐），每周二、周三最忙轻触日自动减为词汇 1 轮 6 题 + 语法 1 轮 2 题保手感不断档，一次一题、节奏明快，严禁 200 字长阅读与偏难怪题。**"
+            )
+            _bot1_line = "- **✅ 主力激活 ① `3. JLPT 词汇 Bot`**：常态（周一/四/五/六/日）每天 **3 轮**（`09:00 / 14:00 / 19:00 PT`），每轮 **6 到 8 题**（约 2 到 3 分钟，全天 **18 到 24 题**）；**每周二、周三最忙轻触日仅推 1 轮 6 题**（旅途期 1 轮 5 题）。固定配比「汉字精准平假名读音（70%，抓长音/促音/清浊音，答完一句话用普通话/粤语/上海话音读规律点破，题干严禁标假名）」+「纯假名副词与复合动词一秒画面（30%）」。严禁考中文一眼看懂的汉字字义。"
+            _bot2_line = "- **✅ 主力激活 ② `1. JLPT 语法 Bot`**：常态（周一/四/五/六/日）每天 **2 轮**（`11:30 / 20:00 PT`），每轮 **3 到 4 题**（约 2 到 3 分钟，全天 **6 到 8 题**）；**每周二、周三最忙轻触日与旅途期均仅推 1 轮 2 题**（紧扣当日 1 条新语法）。午间轮紧扣与 App《今日新语法》完全一致的当日新语法（先 2 句画面与接续，再出短句接续填空与轻快二选一辨析）；晚间轮复查今日巩固复习与近 3 天红语法。**严禁出 200 字长阅读与复杂易混四选一难题**。"
+            _stage1_line = "1. **阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）**：清完 N3 遗留高频读音坑 + N2 高频职场财经词与纯假名副词；常态每日 2 轮紧扣新语法与近日巩固，每周二、周三最忙日自动降为词汇 1 轮 6 题 + 语法 1 轮 2 题，`12/14 至 01/09` 欧洲旅途非周二三切为词汇 1 轮 5 题 + 语法 1 轮 2 题。"
         lines = [
             "# JLPT N2 总导演云端实时指令单 · Grok 高频快抽执行版（Zero-PII Cloud Live Brief）",
             "",
@@ -1662,14 +1751,14 @@ def write_cloud_grok_brief(state: dict) -> None:
             f"- **当前所属阶段**：{n2_stage_name}",
             f"- **今日推送节律**：{cadence_txt}",
             f"- **云端自动合流更新时间**：`{brief_obj['updated_at']}`",
-            "- **总导演定位红线（铁律）**：Antigravity + 手机 App 负责唯一打卡圆相、总账、听写精听与随身听；ChatGPT（未来 Gemini）负责全程 N3〜N5 简单日语互动/走路聊深挖新语法；**Grok 常态负责每天 3 轮词读音与假名副词快抽 + 每天 2 轮语法微测巩固（与 App《今日新语法》100% 同源对齐），每周二、周三最忙轻触日自动减为词汇 1 轮 6 题 + 语法 1 轮 2 题保手感不断档，一次一题、节奏明快，严禁 200 字长阅读与偏难怪题。**",
+            _redline_txt,
             "",
             "## 一、 Grok N2 四大硬目标（2026-12-06 至 2027-07-04）",
             *[f"- {t}" for t in grok_targets],
             "",
             "## 二、 Grok N2 编制定案（2 主力激活 + 3 休眠减法 + 1 后台回流）",
-            "- **✅ 主力激活 ① `3. JLPT 词汇 Bot`**：常态（周一/四/五/六/日）每天 **3 轮**（`09:00 / 14:00 / 19:00 PT`），每轮 **6 到 8 题**（约 2 到 3 分钟，全天 **18 到 24 题**）；**每周二、周三最忙轻触日仅推 1 轮 6 题**（旅途期 1 轮 5 题）。固定配比「汉字精准平假名读音（70%，抓长音/促音/清浊音，答完一句话用普通话/粤语/上海话音读规律点破，题干严禁标假名）」+「纯假名副词与复合动词一秒画面（30%）」。严禁考中文一眼看懂的汉字字义。",
-            "- **✅ 主力激活 ② `1. JLPT 语法 Bot`**：常态（周一/四/五/六/日）每天 **2 轮**（`11:30 / 20:00 PT`），每轮 **3 到 4 题**（约 2 到 3 分钟，全天 **6 到 8 题**）；**每周二、周三最忙轻触日与旅途期均仅推 1 轮 2 题**（紧扣当日 1 条新语法）。午间轮紧扣与 App《今日新语法》完全一致的当日新语法（先 2 句画面与接续，再出短句接续填空与轻快二选一辨析）；晚间轮复查今日巩固复习与近 3 天红语法。**严禁出 200 字长阅读与复杂易混四选一难题**。",
+            _bot1_line,
+            _bot2_line,
             "- **⏸️ 休眠减负**：`2. JLPT 单词变形 Bot`、`4. JLPT 听力 Bot`、`5. JLPT 日本文化 Bot` 全部休眠，不刷屏、不制造多头欠账。",
             "- **🔄 后台协调 `0. JLPT 群`**：早 `07:30 PT` 读取本指令单分发给 2 个激活 Bot；晚 `20:45 PT` 汇总当日读错词与语法战绩回流总账。",
             "",
@@ -1688,7 +1777,7 @@ def write_cloud_grok_brief(state: dict) -> None:
             f"- **🔁 近 14 天 Grok 战绩回流**：稳过 {len(grok_sum_live.get('ok') or [])} 项 | 待补优先复抽 {join_or_none((grok_sum_live.get('weak') or [])[-10:])}",
             "",
             "## 五、 210 天三阶段 Grok 演进路线（2026-12-06 至 2027-07-04）",
-            "1. **阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）**：清完 N3 遗留高频读音坑 + N2 高频职场财经词与纯假名副词；常态每日 2 轮紧扣新语法与近日巩固，每周二、周三最忙日自动降为词汇 1 轮 6 题 + 语法 1 轮 2 题，`12/14 至 01/09` 欧洲旅途非周二三切为词汇 1 轮 5 题 + 语法 1 轮 2 题。",
+            _stage1_line,
             "2. **阶段二 · 易混读音与耳聋词狙击期（2027-03 至 2027-05）**：专打手机 App 听写精听与随身听点出来的真实耳聋词 + 长短音/浊音对立词；晚间轮加入近似 N2 句型轻快二选一对比，每周二、周三继续保持 1 轮轻触不断档。",
             "3. **阶段三 · 考前 30 天轻快保温期（2027-06 至 2027-07-04）**：只抽历史顽固读音红名单与高频接续快闪，把主要精力留给真题模考。",
             "",

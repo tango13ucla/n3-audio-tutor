@@ -845,6 +845,7 @@ except Exception:
         "days_to_exam": int(live_state.get("days_left", 14)),
         "n2_day": 0,
         "is_travel_floor": False,
+        "is_restart_ramp": False,
         "is_busy_weekday": False,
         "weekday_zh": "",
         "target_score": 120,
@@ -854,6 +855,7 @@ track_label = str(_phase_info.get("track_label") or "N3")
 exam_date_str = str(_phase_info.get("exam_date") or "2026-12-06")
 n2_day_idx = int(_phase_info.get("n2_day") or 0)
 is_travel_floor = bool(_phase_info.get("is_travel_floor"))
+is_restart_ramp = bool(_phase_info.get("is_restart_ramp") or tutor_prefs.is_restart_ramp(day=plan_date_str))
 is_busy_weekday = bool(tutor_prefs.is_busy_weekday(MEMORY_PREFS, day=plan_date_str))
 weekday_zh = str(_phase_info.get("weekday_zh") or "")
 MIN_REAL_TS = 1_700_000_000
@@ -3080,7 +3082,7 @@ _n2g_pts_today = [
     if _pt_d.get("subject") == "语法" and (_pt_d.get("is_new_n2") or str(_pt_d.get("id") or "").startswith("N2G-"))
 ]
 _primary_new_pts = [_p for _p in _n2g_pts_today if _p.get("is_today_new_grammar")]
-if not _primary_new_pts:
+if not _primary_new_pts and not is_restart_ramp:
     _primary_new_pts = _n2g_pts_today[:2]
 _primary_new_ids = {str(_p.get("id") or "") for _p in _primary_new_pts}
 for _pt_d in _primary_new_pts:
@@ -3104,14 +3106,23 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 12:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v164"
+SW_CACHE_NAME = "n3-studio-tutor-v165"
 if plan_date_str <= "2027-02-28":
-    _grok_stage_lbl = "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）"
+    _grok_stage_lbl = "阶段一 · 轻装重启与筑基清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
     _grok_stage_lbl = "阶段二 · 易混读音与耳聋词狙击期（2027-03 至 2027-05）"
 else:
     _grok_stage_lbl = "阶段三 · 考前 30 天轻快保温期（2027-06 至 2027-07-04）"
-if is_busy_weekday:
+if is_restart_ramp:
+    _grok_cadence_lbl = "重启热身：仅 1 轮 5 词（语法暂休 3 天）"
+elif plan_date_str >= "2026-12-22":
+    if is_busy_weekday:
+        _grok_cadence_lbl = f"{weekday_zh or '周二/周三'}轻触：全天 1 轮 5 题（3 词 + 2 语法）"
+    elif is_travel_floor:
+        _grok_cadence_lbl = "欧洲旅途轻量：词汇 1 轮 5 题 + 语法 1 轮 2 题"
+    else:
+        _grok_cadence_lbl = "轻装常态：上午词汇 1 轮 6 题 + 晚间语法 1 轮 4 题"
+elif is_busy_weekday:
     _grok_cadence_lbl = f"{weekday_zh or '周二/周三'}轻触：词汇 1 轮 6 题 + 语法 1 轮 2 题"
 elif is_travel_floor:
     _grok_cadence_lbl = "欧洲旅途轻量：词汇 1 轮 5 题 + 语法 1 轮 2 题"
@@ -3123,6 +3134,8 @@ director_brief_payload = {
     "n2_day": n2_day_idx,
     "exam_date": exam_date_str,
     "days_to_exam": _days_to_exam,
+    "is_restart_ramp": is_restart_ramp,
+    "is_travel_floor": is_travel_floor,
     "is_busy_weekday": is_busy_weekday,
     "weekday_zh": weekday_zh,
     "new_grammar": _dir_new_grammar,
@@ -3142,6 +3155,7 @@ payload = json.dumps({
     "phase": active_phase,
     "track_label": track_label,
     "n2_day": n2_day_idx,
+    "is_restart_ramp": is_restart_ramp,
     "is_travel_floor": is_travel_floor,
     "is_busy_weekday": is_busy_weekday,
     "weekday_zh": weekday_zh,
@@ -21586,7 +21600,7 @@ function submitDictationGrade(isCorrect, peeked, diag, target, summaryItems) {
     const nextMs = applyMasteryAction(p.point_key, p.point, hadWrongToday ? "recover" : "pass", ps.greenAt);
     syncBackendRecord(p, q.id, choiceTag, true, false, nextMs, ps.greenAt);
   } else {
-    ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1);
+    ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1, (A.resetAt || 0) + 1);
     ps.greenAt = 0;
     ps.status = "learning";
     ps.wrongCount = (ps.wrongCount || 0) + 1;
@@ -30518,7 +30532,7 @@ function revealWithoutGuess() {
   const stamp = nowUnixSec();
   const p = getPointById(curPointId);
   const ps = A.pts[p.id];
-  ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1);
+  ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1, (A.resetAt || 0) + 1);
   ps.greenAt = 0;
   ps.status = "learning";
   ps.wrongCount = (ps.wrongCount || 0) + 1;
@@ -30646,7 +30660,7 @@ function submitAnswer(val) {
       syncBackendRecord(p, activeQuizObj.id, val, true, false, nextMs, ps.greenAt);
     }
   } else {
-    ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1);
+    ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1, (A.resetAt || 0) + 1);
     ps.greenAt = 0;
     ps.status = "learning";
     ps.wrongCount = (ps.wrongCount || 0) + 1;
@@ -30697,7 +30711,7 @@ function advanceNext(forceRetestCurrent) {
     const stamp = nowUnixSec();
     const p = getPointById(curPointId);
     const ps = A.pts[curPointId];
-    ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1);
+    ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1, (A.resetAt || 0) + 1);
     ps.greenAt = 0;
     ps.status = "learning";
     ps.passStreak = 0;
@@ -31118,7 +31132,8 @@ function renderTodayGrammarMetaBtnHTML() {
   const gm = getTodayGrammarSummaryMeta();
   if (!gm.hasAny) return "";
   const cnt = gm.newList.length || gm.revList.length;
-  return `<button type="button" class="meta-gram-btn${gm.hasUnseen ? " has-new" : ""}" id="quiz-new-gram-btn" onclick="openTodayGrammarSheet(event)">${gm.hasUnseen ? '<span class="mg-dot" aria-hidden="true"></span>' : ""}<span>今日新语法 ${cnt} ›</span></button>`;
+  const lbl = gm.newList.length ? `今日新语法 ${cnt} ›` : `今日巩固 ${cnt} ›`;
+  return `<button type="button" class="meta-gram-btn${gm.hasUnseen ? " has-new" : ""}" id="quiz-new-gram-btn" onclick="openTodayGrammarSheet(event)">${gm.hasUnseen ? '<span class="mg-dot" aria-hidden="true"></span>' : ""}<span>${lbl}</span></button>`;
 }
 
 function renderTutor() {
@@ -32048,7 +32063,9 @@ function getMergedExtAiContext() {
 
 function buildDirectorPromptText(kind, focusGrammarOpt) {
   const db = DATA.director_brief || {};
-  const gList = Array.isArray(db.new_grammar) ? db.new_grammar : [];
+  const gList = (Array.isArray(db.new_grammar) && db.new_grammar.length)
+    ? db.new_grammar
+    : (Array.isArray(db.review_grammar) ? db.review_grammar : []);
   const gramNames = focusGrammarOpt
     ? [focusGrammarOpt, ...gList.map(x => x.point).filter(x => x && x !== focusGrammarOpt)].slice(0, 2)
     : gList.map(x => x.point).filter(Boolean).slice(0, 2);
@@ -32099,11 +32116,14 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
       "2. 1回1問だけ問いかけ、私の答えに合わせて角度を変えて深掘りする。弱点の漢字語も会話やミニUIカードに混ぜて読み方を自然に確認する。"
     ].join("\n");
   }
+  const isRestartDay = !!(DATA.is_restart_ramp || db.is_restart_ramp);
   const isBusyDay = !!(DATA.is_busy_weekday || db.is_busy_weekday);
   const busyWdLbl = String(DATA.weekday_zh || db.weekday_zh || "周二/周三");
-  const busyJpLine = isBusyDay
-    ? "今日は忙しい曜日なので、5分ほどの軽めレッスンで1つだけテンポよく進めよう。"
-    : "";
+  const busyJpLine = isRestartDay
+    ? "今日は旅行明けのリハビリ期間なので、新文法は増やさず、5分以内で楽しく復習しよう。"
+    : (isBusyDay
+      ? "今日は忙しい曜日なので、3〜5分ほどの軽めレッスンで1つだけテンポよく進めよう。"
+      : "");
 
   if (kind === "gpt_voice") {
     return [
@@ -32121,10 +32141,19 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
   if (kind === "grok") {
     const revNames = (Array.isArray(db.review_grammar) ? db.review_grammar : []).map(x => x.point).filter(Boolean).slice(0, 2);
     const revTxt = revNames.length ? `；顺带复查近日巩固语法：${revNames.join("、")}` : "";
+    if (isRestartDay) {
+      return [
+        "今天是旅行后重启热身日，来一轮 90 秒极简找手感的词汇快抽（仅 5 题，绝对不要出难题、不要出语法、不要出长阅读、每次只出一题）：",
+        `只抽 5 个词的精确平假名读音与纯假名副词画面（抓长音、促音、清浊音，答完一句话用音读规律点破，题干禁标假名）：${wordsTxt}。`,
+        "结束时只用 2 行告诉我哪几个最虚，并附下面一行同步回总导演或写入 Google Doc「" + logDoc + "」：",
+        "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
+        "直接出第 1 题！"
+      ].join("\n");
+    }
     if (isBusyDay) {
       return [
-        `今天是${busyWdLbl}最忙轻触日，来一轮 1 到 2 分钟轻快保手感的日语快抽（共 6 题，绝对不要出难题、不要出长阅读、每次只出一题）：`,
-        `先抽 4 个词的精确平假名与纯假名副词画面（抓长音、促音、清浊音，答完一句话用音读规律点破，题干禁标假名）：${wordsTxt}。`,
+        `今天是${busyWdLbl}最忙轻触日，来一轮 90 秒轻快保手感的日语快抽（共 5 题，绝对不要出难题、不要出长阅读、每次只出一题）：`,
+        `先抽 3 个词的精确平假名与纯假名副词画面（抓长音、促音、清浊音，答完一句话用音读规律点破，题干禁标假名）：${wordsTxt}。`,
         `最后出 2 道轻快语法微测，紧扣今天这 1 条新语法：${gramNames[0] || "〜ざるを得ない"}（先晃一眼画面与接续，再出短句填空或二选一）。`,
         "结束时只用 2 行告诉我哪几个最虚，并附下面一行同步回总导演或写入 Google Doc「" + logDoc + "」：",
         "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
@@ -32132,9 +32161,9 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
       ].join("\n");
     }
     return [
-      "来一轮 2 到 3 分钟节奏明快的日语快抽（6 到 8 题，绝对不要出难题、不要出长阅读、每次只出一题等我答完再出下一题）：",
+      "来一轮 2 分钟节奏明快的日语快抽（5 到 6 题，绝对不要出难题、不要出长阅读、每次只出一题等我答完再出下一题）：",
       `重点抽查这批高频词的精确平假名与纯假名副词画面（抓长音、促音、清浊音，答完一句话用普通话/粤语/上海话音读规律点破，题干严禁标假名）：${wordsTxt}。`,
-      `后半段穿插 2 到 3 道语法微测，紧扣今天的新语法：${gramNames.join("、") || "〜ざるを得ない"}${revTxt}（先晃一眼画面与接续，再出短句填空或二选一辨析）。`,
+      `后半段穿插 2 道语法微测，紧扣今天的新语法：${gramNames.join("、") || "〜ざるを得ない"}${revTxt}（先晃一眼画面与接续，再出短句填空或二选一辨析）。`,
       "结束时只用 3 行告诉我哪几个词或语法最虚，并严格附下面一行方便同步回总导演或写入 Google Doc「" + logDoc + "」：",
       "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
       "直接出第 1 题！"
@@ -32142,30 +32171,30 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
   }
   if (kind === "grok_plan") {
     const liveUrl = db.grok_live_brief_url || "https://tango13ucla.github.io/n3-audio-tutor/grok_daily_brief.md";
-    const stageStr = db.grok_stage || "阶段一 · 筑基与读音清坑期（2026-12 至 2027-02）";
+    const stageStr = db.grok_stage || "阶段一 · 轻装重启与筑基清坑期（2026-12 至 2027-02）";
     return [
-      "你是我的 JLPT N2（2027 年 7 月 4 日考期）高频碎片实战守门员，听从总导演（Antigravity + 手机 App）统一调度。",
+      "你是我的 JLPT N2（2027 年 7 月 4 日考期）轻量碎片实战守门员，听从总导演（Antigravity + 手机 App）统一调度。",
       "",
       "【分工红线，必须死守】",
-      "1. 唯一打卡圆相、总账、听写精听与随身听归手机 App；每天走路 8 到 10 分钟全程 N3〜N5 简单日语深挖新语法归 ChatGPT（未来 Gemini）。",
-      "2. 你的核心职责是「常态每天 3 轮词读音与假名副词快抽 + 每天 2 轮今日新语法与近日红点巩固微测；每周二、周三最忙轻触日自动减为词汇 1 轮 6 题 + 语法 1 轮 2 题保手感不断档」。保持节奏明快、一次一题，绝对不要出难题、严禁 200 字长阅读、严禁抢着深讲新语法或叠楼催更。",
+      "1. 唯一打卡圆相、总账、听写精听与随身听归手机 App；围绕当日 1 条新语法走路轻聊 5 分钟全程 N3〜N5 简单日语归 ChatGPT（未来 Gemini）。",
+      "2. 你的核心职责是「轻装可持续快抽：常态每天仅 2 轮（上午词汇 1 轮 6 题 + 晚间语法 1 轮 4 题，全天约 3 分钟）；每周二、周三最忙轻触日缩至全天仅 1 轮 5 题（3 词 + 2 语法）；重启热身期（12/22 至 12/25）仅推 1 轮 5 词且语法暂休 3 天」。一次一题、绝不刷屏、绝对不要出难题、严禁 200 字长阅读与叠楼催更。",
       "",
       "【给你的四大硬目标（210 天清零指标）】",
       "1. 清零 600+ 高频汉字读音盲区：专治我看汉字会猜意思但读音发虚的 N3 遗留与 N2 职场财经词，练到看字 1 秒报出精确平假名（抓长音/促音/清浊音），跨 3 天稳过立刻移出词池。",
-      "2. 48 小时清剿手机 App 耳聋词：我在手机 App 听写精听与随身听里点出的卡壳词，次日进你的当日词池，48 小时内连抽 2 到 3 轮打熟。",
+      "2. 48 小时清剿手机 App 耳聋词：我在手机 App 听写精听与随身听里点出的卡壳词，次日进你的当日词池，48 小时内连抽打熟。",
       "3. 250+ 纯假名副词与复合动词 1 秒出画面：每轮固定配比 30%，专门抽查不能靠汉字猜意思的高频纯假名副词与复合动词。",
-      "4. 零负担保鲜 150 条新 N2 语法：100% 对齐手机 App《今日新语法》唯一清单，常态午间巩固当日 2 条新语法、晚间复查 2 到 3 条近日复习/红语法；每周二、周三轻触日仅巩固当日 1 条新语法（短句接续填空 + 轻快二选一辨析），绝对不要出易混四选一长难题。",
+      "4. 零负担保鲜 150 条新 N2 语法：100% 对齐手机 App《今日新语法》唯一清单，常态晚间 1 轮 4 题巩固当日 1 条新语法与近日红点（短句接续填空 + 轻快二选一辨析），绝对不要出易混四选一长难题。",
       "",
       "【编制与每日节奏（2 主力激活 + 3 休眠）】",
-      "- 主力激活「3. JLPT 词汇 Bot」：常态每天 3 轮（09:00 / 14:00 / 19:00 PT），每轮 6 到 8 题（约 2 到 3 分钟，全天 18 到 24 题；70% 汉字精准平假名读音 + 30% 纯假名副词与复合动词；题干严禁标假名，答完用普通话/粤语/上海话音读规律一句话点破，严禁考汉字字义）。",
-      "- 主力激活「1. JLPT 语法 Bot」：常态每天 2 轮（11:30 / 20:00 PT），每轮 3 到 4 题（约 2 到 3 分钟，全天 6 到 8 题；午间轮紧扣今日新语法 2 条，晚间轮复查今日巩固与近 3 天红语法）。",
-      "- 每周二、周三最忙轻触日：自动切为词汇每天 1 轮 6 题 + 语法每天 1 轮 2 题（紧扣当日 1 条新语法），少一些但每天都要碰，绝不刷屏催更。",
+      "- 主力激活「3. JLPT 词汇 Bot」：常态（周一/四/五/六/日）上午仅推 1 轮 6 题（09:00 PT，约 2 分钟；70% 汉字精准平假名读音 + 30% 纯假名副词与复合动词；题干严禁标假名，答完用普通话/粤语/上海话音读规律一句话点破，严禁考汉字字义）。",
+      "- 主力激活「1. JLPT 语法 Bot」：常态（周一/四/五/六/日）晚间仅推 1 轮 4 题（19:30 PT，2 题紧扣当日 1 条新语法 + 2 题复查近日巩固与红语法）；重启热身期（12/22 至 12/25）暂休 3 天。",
+      "- 每周二、周三最忙轻触日：全天仅推 1 轮 5 题（3 词 + 2 语法），少一些但每天都要碰，绝不刷屏催更。",
       "- 全部休眠：单词变形 Bot、听力 Bot、日本文化 Bot 暂停推送，绝不刷屏。",
-      "- 欧洲旅途轻量期（2026-12-14 至 2027-01-09）：自动切为词汇每天 1 轮 5 题 + 语法每天 1 轮 2 题，绝不叠楼催更。",
+      "- 重启热身期（2026-12-22 至 2026-12-25）：仅推 1 轮 5 词热身；欧洲旅途轻保鲜期（2026-12-26 至 2027-01-09）：词汇 1 轮 5 题 + 语法 1 轮 2 题，绝不叠楼催更。",
       "",
       "【210 天三阶段演进】",
       `- 当前阶段：${stageStr}`,
-      "- 阶段一（2026-12 至 2027-02）：清完 N3 遗留读音坑 + N2 第一批高频职场财经词与纯假名副词；常态每日 2 轮紧扣新语法与近日巩固，周二周三保持 1 轮轻触。",
+      "- 阶段一（2026-12 至 2027-02）：先轻装重启找回手感，再以每天仅 2 轮稳步清完 N3 遗留读音坑 + N2 高频职场财经词与纯假名副词，周二周三保持 1 轮轻触。",
       "- 阶段二（2027-03 至 2027-05）：狙击手机 App 真实耳聋词 + 长短音浊音对立词；晚间轮加入近义 N2 句型轻快二选一对比。",
       "- 阶段三（2027-06 至 2027-07-04）：专抽顽固读音红名单与高频接续快闪，把主要精力留给真题模考。",
       "",
@@ -32174,7 +32203,7 @@ function buildDirectorPromptText(kind, focusGrammarOpt) {
       `- 每天晚 20:45 PT（或每轮结束）输出下面这一行，并同步写入 Google Doc「${logDoc}」：`,
       "[N2诊断] 稳过: ... | 待补: ... | 读音坑: ...",
       "",
-      "收到后请只用 3 行确认已切换为 N2 节奏（含周二周三轻触日），并列出今天第 1 轮准备先抽的词汇与语法。"
+      "收到后请只用 3 行确认已切换为 N2 轻装重启节奏，并列出今天准备先抽的词汇。"
     ].join("\n");
   }
   return [
@@ -32387,7 +32416,11 @@ function renderTodayGrammarSheetBody() {
     ? `<div class="ng-rev-line" id="ng-rev-line"><span class="ng-rev-lbl">今日复习</span><span class="ng-rev-items" lang="ja">${revList.map(x => `<span class="ng-part">${escapeHtml(x.point || "")}</span>`).filter(Boolean).join(" · ")}</span></div>`
     : "";
   const totalN2 = (DATA.mastery && DATA.mastery.grammar && DATA.mastery.grammar.counts && DATA.mastery.grammar.counts.total) || 190;
-  const metaPrefix = (DATA.is_busy_weekday && DATA.weekday_zh) ? `${DATA.weekday_zh}轻触` : `N2 第 ${db.n2_day || 1} 天`;
+  const metaPrefix = DATA.is_restart_ramp
+    ? "重启热身 · 巩固复习"
+    : ((DATA.is_busy_weekday && DATA.weekday_zh)
+      ? `${DATA.weekday_zh}轻触`
+      : (DATA.is_travel_floor ? "旅途轻保鲜" : `N2 第 ${db.n2_day || 1} 天`));
   const metaTxt = (!isRevFallback && newList.length && revList.length)
     ? `${metaPrefix} · ${newList.length} 新 + ${revList.length} 复习`
     : metaPrefix;
@@ -32511,7 +32544,9 @@ function openDirectorBridgeSheet(ev, focusGrammarOpt) {
   const content = document.getElementById("modal-content");
   if (!modal || !content) return;
   const db = DATA.director_brief || {};
-  const gNames = (db.new_grammar || []).map(x => x.point).filter(Boolean);
+  const hasNewGram = Array.isArray(db.new_grammar) && db.new_grammar.length > 0;
+  const gSrc = hasNewGram ? db.new_grammar : (Array.isArray(db.review_grammar) ? db.review_grammar : []);
+  const gNames = gSrc.map(x => String((x && x.point) || "").split(/\s*[/／]\s*/)[0].trim()).filter(Boolean);
   const focusList = focusGrammarOpt ? [focusGrammarOpt, ...gNames.filter(x => x !== focusGrammarOpt)].slice(0, 2) : gNames;
   const extCtx = getMergedExtAiContext();
   const focusArg = focusGrammarOpt ? `, '${escapeHtml(focusGrammarOpt)}'` : "";
@@ -32527,14 +32562,18 @@ function openDirectorBridgeSheet(ev, focusGrammarOpt) {
   const gramChipsHTML = (focusList.length ? focusList : ["〜ざるを得ない", "〜わけにはいかない"])
     .map(g => `<span class="dir-gram-chip" lang="ja">${escapeHtml(g)}</span>`)
     .join("");
+  const dirMetaLbl = DATA.is_restart_ramp
+    ? `重启热身 · N2 第 ${db.n2_day || 1} 天`
+    : `N2 第 ${db.n2_day || 1} 天`;
+  const dirGramBannerLbl = hasNewGram ? "今日新语法" : "今日巩固";
   content.innerHTML = `
     <div class="dir-sheet-head">
       <h3 class="dir-sheet-title">外脑</h3>
-      <span class="dir-sheet-meta">N2 第 ${db.n2_day || 1} 天</span>
+      <span class="dir-sheet-meta">${dirMetaLbl}</span>
     </div>
     <button type="button" class="dir-gram-banner" id="dir-open-grammar-btn" onclick="openTodayGrammarSheet(event)">
       <div class="dir-gram-banner-top">
-        <span class="dir-gram-banner-lbl">今日新语法</span>
+        <span class="dir-gram-banner-lbl">${dirGramBannerLbl}</span>
         <span class="dir-gram-banner-cta">打开 ›</span>
       </div>
       <div class="dir-gram-chips">${gramChipsHTML}</div>
@@ -33658,7 +33697,7 @@ function curateVocabBatch(limitCnt) {
   applyMasteryOverrides();
   const maxN = Math.max(1, limitCnt || VOCAB_BATCH_SIZE);
   const rawFastQuota = Math.max(0, Number(DATA.vocab_fast_screen_quota || 0));
-  const fastQuota = (maxN >= 12 && rawFastQuota > 0) ? Math.min(rawFastQuota, Math.floor(maxN * 0.4)) : 0;
+  const fastQuota = (maxN >= 8 && rawFastQuota > 0) ? Math.min(rawFastQuota, Math.floor(maxN * 0.4)) : 0;
   const deepCap = Math.max(1, maxN - fastQuota);
   const vItems = (DATA.mastery && DATA.mastery.vocab && DATA.mastery.vocab.items) ? DATA.mastery.vocab.items : [];
   const byKey = getVocabMasteryLookup();
@@ -33697,8 +33736,8 @@ function curateVocabBatch(limitCnt) {
   }
 
   // 0) True FSRS Long-Lag Mastered Refresher (Ye et al. FSRS / Cepeda et al. 2008):
-  //    Reserve up to 3 slots (2 on travel, 1 on Tue/Wed light-touch) for mastered 3/3 words whose FSRS due <= today!
-  if (deepCap >= 10) {
+  //    Reserve up to 3 slots (2 on travel/normal lighter, 1 on restart/Tue-Wed) for mastered 3/3 words whose FSRS due <= today!
+  if (deepCap >= 6) {
     const staleDone = [];
     vItems.forEach(it => {
       const eff = getEffectiveMastery(it.key, it.name);
@@ -34935,7 +34974,7 @@ function triggerVocabAction(dir) {
     const _quizAlreadyDoneM = computeDaily120Metrics().quizDone;
     if (card.pointId && A.pts[card.pointId] && !_quizAlreadyDoneM) {
       const ps = A.pts[card.pointId];
-      ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1);
+      ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1, (A.resetAt || 0) + 1);
       ps.status = "learning";
       ps.dueStep = A.step + 2;
       recomputeStatusesFromCRDT(A);
@@ -35862,7 +35901,7 @@ function commitVocabVoiceOutcome(card, isOk, spkLabel, deferQueueAdvance) {
     const _quizAlreadyDoneV = computeDaily120Metrics().quizDone;
     if (card.pointId && A.pts[card.pointId] && !_quizAlreadyDoneV) {
       const ps = A.pts[card.pointId];
-      ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1);
+      ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1, (A.resetAt || 0) + 1);
       ps.status = "learning";
       ps.dueStep = A.step + 2;
       recomputeStatusesFromCRDT(A);
@@ -37116,7 +37155,7 @@ function commitQuizVoiceListeningAnswer(choiceVal, isUnsure) {
         syncBackendRecord(p, q.id, choiceVal, true, false, nextMs, ps.greenAt);
       }
     } else {
-      ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1);
+      ps.retestAt = Math.max(stamp, (ps.greenAt || 0) + 1, (A.resetAt || 0) + 1);
       ps.greenAt = 0;
       ps.status = "learning";
       ps.wrongCount = (ps.wrongCount || 0) + 1;
@@ -41607,7 +41646,11 @@ function openDailyResearchSheet() {
   const deckLine = `今日配置：语法 ${sc["语法"] || 0} · 听力 ${sc["听力"] || 0} · 活用 ${sc["活用"] || 0} · 词汇 ${sc["词汇"] || 0} · 记词 ${DATA.vocab_daily_count || 24}`;
   const quizDone = !!(typeof computeDaily120Metrics === "function" && computeDaily120Metrics().quizDone);
 
-  const drBusyTag = (DATA.is_busy_weekday && DATA.weekday_zh) ? ` · ${DATA.weekday_zh}轻触` : "";
+  const drBusyTag = DATA.is_restart_ramp
+    ? " · 重启热身"
+    : ((DATA.is_busy_weekday && DATA.weekday_zh)
+      ? ` · ${DATA.weekday_zh}轻触`
+      : (DATA.is_travel_floor ? " · 旅途轻保鲜" : ""));
   mc.innerHTML = `
     <h3 class="modal-h">每日学习研判</h3>
     <div class="dr-meta">${escapeHtml(dr.plan_date || DATA.plan_date || "")}${escapeHtml(drBusyTag)} · 距 ${escapeHtml(track)} 考剩 ${dLeft} 天</div>
@@ -42287,10 +42330,11 @@ function renderTodayGrammarDashStripHTML() {
     .map(x => String((x && x.point) || "").split(/\s*[/／]\s*/)[0].trim())
     .filter(Boolean)
     .join(" · ");
+  const eyebrowLbl = gm.newList.length ? "今日新语法" : "今日巩固";
   return `
     <button type="button" class="dash-gram-strip" id="dash-today-gram-strip" onclick="openTodayGrammarSheet(event)">
       <div class="dash-gram-left">
-        <span class="dash-gram-eyebrow">今日新语法</span>
+        <span class="dash-gram-eyebrow">${eyebrowLbl}</span>
         <span class="dash-gram-names" lang="ja">${escapeHtml(names)}</span>
       </div>
       <span class="dash-gram-go">›</span>
@@ -46393,7 +46437,7 @@ if (twoChoiceBad15.length > 0) {
 const fourChoiceCnt15 = vm.runInNewContext(`
   DATA.points.filter(p => p.primary && !p.primary.is_listening && (p.primary.choices || []).length >= 4).length
 `, sb);
-const min4Choice15 = vm.runInNewContext('DATA.phase === "exam_day" ? 8 : ((DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") ? (DATA.is_busy_weekday ? 5 : (DATA.is_travel_floor ? 6 : 9)) : (DATA.is_travel_floor ? 15 : 20))', sb);
+const min4Choice15 = vm.runInNewContext('DATA.phase === "exam_day" ? 8 : ((DATA.phase === "n2_climb" || DATA.phase === "n1_sprint") ? ((DATA.is_restart_ramp || DATA.is_busy_weekday) ? 5 : (DATA.is_travel_floor ? 6 : 8)) : (DATA.is_travel_floor ? 15 : 20))', sb);
 if (fourChoiceCnt15 < min4Choice15) {
   throw new Error('Self-test 15 failed: expected >=' + min4Choice15 + ' 4-choice exam cards in deck, got ' + fourChoiceCnt15);
 }
@@ -46686,7 +46730,7 @@ const mockRes22 = vm.runInNewContext(`(() => {
   exitMockSprint();
   return { n, res, htmlOut, mockOutboxCnt: newOb.filter(x => String(x[0] || '').startsWith('MOCK:')).length };
 })()`, sb);
-const minMockN22 = vm.runInNewContext('Math.max(8, Math.min(9, (DATA.points || []).length))', sb);
+const minMockN22 = vm.runInNewContext('(DATA.is_restart_ramp || DATA.is_busy_weekday) ? Math.min(6, (DATA.points || []).length) : (DATA.is_travel_floor ? Math.min(7, (DATA.points || []).length) : Math.max(8, Math.min(9, (DATA.points || []).length)))', sb);
 if (!mockRes22.res || mockRes22.n < minMockN22 || mockRes22.res.scaled < 0 || mockRes22.res.scaled > 180 || mockRes22.mockOutboxCnt < 1 || !mockRes22.htmlOut.includes('错题复盘') || mockRes22.htmlOut.includes('—')) {
   throw new Error('Self-test 22 failed: Mock Sprint 15 execution/diagnosis/outbox check failed: ' + JSON.stringify({ n: mockRes22.n, res: mockRes22.res, ob: mockRes22.mockOutboxCnt }));
 }

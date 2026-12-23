@@ -830,7 +830,7 @@ def save_today_stories(today_str: str, story_ids: list) -> None:
             hist = {"recent_days": {}}
     hist["last_date"] = today_str
     hist["recent_days"][today_str] = list(story_ids)
-    keep_dates = sorted(hist["recent_days"].keys())[-21:]
+    keep_dates = sorted(hist["recent_days"].keys())[-400:]
     hist["recent_days"] = {k: hist["recent_days"][k] for k in keep_dates}
     with open(RADIO_HISTORY_PATH, "w", encoding="utf-8") as f:
         json.dump(hist, f, ensure_ascii=False, indent=2)
@@ -2982,29 +2982,44 @@ async def main():
     _force_regen = os.environ.get("FORCE_RADIO_REGEN") == "1"
     _has_fresh_n2_auto = _phase_info.get("phase") in ("n2_climb", "n1_sprint") and len(_n2_auto_acts) >= 2
 
+    _HIST_PIN_VOL = {
+        "2026-11-27": "uchi18",
+        "2026-11-28": "uchi26",
+        "2026-11-29": "uchi27",
+        "2026-11-30": "uchi28",
+        "2026-12-01": "uchi29",
+        "2026-12-02": "uchi30",
+    }
     pinned_today_ids: list[str] = []
-    if not _force_regen and not _has_fresh_n2_auto and os.path.exists(RADIO_HISTORY_PATH):
-        try:
-            _rh = json.load(open(RADIO_HISTORY_PATH, encoding="utf-8")).get("recent_days") or {}
-            _tids = [str(x) for x in (_rh.get(today_str) or []) if x]
-            if len(_tids) >= 5 and any(x.startswith("uchi") for x in _tids):
-                _clean_tids = [x for x in _tids if not x.startswith("story_") and x in story_by_id]
-                _dom_prefixes = [_uchi_vol_prefix(x) for x in _clean_tids if _uchi_vol_prefix(x)]
-                if _dom_prefixes:
-                    _vpref = _dom_prefixes[0]
-                    _full_vol_objs = [st for st in candidate_pool if _uchi_vol_prefix(st["id"]) == _vpref]
-                    if live_news_story and live_news_story["id"] not in [st["id"] for st in _full_vol_objs]:
-                        if today_str >= "2026-11-28":
-                            _full_vol_objs = [live_news_story] + list(_full_vol_objs)
-                        else:
-                            _full_vol_objs = [live_news_story] + [st for st in _full_vol_objs if not st.get("is_news_slot")]
-                    if live_world_finale_story and live_world_finale_story["id"] not in [st["id"] for st in _full_vol_objs]:
-                        _full_vol_objs = [st for st in _full_vol_objs if not _is_world_finale_story(st)] + [live_world_finale_story]
-                    pinned_today_ids = [st["id"] for st in _full_vol_objs]
+    if not _force_regen and not _has_fresh_n2_auto:
+        _vpref = ""
+        _clean_tids: list[str] = []
+        if os.path.exists(RADIO_HISTORY_PATH):
+            try:
+                _rh = json.load(open(RADIO_HISTORY_PATH, encoding="utf-8")).get("recent_days") or {}
+                _tids = [str(x) for x in (_rh.get(today_str) or []) if x]
+                if len(_tids) >= 5 and any(x.startswith("uchi") for x in _tids):
+                    _clean_tids = [x for x in _tids if not x.startswith("story_") and x in story_by_id]
+                    _dom_prefixes = [_uchi_vol_prefix(x) for x in _clean_tids if _uchi_vol_prefix(x)]
+                    if _dom_prefixes:
+                        _vpref = _dom_prefixes[0]
+            except Exception:
+                _vpref = ""
+                _clean_tids = []
+        if not _vpref and today_str in _HIST_PIN_VOL:
+            _vpref = _HIST_PIN_VOL[today_str]
+        if _vpref:
+            _full_vol_objs = [st for st in candidate_pool if _uchi_vol_prefix(st["id"]) == _vpref]
+            if live_news_story and live_news_story["id"] not in [st["id"] for st in _full_vol_objs]:
+                if today_str >= "2026-11-28":
+                    _full_vol_objs = [live_news_story] + list(_full_vol_objs)
                 else:
-                    pinned_today_ids = _clean_tids
-        except Exception:
-            pinned_today_ids = []
+                    _full_vol_objs = [live_news_story] + [st for st in _full_vol_objs if not st.get("is_news_slot")]
+            if live_world_finale_story and live_world_finale_story["id"] not in [st["id"] for st in _full_vol_objs]:
+                _full_vol_objs = [st for st in _full_vol_objs if not _is_world_finale_story(st)] + [live_world_finale_story]
+            pinned_today_ids = [st["id"] for st in _full_vol_objs]
+        elif _clean_tids:
+            pinned_today_ids = _clean_tids
 
     if _n2_radio_bundle and _n2_radio_bundle.get("stories") and not pinned_today_ids:
         _n2_acts = list(_n2_radio_bundle["stories"])

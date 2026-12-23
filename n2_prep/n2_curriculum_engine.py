@@ -83,28 +83,45 @@ N2_TARGET_DATE = datetime.date(2027, 7, 4)
 N1_TARGET_DATE = datetime.date(2027, 12, 5)
 TRAVEL_START_DATE = datetime.date(2026, 12, 14)
 TRAVEL_END_DATE = datetime.date(2027, 1, 9)
+# Gentle post-France-break restart ramp (2026-12-22..2026-12-25) & sustainable lighter N2 rhythm (2026-12-22+)
+RESTART_RAMP_START_DATE = datetime.date(2026, 12, 22)
+RESTART_RAMP_END_DATE = datetime.date(2026, 12, 25)
+LIGHTER_N2_START_DATE = datetime.date(2026, 12, 22)
 # Weekly busiest-day light-touch schedule (Tue=1, Wed=2; confirmed by user 2026-12-12, effective 2026-12-13+)
 BUSY_WEEKDAYS: tuple[int, ...] = (1, 2)
 BUSY_WEEKDAY_START_DATE = datetime.date(2026, 12, 13)
 _WEEKDAY_ZH = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
 
 
+def _parse_date_arg(dt_or_str: datetime.date | str | None = None) -> datetime.date:
+    if isinstance(dt_or_str, datetime.date):
+        return dt_or_str
+    s = str(dt_or_str or "").strip()
+    if not s:
+        s = os.environ.get("FORCE_STUDY_DATE", "").strip()
+    if s:
+        compact = s.replace("-", "")[:8]
+        if len(compact) == 8 and compact.isdigit():
+            return datetime.date(int(compact[:4]), int(compact[4:6]), int(compact[6:8]))
+        return datetime.date.fromisoformat(s[:10])
+    return datetime.date.today()
+
+
+def is_restart_ramp_date(dt_or_str: datetime.date | str | None = None) -> bool:
+    """Return True during the gentle 4-day post-break warm-up ramp (2026-12-22..2026-12-25)."""
+    dt = _parse_date_arg(dt_or_str)
+    return bool(RESTART_RAMP_START_DATE <= dt <= RESTART_RAMP_END_DATE)
+
+
+def is_lighter_n2_schedule(dt_or_str: datetime.date | str | None = None) -> bool:
+    """Return True from 2026-12-22 onward when the sustainable lighter N2 rhythm is active."""
+    dt = _parse_date_arg(dt_or_str)
+    return bool(dt >= LIGHTER_N2_START_DATE)
+
+
 def is_busy_weekday_date(dt_or_str: datetime.date | str | None = None) -> bool:
     """Return True when the date is a scheduled busy weekday (Tue/Wed, effective 2026-12-13+)."""
-    if isinstance(dt_or_str, datetime.date):
-        dt = dt_or_str
-    else:
-        s = str(dt_or_str or "").strip()
-        if not s:
-            s = os.environ.get("FORCE_STUDY_DATE", "").strip()
-        if s:
-            compact = s.replace("-", "")[:8]
-            if len(compact) == 8 and compact.isdigit():
-                dt = datetime.date(int(compact[:4]), int(compact[4:6]), int(compact[6:8]))
-            else:
-                dt = datetime.date.fromisoformat(s[:10])
-        else:
-            dt = datetime.date.today()
+    dt = _parse_date_arg(dt_or_str)
     return bool(dt >= BUSY_WEEKDAY_START_DATE and dt.weekday() in BUSY_WEEKDAYS)
 
 
@@ -133,6 +150,7 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
     wd = dt.weekday()
     wd_zh = _WEEKDAY_ZH[wd]
     is_busy_wd = is_busy_weekday_date(dt)
+    is_restart = is_restart_ramp_date(dt)
 
     if dt < N3_EXAM_DATE:
         return {
@@ -144,6 +162,7 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
             "n2_day": 0,
             "n2_radio_day": 0,
             "is_travel_floor": False,
+            "is_restart_ramp": False,
             "is_busy_weekday": False,
             "weekday": wd,
             "weekday_zh": wd_zh,
@@ -160,6 +179,7 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
             "n2_day": n2_day,
             "n2_radio_day": get_n2_radio_day(dt.isoformat()),
             "is_travel_floor": TRAVEL_START_DATE <= dt <= TRAVEL_END_DATE,
+            "is_restart_ramp": is_restart,
             "is_busy_weekday": is_busy_wd,
             "weekday": wd,
             "weekday_zh": wd_zh,
@@ -174,6 +194,7 @@ def get_phase_info(study_date_str: str | None = None) -> dict[str, Any]:
         "n2_day": (N2_TARGET_DATE - N2_START_DATE).days + 1,
         "n2_radio_day": get_n2_radio_day(dt.isoformat()),
         "is_travel_floor": False,
+        "is_restart_ramp": False,
         "is_busy_weekday": is_busy_wd,
         "weekday": wd,
         "weekday_zh": wd_zh,
@@ -1533,8 +1554,26 @@ def get_today_canonical_n2_grammar_plan(
         or (N2_START_DATE + datetime.timedelta(days=max(0, raw_day - 1))).strftime("%Y%m%d")
     )
     busy_wd = is_busy_weekday_date(day_tag) if is_busy_weekday is None else bool(is_busy_weekday)
+    is_restart = is_restart_ramp_date(day_tag)
+    is_lighter = is_lighter_n2_schedule(day_tag)
 
-    if busy_wd and is_final_sprint:
+    if is_restart:
+        new_quota = 0
+        n2_gram_budget = 2
+    elif is_lighter:
+        if busy_wd and is_final_sprint:
+            new_quota = 1
+            n2_gram_budget = 3
+        elif busy_wd or is_travel_floor:
+            new_quota = 1
+            n2_gram_budget = 2
+        elif is_final_sprint:
+            new_quota = 1
+            n2_gram_budget = 4
+        else:
+            new_quota = 1
+            n2_gram_budget = 3
+    elif busy_wd and is_final_sprint:
         new_quota = 1
         n2_gram_budget = 3
     elif busy_wd or is_travel_floor:
@@ -1657,6 +1696,16 @@ def get_today_canonical_n2_grammar_plan(
 
     rem_pool = [p for p in grammar_pool if isinstance(p, dict) and p.get("id") and str(p["id"]) not in chosen_ids]
 
+    def _rev_priority(st: str, streak_n: int) -> int:
+        if is_restart:
+            # Post-break momentum: harvest familiar 2/3 yellow quick-wins FIRST so restarting feels rewarding!
+            if st == "yellow" and streak_n >= 2:
+                return 0
+            if st == "yellow":
+                return 1
+            return 2
+        return 0 if st in ("red", "orange") else 1
+
     # Review Pass A: Unlocked (day <= clamped_day) previously attempted non-green items, not cleanly passed yesterday
     rev_a = []
     for p in rem_pool:
@@ -1667,10 +1716,10 @@ def get_today_canonical_n2_grammar_plan(
             rev_a.append((p, m))
     rev_a.sort(
         key=lambda pm: (
-            0 if pm[1]["st"] in ("red", "orange") else 1,
+            _rev_priority(pm[1]["st"], pm[1]["streak"]),
             0 if pm[1]["dsl_n"] >= 2 else (1 if pm[1]["dsl_n"] == 0 else 2),
             0 if str(pm[0].get("id") or "") in callback_ids else 1,
-            pm[1]["streak"],
+            -pm[1]["streak"] if is_restart else pm[1]["streak"],
             -pm[1]["dsl_n"],
             int(pm[0].get("day") or 999),
             str(pm[0].get("id") or ""),
@@ -1692,8 +1741,8 @@ def get_today_canonical_n2_grammar_plan(
         ]
         rev_b.sort(
             key=lambda pm: (
-                0 if pm[1]["st"] in ("red", "orange") else 1,
-                pm[1]["streak"],
+                _rev_priority(pm[1]["st"], pm[1]["streak"]),
+                -pm[1]["streak"] if is_restart else pm[1]["streak"],
                 -pm[1]["dsl_n"],
                 int(pm[0].get("day") or 999),
                 str(pm[0].get("id") or ""),
@@ -1801,6 +1850,8 @@ def select_n2_daily_quiz_deck(
         or ("20271115" <= day_tag <= "20271205")
     )
     busy_wd = is_busy_weekday_date(day_tag) if is_busy_weekday is None else bool(is_busy_weekday)
+    is_restart = is_restart_ramp_date(day_tag)
+    is_lighter = is_lighter_n2_schedule(day_tag)
     ladder = compute_listening_ladder_stage(
         sla_telemetry=sla_telemetry,
         study_date_tag=day_tag,
@@ -1808,7 +1859,63 @@ def select_n2_daily_quiz_deck(
     )
     ladder_stage = int(ladder["stage"])
 
-    if busy_wd and is_final_sprint:
+    if is_restart:
+        # Phase 0 (2026-12-22..2026-12-25): Ultra-gentle 6-card warm-up touching all 4 subjects (~5-6 min)
+        # 2 familiar review grammar (0 new!) + 2 Kanji reading (词汇) + 1 short intensive listening + 1 henkei
+        cap = 6
+        kanji_read_quota = 2
+        long_lis_quota = 0
+        short_int_quota = 1
+        bridge_quotas = {"听力": short_int_quota, "活用": 1}
+    elif is_lighter:
+        # Sustainable Lighter N2 Rhythm (2026-12-22+):
+        # Travel (7): 2 gram (1+1) + 2 Kanji + 1 listening + 1 henkei + 1 vocab
+        # Tue/Wed Busy (6): 2 gram (1+1) + 1 Kanji + 1 listening + 1 henkei + 1 vocab
+        # SF Normal (10): 3 gram (1+2) + 3 Kanji + 2 listening + 1 henkei + 1 vocab
+        # Final Sprint (18; Tue/Wed 9): 4/3 gram + 5/2 Kanji + 5/2 listening + 2/1 henkei + 2/1 vocab
+        if busy_wd and is_final_sprint:
+            cap = 9
+            kanji_read_quota = 2
+            long_lis_quota = 1
+            short_int_quota = 1
+            bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
+        elif busy_wd:
+            cap = 6
+            kanji_read_quota = 1
+            if ladder_stage == 1:
+                long_lis_quota = 0
+                short_int_quota = 1
+            else:
+                long_lis_quota = 1
+                short_int_quota = 0
+            bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
+        elif is_travel_floor:
+            cap = 7
+            kanji_read_quota = 2
+            if ladder_stage == 1:
+                long_lis_quota = 0
+                short_int_quota = 1
+            else:
+                long_lis_quota = 1
+                short_int_quota = 0
+            bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
+        elif is_final_sprint:
+            cap = 18
+            kanji_read_quota = 5
+            long_lis_quota = 3
+            short_int_quota = 2
+            bridge_quotas = {"听力": short_int_quota, "活用": 2, "词汇": 2}
+        else:
+            cap = 10
+            kanji_read_quota = 3
+            if ladder_stage == 1:
+                long_lis_quota = 0
+                short_int_quota = 2
+            else:
+                long_lis_quota = 1
+                short_int_quota = 1
+            bridge_quotas = {"听力": short_int_quota, "活用": 1, "词汇": 1}
+    elif busy_wd and is_final_sprint:
         cap = 12
         kanji_read_quota = 3
         long_lis_quota = 2

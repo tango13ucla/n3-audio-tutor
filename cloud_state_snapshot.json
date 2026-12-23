@@ -7558,6 +7558,32 @@
       "retestAt": {},
       "learning": {},
       "sched": {}
+    },
+    "2026-12-21": {
+      "resetAt": 0,
+      "radioMaxSec": 0,
+      "radioPos": [
+        0,
+        0
+      ],
+      "radioSig": "",
+      "greenAt": {},
+      "retestAt": {},
+      "learning": {},
+      "sched": {}
+    },
+    "2026-12-22": {
+      "resetAt": 0,
+      "radioMaxSec": 0,
+      "radioPos": [
+        0,
+        0
+      ],
+      "radioSig": "",
+      "greenAt": {},
+      "retestAt": {},
+      "learning": {},
+      "sched": {}
     }
   },
   "masteryOverrides": {
@@ -11345,8 +11371,8 @@
       ]
     },
     "常識": {
-      "count": 9,
-      "last_ts": "2026-12-13T21:51:26Z",
+      "count": 11,
+      "last_ts": "2026-12-23T07:38:25Z",
       "contexts": [
         "grok_pit",
         "chatgpt_pit"
@@ -11605,15 +11631,15 @@
       ]
     },
     "経緯": {
-      "count": 18,
-      "last_ts": "2026-12-13T21:51:41Z",
+      "count": 44,
+      "last_ts": "2026-12-23T07:39:25Z",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "象徴": {
-      "count": 8,
-      "last_ts": "2026-12-13T21:51:28Z",
+      "count": 10,
+      "last_ts": "2026-12-23T07:38:27Z",
       "contexts": [
         "chatgpt_pit"
       ]
@@ -11731,15 +11757,15 @@
       ]
     },
     "物価": {
-      "count": 10,
-      "last_ts": "2026-12-13T21:51:42Z",
+      "count": 34,
+      "last_ts": "2026-12-23T07:39:26Z",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "工夫": {
-      "count": 10,
-      "last_ts": "2026-12-13T21:51:43Z",
+      "count": 34,
+      "last_ts": "2026-12-23T07:39:27Z",
       "contexts": [
         "chatgpt_pit"
       ]

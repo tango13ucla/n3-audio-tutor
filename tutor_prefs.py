@@ -74,9 +74,15 @@ def is_busy_weekday(prefs: dict | None = None, day: str | None = None) -> bool:
         return bool(pinfo.get("is_busy_weekday"))
 
 
+def is_restart_ramp(day: str | None = None) -> bool:
+    """Return True during the gentle 4-day post-France-break warm-up ramp (2026-12-22..2026-12-25)."""
+    cur_day = (day or study_date())[:10]
+    return "2026-12-22" <= cur_day <= "2026-12-25"
+
+
 def deck_cap(prefs: dict | None = None, day: str | None = None) -> int:
     prefs = load_prefs() if prefs is None else prefs
-    cur_day = day or study_date()
+    cur_day = (day or study_date())[:10]
     if cur_day <= "2026-11-22":
         return 50
     pinfo = _resolve_phase_for_day(cur_day)
@@ -84,6 +90,20 @@ def deck_cap(prefs: dict | None = None, day: str | None = None) -> int:
         day_tag = cur_day.replace("-", "")[:8]
         is_sprint = ("20270613" <= day_tag <= "20270704") or ("20271115" <= day_tag <= "20271205")
         is_busy = is_busy_weekday(prefs, cur_day)
+        if cur_day >= "2026-12-22":
+            # Sustainable lighter N2 rhythm (redesigned 2026-12-22):
+            # Restart (12/22-12/25): 6 | Tue/Wed: 6 (Sprint: 9) | Travel (12/26-01/09): 7 | Normal (01/10+): 10 | Sprint: 18
+            if is_restart_ramp(cur_day):
+                return 6
+            if is_sprint and is_busy:
+                return 9
+            if is_busy:
+                return 6
+            if pinfo.get("is_travel_floor"):
+                return 7
+            if is_sprint:
+                return 18
+            return 10
         if is_sprint and is_busy:
             return 12
         if is_busy:
@@ -106,15 +126,19 @@ def deck_cap(prefs: dict | None = None, day: str | None = None) -> int:
 
 def vocab_daily_count(prefs: dict | None = None, day: str | None = None) -> int:
     prefs = load_prefs() if prefs is None else prefs
-    cur_day = day or study_date()
+    cur_day = (day or study_date())[:10]
     if cur_day <= "2026-11-21":
         return 18
     pinfo = _resolve_phase_for_day(cur_day)
     if pinfo.get("phase") in ("n2_climb", "n1_sprint"):
-        # N2/N1 3-Track High-Throughput Low-Time Budget:
-        # Normal:  20 deep FSRS cards + 8 one-tap regular Kanji fast-screen = 28 (~5 min total)
-        # Travel:  14 deep FSRS cards + 6 one-tap fast-screen = 20 (~3.5 min total)
-        # Tue/Wed: 10 deep FSRS cards + 4 one-tap fast-screen = 14 (~2.5 min light-touch)
+        if cur_day >= "2026-12-22":
+            # Sustainable lighter N2 vocab rhythm (2026-12-22+):
+            # Restart (12/22-12/25): 10 (6 deep + 4 fast) | Tue/Wed: 10 (7+3) | Travel: 12 (8+4) | Normal: 18 (12+6)
+            if is_restart_ramp(cur_day):
+                return 10
+            if is_busy_weekday(prefs, cur_day):
+                return 10
+            return 12 if pinfo.get("is_travel_floor") else 18
         if is_busy_weekday(prefs, cur_day):
             return 14
         return 20 if pinfo.get("is_travel_floor") else 28
@@ -124,21 +148,27 @@ def vocab_daily_count(prefs: dict | None = None, day: str | None = None) -> int:
     if lv == "light" and why != "pre_exam_half_taper":
         return 18
     try:
-        return max(12, min(40, int(prefs.get("vocab_daily_count", 24))))
+        return max(10, min(40, int(prefs.get("vocab_daily_count", 18))))
     except Exception:
-        return 24
+        return 18
 
 
 def vocab_fast_screen_quota(prefs: dict | None = None, day: str | None = None) -> int:
-    """Dedicated 1-tap fast-screen Kanji slot count inside N2/N1 daily vocab batch (takes ~25-45s)."""
+    """Dedicated 1-tap fast-screen Kanji slot count inside N2/N1 daily vocab batch."""
     prefs = load_prefs() if prefs is None else prefs
-    cur_day = day or study_date()
+    cur_day = (day or study_date())[:10]
     pinfo = _resolve_phase_for_day(cur_day)
     if pinfo.get("phase") not in ("n2_climb", "n1_sprint"):
         return 0
     day_tag = cur_day.replace("-", "")[:8]
     if ("20270613" <= day_tag <= "20270704") or ("20271115" <= day_tag <= "20271205"):
         return 0
+    if cur_day >= "2026-12-22":
+        if is_restart_ramp(cur_day):
+            return 4
+        if is_busy_weekday(prefs, cur_day):
+            return 3
+        return 4 if pinfo.get("is_travel_floor") else 6
     if is_busy_weekday(prefs, cur_day):
         return 4
     return 6 if pinfo.get("is_travel_floor") else 8
