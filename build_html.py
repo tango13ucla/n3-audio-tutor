@@ -3106,7 +3106,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 12:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v165"
+SW_CACHE_NAME = "n3-studio-tutor-v166"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 轻装重启与筑基清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -3961,10 +3961,17 @@ html = r"""<!DOCTYPE html>
       padding-bottom: 56px;
     }
     #tutor-view .stage-quiz .focal-space {
+      flex: 0 1 auto;
       justify-content: flex-start;
-      padding: clamp(18px, 4.5vh, 42px) 0 18px;
+      margin-top: auto;
+      padding: 12px 0 clamp(34px, 8.8vh, 84px);
       -webkit-mask-image: none;
       mask-image: none;
+    }
+    #tutor-view .stage-quiz .focal-space:has(.lis-micro-stage) {
+      flex: 1 1 auto;
+      margin-top: 0;
+      padding: 4px 0 6px;
     }
     #tutor-view .stage-quiz .focal-space > :first-child,
     #tutor-view .stage-quiz .focal-space > :last-child {
@@ -3974,6 +3981,13 @@ html = r"""<!DOCTYPE html>
     #tutor-view .stage-quiz .quiz-focal {
       min-height: 0;
       justify-content: flex-start;
+    }
+    #tutor-view .stage-quiz .action-dock {
+      padding-top: 4px;
+      margin-bottom: clamp(20px, 9.5vh, 88px);
+    }
+    .zen-shell.has-mini-bar #tutor-view .stage-quiz .action-dock {
+      margin-bottom: clamp(10px, 3.6vh, 32px);
     }
     #tutor-view .stage-quiz .listen-medallion-wrap {
       padding: 18px 0 8px;
@@ -3994,7 +4008,7 @@ html = r"""<!DOCTYPE html>
       mask-image: none;
     }
     #tutor-view .stage-quiz .focal-space {
-      padding: 18px 0 102px;
+      padding: 18px 0 82px;
     }
     #tutor-view .stage-quiz .focal-space,
     #tutor-view .stage-done .focal-space {
@@ -4821,8 +4835,9 @@ html = r"""<!DOCTYPE html>
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 8px;
+    bottom: 6px;
     margin: 0;
+    padding: 7px 11px 7px 12px;
     background: var(--sheet);
     box-shadow: var(--sheet-shadow);
     backdrop-filter: blur(10px);
@@ -4840,7 +4855,8 @@ html = r"""<!DOCTYPE html>
     display: none;
   }
   @media (max-height: 700px) {
-    #tutor-view .stage-quiz .focal-space { padding-top: 8px; padding-bottom: 10px; }
+    #tutor-view .stage-quiz .focal-space { padding-top: 8px; padding-bottom: 26px; }
+    #tutor-view .stage-quiz .action-dock { margin-bottom: 18px; }
     #tutor-view .stage-quiz .quiz-ja { font-size: 19.5px; line-height: 1.46; }
     #tutor-view .stage-quiz .choice-list,
     #tutor-view .stage-quiz .choice-list.stack-4 { gap: 6px; }
