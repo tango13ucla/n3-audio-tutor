@@ -200,16 +200,16 @@ def radio_prefs(prefs: dict | None = None) -> dict:
     r = prefs.get("radio") or {}
     ep = r.get("episode_minutes")
     if isinstance(ep, list) and len(ep) >= 2:
-        ep_bounds = (max(20, int(ep[0])), max(25, int(ep[1])))
+        ep_bounds = (max(18, int(ep[0])), max(22, int(ep[1])))
     else:
-        ep_bounds = (43, 47)
+        ep_bounds = (20, 25)
     return {
         "prefer_tags": [str(t) for t in (r.get("prefer_tags") or [])],
         "avoid_story_ids": {str(s) for s in (r.get("avoid_story_ids") or [])},
         "episode_minutes": ep_bounds,
         "perspective": str(r.get("perspective", "uchi_real_public_memory_and_world_from_japan")),
-        "story_structure": str(r.get("story_structure", "4_act_jp_news_2_real_stories_plus_final_fifth_world_from_japan")),
-        "world_finale_share": float(r.get("world_finale_share", 0.2)),
+        "story_structure": str(r.get("story_structure", "single_episode_22_25m_fast_news_1_deep_story_plus_world")),
+        "world_finale_share": float(r.get("world_finale_share", 0.28)),
         "grammar_frequency_multiplier": float(r.get("grammar_frequency_multiplier", 1.35)),
         "direct_inline_ja_level": str(r.get("direct_inline_ja_level", "n5_and_easy_n4")),
         "immersion_365": dict(r.get("immersion_365") or {}),

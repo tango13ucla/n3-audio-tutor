@@ -4611,6 +4611,76 @@ def test_v165_gentle_restart_lighter_n2_and_history_durability_guard() -> None:
     print("[PASS 71/71] v165 Gentle France Restart (6/10, 0 new) + Lighter Sustainable N2 (7/12 travel, 10/18 normal, 6/10 Tue/Wed) + 400-day Radio History Durability verified!")
 
 
+def test_v168_v52_single_episode_23m_qiangqiang_and_cover_guard() -> None:
+    """Gate 72 (v168 / Radio v52): Permanently guard single-episode ~22-25 min 《锵锵三人行》 length:
+      - tutor_prefs radio.episode_minutes sits in [18, 28] matching 1 real Phoenix TV broadcast (~22.3m empirical avg)
+      - generate_daily_radio.py ships v52_qq_23m_single_ep_midwoven_novid for >=2026-12-23 & all 3 workflows expect v52
+      - select_compact_fallback_stories NEVER dumps 6-7 chapters (~58m) from legacy uchi volumes (keeps <=3 ch, <=27m, unbroken pair, no duplicate news)
+      - _sanitize_generated_turns auto-heals nested list speakers, accidental Hanzi+の, and 1-char kana-adjacent particles
+      - radio_visual_studio.py never renders pitch-black 0x1d1c19 covers and maintains a curated Japanese landscape backup pool
+      - Dry-run on 2026-12-23 selects <=4 chapters (single-episode Qiangqiang)."""
+    import subprocess
+    import daily_news_salon_gen as dnsg
+    import generate_daily_radio as gdr
+    import tutor_prefs as tp
+    from radio_dialogue_bank import SALON_STORIES
+
+    # 1. Prefs bounds match single-episode Qiangqiang (~20-25 min)
+    rp = tp.radio_prefs()
+    lo_m, hi_m = rp["episode_minutes"]
+    assert 18 <= lo_m < hi_m <= 28, f"Gate 72 failed: expected single-episode Qiangqiang minutes in [18, 28], got {rp['episode_minutes']}"
+
+    # 2. v52 version tag + 3-workflow alignment
+    gdr_txt = (BASE_DIR / "generate_daily_radio.py").read_text(encoding="utf-8")
+    assert 'radio_ver_tag = "v52_qq_23m_single_ep_midwoven_novid"' in gdr_txt, "Gate 72 failed: missing v52 radio_ver_tag!"
+    for wf_name in ("daily-n3-brain.yml", "morning-refresh-alarm.yml", "night-owl-relay.yml"):
+        wf_txt = (BASE_DIR / ".github" / "workflows" / wf_name).read_text(encoding="utf-8")
+        assert '52 if study_pt >= "2026-12-23"' in wf_txt, f"Gate 72 failed: {wf_name} missing v52 expected_ver_num!"
+
+    # 3. Legacy fallback guard NEVER blows up to 6-7 chapters (~58 min)
+    uchi9_chs = [st for st in SALON_STORIES if str(st.get("id") or "").startswith("uchi9_")]
+    assert len(uchi9_chs) >= 5, f"Gate 72 setup: expected legacy uchi9 volume chapters, got {len(uchi9_chs)}"
+    fake_news = {
+        "id": "live_nhk_news_2026-12-23",
+        "is_news_slot": True,
+        "short_tab": "快新闻",
+        "title": "两分钟快新闻测试",
+        "turns": [("W", "《锵锵三人行》！今天东京新闻里有一件特别耐人寻味的事。") for _ in range(6)],
+    }
+    compact = gdr.select_compact_fallback_stories(uchi9_chs, live_news_story=fake_news, max_ep_min=26.0)
+    assert 2 <= len(compact) <= 3, f"Gate 72 failed: legacy fallback must stay <=3 chapters, got {len(compact)}: {[s['id'] for s in compact]}"
+    assert compact[0]["id"] == "live_nhk_news_2026-12-23", "Gate 72 failed: live news opener missing!"
+    assert not any(s.get("id") == "uchi9_s1_news_fallback" for s in compact), "Gate 72 failed: duplicated legacy news fallback!"
+    pair_parts = [int(s.get("pair_part") or 0) for s in compact[1:]]
+    assert pair_parts == [1, 2], f"Gate 72 failed: expected unbroken story pair [1, 2], got {pair_parts}"
+    est_min = sum(gdr.estimate_story_seconds(s) for s in compact) / 60.0
+    assert est_min <= 27.5, f"Gate 72 failed: compact fallback estimated {est_min:.1f}m > 27.5m!"
+
+    # 4. Turn auto-sanitizer heals common Gemini formatting slips
+    healed = dnsg._sanitize_generated_turns([
+        (["W"], "黑泽明の电影当年差点没人看，东京 ぶっか 啊。"),
+        ("D", "其实你想想看，这就像 フィルム 的 カメラ 一样，全靠那股倔劲儿。"),
+    ])
+    assert healed[0][0] == "W", f"Gate 72 failed: nested speaker not unwrapped: {healed[0]}"
+    assert "黑泽明的电影" in healed[0][1] and "の" not in healed[0][1], f"Gate 72 failed: Hanzi+の not healed: {healed[0][1]}"
+    assert "ぶっか 是啊。" in healed[0][1], f"Gate 72 failed: 1-char particle after kana not healed: {healed[0][1]}"
+    assert "フィルム 里面的 カメラ" in healed[1][1], f"Gate 72 failed: 1-char connector between kana not healed: {healed[1][1]}"
+
+    # 5. Cover image pipeline never uses pitch-black 0x1d1c19 and retains Japanese landscape fallback pool
+    rvs_txt = (BASE_DIR / "radio_visual_studio.py").read_text(encoding="utf-8")
+    assert "color=c=0x1d1c19" not in rvs_txt, "Gate 72 failed: radio_visual_studio.py still renders pitch-black 0x1d1c19 fallback cover!"
+    assert "_editorial_backup_queries" in rvs_txt, "Gate 72 failed: radio_visual_studio.py missing Japanese landscape fallback pool!"
+
+    # 6. Dry-run on 2026-12-23 selects a compact single-episode Qiangqiang (<=4 chapters)
+    out = subprocess.run(
+        [sys.executable, str(BASE_DIR / "generate_daily_radio.py"), "--dry-test", "--dry-date", "2026-12-23"],
+        cwd=str(BASE_DIR), check=True, capture_output=True, text=True,
+    ).stdout
+    m_cnt = re.search(r"Verified (\d+) Qiang-Qiang stories", out)
+    assert m_cnt and int(m_cnt.group(1)) <= 4, f"Gate 72 failed: 2026-12-23 dry-run selected too many chapters: {out}"
+    print(f"[PASS 72/72] v168 / Radio v52 Single-Episode 22-25m Qiangqiang (fallback={len(compact)} ch / {est_min:.1f}m, turn auto-heal, Hasui cover fallback & 2026-12-23={m_cnt.group(1)} ch) verified!")
+
+
 def main() -> int:
     import os as _os
     is_sched_run = _os.environ.get("GITHUB_EVENT_NAME") == "schedule"
@@ -4693,6 +4763,7 @@ def main() -> int:
         test_v163_tue_wed_light_touch_rhythm_guard,
         test_v164_airplane_mode_offline_audio_guard,
         test_v165_gentle_restart_lighter_n2_and_history_durability_guard,
+        test_v168_v52_single_episode_23m_qiangqiang_and_cover_guard,
     ]
     soft_warns = []
     for fn in all_gates:

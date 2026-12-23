@@ -846,9 +846,9 @@ def _http_get_json(url: str, timeout: int = 10) -> Any:
 def _http_download(url: str, dest: str, timeout: int = 16) -> bool:
     if url.startswith("//"):
         url = "https:" + url
-    for attempt in range(2):
+    for attempt in range(3):
         if "upload.wikimedia.org" in url:
-            _pace_wikimedia_media(0.35 if attempt == 0 else 2.5)
+            _pace_wikimedia_media(0.65 if attempt == 0 else (3.2 * attempt))
         req = urllib.request.Request(url, headers=UA_HEADER)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -862,8 +862,8 @@ def _http_download(url: str, dest: str, timeout: int = 16) -> bool:
                     f.write(data)
                 return True
         except Exception as exc:
-            if "429" in str(exc) and attempt == 0:
-                time.sleep(3.0)
+            if "429" in str(exc) and attempt < 2:
+                time.sleep(3.5 * (attempt + 1))
                 continue
             return False
     return False
@@ -1196,6 +1196,50 @@ def _download_chapter_shots(
         if dh is not None:
             dhashes.append(dh)
         saved.append(raw_path)
+
+    # Curated verified Japanese editorial photo fallback pool if chapter-specific queries returned 0 usable images
+    if not saved:
+        _editorial_backup_queries = [
+            "Tokyo skyline twilight Japan",
+            "Nihonbashi Tokyo street Japan",
+            "Marunouchi Tokyo Station twilight",
+            "Kamakura twilight Japan",
+            "Kyoto Kamo River evening Japan",
+            "Osaka Nakanoshima river Japan",
+            "Kanazawa Higashi Chaya evening Japan",
+            "Mount Fuji sunrise Japan",
+        ]
+        rot = ch_idx % len(_editorial_backup_queries)
+        ordered_bq = _editorial_backup_queries[rot:] + _editorial_backup_queries[:rot]
+        for bq in ordered_bq[:3]:
+            if len(saved) >= want:
+                break
+            for j, (fname, url, _w, _h) in enumerate(_fetch_commons_candidates(bq, limit=5)):
+                if len(saved) >= want:
+                    break
+                if url in seen_urls:
+                    continue
+                seen_urls.add(url)
+                ext = ".png" if fname.lower().endswith(".png") else ".jpg"
+                raw_path = os.path.join(work_dir, f"ch{ch_idx}_bak_{j}{ext}")
+                if not _http_download(url, raw_path):
+                    continue
+                w, h = _probe_image_dims(raw_path, ffmpeg_bin=ffmpeg_bin)
+                if w < 640 or h < 360:
+                    continue
+                if not _image_passes_quality_check(raw_path):
+                    continue
+                with open(raw_path, "rb") as f:
+                    hsh = hashlib.md5(f.read()).hexdigest()[:12]
+                if hsh in used_hashes:
+                    continue
+                dh = _image_dhash(raw_path)
+                if _is_near_duplicate_dhash(dh, dhashes, max_hamming=10):
+                    continue
+                used_hashes.add(hsh)
+                if dh is not None:
+                    dhashes.append(dh)
+                saved.append(raw_path)
 
     return saved
 
@@ -1569,12 +1613,32 @@ def _download_chapter_archival_clips(
 
 
 def _render_fallback_zen_still(dest_jpg: str, ffmpeg_bin: str = "ffmpeg") -> None:
-    """Offline safety net: render a warm subtle Kyoto paper/ink gradient 16:9 HD frame via ffmpeg."""
+    """Offline safety net: render a luminous Kawase Hasui Shin-Hanga Prussian twilight horizon with distant mountain ridge & warm andon reflection (never pitch black)."""
+    # Upper sky: Hasui twilight indigo (#2A4B6E) -> misty silver horizon (#7C9AB5)
+    # Distant ridge silhouette around y=0.62*H -> quiet water reflection with gentle warm amber lantern sheen
+    expr_r = (
+        "clip(if(lt(Y,H*(0.58+0.045*sin(X/210)+0.022*cos(X/95))),"
+        "38+76*pow(Y/(H*0.64),1.35)+12*sin(X/280),"
+        "if(lt(Y,H*(0.66+0.02*sin(X/160))),30+10*cos(X/140),"
+        "44+54*pow(1-abs((Y-H*0.79)/(H*0.24)),1.6)+48*exp(-((X-W*0.72)*(X-W*0.72))/(2*160*160)-((Y-H*0.76)*(Y-H*0.76))/(2*90*90)))),0,255)"
+    )
+    expr_g = (
+        "clip(if(lt(Y,H*(0.58+0.045*sin(X/210)+0.022*cos(X/95))),"
+        "68+84*pow(Y/(H*0.64),1.35)+10*sin(X/260),"
+        "if(lt(Y,H*(0.66+0.02*sin(X/160))),46+10*cos(X/140),"
+        "68+58*pow(1-abs((Y-H*0.79)/(H*0.24)),1.6)+32*exp(-((X-W*0.72)*(X-W*0.72))/(2*160*160)-((Y-H*0.76)*(Y-H*0.76))/(2*90*90)))),0,255)"
+    )
+    expr_b = (
+        "clip(if(lt(Y,H*(0.58+0.045*sin(X/210)+0.022*cos(X/95))),"
+        "106+82*pow(Y/(H*0.64),1.25)+8*cos(X/240),"
+        "if(lt(Y,H*(0.66+0.02*sin(X/160))),68+12*cos(X/140),"
+        "98+56*pow(1-abs((Y-H*0.79)/(H*0.24)),1.6)+8*exp(-((X-W*0.72)*(X-W*0.72))/(2*160*160)-((Y-H*0.76)*(Y-H*0.76))/(2*90*90)))),0,255)"
+    )
     subprocess.run(
         [
             ffmpeg_bin, "-y", "-v", "error",
-            "-f", "lavfi", "-i", f"color=c=0x1d1c19:s={VID_W}x{VID_H}:d=1",
-            "-vf", "geq=r='min(255,29+14*sin(X/240)+8*cos(Y/180))':g='min(255,28+16*sin(X/260)+7*cos(Y/180))':b='min(255,25+12*sin(X/280)+6*cos(Y/200))'",
+            "-f", "lavfi", "-i", f"color=c=0x2a4b6e:s={VID_W}x{VID_H}:d=1",
+            "-vf", f"geq=r='{expr_r}':g='{expr_g}':b='{expr_b}'",
             "-frames:v", "1", "-q:v", "3", dest_jpg,
         ],
         check=False,

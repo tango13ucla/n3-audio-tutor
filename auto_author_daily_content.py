@@ -848,7 +848,7 @@ def _author_trio_chapter(
         "三位老友（严格还原真实《锵锵三人行》2005-2017原版说话DNA）：窦文涛(W，俗人真性情、好奇心重爱追问荒唐细节、多4到15字短反应绝不当报幕员)、"
         "梁文道(D，港台温厚书卷腔、善用『其实你想想看啊』『某种程度上讲』『说起来挺吊诡的』层层推进，绝不堆砌白皮书统计数字)、"
         "许子东(X，冷幽默学者、敢用『不不不，我的问题是』『对不对？』一句拆穿时代体面背后的人性与社会结构)。\n"
-        f"请围绕主题「{theme_desc}」【只讲透这一个 100% 真实发生过的日本或跨国镜像历史事件与国民公共记忆】（参考约 5–7 分钟、16–24 轮，但分钟数、字数、轮数都只是软参考而非硬约束，重点是内容质量拉满：绝不为凑字数注水废话，也绝不为省篇幅草草收尾），严禁泛泛议论、严禁虚构不存在的假人物或编造故事，故事性要让人听完牢牢记住！\n"
+        f"请围绕主题「{theme_desc}」【只讲透这一个 100% 真实发生过的日本或跨国镜像历史事件与国民公共记忆】（v52 一期《锵锵》精炼篇幅：本半场参考约 5.5 到 6.5 分钟、11 到 15 轮、约 1,000 到 1,350 字；分钟数、字数、轮数都只是软参考而非硬约束，重点是内容质量拉满：绝不为凑字数注水废话，也绝不为省篇幅草草收尾），严禁泛泛议论、严禁虚构不存在的假人物或编造故事，故事性要让人听完牢牢记住！\n"
         "【听众底线：学过三年日语的内行听众，严禁一切游客科普与入门老梗！】：\n"
         "绝对禁止京都茶泡饭逐客令、京都人夸手表钢琴、京都观光公害/清水寺/岚山/艺伎、大阪阿姨砍价/指枪喊砰、敬语内外科普/报联相菠菜/鞠躬章、平安夜吃肯德基、红白跨年荞麦面一百零八下钟声、忠犬八公基础科普。\n"
         "欢迎深挖北陆金泽加贺百万石、长崎出岛、北海道、东北、九州等非京阪东深度地方史，跨国日本商业/文化镜像，以及战后政经、法律、公司治理、科学工程与人性深水区；认真呼应 `recent_listener_feedback` 里听众近期 30 秒听后反馈。\n"
@@ -888,7 +888,7 @@ def _author_trio_chapter(
             "id": cid,
             "tier": "n2_cross_border_world" if is_n2 else "uchi_intellectual",
             "short_tab": str(parsed.get("short_tab") or tab_label)[:5],
-            "tags": ["跨国镜像", "N2深教", "少而透深故事"] if is_n2 else ["真实日本公共记忆", "少而透深故事", "润物细无声N3"],
+            "tags": ["跨国镜像", "N2深教", "一期锵锵23分"] if is_n2 else ["真实日本公共记忆", "少而透深故事", "润物细无声N3"],
             "title": str(parsed.get("title") or theme_desc),
             "point_ids": list(explicit_point_ids) if explicit_point_ids else ["N3-G13", "G-20261114-10", "N3-G55"],
             "ja_focus": str(parsed.get("ja_focus") or ""),
@@ -896,7 +896,7 @@ def _author_trio_chapter(
         }
         if pair_part in (1, 2):
             st_obj["pair_part"] = pair_part
-        if validate_generated_story(st_obj, require_light_explain=(ja_pct < 45), min_chars=750) and not contains_pii(json.dumps(st_obj, ensure_ascii=False)):
+        if validate_generated_story(st_obj, require_light_explain=(ja_pct < 45), min_chars=650) and not contains_pii(json.dumps(st_obj, ensure_ascii=False)):
             return st_obj
     except Exception:
         return None

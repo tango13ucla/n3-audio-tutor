@@ -1,6 +1,6 @@
 {
   "schema": "n3-tutor-prefs/3",
-  "generated_at": "2026-12-23T04:09-0800",
+  "generated_at": "2026-12-23T04:15-0800",
   "exam_date": "2027-07-04",
   "daily_load": {
     "2026-12-02": {
@@ -71,15 +71,15 @@
     ],
     "avoid_story_ids": [],
     "episode_minutes": [
-      24,
-      30
+      20,
+      25
     ],
     "additive_daily_jp_news": true,
     "perspective": "uchi_real_public_memory_and_world_from_japan",
-    "story_structure": "live_jp_news_opener_plus_curated_deep_stories_and_world_from_japan",
-    "teaching_balance": "natural_1_35x_grammar_inline_8hit3d_40m",
+    "story_structure": "single_episode_22_25m_fast_news_1_deep_story_plus_world",
+    "teaching_balance": "v52_single_episode_22_25m_midwoven_n2",
     "authentic_outro_with_next_program": true,
-    "world_finale_share": 0.2,
+    "world_finale_share": 0.28,
     "world_finale_topics": [
       "科学",
       "AI与数学",
@@ -281,6 +281,6 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-23T04:10-0800"
+    "updated_at_pt": "2026-12-23T04:15-0800"
   }
 }

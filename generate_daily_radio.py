@@ -975,9 +975,76 @@ def update_story_memory_index(
 
 
 def estimate_story_seconds(st: dict) -> float:
-    """Empirical v47 real-Qiangqiang studio timing (~4.75 chars/sec): ~0.210s per spoken char + 2.5s transition."""
+    """Empirical v47/v52 real-Qiangqiang studio timing (~4.75 chars/sec + ~24s per v51/v52 mid-story slow-JA/ZH/slow-JA anchor)."""
     chars = sum(len(str(t)) for _, t in (st.get("turns") or []))
-    return chars * 0.210 + 2.5
+    anchors = len([
+        a for a in (st.get("n2_quote_anchors") or [])
+        if isinstance(a, dict) and str(a.get("ja") or "").strip() and str(a.get("zh") or "").strip()
+    ])
+    return chars * 0.210 + anchors * 24.0 + 2.5
+
+
+def select_compact_fallback_stories(
+    vol_chapters: list[dict],
+    live_news_story: dict | None = None,
+    max_ep_min: float = 26.0,
+) -> list[dict]:
+    """
+    v52 Single-Episode 《锵锵三人行》 Fallback Guard (2026-12-23+):
+    Never dump an entire legacy 6-chapter (~58 min) uchi volume when N2 auto bridge misses a day.
+    Instead, carve out a cohesive ~20-25 min single-episode slice:
+      - Keep `live_news_story` if present (dropping legacy `is_news_slot` fallback to avoid duplicate news)
+      - Pick AT MOST ONE unbroken story pair (`pair_part==1` + `pair_part==2`), ~16-18 min
+      - Only append World-from-Japan finale or a single extra act if total estimated runtime stays <= max_ep_min!
+    """
+    max_sec = max(18.0, float(max_ep_min)) * 60.0
+    picked: list[dict] = []
+    est_sec = 18.0  # studio intro/outro breath margin
+
+    if live_news_story:
+        picked.append(live_news_story)
+        est_sec += estimate_story_seconds(live_news_story)
+
+    # Filter out legacy news fallback when live_news_story is already opening
+    pool = [
+        st for st in (vol_chapters or [])
+        if not (live_news_story and st.get("is_news_slot"))
+    ]
+    worlds = [
+        st for st in pool
+        if bool(st.get("is_world_finale")) or st.get("tier") == "world_from_japan" or "_world_" in str(st.get("id") or "")
+    ]
+    non_worlds = [st for st in pool if st not in worlds]
+
+    # Prefer ONE unbroken (pair_part=1, pair_part=2) story pair first
+    chosen_pair: list[dict] = []
+    for i in range(len(non_worlds) - 1):
+        if int(non_worlds[i].get("pair_part") or 0) == 1 and int(non_worlds[i + 1].get("pair_part") or 0) == 2:
+            chosen_pair = [non_worlds[i], non_worlds[i + 1]]
+            break
+
+    if chosen_pair:
+        for st in chosen_pair:
+            picked.append(st)
+            est_sec += estimate_story_seconds(st)
+    else:
+        for st in non_worlds:
+            s_dur = estimate_story_seconds(st)
+            if len(picked) >= 2 and est_sec + s_dur > max_sec:
+                break
+            picked.append(st)
+            est_sec += s_dur
+            if len(picked) >= 3:
+                break
+
+    # Append World finale ONLY if it genuinely fits inside the single-episode budget (<= max_ep_min + 2 min)
+    if worlds and not any(st in worlds for st in picked):
+        w_st = worlds[-1]
+        w_dur = estimate_story_seconds(w_st)
+        if len(picked) < 2 or (est_sec + w_dur <= max_sec + 120.0):
+            picked.append(w_st)
+
+    return picked or list(vol_chapters[:2])
 
 
 def load_corpus_kb() -> dict:
@@ -2980,7 +3047,11 @@ async def main():
         if str(st.get("id") or "").startswith(f"n2_world_auto_{_day_compact}")
     ]
     _force_regen = os.environ.get("FORCE_RADIO_REGEN") == "1"
-    _has_fresh_n2_auto = _phase_info.get("phase") in ("n2_climb", "n1_sprint") and len(_n2_auto_acts) >= 2
+    _is_v52_single_ep = today_str >= "2026-12-23"
+    _has_fresh_n2_auto = _phase_info.get("phase") in ("n2_climb", "n1_sprint") and (
+        len(_n2_auto_acts) >= 2
+        or (_is_v52_single_ep and len(_n2_auto_acts) >= 1 and len(_n2_auto_worlds) >= 1)
+    )
 
     _HIST_PIN_VOL = {
         "2026-11-27": "uchi18",
@@ -3010,13 +3081,20 @@ async def main():
             _vpref = _HIST_PIN_VOL[today_str]
         if _vpref:
             _full_vol_objs = [st for st in candidate_pool if _uchi_vol_prefix(st["id"]) == _vpref]
-            if live_news_story and live_news_story["id"] not in [st["id"] for st in _full_vol_objs]:
-                if today_str >= "2026-11-28":
-                    _full_vol_objs = [live_news_story] + list(_full_vol_objs)
-                else:
-                    _full_vol_objs = [live_news_story] + [st for st in _full_vol_objs if not st.get("is_news_slot")]
-            if live_world_finale_story and live_world_finale_story["id"] not in [st["id"] for st in _full_vol_objs]:
-                _full_vol_objs = [st for st in _full_vol_objs if not _is_world_finale_story(st)] + [live_world_finale_story]
+            if _is_v52_single_ep:
+                _full_vol_objs = select_compact_fallback_stories(
+                    _full_vol_objs,
+                    live_news_story=live_news_story,
+                    max_ep_min=float(_rp["episode_minutes"][1]) + 1.0,
+                )
+            else:
+                if live_news_story and live_news_story["id"] not in [st["id"] for st in _full_vol_objs]:
+                    if today_str >= "2026-11-28":
+                        _full_vol_objs = [live_news_story] + list(_full_vol_objs)
+                    else:
+                        _full_vol_objs = [live_news_story] + [st for st in _full_vol_objs if not st.get("is_news_slot")]
+                if live_world_finale_story and live_world_finale_story["id"] not in [st["id"] for st in _full_vol_objs]:
+                    _full_vol_objs = [st for st in _full_vol_objs if not _is_world_finale_story(st)] + [live_world_finale_story]
             pinned_today_ids = [st["id"] for st in _full_vol_objs]
         elif _clean_tids:
             pinned_today_ids = _clean_tids
@@ -3032,14 +3110,12 @@ async def main():
                 _n2_acts = [live_news_story] + [st for st in _n2_acts if not st.get("is_news_slot")]
         selected_stories = _n2_acts
     elif _has_fresh_n2_auto and not pinned_today_ids:
-        # Day 4+ automated N2/N1 pedagogy-anchored episode (`n2_auto_{YYYYMMDD}_1..4` + live news & world finale)
-        # If private Gemini bridge has NOT already woven an Encore gem today, rescue 1 completely unheard
-        # high-craft masterpiece pair (e.g. Ukiyo-e/Katsura, Seikan, Toyota Kanban, Kaiten-Sushi, or N2 flagship)
-        # cleanly into acts 3-4 while keeping Live News + Fresh N2 Topic 1 (acts 1-2) + World Finale 100% fresh!
-        _n2_acts_final = list(_n2_auto_acts)
+        # Day 4+ automated N2/N1 pedagogy-anchored episode:
+        # v52 (2026-12-23+): Single-episode 《锵锵三人行》 (~22-25 min): Fast News + 1 main story (<=2 halves) + World finale.
+        _n2_acts_final = list(_n2_auto_acts[:2]) if _is_v52_single_ep else list(_n2_auto_acts)
         _bridge_did_encore = any(bool(st.get("encore_of")) for st in _n2_acts_final)
         _encored_ids_today: list[str] = []
-        if not _bridge_did_encore and len(_n2_acts_final) >= 4:
+        if not _is_v52_single_ep and not _bridge_did_encore and len(_n2_acts_final) >= 4:
             try:
                 import listening_engagement_engine as _lee_r
                 _eng_led_r = _lee_r.rebuild_engagement_ledger(today_str=today_str, persist=False)
@@ -3079,7 +3155,7 @@ async def main():
     elif pinned_today_ids and all(sid in story_by_id for sid in pinned_today_ids):
         selected_stories = [story_by_id[sid] for sid in pinned_today_ids]
     else:
-        # Select a complete cohesive unplayed uchiN_ volume in authored narrative order when available
+        # Select a cohesive unplayed uchiN_ volume in authored narrative order when available
         vol_groups: dict[str, list[dict]] = {}
         vol_order: list[str] = []
         for st in candidate_pool:
@@ -3089,34 +3165,48 @@ async def main():
                     vol_groups[vp] = []
                     vol_order.append(vp)
                 vol_groups[vp].append(st)
-        cohesive_vp = next((vp for vp in vol_order if len(vol_groups[vp]) >= 5), "")
+        _min_vol_ch = 2 if _is_v52_single_ep else 5
+        cohesive_vp = next((vp for vp in vol_order if len(vol_groups[vp]) >= _min_vol_ch), "")
         if cohesive_vp:
-            picked_list: list[dict] = []
-            if live_news_story:
-                picked_list.append(live_news_story)
-            for st in candidate_pool:
-                if str(st.get("id") or "").startswith(f"uchi_night_focus_{today_str.replace('-', '')}") and st not in picked_list:
-                    picked_list.append(st)
             _vol_chapters = list(vol_groups[cohesive_vp])
-            if live_news_story and today_str < "2026-11-28" and any(st.get("is_news_slot") for st in _vol_chapters):
-                # Legacy (< 2026-11-28) replacement mode; from 2026-11-28 onward live daily Japan news
-                # is an additive ~4.5-5m opener targeting ~45 min total without ever dropping curated Act 1!
-                _vol_chapters = [st for st in _vol_chapters if not st.get("is_news_slot")]
-            if live_world_finale_story:
-                # Cleanly replace fallback final-1/5 world slot with today's fresh live World-from-Japan finale
-                _vol_chapters = [st for st in _vol_chapters if not _is_world_finale_story(st)]
-                _vol_chapters.append(live_world_finale_story)
-            elif today_str >= "2026-11-22" and not any(_is_world_finale_story(st) for st in _vol_chapters):
-                _unplayed_wf = [st for st in candidate_pool if _is_world_finale_story(st) and recent_ages.get(st["id"], 0) == 0]
-                if _unplayed_wf:
-                    _vol_chapters.append(_unplayed_wf[0])
-            picked_list.extend(_vol_chapters)
-            selected_stories = picked_list
+            if _is_v52_single_ep:
+                # v52 Hard Guard (2026-12-23+): NEVER dump all 6 legacy chapters (~58 min)!
+                # Carve out a single-episode ~20-25 min 《锵锵三人行》 slice (Fast News + 1 unbroken story pair).
+                if live_world_finale_story:
+                    _vol_chapters = [st for st in _vol_chapters if not _is_world_finale_story(st)]
+                    _vol_chapters.append(live_world_finale_story)
+                selected_stories = select_compact_fallback_stories(
+                    _vol_chapters,
+                    live_news_story=live_news_story,
+                    max_ep_min=float(_rp["episode_minutes"][1]) + 1.0,
+                )
+            else:
+                picked_list: list[dict] = []
+                if live_news_story:
+                    picked_list.append(live_news_story)
+                for st in candidate_pool:
+                    if str(st.get("id") or "").startswith(f"uchi_night_focus_{today_str.replace('-', '')}") and st not in picked_list:
+                        picked_list.append(st)
+                if live_news_story and today_str < "2026-11-28" and any(st.get("is_news_slot") for st in _vol_chapters):
+                    # Legacy (< 2026-11-28) replacement mode; from 2026-11-28 onward live daily Japan news
+                    # is an additive ~4.5-5m opener targeting ~45 min total without ever dropping curated Act 1!
+                    _vol_chapters = [st for st in _vol_chapters if not st.get("is_news_slot")]
+                if live_world_finale_story:
+                    # Cleanly replace fallback final-1/5 world slot with today's fresh live World-from-Japan finale
+                    _vol_chapters = [st for st in _vol_chapters if not _is_world_finale_story(st)]
+                    _vol_chapters.append(live_world_finale_story)
+                elif today_str >= "2026-11-22" and not any(_is_world_finale_story(st) for st in _vol_chapters):
+                    _unplayed_wf = [st for st in candidate_pool if _is_world_finale_story(st) and recent_ages.get(st["id"], 0) == 0]
+                    if _unplayed_wf:
+                        _vol_chapters.append(_unplayed_wf[0])
+                picked_list.extend(_vol_chapters)
+                selected_stories = picked_list
         else:
             min_ep_min, max_ep_min = _rp["episode_minutes"]
             target_sec = ((min_ep_min + max_ep_min) / 2.0) * 60.0
             max_sec = (max_ep_min + 1.0) * 60.0
-            est_sec = 72.0  # Opening theme + greeting + 2 ad bumpers + closing & outro
+            est_sec = 45.0 if _is_v52_single_ep else 72.0
+            min_pick_cnt = 2 if _is_v52_single_ep else 5
             picked_ids: set[str] = set()
             has_epilogue = False
             world_pick = None
@@ -3132,16 +3222,16 @@ async def main():
                 is_ep = _is_epilogue_story(st)
                 if is_ep and (has_epilogue or world_pick is not None):
                     continue
-                if len(picked_ids) >= 5 and str(st.get("id") or "").startswith("story_") and any(x.startswith("uchi") for x in picked_ids):
+                if len(picked_ids) >= min_pick_cnt and str(st.get("id") or "").startswith("story_") and any(x.startswith("uchi") for x in picked_ids):
                     continue
                 s_dur = estimate_story_seconds(st)
-                if len(picked_ids) >= 5 and (est_sec + s_dur > max_sec or est_sec >= target_sec):
+                if len(picked_ids) >= min_pick_cnt and (est_sec + s_dur > max_sec or est_sec >= target_sec):
                     break
                 picked_ids.add(st["id"])
                 if is_ep:
                     has_epilogue = True
                 est_sec += s_dur
-                if len(picked_ids) >= 11:
+                if len(picked_ids) >= (4 if _is_v52_single_ep else 11):
                     break
             # Preserve candidate_pool narrative order so cross-chapter callbacks ("前后照应") stay sequential!
             selected_stories = [st for st in candidate_pool if st["id"] in picked_ids]
@@ -3326,7 +3416,8 @@ async def main():
             b["events"] = turns_to_expanded_events(b["raw_turns"])
 
     # Compute exact ad-break positions upfront (never splitting pair_part=1 from pair_part=2;
-    # for 4-scene v51 [FastNews, Main1, Main2, World] breaks land after ch 0 and ch 2 so Main1+Main2 stay unbroken;
+    # for 4-scene v51/v52 [FastNews, Main1, Main2, World] breaks land after ch 0 and ch 2 so Main1+Main2 stay unbroken;
+    # for 3-scene compact [FastNews, Main1, Main2] or [Main1, Main2, World] keep Main1+Main2 unbroken with 1 clean break;
     # for 6-scene [Act1, S1a, S1b, S2a, S2b, World] breaks land after ch 0 and ch 2;
     # for 7-scene [LiveNews, Act1, S1a, S1b, S2a, S2b, World] breaks land after ch 1 and ch 3!)
     total_stories = len(story_blocks)
@@ -3336,6 +3427,19 @@ async def main():
     ):
         ad1_after = 0
         ad2_after = 2
+    elif total_stories == 3:
+        if story_blocks[0].get("pair_part") == 1:
+            ad1_after = 1
+            ad2_after = -99
+        elif story_blocks[1].get("pair_part") == 1:
+            ad1_after = 0
+            ad2_after = -99
+        else:
+            ad1_after = 0
+            ad2_after = 1
+    elif total_stories <= 2:
+        ad1_after = 0 if (total_stories == 2 and story_blocks[0].get("pair_part") != 1) else -99
+        ad2_after = -99
     elif (
         total_stories == 7
         and str(story_blocks[0].get("id") or "").startswith("live_nhk_news_")
@@ -3369,6 +3473,9 @@ async def main():
             ad1_after = min(valid_breaks[:-1], key=lambda x: abs(x - raw_ad1))
             rem_breaks = [x for x in valid_breaks if x > ad1_after]
             ad2_after = min(rem_breaks, key=lambda x: abs(x - raw_ad2))
+        elif len(valid_breaks) == 1:
+            ad1_after = valid_breaks[0]
+            ad2_after = -99
         else:
             ad1_after = raw_ad1
             ad2_after = raw_ad2
@@ -3584,7 +3691,9 @@ async def main():
     else:
         ann_evs = []
 
-    if today_str >= "2026-12-09":
+    if today_str >= "2026-12-23":
+        radio_ver_tag = "v52_qq_23m_single_ep_midwoven_novid"
+    elif today_str >= "2026-12-09":
         radio_ver_tag = "v51_qq_40m_sweetspot_midwoven_novid"
     elif use_v45_broadcast:
         radio_ver_tag = "v47_qq_40m_real_pace_stereo_zmy"
@@ -4033,10 +4142,10 @@ async def main():
                 chapter_starts[ch_idx] = seg_start
 
             # If returning from an ad break, resume seamlessly right at the chapter mark!
-            if ch_idx == ad1_after + 1 and ad1_in_evs:
+            if ad1_after >= 0 and ch_idx == ad1_after + 1 and ad1_in_evs:
                 _append_events(ad1_in_evs, chapter_idx=ch_idx)
                 mixer.advance(0.22)
-            elif ch_idx == ad2_after + 1 and ad2_in_evs:
+            elif ad2_after >= 0 and ch_idx == ad2_after + 1 and ad2_in_evs:
                 _append_events(ad2_in_evs, chapter_idx=ch_idx)
                 mixer.advance(0.22)
 

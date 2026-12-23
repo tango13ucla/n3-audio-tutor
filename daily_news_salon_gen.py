@@ -255,12 +255,16 @@ _FULLWIDTH_DIGIT_ZH = str.maketrans("０１２３４５６７８９", "零一二
 
 
 def _sanitize_generated_turns(turns: list) -> list[tuple[str, str]]:
-    """Lightly normalize harmless LLM formatting slips (em-dashes, digits, Katakana spacing, banned translits) without masking Kanji+Hiragana errors."""
+    """Lightly normalize harmless LLM formatting slips (nested speakers, em-dashes, digits, accidental Hanzi+の, 1-char kana-adjacent particles, Katakana spacing, banned translits) without masking genuine Kanji+Hiragana word glue."""
     cleaned: list[tuple[str, str]] = []
+    _trail_map = {"啊": "是啊", "呢": "对吧", "吧": "对吧", "嘛": "对嘛", "了": "得了", "呀": "是呀", "哦": "是哦"}
     for entry in turns or []:
         if not isinstance(entry, (list, tuple)) or len(entry) != 2:
             continue
-        spk = str(entry[0]).strip()
+        spk_raw = entry[0]
+        while isinstance(spk_raw, (list, tuple)) and spk_raw:
+            spk_raw = spk_raw[0]
+        spk = str(spk_raw).strip()
         txt = str(entry[1]).strip()
         txt = txt.replace("——", "，").replace("—", "，")
         txt = re.sub(r"哈哈+", "哎呀", txt)
@@ -270,8 +274,17 @@ def _sanitize_generated_turns(turns: list) -> list[tuple[str, str]]:
         txt = txt.translate(_FULLWIDTH_DIGIT_ZH)
         txt = re.sub(r"(\d+)%", lambda m: "百分之" + m.group(1).translate(_DIGIT_ZH), txt)
         txt = re.sub(r"(?<![A-Za-z-])\d+(?![A-Za-z])", lambda m: m.group(0).translate(_DIGIT_ZH), txt)
+        txt = re.sub(r"([\u4e00-\u9fff])の([\u4e00-\u9fff])", r"\1的\2", txt)
+        txt = re.sub(r"([\u4e00-\u9fff])の(?=[，。！？、\s]|$)", r"\1的", txt)
         txt = re.sub(r"([\u4e00-\u9fff])([\u30a0-\u30ff])", r"\1 \2", txt)
         txt = re.sub(r"([\u30a0-\u30ff])([\u4e00-\u9fff])", r"\1 \2", txt)
+        txt = re.sub(
+            r"([\u3040-\u30ffー・])\s*([啊呢吧嘛了呀哦])([。！？，、]?)(?=$|\s*[\u3040-\u30ffー・])",
+            lambda m: f"{m.group(1)} {_trail_map.get(m.group(2), '是' + m.group(2))}{m.group(3)}",
+            txt,
+        )
+        txt = re.sub(r"([\u3040-\u30ffー・])\s*的\s*([\u3040-\u30ffー・])", r"\1 里面的 \2", txt)
+        txt = re.sub(r"([\u3040-\u30ffー・])\s*和\s*([\u3040-\u30ffー・])", r"\1 以及 \2", txt)
         txt = re.sub(r"\s{2,}", " ", txt).strip()
         cleaned.append((spk, txt))
     return cleaned
