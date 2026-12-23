@@ -1104,9 +1104,15 @@ def _resolve_topic_queries(story_block: dict[str, Any]) -> dict[str, list[str]]:
     if not ja_wiki:
         ja_wiki = ["日本", "東京"]
 
+    _is_world = bool(story_block.get("is_world_finale")) or "world" in sid.lower() or "世界" in short_tab
+    _txt_all = f"{short_tab} {ja_focus} {story_block.get('title') or ''}"
+    if any(k in _txt_all for k in ("电影", "映画", "黑泽", "羅生門", "罗生门", "金狮", "監督", "银幕")):
+        wm_queries.extend(["Kyoto historic street Japan", "Japanese cinema Toho Tokyo"])
+    elif any(k in _txt_all for k in ("丰田", "日产", "汽车", "自動車", "車", "トヨタ", "日産")):
+        wm_queries.extend(["Toyota City Japan factory", "Tokyo Ginza street cars Japan"])
     wm_queries.append(f"Japan {short_tab}" if short_tab else "Tokyo Japan street")
     wm_queries.append("Tokyo Japan urban landscape")
-    return {"ja_wiki": ja_wiki[:3], "wm_queries": wm_queries, "prefer": []}
+    return {"ja_wiki": ja_wiki[:3], "wm_queries": wm_queries, "prefer": [], "is_world": _is_world}
 
 
 _ACTIVE_DHASHES: list[int] = []
@@ -1122,6 +1128,7 @@ def _download_chapter_shots(
     """Download `want` distinct, era-appropriate, perceptually deduplicated HD photographs for a chapter."""
     spec = _resolve_topic_queries(story_block)
     prefer = [p.lower() for p in (spec.get("prefer") or [])]
+    is_world_ch = bool(spec.get("is_world")) or bool(story_block.get("is_world_finale")) or "world" in str(story_block.get("id") or "").lower()
     era = _infer_chapter_era(story_block)
     dhashes = _ACTIVE_DHASHES
 
@@ -1130,9 +1137,10 @@ def _download_chapter_shots(
 
     def _score_cand(base: int, fname: str, url: str, w: int = 0, h: int = 0) -> int:
         fn_low = fname.lower()
+        url_low = url.lower()
         sc = base
         for idx, pref in enumerate(prefer):
-            if pref in fn_low or pref in url.lower():
+            if pref in fn_low or pref in url_low:
                 sc += 120 - idx * 15
                 break
         if fn_low.endswith((".jpg", ".jpeg")):
@@ -1143,6 +1151,11 @@ def _download_chapter_shots(
             sc += 12
         if w > 0 and h > 0 and 1.3 <= (w / h) <= 1.95:
             sc += 16
+        if not is_world_ch:
+            if re.search(r"(?:japan|tokyo|kyoto|osaka|nihon|kanazawa|nagasaki|hokkaido|yokohama|shibuya|ginza|asakusa|nara|kobe|fukuoka|sendai|kamakura|kabuki|toho|shochiku)", f"{fn_low} {url_low}"):
+                sc += 34
+            if re.search(r"(?:mumbai|india|delhi|pathankot|kolkata|chennai|bengaluru|pakistan|karachi|dhaka|cairo|metro_cinema|metro_inox|bollywood|nigeria|mexico|brazil|argentina|moscow)", f"{fn_low} {url_low}"):
+                sc -= 140
         is_arch = bool(ARCHIVAL_PHOTO_RE.search(fname) or ARCHIVAL_PHOTO_RE.search(url))
         if era == "archival" and is_arch:
             sc += 45

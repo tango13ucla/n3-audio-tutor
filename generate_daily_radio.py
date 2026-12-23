@@ -2942,8 +2942,10 @@ async def main():
         return -(top_avg - repeat_penalty + memory_bonus + jitter)
 
     # Script a fresh daily NHK news Act-1 roundtable calibrated to today's ja_ratio + last night's mistakes
+    # Only skip if SALON_STORIES already holds a dated *news* slot (never let n2_auto_YYYYMMDD_1 suppress daily NHK news!)
     has_today_dated_news = any(
-        today_str.replace("-", "") in st["id"] or today_str in st["id"]
+        (today_str.replace("-", "") in st["id"] or today_str in st["id"])
+        and (bool(st.get("is_news_slot")) or "news" in str(st.get("id") or "").lower())
         for st in SALON_STORIES
         if st["id"] not in recent_ages
     )
