@@ -1,21 +1,15 @@
 {
-  "closed_study_day": "2026-12-22",
+  "closed_study_day": "2026-12-21",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-22T23:49:54-08:00",
-  "day_events_count": 720,
+  "summarized_at_pt": "2026-12-23T00:12:37-08:00",
+  "day_events_count": 0,
   "missed_or_unsure_points": [
     "行く",
     "経緯",
     "象徴",
     "物価",
     "工夫",
-    "せいぜい",
-    "〜にしたがって",
-    "hi014",
-    "cm002",
-    "物价",
-    "无题",
-    "hi015"
+    "せいぜい"
   ],
   "missed_vocab_words": [],
   "external_ai_summary": {
@@ -35,8 +29,7 @@
         "工夫",
         "せいぜい",
         "〜に際して",
-        "物价",
-        "无题"
+        "物价"
       ],
       "notes": [
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
@@ -58,8 +51,7 @@
       "物価",
       "工夫",
       "せいぜい",
-      "物价",
-      "无题"
+      "物价"
     ]
   },
   "top_confusion_pairs": [
@@ -328,9 +320,7 @@
       "status": "red"
     }
   ],
-  "looked_up_expressions": [
-    "chatgpt_pit"
-  ],
+  "looked_up_expressions": [],
   "looked_up_words_count": 84,
   "top_looked_up_words": [
     {
@@ -536,11 +526,11 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-22 23:49 PT",
+    "updated_at_pt": "2026-12-23 00:12 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 6,
+    "unheard_chapters_7d": 9,
     "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
       {
@@ -553,7 +543,7 @@
         "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
         "last_aired": "2026-12-17",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 152,
         "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -566,7 +556,7 @@
         "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
         "last_aired": "2026-12-16",
         "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 150,
         "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -579,7 +569,7 @@
         "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
         "last_aired": "2026-12-15",
         "status": "unheard",
-        "encore_score": 146,
+        "encore_score": 148,
         "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -592,7 +582,7 @@
         "title": "骂它是世界三大蠢工程：十河信二如何瞒天过海，在东京奥运前造出东海道新干线",
         "last_aired": "2026-12-14",
         "status": "unheard",
-        "encore_score": 144,
+        "encore_score": 146,
         "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -605,7 +595,7 @@
         "title": "一台不能录音的磁带机谁会买：井深大与盛田昭夫如何力排众议造出随身听",
         "last_aired": "2026-12-14",
         "status": "unheard",
-        "encore_score": 144,
+        "encore_score": 146,
         "reason_zh": "12/14 没播到这节，高口碑专题值得完整返场"
       }
     ],
@@ -621,5 +611,5 @@
     ],
     "skipped_topics": []
   },
-  "ever_seen_cards_count": 815
+  "ever_seen_cards_count": 789
 }

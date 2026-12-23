@@ -1,7 +1,391 @@
 {
   "schema": "kyoto-sleep-library/1",
-  "updated_at": "2026-12-17T04:08:28-08:00",
+  "updated_at": "2026-12-23T00:15:34-08:00",
   "episodes": [
+    {
+      "date": "2026-12-23",
+      "slug": "mountain_wood_inn",
+      "story_id": "mountain_wood_inn_2026-12-21",
+      "night": 3,
+      "night_mode": "pure",
+      "night_label": "第3晚 纯日文",
+      "night_about": "前两晚已听熟，今晚安心只听日语",
+      "title_ja": "山の 小さな ホテル",
+      "title_zh": "山里的小旅馆",
+      "subtitle_zh": "木香与热汤，在安静山夜里好眠",
+      "ambience": "night_breeze",
+      "outro_tail_sec": 90.0,
+      "voice": "Nanami+Xiaoxiao(silk)",
+      "voice_engine": "edge-silk/Nanami+Xiaoxiao",
+      "acts": [
+        {
+          "act": 1,
+          "name_ja": "山の 夜",
+          "name_zh": "山里的夜晚"
+        },
+        {
+          "act": 2,
+          "name_ja": "あたたかい お風呂",
+          "name_zh": "泡个热水澡"
+        },
+        {
+          "act": 3,
+          "name_ja": "木の 部屋",
+          "name_zh": "回到木头房间"
+        },
+        {
+          "act": 4,
+          "name_ja": "ゆっくり おやすみ",
+          "name_zh": "安心入睡"
+        }
+      ],
+      "timeline": [
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 11.0,
+          "end_sec": 16.62,
+          "text_ja": "こんばんは。今夜は、山の中の小さなホテルに泊まります。",
+          "hint_zh": "晚上好，今晚住在山里的小旅馆。"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 21.82,
+          "end_sec": 24.7,
+          "text_ja": "木でできた、あたたかいホテルです。",
+          "hint_zh": "这间旅馆都是木头做的，很温暖。"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 29.9,
+          "end_sec": 33.08,
+          "text_ja": "部屋の中は、木のいい匂いがします。",
+          "hint_zh": "房间里闻得到淡淡的木头香。"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 38.28,
+          "end_sec": 44.11,
+          "text_ja": "窓の外には、大きい木がたくさんあります。とても静かです。",
+          "hint_zh": "窗外有很多大树，安静极了。"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 49.31,
+          "end_sec": 52.48,
+          "text_ja": "今夜は、ここでゆっくり休みましょう。",
+          "hint_zh": "今晚就好好在这里放松吧。"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 57.68,
+          "end_sec": 60.89,
+          "text_ja": "きれいなタオルを持って、お風呂に行きます。",
+          "hint_zh": "拿着干净的毛巾，去泡热水澡。"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 66.09,
+          "end_sec": 69.07,
+          "text_ja": "お湯は、ちょうどいいあたたかさです。",
+          "hint_zh": "热水的温度刚刚好，非常舒服。"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 74.27,
+          "end_sec": 79.16,
+          "text_ja": "ゆっくりお湯に入ります。はあ、気持ちがいいですね。",
+          "hint_zh": "慢慢坐进热水里，长舒一口气。"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 84.36,
+          "end_sec": 87.74,
+          "text_ja": "今日のつかれが、少しずつ消えていきます。",
+          "hint_zh": "一天的疲惫慢慢融化了。"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 92.94,
+          "end_sec": 97.23,
+          "text_ja": "お風呂から出ます。体がとてもあたたかいです。",
+          "hint_zh": "洗完出来，全身都暖洋洋的。"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 102.43,
+          "end_sec": 106.43,
+          "text_ja": "きれいなパジャマに着替えます。とても楽です。",
+          "hint_zh": "换上干净柔软的睡衣。"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 111.63,
+          "end_sec": 116.37,
+          "text_ja": "冷たいお水を、一口飲みます。おいしいですね。",
+          "hint_zh": "喝一杯凉凉的山泉水，真好喝。"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 121.57,
+          "end_sec": 126.04,
+          "text_ja": "静かな部屋に戻ります。心も軽くなります。",
+          "hint_zh": "慢慢走回安静的房间。"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 131.24,
+          "end_sec": 135.85,
+          "text_ja": "窓から外を見ます。空に星がたくさん見えます。",
+          "hint_zh": "从窗户看出去，满天都是星星。"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 141.05,
+          "end_sec": 144.02,
+          "text_ja": "山の空は、とてもきれいですね。",
+          "hint_zh": "山里的夜空比城里更明亮。"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 149.22,
+          "end_sec": 154.13,
+          "text_ja": "カーテンを閉めます。部屋の中が、とても静かです。",
+          "hint_zh": "轻轻拉上窗帘，屋里更安心了。"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 159.33,
+          "end_sec": 163.72,
+          "text_ja": "電気を消します。あたたかいお布団に入ります。",
+          "hint_zh": "关掉灯光，躺进厚厚的被窝。"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 168.92,
+          "end_sec": 172.3,
+          "text_ja": "遠くで、やさしい風の音が聞こえます。",
+          "hint_zh": "听着远处轻轻的晚风。"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 177.5,
+          "end_sec": 183.12,
+          "text_ja": "こんばんは。今夜は、山の中の小さなホテルに泊まります。",
+          "hint_zh": "晚上好，今晚住在山里的小旅馆。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 187.32,
+          "end_sec": 190.2,
+          "text_ja": "木でできた、あたたかいホテルです。",
+          "hint_zh": "这间旅馆都是木头做的，很温暖。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 194.4,
+          "end_sec": 197.58,
+          "text_ja": "部屋の中は、木のいい匂いがします。",
+          "hint_zh": "房间里闻得到淡淡的木头香。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 201.78,
+          "end_sec": 207.6,
+          "text_ja": "窓の外には、大きい木がたくさんあります。とても静かです。",
+          "hint_zh": "窗外有很多大树，安静极了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 211.8,
+          "end_sec": 214.97,
+          "text_ja": "今夜は、ここでゆっくり休みましょう。",
+          "hint_zh": "今晚就好好在这里放松吧。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 219.17,
+          "end_sec": 222.39,
+          "text_ja": "きれいなタオルを持って、お風呂に行きます。",
+          "hint_zh": "拿着干净的毛巾，去泡热水澡。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 226.59,
+          "end_sec": 229.57,
+          "text_ja": "お湯は、ちょうどいいあたたかさです。",
+          "hint_zh": "热水的温度刚刚好，非常舒服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 233.77,
+          "end_sec": 238.65,
+          "text_ja": "ゆっくりお湯に入ります。はあ、気持ちがいいですね。",
+          "hint_zh": "慢慢坐进热水里，长舒一口气。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 242.85,
+          "end_sec": 246.24,
+          "text_ja": "今日のつかれが、少しずつ消えていきます。",
+          "hint_zh": "一天的疲惫慢慢融化了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 250.44,
+          "end_sec": 254.73,
+          "text_ja": "お風呂から出ます。体がとてもあたたかいです。",
+          "hint_zh": "洗完出来，全身都暖洋洋的。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 258.93,
+          "end_sec": 262.93,
+          "text_ja": "きれいなパジャマに着替えます。とても楽です。",
+          "hint_zh": "换上干净柔软的睡衣。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 267.13,
+          "end_sec": 271.87,
+          "text_ja": "冷たいお水を、一口飲みます。おいしいですね。",
+          "hint_zh": "喝一杯凉凉的山泉水，真好喝。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 276.07,
+          "end_sec": 280.54,
+          "text_ja": "静かな部屋に戻ります。心も軽くなります。",
+          "hint_zh": "慢慢走回安静的房间。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 284.74,
+          "end_sec": 289.35,
+          "text_ja": "窓から外を見ます。空に星がたくさん見えます。",
+          "hint_zh": "从窗户看出去，满天都是星星。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 293.55,
+          "end_sec": 296.52,
+          "text_ja": "山の空は、とてもきれいですね。",
+          "hint_zh": "山里的夜空比城里更明亮。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 300.72,
+          "end_sec": 305.63,
+          "text_ja": "カーテンを閉めます。部屋の中が、とても静かです。",
+          "hint_zh": "轻轻拉上窗帘，屋里更安心了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 309.83,
+          "end_sec": 314.22,
+          "text_ja": "電気を消します。あたたかいお布団に入ります。",
+          "hint_zh": "关掉灯光，躺进厚厚的被窝。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 318.42,
+          "end_sec": 321.79,
+          "text_ja": "遠くで、やさしい風の音が聞こえます。",
+          "hint_zh": "听着远处轻轻的晚风。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 18,
+          "act": 4,
+          "start_sec": 325.99,
+          "end_sec": 330.61,
+          "text_ja": "静かに目を閉じます。ゆっくり息をします。",
+          "hint_zh": "慢慢闭上眼睛，呼吸平稳下来。"
+        },
+        {
+          "idx": 19,
+          "act": 4,
+          "start_sec": 337.11,
+          "end_sec": 340.51,
+          "text_ja": "体があたたかくて、気持ちがいいです。",
+          "hint_zh": "身体暖暖的，一点也不累了。"
+        },
+        {
+          "idx": 20,
+          "act": 4,
+          "start_sec": 347.01,
+          "end_sec": 350.65,
+          "text_ja": "もう、何も考えなくて大丈夫ですよ。",
+          "hint_zh": "什么都不用想，安心睡吧。"
+        },
+        {
+          "idx": 21,
+          "act": 4,
+          "start_sec": 357.15,
+          "end_sec": 361.58,
+          "text_ja": "いい夢を見てくださいね。おやすみなさい。",
+          "hint_zh": "晚安，祝你在山里睡个好觉。"
+        }
+      ],
+      "zh_share_pct": 0.0,
+      "duration_sec": 451.6,
+      "audio_file": "sleep_2026-12-23.mp3",
+      "audio_url": "./audio/sleep/sleep_2026-12-23.mp3",
+      "audio_sha": "94be9b20b7",
+      "mastered_at": "2026-12-23T00:15:34-08:00"
+    },
     {
       "date": "2026-12-17",
       "slug": "warm_soup_evening",
