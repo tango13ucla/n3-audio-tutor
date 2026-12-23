@@ -4677,8 +4677,17 @@ def test_v168_v52_single_episode_23m_qiangqiang_and_cover_guard() -> None:
         cwd=str(BASE_DIR), check=True, capture_output=True, text=True,
     ).stdout
     m_cnt = re.search(r"Verified (\d+) Qiang-Qiang stories", out)
-    assert m_cnt and int(m_cnt.group(1)) <= 4, f"Gate 72 failed: 2026-12-23 dry-run selected too many chapters: {out}"
-    print(f"[PASS 72/72] v168 / Radio v52 Single-Episode 22-25m Qiangqiang (fallback={len(compact)} ch / {est_min:.1f}m, turn auto-heal, Hasui cover fallback & 2026-12-23={m_cnt.group(1)} ch) verified!")
+    if m_cnt:
+        dry_ch_cnt = int(m_cnt.group(1))
+    else:
+        m_ids = re.search(r"ids=\[([^\]]*)\]", out)
+        assert m_ids, f"Gate 72 failed: unexpected 2026-12-23 dry-run output: {out}"
+        dry_ch_cnt = len(re.findall(r"'[^']+'", m_ids.group(1)))
+    assert 1 <= dry_ch_cnt <= 4, f"Gate 72 failed: 2026-12-23 dry-run selected too many chapters ({dry_ch_cnt}): {out}"
+    m_dur = re.search(r"\((\d+(?:\.\d+)?)\s*min,", out)
+    if m_dur:
+        assert float(m_dur.group(1)) <= 30.0, f"Gate 72 failed: 2026-12-23 dry-run too long ({m_dur.group(1)}m): {out}"
+    print(f"[PASS 72/72] v168 / Radio v52 Single-Episode 22-25m Qiangqiang (fallback={len(compact)} ch / {est_min:.1f}m, turn auto-heal, Hasui cover fallback & 2026-12-23={dry_ch_cnt} ch) verified!")
 
 
 def main() -> int:
