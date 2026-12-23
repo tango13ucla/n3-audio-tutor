@@ -3216,7 +3216,7 @@ html = r"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
 <meta name="description" content="JLPT __TRACK_LABEL__ · 做题 · 随身听 · 单手记词 · 体律" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#D5E0EC" media="(prefers-color-scheme: light)" />
@@ -13192,7 +13192,7 @@ html = r"""<!DOCTYPE html>
       line-height: 1.42;
     }
   }
-  /* v159 Kawase Hasui Pure-Typing Multi-Blank Dictation Studio (1–3 耳朵难点 · 零手写 · 零死空白) */
+  /* v159->v166 Kawase Hasui Pure-Typing Multi-Blank Dictation Studio (1–3 耳朵难点 · 零手写 · 零死空白 · 零跳动) */
   #tutor-view .stage-quiz .focal-space:has(.lis-micro-stage) {
     justify-content: flex-start;
     align-items: stretch;
@@ -13205,9 +13205,33 @@ html = r"""<!DOCTYPE html>
     justify-content: center;
     padding: 4px 0 6px;
   }
+  /* Dictation typing stages stay top-anchored from frame 0 so opening the keyboard shifts 0px */
+  #tutor-view .stage-quiz .focal-space:has(.dict-stage) {
+    padding-top: 8px;
+    padding-bottom: 12px;
+  }
+  #tutor-view .stage-quiz .focal-space:has(.dict-stage) > .quiz-focal {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 2px;
+    padding-bottom: 6px;
+  }
   html.kb-open #tutor-view .stage-quiz .focal-space:has(.lis-micro-stage) > .quiz-focal {
     justify-content: flex-start;
     padding-top: 2px;
+  }
+  html.kb-open #tutor-view .stage-quiz .focal-space:has(.dict-stage) {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  html.kb-open .thumb-nav,
+  html.kb-open .radio-mini-bar,
+  html.kb-open #tutor-view .vc-mode-dock,
+  html.kb-open #tutor-view .stage-quiz:has(.dict-stage) .action-dock {
+    display: none !important;
+  }
+  html.kb-open body {
+    padding-bottom: 8px;
   }
   .lis-micro-stage {
     width: 100%;
@@ -13217,18 +13241,33 @@ html = r"""<!DOCTYPE html>
     align-items: stretch;
     gap: 10px;
   }
+  .lis-micro-stage:has(.dict-stage) {
+    margin: 0;
+  }
   html.kb-open .lis-micro-stage {
     margin: 0;
-    gap: 7px;
+    gap: 10px;
   }
   .dict-stage {
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 8px;
     padding: 0;
     text-align: left;
+  }
+  .dict-stage .lis-dock.is-inline-blind {
+    margin: 0;
+    padding: 2px 0 0;
+    gap: 4px;
+  }
+  .dict-stage .lis-studio {
+    padding-top: 0;
+    gap: 4px;
+  }
+  .dict-stage .dict-actions {
+    margin-top: 0;
   }
   .dict-head {
     display: flex;
@@ -13331,20 +13370,28 @@ html = r"""<!DOCTYPE html>
   }
   .dict-blank {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: center;
     gap: 4px;
     min-width: 62px;
-    min-height: 28px;
-    padding: 1px 9px 1px;
-    margin: 0 3px;
-    vertical-align: baseline;
+    height: 30px;
+    min-height: 30px;
+    line-height: 1;
+    padding: 0 8px;
+    margin: 0 3px 2px;
+    vertical-align: middle;
     border-bottom: 1.5px solid var(--hairline-strong);
     border-radius: 4px 4px 0 0;
     background: var(--soft-bg);
     cursor: pointer;
     touch-action: manipulation;
     transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .dict-blank-val,
+  .dict-blank-dots {
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
   }
   .dict-blank.is-active {
     border-bottom: 2px solid var(--ochre);
@@ -13356,12 +13403,18 @@ html = r"""<!DOCTYPE html>
     color: var(--sumi);
   }
   .dict-blank.is-ok {
+    height: auto;
+    min-height: 30px;
+    padding: 2px 8px;
     border-bottom: 2px solid var(--moss);
     background: var(--moss-soft);
     color: var(--moss);
     cursor: default;
   }
   .dict-blank.is-ng {
+    height: auto;
+    min-height: 30px;
+    padding: 2px 8px;
     border-bottom: 2px solid var(--bengara);
     background: var(--bengara-soft);
     color: var(--bengara);
@@ -13439,6 +13492,9 @@ html = r"""<!DOCTYPE html>
     padding: 9px 4px 8px;
     outline: none;
     letter-spacing: 0.03em;
+    -webkit-user-select: text;
+    user-select: text;
+    touch-action: manipulation;
   }
   .dict-type-input::placeholder {
     font-family: var(--sans);
@@ -13819,21 +13875,26 @@ html = r"""<!DOCTYPE html>
     border-bottom: 1px solid var(--hairline);
   }
   @media (max-height: 700px) {
-    .dict-stage { gap: 6px; padding: 0; }
-    .dict-clause-box { padding: 9px 11px 8px; gap: 4px; }
-    .dict-clause-ja { font-size: 16px; line-height: 1.72; }
-    .dict-type-row { padding: 2px 6px 2px 9px; }
-    .dict-type-input { font-size: 16px; padding: 6px 4px 5px; }
-    .dict-util-hint { font-size: 10.5px; }
-    .dict-actions .ghost-btn, .dict-actions .sumi-btn { min-height: 36px; font-size: 13.5px; }
-    .dict-verdict { padding: 8px 10px; gap: 5px; }
-    .dict-weld-surf { font-size: 16px; }
-    .dict-full-sent { font-size: 14px; line-height: 1.48; padding-top: 4px; }
-    .dict-full-zh { font-size: 12px; line-height: 1.4; }
-    .lis-micro-stage { gap: 6px; }
-    .lis-dock.is-inline-blind { padding: 2px 0; gap: 5px; }
-    .lis-studio { gap: 4px; padding-top: 2px; }
-    .lis-aux .rate-btn { padding: 3px 6px; font-size: 11px; }
+    html:not(.kb-open) .dict-stage { gap: 6px; padding: 0; }
+    html:not(.kb-open) .dict-clause-box { padding: 9px 11px 8px; gap: 4px; }
+    html:not(.kb-open) .dict-clause-ja { font-size: 16px; line-height: 1.72; }
+    html:not(.kb-open) .dict-type-row { padding: 2px 6px 2px 9px; }
+    html:not(.kb-open) .dict-type-input { font-size: 16px; padding: 6px 4px 5px; }
+    html:not(.kb-open) .dict-util-hint { font-size: 10.5px; }
+    html:not(.kb-open) .dict-actions .ghost-btn, html:not(.kb-open) .dict-actions .sumi-btn { min-height: 36px; font-size: 13.5px; }
+    html:not(.kb-open) .dict-verdict { padding: 8px 10px; gap: 5px; }
+    html:not(.kb-open) .dict-weld-surf { font-size: 16px; }
+    html:not(.kb-open) .dict-full-sent { font-size: 14px; line-height: 1.48; padding-top: 4px; }
+    html:not(.kb-open) .dict-full-zh { font-size: 12px; line-height: 1.4; }
+    html:not(.kb-open) .lis-micro-stage { gap: 6px; }
+    html:not(.kb-open) .lis-dock.is-inline-blind { padding: 2px 0; gap: 5px; }
+    html:not(.kb-open) .lis-studio { gap: 4px; padding-top: 2px; }
+    html:not(.kb-open) .lis-aux .rate-btn { padding: 3px 6px; font-size: 11px; }
+  }
+  @media (max-height: 460px) {
+    html.kb-open .zen-horizon { display: none; }
+    html.kb-open #tutor-view .stage-wrap { padding-top: 4px; }
+    html.kb-open .int-nav { margin-bottom: 2px; }
   }
   .vc-focal-slot {
     width: 100%;
@@ -15492,17 +15553,55 @@ document.addEventListener("contextmenu", e => {
 (function initNativeViewportAndTouch() {
   try {
     const root = document.documentElement;
+    let baseW = window.innerWidth || 0;
+    let baseH = Math.max(window.innerHeight || 0, (window.visualViewport && window.visualViewport.height) || 0);
+    let kbOpenState = false;
+    let blurTimer = null;
+    const isEditableFocused = () => {
+      const el = document.activeElement;
+      if (!el) return false;
+      const tag = String(el.tagName || "").toUpperCase();
+      return tag === "INPUT" || tag === "TEXTAREA" || !!el.isContentEditable;
+    };
     const syncKeyboardPad = () => {
-      if (!window.visualViewport || !root || !root.style || !root.style.setProperty) return;
+      if (!root || !root.style || !root.style.setProperty) return;
+      const innerW = window.innerWidth || baseW;
+      const innerH = window.innerHeight || baseH;
       const vv = window.visualViewport;
-      const kb = Math.max(0, Math.round(window.innerHeight - vv.height - (vv.offsetTop || 0)));
-      root.style.setProperty("--kb-pad", (kb > 40 ? kb : 0) + "px");
-      if (root.classList) root.classList.toggle("kb-open", kb > 40);
+      const vvH = vv ? vv.height : innerH;
+      const vvTop = vv ? (vv.offsetTop || 0) : 0;
+      if (Math.abs(innerW - baseW) > 60) {
+        baseW = innerW;
+        baseH = Math.max(innerH, vvH);
+      } else if (!isEditableFocused()) {
+        baseH = Math.max(baseH, innerH, vvH);
+      }
+      const editable = isEditableFocused();
+      const kbVisual = Math.max(0, Math.round(innerH - vvH - vvTop));
+      const kbResize = editable ? Math.max(0, Math.round(baseH - vvH)) : 0;
+      const nextOpen = kbOpenState
+        ? (kbVisual > 24 || (editable && kbResize > 80))
+        : (kbVisual > 60 || (editable && kbResize > 120));
+      kbOpenState = nextOpen;
+      root.style.setProperty("--kb-pad", (kbVisual > 60 ? kbVisual : 0) + "px");
+      if (root.classList) root.classList.toggle("kb-open", nextOpen);
     };
     if (window.visualViewport && window.visualViewport.addEventListener) {
       window.visualViewport.addEventListener("resize", syncKeyboardPad, { passive: true });
       window.visualViewport.addEventListener("scroll", syncKeyboardPad, { passive: true });
     }
+    window.addEventListener("resize", syncKeyboardPad, { passive: true });
+    document.addEventListener("focusin", () => {
+      if (blurTimer) { clearTimeout(blurTimer); blurTimer = null; }
+      syncKeyboardPad();
+    }, { passive: true });
+    document.addEventListener("focusout", () => {
+      if (blurTimer) clearTimeout(blurTimer);
+      blurTimer = setTimeout(() => {
+        blurTimer = null;
+        syncKeyboardPad();
+      }, 160);
+    }, { passive: true });
   } catch (e) {}
 
   // 0ms Instant Visual Press Feedback (eliminates Android Chrome's ~100ms :active delay, zero vibration)
@@ -20344,8 +20443,14 @@ const ROMAJI_TABLE = {
   "a":"あ","i":"い","u":"う","e":"え","o":"お"
 };
 
+function normalizeFullWidthRomaji(raw) {
+  return String(raw || "")
+    .replace(/[\uff21-\uff3a\uff41-\uff5a]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+    .replace(/[\uff0d\u2010\u2011]/g, "-");
+}
+
 function romajiToHiraganaLive(raw, flushFinalN) {
-  const src = kataToHira(String(raw || ""));
+  const src = kataToHira(normalizeFullWidthRomaji(raw));
   let out = "";
   let i = 0;
   while (i < src.length) {
@@ -21126,6 +21231,47 @@ function getDictPrimaryButtonState(group, inputs, activeBlank) {
   return { canAct: false, nextEmptyIdx: -1, label: "核对", isGrade: true, filledCount: 0, total };
 }
 
+function isDictationTouchEnv() {
+  try {
+    if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return true;
+    if (typeof navigator !== "undefined" && Number(navigator.maxTouchPoints || 0) > 0) return true;
+  } catch (e) {}
+  return false;
+}
+
+function getDictStableEnterKeyHint(group, inputs, activeBlank) {
+  const targets = (group && Array.isArray(group.targets)) ? group.targets : [];
+  if (targets.length <= 1) return "done";
+  const act = Math.max(0, Math.min(targets.length - 1, Number(activeBlank) || 0));
+  const hasOtherEmpty = targets.some((_, i) => i !== act && !String((inputs && inputs[i]) || "").trim());
+  return hasOtherEmpty ? "next" : "done";
+}
+
+function getDictBlankDisplayText(rawVal, inpEl) {
+  const raw = String(rawVal || "");
+  if (!raw.trim()) return "";
+  if (inpEl && (inpEl._imeComp || inpEl._imeEverUsed)) return raw;
+  if (/^[a-zA-Z\uff21-\uff3a\uff41-\uff5a\-\uff0d\u2010\u2011']+$/.test(raw.trim())) {
+    return romajiToHiraganaLive(raw, false);
+  }
+  return raw;
+}
+
+function focusDictationInputSafe(inp, moveToEnd) {
+  if (!inp) return;
+  try {
+    inp.focus({ preventScroll: true });
+  } catch (e) {
+    try { inp.focus(); } catch (e2) {}
+  }
+  if (moveToEnd) {
+    try {
+      const len = String(inp.value || "").length;
+      inp.setSelectionRange(len, len);
+    } catch (e) {}
+  }
+}
+
 function buildMultiBlankSentenceHTML(group, inputs, activeBlank, result, scopeName) {
   if (!group || !group.fullTxt) return "";
   const isSheet = scopeName === "jpdeep";
@@ -21147,12 +21293,13 @@ function buildMultiBlankSentenceHTML(group, inputs, activeBlank, result, scopeNa
       const val = String((inputs && inputs[bi]) || "");
       const isAct = bi === activeBlank;
       const isFilled = val.trim().length > 0;
+      const dispVal = isFilled ? getDictBlankDisplayText(val, null) : "";
       const cls = "dict-blank" + (isAct ? " is-active" : "") + (isFilled ? " is-filled" : "");
       const dotCnt = Math.max(2, Math.min(5, (tgt.moras && tgt.moras.length) || 3));
       const inner = isFilled
-        ? `<span class="dict-blank-val">${escapeHtml(val)}</span>`
+        ? `<span class="dict-blank-val">${escapeHtml(dispVal)}</span>`
         : `<span class="dict-blank-dots">${"・".repeat(dotCnt)}</span>`;
-      out += `<button type="button" class="${cls}" id="dict-blank-${bi}${idSfx}" data-blank-idx="${bi}" onclick="event.stopPropagation();selectDictationBlank${prefixFn}(${bi})">${numBadge}${inner}</button>`;
+      out += `<button type="button" class="${cls}" id="dict-blank-${bi}${idSfx}" data-blank-idx="${bi}" onmousedown="event.preventDefault()" onclick="event.stopPropagation();selectDictationBlank${prefixFn}(${bi})">${numBadge}${inner}</button>`;
     }
     cursor = endPos;
   });
@@ -21177,6 +21324,7 @@ function renderDictationCardHTML(ctx) {
   const actBlank = Math.max(0, Math.min(blankCount - 1, Number(activeBlank) || 0));
   const curVal = String((inputs && inputs[actBlank]) || "");
   const btnState = getDictPrimaryButtonState(group, inputs, actBlank);
+  const stableEnterHint = getDictStableEnterKeyHint(group, inputs, actBlank);
   const swapBtnHTML = (!isMandatory && !isIntensive && total > 1)
     ? `<button type="button" class="dict-swap-btn" onclick="nextDictationTarget${prefixFn}()">换一句 (${idx + 1}/${total})</button>`
     : "";
@@ -21191,8 +21339,8 @@ function renderDictationCardHTML(ctx) {
       ? `听音输入第 ${actBlank + 1} 处（假名、汉字或罗马音）`
       : "听音输入假名、汉字或罗马音";
     const hintTxt = blankCount > 1
-      ? "点句中 ① ② 切换空位 · 支持日语键盘或打罗马音自动转假名"
-      : "支持日语键盘直打，或英文键盘打罗马音自动转假名";
+      ? "点句中 ① ② 切换空位 · 日语键盘直打或罗马音均可"
+      : "日语键盘直打，或罗马音输入均可";
     bodyHTML = `
       <div class="dict-head">
         <span class="dict-eyebrow"><span class="dict-eyebrow-dot"></span>听音打字</span>
@@ -21208,15 +21356,17 @@ function renderDictationCardHTML(ctx) {
       <div class="dict-type-wrap">
         <div class="dict-type-row">
           ${badgeHTML}
-          <input type="text" class="dict-type-input" id="dict-type-input${idSfx}" lang="ja"
+          <input type="text" class="dict-type-input" id="dict-type-input${idSfx}" lang="ja" inputmode="text"
             value="${escapeHtml(curVal)}"
             placeholder="${escapeHtml(phTxt)}"
-            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="${btnState.isGrade ? "done" : "next"}"
-            oncompositionstart="this._imeComp=true;"
-            oncompositionend="this._imeComp=false;onDictationTypeInput${prefixFn}(this);"
-            oninput="onDictationTypeInput${prefixFn}(this)"
-            onkeydown="if(event.key==='Enter'&&!event.isComposing&&!this._imeComp){event.preventDefault();onDictationPrimaryAction${prefixFn}();}" />
-          <button type="button" class="dict-type-clear${curVal ? " is-vis" : ""}" id="dict-type-clear${idSfx}" aria-label="清空" onclick="clearActiveDictationInput${prefixFn}()">×</button>
+            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none"
+            data-form-type="other" data-lpignore="true" data-1p-ignore="true" enterkeyhint="${stableEnterHint}"
+            oncompositionstart="handleDictationComposition(this,'start',event,'${scopeName}');"
+            oncompositionupdate="handleDictationComposition(this,'update',event,'${scopeName}');"
+            oncompositionend="handleDictationComposition(this,'end',event,'${scopeName}');"
+            oninput="onDictationTypeInput${prefixFn}(this,event)"
+            onkeydown="handleDictationKeydown(this,event,'${scopeName}')" />
+          <button type="button" class="dict-type-clear${curVal ? " is-vis" : ""}" id="dict-type-clear${idSfx}" aria-label="清空" onmousedown="event.preventDefault()" onclick="clearActiveDictationInput${prefixFn}()">×</button>
         </div>
         <div class="dict-util-hint" id="dict-util-hint${idSfx}">${hintTxt}</div>
       </div>
@@ -21395,17 +21545,19 @@ function syncDictTypingControlsInPlace(scopeName, grp, inputs, activeBlank) {
   const idSfx = scopeName === "jpdeep" ? "-jpdeep" : "";
   const act = Math.max(0, Math.min(targets.length - 1, Number(activeBlank) || 0));
   const curVal = String((inputs && inputs[act]) || "");
+  const inp = getDictEl("dict-type-input", scopeName);
   targets.forEach((tgt, bi) => {
     const slot = document.getElementById(`dict-blank-${bi}${idSfx}`);
     if (!slot) return;
     const v = String((inputs && inputs[bi]) || "");
     const filled = v.trim().length > 0;
+    const dispVal = filled ? getDictBlankDisplayText(v, bi === act ? inp : null) : "";
     slot.classList.toggle("is-active", bi === act);
     slot.classList.toggle("is-filled", filled);
     const numBadge = targets.length > 1 ? `<span class="dict-blank-num">${DICT_CIRCLES[bi] || (bi + 1)}</span>` : "";
     const dotCnt = Math.max(2, Math.min(5, (tgt.moras && tgt.moras.length) || 3));
     slot.innerHTML = numBadge + (filled
-      ? `<span class="dict-blank-val">${escapeHtml(v)}</span>`
+      ? `<span class="dict-blank-val">${escapeHtml(dispVal)}</span>`
       : `<span class="dict-blank-dots">${"・".repeat(dotCnt)}</span>`);
   });
   const badge = getDictEl("dict-type-badge", scopeName);
@@ -21420,13 +21572,8 @@ function syncDictTypingControlsInPlace(scopeName, grp, inputs, activeBlank) {
     if (sp) sp.textContent = btnState.label;
     else chk.textContent = btnState.label;
   }
-  const inp = getDictEl("dict-type-input", scopeName);
-  if (inp) {
-    inp.setAttribute("enterkeyhint", btnState.isGrade ? "done" : "next");
-    if (targets.length > 1) {
-      inp.placeholder = `听音输入第 ${act + 1} 处（假名、汉字或罗马音）`;
-    }
-  }
+  // Never mutate enterkeyhint or placeholder on the active focused <input> during typing!
+  // On Android Chrome + Gboard, updating enterkeyhint mid-word restarts InputConnection and breaks composition ("s [h]").
 }
 
 function selectDictationBlank(blankIdx, shouldFocus) {
@@ -21442,10 +21589,15 @@ function selectDictationBlank(blankIdx, shouldFocus) {
   const inp = document.getElementById("dict-type-input");
   if (inp) {
     inp._imeComp = false;
+    inp._imeEverUsed = false;
     inp.value = curVal;
+    inp.setAttribute("enterkeyhint", getDictStableEnterKeyHint(grp, lisDictInputs, nextIdx));
+    if (grp.targets.length > 1) {
+      inp.placeholder = `听音输入第 ${nextIdx + 1} 处（假名、汉字或罗马音）`;
+    }
     syncDictTypingControlsInPlace("tutor", grp, lisDictInputs, nextIdx);
     if (shouldFocus !== false) {
-      try { inp.focus(); inp.setSelectionRange(curVal.length, curVal.length); } catch (e) {}
+      focusDictationInputSafe(inp, true);
     }
   } else {
     refreshInlineDictationBox(shouldFocus !== false);
@@ -21458,10 +21610,7 @@ function refreshInlineDictationBox(focusInput) {
   if (!root || !q || !root.parentNode || typeof root.replaceWith !== "function") {
     renderTutor();
     if (focusInput && !lisDictResult) {
-      const inp0 = document.getElementById("dict-type-input");
-      if (inp0) {
-        try { inp0.focus(); inp0.setSelectionRange(inp0.value.length, inp0.value.length); } catch (e) {}
-      }
+      focusDictationInputSafe(document.getElementById("dict-type-input"), true);
     }
     return;
   }
@@ -21491,10 +21640,7 @@ function refreshInlineDictationBox(focusInput) {
     syncListeningStudioUI();
   }
   if (focusInput && !lisDictResult) {
-    const inp = document.getElementById("dict-type-input");
-    if (inp) {
-      try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
-    }
+    focusDictationInputSafe(document.getElementById("dict-type-input"), true);
   }
   syncTutorScrollFade();
 }
@@ -21641,6 +21787,74 @@ function submitDictationGrade(isCorrect, peeked, diag, target, summaryItems) {
   }
 }
 
+function handleDictationComposition(inpEl, phase, ev, scopeName) {
+  if (!inpEl) return;
+  if (phase === "start" || phase === "update") {
+    inpEl._imeComp = true;
+    inpEl._imeEverUsed = true;
+    return;
+  }
+  inpEl._imeComp = false;
+  inpEl._imeEverUsed = true;
+  inpEl._imeEndAt = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+  // Sync state verbatim WITHOUT mutating inpEl.value inside compositionend (prevents Gboard Android race)
+  applyDictationValueFromInput(inpEl, ev, scopeName, true);
+}
+
+function handleDictationKeydown(inpEl, ev, scopeName) {
+  if (!inpEl || !ev || ev.key !== "Enter") return;
+  const nowMs = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+  if (ev.isComposing || inpEl._imeComp || ev.keyCode === 229 || (nowMs - (inpEl._imeEndAt || 0) < 80)) {
+    return;
+  }
+  if (ev.preventDefault) ev.preventDefault();
+  if (scopeName === "jpdeep") onDictationPrimaryActionJpDeep();
+  else onDictationPrimaryAction();
+}
+
+function applyDictationValueFromInput(inpEl, ev, scopeName, skipConvert) {
+  if (!inpEl) return;
+  const isSheet = scopeName === "jpdeep";
+  const grp = isSheet
+    ? (jpdeepDictCtx && !jpdeepDictCtx.result ? jpdeepDictCtx.groups[jpdeepDictCtx.idx] : null)
+    : (activeQuizObj && !lisDictResult ? getActiveListeningDictationGroup(activeQuizObj) : null);
+  if (!grp || !grp.targets.length) return;
+  const inputType = (ev && typeof ev.inputType === "string") ? ev.inputType : "";
+  const isCompEvt = !!(inpEl._imeComp || (ev && ev.isComposing) || inputType.indexOf("Composition") >= 0);
+  if (isCompEvt) inpEl._imeEverUsed = true;
+  const isDelete = inputType.indexOf("delete") === 0;
+  let val = String(inpEl.value || "");
+  // NEVER rewrite inpEl.value during IME composition, after native IME use, on touch keyboards, or on backspace.
+  if (!skipConvert && !isCompEvt && !inpEl._imeEverUsed && !isDelete && !isDictationTouchEnv() && /[a-zA-Z\uff21-\uff3a\uff41-\uff5a\-\uff0d]/.test(val)) {
+    const conv = romajiToHiraganaLive(val, false);
+    if (conv !== val) {
+      let caret = null;
+      try {
+        if (typeof inpEl.selectionStart === "number") {
+          caret = romajiToHiraganaLive(val.slice(0, inpEl.selectionStart), false).length;
+        }
+      } catch (e) {}
+      val = conv;
+      inpEl.value = conv;
+      if (caret !== null) {
+        try { inpEl.setSelectionRange(caret, caret); } catch (e) {}
+      }
+    }
+  }
+  if (isSheet) {
+    const bi = Math.max(0, Math.min(grp.targets.length - 1, jpdeepDictCtx.activeBlank || 0));
+    while (jpdeepDictCtx.inputs.length < grp.targets.length) jpdeepDictCtx.inputs.push("");
+    jpdeepDictCtx.inputs[bi] = val;
+    syncDictTypingControlsInPlace("jpdeep", grp, jpdeepDictCtx.inputs, bi);
+  } else {
+    const bi = Math.max(0, Math.min(grp.targets.length - 1, lisDictActiveBlank || 0));
+    while (lisDictInputs.length < grp.targets.length) lisDictInputs.push("");
+    lisDictInputs[bi] = val;
+    lisDictTyped = val;
+    syncDictTypingControlsInPlace("tutor", grp, lisDictInputs, bi);
+  }
+}
+
 function clearActiveDictationInput() {
   const q = activeQuizObj;
   if (!q || lisDictResult) return;
@@ -21652,9 +21866,10 @@ function clearActiveDictationInput() {
   const inp = document.getElementById("dict-type-input");
   if (inp) {
     inp._imeComp = false;
+    inp._imeEverUsed = false;
     inp.value = "";
     syncDictTypingControlsInPlace("tutor", grp, lisDictInputs, bi);
-    try { inp.focus(); } catch (e) {}
+    focusDictationInputSafe(inp, false);
   } else {
     refreshInlineDictationBox(true);
   }
@@ -21670,24 +21885,8 @@ function clearDictationInput() {
   refreshInlineDictationBox(true);
 }
 
-function onDictationTypeInput(inpEl) {
-  if (!inpEl || lisDictResult) return;
-  const q = activeQuizObj;
-  const grp = q ? getActiveListeningDictationGroup(q) : null;
-  if (!grp || !grp.targets.length) return;
-  let val = String(inpEl.value || "");
-  if (!inpEl._imeComp && /[a-zA-Z-]/.test(val)) {
-    const conv = romajiToHiraganaLive(val, false);
-    if (conv !== val) {
-      val = conv;
-      inpEl.value = conv;
-    }
-  }
-  const bi = Math.max(0, Math.min(grp.targets.length - 1, lisDictActiveBlank || 0));
-  while (lisDictInputs.length < grp.targets.length) lisDictInputs.push("");
-  lisDictInputs[bi] = val;
-  lisDictTyped = val;
-  syncDictTypingControlsInPlace("tutor", grp, lisDictInputs, bi);
+function onDictationTypeInput(inpEl, ev) {
+  applyDictationValueFromInput(inpEl, ev, "tutor", false);
 }
 
 function onDictationPrimaryAction() {
@@ -21874,10 +22073,7 @@ function renderJpDeepDictationSheet(focusInput) {
     ${cardHTML}
   `;
   if (focusInput && !ctx.result) {
-    const inp = getDictEl("dict-type-input", "jpdeep");
-    if (inp) {
-      try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
-    }
+    focusDictationInputSafe(getDictEl("dict-type-input", "jpdeep"), true);
   }
 }
 
@@ -21920,10 +22116,15 @@ function selectDictationBlankJpDeep(blankIdx, shouldFocus) {
   const inp = getDictEl("dict-type-input", "jpdeep");
   if (inp) {
     inp._imeComp = false;
+    inp._imeEverUsed = false;
     inp.value = curVal;
+    inp.setAttribute("enterkeyhint", getDictStableEnterKeyHint(grp, ctx.inputs, nextIdx));
+    if (grp.targets.length > 1) {
+      inp.placeholder = `听音输入第 ${nextIdx + 1} 处（假名、汉字或罗马音）`;
+    }
     syncDictTypingControlsInPlace("jpdeep", grp, ctx.inputs, nextIdx);
     if (shouldFocus !== false) {
-      try { inp.focus(); inp.setSelectionRange(curVal.length, curVal.length); } catch (e) {}
+      focusDictationInputSafe(inp, true);
     }
   } else {
     renderJpDeepDictationSheet(shouldFocus !== false);
@@ -21940,9 +22141,10 @@ function clearActiveDictationInputJpDeep() {
   const inp = getDictEl("dict-type-input", "jpdeep");
   if (inp) {
     inp._imeComp = false;
+    inp._imeEverUsed = false;
     inp.value = "";
     syncDictTypingControlsInPlace("jpdeep", grp, ctx.inputs, bi);
-    try { inp.focus(); } catch (e) {}
+    focusDictationInputSafe(inp, false);
   } else {
     renderJpDeepDictationSheet(true);
   }
@@ -21957,23 +22159,8 @@ function clearDictationInputJpDeep() {
   renderJpDeepDictationSheet(true);
 }
 
-function onDictationTypeInputJpDeep(inpEl) {
-  const ctx = jpdeepDictCtx;
-  if (!inpEl || !ctx || ctx.result) return;
-  const grp = ctx.groups[ctx.idx];
-  if (!grp || !grp.targets.length) return;
-  let val = String(inpEl.value || "");
-  if (!inpEl._imeComp && /[a-zA-Z-]/.test(val)) {
-    const conv = romajiToHiraganaLive(val, false);
-    if (conv !== val) {
-      val = conv;
-      inpEl.value = conv;
-    }
-  }
-  const bi = Math.max(0, Math.min(grp.targets.length - 1, ctx.activeBlank || 0));
-  while (ctx.inputs.length < grp.targets.length) ctx.inputs.push("");
-  ctx.inputs[bi] = val;
-  syncDictTypingControlsInPlace("jpdeep", grp, ctx.inputs, bi);
+function onDictationTypeInputJpDeep(inpEl, ev) {
+  applyDictationValueFromInput(inpEl, ev, "jpdeep", false);
 }
 
 function onDictationPrimaryActionJpDeep() {
@@ -48979,6 +49166,13 @@ vm.runInNewContext(`(() => {
 if (html.includes('id="dict-hw-canvas"') || html.includes('class="dict-hw-pad"') || html.includes('id="dict-rack"') || html.includes('拼假名')) {
   throw new Error("Self-test 59 failed: compiled index.html still contains retired handwriting canvas or kana-tile rack!");
 }
+if (!html.includes("interactive-widget=resizes-content") || !html.includes("function handleDictationComposition(") || !html.includes("ev.keyCode === 229")) {
+  throw new Error("Self-test 59 failed: missing v166 Android IME / viewport stability guards!");
+}
+const _syncBody59 = html.match(/function syncDictTypingControlsInPlace\([^)]*\)\s*\{[\s\S]*?\n\}/);
+if (!_syncBody59 || _syncBody59[0].includes('setAttribute("enterkeyhint"') || _syncBody59[0].includes(".placeholder =")) {
+  throw new Error("Self-test 59 failed: syncDictTypingControlsInPlace must NEVER mutate enterkeyhint or placeholder mid-keystroke!");
+}
 if (!html.includes("function bindSwipeSafeThumbTabs(") || html.includes("function bindInstantThumbTabs(")) {
   throw new Error("Self-test 59 failed: bottom nav must use bindSwipeSafeThumbTabs instead of eager pointerdown bindInstantThumbTabs!");
 }
@@ -48996,6 +49190,16 @@ vm.runInNewContext(`(() => {
   if (romajiToHiraganaLive("saisan", true) !== "さいさん") throw new Error("Self-test 59 failed: saisan conversion failed");
   if (romajiToHiraganaLive("tehai", true) !== "てはい") throw new Error("Self-test 59 failed: tehai conversion failed");
   if (romajiToHiraganaLive("ko-to", true) !== "こーと") throw new Error("Self-test 59 failed: hyphen long vowel ko-to conversion failed");
+  if (romajiToHiraganaLive("ｓｈｏｕｓｅｔｓｕ", true) !== "しょうせつ") throw new Error("Self-test 59 failed: full-width romaji normalization failed");
+  if (romajiToHiraganaLive("ｄ", true) !== "d") throw new Error("Self-test 59 failed: full-width single consonant normalization failed");
+  // 2b) v166 IME non-mutation guarantee during composition & after native IME use
+  const mockInp59 = { value: "sh", _imeComp: false, _imeEverUsed: false, selectionStart: 2, setSelectionRange() {}, setAttribute() { throw new Error("must not mutate enterkeyhint during typing"); } };
+  handleDictationComposition(mockInp59, "start", {}, "tutor");
+  mockInp59.value = "sho";
+  applyDictationValueFromInput(mockInp59, { isComposing: true, inputType: "insertCompositionText" }, "tutor", false);
+  if (mockInp59.value !== "sho") throw new Error("Self-test 59 failed: IME composition value was mutated!");
+  handleDictationComposition(mockInp59, "end", { data: "しょ" }, "tutor");
+  if (mockInp59.value !== "sho" || !mockInp59._imeEverUsed) throw new Error("Self-test 59 failed: compositionend mutated value or cleared _imeEverUsed!");
   // 3) Okurigana & Kanji boundary safety: 日当 MUST NEVER match inside 日当たり; 十年 MUST NEVER match inside 二十年
   if (isValidDictBoundary("日当", "二階で北向きなので日当たりが悪いんです。", 10)) {
     throw new Error("Self-test 59 failed: 日当 erroneously matched inside 日当たり!");
