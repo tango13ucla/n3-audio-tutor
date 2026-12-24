@@ -3106,7 +3106,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 12:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v168"
+SW_CACHE_NAME = "n3-studio-tutor-v169"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 轻装重启与筑基清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -12847,9 +12847,15 @@ html = r"""<!DOCTYPE html>
     touch-action: pan-y;
   }
   .lis-dock.is-inline-blind {
-    width: min(320px, 100%);
-    margin: 14px auto 0;
-    padding: 6px 2px 2px;
+    width: 100%;
+    max-width: 100%;
+    margin: 10px auto 0;
+    padding: 4px 0 2px;
+    gap: 8px;
+  }
+  .listen-medallion-wrap .lis-dock.is-inline-blind,
+  .lis-micro-blind .lis-dock.is-inline-blind {
+    width: min(340px, 100%);
   }
   .listen-medallion-wrap .lis-dock.is-inline-blind .lis-play-btn,
   .lis-micro-blind .lis-dock.is-inline-blind .lis-play-btn {
@@ -12858,18 +12864,22 @@ html = r"""<!DOCTYPE html>
   .n2-clue-card .lis-dock.is-inline-blind {
     width: 100%;
     margin: 0 0 10px;
-    padding: 2px 0 6px;
+    padding: 2px 0 8px;
     border-bottom: 1px solid var(--hairline);
   }
   .lis-scrub-row {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-height: 46px;
+  }
+  .lis-dock.is-inline-blind .lis-scrub-row {
     min-height: 36px;
+    gap: 10px;
   }
   .lis-play-btn {
-    width: 34px;
-    height: 34px;
+    width: 46px;
+    height: 46px;
     border-radius: 7px;
     border: 1px solid var(--hairline-strong);
     background: var(--slip-bg);
@@ -12881,21 +12891,44 @@ html = r"""<!DOCTYPE html>
     flex-shrink: 0;
     cursor: pointer;
     padding: 0;
+    touch-action: manipulation;
     transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
   }
   .lis-play-btn svg {
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
     display: block;
+    flex-shrink: 0;
+  }
+  .lis-play-btn.is-labeled {
+    width: auto;
+    height: auto;
+    min-height: 48px;
+    flex: 1.25 1 0;
+    padding: 0 14px;
+    gap: 7px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    border-color: color-mix(in srgb, var(--ochre) 42%, var(--hairline-strong));
+  }
+  .lis-play-btn.is-labeled svg {
+    width: 17px;
+    height: 17px;
   }
   .lis-play-btn.playing {
-    border-color: color-mix(in srgb, var(--ochre) 55%, transparent);
+    border-color: color-mix(in srgb, var(--ochre) 68%, transparent);
+    background: var(--ochre-soft);
     color: var(--ochre);
   }
   .lis-scrub-hit {
     position: relative;
     flex: 1;
-    height: 36px;
+    height: 44px;
+    padding: 0 7px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -12903,10 +12936,13 @@ html = r"""<!DOCTYPE html>
     user-select: none;
     -webkit-user-select: none;
   }
+  .lis-dock.is-inline-blind .lis-scrub-hit {
+    height: 36px;
+  }
   .lis-track {
     position: relative;
     width: 100%;
-    height: 3px;
+    height: 4px;
     border-radius: 99px;
     background: var(--hairline-strong);
     overflow: visible;
@@ -12915,7 +12951,7 @@ html = r"""<!DOCTYPE html>
     position: absolute;
     top: -2px;
     width: 1px;
-    height: 7px;
+    height: 8px;
     background: var(--ink-3);
     opacity: 0.34;
     pointer-events: none;
@@ -12935,8 +12971,8 @@ html = r"""<!DOCTYPE html>
     position: absolute;
     top: 50%;
     left: 0%;
-    width: 11px;
-    height: 11px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
     background: var(--ochre);
     border: 1.5px solid var(--sheet-top);
@@ -12950,31 +12986,77 @@ html = r"""<!DOCTYPE html>
   }
   .lis-time {
     font-family: var(--sans);
-    font-size: 11.5px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.02em;
     color: var(--ink-3);
-    min-width: 68px;
+    min-width: 72px;
     text-align: right;
     flex-shrink: 0;
   }
   .tutor-aux-row.lis-aux {
     justify-content: space-between;
-    gap: 8px;
-    padding: 0 2px 2px;
-    min-height: 26px;
+    align-items: stretch;
+    gap: 6px;
+    padding: 2px 0;
+    min-height: 38px;
   }
   .lis-aux .rate-btn {
-    padding: 4px 6px;
-    font-size: 13px;
-    color: var(--ink-3);
+    min-height: 38px;
+    padding: 0 9px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    border: 1px solid var(--hairline);
     border-radius: 6px;
-    transition: color 0.15s ease, background 0.15s ease;
+    background: var(--slip-bg);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
   }
   .lis-aux .rate-btn.is-on,
   .lis-aux .rate-btn.playing {
     color: var(--ochre);
+    border-color: color-mix(in srgb, var(--ochre) 52%, transparent);
+    background: var(--ochre-soft);
     font-weight: 500;
+  }
+  .tutor-aux-row.lis-aux.is-blind-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    padding: 0;
+    min-height: 48px;
+  }
+  .lis-aux.is-blind-grid .rate-btn {
+    min-height: 48px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 7px;
+    border-color: var(--hairline-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0.9 1 0;
+  }
+  .lis-aux.is-blind-grid #lis-rew-btn {
+    flex: 0.72 1 0;
+  }
+  .lis-aux.is-blind-grid #q-slow-btn {
+    flex: 1.05 1 0;
+  }
+  @media (max-width: 400px) {
+    .lis-aux:not(.is-blind-grid) .rate-btn {
+      padding: 0 6px;
+      font-size: 11.5px;
+    }
+    .lis-aux.is-blind-grid .rate-btn,
+    .lis-play-btn.is-labeled {
+      font-size: 13.5px;
+      padding: 0 9px;
+    }
   }
   .opt-row.is-playable {
     cursor: pointer;
@@ -13363,38 +13445,56 @@ html = r"""<!DOCTYPE html>
     font-family: var(--serif-jp);
     font-size: 18.5px;
     font-weight: 500;
-    line-height: 1.78;
+    line-height: 1.92;
     color: var(--sumi);
     letter-spacing: 0.02em;
-    word-break: auto-phrase;
+    word-break: normal;
+    line-break: strict;
+    overflow-wrap: break-word;
   }
   .dict-blank {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 4px;
-    min-width: 62px;
-    height: 30px;
-    min-height: 30px;
+    width: var(--dict-blank-w, 96px);
+    min-width: 0;
+    max-width: 100%;
+    height: 34px;
+    min-height: 34px;
     line-height: 1;
-    padding: 0 8px;
-    margin: 0 3px 2px;
-    vertical-align: middle;
-    border-bottom: 1.5px solid var(--hairline-strong);
+    padding: 2px 7px 0;
+    margin: 0 3px;
+    vertical-align: -8px;
+    border: none;
+    border-bottom: 2px solid var(--hairline-strong);
     border-radius: 4px 4px 0 0;
     background: var(--soft-bg);
+    overflow: hidden;
+    white-space: nowrap;
+    contain: layout style;
     cursor: pointer;
     touch-action: manipulation;
-    transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
   }
+  .dict-blank-txt,
   .dict-blank-val,
   .dict-blank-dots {
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    height: 28px;
+    line-height: 28px;
+    font-size: 16px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+    text-align: center;
   }
   .dict-blank.is-active {
-    border-bottom: 2px solid var(--ochre);
+    border-bottom-color: var(--ochre);
     background: var(--ochre-soft);
   }
   .dict-blank.is-filled:not(.is-active):not(.is-ok):not(.is-ng) {
@@ -13403,18 +13503,24 @@ html = r"""<!DOCTYPE html>
     color: var(--sumi);
   }
   .dict-blank.is-ok {
+    width: auto;
     height: auto;
-    min-height: 30px;
+    min-height: 34px;
     padding: 2px 8px;
+    overflow: visible;
+    contain: none;
     border-bottom: 2px solid var(--moss);
     background: var(--moss-soft);
     color: var(--moss);
     cursor: default;
   }
   .dict-blank.is-ng {
+    width: auto;
     height: auto;
-    min-height: 30px;
+    min-height: 34px;
     padding: 2px 8px;
+    overflow: visible;
+    contain: none;
     border-bottom: 2px solid var(--bengara);
     background: var(--bengara-soft);
     color: var(--bengara);
@@ -13433,6 +13539,7 @@ html = r"""<!DOCTYPE html>
     color: var(--ochre);
     opacity: 0.85;
     line-height: 1;
+    flex-shrink: 0;
   }
   .dict-blank-ph {
     font-family: var(--sans);
@@ -13461,7 +13568,7 @@ html = r"""<!DOCTYPE html>
     border-bottom: 2px solid var(--ochre);
     background: var(--slip-bg);
     box-shadow: inset 0 1px 0 var(--card-rim);
-    padding: 2px 8px 2px 10px;
+    padding: 2px 6px 2px 10px;
     transition: border-color 0.16s ease, background 0.16s ease;
   }
   .dict-type-row:focus-within {
@@ -13489,7 +13596,7 @@ html = r"""<!DOCTYPE html>
     font-family: var(--serif-jp);
     font-size: 18px;
     font-weight: 500;
-    padding: 9px 4px 8px;
+    padding: 10px 4px 9px;
     outline: none;
     letter-spacing: 0.03em;
     -webkit-user-select: text;
@@ -13508,10 +13615,10 @@ html = r"""<!DOCTYPE html>
     background: transparent;
     color: var(--ink-3);
     font-family: var(--sans);
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1;
-    width: 30px;
-    height: 30px;
+    width: 40px;
+    height: 40px;
     display: none;
     align-items: center;
     justify-content: center;
@@ -13529,13 +13636,15 @@ html = r"""<!DOCTYPE html>
   }
   .dict-actions .ghost-btn {
     flex: 0 0 auto;
-    min-width: 82px;
-    min-height: 44px;
-    padding: 0 13px;
+    min-width: 88px;
+    min-height: 48px;
+    padding: 0 15px;
+    font-size: 14.5px;
   }
   .dict-actions .sumi-btn {
     flex: 1 1 auto;
-    min-height: 44px;
+    min-height: 48px;
+    font-size: 15px;
   }
   .dict-verdict {
     display: flex;
@@ -13749,18 +13858,20 @@ html = r"""<!DOCTYPE html>
   .int-seg {
     flex: 1 1 0;
     min-width: 0;
+    min-height: 36px;
     border: none;
     background: transparent;
-    padding: 4px 2px 5px;
+    padding: 7px 2px 7px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 5px;
     cursor: pointer;
     touch-action: manipulation;
     color: var(--ink-3);
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 11.5px;
     letter-spacing: 0.03em;
     white-space: nowrap;
   }
@@ -13868,33 +13979,100 @@ html = r"""<!DOCTYPE html>
   }
   .dict-sheet-play-row {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
     gap: 8px;
-    padding: 6px 0 4px;
+    padding: 8px 0 6px;
     border-bottom: 1px solid var(--hairline);
   }
+  .dict-sheet-play-row .rate-btn {
+    min-height: 44px;
+    padding: 0 15px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 7px;
+    background: var(--slip-bg);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    color: var(--sumi);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .dict-sheet-play-row .rate-btn:first-child {
+    flex: 1 1 auto;
+    border-color: color-mix(in srgb, var(--ochre) 42%, var(--hairline-strong));
+  }
+  .dict-sheet-play-row .rate-btn.is-on {
+    color: var(--ochre);
+    border-color: color-mix(in srgb, var(--ochre) 55%, transparent);
+    background: var(--ochre-soft);
+  }
   @media (max-height: 700px) {
-    html:not(.kb-open) .dict-stage { gap: 6px; padding: 0; }
-    html:not(.kb-open) .dict-clause-box { padding: 9px 11px 8px; gap: 4px; }
-    html:not(.kb-open) .dict-clause-ja { font-size: 16px; line-height: 1.72; }
-    html:not(.kb-open) .dict-type-row { padding: 2px 6px 2px 9px; }
-    html:not(.kb-open) .dict-type-input { font-size: 16px; padding: 6px 4px 5px; }
-    html:not(.kb-open) .dict-util-hint { font-size: 10.5px; }
-    html:not(.kb-open) .dict-actions .ghost-btn, html:not(.kb-open) .dict-actions .sumi-btn { min-height: 36px; font-size: 13.5px; }
+    html:not(.kb-open) .dict-stage { gap: 7px; padding: 0; }
+    html:not(.kb-open) .dict-clause-box { padding: 10px 12px 9px; gap: 4px; }
+    html:not(.kb-open) .dict-clause-ja { font-size: 16.5px; line-height: 1.9; }
+    html:not(.kb-open) .dict-blank:not(.is-ok):not(.is-ng) { height: 32px; min-height: 32px; vertical-align: -7px; }
+    html:not(.kb-open) .dict-blank-txt,
+    html:not(.kb-open) .dict-blank-val,
+    html:not(.kb-open) .dict-blank-dots { height: 26px; line-height: 26px; font-size: 15px; }
+    html:not(.kb-open) .dict-type-row { padding: 2px 4px 2px 9px; }
+    html:not(.kb-open) .dict-type-input { font-size: 16.5px; padding: 8px 4px 7px; }
+    html:not(.kb-open) .dict-util-hint { font-size: 11px; }
+    html:not(.kb-open) .dict-actions .ghost-btn, html:not(.kb-open) .dict-actions .sumi-btn { min-height: 44px; font-size: 14px; }
     html:not(.kb-open) .dict-verdict { padding: 8px 10px; gap: 5px; }
     html:not(.kb-open) .dict-weld-surf { font-size: 16px; }
     html:not(.kb-open) .dict-full-sent { font-size: 14px; line-height: 1.48; padding-top: 4px; }
     html:not(.kb-open) .dict-full-zh { font-size: 12px; line-height: 1.4; }
-    html:not(.kb-open) .lis-micro-stage { gap: 6px; }
-    html:not(.kb-open) .lis-dock.is-inline-blind { padding: 2px 0; gap: 5px; }
+    html:not(.kb-open) .lis-micro-stage { gap: 7px; }
+    html:not(.kb-open) .lis-dock.is-inline-blind { padding: 2px 0; gap: 6px; }
     html:not(.kb-open) .lis-studio { gap: 4px; padding-top: 2px; }
-    html:not(.kb-open) .lis-aux .rate-btn { padding: 3px 6px; font-size: 11px; }
+    html:not(.kb-open) .lis-aux:not(.is-blind-grid) .rate-btn { min-height: 36px; padding: 0 7px; font-size: 12px; }
+    html:not(.kb-open) .lis-aux.is-blind-grid .rate-btn,
+    html:not(.kb-open) .lis-play-btn.is-labeled { min-height: 44px; font-size: 13.5px; }
+  }
+  @media (max-height: 580px) {
+    html.kb-open #tutor-view .stage-wrap { padding-top: 6px; }
+    html.kb-open .int-nav { margin-bottom: 2px; }
+    html.kb-open .int-seg { min-height: 30px; padding: 4px 2px; gap: 4px; }
+    html.kb-open .dict-stage { gap: 5px; }
+    html.kb-open .dict-clause-box { padding: 9px 12px 8px; }
+    html.kb-open .lis-dock.is-inline-blind { margin-top: 0; padding: 0; gap: 5px; }
+    html.kb-open .lis-dock.is-inline-blind .lis-scrub-row,
+    html.kb-open .lis-dock.is-inline-blind .lis-scrub-hit { min-height: 28px; height: 28px; }
+    html.kb-open .lis-aux.is-blind-grid { min-height: 44px; }
+    html.kb-open .lis-aux.is-blind-grid .rate-btn,
+    html.kb-open .lis-play-btn.is-labeled { min-height: 44px; font-size: 13.5px; }
+    html.kb-open .dict-type-input { padding: 7px 4px 6px; }
+    html.kb-open .dict-actions .ghost-btn,
+    html.kb-open .dict-actions .sumi-btn { min-height: 44px; }
   }
   @media (max-height: 460px) {
     html.kb-open .zen-horizon { display: none; }
-    html.kb-open #tutor-view .stage-wrap { padding-top: 4px; }
-    html.kb-open .int-nav { margin-bottom: 2px; }
+    html.kb-open #tutor-view .stage-wrap { padding-top: 2px; }
+    html.kb-open #tutor-view .stage-quiz .focal-space:has(.dict-stage) { padding-top: 4px; padding-bottom: 4px; }
+    html.kb-open .lis-micro-stage { gap: 5px; }
+    html.kb-open .int-nav { margin-bottom: 1px; }
+    html.kb-open .int-seg { min-height: 28px; padding: 3px 2px; gap: 3px; font-size: 11px; }
+    html.kb-open .dict-stage { gap: 4px; }
+    html.kb-open .dict-clause-box { padding: 7px 11px 6px; }
+    html.kb-open .dict-clause-ja { font-size: 16px; line-height: 1.84; }
+    html.kb-open .dict-blank:not(.is-ok):not(.is-ng) { height: 30px; min-height: 30px; vertical-align: -6px; }
+    html.kb-open .dict-blank-txt,
+    html.kb-open .dict-blank-val,
+    html.kb-open .dict-blank-dots { height: 24px; line-height: 24px; font-size: 14.5px; }
+    html.kb-open .lis-dock.is-inline-blind { margin-top: 0; padding: 0; gap: 4px; }
+    html.kb-open .lis-dock.is-inline-blind .lis-scrub-row,
+    html.kb-open .lis-dock.is-inline-blind .lis-scrub-hit { min-height: 24px; height: 24px; }
+    html.kb-open .lis-aux.is-blind-grid { min-height: 40px; }
+    html.kb-open .lis-aux.is-blind-grid .rate-btn,
+    html.kb-open .lis-play-btn.is-labeled { min-height: 40px; font-size: 13px; }
+    html.kb-open .dict-type-input { padding: 6px 4px 5px; font-size: 16px; }
+    html.kb-open .dict-util-hint { display: none; }
+    html.kb-open .dict-actions .ghost-btn,
+    html.kb-open .dict-actions .sumi-btn { min-height: 40px; font-size: 14px; }
   }
   .vc-focal-slot {
     width: 100%;
@@ -15605,7 +15783,7 @@ document.addEventListener("contextmenu", e => {
   } catch (e) {}
 
   // 0ms Instant Visual Press Feedback (eliminates Android Chrome's ~100ms :active delay, zero vibration)
-  const PRESS_SEL = ".zen-choice, .listen-num-btn, .sumi-btn, .ghost-btn, .dock-replay-btn, .vc-btn, .zb-btn-primary, .zb-round-dot, .thumb-link, .enso-btn, .zb-sheet-row, .zb-ritual-left, .zb-hero-tap, .pillar-row, .ledger-item, .play-toggle-btn, .step-time-btn, .radio-spd-pill, .rmb-play-btn, .sync-btn, .install-app-btn, .chap-link";
+  const PRESS_SEL = ".zen-choice, .listen-num-btn, .sumi-btn, .ghost-btn, .dock-replay-btn, .vc-btn, .zb-btn-primary, .zb-round-dot, .thumb-link, .enso-btn, .zb-sheet-row, .zb-ritual-left, .zb-hero-tap, .pillar-row, .ledger-item, .play-toggle-btn, .step-time-btn, .radio-spd-pill, .rmb-play-btn, .sync-btn, .install-app-btn, .chap-link, .lis-play-btn, .lis-aux .rate-btn, .dict-blank, .int-seg, .dict-sheet-play-row .rate-btn";
   let pressedEl = null, pressX = 0, pressY = 0;
   const clearPressed = () => {
     if (pressedEl) {
@@ -21272,6 +21450,15 @@ function focusDictationInputSafe(inp, moveToEnd) {
   }
 }
 
+function getDictBlankFixedWidthPx(tgt, targetCount) {
+  const dotCnt = Math.max(2, Math.min(5, (tgt && tgt.moras && tgt.moras.length) || 3));
+  const hasBadge = Number(targetCount || 0) > 1;
+  const badgeW = hasBadge ? 18 : 0;
+  const charW = 16;
+  const padW = 16;
+  return Math.max(hasBadge ? 78 : 68, padW + badgeW + dotCnt * charW);
+}
+
 function buildMultiBlankSentenceHTML(group, inputs, activeBlank, result, scopeName) {
   if (!group || !group.fullTxt) return "";
   const isSheet = scopeName === "jpdeep";
@@ -21296,10 +21483,11 @@ function buildMultiBlankSentenceHTML(group, inputs, activeBlank, result, scopeNa
       const dispVal = isFilled ? getDictBlankDisplayText(val, null) : "";
       const cls = "dict-blank" + (isAct ? " is-active" : "") + (isFilled ? " is-filled" : "");
       const dotCnt = Math.max(2, Math.min(5, (tgt.moras && tgt.moras.length) || 3));
+      const fixedW = getDictBlankFixedWidthPx(tgt, targets.length);
       const inner = isFilled
-        ? `<span class="dict-blank-val">${escapeHtml(dispVal)}</span>`
-        : `<span class="dict-blank-dots">${"・".repeat(dotCnt)}</span>`;
-      out += `<button type="button" class="${cls}" id="dict-blank-${bi}${idSfx}" data-blank-idx="${bi}" onmousedown="event.preventDefault()" onclick="event.stopPropagation();selectDictationBlank${prefixFn}(${bi})">${numBadge}${inner}</button>`;
+        ? `<span class="dict-blank-txt dict-blank-val">${escapeHtml(dispVal)}</span>`
+        : `<span class="dict-blank-txt dict-blank-dots">${"・".repeat(dotCnt)}</span>`;
+      out += `<button type="button" class="${cls}" id="dict-blank-${bi}${idSfx}" data-blank-idx="${bi}" style="--dict-blank-w:${fixedW}px" onmousedown="event.preventDefault()" onclick="event.stopPropagation();selectDictationBlank${prefixFn}(${bi})">${numBadge}${inner}</button>`;
     }
     cursor = endPos;
   });
@@ -21426,7 +21614,9 @@ function renderDictationCardHTML(ctx) {
     const nextActionHTML = (!isMandatory && !isIntensive && total > 1)
       ? `<button type="button" class="ghost-btn" onclick="nextDictationTarget${prefixFn}()">下一句 (${((idx + 1) % total) + 1}/${total})</button>`
       : "";
-    const replayBtnHTML = `<button type="button" class="ghost-btn" onclick="replayDictationTurn${prefixFn}()">再听这句</button>`;
+    const replayBtnHTML = scrubberHTML
+      ? ""
+      : `<button type="button" class="ghost-btn" onclick="replayDictationTurn${prefixFn}()">再听这句</button>`;
     let primaryDoneHTML = "";
     if (isSheet) {
       primaryDoneHTML = `<button type="button" class="sumi-btn" onclick="closeModal()"><span>收起继续听</span></button>`;
@@ -21554,11 +21744,24 @@ function syncDictTypingControlsInPlace(scopeName, grp, inputs, activeBlank) {
     const dispVal = filled ? getDictBlankDisplayText(v, bi === act ? inp : null) : "";
     slot.classList.toggle("is-active", bi === act);
     slot.classList.toggle("is-filled", filled);
-    const numBadge = targets.length > 1 ? `<span class="dict-blank-num">${DICT_CIRCLES[bi] || (bi + 1)}</span>` : "";
     const dotCnt = Math.max(2, Math.min(5, (tgt.moras && tgt.moras.length) || 3));
-    slot.innerHTML = numBadge + (filled
-      ? `<span class="dict-blank-val">${escapeHtml(dispVal)}</span>`
-      : `<span class="dict-blank-dots">${"・".repeat(dotCnt)}</span>`);
+    const slotTxt = slot.querySelector ? slot.querySelector(".dict-blank-txt") : null;
+    const nextTxt = filled ? dispVal : "・".repeat(dotCnt);
+    if (slotTxt) {
+      const nextCls = "dict-blank-txt " + (filled ? "dict-blank-val" : "dict-blank-dots");
+      if (slotTxt.className !== nextCls) slotTxt.className = nextCls;
+      if (slotTxt.textContent !== nextTxt) slotTxt.textContent = nextTxt;
+      if (filled && slotTxt.scrollWidth > slotTxt.clientWidth) {
+        slotTxt.scrollLeft = slotTxt.scrollWidth;
+      } else if (slotTxt.scrollLeft) {
+        slotTxt.scrollLeft = 0;
+      }
+    } else {
+      const numBadge = targets.length > 1 ? `<span class="dict-blank-num">${DICT_CIRCLES[bi] || (bi + 1)}</span>` : "";
+      slot.innerHTML = numBadge + (filled
+        ? `<span class="dict-blank-txt dict-blank-val">${escapeHtml(dispVal)}</span>`
+        : `<span class="dict-blank-txt dict-blank-dots">${"・".repeat(dotCnt)}</span>`);
+    }
   });
   const badge = getDictEl("dict-type-badge", scopeName);
   if (badge) badge.textContent = DICT_CIRCLES[act] || String(act + 1);
@@ -22501,6 +22704,10 @@ function renderListeningScrubberHTML(qObj, isInlineBlind) {
       }).join("");
   }
   const playIdAttr = isInlineBlind ? `id="lis-blind-play-btn"` : `id="res-orig-btn"`;
+  const useBlindGrid = !!isInlineBlind && !win.isChunk;
+  const playBtnHtml = useBlindGrid
+    ? `<button type="button" class="lis-play-btn is-labeled${onQ ? " playing" : ""}" ${playIdAttr} onclick="toggleListeningPlayPause(activeQuizObj)" aria-label="${onQ ? "暂停" : "再听"}">${onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG}<span class="lis-play-lbl">${onQ ? "暂停" : "再听"}</span></button>`
+    : `<button type="button" class="lis-play-btn${onQ ? " playing" : ""}" ${playIdAttr} onclick="toggleListeningPlayPause(activeQuizObj)" aria-label="${onQ ? "暂停" : "播放"}">${onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG}</button>`;
   let auxRowHtml = "";
   if (win.isChunk) {
     const rwlLabel = !lisChunkTextOpen ? "看字对音" : (lisVeilOn ? "亮出原文" : "遮字复听");
@@ -22513,14 +22720,16 @@ function renderListeningScrubberHTML(qObj, isInlineBlind) {
         <button type="button" class="rate-btn${qPlaybackRate < 0.95 ? " is-on" : ""}" id="q-slow-btn" onclick="toggleListeningSpeed()">${qPlaybackRate < 0.95 ? "0.85x" : "1.0x"}</button>
       </div>`;
   } else if (win.isDictTurn && isInlineBlind) {
-    auxRowHtml = `<div class="tutor-aux-row lis-aux">
+    auxRowHtml = `<div class="tutor-aux-row lis-aux is-blind-grid">
+        ${playBtnHtml}
         <button type="button" class="rate-btn" id="lis-rew-btn" onclick="nudgeListeningSec(-3)">-3秒</button>
-        <button type="button" class="rate-btn${qPlaybackRate < 0.95 ? " is-on" : ""}" id="q-slow-btn" onclick="toggleListeningSpeed()">${qPlaybackRate < 0.95 ? "0.85x 慢速中" : "0.85x 慢听"}</button>
+        <button type="button" class="rate-btn${qPlaybackRate < 0.95 ? " is-on" : ""}" id="q-slow-btn" onclick="toggleListeningSpeed()">${qPlaybackRate < 0.95 ? "0.85x 慢速" : "0.85x 慢听"}</button>
       </div>`;
   } else if (isInlineBlind) {
-    auxRowHtml = `<div class="tutor-aux-row lis-aux">
+    auxRowHtml = `<div class="tutor-aux-row lis-aux is-blind-grid">
+        ${playBtnHtml}
         <button type="button" class="rate-btn" id="lis-rew-btn" onclick="nudgeListeningSec(-5)">-5秒</button>
-        <button type="button" class="rate-btn${qPlaybackRate < 0.95 ? " is-on" : ""}" id="q-slow-btn" onclick="toggleListeningSpeed()">${qPlaybackRate < 0.95 ? "0.85x 慢速中" : "0.85x 慢听"}</button>
+        <button type="button" class="rate-btn${qPlaybackRate < 0.95 ? " is-on" : ""}" id="q-slow-btn" onclick="toggleListeningSpeed()">${qPlaybackRate < 0.95 ? "0.85x 慢速" : "0.85x 慢听"}</button>
       </div>`;
   } else {
     auxRowHtml = `<div class="tutor-aux-row lis-aux">
@@ -22534,7 +22743,7 @@ function renderListeningScrubberHTML(qObj, isInlineBlind) {
   return `
     <div class="lis-dock${isInlineBlind ? " is-inline-blind" : ""}" id="lis-dock" data-no-swipe="1">
       <div class="lis-scrub-row">
-        <button type="button" class="lis-play-btn${onQ ? " playing" : ""}" ${playIdAttr} onclick="toggleListeningPlayPause(activeQuizObj)" aria-label="${onQ ? "暂停" : "播放"}">${onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG}</button>
+        ${useBlindGrid ? "" : playBtnHtml}
         <div class="lis-scrub-hit" id="lis-scrub-hit" data-no-swipe="1" role="slider" aria-label="听力进度" aria-valuemin="0" aria-valuemax="${Math.round(win.dur)}" aria-valuenow="${Math.round(relCur)}">
           <div class="lis-track">
             ${ticksHtml}
@@ -22621,6 +22830,22 @@ function bindTutorScrollFadeListener() {
   }, { passive: true });
 }
 
+function syncLisPlayBtnDOM(btn, onQ) {
+  if (!btn || !btn.classList || !btn.classList.contains("lis-play-btn")) return;
+  btn.classList.toggle("playing", onQ);
+  const isLabeled = btn.classList.contains("is-labeled");
+  const nextPlayKey = (onQ ? "1" : "0") + (isLabeled ? "L" : "I");
+  if (!btn.dataset || btn.dataset.lisPlay !== nextPlayKey || !btn.innerHTML) {
+    if (btn.dataset) btn.dataset.lisPlay = nextPlayKey;
+    btn.innerHTML = isLabeled
+      ? `${onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG}<span class="lis-play-lbl">${onQ ? "暂停" : "再听"}</span>`
+      : (onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG);
+    if (typeof btn.setAttribute === "function") {
+      btn.setAttribute("aria-label", onQ ? "暂停" : (isLabeled ? "再听" : "播放"));
+    }
+  }
+}
+
 let lisLastAutoScrolledTurn = -1;
 let lisLastAutoScrolledQid = "";
 function syncListeningStudioUI() {
@@ -22643,22 +22868,14 @@ function syncListeningStudioUI() {
     if (hit) hit.setAttribute("aria-valuenow", String(Math.round(relCur)));
   }
   const playBtn = document.getElementById("res-orig-btn") || document.getElementById("lis-blind-play-btn");
-  if (playBtn && playBtn.classList && playBtn.classList.contains("lis-play-btn")) {
-    playBtn.classList.toggle("playing", onQ);
-    const nextPlayKey = onQ ? "1" : "0";
-    if (!playBtn.dataset || playBtn.dataset.lisPlay !== nextPlayKey || !playBtn.innerHTML) {
-      if (playBtn.dataset) playBtn.dataset.lisPlay = nextPlayKey;
-      playBtn.innerHTML = onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG;
-      playBtn.setAttribute("aria-label", onQ ? "暂停" : "播放");
-    }
-  }
+  syncLisPlayBtnDOM(playBtn, onQ);
   const slowBtn = document.getElementById("q-slow-btn");
   if (slowBtn) {
     const isSlow = qPlaybackRate < 0.95;
     slowBtn.classList.toggle("is-on", isSlow);
     slowBtn.classList.toggle("playing", onQ && isSlow);
     const nextSlowLbl = (!win.isChunk && slowBtn.closest && slowBtn.closest(".is-inline-blind"))
-      ? (isSlow ? "0.85x 慢速中" : "0.85x 慢听")
+      ? (isSlow ? "0.85x 慢速" : "0.85x 慢听")
       : (isSlow ? "0.85x" : "1.0x");
     if (slowBtn.textContent !== nextSlowLbl) slowBtn.textContent = nextSlowLbl;
   }
@@ -23016,16 +23233,15 @@ function syncAudioButtons() {
   const qOrigBtn = document.getElementById("res-orig-btn");
   if (qOrigBtn) {
     if (qOrigBtn.classList && qOrigBtn.classList.contains("lis-play-btn")) {
-      qOrigBtn.classList.toggle("playing", onQ);
-      const wantLisPlay = onQ ? "1" : "0";
-      if (!qOrigBtn.dataset || qOrigBtn.dataset.lisPlay !== wantLisPlay) {
-        if (qOrigBtn.dataset) qOrigBtn.dataset.lisPlay = wantLisPlay;
-        qOrigBtn.innerHTML = onQ ? LIS_PAUSE_SVG : LIS_PLAY_SVG;
-      }
+      syncLisPlayBtnDOM(qOrigBtn, onQ);
     } else {
       qOrigBtn.classList.toggle("playing", onQ && qPlaybackRate >= 0.95);
       qOrigBtn.textContent = (onQ && qPlaybackRate >= 0.95) ? "暂停" : "原题";
     }
+  }
+  const qBlindBtn = document.getElementById("lis-blind-play-btn");
+  if (qBlindBtn && qBlindBtn.classList && qBlindBtn.classList.contains("lis-play-btn")) {
+    syncLisPlayBtnDOM(qBlindBtn, onQ);
   }
   const qSlowBtn = document.getElementById("q-slow-btn");
   if (qSlowBtn && (!qSlowBtn.closest || !qSlowBtn.closest(".lis-dock"))) {
@@ -49168,6 +49384,9 @@ if (html.includes('id="dict-hw-canvas"') || html.includes('class="dict-hw-pad"')
 }
 if (!html.includes("interactive-widget=resizes-content") || !html.includes("function handleDictationComposition(") || !html.includes("ev.keyCode === 229")) {
   throw new Error("Self-test 59 failed: missing v166 Android IME / viewport stability guards!");
+}
+if (!html.includes("--dict-blank-w:") || !html.includes("dict-blank-txt") || !html.includes("is-blind-grid") || !html.includes("lis-play-btn is-labeled")) {
+  throw new Error("Self-test 59 failed: missing v169 fixed blank width or enlarged labeled replay control!");
 }
 const _syncBody59 = html.match(/function syncDictTypingControlsInPlace\([^)]*\)\s*\{[\s\S]*?\n\}/);
 if (!_syncBody59 || _syncBody59[0].includes('setAttribute("enterkeyhint"') || _syncBody59[0].includes(".placeholder =")) {
