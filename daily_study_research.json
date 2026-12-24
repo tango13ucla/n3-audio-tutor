@@ -1,14 +1,14 @@
 {
   "schema": "n3-daily-study-research/1",
-  "plan_date": "2026-12-23",
-  "generated_at_pt": "2026-12-24 02:02 PT",
+  "plan_date": "2026-12-24",
+  "generated_at_pt": "2026-12-24 04:08 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
-  "days_to_exam": 193,
+  "days_to_exam": 192,
   "health_verdict": "GREEN",
   "synthesized_by": "deterministic-analyst",
-  "headline": "距 N2 还有 193 天，先用 6 道熟题轻松找回手感",
+  "headline": "距 N2 还有 192 天，先用 6 道熟题轻松找回手感",
   "findings": [
     "近 7 天做题最高频卡点在「核心词汇」（如 する、行く、台所），今天优先安排异句辨析巩固。",
     "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 工夫、常識、象徴），昨日共记下 0 次犹豫，正逼近反应自动化。",
@@ -68,7 +68,7 @@
       "wip2": 8,
       "todo": 68,
       "gray": 0,
-      "graduated_yesterday": 2
+      "graduated_yesterday": 0
     }
   },
   "bottlenecks": [
@@ -122,42 +122,42 @@
       "key": "T-021",
       "name": "上がる ↔ 上げる",
       "section": "henkei_points",
-      "days_since": 28,
+      "days_since": 29,
       "hesitant": true
     },
     {
       "key": "V-033",
       "name": "一段动词 受身形（词干＋られる）",
       "section": "henkei_points",
-      "days_since": 28,
+      "days_since": 29,
       "hesitant": true
     },
     {
       "key": "V-085",
       "name": "一段／五段「る」结尾判别（見る一段 vs 帰る五段）",
       "section": "henkei_points",
-      "days_since": 28,
+      "days_since": 29,
       "hesitant": true
     },
     {
       "key": "K-025",
       "name": "お＋ます词干＋になる（尊敬）",
       "section": "henkei_points",
-      "days_since": 25,
+      "days_since": 26,
       "hesitant": true
     },
     {
       "key": "K-035",
       "name": "れる／られる尊敬与受身／可能的辨析",
       "section": "henkei_points",
-      "days_since": 25,
+      "days_since": 26,
       "hesitant": true
     }
   ],
   "auto_repairs": [],
   "external_ai": {
     "chatgpt": {
-      "days": 5,
+      "days": 4,
       "ok": [
         "妥協",
         "うっかり"
@@ -210,11 +210,11 @@
     "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-24 02:02 PT",
+    "updated_at_pt": "2026-12-24 04:08 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 13,
+    "unheard_chapters_7d": 14,
     "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
       {
@@ -227,7 +227,7 @@
         "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -240,8 +240,21 @@
         "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "n2_auto_20261223_1",
+          "n2_auto_20261223_2"
+        ],
+        "short_tab": "罗生门变",
+        "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
+        "last_aired": "2026-12-23",
+        "status": "unheard",
+        "encore_score": 150,
+        "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -253,34 +266,20 @@
         "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
         "last_aired": "2026-12-17",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "n2_auto_20261216_1",
-          "n2_auto_20261216_2"
+          "uchi9_s4_world_perovskite_energy"
         ],
-        "short_tab": "福岛镇长",
-        "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
-        "last_aired": "2026-12-16",
+        "short_tab": "新能源暗战",
+        "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
+        "last_aired": "2026-12-22",
         "status": "unheard",
         "encore_score": 148,
-        "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "n2_auto_20261215_1",
-          "n2_auto_20261215_2"
-        ],
-        "short_tab": "巴西日裔",
-        "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
-        "last_aired": "2026-12-15",
-        "status": "unheard",
-        "encore_score": 146,
-        "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
@@ -296,7 +295,7 @@
     "skipped_topics": []
   },
   "steering_directives": {
-    "plan_date": "2026-12-23",
+    "plan_date": "2026-12-24",
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
@@ -364,7 +363,7 @@
         "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -377,8 +376,21 @@
         "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "n2_auto_20261223_1",
+          "n2_auto_20261223_2"
+        ],
+        "short_tab": "罗生门变",
+        "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
+        "last_aired": "2026-12-23",
+        "status": "unheard",
+        "encore_score": 150,
+        "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -390,34 +402,20 @@
         "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
         "last_aired": "2026-12-17",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "n2_auto_20261216_1",
-          "n2_auto_20261216_2"
+          "uchi9_s4_world_perovskite_energy"
         ],
-        "short_tab": "福岛镇长",
-        "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
-        "last_aired": "2026-12-16",
+        "short_tab": "新能源暗战",
+        "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
+        "last_aired": "2026-12-22",
         "status": "unheard",
         "encore_score": 148,
-        "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "n2_auto_20261215_1",
-          "n2_auto_20261215_2"
-        ],
-        "short_tab": "巴西日裔",
-        "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
-        "last_aired": "2026-12-15",
-        "status": "unheard",
-        "encore_score": 146,
-        "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "listening_taste": {
@@ -433,7 +431,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-24T02:02-0800"
+    "updated_at_pt": "2026-12-24T04:08-0800"
   },
   "daily_ledger": [
     {
@@ -530,7 +528,7 @@
   ],
   "today_deck_audit": {
     "verified": true,
-    "plan_date": "2026-12-23",
+    "plan_date": "2026-12-24",
     "total_points": 6,
     "subject_counts": {
       "语法": 2,
@@ -545,7 +543,7 @@
     "grammar_fresh_pct": 100,
     "bounced_clean_count": 0,
     "bounced_clean": [],
-    "untouched_verbatim_repeat_count": 2,
+    "untouched_verbatim_repeat_count": 3,
     "untouched_listening_repeat_count": 0,
     "unpicked_fresh_variant_count": 0,
     "health_verdict": "GREEN",
@@ -557,8 +555,8 @@
     "n3_exhausted_0_unseen": 16,
     "n3_listening_under2": 8,
     "n3_henkei_low_streak_under2": 4,
-    "n2_upcoming_window_max_day": 39,
-    "n2_upcoming_under2": 6,
+    "n2_upcoming_window_max_day": 40,
+    "n2_upcoming_under2": 0,
     "n2_long_listening_unseen": 14,
     "n2_kanji_reading_unseen": 20,
     "jpdeep_runway_days": 1,

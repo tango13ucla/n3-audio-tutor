@@ -1,7 +1,7 @@
 {
   "closed_study_day": "2026-12-23",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-24T02:02:52-08:00",
+  "summarized_at_pt": "2026-12-24T04:05:31-08:00",
   "day_events_count": 0,
   "missed_or_unsure_points": [
     "行く",
@@ -20,7 +20,7 @@
   "missed_vocab_words": [],
   "external_ai_summary": {
     "chatgpt": {
-      "days": 5,
+      "days": 4,
       "ok": [
         "妥協",
         "うっかり"
@@ -532,7 +532,7 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-24 02:02 PT",
+    "updated_at_pt": "2026-12-24 04:05 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
