@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 07:57 PT",
+  "updated_at": "2026-12-25 12:00 PT",
   "exam_date": "2027-07-04",
   "days_left": 191,
   "target_score": "120+ / 180",
@@ -18179,12 +18179,12 @@
       "word": "うっかり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 33,
+      "seen": 34,
       "wrong": 10,
       "streak": 3,
       "due": "2026-11-12",
       "note": "累计见 4 次｜错 3 次｜当前连对 0",
-      "last_ok_date": "20261222",
+      "last_ok_date": "20261225",
       "last_ng_date": "20261207",
       "fsrs": {
         "s": 1.05,
@@ -19630,8 +19630,8 @@
       "word": "工夫",
       "category": "汉字读音与训读",
       "status": "red",
-      "seen": 52,
-      "wrong": 45,
+      "seen": 66,
+      "wrong": 59,
       "streak": 0,
       "classroom_note": "假朋友：不是武术功夫，指花心思琢磨窍门",
       "last_ok_date": "20261208",
@@ -19643,7 +19643,7 @@
         "last_review": "20261213",
         "due": "20261214"
       },
-      "last_ng_date": "20261222"
+      "last_ng_date": "20261225"
     },
     {
       "word": "納得",
@@ -20407,11 +20407,11 @@
       "word": "象徴",
       "category": "汉字读音与训读",
       "status": "red",
-      "seen": 58,
-      "wrong": 45,
+      "seen": 59,
+      "wrong": 46,
       "streak": 0,
       "classroom_note": "同音对比：省庁(しょうちょう · 中央省厅) · 所長(しょちょう · 短音)",
-      "last_ng_date": "20261222",
+      "last_ng_date": "20261225",
       "last_ok_date": "20261128",
       "fsrs": {
         "s": 0.6,
@@ -20666,11 +20666,11 @@
       "word": "行く",
       "category": "核心词汇",
       "status": "red",
-      "seen": 12,
-      "wrong": 12,
+      "seen": 13,
+      "wrong": 13,
       "streak": 0,
       "classroom_note": "去，前往",
-      "last_ng_date": "20261222",
+      "last_ng_date": "20261225",
       "fsrs": {
         "s": 0.7,
         "d": 9.2,
@@ -20954,11 +20954,11 @@
       "word": "経緯",
       "category": "N2汉字读音狙击",
       "status": "red",
-      "seen": 10,
-      "wrong": 10,
+      "seen": 11,
+      "wrong": 11,
       "streak": 0,
       "classroom_note": "【双 い 连读】「経(けい)」+「緯(い)」，合起来必须清清楚楚念出两声 い（けい・い），区别于単拍 けい，与 敬意(けいい) 同音。",
-      "last_ng_date": "20261222",
+      "last_ng_date": "20261225",
       "fsrs": {
         "s": 0.7,
         "d": 9.2,
@@ -21080,7 +21080,7 @@
       "word": "妥協",
       "category": "N2汉字读音狙击",
       "status": "green",
-      "seen": 11,
+      "seen": 12,
       "wrong": 3,
       "streak": 3,
       "classroom_note": "【开头浊音 + 拗长】「妥」固定浊音 だ（妥当 だとう）；「協」永远读长音 きょう（協力 きょうりょく・協会 きょうかい）。",
@@ -21093,7 +21093,7 @@
         "last_review": "20261209",
         "due": "20261210"
       },
-      "last_ok_date": "20261222"
+      "last_ok_date": "20261225"
     },
     {
       "word": "妥当",
@@ -21261,11 +21261,11 @@
       "word": "物価",
       "category": "N2汉字读音狙击",
       "status": "red",
-      "seen": 39,
-      "wrong": 38,
+      "seen": 52,
+      "wrong": 51,
       "streak": 0,
       "classroom_note": "【古入声促音 + 清音 か】「物(粤语 mat6)」读 ぶつ，遇 k 行「価(か)」必促音化成 ぶっか。同族连记：物件(ぶっけん)・物質(ぶっしつ)。",
-      "last_ng_date": "20261222",
+      "last_ng_date": "20261225",
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
@@ -21279,11 +21279,11 @@
       "word": "せいぜい",
       "category": "假名副词与接续",
       "status": "red",
-      "seen": 34,
-      "wrong": 34,
+      "seen": 48,
+      "wrong": 48,
       "streak": 0,
       "classroom_note": "顶多只等十分钟",
-      "last_ng_date": "20261222",
+      "last_ng_date": "20261225",
       "fsrs": {
         "s": 0.7,
         "d": 9.2,
@@ -26157,6 +26157,215 @@
     "2026-12-23T07:39:25Z|LK:経緯|chatgpt_pit|経緯",
     "2026-12-23T07:39:26Z|LK:物価|chatgpt_pit|物価",
     "2026-12-23T07:39:27Z|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:28:26-08:00|GPT_OK:妥協|妥協|ChatGPT稳过",
+    "2026-12-25T08:28:27-08:00|GPT_OK:うっかり|うっかり|ChatGPT稳过",
+    "2026-12-25T08:28:28-08:00|GPT_OK:文化 終戦の日|文化 終戦の日|ChatGPT稳过",
+    "2026-12-25T08:28:31-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:28:36-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:28:41-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:28:46-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:28:51-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:28:51-08:00|GPT_WEAK:行く|行く|ChatGPT待补",
+    "2026-12-25T08:28:56-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:28:56-08:00|GPT_WEAK:词汇 常識|词汇 常識|ChatGPT待补",
+    "2026-12-25T08:28:57-08:00|GPT_WEAK:経緯|経緯|ChatGPT待补",
+    "2026-12-25T08:28:58-08:00|GPT_WEAK:象徴|象徴|ChatGPT待补",
+    "2026-12-25T08:28:59-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:29:01-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:29:01-08:00|GPT_WEAK:词汇早间 経緯|词汇早间 経緯|ChatGPT待补",
+    "2026-12-25T08:29:02-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:03-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:04-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:05-08:00|GPT_WEAK:语法与下午词汇轮次 缺失|语法与下午词汇轮次 缺失|ChatGPT待补",
+    "2026-12-25T08:29:06-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:29:06-08:00|GPT_WEAK:文化 po016 就職氷河期 题卡|文化 po016 就職氷河期 题卡|ChatGPT待补",
+    "2026-12-25T08:29:06-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:07-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:08-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:09-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:10-08:00|GPT_WEAK:语法 13|语法 13|ChatGPT待补",
+    "2026-12-25T08:29:11-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:29:11-08:00|GPT_WEAK:文化 po016 就職氷河期 题卡未答|文化 po016 就職氷河期 题卡未答|ChatGPT待补",
+    "2026-12-25T08:29:11-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:12-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:13-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:14-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:15-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:29:16-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:29:16-08:00|GPT_WEAK:文化 sp014 题卡 t45s461|文化 sp014 题卡 t45s461|ChatGPT待补",
+    "2026-12-25T08:29:16-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:17-08:00|GPT_WEAK:po016 题卡均未答|po016 题卡均未答|ChatGPT待补",
+    "2026-12-25T08:29:17-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:18-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:19-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:20-08:00|GPT_WEAK:语法 〜に際して|语法 〜に際して|ChatGPT待补",
+    "2026-12-25T08:29:21-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:29:21-08:00|GPT_WEAK:〜にしたがって|〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:29:21-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:22-08:00|GPT_WEAK:文化 hi014 長崎原爆の日 题卡|文化 hi014 長崎原爆の日 题卡|ChatGPT待补",
+    "2026-12-25T08:29:22-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:23-08:00|GPT_WEAK:sp014|sp014|ChatGPT待补",
+    "2026-12-25T08:29:23-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:24-08:00|GPT_WEAK:po016 题卡仍未答|po016 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:29:24-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:25-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:29:26-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:29:26-08:00|GPT_WEAK:文化 po017 ブッチホン 题卡|文化 po017 ブッチホン 题卡|ChatGPT待补",
+    "2026-12-25T08:29:26-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:26-08:00|LK:常識|chatgpt_pit|常識",
+    "2026-12-25T08:29:27-08:00|GPT_WEAK:hi014|hi014|ChatGPT待补",
+    "2026-12-25T08:29:27-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:27-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:29:28-08:00|GPT_WEAK:sp014|sp014|ChatGPT待补",
+    "2026-12-25T08:29:28-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:28-08:00|LK:象徴|chatgpt_pit|象徴",
+    "2026-12-25T08:29:29-08:00|GPT_WEAK:po016 题卡仍未答|po016 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:29:29-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:30-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:29:31-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:29:31-08:00|GPT_WEAK:文化 cm002 ポケモンショック 题卡|文化 cm002 ポケモンショック 题卡|ChatGPT待补",
+    "2026-12-25T08:29:31-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:31-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:29:32-08:00|GPT_WEAK:po017|po017|ChatGPT待补",
+    "2026-12-25T08:29:32-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:32-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:29:33-08:00|GPT_WEAK:hi014|hi014|ChatGPT待补",
+    "2026-12-25T08:29:33-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:33-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:29:34-08:00|GPT_WEAK:sp014|sp014|ChatGPT待补",
+    "2026-12-25T08:29:34-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:35-08:00|GPT_WEAK:po016 题卡仍未答|po016 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:29:35-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:29:36-08:00|GPT_OK:缺失|缺失|ChatGPT稳过",
+    "2026-12-25T08:29:36-08:00|GPT_WEAK:文化 hi015 小倉 题卡|文化 hi015 小倉 题卡|ChatGPT待补",
+    "2026-12-25T08:29:36-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:36-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:29:37-08:00|GPT_WEAK:cm002|cm002|ChatGPT待补",
+    "2026-12-25T08:29:37-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:37-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:29:38-08:00|GPT_WEAK:po017|po017|ChatGPT待补",
+    "2026-12-25T08:29:38-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:38-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:29:39-08:00|GPT_WEAK:hi014|hi014|ChatGPT待补",
+    "2026-12-25T08:29:39-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:40-08:00|GPT_WEAK:sp014|sp014|ChatGPT待补",
+    "2026-12-25T08:29:40-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:29:41-08:00|GPT_WEAK:po016 题卡仍未答|po016 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:29:41-08:00|GPT_WEAK:文化 sp015 野茂 题卡|文化 sp015 野茂 题卡|ChatGPT待补",
+    "2026-12-25T08:29:41-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:41-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:29:42-08:00|GPT_WEAK:po017|po017|ChatGPT待补",
+    "2026-12-25T08:29:42-08:00|GPT_WEAK:物价|物价|ChatGPT待补",
+    "2026-12-25T08:29:42-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:29:43-08:00|GPT_WEAK:hi014|hi014|ChatGPT待补",
+    "2026-12-25T08:29:43-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:43-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:29:44-08:00|GPT_WEAK:sp014|sp014|ChatGPT待补",
+    "2026-12-25T08:29:44-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:45-08:00|GPT_WEAK:po016|po016|ChatGPT待补",
+    "2026-12-25T08:29:45-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:29:46-08:00|GPT_WEAK:cm002|cm002|ChatGPT待补",
+    "2026-12-25T08:29:46-08:00|GPT_WEAK:文化 sp015 野茂 题卡|文化 sp015 野茂 题卡|ChatGPT待补",
+    "2026-12-25T08:29:46-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:46-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:29:47-08:00|GPT_WEAK:hi015 题卡仍未答|hi015 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:29:47-08:00|GPT_WEAK:po017|po017|ChatGPT待补",
+    "2026-12-25T08:29:47-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:47-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:29:48-08:00|GPT_WEAK:hi014|hi014|ChatGPT待补",
+    "2026-12-25T08:29:48-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:48-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:29:49-08:00|GPT_WEAK:sp014|sp014|ChatGPT待补",
+    "2026-12-25T08:29:49-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:50-08:00|GPT_WEAK:po016|po016|ChatGPT待补",
+    "2026-12-25T08:29:50-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:29:51-08:00|GPT_LOG:2026-12-07:chatgpt|chatgpt|本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り",
+    "2026-12-25T08:29:51-08:00|GPT_WEAK:cm002|cm002|ChatGPT待补",
+    "2026-12-25T08:29:51-08:00|GPT_WEAK:文化 po020 小泉純一郎 题卡|文化 po020 小泉純一郎 题卡|ChatGPT待补",
+    "2026-12-25T08:29:51-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:51-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:29:52-08:00|GPT_WEAK:hi015 题卡仍未答|hi015 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:29:52-08:00|GPT_WEAK:sp015 野茂|sp015 野茂|ChatGPT待补",
+    "2026-12-25T08:29:52-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:52-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:29:53-08:00|GPT_WEAK:hi015|hi015|ChatGPT待补",
+    "2026-12-25T08:29:53-08:00|GPT_WEAK:po020 为客观总结与视频|po020 为客观总结与视频|ChatGPT待补",
+    "2026-12-25T08:29:53-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:53-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:29:54-08:00|GPT_WEAK:cm002|cm002|ChatGPT待补",
+    "2026-12-25T08:29:54-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:29:54-08:00|GPT_WEAK:无题|无题|ChatGPT待补",
+    "2026-12-25T08:29:55-08:00|GPT_WEAK:po017|po017|ChatGPT待补",
+    "2026-12-25T08:29:55-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:29:56-08:00|GPT_WEAK:hi014|hi014|ChatGPT待补",
+    "2026-12-25T08:29:56-08:00|GPT_WEAK:文化 sp016 松井秀喜 题卡|文化 sp016 松井秀喜 题卡|ChatGPT待补",
+    "2026-12-25T08:29:56-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:29:56-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:29:57-08:00|GPT_WEAK:po020 小泉純一郎|po020 小泉純一郎|ChatGPT待补",
+    "2026-12-25T08:29:57-08:00|GPT_WEAK:sp014|sp014|ChatGPT待补",
+    "2026-12-25T08:29:57-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:29:57-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:29:58-08:00|GPT_WEAK:po016 题卡仍未答|po016 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:29:58-08:00|GPT_WEAK:sp015 野茂|sp015 野茂|ChatGPT待补",
+    "2026-12-25T08:29:58-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:29:58-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:29:59-08:00|GPT_WEAK:hi015|hi015|ChatGPT待补",
+    "2026-12-25T08:29:59-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:30:00-08:00|GPT_WEAK:cm002|cm002|ChatGPT待补",
+    "2026-12-25T08:30:00-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:30:01-08:00|GPT_WEAK:po017|po017|ChatGPT待补",
+    "2026-12-25T08:30:01-08:00|GPT_WEAK:文化 hi017 原爆漫画题卡|文化 hi017 原爆漫画题卡|ChatGPT待补",
+    "2026-12-25T08:30:01-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:30:01-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:30:02-08:00|GPT_WEAK:hi014|hi014|ChatGPT待补",
+    "2026-12-25T08:30:02-08:00|GPT_WEAK:po020|po020|ChatGPT待补",
+    "2026-12-25T08:30:02-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:30:02-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:30:03-08:00|GPT_WEAK:sp014|sp014|ChatGPT待补",
+    "2026-12-25T08:30:03-08:00|GPT_WEAK:sp015|sp015|ChatGPT待补",
+    "2026-12-25T08:30:03-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:30:03-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:30:04-08:00|GPT_WEAK:po016 题卡仍未答|po016 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:30:04-08:00|GPT_WEAK:sp016 题卡仍未答|sp016 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:30:04-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:30:05-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:30:06-08:00|GPT_WEAK:文化 po022 日朝首脳会談题卡|文化 po022 日朝首脳会談题卡|ChatGPT待补",
+    "2026-12-25T08:30:06-08:00|GPT_WEAK:词汇 経緯|词汇 経緯|ChatGPT待补",
+    "2026-12-25T08:30:06-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:30:07-08:00|GPT_WEAK:hi017|hi017|ChatGPT待补",
+    "2026-12-25T08:30:07-08:00|GPT_WEAK:物価|物価|ChatGPT待补",
+    "2026-12-25T08:30:07-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:30:08-08:00|GPT_WEAK:po020|po020|ChatGPT待补",
+    "2026-12-25T08:30:08-08:00|GPT_WEAK:工夫|工夫|ChatGPT待补",
+    "2026-12-25T08:30:08-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:30:09-08:00|GPT_WEAK:sp015|sp015|ChatGPT待补",
+    "2026-12-25T08:30:09-08:00|GPT_WEAK:せいぜい|せいぜい|ChatGPT待补",
+    "2026-12-25T08:30:10-08:00|GPT_WEAK:sp016 题卡仍未答|sp016 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:30:10-08:00|GPT_WEAK:语法 〜にしたがって|语法 〜にしたがって|ChatGPT待补",
+    "2026-12-25T08:30:11-08:00|GPT_WEAK:文化 fk002 福岡题卡|文化 fk002 福岡题卡|ChatGPT待补",
+    "2026-12-25T08:30:11-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:30:12-08:00|GPT_WEAK:po022|po022|ChatGPT待补",
+    "2026-12-25T08:30:12-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:30:13-08:00|GPT_WEAK:hi017|hi017|ChatGPT待补",
+    "2026-12-25T08:30:13-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:30:14-08:00|GPT_WEAK:po020|po020|ChatGPT待补",
+    "2026-12-25T08:30:15-08:00|GPT_WEAK:sp015|sp015|ChatGPT待补",
+    "2026-12-25T08:30:16-08:00|GPT_WEAK:sp016 题卡仍未答|sp016 题卡仍未答|ChatGPT待补",
+    "2026-12-25T08:30:16-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:30:17-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:30:18-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:30:21-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:30:22-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:30:23-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:30:26-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:30:27-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:30:28-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:30:31-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:30:32-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:30:33-08:00|LK:工夫|chatgpt_pit|工夫",
+    "2026-12-25T08:30:36-08:00|LK:経緯|chatgpt_pit|経緯",
+    "2026-12-25T08:30:37-08:00|LK:物価|chatgpt_pit|物価",
+    "2026-12-25T08:30:38-08:00|LK:工夫|chatgpt_pit|工夫",
     "grok:463:2026-11-13 23:15",
     "grok:463:2026-11-13 23:15|GROK-463|V-030|",
     "grok:466:2026-11-14 10:00",
@@ -26690,7 +26899,7 @@
     "ga_total_audited": 156
   },
   "study_date": "2026-12-25",
-  "_baked_epoch": 1798214272,
+  "_baked_epoch": 1798228825,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -26885,8 +27094,8 @@
       ]
     },
     "常識": {
-      "count": 11,
-      "last_ts": "2026-12-23T07:38:25Z",
+      "count": 12,
+      "last_ts": "2026-12-25T08:29:26-08:00",
       "contexts": [
         "grok_pit",
         "chatgpt_pit"
@@ -27145,15 +27354,15 @@
       ]
     },
     "経緯": {
-      "count": 44,
-      "last_ts": "2026-12-23T07:39:25Z",
+      "count": 59,
+      "last_ts": "2026-12-25T08:30:36-08:00",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "象徴": {
-      "count": 10,
-      "last_ts": "2026-12-23T07:38:27Z",
+      "count": 11,
+      "last_ts": "2026-12-25T08:29:28-08:00",
       "contexts": [
         "chatgpt_pit"
       ]
@@ -27271,15 +27480,15 @@
       ]
     },
     "物価": {
-      "count": 34,
-      "last_ts": "2026-12-23T07:39:26Z",
+      "count": 48,
+      "last_ts": "2026-12-25T08:30:37-08:00",
       "contexts": [
         "chatgpt_pit"
       ]
     },
     "工夫": {
-      "count": 34,
-      "last_ts": "2026-12-23T07:39:27Z",
+      "count": 48,
+      "last_ts": "2026-12-25T08:30:38-08:00",
       "contexts": [
         "chatgpt_pit"
       ]
@@ -28829,7 +29038,7 @@
       "carryover_note": "承接自 N3 语法记录（〜にしたがって）",
       "carryover_kind": "exact",
       "last_ok_date": "20261209",
-      "last_ng_date": "20261222",
+      "last_ng_date": "20261225",
       "_carryover_v1": true
     },
     {
@@ -32494,335 +32703,6 @@
   ],
   "external_ai_diagnoses": [
     {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "余る",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "書類",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "指示",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "疑問",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "組む",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "出張",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "加える",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "欠席",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "世間",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "順番",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "発達",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "苦労",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "実際",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "発見",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "結果",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "譲る",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "諦める",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "ok",
-      "point": "到着",
-      "note": "Grok稳过"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "weak",
-      "point": "慰める",
-      "note": "Grok待补"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "weak",
-      "point": "都合",
-      "note": "Grok待补"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "weak",
-      "point": "納得",
-      "note": "Grok待补"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "weak",
-      "point": "常識",
-      "note": "Grok待补"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "weak",
-      "point": "断る",
-      "note": "Grok待补"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "weak",
-      "point": "省く",
-      "note": "Grok待补"
-    },
-    {
-      "date": "20261206",
-      "source": "grok",
-      "kind": "weak",
-      "point": "奪う",
-      "note": "Grok待补"
-    },
-    {
-      "date": "20261206",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "N2散步第1天学习请求摘要"
-    },
-    {
-      "date": "20261206",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "ざるを得ない讲解及待答提问摘要"
-    },
-    {
-      "date": "20261203",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "わけにはいかない／ないわけにはいかない"
-    },
-    {
-      "date": "20261202",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "汉字词汇11/15来源报告摘要"
-    },
-    {
-      "date": "20261203",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "N2わけにはいかない逐轮时间补充摘要"
-    },
-    {
-      "date": "20261204",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "N3学习记录查询与讲解摘要"
-    },
-    {
-      "date": "20261204",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "日语比较句提问与订正摘要"
-    },
-    {
-      "date": "20261204",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "日语旅行服装问句订正摘要"
-    },
-    {
-      "date": "20261203",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "わけにはいかない历史逐轮摘要补充"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "ok",
-      "point": "この一文の「行くわけにはいかない」は正しい",
-      "note": "ChatGPT稳过"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "weak",
-      "point": "友達には「飲みたいけど」「あるから」を使う",
-      "note": "ChatGPT待补"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "ユーザー原句「一緒にのみたいですけど、明日は大切な試験がありますので行くわけにはいかないよ。」→先生の自然な言い方「一緒に飲みた"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "ok",
-      "point": "未確認",
-      "note": "ChatGPT稳过"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "weak",
-      "point": "「閉める」",
-      "note": "ChatGPT待补"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "ユーザー原句「会社の売り上が悪化が悪く店を閉める閉めるざるを得ない」→「会社の売り上げが悪く、店を閉めざるを得ない」。元の言葉は"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "weak",
-      "point": "「撤退する」の答えを確認する",
-      "note": "ChatGPT待补"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "ユーザー転写「됐다 시铁带시ざるを得ない」。前の質問は「撤退する」を「ざるを得ない」の形にする問題。日本語の答えは確認できない。"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "weak",
-      "point": "友達には「終わっていないから」を使う",
-      "note": "ChatGPT待补"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "ユーザー原句「凯里太けど仕事がまだ終わっていませんので帰るわけにはいかないよ。」→先生の表現「帰りたいけど、仕事がまだ終わってい"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "weak",
-      "point": "「帰らないわけにはいかない」の意味を確認する",
-      "note": "ChatGPT待补"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "note",
-      "point": "chatgpt",
-      "note": "質問「帰らないわけにはいかない」はどういう意味？ ユーザー原句「意思就是你应该回去了。」。先生の説明は「帰らなければならない」（"
-    },
-    {
-      "date": "20261207",
-      "source": "chatgpt",
-      "kind": "ok",
-      "point": "意味の答えに先生は「そうです」と返答",
-      "note": "ChatGPT稳过"
-    },
-    {
       "date": "20261207",
       "source": "chatgpt",
       "kind": "weak",
@@ -34144,11 +34024,368 @@
       "kind": "note",
       "point": "chatgpt",
       "note": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "行く",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "note",
+      "point": "chatgpt",
+      "note": "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "妥協",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "うっかり",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "文化 終戦の日",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "词汇 常識",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "経緯",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "象徴",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "语法 〜にしたがって",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "ok",
+      "point": "缺失",
+      "note": "ChatGPT稳过"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "词汇早间 経緯",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "物価",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "工夫",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "せいぜい",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "语法与下午词汇轮次 缺失",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 po016 就職氷河期 题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "词汇 経緯",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "语法 13",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 po016 就職氷河期 题卡未答",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 sp014 题卡 t45s461",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "po016 题卡均未答",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "语法 〜に際して",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "〜にしたがって",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 hi014 長崎原爆の日 题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "sp014",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "po016 题卡仍未答",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 po017 ブッチホン 题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "hi014",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 cm002 ポケモンショック 题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "po017",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 hi015 小倉 题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "cm002",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 sp015 野茂 题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "po016",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "hi015 题卡仍未答",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "物价",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "po020 为客观总结与视频",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "无题",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 po020 小泉純一郎 题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "sp015 野茂",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "hi015",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 sp016 松井秀喜 题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "po020 小泉純一郎",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 hi017 原爆漫画题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "po020",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "sp015",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "sp016 题卡仍未答",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 po022 日朝首脳会談题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "hi017",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "文化 fk002 福岡题卡",
+      "note": "ChatGPT待补"
+    },
+    {
+      "date": "20261225",
+      "source": "chatgpt",
+      "kind": "weak",
+      "point": "po022",
+      "note": "ChatGPT待补"
     }
   ],
   "external_ai_summary": {
     "chatgpt": {
-      "days": 3,
+      "days": 4,
       "ok": [
         "妥協",
         "うっかり"
@@ -34168,7 +34405,7 @@
       "notes": [
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261222"
+      "last_date": "20261225"
     },
     "grok": {
       "days": 0,

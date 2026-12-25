@@ -10,7 +10,7 @@
   "is_busy_weekday": false,
   "weekday_zh": "周五",
   "study_date": "2026-12-25",
-  "updated_at": "2026-12-25 07:57 PT",
+  "updated_at": "2026-12-25 12:00 PT",
   "days_left": 191,
   "grok_cloud_ingest_url": "https://ntfy.sh/n3grok_9c71e4b2a85f13d06e24ab891f03",
   "n2_grok_plan": {
@@ -174,7 +174,7 @@
   },
   "external_ai_summary": {
     "chatgpt": {
-      "days": 3,
+      "days": 4,
       "ok": [
         "妥協",
         "うっかり"
@@ -194,7 +194,7 @@
       "notes": [
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261222"
+      "last_date": "20261225"
     },
     "grok": {
       "days": 0,
