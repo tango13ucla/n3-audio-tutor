@@ -1,7 +1,562 @@
 {
   "schema": "kyoto-sleep-library/1",
-  "updated_at": "2026-12-24T04:08:44-08:00",
+  "updated_at": "2026-12-25T04:08:13-08:00",
   "episodes": [
+    {
+      "date": "2026-12-25",
+      "slug": "winter_warm_bath",
+      "story_id": "winter_warm_bath_2026-12-24",
+      "night": 2,
+      "night_mode": "beat_once",
+      "night_label": "第2晚 轻点一下",
+      "night_about": "每句先轻声中文点一下，再听一遍日语",
+      "title_ja": "冬の 夜の あたたかい お風呂",
+      "title_zh": "冬夜的热水澡",
+      "subtitle_zh": "洗去一身疲惫，暖暖和和入睡",
+      "ambience": "hearth_tea",
+      "outro_tail_sec": 90.0,
+      "voice": "Nanami+Xiaoxiao(silk)",
+      "voice_engine": "edge-silk/Nanami+Xiaoxiao",
+      "acts": [
+        {
+          "act": 1,
+          "name_ja": "さむい 帰り道",
+          "name_zh": "冬夜回家"
+        },
+        {
+          "act": 2,
+          "name_ja": "ゆっくり お風呂",
+          "name_zh": "洗个热水澡"
+        },
+        {
+          "act": 3,
+          "name_ja": "あたたかい 部屋",
+          "name_zh": "暖暖的房间"
+        },
+        {
+          "act": 4,
+          "name_ja": "ゆっくり おやすみ",
+          "name_zh": "安心入睡"
+        }
+      ],
+      "timeline": [
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 11.0,
+          "end_sec": 13.96,
+          "text_ja": "",
+          "hint_zh": "晚上好，冬天的夜晚真凉啊。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 14.91,
+          "end_sec": 19.39,
+          "text_ja": "こんばんは。冬の夜は、少し寒いですね。",
+          "hint_zh": "晚上好，冬天的夜晚真凉啊。"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 23.89,
+          "end_sec": 26.31,
+          "text_ja": "",
+          "hint_zh": "你回到家，关上房门。",
+          "kind": "zh"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 27.26,
+          "end_sec": 33.58,
+          "text_ja": "うちに帰りました。ドアを閉めます。あたたかくて安心します。",
+          "hint_zh": "你回到家，关上房门。"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 38.08,
+          "end_sec": 40.9,
+          "text_ja": "",
+          "hint_zh": "今天也在外面忙碌了一整天。",
+          "kind": "zh"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 41.85,
+          "end_sec": 45.18,
+          "text_ja": "今日も外で、一日がんばりましたね。",
+          "hint_zh": "今天也在外面忙碌了一整天。"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 49.68,
+          "end_sec": 52.15,
+          "text_ja": "",
+          "hint_zh": "先放一缸热热的洗澡水。",
+          "kind": "zh"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 53.1,
+          "end_sec": 56.19,
+          "text_ja": "お風呂に、あたたかいお湯を入れます。",
+          "hint_zh": "先放一缸热热的洗澡水。"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 60.69,
+          "end_sec": 63.67,
+          "text_ja": "",
+          "hint_zh": "等水放好的时候，换下衣服。",
+          "kind": "zh"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 64.62,
+          "end_sec": 67.42,
+          "text_ja": "お湯を待ちながら、服を脱ぎます。",
+          "hint_zh": "等水放好的时候，换下衣服。"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 71.92,
+          "end_sec": 75.15,
+          "text_ja": "",
+          "hint_zh": "走进浴室，里面又暖和又舒服。",
+          "kind": "zh"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 76.1,
+          "end_sec": 80.5,
+          "text_ja": "お風呂に入ります。中がとてもあたたかいです。",
+          "hint_zh": "走进浴室，里面又暖和又舒服。"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 85.0,
+          "end_sec": 88.54,
+          "text_ja": "",
+          "hint_zh": "热水的温度刚好，全身都舒展开了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 89.49,
+          "end_sec": 94.01,
+          "text_ja": "あたたかいお湯に入ります。とても気持ちがいいです。",
+          "hint_zh": "热水的温度刚好，全身都舒展开了。"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 98.51,
+          "end_sec": 101.37,
+          "text_ja": "",
+          "hint_zh": "冰凉的手和脚很快就暖了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 102.32,
+          "end_sec": 106.48,
+          "text_ja": "冷たかった手も足も、すぐにあたたかくなります。",
+          "hint_zh": "冰凉的手和脚很快就暖了。"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 110.98,
+          "end_sec": 114.36,
+          "text_ja": "",
+          "hint_zh": "闭上眼睛，安安静静泡几分钟。",
+          "kind": "zh"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 115.31,
+          "end_sec": 120.17,
+          "text_ja": "目を閉じて、少し休みます。とても静かです。",
+          "hint_zh": "闭上眼睛，安安静静泡几分钟。"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 124.67,
+          "end_sec": 127.92,
+          "text_ja": "",
+          "hint_zh": "洗完澡，用软毛巾擦干身体。",
+          "kind": "zh"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 128.87,
+          "end_sec": 133.51,
+          "text_ja": "お風呂から出ます。やわらかいタオルで体をふきます。",
+          "hint_zh": "洗完澡，用软毛巾擦干身体。"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 138.01,
+          "end_sec": 140.89,
+          "text_ja": "",
+          "hint_zh": "穿上厚厚软软的睡衣和袜子。",
+          "kind": "zh"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 141.84,
+          "end_sec": 146.07,
+          "text_ja": "あたたかいパジャマを着ます。靴下もはきます。",
+          "hint_zh": "穿上厚厚软软的睡衣和袜子。"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 150.57,
+          "end_sec": 153.32,
+          "text_ja": "",
+          "hint_zh": "倒一杯温热的水，慢慢喝。",
+          "kind": "zh"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 154.27,
+          "end_sec": 158.31,
+          "text_ja": "あたたかいお水を飲みます。ほっとしますね。",
+          "hint_zh": "倒一杯温热的水，慢慢喝。"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 162.81,
+          "end_sec": 165.83,
+          "text_ja": "",
+          "hint_zh": "坐在温暖的房间里，真舒服。",
+          "kind": "zh"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 166.78,
+          "end_sec": 169.81,
+          "text_ja": "あたたかい部屋で、ゆっくり座ります。",
+          "hint_zh": "坐在温暖的房间里，真舒服。"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 174.31,
+          "end_sec": 177.55,
+          "text_ja": "",
+          "hint_zh": "看一眼时钟，已经到睡觉时间了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 178.5,
+          "end_sec": 182.1,
+          "text_ja": "時計を見ます。もう寝る時間ですね。",
+          "hint_zh": "看一眼时钟，已经到睡觉时间了。"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 186.6,
+          "end_sec": 189.54,
+          "text_ja": "",
+          "hint_zh": "今天一切都很顺利，辛苦了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 190.49,
+          "end_sec": 194.57,
+          "text_ja": "今日も、いい一日でした。おつかれさま。",
+          "hint_zh": "今天一切都很顺利，辛苦了。"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 199.07,
+          "end_sec": 201.5,
+          "text_ja": "",
+          "hint_zh": "关掉大灯，走到床边。",
+          "kind": "zh"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 202.45,
+          "end_sec": 207.05,
+          "text_ja": "大きい電気を消します。ベッドの所へ行きます。",
+          "hint_zh": "关掉大灯，走到床边。"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 211.55,
+          "end_sec": 214.43,
+          "text_ja": "",
+          "hint_zh": "拉开暖和的被子，躺了进去。",
+          "kind": "zh"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 215.38,
+          "end_sec": 219.41,
+          "text_ja": "お布団に入ります。とてもやわらかいです。",
+          "hint_zh": "拉开暖和的被子，躺了进去。"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 223.91,
+          "end_sec": 227.17,
+          "text_ja": "",
+          "hint_zh": "全身暖呼呼的，很快就会睡着。",
+          "kind": "zh"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 228.12,
+          "end_sec": 231.89,
+          "text_ja": "体があたたかいので、すぐ眠れそうですね。",
+          "hint_zh": "全身暖呼呼的，很快就会睡着。"
+        },
+        {
+          "idx": 900,
+          "act": 3,
+          "start_sec": 236.39,
+          "end_sec": 244.02,
+          "text_ja": "",
+          "hint_zh": "接下来，闭上眼睛，安静地把刚才的故事用纯日语再听一遍，慢慢睡吧。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 246.42,
+          "end_sec": 250.9,
+          "text_ja": "こんばんは。冬の夜は、少し寒いですね。",
+          "hint_zh": "晚上好，冬天的夜晚真凉啊。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 254.3,
+          "end_sec": 260.63,
+          "text_ja": "うちに帰りました。ドアを閉めます。あたたかくて安心します。",
+          "hint_zh": "你回到家，关上房门。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 264.03,
+          "end_sec": 267.36,
+          "text_ja": "今日も外で、一日がんばりましたね。",
+          "hint_zh": "今天也在外面忙碌了一整天。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 270.76,
+          "end_sec": 273.85,
+          "text_ja": "お風呂に、あたたかいお湯を入れます。",
+          "hint_zh": "先放一缸热热的洗澡水。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 277.25,
+          "end_sec": 280.05,
+          "text_ja": "お湯を待ちながら、服を脱ぎます。",
+          "hint_zh": "等水放好的时候，换下衣服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 283.45,
+          "end_sec": 287.85,
+          "text_ja": "お風呂に入ります。中がとてもあたたかいです。",
+          "hint_zh": "走进浴室，里面又暖和又舒服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 291.25,
+          "end_sec": 295.77,
+          "text_ja": "あたたかいお湯に入ります。とても気持ちがいいです。",
+          "hint_zh": "热水的温度刚好，全身都舒展开了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 299.17,
+          "end_sec": 303.33,
+          "text_ja": "冷たかった手も足も、すぐにあたたかくなります。",
+          "hint_zh": "冰凉的手和脚很快就暖了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 306.73,
+          "end_sec": 311.59,
+          "text_ja": "目を閉じて、少し休みます。とても静かです。",
+          "hint_zh": "闭上眼睛，安安静静泡几分钟。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 314.99,
+          "end_sec": 319.63,
+          "text_ja": "お風呂から出ます。やわらかいタオルで体をふきます。",
+          "hint_zh": "洗完澡，用软毛巾擦干身体。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 323.03,
+          "end_sec": 327.27,
+          "text_ja": "あたたかいパジャマを着ます。靴下もはきます。",
+          "hint_zh": "穿上厚厚软软的睡衣和袜子。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 330.67,
+          "end_sec": 334.71,
+          "text_ja": "あたたかいお水を飲みます。ほっとしますね。",
+          "hint_zh": "倒一杯温热的水，慢慢喝。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 338.11,
+          "end_sec": 341.14,
+          "text_ja": "あたたかい部屋で、ゆっくり座ります。",
+          "hint_zh": "坐在温暖的房间里，真舒服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 344.54,
+          "end_sec": 348.14,
+          "text_ja": "時計を見ます。もう寝る時間ですね。",
+          "hint_zh": "看一眼时钟，已经到睡觉时间了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 351.54,
+          "end_sec": 355.61,
+          "text_ja": "今日も、いい一日でした。おつかれさま。",
+          "hint_zh": "今天一切都很顺利，辛苦了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 359.01,
+          "end_sec": 363.61,
+          "text_ja": "大きい電気を消します。ベッドの所へ行きます。",
+          "hint_zh": "关掉大灯，走到床边。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 367.01,
+          "end_sec": 371.03,
+          "text_ja": "お布団に入ります。とてもやわらかいです。",
+          "hint_zh": "拉开暖和的被子，躺了进去。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 374.43,
+          "end_sec": 378.21,
+          "text_ja": "体があたたかいので、すぐ眠れそうですね。",
+          "hint_zh": "全身暖呼呼的，很快就会睡着。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 18,
+          "act": 4,
+          "start_sec": 381.61,
+          "end_sec": 386.89,
+          "text_ja": "ゆっくり息を吸います。そして、ゆっくり吐きます。",
+          "hint_zh": "轻轻吸气，慢慢吐气。"
+        },
+        {
+          "idx": 19,
+          "act": 4,
+          "start_sec": 393.39,
+          "end_sec": 397.48,
+          "text_ja": "肩の力をぬきます。目を閉じます。",
+          "hint_zh": "肩膀放松，眼睛轻轻合上。"
+        },
+        {
+          "idx": 20,
+          "act": 4,
+          "start_sec": 403.98,
+          "end_sec": 408.91,
+          "text_ja": "もう、大丈夫ですよ。ゆっくり休んでください。",
+          "hint_zh": "不用想任何事，好好休息。"
+        },
+        {
+          "idx": 21,
+          "act": 4,
+          "start_sec": 415.41,
+          "end_sec": 419.84,
+          "text_ja": "いい夢を見てくださいね。おやすみなさい。",
+          "hint_zh": "晚安，祝你做个暖暖的好梦。"
+        }
+      ],
+      "zh_share_pct": 12.0,
+      "duration_sec": 509.8,
+      "audio_file": "sleep_2026-12-25.mp3",
+      "audio_url": "./audio/sleep/sleep_2026-12-25.mp3",
+      "audio_sha": "f2daa869f6",
+      "mastered_at": "2026-12-25T04:08:13-08:00"
+    },
     {
       "date": "2026-12-24",
       "slug": "winter_warm_bath",

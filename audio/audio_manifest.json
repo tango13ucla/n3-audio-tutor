@@ -3998,7 +3998,15 @@
     "思い切って": "./audio/words/w_dddd4d8f84.mp3",
     "取り組む": "./audio/words/w_c3b640a4ba.mp3",
     "乗り越える": "./audio/words/w_d14441063d.mp3",
-    "あいにく": "./audio/words/w_29d15a2525.mp3"
+    "あいにく": "./audio/words/w_29d15a2525.mp3",
+    "込み合う": "./audio/words/w_37fcbd9c72.mp3",
+    "現状": "./audio/words/w_ebe9d2ef6f.mp3",
+    "舞台": "./audio/words/w_3c3cca4f2b.mp3",
+    "仲介": "./audio/words/w_2960923564.mp3",
+    "本場": "./audio/words/w_b97b60b3e9.mp3",
+    "輸出": "./audio/words/w_3a7c582867.mp3",
+    "呼び止める": "./audio/words/w_40315bd4f9.mp3",
+    "寿命": "./audio/words/w_27295d7226.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -10820,6 +10828,86 @@
       "word": "./audio/words/vc_29d15a2525_word.mp3?v=ae5a0409",
       "clean": "./audio/words/vc_29d15a2525_clean.mp3?v=4c8e418d",
       "ask": "./audio/words/vc_29d15a2525_ask.mp3?v=aa6fbf1d"
+    },
+    "現状": {
+      "front": "",
+      "rev": "./audio/words/vc_74d54dbb68_rev.mp3?v=aee187ac",
+      "full": "./audio/words/vc_74d54dbb68_rev.mp3?v=aee187ac",
+      "hook": "./audio/words/vc_74d54dbb68_hook.mp3?v=0aaacbab",
+      "phrase": "./audio/words/vc_74d54dbb68_phrase.mp3?v=e2ee3f3e",
+      "word": "./audio/words/vc_74d54dbb68_word.mp3?v=d562066a",
+      "clean": "./audio/words/vc_74d54dbb68_clean.mp3?v=026ede59",
+      "ask": "./audio/words/vc_74d54dbb68_ask.mp3?v=47be4c1e"
+    },
+    "寿命": {
+      "front": "",
+      "rev": "./audio/words/vc_27295d7226_rev.mp3?v=9b65025c",
+      "full": "./audio/words/vc_27295d7226_rev.mp3?v=9b65025c",
+      "hook": "./audio/words/vc_27295d7226_hook.mp3?v=78c8b507",
+      "phrase": "./audio/words/vc_27295d7226_phrase.mp3?v=71777a88",
+      "word": "./audio/words/vc_27295d7226_word.mp3?v=18f1554c",
+      "clean": "./audio/words/vc_27295d7226_clean.mp3?v=03a9fde8",
+      "ask": "./audio/words/vc_27295d7226_ask.mp3?v=1359dfbe"
+    },
+    "舞台": {
+      "front": "",
+      "rev": "./audio/words/vc_16d2a5db83_rev.mp3?v=692340bd",
+      "full": "./audio/words/vc_16d2a5db83_rev.mp3?v=692340bd",
+      "hook": "./audio/words/vc_16d2a5db83_hook.mp3?v=2705be61",
+      "phrase": "./audio/words/vc_16d2a5db83_phrase.mp3?v=90c001a3",
+      "word": "./audio/words/vc_16d2a5db83_word.mp3?v=bb0668c0",
+      "clean": "./audio/words/vc_16d2a5db83_clean.mp3?v=4334c57f",
+      "ask": "./audio/words/vc_16d2a5db83_ask.mp3?v=39d00663"
+    },
+    "仲介": {
+      "front": "",
+      "rev": "./audio/words/vc_c8e59fadd2_rev.mp3?v=c1f054d1",
+      "full": "./audio/words/vc_c8e59fadd2_rev.mp3?v=c1f054d1",
+      "hook": "./audio/words/vc_c8e59fadd2_hook.mp3?v=971c61e2",
+      "phrase": "./audio/words/vc_c8e59fadd2_phrase.mp3?v=bce125b3",
+      "word": "./audio/words/vc_c8e59fadd2_word.mp3?v=4929034a",
+      "clean": "./audio/words/vc_c8e59fadd2_clean.mp3?v=3711aa22",
+      "ask": "./audio/words/vc_c8e59fadd2_ask.mp3?v=b1935867"
+    },
+    "本場": {
+      "front": "",
+      "rev": "./audio/words/vc_8005a7c5dc_rev.mp3?v=5f7e3cee",
+      "full": "./audio/words/vc_8005a7c5dc_rev.mp3?v=5f7e3cee",
+      "hook": "./audio/words/vc_8005a7c5dc_hook.mp3?v=a636fa9d",
+      "phrase": "./audio/words/vc_8005a7c5dc_phrase.mp3?v=f56688bb",
+      "word": "./audio/words/vc_8005a7c5dc_word.mp3?v=d0b6c80e",
+      "clean": "./audio/words/vc_8005a7c5dc_clean.mp3?v=4be27030",
+      "ask": "./audio/words/vc_8005a7c5dc_ask.mp3?v=f5e288cf"
+    },
+    "込み合う": {
+      "front": "",
+      "rev": "./audio/words/vc_3fc1b5cd05_rev.mp3?v=e70f15b7",
+      "full": "./audio/words/vc_3fc1b5cd05_rev.mp3?v=e70f15b7",
+      "hook": "./audio/words/vc_3fc1b5cd05_hook.mp3?v=e0d44177",
+      "phrase": "./audio/words/vc_3fc1b5cd05_phrase.mp3?v=14358991",
+      "word": "./audio/words/vc_3fc1b5cd05_word.mp3?v=480ef322",
+      "clean": "./audio/words/vc_3fc1b5cd05_clean.mp3?v=33da8742",
+      "ask": "./audio/words/vc_3fc1b5cd05_ask.mp3?v=8a29a709"
+    },
+    "呼び止める": {
+      "front": "",
+      "rev": "./audio/words/vc_eda5810983_rev.mp3?v=edeb304b",
+      "full": "./audio/words/vc_eda5810983_rev.mp3?v=edeb304b",
+      "hook": "./audio/words/vc_eda5810983_hook.mp3?v=51b08a33",
+      "phrase": "./audio/words/vc_eda5810983_phrase.mp3?v=9163bf7c",
+      "word": "./audio/words/vc_eda5810983_word.mp3?v=86488c7e",
+      "clean": "./audio/words/vc_eda5810983_clean.mp3?v=40c6f54b",
+      "ask": "./audio/words/vc_eda5810983_ask.mp3?v=95245908"
+    },
+    "輸出": {
+      "front": "",
+      "rev": "./audio/words/vc_252c6d8f4b_rev.mp3?v=bc038681",
+      "full": "./audio/words/vc_252c6d8f4b_rev.mp3?v=bc038681",
+      "hook": "./audio/words/vc_252c6d8f4b_hook.mp3?v=bf789c19",
+      "phrase": "./audio/words/vc_252c6d8f4b_phrase.mp3?v=10ebeb01",
+      "word": "./audio/words/vc_252c6d8f4b_word.mp3?v=8fdaf683",
+      "clean": "./audio/words/vc_252c6d8f4b_clean.mp3?v=272153cc",
+      "ask": "./audio/words/vc_252c6d8f4b_ask.mp3?v=c265de30"
     }
   },
   "vocab_card_hashes": {
@@ -14562,7 +14650,55 @@
     "vc_29d15a2525_phrase.mp3": "df119e9344",
     "vc_29d15a2525_word.mp3": "ae5a0409b8",
     "vc_29d15a2525_clean.mp3": "4c8e418d99",
-    "vc_29d15a2525_ask.mp3": "aa6fbf1d20"
+    "vc_29d15a2525_ask.mp3": "aa6fbf1d20",
+    "vc_74d54dbb68_rev.mp3": "aee187ac4c",
+    "vc_74d54dbb68_hook.mp3": "0aaacbab44",
+    "vc_74d54dbb68_phrase.mp3": "e2ee3f3ed1",
+    "vc_74d54dbb68_word.mp3": "d562066a38",
+    "vc_74d54dbb68_clean.mp3": "026ede5959",
+    "vc_74d54dbb68_ask.mp3": "47be4c1ec9",
+    "vc_27295d7226_rev.mp3": "9b65025c75",
+    "vc_27295d7226_hook.mp3": "78c8b507ae",
+    "vc_27295d7226_phrase.mp3": "71777a886f",
+    "vc_27295d7226_word.mp3": "18f1554c6c",
+    "vc_27295d7226_clean.mp3": "03a9fde86d",
+    "vc_27295d7226_ask.mp3": "1359dfbe43",
+    "vc_16d2a5db83_rev.mp3": "692340bdb3",
+    "vc_16d2a5db83_hook.mp3": "2705be61c6",
+    "vc_16d2a5db83_phrase.mp3": "90c001a38b",
+    "vc_16d2a5db83_word.mp3": "bb0668c068",
+    "vc_16d2a5db83_clean.mp3": "4334c57fe2",
+    "vc_16d2a5db83_ask.mp3": "39d00663a1",
+    "vc_c8e59fadd2_rev.mp3": "c1f054d170",
+    "vc_c8e59fadd2_hook.mp3": "971c61e2bd",
+    "vc_c8e59fadd2_phrase.mp3": "bce125b394",
+    "vc_c8e59fadd2_word.mp3": "4929034af2",
+    "vc_c8e59fadd2_clean.mp3": "3711aa2253",
+    "vc_c8e59fadd2_ask.mp3": "b1935867dc",
+    "vc_8005a7c5dc_rev.mp3": "5f7e3cee40",
+    "vc_8005a7c5dc_hook.mp3": "a636fa9d03",
+    "vc_8005a7c5dc_phrase.mp3": "f56688bb49",
+    "vc_8005a7c5dc_word.mp3": "d0b6c80e50",
+    "vc_8005a7c5dc_clean.mp3": "4be2703012",
+    "vc_8005a7c5dc_ask.mp3": "f5e288cf96",
+    "vc_3fc1b5cd05_rev.mp3": "e70f15b725",
+    "vc_3fc1b5cd05_hook.mp3": "e0d4417758",
+    "vc_3fc1b5cd05_phrase.mp3": "1435899185",
+    "vc_3fc1b5cd05_word.mp3": "480ef322a2",
+    "vc_3fc1b5cd05_clean.mp3": "33da8742a3",
+    "vc_3fc1b5cd05_ask.mp3": "8a29a70964",
+    "vc_eda5810983_rev.mp3": "edeb304b3c",
+    "vc_eda5810983_hook.mp3": "51b08a3317",
+    "vc_eda5810983_phrase.mp3": "9163bf7c97",
+    "vc_eda5810983_word.mp3": "86488c7e18",
+    "vc_eda5810983_clean.mp3": "40c6f54b7f",
+    "vc_eda5810983_ask.mp3": "95245908b9",
+    "vc_252c6d8f4b_rev.mp3": "bc03868176",
+    "vc_252c6d8f4b_hook.mp3": "bf789c19c3",
+    "vc_252c6d8f4b_phrase.mp3": "10ebeb0160",
+    "vc_252c6d8f4b_word.mp3": "8fdaf68396",
+    "vc_252c6d8f4b_clean.mp3": "272153ccec",
+    "vc_252c6d8f4b_ask.mp3": "c265de30d4"
   },
   "ga_cards": {
     "G-001": {
@@ -32428,6 +32564,20 @@
     "exp_audio": "./audio/N2G-058C_exp.mp3?v=8ea1172d",
     "spoken_text": "坐头班机的话当天往返倒也不是不行，不过从体力上讲住一晚更轻松。 「ないこともない」是「ないことはない」的柔和变体，意思同为「勉强也能行，只是不太推荐」。 「ないことは／もない＋が」永远在留有余地后引出更现实的建议。"
   },
+  "N2G-059_q.mp3": "7e0ae9389aa6",
+  "N2G-059_exp.mp3": "8a4cf115a92f",
+  "meta:N2G-059": {
+    "q_audio": "./audio/N2G-059_q.mp3?v=7e0ae938",
+    "exp_audio": "./audio/N2G-059_exp.mp3?v=8a4cf115",
+    "spoken_text": "虽说是高价商品，但并不意味着一定耐用。 部分否定：并不是说前面那样就一定意味着…（打破绝对化误解） 接续：普通形（Naな・である / Nである） + というわけではない。阅读主旨题最爱！用来反驳极端结论"
+  },
+  "N2G-059-AUTO-20261215-02_q.mp3": "c48ec5aba472",
+  "N2G-059-AUTO-20261215-02_exp.mp3": "0e89e0f06df3",
+  "meta:N2G-059-AUTO-20261215-02": {
+    "q_audio": "./audio/N2G-059-AUTO-20261215-02_q.mp3?v=c48ec5ab",
+    "exp_audio": "./audio/N2G-059-AUTO-20261215-02_exp.mp3?v=0e89e0f0",
+    "spoken_text": "并不是说只要使用了最新的自动翻译工具，就能够完美重现外语的所有细微语感。 此处是为了打破工具能解决一切的绝对化误解，通过部分否定来表达虽然好用但并非万能。 普通形 + というわけではない。用于委婉否定某种必然的推论或大众的误区。"
+  },
   "N2G-061_q.mp3": "a9ee9b8a6bbd",
   "N2G-061_exp.mp3": "180fcb15f1c9",
   "meta:N2G-061": {
@@ -32448,6 +32598,20 @@
     "q_audio": "./audio/N2G-061C_q.mp3?v=115630a7",
     "exp_audio": "./audio/N2G-061C_exp.mp3?v=b75132ce",
     "spoken_text": "根据季节气温变化，细致地切换店内的空调设定与陈列商品。 「に応じ」是「に応じて」的书面中顿形，强调按变量动态适配。 条件变化名词＋に応じ／に応じて＝随条件相应调整。"
+  },
+  "N2G-062_q.mp3": "fa8735183dee",
+  "N2G-062_exp.mp3": "e0c53dffb50d",
+  "meta:N2G-062": {
+    "q_audio": "./audio/N2G-062_q.mp3?v=fa873518",
+    "exp_audio": "./audio/N2G-062_exp.mp3?v=e0c53dff",
+    "spoken_text": "回应当地顾客的呼声，延长了营业时间。 不辜负他人的期待、呼声、要求而给出行动回应 接续：N + に応えて（に応え・に応えるN）。前面必是「人/社会发出的诉求」：期待・要望・声援・アンコール"
+  },
+  "N2G-062-AUTO-20261215-01_q.mp3": "e0a58719c276",
+  "N2G-062-AUTO-20261215-01_exp.mp3": "5abf4f6fdba4",
+  "meta:N2G-062-AUTO-20261215-01": {
+    "q_audio": "./audio/N2G-062-AUTO-20261215-01_q.mp3?v=e0a58719",
+    "exp_audio": "./audio/N2G-062-AUTO-20261215-01_exp.mp3?v=5abf4f6f",
+    "spoken_text": "我司回应了重视环保的投资者们的强烈期待，加速了向可再生材料的转型。 语境是投资者发出的强烈期待，只有に応えて能体现这种不负众望、积极采取行动的反馈感。 名词 + に応えて。常接期待、要望、声援等词，表示不辜负对方的呼声。"
   },
   "N2G-063_q.mp3": "abf7aaba0d0e",
   "N2G-063_exp.mp3": "f7c58daf212e",

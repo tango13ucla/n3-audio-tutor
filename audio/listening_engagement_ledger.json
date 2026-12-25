@@ -1,22 +1,22 @@
 {
   "schema": "n2-listening-engagement-ledger/1",
-  "updated_at_pt": "2026-12-25 02:02 PT",
-  "study_date": "2026-12-24",
-  "days_tracked": 41,
+  "updated_at_pt": "2026-12-25 04:08 PT",
+  "study_date": "2026-12-25",
+  "days_tracked": 42,
   "summary_7d": {
     "days": [
-      "2026-12-17",
       "2026-12-18",
       "2026-12-19",
       "2026-12-20",
       "2026-12-21",
       "2026-12-22",
-      "2026-12-23"
+      "2026-12-23",
+      "2026-12-24"
     ],
     "deep_chapters": 0,
     "skimmed_chapters": 0,
     "skipped_chapters": 0,
-    "unheard_chapters": 14,
+    "unheard_chapters": 15,
     "real_listened_min": 0.0
   },
   "taste_profile": {
@@ -43,11 +43,11 @@
       "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
       "short_tab": "太阳之塔",
       "last_aired": "2026-12-22",
-      "age_days": 2,
+      "age_days": 3,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 154,
+      "encore_score": 156,
       "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -60,11 +60,11 @@
       "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
       "short_tab": "怪人二十一面相",
       "last_aired": "2026-12-22",
-      "age_days": 2,
+      "age_days": 3,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 154,
+      "encore_score": 156,
       "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
     },
     {
@@ -77,12 +77,45 @@
       "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
       "short_tab": "罗生门变",
       "last_aired": "2026-12-23",
+      "age_days": 2,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 98,
+      "encore_score": 152,
+      "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "uchi9_s4_world_perovskite_energy"
+      ],
+      "is_world": true,
+      "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
+      "short_tab": "新能源暗战",
+      "last_aired": "2026-12-22",
+      "age_days": 3,
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "quality_score": 100,
+      "encore_score": 150,
+      "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+    },
+    {
+      "mode": "full_encore",
+      "story_ids": [
+        "n2_auto_20261224_1",
+        "n2_auto_20261224_2"
+      ],
+      "is_world": false,
+      "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
+      "short_tab": "雪国推土机",
+      "last_aired": "2026-12-24",
       "age_days": 1,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 98,
       "encore_score": 150,
-      "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
+      "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
@@ -94,28 +127,28 @@
       "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
       "short_tab": "电诈鼻祖",
       "last_aired": "2026-12-17",
-      "age_days": 7,
+      "age_days": 8,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
-      "encore_score": 148,
+      "encore_score": 146,
       "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
       "story_ids": [
-        "uchi9_s4_world_perovskite_energy"
+        "n2_world_auto_20261223"
       ],
       "is_world": true,
-      "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
-      "short_tab": "新能源暗战",
-      "last_aired": "2026-12-22",
+      "title": "韦伯打脸全人类：日本昴星团望远镜的‘宇宙崩塌’报告",
+      "short_tab": "宇宙重写",
+      "last_aired": "2026-12-23",
       "age_days": 2,
       "status": "unheard",
       "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 148,
-      "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+      "quality_score": 98,
+      "encore_score": 146,
+      "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
@@ -127,45 +160,28 @@
       "title": "马丘比丘山脚下的日本福岛人：从契约劳工到安第斯山谷传奇建设者",
       "short_tab": "福岛镇长",
       "last_aired": "2026-12-16",
-      "age_days": 8,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 146,
-      "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "n2_auto_20261215_1",
-        "n2_auto_20261215_2"
-      ],
-      "is_world": false,
-      "title": "圣保罗东方街：笠户丸号、格雷西柔术与咖啡园血泪",
-      "short_tab": "巴西日裔",
-      "last_aired": "2026-12-15",
       "age_days": 9,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
       "encore_score": 144,
-      "reason_zh": "12/15 没播到这节，高口碑专题值得完整返场"
+      "reason_zh": "12/16 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
       "story_ids": [
-        "n2_world_auto_20261223"
+        "n2_world_auto_20261224"
       ],
       "is_world": true,
-      "title": "韦伯打脸全人类：日本昴星团望远镜的‘宇宙崩塌’报告",
-      "short_tab": "宇宙重写",
-      "last_aired": "2026-12-23",
+      "title": "包装之国的微塑料之困",
+      "short_tab": "脑内塑料",
+      "last_aired": "2026-12-24",
       "age_days": 1,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 98,
       "encore_score": 144,
-      "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
+      "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
     },
     {
       "mode": "full_encore",
@@ -177,7 +193,7 @@
       "title": "一千一百五十五条生命催生的执念：二十四年挖穿津轻海峡的青函海底隧道",
       "short_tab": "洞爷丸海难",
       "last_aired": "2026-12-03",
-      "age_days": 21,
+      "age_days": 22,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
@@ -194,7 +210,7 @@
       "title": "负债二点三兆日元轰然倒下：七十八岁稻盛和夫为什么零薪水接手破产日航",
       "short_tab": "日航破产",
       "last_aired": "2026-12-03",
-      "age_days": 21,
+      "age_days": 22,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
@@ -211,24 +227,7 @@
       "title": "佛罗伦萨透视法与普鲁士蓝漂进长崎：葛饰北斋《富岳三十六景》的构图革命",
       "short_tab": "北斋与透视",
       "last_aired": "2026-12-04",
-      "age_days": 20,
-      "status": "unheard",
-      "best_cov_pct": 0,
-      "quality_score": 100,
-      "encore_score": 142,
-      "reason_zh": "12/04 没播到这节，高口碑专题值得完整返场"
-    },
-    {
-      "mode": "full_encore",
-      "story_ids": [
-        "uchi24_s3a_katsura_taut_part1",
-        "uchi24_s3b_taut_modernism_part2"
-      ],
-      "is_world": false,
-      "title": "一九三三年 Bruno Taut 流亡日本初见桂离宫泪流满面：结构诚实与留白比例",
-      "short_tab": "陶特桂离宫",
-      "last_aired": "2026-12-04",
-      "age_days": 20,
+      "age_days": 21,
       "status": "unheard",
       "best_cov_pct": 0,
       "quality_score": 100,
@@ -237,39 +236,6 @@
     }
   ],
   "daily_channels": {
-    "2026-12-11": {
-      "date": "2026-12-11",
-      "radio_chapters": {
-        "total": 3,
-        "deep": 0,
-        "skimmed": 0,
-        "skipped": 0,
-        "unheard": 3,
-        "real_min": 0.0,
-        "has_exact_telemetry": false
-      },
-      "jp_video": {
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "jp_deep": {
-        "ep_id": "",
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "gpod": {
-        "heard": 0,
-        "deep": 0
-      },
-      "sleep": {
-        "status": "unheard",
-        "pct": 0,
-        "sec": 0
-      },
-      "eng_events": 0
-    },
     "2026-12-12": {
       "date": "2026-12-12",
       "radio_chapters": {
@@ -668,6 +634,39 @@
     },
     "2026-12-24": {
       "date": "2026-12-24",
+      "radio_chapters": {
+        "total": 4,
+        "deep": 0,
+        "skimmed": 0,
+        "skipped": 0,
+        "unheard": 4,
+        "real_min": 0.0,
+        "has_exact_telemetry": false
+      },
+      "jp_video": {
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "jp_deep": {
+        "ep_id": "",
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "gpod": {
+        "heard": 0,
+        "deep": 0
+      },
+      "sleep": {
+        "status": "unheard",
+        "pct": 0,
+        "sec": 0
+      },
+      "eng_events": 0
+    },
+    "2026-12-25": {
+      "date": "2026-12-25",
       "radio_chapters": {
         "total": 4,
         "deep": 0,
@@ -3711,7 +3710,7 @@
       "pair_part": 0,
       "is_news": true,
       "is_world": false,
-      "est_sec": 101,
+      "est_sec": 90,
       "aired_dates": [
         "2026-12-24"
       ],
@@ -3736,7 +3735,7 @@
       "pair_part": 1,
       "is_news": false,
       "is_world": false,
-      "est_sec": 331,
+      "est_sec": 379,
       "aired_dates": [
         "2026-12-24"
       ],
@@ -3761,7 +3760,7 @@
       "pair_part": 2,
       "is_news": false,
       "is_world": false,
-      "est_sec": 197,
+      "est_sec": 224,
       "aired_dates": [
         "2026-12-24"
       ],
@@ -3786,9 +3785,109 @@
       "pair_part": 0,
       "is_news": false,
       "is_world": true,
-      "est_sec": 327,
+      "est_sec": 374,
       "aired_dates": [
         "2026-12-24"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "live_nhk_news_2026-12-25": {
+      "story_id": "live_nhk_news_2026-12-25",
+      "title": "live_nhk_news_2026-12-25",
+      "short_tab": "",
+      "tier": "",
+      "quality_score": 40,
+      "pair_group": "",
+      "pair_part": 0,
+      "is_news": true,
+      "is_world": false,
+      "est_sec": 95,
+      "aired_dates": [
+        "2026-12-25"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": true
+    },
+    "n2_auto_20261225_1": {
+      "story_id": "n2_auto_20261225_1",
+      "title": "九十年代中国客厅记忆与日本彩电帝国",
+      "short_tab": "客厅权杖",
+      "tier": "uchi_intellectual",
+      "quality_score": 95,
+      "pair_group": "n2_auto_20261225_pair1",
+      "pair_part": 1,
+      "is_news": false,
+      "is_world": false,
+      "est_sec": 254,
+      "aired_dates": [
+        "2026-12-25"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "n2_auto_20261225_2": {
+      "story_id": "n2_auto_20261225_2",
+      "title": "从经营之神到数字时代的眼泪：松下、东芝与索尼的权杖交接",
+      "short_tab": "客厅霸权",
+      "tier": "uchi_intellectual",
+      "quality_score": 95,
+      "pair_group": "n2_auto_20261225_pair1",
+      "pair_part": 2,
+      "is_news": false,
+      "is_world": false,
+      "est_sec": 177,
+      "aired_dates": [
+        "2026-12-25"
+      ],
+      "encore_dates": [],
+      "status": "unheard",
+      "best_cov_pct": 0,
+      "listened_sec": 0,
+      "replays": 0,
+      "skips": 0,
+      "avg_speed": 1.0,
+      "telemetry_source": "unheard",
+      "fb_boost": 0,
+      "retired": false
+    },
+    "n2_world_auto_20261225": {
+      "story_id": "n2_world_auto_20261225",
+      "title": "欧美为AI抢水断电，北海道靠冷风逆袭",
+      "short_tab": "雪国算力",
+      "tier": "world_from_japan",
+      "quality_score": 93,
+      "pair_group": "",
+      "pair_part": 0,
+      "is_news": false,
+      "is_world": true,
+      "est_sec": 306,
+      "aired_dates": [
+        "2026-12-25"
       ],
       "encore_dates": [],
       "status": "unheard",
