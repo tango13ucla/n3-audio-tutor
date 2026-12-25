@@ -1,7 +1,7 @@
 {
-  "closed_study_day": "2026-12-23",
+  "closed_study_day": "2026-12-24",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-24T04:05:31-08:00",
+  "summarized_at_pt": "2026-12-25T02:02:02-08:00",
   "day_events_count": 0,
   "missed_or_unsure_points": [
     "行く",
@@ -532,11 +532,11 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-24 04:05 PT",
+    "updated_at_pt": "2026-12-25 02:02 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 14,
+    "unheard_chapters_7d": 15,
     "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
       {
@@ -549,7 +549,7 @@
         "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 156,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -562,7 +562,7 @@
         "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 156,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -575,21 +575,8 @@
         "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
         "last_aired": "2026-12-23",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 152,
         "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "n2_auto_20261217_1",
-          "n2_auto_20261217_2"
-        ],
-        "short_tab": "电诈鼻祖",
-        "title": "是我啊！二零零三日本电诈狂潮与全家暗号战",
-        "last_aired": "2026-12-17",
-        "status": "unheard",
-        "encore_score": 148,
-        "reason_zh": "12/17 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -600,8 +587,21 @@
         "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 148,
+        "encore_score": 150,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "n2_auto_20261224_1",
+          "n2_auto_20261224_2"
+        ],
+        "short_tab": "雪国推土机",
+        "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
+        "last_aired": "2026-12-24",
+        "status": "unheard",
+        "encore_score": 150,
+        "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
