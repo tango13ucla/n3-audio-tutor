@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-25",
-  "generated_at_pt": "2026-12-25 04:08 PT",
+  "generated_at_pt": "2026-12-26 02:02 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -27,7 +27,7 @@
     "lookup_count": 702,
     "spk_count": 0,
     "rv_count": 0,
-    "graduated": 2
+    "graduated": 0
   },
   "pillars": {
     "grammar": {
@@ -157,7 +157,7 @@
   "auto_repairs": [],
   "external_ai": {
     "chatgpt": {
-      "days": 3,
+      "days": 4,
       "ok": [
         "妥協",
         "うっかり"
@@ -177,7 +177,7 @@
       "notes": [
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261222"
+      "last_date": "20261225"
     },
     "grok": {
       "days": 0,
@@ -210,7 +210,7 @@
     "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-25 04:08 PT",
+    "updated_at_pt": "2026-12-26 02:02 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
@@ -431,7 +431,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-25T04:08-0800"
+    "updated_at_pt": "2026-12-26T02:02-0800"
   },
   "daily_ledger": [
     {
@@ -523,7 +523,7 @@
       "lookup_count": 702,
       "spk_count": 0,
       "rv_count": 0,
-      "graduated": 2
+      "graduated": 0
     }
   ],
   "today_deck_audit": {

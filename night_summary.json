@@ -1,8 +1,8 @@
 {
-  "closed_study_day": "2026-12-24",
+  "closed_study_day": "2026-12-25",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-25T04:05:41-08:00",
-  "day_events_count": 0,
+  "summarized_at_pt": "2026-12-26T02:02:03-08:00",
+  "day_events_count": 418,
   "missed_or_unsure_points": [
     "行く",
     "経緯",
@@ -15,12 +15,13 @@
     "cm002",
     "物价",
     "无题",
-    "hi015"
+    "hi015",
+    "hi017"
   ],
   "missed_vocab_words": [],
   "external_ai_summary": {
     "chatgpt": {
-      "days": 3,
+      "days": 4,
       "ok": [
         "妥協",
         "うっかり"
@@ -40,7 +41,7 @@
       "notes": [
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261222"
+      "last_date": "20261225"
     },
     "grok": {
       "days": 0,
@@ -185,30 +186,30 @@
   "leech_words": [
     {
       "word": "工夫",
-      "wrong": 45,
-      "seen": 52,
-      "err_pct": 87,
-      "status": "red"
-    },
-    {
-      "word": "象徴",
-      "wrong": 45,
-      "seen": 58,
-      "err_pct": 78,
+      "wrong": 59,
+      "seen": 66,
+      "err_pct": 89,
       "status": "red"
     },
     {
       "word": "物価",
-      "wrong": 38,
-      "seen": 39,
-      "err_pct": 97,
+      "wrong": 51,
+      "seen": 52,
+      "err_pct": 98,
       "status": "red"
     },
     {
       "word": "せいぜい",
-      "wrong": 34,
-      "seen": 34,
+      "wrong": 48,
+      "seen": 48,
       "err_pct": 100,
+      "status": "red"
+    },
+    {
+      "word": "象徴",
+      "wrong": 46,
+      "seen": 59,
+      "err_pct": 78,
       "status": "red"
     },
     {
@@ -248,8 +249,8 @@
     },
     {
       "word": "行く",
-      "wrong": 12,
-      "seen": 12,
+      "wrong": 13,
+      "seen": 13,
       "err_pct": 100,
       "status": "red"
     }
@@ -326,23 +327,25 @@
       "status": "red"
     }
   ],
-  "looked_up_expressions": [],
+  "looked_up_expressions": [
+    "chatgpt_pit"
+  ],
   "looked_up_words_count": 84,
   "top_looked_up_words": [
     {
       "surface": "経緯",
-      "count": 44,
-      "last_ts": "2026-12-23T07:39:25Z"
+      "count": 59,
+      "last_ts": "2026-12-25T08:30:36-08:00"
     },
     {
       "surface": "物価",
-      "count": 34,
-      "last_ts": "2026-12-23T07:39:26Z"
+      "count": 48,
+      "last_ts": "2026-12-25T08:30:37-08:00"
     },
     {
       "surface": "工夫",
-      "count": 34,
-      "last_ts": "2026-12-23T07:39:27Z"
+      "count": 48,
+      "last_ts": "2026-12-25T08:30:38-08:00"
     },
     {
       "surface": "未確認",
@@ -356,18 +359,18 @@
     },
     {
       "surface": "常識",
+      "count": 12,
+      "last_ts": "2026-12-25T08:29:26-08:00"
+    },
+    {
+      "surface": "象徴",
       "count": 11,
-      "last_ts": "2026-12-23T07:38:25Z"
+      "last_ts": "2026-12-25T08:29:28-08:00"
     },
     {
       "surface": "勉強法",
       "count": 10,
       "last_ts": "2026-12-10T07:49:52.000Z"
-    },
-    {
-      "surface": "象徴",
-      "count": 10,
-      "last_ts": "2026-12-23T07:38:27Z"
     },
     {
       "surface": "混んで",
@@ -532,11 +535,11 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-25 04:05 PT",
+    "updated_at_pt": "2026-12-26 02:02 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 15,
+    "unheard_chapters_7d": 19,
     "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
       {
@@ -549,7 +552,7 @@
         "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -562,7 +565,7 @@
         "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -575,20 +578,8 @@
         "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
         "last_aired": "2026-12-23",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi9_s4_world_perovskite_energy"
-        ],
-        "short_tab": "新能源暗战",
-        "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
-        "last_aired": "2026-12-22",
-        "status": "unheard",
-        "encore_score": 150,
-        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -600,8 +591,20 @@
         "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
         "last_aired": "2026-12-24",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 152,
         "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi9_s4_world_perovskite_energy"
+        ],
+        "short_tab": "新能源暗战",
+        "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
+        "last_aired": "2026-12-22",
+        "status": "unheard",
+        "encore_score": 148,
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
@@ -616,5 +619,5 @@
     ],
     "skipped_topics": []
   },
-  "ever_seen_cards_count": 815
+  "ever_seen_cards_count": 819
 }
