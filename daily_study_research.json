@@ -1,33 +1,33 @@
 {
   "schema": "n3-daily-study-research/1",
-  "plan_date": "2026-12-25",
-  "generated_at_pt": "2026-12-26 02:02 PT",
+  "plan_date": "2026-12-26",
+  "generated_at_pt": "2026-12-26 04:07 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
-  "days_to_exam": 191,
+  "days_to_exam": 190,
   "health_verdict": "GREEN",
   "synthesized_by": "deterministic-analyst",
-  "headline": "距 N2 还有 191 天，先用 6 道熟题轻松找回手感",
+  "headline": "距 N2 还有 190 天，今日轻装上阵稳步推进",
   "findings": [
-    "近 7 天做题最高频卡点在「核心词汇」（如 する、行く、台所），今天优先安排异句辨析巩固。",
-    "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 工夫、常識、象徴），昨日共记下 0 次犹豫，正逼近反应自动化。",
+    "近 7 天做题最高频卡点在「核心词汇」（如 行く、台所、めったに），今天优先安排异句辨析巩固。",
+    "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 傾向、徹底、省く），昨日共记下 0 次犹豫，正逼近反应自动化。",
     "全科共有 51 项停在 2/3 临门一脚（おっしゃる、上がる ↔ 上げる、一段动词 受身形（词干＋られる） 等已到期），今天干脆答对一次即可永久变真绿。"
   ],
-  "today_focus": "重启热身期暂不加新语法：今日仅 6 题（优先收割 2/3 临门熟题 + 1 篇短对话精听与打字听写），搭配 6 张 FSRS 精磨 + 4 张规律汉字快筛（读准一次直过，读错转精磨），7 分钟内轻松收工找回节奏。",
-  "radio_note": "明日顺口带出「核心词汇」核心辨析（する、行く）",
+  "today_focus": "今日 7 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、1 篇短对话精听与打字听写与 2/3 到期收割题；8 张 FSRS 精磨 + 4 张规律汉字快筛（读准一次直过，读错转精磨）。",
+  "radio_note": "明日顺口带出「核心词汇」核心辨析（行く、台所）",
   "yesterday": {
-    "date": "2026-12-22",
+    "date": "2026-12-25",
     "quiz_total": 0,
     "quiz_ok": 0,
     "quiz_acc": 0,
     "vocab_total": 0,
     "vocab_ok": 0,
     "hes_count": 0,
-    "lookup_count": 702,
+    "lookup_count": 90,
     "spk_count": 0,
     "rv_count": 0,
-    "graduated": 0
+    "graduated": 2
   },
   "pillars": {
     "grammar": {
@@ -68,35 +68,34 @@
       "wip2": 8,
       "todo": 68,
       "gray": 0,
-      "graduated_yesterday": 0
+      "graduated_yesterday": 2
     }
   },
   "bottlenecks": [
     {
       "family": "汉字读音与长短促音",
-      "signal_score": 2550,
+      "signal_score": 1722,
       "examples": [
-        "工夫",
-        "常識",
-        "象徴",
-        "省く"
+        "傾向",
+        "徹底",
+        "省く",
+        "やり直す"
       ]
     },
     {
       "family": "纯假名与拟态副词",
-      "signal_score": 1117,
+      "signal_score": 693,
       "examples": [
+        "おまけに",
         "ぐっすり",
         "わざと",
-        "いきなり",
-        "いっそ"
+        "ぎりぎり"
       ]
     },
     {
       "family": "核心词汇",
-      "signal_score": 196,
+      "signal_score": 162,
       "examples": [
-        "する",
         "行く",
         "台所",
         "めったに"
@@ -104,7 +103,7 @@
     },
     {
       "family": "変化・比例・習慣化",
-      "signal_score": 72,
+      "signal_score": 44,
       "examples": [
         "〜にしたがって"
       ]
@@ -122,35 +121,35 @@
       "key": "T-021",
       "name": "上がる ↔ 上げる",
       "section": "henkei_points",
-      "days_since": 30,
+      "days_since": 31,
       "hesitant": true
     },
     {
       "key": "V-033",
       "name": "一段动词 受身形（词干＋られる）",
       "section": "henkei_points",
-      "days_since": 30,
+      "days_since": 31,
       "hesitant": true
     },
     {
       "key": "V-085",
       "name": "一段／五段「る」结尾判别（見る一段 vs 帰る五段）",
       "section": "henkei_points",
-      "days_since": 30,
+      "days_since": 31,
       "hesitant": true
     },
     {
       "key": "K-025",
       "name": "お＋ます词干＋になる（尊敬）",
       "section": "henkei_points",
-      "days_since": 27,
+      "days_since": 28,
       "hesitant": true
     },
     {
       "key": "K-035",
       "name": "れる／られる尊敬与受身／可能的辨析",
       "section": "henkei_points",
-      "days_since": 27,
+      "days_since": 28,
       "hesitant": true
     }
   ],
@@ -210,11 +209,11 @@
     "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-26 02:02 PT",
+    "updated_at_pt": "2026-12-26 04:07 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 15,
+    "unheard_chapters_7d": 19,
     "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
       {
@@ -227,7 +226,7 @@
         "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -240,7 +239,7 @@
         "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -253,20 +252,8 @@
         "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
         "last_aired": "2026-12-23",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi9_s4_world_perovskite_energy"
-        ],
-        "short_tab": "新能源暗战",
-        "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
-        "last_aired": "2026-12-22",
-        "status": "unheard",
-        "encore_score": 150,
-        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -278,8 +265,20 @@
         "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
         "last_aired": "2026-12-24",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 152,
         "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi9_s4_world_perovskite_energy"
+        ],
+        "short_tab": "新能源暗战",
+        "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
+        "last_aired": "2026-12-22",
+        "status": "unheard",
+        "encore_score": 148,
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
@@ -295,34 +294,33 @@
     "skipped_topics": []
   },
   "steering_directives": {
-    "plan_date": "2026-12-25",
+    "plan_date": "2026-12-26",
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
       "核心词汇"
     ],
     "boost_points": [
-      "V-041",
-      "N2L-002",
-      "〜ないわけにはいかない",
-      "N3L-009",
-      "N3L-039",
-      "N3L-192",
       "〜にしたがって / 〜にしたがい",
       "T-013",
       "N3L-020",
       "〜限り（は）",
+      "N3L-281",
+      "N3L-368",
       "〜にしたがって",
+      "K-002",
+      "T-021",
+      "V-033",
       "〜に際して"
     ],
     "vocab_spotlight": [
-      "工夫",
+      "おまけに",
       "ぐっすり",
-      "常識",
-      "象徴",
-      "省く",
+      "わざと",
       "傾向",
+      "徹底",
       "行く",
+      "常識",
       "経緯"
     ],
     "top_confusions": [
@@ -351,7 +349,7 @@
         "count": 6
       }
     ],
-    "radio_note": "明日顺口带出「核心词汇」核心辨析（する、行く）",
+    "radio_note": "明日顺口带出「核心词汇」核心辨析（行く、台所）",
     "encore_queue_top5": [
       {
         "mode": "full_encore",
@@ -363,7 +361,7 @@
         "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -376,7 +374,7 @@
         "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -389,20 +387,8 @@
         "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
         "last_aired": "2026-12-23",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi9_s4_world_perovskite_energy"
-        ],
-        "short_tab": "新能源暗战",
-        "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
-        "last_aired": "2026-12-22",
-        "status": "unheard",
-        "encore_score": 150,
-        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -414,8 +400,20 @@
         "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
         "last_aired": "2026-12-24",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 152,
         "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi9_s4_world_perovskite_energy"
+        ],
+        "short_tab": "新能源暗战",
+        "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
+        "last_aired": "2026-12-22",
+        "status": "unheard",
+        "encore_score": 148,
+        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "listening_taste": {
@@ -431,22 +429,9 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-26T02:02-0800"
+    "updated_at_pt": "2026-12-26T04:07-0800"
   },
   "daily_ledger": [
-    {
-      "date": "2026-12-07",
-      "quiz_total": 39,
-      "quiz_ok": 19,
-      "quiz_acc": 49,
-      "vocab_total": 166,
-      "vocab_ok": 40,
-      "hes_count": 2,
-      "lookup_count": 272,
-      "spk_count": 18,
-      "rv_count": 0,
-      "graduated": 1
-    },
     {
       "date": "2026-12-08",
       "quiz_total": 30,
@@ -524,16 +509,29 @@
       "spk_count": 0,
       "rv_count": 0,
       "graduated": 0
+    },
+    {
+      "date": "2026-12-25",
+      "quiz_total": 0,
+      "quiz_ok": 0,
+      "quiz_acc": 0,
+      "vocab_total": 0,
+      "vocab_ok": 0,
+      "hes_count": 0,
+      "lookup_count": 90,
+      "spk_count": 0,
+      "rv_count": 0,
+      "graduated": 2
     }
   ],
   "today_deck_audit": {
     "verified": true,
-    "plan_date": "2026-12-25",
-    "total_points": 6,
+    "plan_date": "2026-12-26",
+    "total_points": 7,
     "subject_counts": {
       "语法": 2,
       "活用": 1,
-      "词汇": 2,
+      "词汇": 3,
       "听力": 1
     },
     "overlap_vs_yesterday": 0,
@@ -555,7 +553,7 @@
     "n3_exhausted_0_unseen": 16,
     "n3_listening_under2": 8,
     "n3_henkei_low_streak_under2": 4,
-    "n2_upcoming_window_max_day": 41,
+    "n2_upcoming_window_max_day": 42,
     "n2_upcoming_under2": 0,
     "n2_long_listening_unseen": 14,
     "n2_kanji_reading_unseen": 20,

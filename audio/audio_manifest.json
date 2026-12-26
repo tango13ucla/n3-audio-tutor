@@ -4006,7 +4006,14 @@
     "本場": "./audio/words/w_b97b60b3e9.mp3",
     "輸出": "./audio/words/w_3a7c582867.mp3",
     "呼び止める": "./audio/words/w_40315bd4f9.mp3",
-    "寿命": "./audio/words/w_27295d7226.mp3"
+    "寿命": "./audio/words/w_27295d7226.mp3",
+    "典型": "./audio/words/w_29e2951fac.mp3",
+    "当然": "./audio/words/w_599d4d9349.mp3",
+    "大家": "./audio/words/w_058928dd33.mp3",
+    "抜き取る": "./audio/words/w_9125a19f2c.mp3",
+    "憲法": "./audio/words/w_cb6885aac9.mp3",
+    "折り返す": "./audio/words/w_e2c9026b56.mp3",
+    "にとどまらない": "./audio/words/w_ed8b623691.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -10908,6 +10915,96 @@
       "word": "./audio/words/vc_252c6d8f4b_word.mp3?v=8fdaf683",
       "clean": "./audio/words/vc_252c6d8f4b_clean.mp3?v=272153cc",
       "ask": "./audio/words/vc_252c6d8f4b_ask.mp3?v=c265de30"
+    },
+    "充実": {
+      "front": "",
+      "rev": "./audio/words/vc_6feb8a085f_word.mp3?v=ed9b03c2",
+      "full": "./audio/words/vc_6feb8a085f_word.mp3?v=ed9b03c2",
+      "hook": "./audio/words/vc_6feb8a085f_hook.mp3?v=c08a9a89",
+      "phrase": "./audio/words/vc_6feb8a085f_word.mp3?v=ed9b03c2",
+      "word": "./audio/words/vc_6feb8a085f_word.mp3?v=ed9b03c2",
+      "clean": "./audio/words/vc_6feb8a085f_word.mp3?v=ed9b03c2",
+      "ask": "./audio/words/vc_6feb8a085f_ask.mp3?v=193d5089"
+    },
+    "大家": {
+      "front": "",
+      "rev": "./audio/words/vc_16b54b7ab3_rev.mp3?v=96196293",
+      "full": "./audio/words/vc_16b54b7ab3_rev.mp3?v=96196293",
+      "hook": "./audio/words/vc_16b54b7ab3_hook.mp3?v=48b17c06",
+      "phrase": "./audio/words/vc_16b54b7ab3_phrase.mp3?v=7653d6f4",
+      "word": "./audio/words/vc_16b54b7ab3_word.mp3?v=c92103cc",
+      "clean": "./audio/words/vc_16b54b7ab3_clean.mp3?v=83186f74",
+      "ask": "./audio/words/vc_16b54b7ab3_ask.mp3?v=16ac7789"
+    },
+    "折り返す": {
+      "front": "",
+      "rev": "./audio/words/vc_1496079ce6_rev.mp3?v=3ace1e03",
+      "full": "./audio/words/vc_1496079ce6_rev.mp3?v=3ace1e03",
+      "hook": "./audio/words/vc_1496079ce6_hook.mp3?v=468c394a",
+      "phrase": "./audio/words/vc_1496079ce6_phrase.mp3?v=05caa633",
+      "word": "./audio/words/vc_1496079ce6_word.mp3?v=2e9f41f5",
+      "clean": "./audio/words/vc_1496079ce6_clean.mp3?v=ede21414",
+      "ask": "./audio/words/vc_1496079ce6_ask.mp3?v=08022028"
+    },
+    "一番": {
+      "front": "",
+      "rev": "./audio/words/vc_aaf4583eb6_rev.mp3?v=ce68542e",
+      "full": "./audio/words/vc_aaf4583eb6_rev.mp3?v=ce68542e",
+      "hook": "./audio/words/vc_aaf4583eb6_hook.mp3?v=2cecd0c5",
+      "phrase": "./audio/words/vc_aaf4583eb6_phrase.mp3?v=a1df6d99",
+      "word": "./audio/words/vc_aaf4583eb6_word.mp3?v=f91a1866",
+      "clean": "./audio/words/vc_aaf4583eb6_clean.mp3?v=59d27a0d",
+      "ask": "./audio/words/vc_aaf4583eb6_ask.mp3?v=f883c824"
+    },
+    "憲法": {
+      "front": "",
+      "rev": "./audio/words/vc_1c9919455e_rev.mp3?v=b3a1e892",
+      "full": "./audio/words/vc_1c9919455e_rev.mp3?v=b3a1e892",
+      "hook": "./audio/words/vc_1c9919455e_hook.mp3?v=5c289bfb",
+      "phrase": "./audio/words/vc_1c9919455e_phrase.mp3?v=461feb10",
+      "word": "./audio/words/vc_1c9919455e_word.mp3?v=3223ce6c",
+      "clean": "./audio/words/vc_1c9919455e_clean.mp3?v=d19137e8",
+      "ask": "./audio/words/vc_1c9919455e_ask.mp3?v=a45a0fe2"
+    },
+    "典型": {
+      "front": "",
+      "rev": "./audio/words/vc_23cf2513b4_rev.mp3?v=5988af13",
+      "full": "./audio/words/vc_23cf2513b4_rev.mp3?v=5988af13",
+      "hook": "./audio/words/vc_23cf2513b4_hook.mp3?v=79d058e6",
+      "phrase": "./audio/words/vc_23cf2513b4_phrase.mp3?v=2937e54d",
+      "word": "./audio/words/vc_23cf2513b4_word.mp3?v=7dd6d0d0",
+      "clean": "./audio/words/vc_23cf2513b4_clean.mp3?v=979607c4",
+      "ask": "./audio/words/vc_23cf2513b4_ask.mp3?v=74d40586"
+    },
+    "当然": {
+      "front": "",
+      "rev": "./audio/words/vc_0002e2d87f_rev.mp3?v=2b2daf23",
+      "full": "./audio/words/vc_0002e2d87f_rev.mp3?v=2b2daf23",
+      "hook": "./audio/words/vc_0002e2d87f_hook.mp3?v=ee83d82c",
+      "phrase": "./audio/words/vc_0002e2d87f_phrase.mp3?v=ad7586eb",
+      "word": "./audio/words/vc_0002e2d87f_word.mp3?v=f04fda26",
+      "clean": "./audio/words/vc_0002e2d87f_clean.mp3?v=7d15c708",
+      "ask": "./audio/words/vc_0002e2d87f_ask.mp3?v=bf31b7a9"
+    },
+    "夫婦": {
+      "front": "",
+      "rev": "./audio/words/vc_3360a52193_rev.mp3?v=24a39a68",
+      "full": "./audio/words/vc_3360a52193_rev.mp3?v=24a39a68",
+      "hook": "./audio/words/vc_3360a52193_hook.mp3?v=6a30c98f",
+      "phrase": "./audio/words/vc_3360a52193_phrase.mp3?v=e96cd888",
+      "word": "./audio/words/vc_3360a52193_word.mp3?v=505a2b92",
+      "clean": "./audio/words/vc_3360a52193_clean.mp3?v=8315da3a",
+      "ask": "./audio/words/vc_3360a52193_ask.mp3?v=58403c8f"
+    },
+    "抜き取る": {
+      "front": "",
+      "rev": "./audio/words/vc_04bd312557_rev.mp3?v=605a1d57",
+      "full": "./audio/words/vc_04bd312557_rev.mp3?v=605a1d57",
+      "hook": "./audio/words/vc_04bd312557_hook.mp3?v=8fe38169",
+      "phrase": "./audio/words/vc_04bd312557_phrase.mp3?v=6d0dee67",
+      "word": "./audio/words/vc_04bd312557_word.mp3?v=58b7de15",
+      "clean": "./audio/words/vc_04bd312557_clean.mp3?v=8f51a7a5",
+      "ask": "./audio/words/vc_04bd312557_ask.mp3?v=e34e9429"
     }
   },
   "vocab_card_hashes": {
@@ -14698,7 +14795,58 @@
     "vc_252c6d8f4b_phrase.mp3": "10ebeb0160",
     "vc_252c6d8f4b_word.mp3": "8fdaf68396",
     "vc_252c6d8f4b_clean.mp3": "272153ccec",
-    "vc_252c6d8f4b_ask.mp3": "c265de30d4"
+    "vc_252c6d8f4b_ask.mp3": "c265de30d4",
+    "vc_6feb8a085f_word.mp3": "ed9b03c253",
+    "vc_6feb8a085f_hook.mp3": "c08a9a892c",
+    "vc_6feb8a085f_ask.mp3": "193d508936",
+    "vc_16b54b7ab3_rev.mp3": "961962939a",
+    "vc_16b54b7ab3_hook.mp3": "48b17c0650",
+    "vc_16b54b7ab3_phrase.mp3": "7653d6f478",
+    "vc_16b54b7ab3_word.mp3": "c92103ccff",
+    "vc_16b54b7ab3_clean.mp3": "83186f7443",
+    "vc_16b54b7ab3_ask.mp3": "16ac77890f",
+    "vc_1496079ce6_rev.mp3": "3ace1e0322",
+    "vc_1496079ce6_hook.mp3": "468c394ab4",
+    "vc_1496079ce6_phrase.mp3": "05caa63321",
+    "vc_1496079ce6_word.mp3": "2e9f41f53f",
+    "vc_1496079ce6_clean.mp3": "ede2141407",
+    "vc_1496079ce6_ask.mp3": "080220282c",
+    "vc_aaf4583eb6_rev.mp3": "ce68542e27",
+    "vc_aaf4583eb6_hook.mp3": "2cecd0c5b6",
+    "vc_aaf4583eb6_phrase.mp3": "a1df6d990f",
+    "vc_aaf4583eb6_word.mp3": "f91a186678",
+    "vc_aaf4583eb6_clean.mp3": "59d27a0d40",
+    "vc_aaf4583eb6_ask.mp3": "f883c824d0",
+    "vc_1c9919455e_rev.mp3": "b3a1e892cb",
+    "vc_1c9919455e_hook.mp3": "5c289bfbc5",
+    "vc_1c9919455e_phrase.mp3": "461feb107f",
+    "vc_1c9919455e_word.mp3": "3223ce6c2d",
+    "vc_1c9919455e_clean.mp3": "d19137e826",
+    "vc_1c9919455e_ask.mp3": "a45a0fe210",
+    "vc_23cf2513b4_rev.mp3": "5988af13b9",
+    "vc_23cf2513b4_hook.mp3": "79d058e663",
+    "vc_23cf2513b4_phrase.mp3": "2937e54d85",
+    "vc_23cf2513b4_word.mp3": "7dd6d0d008",
+    "vc_23cf2513b4_clean.mp3": "979607c47d",
+    "vc_23cf2513b4_ask.mp3": "74d40586a0",
+    "vc_0002e2d87f_rev.mp3": "2b2daf2372",
+    "vc_0002e2d87f_hook.mp3": "ee83d82c5f",
+    "vc_0002e2d87f_phrase.mp3": "ad7586eb55",
+    "vc_0002e2d87f_word.mp3": "f04fda2645",
+    "vc_0002e2d87f_clean.mp3": "7d15c70842",
+    "vc_0002e2d87f_ask.mp3": "bf31b7a9e3",
+    "vc_3360a52193_rev.mp3": "24a39a6895",
+    "vc_3360a52193_hook.mp3": "6a30c98f72",
+    "vc_3360a52193_phrase.mp3": "e96cd888cc",
+    "vc_3360a52193_word.mp3": "505a2b921f",
+    "vc_3360a52193_clean.mp3": "8315da3ae4",
+    "vc_3360a52193_ask.mp3": "58403c8f75",
+    "vc_04bd312557_rev.mp3": "605a1d5719",
+    "vc_04bd312557_hook.mp3": "8fe3816979",
+    "vc_04bd312557_phrase.mp3": "6d0dee6769",
+    "vc_04bd312557_word.mp3": "58b7de154d",
+    "vc_04bd312557_clean.mp3": "8f51a7a5bf",
+    "vc_04bd312557_ask.mp3": "e34e942940"
   },
   "ga_cards": {
     "G-001": {
@@ -32634,6 +32782,13 @@
     "exp_audio": "./audio/N2G-063C_exp.mp3?v=e1682061",
     "spoken_text": "大城市公共交通高度发达，与之相对，地方没有车日子就过不下去。 「都会では…のに対して、地方では…」最经典的双主体鲜明对照句型。 对比双方特点用「のに対して」，切忌误选因果词。"
   },
+  "N2G-064_q.mp3": "f2c0cd56c2b7",
+  "N2G-064_exp.mp3": "b51f5b44ac9d",
+  "meta:N2G-064": {
+    "q_audio": "./audio/N2G-064_q.mp3?v=f2c0cd56",
+    "exp_audio": "./audio/N2G-064_exp.mp3?v=b51f5b44",
+    "spoken_text": "关于这个问题，专家之间也意见分歧。 关于某个议题及其周边相关联的一切（比 〜について 更书面正式、范围更广） 接续：N + に関して（に関し・に関するN）。学术、新闻、商务邮件开场标配"
+  },
   "N2G-065_q.mp3": "01d70e269c90",
   "N2G-065_exp.mp3": "15c5eeded1d3",
   "meta:N2G-065": {
@@ -32843,6 +32998,20 @@
     "q_audio": "./audio/N2G-082-AUTO-20261211-01_q.mp3?v=3d453a76",
     "exp_audio": "./audio/N2G-082-AUTO-20261211-01_exp.mp3?v=45d7ad22",
     "spoken_text": "下周为了参加国际会议而去东京，我想顺便去视察一下之前一直很在意的新落成的物流中心。 句子中去东京开会是原本计划好的核心任务，而视察物流中心则是借此机会额外增加的顺带行程。 动词辞书形或过去形以及名词加の接续，用于表达在完成主要目标的途中顺便处理其他次要事务。"
+  },
+  "N2G-084_q.mp3": "08225d378e70",
+  "N2G-084_exp.mp3": "38d1b614f450",
+  "meta:N2G-084": {
+    "q_audio": "./audio/N2G-084_q.mp3?v=08225d37",
+    "exp_audio": "./audio/N2G-084_exp.mp3?v=38d1b614",
+    "spoken_text": "桌上堆着一晚上根本读不完的资料。 ① 彻底做完/到达极限（読み切る、疲れ切る、言い切る）；② 多到/重到根本做不完（数え切れない） 接续：Vます形 + 切る / 切れる / 切れない。N2 复合动词+语法双料大王！割り切る（彻底想开）必会"
+  },
+  "N2G-084-AUTO-20261215-03_q.mp3": "0c224ef9160d",
+  "N2G-084-AUTO-20261215-03_exp.mp3": "e82ae457c146",
+  "meta:N2G-084-AUTO-20261215-03": {
+    "q_audio": "./audio/N2G-084-AUTO-20261215-03_q.mp3?v=0c224ef9",
+    "exp_audio": "./audio/N2G-084-AUTO-20261215-03_exp.mp3?v=e82ae457",
+    "spoken_text": "由于此次大规模系统故障造成的经济损失，目前还完全无法掌握其全貌。 系统故障损失巨大且复杂，强调数量多或程度深，导致根本无法彻底完成掌握这一动作。 Vます形 + 切れない。意为多到做不完或无法彻底完成某动作。"
   },
   "N2G-090_q.mp3": "ed99db093569",
   "N2G-090_exp.mp3": "a4b8da23d257",
