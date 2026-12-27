@@ -3106,7 +3106,7 @@ for _pt_d in ordered_points:
 for _rw in (recent_weak_words or []):
     if _rw not in _dir_reading_words and len(_dir_reading_words) < 12:
         _dir_reading_words.append(str(_rw))
-SW_CACHE_NAME = "n3-studio-tutor-v169"
+SW_CACHE_NAME = "n3-studio-tutor-v170"
 if plan_date_str <= "2027-02-28":
     _grok_stage_lbl = "阶段一 · 轻装重启与筑基清坑期（2026-12 至 2027-02）"
 elif plan_date_str <= "2027-05-31":
@@ -3598,7 +3598,7 @@ html = r"""<!DOCTYPE html>
     flex-shrink: 0;
     padding: 10px 0 9px;
     border-bottom: 1px solid var(--hairline);
-    cursor: pointer;
+    user-select: none;
   }
   .horizon-meta {
     display: flex;
@@ -3633,10 +3633,6 @@ html = r"""<!DOCTYPE html>
     justify-content: center;
     border-radius: 50%;
     padding: 0;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-  }
-  .enso-btn:active {
-    transform: scale(0.91);
   }
   .enso-svg {
     width: 26px;
@@ -3658,16 +3654,8 @@ html = r"""<!DOCTYPE html>
     font-size: 13.5px;
     font-weight: 500;
     color: var(--ink-3);
-    padding: 8px 0 8px 10px;
+    padding: 6px 0 6px 10px;
     margin: -4px 0;
-  }
-  .horizon-score .ledger-tag {
-    color: var(--ink-2);
-    transition: color 0.18s ease;
-  }
-  .horizon-score.active-ledger .ledger-tag {
-    color: var(--sumi);
-    font-weight: 600;
   }
   .horizon-track {
     display: none;
@@ -5382,12 +5370,11 @@ html = r"""<!DOCTYPE html>
     color: var(--ink-3);
   }
   .rtr-term-chip {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 3px;
+    display: inline;
     font-family: var(--serif-jp);
     font-size: 14px;
     color: var(--ink-2);
+    word-break: keep-all;
   }
   .rtr-term-chip small {
     font-family: var(--sans-jp);
@@ -8739,8 +8726,8 @@ html = r"""<!DOCTYPE html>
   }
   .dr-kpis {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
     padding: 12px 0;
     border-top: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
@@ -14998,15 +14985,16 @@ html = r"""<!DOCTYPE html>
       <button class="nav-link" id="tab-radio" onclick="switchMode('radio', true)">随身听</button>
       <button class="nav-link" id="tab-vocab" onclick="switchMode('vocab')">记词</button>
       <button class="nav-link" id="tab-body" onclick="switchMode('body')">体律</button>
+      <button class="nav-link" id="tab-dash" onclick="switchMode('dash')">总表</button>
     </nav>
   </header>
 
-  <!-- 2. FOUR ZEN ENSO DAILY RITUALS (円相 · 无字打卡 · 贯穿全站) -->
-  <div class="zen-horizon" id="green-board" onclick="openSessionModal()">
+  <!-- 2. FOUR ZEN ENSO DAILY RITUALS (円相 · 无字打卡 · 纯净只看不点) -->
+  <div class="zen-horizon" id="green-board">
     <div class="horizon-meta">
       <div class="enso-trio" id="enso-trio"></div>
       <span class="sr-only" id="gm-left-txt"></span>
-      <button type="button" class="horizon-score" id="gm-right-txt" onclick="toggleDashLedger(event)">预计 <b>108分</b><span class="ledger-sep"> · </span><span class="ledger-tag">总表</span></button>
+      <span class="horizon-score" id="gm-right-txt">预计 <b>108分</b></span>
     </div>
     <div class="horizon-track">
       <div class="horizon-fill" id="gm-fill" style="width:0%"></div>
@@ -15287,7 +15275,6 @@ html = r"""<!DOCTYPE html>
         </div>
       </div>
     </div>
-    <button type="button" class="ledger-back-fab" onclick="toggleDashLedger(event)">← 返回</button>
   </section>
 
   <!-- 3D2. TIMED MOCK SPRINT 15 ("模拟小测" · 极简禅意考场) -->
@@ -15352,11 +15339,10 @@ html = r"""<!DOCTYPE html>
           </div>
 
           <div class="zb-aux-row">
-            <button type="button" class="zb-btn-quiet" id="zb-pelo-link" onclick="ZB.openPeloGuide()">安排详情 ›</button>
+            <span class="zb-week-quiet" id="zb-week-txt"></span>
             <div class="zb-aux-grp">
               <button type="button" class="zb-btn-quiet" id="zb-radio-link" style="display:none;" onclick="switchMode('radio', true)">配《锵锵》听 ↗</button>
               <button type="button" class="zb-btn-quiet" id="zb-alt-btn" style="display:none;" onclick="ZB.logCardio('recovery')"></button>
-              <span class="zb-week-quiet" id="zb-week-txt"></span>
             </div>
           </div>
 
@@ -15512,12 +15498,10 @@ html = r"""<!DOCTYPE html>
           <div class="zb-kpis" id="zb-kpis"></div>
           <button type="button" class="zb-ledger-pz" id="zb-ledger-pz" onclick="ZB.openPZList()"></button>
           <div class="zb-ledger-list" id="zb-lrows"></div>
-          <div class="zb-sync-foot">
+          <div class="zb-sync-foot" id="zb-sync-foot" style="display:none;">
             <div class="zb-sync-left">
-              <span id="zb-sync-txt">加密同步就绪</span>
               <button type="button" class="zb-btn-quiet" id="zb-gaps-btn" style="display:none; padding:4px 0; font-size:12.5px;" onclick="ZB.openGapsGuide()"></button>
             </div>
-            <button type="button" class="zb-btn-quiet" onclick="ZB.syncNow()">同步</button>
           </div>
         </div>
       </div>
@@ -24850,7 +24834,7 @@ function openRadioJaTranscriptModal() {
       const arr = Array.isArray(tc.terms) && tc.terms.length ? tc.terms : [{ ja: tc.ja, kana: tc.kana, zh: tc.zh }];
       arr.forEach(tm => {
         const j = String((tm && tm.ja) || "").trim();
-        if (j && !seenTerms.has(j)) {
+        if (j && j.length <= 14 && !/[\s。、！？]/.test(j) && !seenTerms.has(j)) {
           seenTerms.add(j);
           chTerms.push({ ja: j, kana: String((tm && tm.kana) || "").trim(), start: Number(tc.start || ch.start || 0) });
         }
@@ -24911,9 +24895,7 @@ function openRadioJaTranscriptModal() {
     `;
   }).filter(Boolean).join("");
 
-  const subTxt = fullCues.length
-    ? `共 ${fullCues.length} 句日文原句${uniqTermSet.size ? `、${uniqTermSet.size} 处词句` : ""}，轻点日文可查词发音`
-    : "轻点日文可查词发音";
+  const subTxt = fullCues.length ? `${fullCues.length} 句原文` : "";
 
   content.innerHTML = `
     <div class="rtr-sheet">
@@ -26258,11 +26240,11 @@ function renderSleepStage() {
   const mins = Math.max(1, Math.round((ep.duration_sec || 1200) / 60));
   const dateLbl = formatSleepDateBadge(ep.date);
   const ovEl = document.getElementById("sleep-overline");
-  if (ovEl) ovEl.textContent = `${dateLbl || "今夜"} · ${ep.night_label || ambCn} · 约 ${mins} 分`;
+  if (ovEl) ovEl.textContent = ep.night_label || `${dateLbl || "今夜"} · ${ambCn}`;
   const stEl = document.getElementById("sleep-status-pill");
   if (stEl) {
     const done = isSleepDone(ep.date);
-    stEl.textContent = done ? "曾听过 ✓" : "不打卡";
+    stEl.textContent = done ? "曾听过 ✓" : "";
     stEl.classList.toggle("ok", done);
   }
   const tJa = document.getElementById("sleep-title-ja");
@@ -31344,19 +31326,6 @@ function renderEnsoRingSVG(idx, ratio, isDone) {
 
 function onEnsoTap(idx, ev) {
   if (ev) ev.stopPropagation();
-  if (idx === 0) {
-    if (activeMode !== "tutor") switchMode("tutor");
-    else openSessionModal();
-  } else if (idx === 1) {
-    if (activeMode !== "radio") switchMode("radio", false);
-    else openSessionModal();
-  } else if (idx === 2) {
-    if (activeMode !== "vocab") switchMode("vocab");
-    else openSessionModal();
-  } else {
-    if (activeMode !== "body") switchMode("body");
-    else openSessionModal();
-  }
 }
 
 function toggleDashLedger(ev) {
@@ -31474,7 +31443,7 @@ function renderGreenBoard() {
         trioEl.innerHTML = rings.map((r, idx) => {
           prevEnsoRingSigs[idx] = `${r.done ? 1 : 0}|${Math.round(r.ratio * 100)}|${r.label}`;
           const newlyDone = r.done && prevEnsoDoneKey && prevEnsoDoneKey[idx] === "0";
-          return `<button class="enso-btn${r.done ? " done" : ""}${newlyDone ? " is-done" : ""}" id="enso-${idx + 1}" onclick="onEnsoTap(${idx}, event)" aria-label="${escapeHtml(r.label)}" title="${escapeHtml(r.label)}">${renderEnsoRingSVG(idx, r.ratio, r.done)}</button>`;
+          return `<span class="enso-btn${r.done ? " done" : ""}${newlyDone ? " is-done" : ""}" id="enso-${idx + 1}" role="img" aria-label="${escapeHtml(r.label)}" title="${escapeHtml(r.label)}">${renderEnsoRingSVG(idx, r.ratio, r.done)}</span>`;
         }).join("");
       }
       prevEnsoDoneKey = doneKey;
@@ -31494,20 +31463,15 @@ function renderGreenBoard() {
   const rightEl = document.getElementById("gm-right-txt");
   if (rightEl) {
     let rightHtml = "";
-    let rightActiveLedger = false;
     if (activeMode === "body" && window.ZB && typeof window.ZB.getHorizonHTML === "function") {
       rightHtml = window.ZB.getHorizonHTML();
     } else {
-      const ledgerTxt = activeMode === "dash" ? "收起总表" : "总表";
-      rightActiveLedger = activeMode === "dash";
       rightHtml = m.projScore >= 120
-        ? `预计 <b class="moss">${m.projScore}分</b><span class="ledger-sep"> · </span><span class="ledger-tag">${ledgerTxt}</span>`
-        : `预计 <b>${m.projScore}分</b><span class="ledger-sep"> · </span><span class="ledger-tag">${ledgerTxt}</span>`;
+        ? `预计 <b class="moss">${m.projScore}分</b>`
+        : `预计 <b>${m.projScore}分</b>`;
     }
-    const rightSig = (rightActiveLedger ? "1:" : "0:") + rightHtml;
-    if (rightSig !== lastRightRenderSig || !rightEl.innerHTML) {
-      lastRightRenderSig = rightSig;
-      rightEl.classList.toggle("active-ledger", rightActiveLedger);
+    if (rightHtml !== lastRightRenderSig || !rightEl.innerHTML) {
+      lastRightRenderSig = rightHtml;
       rightEl.innerHTML = rightHtml;
     }
   }
@@ -31549,10 +31513,10 @@ function getTodayGrammarSummaryMeta() {
 function renderTodayGrammarMetaBtnHTML() {
   if (DATA.phase !== "n2_climb" && DATA.phase !== "n1_sprint") return "";
   const gm = getTodayGrammarSummaryMeta();
-  if (!gm.hasAny) return "";
-  const cnt = gm.newList.length || gm.revList.length;
-  const lbl = gm.newList.length ? `今日新语法 ${cnt} ›` : `今日巩固 ${cnt} ›`;
-  return `<button type="button" class="meta-gram-btn${gm.hasUnseen ? " has-new" : ""}" id="quiz-new-gram-btn" onclick="openTodayGrammarSheet(event)">${gm.hasUnseen ? '<span class="mg-dot" aria-hidden="true"></span>' : ""}<span>${lbl}</span></button>`;
+  if (!gm.hasAny || !gm.hasUnseen) return "";
+  const cnt = gm.newList.length;
+  const lbl = cnt > 1 ? `今日新语法 ${cnt} ›` : `今日新语法 ›`;
+  return `<button type="button" class="meta-gram-btn has-new" id="quiz-new-gram-btn" onclick="openTodayGrammarSheet(event)"><span class="mg-dot" aria-hidden="true"></span><span>${lbl}</span></button>`;
 }
 
 function renderTutor() {
@@ -31588,15 +31552,15 @@ function renderTutor() {
     const nextBtn = !m.radioDone
       ? `<button class="sumi-btn" onclick="switchMode('radio', true)">去听随身听</button>`
       : (!m.ritual3Done
-          ? `<button class="sumi-btn" onclick="switchMode('vocab')">${(!m.flashDone ? "去单手记词" : "去语法盘点")}</button>`
-          : `<button class="sumi-btn" onclick="switchMode('dash')">查看总表</button>`);
+          ? `<button class="sumi-btn" onclick="switchMode('vocab')">${(!m.flashDone ? "去记词" : "去语法盘点")}</button>`
+          : `<button class="sumi-btn" onclick="switchMode('dash')">看总表</button>`);
     box.innerHTML = `
-      <div class="meta-bar"><span class="overline ok">${m.allThreeDone ? "今日日语三修圆满 · 稳过 120 分" : `今日 ${m.totalCards} 道题已全部过关`}</span>${renderTodayGrammarMetaBtnHTML()}</div>
+      <div class="meta-bar"><span class="overline ok">做题 · ${m.totalCards}/${m.totalCards}</span>${renderTodayGrammarMetaBtnHTML()}</div>
       <div class="focal-space">
-        <h2 class="point-heading" style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>${m.allThreeDone ? "今日三样皆已圆满" : `${m.totalCards} 道题已全部过关`}</span><span class="hasui-rakkan sm" aria-hidden="true">${m.allThreeDone ? "圆" : "完"}</span></h2>
+        <h2 class="point-heading" style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>${m.allThreeDone ? "今日三修皆已圆满" : "今日做题已收笔"}</span><span class="hasui-rakkan sm" aria-hidden="true">${m.allThreeDone ? "圆" : "完"}</span></h2>
         <p class="logic-line">${m.allThreeDone
-          ? `做题、三人随身听与记词皆已收笔，预计总分稳锁在 ${m.projScore} 分。安心休息，考场稳过 120 分。`
-          : `做题部分已拿满，当前预计 ${m.projScore} 分。${!m.radioDone ? "顺手听完今日随身听，" : ""}去第 3 栏收完今晚任务，就能把圆印全部点亮。`}</p>
+          ? `做题、随身听与记词都已清空，安心休息。`
+          : `${!m.radioDone ? "接下来听完随身听" : (!m.ritual3Done ? "接下来刷完今晚记词" : "去总表看看长期进度")}即可。`}</p>
       </div>
       <div class="action-dock">
         <div class="dock-row">
@@ -31626,6 +31590,8 @@ function renderTutor() {
       const _peekOpen = (typeof teachPeekOpenId !== "undefined" && teachPeekOpenId === p.id);
       const _gptText = buildChatGptLaunchUrl("gpt_text", _ptMain);
       const _gptVoice = buildChatGptLaunchUrl("gpt_voice", _ptMain);
+      const _gmTeach = getTodayGrammarSummaryMeta();
+      const _showAllGramLink = _gmTeach.newList.length > 1;
       const _peekHTML = _peekOpen
         ? `<div class="teach-peek-panel" id="teach-peek-panel">
             ${_teachConn ? `<div class="ng-conn"><span class="ng-tag">接续</span><span lang="ja">${escapeHtml(_teachConn)}</span></div>` : ""}
@@ -31652,9 +31618,9 @@ function renderTutor() {
 
         ${lexBoxHTML("tutor-inline-lex")}
         <div class="action-dock">
-          <div class="tutor-aux-row" style="justify-content:space-between;">
+          <div class="tutor-aux-row" style="justify-content:${_showAllGramLink ? "space-between" : "flex-end"};">
             <a class="dir-entry-link" id="teach-voice-btn" style="text-decoration:none" href="${escapeHtml(_gptVoice)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this, '${escapeHtml(_ptMain)}')">语音聊</a>
-            <button type="button" class="dir-entry-link" id="teach-all-gram-btn" onclick="openTodayGrammarSheet(event)">今日新语法</button>
+            ${_showAllGramLink ? `<button type="button" class="dir-entry-link" id="teach-all-gram-btn" onclick="openTodayGrammarSheet(event)">今日新语法</button>` : ""}
           </div>
           <div class="dock-row">
             <button type="button" class="ghost-btn" id="teach-done-btn" onclick="completeTeachCard()">我学过了</button>
@@ -31771,6 +31737,9 @@ function renderTutor() {
       }
     }
 
+    const _qTotal = Math.max(1, (DATA.points || []).length);
+    const _qGreen = (DATA.points || []).filter(x => A.pts[x.id] && A.pts[x.id].status === "green").length;
+    const _qPos = Math.min(_qTotal, _qGreen + 1);
     let label = p.subject;
     if (microLisOn && activeQuizObj.qtype_label) label = `N2 微精听 · ${activeQuizObj.qtype_label}`;
     else if (activeQuizObj.is_long_listening && activeQuizObj.qtype_label) label = `N2 整段模考 · ${activeQuizObj.qtype_label}`;
@@ -31788,6 +31757,7 @@ function renderTutor() {
     else if (isStarQ) label += " · 语序排列";
     else if (ps.teachSeen) label += " · 刚学完";
     else if (ps.audioPrimed) label += (_qPod && isGpodHeard(_qPod.gid)) ? " · 微课已聊" : " · 随身听聊过";
+    label = `${_qPos} / ${_qTotal} · ${label}`;
 
     const shortLisDict = !canMicroLis && !intActive && !!activeQuizObj.is_listening && (lisDictOpen || mandatoryDict);
     const intPillTxt = intPlan
@@ -32149,7 +32119,13 @@ function renderTutor() {
     const badgeHTML = isAns
       ? `<span class="opt-badge ok">正解</span>`
       : (isMis ? `<span class="opt-badge ng">误选</span>` : "");
-    const descTxt = notesMap[opt] || (isAns ? (q.form_line || "") : "");
+    let descTxt = notesMap[opt] || (isAns ? (q.form_line || "") : "");
+    if (isAns && q.why_line && descTxt && (descTxt.includes(q.why_line) || descTxt.startsWith("本题语境正是"))) {
+      descTxt = (q.form_line && !q.form_line.includes(q.why_line)) ? q.form_line : "";
+    }
+    if (!isAns && descTxt && /与本句的语境或接续不匹配/.test(descTxt)) {
+      descTxt = "";
+    }
     const optAttr = canPlayOpt ? ` data-opt-idx="${cIdx}" onclick="playListeningOptionAudio(${cIdx}, event)"` : "";
     return `<div class="${rowCls}"${optAttr}>
       <span class="opt-mark">${markTxt}</span>
@@ -32163,8 +32139,8 @@ function renderTutor() {
   const fullyPassed = isCorrect && !stillNeedsVariantPass;
   const leftStampLabel = fullyPassed ? "稍后再考" : `${retryCopy}`;
   const leftStampTone = fullyPassed ? "" : " moss-tone";
-  const rightStampLabel = fullyPassed ? "下一题" : (stillNeedsVariantPass ? "3 题后复考" : `未过 · ${retryCopy}`);
-  const mainBtnLabel = fullyPassed ? "下一题" : (stillNeedsVariantPass ? "继续 · 3 题后复考" : `未过 · ${retryCopy}`);
+  const rightStampLabel = "下一题";
+  const mainBtnLabel = "下一题";
   const effTarget = getEffectiveCardTarget(p, q);
   const resPointTitle = displayPointName(effTarget.title || "");
   const confWrong = effTarget.isTwin
@@ -32834,12 +32810,11 @@ function renderTodayGrammarSheetBody() {
   const revLineHTML = (!isRevFallback && revList.length)
     ? `<div class="ng-rev-line" id="ng-rev-line"><span class="ng-rev-lbl">今日复习</span><span class="ng-rev-items" lang="ja">${revList.map(x => `<span class="ng-part">${escapeHtml(x.point || "")}</span>`).filter(Boolean).join(" · ")}</span></div>`
     : "";
-  const totalN2 = (DATA.mastery && DATA.mastery.grammar && DATA.mastery.grammar.counts && DATA.mastery.grammar.counts.total) || 190;
   const metaPrefix = DATA.is_restart_ramp
-    ? "重启热身 · 巩固复习"
+    ? "重启热身"
     : ((DATA.is_busy_weekday && DATA.weekday_zh)
       ? `${DATA.weekday_zh}轻触`
-      : (DATA.is_travel_floor ? "旅途轻保鲜" : `N2 第 ${db.n2_day || 1} 天`));
+      : (DATA.is_travel_floor ? "旅途轻保鲜" : `第 ${db.n2_day || 1} 天`));
   const metaTxt = (!isRevFallback && newList.length && revList.length)
     ? `${metaPrefix} · ${newList.length} 新 + ${revList.length} 复习`
     : metaPrefix;
@@ -32851,10 +32826,23 @@ function renderTodayGrammarSheetBody() {
     ${lexBoxHTML("gram-modal-inline-lex")}
     ${listHTML}
     ${revLineHTML}
-    <div class="ng-foot-row">
-      <button type="button" class="ng-foot-link" id="ng-open-all-ledger-btn" onclick="openAllN2GrammarLedger(event)">全部 ${totalN2} 条 N2 语法 ›</button>
-      <button type="button" class="ng-foot-link" id="ng-open-director-btn" onclick="openDirectorBridgeSheet(event)">外脑设置 ›</button>
-    </div>
+    <details class="dir-more-fold" id="dir-more-fold">
+      <summary><span>更多</span><span>▾</span></summary>
+      <div class="dir-more-body">
+        <div class="dir-btn-row" style="margin-bottom:8px;">
+          <a class="dir-copy-btn" id="dir-open-gemini-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this, '', '已复制全日语指令并打开 Gemini，直接粘贴即可')">Gemini</a>
+          <button type="button" class="dir-copy-btn" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">复制永久指令</button>
+        </div>
+        <div class="dir-sync-box" style="margin-top:8px;padding-top:10px;">
+          <p class="dir-sync-lbl">手动粘贴 [N2诊断]</p>
+          <textarea class="dir-sync-input" id="dir-diag-input" placeholder="[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜わけにはいかない"></textarea>
+          <div class="dir-sync-row">
+            <span class="dir-sync-status" id="dir-sync-status"></span>
+            <button type="button" class="dir-copy-btn primary" id="dir-sync-btn" onclick="parseAndSyncDirectorDiagnosis()">同步进总账</button>
+          </div>
+        </div>
+      </div>
+    </details>
   `;
 }
 
@@ -32958,86 +32946,8 @@ function openTodayGrammarSheet(ev, focusId) {
 }
 
 function openDirectorBridgeSheet(ev, focusGrammarOpt) {
-  if (ev && ev.stopPropagation) ev.stopPropagation();
-  const modal = document.getElementById("app-modal");
-  const content = document.getElementById("modal-content");
-  if (!modal || !content) return;
-  const db = DATA.director_brief || {};
-  const hasNewGram = Array.isArray(db.new_grammar) && db.new_grammar.length > 0;
-  const gSrc = hasNewGram ? db.new_grammar : (Array.isArray(db.review_grammar) ? db.review_grammar : []);
-  const gNames = gSrc.map(x => String((x && x.point) || "").split(/\s*[/／]\s*/)[0].trim()).filter(Boolean);
-  const focusList = focusGrammarOpt ? [focusGrammarOpt, ...gNames.filter(x => x !== focusGrammarOpt)].slice(0, 2) : gNames;
-  const extCtx = getMergedExtAiContext();
-  const focusArg = focusGrammarOpt ? `, '${escapeHtml(focusGrammarOpt)}'` : "";
-  const gptVoiceUrl = buildChatGptLaunchUrl("gpt_voice", focusGrammarOpt);
-  const gptTextUrl = buildChatGptLaunchUrl("gpt_text", focusGrammarOpt);
-  const gptPulseTxt = (extCtx.gptOk.length || extCtx.gptWeak.length)
-    ? `稳过 ${extCtx.gptOk.length} · 待补 ${extCtx.gptWeak.length}`
-    : "聊完自动同步";
-  const gptPulseLive = Boolean(extCtx.gptOk.length || extCtx.gptWeak.length || extCtx.gptNotes.length);
-  const grokPulseTxt = (extCtx.grokOk.length || extCtx.grokWeak.length)
-    ? `稳过 ${extCtx.grokOk.length} · 待补 ${extCtx.grokWeak.length}`
-    : "每晚自动回流";
-  const gramChipsHTML = (focusList.length ? focusList : ["〜ざるを得ない", "〜わけにはいかない"])
-    .map(g => `<span class="dir-gram-chip" lang="ja">${escapeHtml(g)}</span>`)
-    .join("");
-  const dirMetaLbl = DATA.is_restart_ramp
-    ? `重启热身 · N2 第 ${db.n2_day || 1} 天`
-    : `N2 第 ${db.n2_day || 1} 天`;
-  const dirGramBannerLbl = hasNewGram ? "今日新语法" : "今日巩固";
-  content.innerHTML = `
-    <div class="dir-sheet-head">
-      <h3 class="dir-sheet-title">外脑</h3>
-      <span class="dir-sheet-meta">${dirMetaLbl}</span>
-    </div>
-    <button type="button" class="dir-gram-banner" id="dir-open-grammar-btn" onclick="openTodayGrammarSheet(event)">
-      <div class="dir-gram-banner-top">
-        <span class="dir-gram-banner-lbl">${dirGramBannerLbl}</span>
-        <span class="dir-gram-banner-cta">打开 ›</span>
-      </div>
-      <div class="dir-gram-chips">${gramChipsHTML}</div>
-    </button>
-
-    <div class="dir-slip accent">
-      <div class="dir-slip-top">
-        <span class="dir-slip-name">ChatGPT</span>
-      </div>
-      <div class="dir-btn-row" style="margin-top:8px;">
-        <a class="dir-copy-btn primary" id="dir-open-gpt-text-btn" href="${escapeHtml(gptTextUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg})">互动练</a>
-        <a class="dir-copy-btn" id="dir-open-gpt-voice-btn" href="${escapeHtml(gptVoiceUrl)}" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_voice', this${focusArg})">语音聊</a>
-      </div>
-    </div>
-
-    <div class="dir-slip">
-      <div class="dir-slip-top">
-        <span class="dir-slip-name">Grok</span>
-        <span class="dir-auto-pill"><span class="dir-auto-dot" aria-hidden="true"></span>每日自动同步</span>
-      </div>
-      <div class="dir-pulse-list" id="dir-pulse-list" style="border-top:0;padding-top:4px;margin-top:4px;">
-        <div class="dir-pulse-row"><span class="dir-pulse-tag${extCtx.grokOk.length || extCtx.grokWeak.length ? " live" : ""}">Grok</span><span>${escapeHtml(grokPulseTxt)}</span></div>
-        <div class="dir-pulse-row"><span class="dir-pulse-tag${gptPulseLive ? " live" : ""}">GPT</span><span>${escapeHtml(gptPulseTxt)}</span></div>
-      </div>
-    </div>
-
-    <details class="dir-more-fold" id="dir-more-fold">
-      <summary><span>更多设置</span><span>▾</span></summary>
-      <div class="dir-more-body">
-        <div class="dir-btn-row" style="margin-bottom:8px;">
-          <a class="dir-copy-btn" id="dir-open-gemini-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" onclick="onDirectAiLaunch('gpt_text', this${focusArg}, '已复制全日语指令并打开 Gemini，直接粘贴即可')">Gemini</a>
-          <button type="button" class="dir-copy-btn" id="dir-copy-master-btn" onclick="copyDirectorPrompt('master', this)">复制永久指令</button>
-        </div>
-        <div class="dir-sync-box" style="margin-top:8px;padding-top:10px;">
-          <p class="dir-sync-lbl">手动粘贴 [N2诊断]</p>
-          <textarea class="dir-sync-input" id="dir-diag-input" placeholder="[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜わけにはいかない"></textarea>
-          <div class="dir-sync-row">
-            <span class="dir-sync-status" id="dir-sync-status"></span>
-            <button type="button" class="dir-copy-btn primary" id="dir-sync-btn" onclick="parseAndSyncDirectorDiagnosis()">同步进总账</button>
-          </div>
-        </div>
-      </div>
-    </details>
-  `;
-  showAppModal();
+  // v170 First-Principles Detox: Unified directly into 今日新语法 sheet (zero duplicate 外脑 wrapper).
+  openTodayGrammarSheet(ev);
 }
 
 // ================= INSTANT INLINE WORD MEANING (ZERO MODAL, ZERO GOOGLE BAR) =================
@@ -33824,6 +33734,8 @@ function switchMode(m, autoPlayRadio) {
   document.getElementById("tab-vocab").classList.toggle("active", m === "vocab");
   const tabBody = document.getElementById("tab-body");
   if (tabBody) tabBody.classList.toggle("active", m === "body");
+  const tabDash = document.getElementById("tab-dash");
+  if (tabDash) tabDash.classList.toggle("active", m === "dash");
   MODE_ORDER.forEach(k => {
     const b = document.getElementById("btab-" + k);
     if (b) b.classList.toggle("active", m === k);
@@ -35756,14 +35668,14 @@ function renderVocabStage() {
     const doneUndoSvg = `<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`;
     box.innerHTML = `
       <div class="meta-bar">
-        <span class="overline ok">${sess.total > 0 ? (needGA ? `本组 ${sess.total} 词已清零 · 还差今日语法盘点` : `本组 ${sess.total} 词已清零 · 圆印已收笔`) : "核心生词已全部满 3/3"}</span>
+        <span class="overline ok">${sess.total > 0 ? `记词 · ${sess.total}/${sess.total}` : "词汇已全部掌握"}</span>
       </div>
       <div class="focal-space">
-        <h2 class="point-heading">${sess.total > 0 ? "今晚这组词全部过关" : "核心生词已全部掌握"}</h2>
+        <h2 class="point-heading">${sess.total > 0 ? "今日记词已收笔" : "核心生词已全部掌握"}</h2>
         <p class="logic-line">${needGA
-          ? `记词已完成，还有 ${Math.max(1, m.ga.gaTarget - m.ga.gaSeen)} 条语法待盘点。`
+          ? `还有 ${Math.max(1, m.ga.gaTarget - m.ga.gaSeen)} 条语法待盘点。`
           : (remPool > 0
-            ? `今日记词已点亮，当前预计 ${m.projScore} 分。总表里还有 ${remPool} 个词待推进，明天接着巩固就会稳步变绿。`
+            ? `词库还有 ${remPool} 个词待推进，明天接着巩固。`
             : `所有核心生词都已稳稳锁进长期记忆。`)}</p>
         ${canUndoDone ? `<button type="button" class="vc-done-undo-btn" id="vc-done-undo-btn" onclick="undoLastVocabAction(event)">${doneUndoSvg}<span>撤销上一词</span></button>` : ""}
       </div>
@@ -42039,45 +41951,20 @@ function openDailyResearchSheet() {
   const audit = dr.deck_audit || {};
   const y = dr.yesterday || {};
   const isCrit = String(dr.health_verdict || "GREEN") !== "GREEN";
-  const dLeft = DATA.days_to_exam != null ? Number(DATA.days_to_exam) : 7;
-  const track = DATA.track_label || (DATA.phase === "n2_climb" ? "N2" : (DATA.phase === "n1_sprint" ? "N1" : "N3"));
-
-  let totWip2 = 0;
-  ["grammar", "henkei", "listening", "vocab"].forEach(k => {
-    const items = (DATA.mastery && DATA.mastery[k] && DATA.mastery[k].items) || [];
-    for (let i = 0; i < items.length; i++) {
-      if (items[i].tier === "wip" && Number(items[i].streak || 0) >= 2) totWip2 += 1;
-    }
-  });
-
-  const sc = audit.subject_counts || {};
   const bouncedN = Number(audit.bounced_clean_count || 0);
-  const gFresh = audit.grammar_fresh_count != null ? audit.grammar_fresh_count : 0;
-  const gCnt = audit.grammar_count != null ? audit.grammar_count : 0;
-  const statusText = isCrit
-    ? `检测到 ${bouncedN} 道休眠题误返，已触发拦截`
-    : `进度正常 · 昨日过关 ${bouncedN} 题误返 · 语法 ${gFresh}/${gCnt} 新点`;
-
-  const findings = Array.isArray(dr.findings) && dr.findings.length
-    ? dr.findings
-    : ["今日题库已按最新作答完成全科轮换与间隔校准。"];
   const ledger = Array.isArray(dr.daily_ledger) ? dr.daily_ledger.slice(-5).reverse() : [];
-  const deckLine = `今日配置：语法 ${sc["语法"] || 0} · 听力 ${sc["听力"] || 0} · 活用 ${sc["活用"] || 0} · 词汇 ${sc["词汇"] || 0} · 记词 ${DATA.vocab_daily_count || 24}`;
-  const quizDone = !!(typeof computeDaily120Metrics === "function" && computeDaily120Metrics().quizDone);
-
   const drBusyTag = DATA.is_restart_ramp
     ? " · 重启热身"
     : ((DATA.is_busy_weekday && DATA.weekday_zh)
       ? ` · ${DATA.weekday_zh}轻触`
       : (DATA.is_travel_floor ? " · 旅途轻保鲜" : ""));
+  const critHTML = isCrit
+    ? `<div class="dr-status-row is-crit"><span class="dash-tool-dot crit" aria-hidden="true"></span><span>检测到 ${bouncedN} 道休眠题误返，已触发拦截</span></div>`
+    : "";
   mc.innerHTML = `
-    <h3 class="modal-h">每日学习研判</h3>
-    <div class="dr-meta">${escapeHtml(dr.plan_date || DATA.plan_date || "")}${escapeHtml(drBusyTag)} · 距 ${escapeHtml(track)} 考剩 ${dLeft} 天</div>
-    <div class="dr-status-row${isCrit ? " is-crit" : ""}">
-      <span class="dash-tool-dot${isCrit ? " crit" : ""}" aria-hidden="true"></span>
-      <span>${escapeHtml(statusText)}</span>
-    </div>
-    <div class="dr-headline">${escapeHtml(dr.headline || "每日进度已更新，按间隔稳步推进。")}</div>
+    <h3 class="modal-h">学习近况</h3>
+    <div class="dr-meta">${escapeHtml(dr.plan_date || DATA.plan_date || "")}${escapeHtml(drBusyTag)}</div>
+    ${critHTML}
     <div class="dr-kpis">
       <div>
         <div class="dr-kpi-lbl">昨日作答</div>
@@ -42087,16 +41974,7 @@ function openDailyResearchSheet() {
         <div class="dr-kpi-lbl">昨日毕业</div>
         <div class="dr-kpi-val is-moss">+${Number(y.graduated || 0)} 真绿</div>
       </div>
-      <div>
-        <div class="dr-kpi-lbl">临门 2/3</div>
-        <div class="dr-kpi-val">${totWip2} 项</div>
-      </div>
     </div>
-    <div class="dr-sec-lbl">进度研究发现</div>
-    <ul class="dr-findings">${findings.map(f => `<li>${escapeHtml(f)}</li>`).join("")}</ul>
-    <div class="dr-sec-lbl">今日学习策略</div>
-    <p class="dr-focus">${escapeHtml(dr.today_focus || "优先攻克近 7 天错题与 2/3 到期收割题，严守隔日不误返。")}</p>
-    <div class="dr-deck-line">${escapeHtml(deckLine)}</div>
     ${ledger.length ? `
       <div class="dr-sec-lbl">近 ${ledger.length} 日实录</div>
       <div class="dr-ledger">
@@ -42119,7 +41997,6 @@ function openDailyResearchSheet() {
         <span>${n3Sc ? "修改 ›" : "出分后记 ›"}</span>
       </button>`;
     })()}
-    ${quizDone ? "" : `<div class="dock-row"><button type="button" class="sumi-btn" style="flex:1;" onclick="closeModal();switchMode('tutor')">开始今日 ${(DATA.points || []).length} 题</button></div>`}
   `;
   showAppModal();
 }
@@ -42257,9 +42134,6 @@ function openDashToolsSheet() {
   mc.innerHTML = `
     <h3 class="modal-h">专项练习</h3>
     <div class="dash-tool-list">${rows.join("")}</div>
-    <div class="dock-row">
-      <button type="button" class="ghost-btn" style="flex:1;" onclick="closeModal()">返回总表</button>
-    </div>
   `;
   showAppModal();
 }
@@ -42300,7 +42174,7 @@ function renderDashboard(forceRefresh) {
     return { k, m, c, wip2, staleDone, hesCnt, roi: wip2 * (m.exam_pts || 25) };
   });
 
-  // Single-row Kyoto Zen Ledger Header + Mounted Kawase Hasui Woodblock Journey Vista (《远山行旅图》)
+  // Mounted Kawase Hasui Woodblock Journey Vista (《远山行旅图》 · Single canonical entry to 学习近况)
   const dm = computeDaily120Metrics();
   const ga = dm.ga;
   const totalDoneAll = pillarMeta.reduce((s, x) => s + x.c.done, 0);
@@ -42318,9 +42192,6 @@ function renderDashboard(forceRefresh) {
     const vistaSig = `${DATA.plan_date}|${dLeft}|${n2DayNum}|${totalDoneAll}|${totalAllItems}|${totalWip2}|${drHealthCrit ? 1 : 0}|${hasPendingTool ? 1 : 0}`;
     if (forceRefresh || !roiEl.innerHTML || vistaSig !== lastDashVistaSig) {
       lastDashVistaSig = vistaSig;
-      const examLead = isExamDay
-        ? "<b>今日开考</b> ›"
-        : "每日研判 ›";
       const totalJourneyDays = isN2 ? Math.max(210, n2DayNum + dLeft - 1) : Math.max(30, dLeft + 15);
       const journeyPct = isExamDay ? 98 : Math.max(4, Math.min(96, Math.round(((totalJourneyDays - dLeft) / Math.max(1, totalJourneyDays)) * 100)));
       const rakkanGlyph = isN1 ? "一" : (isN2 ? "二" : "三");
@@ -42330,7 +42201,7 @@ function renderDashboard(forceRefresh) {
       const vistaHero = isExamDay
         ? `<span class="hasui-vista-num">今日开考</span>`
         : `<span class="hasui-vista-num">${dLeft}</span><span class="hasui-vista-unit">天抵达考场</span>`;
-      const vistaSub = `已稳固 ${totalDoneAll} / ${totalAllItems}${totalWip2 > 0 ? ` · 临门 ${totalWip2}` : ""}`;
+      const vistaSub = `已稳固 ${totalDoneAll} / ${totalAllItems}${totalWip2 > 0 ? ` · 临门 ${totalWip2}` : ""} ›`;
       const examFootLbl = isN1 ? "12月考" : (isN2 ? "7月考" : "考日");
       const vistaSvg = `
         <svg class="hasui-vista-svg" viewBox="0 0 400 132" preserveAspectRatio="none" aria-hidden="true">
@@ -42375,26 +42246,18 @@ function renderDashboard(forceRefresh) {
           <circle cx="27" cy="27" r="15.5" fill="none" stroke="var(--vista-moon)" stroke-opacity="0.25" stroke-width="0.9"/>
           <circle cx="27" cy="27" r="8.2" fill="var(--vista-moon)" fill-opacity="0.94"/>
         </svg>`;
+      const legacyToolsHead = !DATA.retire_legacy_tools
+        ? `<div class="dash-zen-head"><span></span><button type="button" class="dash-tool-trigger" id="dash-tools-btn" onclick="openDashToolsSheet()" aria-label="打开专项练习"><span>专项练习</span><svg class="dash-tool-chev" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.4L6 7.9L9.5 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`
+        : "";
       roiEl.innerHTML = `
-        <div class="dash-zen-head">
-          <button type="button" class="dash-zen-focus" id="dash-research-btn" onclick="openDailyResearchSheet()" aria-label="打开每日学习研判">
-            ${drHealthCrit ? '<span class="dash-tool-dot crit" aria-hidden="true"></span>' : ''}
-            <span class="dz-txt">${examLead}</span>
-          </button>
-          ${DATA.retire_legacy_tools
-            ? `<button type="button" class="dash-tool-trigger" id="dash-tools-btn" onclick="openDirectorBridgeSheet(event)" aria-label="打开外脑学习"><span>外脑 ›</span></button>`
-            : `<button type="button" class="dash-tool-trigger" id="dash-tools-btn" onclick="openDashToolsSheet()" aria-label="打开专项练习">
-            <span>专项练习</span>
-            <svg class="dash-tool-chev" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.4L6 7.9L9.5 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>`}
-        </div>
-        <button type="button" class="hasui-dash-vista" id="dash-hasui-vista" onclick="openDailyResearchSheet()" aria-label="查看学习研判与行程全景">
+        ${legacyToolsHead}
+        <button type="button" class="hasui-dash-vista" id="dash-hasui-vista" onclick="openDailyResearchSheet()" aria-label="查看学习近况">
           <div class="hasui-vista-frame">
             ${vistaSvg}
             <div class="hasui-vista-overlay">
               <div class="hasui-vista-top">
                 <div>
-                  <div class="hasui-vista-eyebrow">${vistaEyebrow}</div>
+                  <div class="hasui-vista-eyebrow">${drHealthCrit ? '<span class="dash-tool-dot crit" style="margin-right:6px;" aria-hidden="true"></span>' : ''}${vistaEyebrow}</div>
                   <div class="hasui-vista-hero">${vistaHero}</div>
                   <div class="hasui-vista-sub">${vistaSub}</div>
                 </div>
@@ -42923,56 +42786,9 @@ function manualCloudSync(btnEl) {
 }
 
 function openSessionModal() {
-  const m = computeDaily120Metrics();
-  const ga = m.ga;
-  const bm = (window.ZB && typeof window.ZB.getSummary === "function")
-    ? window.ZB.getSummary()
-    : { done: false, text: "0 / 3 项" };
-  const gaRow = (ga && ga.showSubNav)
-    ? `<div class="sess-row"><span>语法盘点</span><strong id="modal-ga-cnt">${ga.remaining === 0 ? `全表 ${ga.total}/${ga.total} ✓` : `今日 ${ga.gaSeen}/${ga.gaTarget} · 总 ${ga.audited}/${ga.total}`}</strong></div>`
-    : "";
-  const installRow = !isStandaloneApp()
-    ? `<div class="install-app-row" id="install-app-row">
-         <div class="install-app-copy">
-           <div class="install-app-title">安装到主屏幕</div>
-           <div class="install-app-sub">全屏打开，体验更接近原生应用</div>
-         </div>
-         <button type="button" class="install-app-btn" onclick="triggerPwaInstall()">安装</button>
-       </div>
-       <div class="install-app-hint" id="install-app-hint" style="display:none;"></div>`
-    : "";
-  const canRestoreDone = !m.quizDone && typeof hasPrevCompletedBackup === "function" && hasPrevCompletedBackup();
-  const modalLeftBtn = canRestoreDone
-    ? `<button type="button" class="ghost-btn is-restore" onclick="restorePrevCompletedMission()">恢复已完成</button>`
-    : `<button type="button" class="ghost-btn" data-idle-label="重做题" onclick="armResetTodayMission(this)">重做题</button>`;
-  document.getElementById("modal-content").innerHTML = `
-    <h3 class="modal-h">今日四修</h3>
-    <div class="sess-ledger">
-      <div class="sess-row"><span>做题</span><strong id="modal-green-cnt">${m.greenCnt} / ${m.totalCards} 题</strong></div>
-      <div class="sess-row"><span>随身听</span><strong id="modal-radio-min">${m.listenedMins} / ${m.targetMins} 分钟</strong></div>
-      <div class="sess-row"><span>单手记词</span><strong id="modal-flash-cnt">${m.flashDone ? "今日已完成" : `${m.flashSeen} / ${m.flashTarget} 词`}</strong></div>
-      ${gaRow}
-      <div class="sess-row"><span>体律</span><strong id="modal-body-cnt">${bm.done ? "今日已完成" : bm.text}</strong></div>
-      <div class="sess-row is-score"><span>预计总分</span><strong id="modal-proj-score">${m.projScore} / 180 分</strong></div>
-    </div>
-    <div class="sync-row-zen">
-      <p class="sync-note" id="cloud-sync-status-line">正在对齐云端进度…</p>
-      <button type="button" class="sync-btn" onclick="manualCloudSync(this)">对齐 ›</button>
-    </div>
-    <div class="sync-row-zen">
-      <p class="sync-note" id="flight-offline-status-line">飞行离线：正在检查缓存…</p>
-      <button type="button" class="sync-btn" id="flight-offline-btn" onclick="prepareFlightOfflinePack(this)">备离线 ›</button>
-    </div>
-    ${installRow}
-    <div class="dock-row">
-      ${modalLeftBtn}
-      <button type="button" class="sumi-btn" onclick="closeModal()">继续</button>
-    </div>
-  `;
-  updateSyncModalBadge();
-  if (typeof updateFlightOfflineBadge === "function") updateFlightOfflineBadge();
+  // v170 First-Principles Detox: Top 4 Ensō rings + each tab already carry daily progress,
+  // and multi-device sync + airplane-mode audio caching run silently in the background.
   if (typeof verifyFlightOfflineStatus === "function") verifyFlightOfflineStatus();
-  showAppModal();
 }
 
 window.addEventListener("hashchange", () => {
@@ -44744,9 +44560,11 @@ window.ZB = (function() {
     }
 
     if (ge("zb-title")) ge("zb-title").textContent = plan.title;
-    if (ge("zb-pelo-short")) ge("zb-pelo-short").textContent = plan.shortLine || "";
-    const plk = ge("zb-pelo-link"), prw = ge("zb-pelo-row");
-    if (plk) { plk.style.display = (plan.guide && plan.linkText) ? "inline-flex" : "none"; plk.textContent = plan.linkText || ""; }
+    if (ge("zb-pelo-short")) {
+      const sh = plan.shortLine || "";
+      ge("zb-pelo-short").textContent = (plan.guide && sh) ? `${sh} ›` : sh;
+    }
+    const prw = ge("zb-pelo-row");
     if (prw) prw.style.pointerEvents = plan.guide ? "auto" : "none";
 
     const mb = ge("zb-main-btn");
@@ -44758,14 +44576,14 @@ window.ZB = (function() {
     const ab = ge("zb-alt-btn"), wt = ge("zb-week-txt");
     LAST_HAS_ALT = !!(plan.altAction && plan.altAction.label);
     LAST_RADIO_ELIGIBLE = !!(plan.isPZMain || plan.actionType === "z2_swap" || plan.actionType === "light_ride");
-    if (ab && wt) {
+    if (wt) wt.textContent = `本周 球${plan.wk.bbH} · 骑${plan.wk.pM} · 引体${plan.wk.puR}`;
+    if (ab) {
       if (LAST_HAS_ALT) {
         ab.style.display = "inline-flex";
         ab.textContent = plan.altAction.label;
         ab.className = "zb-btn-quiet" + (plan.altAction.active ? " active" : "");
       } else {
         ab.style.display = "none";
-        wt.textContent = `本周 球${plan.wk.bbH} · 骑${plan.wk.pM} · 引体${plan.wk.puR}`;
       }
     }
     syncMiniVisibility();
@@ -44914,12 +44732,13 @@ window.ZB = (function() {
       }
       lr.innerHTML = rh;
     }
-    const gb = ge("zb-gaps-btn");
+    const gb = ge("zb-gaps-btn"), sf = ge("zb-sync-foot");
     const gs = (ST.vitals && ST.vitals.gaps) || [];
     if (gb) {
       if (gs.length) { gb.style.display = "inline-flex"; gb.textContent = `待补通 ${gs.length} 项 ›`; }
       else { gb.style.display = "none"; }
     }
+    if (sf) sf.style.display = gs.length ? "flex" : "none";
     const vo2Tag = vt.vo2 ? ` · 摄氧量 ${vt.vo2}` : "";
     if (ge("zb-sync-txt")) ge("zb-sync-txt").textContent = (SYNC_NOTE || (vt.last_drive_sync ? `已同步 ${vt.last_drive_sync}` : "加密同步就绪")) + vo2Tag;
     if (typeof renderGreenBoard === "function") renderGreenBoard();
@@ -45248,10 +45067,7 @@ window.ZB = (function() {
           return `<div class="${cls}"${foldAttr}><div class="zb-guide-k"><span>${escapeHtml(it.k)}</span>${chev}</div><div class="zb-guide-v">${escapeHtml(it.v)}</div>${it.sub ? `<div class="zb-guide-sub">${escapeHtml(it.sub)}</div>` : ""}</div>`;
         }).join("")}
       </div>
-      ${extraLinksHtml ? `<div class="zb-modal-links">${extraLinksHtml}</div>` : ""}
-      <div class="dock-row">
-        <button type="button" class="sumi-btn" onclick="closeModal()">知道了</button>
-      </div>`;
+      ${extraLinksHtml ? `<div class="zb-modal-links">${extraLinksHtml}</div>` : ""}`;
     if (typeof showAppModal === "function") showAppModal(); else mm.classList.add("open");
   }
 
@@ -45315,10 +45131,7 @@ window.ZB = (function() {
         <div class="zb-pz-prog-track"><div class="zb-pz-prog-fill" style="width:${Math.max(progDone ? 4 : 0, progPct)}%;"></div></div>
       </div>
       <p class="zb-pz-note">${escapeHtml(paceNote)}</p>
-      <div class="zb-pz-list" id="zb-pz-list-scroll">${rowsHtml}</div>
-      <div class="dock-row">
-        <button type="button" class="sumi-btn" onclick="closeModal()">返回</button>
-      </div>`;
+      <div class="zb-pz-list" id="zb-pz-list-scroll">${rowsHtml}</div>`;
     if (typeof showAppModal === "function") showAppModal(); else mm.classList.add("open");
     if (typeof requestAnimationFrame === "function") {
       requestAnimationFrame(() => {
@@ -45366,7 +45179,6 @@ window.ZB = (function() {
       </div>` : "";
     mc.innerHTML = `
       <h3 class="modal-h">今日状态</h3>
-      <p class="zb-sheet-sub">按真实体感或行程轻点一下，今日安排自动重算。</p>
       <div class="zb-sheet-list">
         <div class="zb-sheet-block">
           <button type="button" class="zb-sheet-row ${firstActive ? "active" : ""}" onclick="ZB.pickState('normal','',false)">
@@ -45407,9 +45219,6 @@ window.ZB = (function() {
             ${st === "rest" ? `<span class="zb-sheet-check">${CTA_CHECK_SVG}</span>` : ""}
           </button>
         </div>
-      </div>
-      <div class="dock-row">
-        <button type="button" class="sumi-btn" onclick="closeModal()">完成</button>
       </div>`;
     if (typeof showAppModal === "function") showAppModal(); else mm.classList.add("open");
   }
@@ -45474,9 +45283,8 @@ window.ZB = (function() {
     _getState() { return ST; },
     _setProfileForTest(p) { PROF = p || null; },
     onHorizonRightTap() {
-      if (!CKEY) { if (typeof openSessionModal === "function") openSessionModal(); return; }
+      if (!CKEY) return;
       if (SUBTAB !== "body") this.setTab("body");
-      else if (typeof openSessionModal === "function") openSessionModal();
     },
     setTab(t, dirHint) {
       if (!SUB_ORDER.includes(t)) return;
@@ -47703,11 +47511,7 @@ if (vm.runInNewContext('DICT_BY_CH.size < 100 || CONTENT_BY_CH.size < 50', sb)) 
 }
 // Back-gesture stack push/pop integrity (modal + dash + radio_review)
 vm.runInNewContext('NAV_LAYER_STACK.length = 0;', sb);
-sb.openSessionModal();
-const sessHtml31 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
-if (!sessHtml31.includes('安装到主屏幕') || sessHtml31.includes('—')) {
-  throw new Error('Self-test 31 failed: browser-mode session modal missing quiet 1-tap PWA install row or contains em dash');
-}
+sb.openDailyResearchSheet();
 if (vm.runInNewContext('NAV_LAYER_STACK[NAV_LAYER_STACK.length - 1]', sb) !== 'modal') {
   throw new Error('Self-test 31 failed: opening modal did not push modal onto NAV_LAYER_STACK');
 }
@@ -47715,14 +47519,11 @@ sb.closeModal();
 if (vm.runInNewContext('NAV_LAYER_STACK.length', sb) !== 0) {
   throw new Error('Self-test 31 failed: closing modal leaked NAV_LAYER_STACK');
 }
-// Standalone mode hides install row cleanly
-sb.matchMedia = (q) => ({ matches: String(q || '').includes('standalone'), addEventListener: () => {} });
+// v170 First-Principles: openSessionModal stays silent (zero redundant 今日四修 popup)
 sb.openSessionModal();
-const standaloneSessHtml31 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
-if (standaloneSessHtml31.includes('install-app-row')) {
-  throw new Error('Self-test 31 failed: standalone mode must hide install-app-row completely');
+if (vm.runInNewContext('NAV_LAYER_STACK.length', sb) !== 0) {
+  throw new Error('Self-test 31 failed: retired openSessionModal must not open a redundant popup');
 }
-sb.closeModal();
 sb.matchMedia = () => ({ matches: false, addEventListener: () => {} });
 // Directional tab navigation classes
 sb.switchMode('tutor');
@@ -48308,14 +48109,14 @@ if (gpods37.length > 0) {
   sb.closeModal();
 }
 
-// Self-test 40 (v98): Cross-App Anti-Density Gate (Zen Dashboard drawer, Radio/Gpod zero overlap, foldable Body guides, 1-line PZ note, borderless Session modal)
+// Self-test 40 (v98 + v170): Cross-App Anti-Density & First-Principles Detox Gate
 {
   sb.switchMode('dash');
   const dMeta40 = (els['dash-roi-focus'] && els['dash-roi-focus'].innerHTML) || '';
   const dMock40 = (els['dash-mock-entry'] && els['dash-mock-entry'].innerHTML) || '';
   const dNight40 = (els['night-flash-entry'] && els['night-flash-entry'].innerHTML) || '';
-  if (!dMeta40.includes('dash-zen-head') || !dMeta40.includes('dash-tools-btn') || dMock40.trim() !== '' || dNight40.trim() !== '') {
-    throw new Error('Self-test 40 failed: Dashboard must use single-row .dash-zen-head + #dash-tools-btn and keep main ledger free of stacked tool rows');
+  if (!dMeta40.includes('dash-hasui-vista') || dMeta40.includes('dash-research-btn') || dMock40.trim() !== '' || dNight40.trim() !== '') {
+    throw new Error('Self-test 40 failed: Dashboard must use #dash-hasui-vista directly without duplicate .dash-zen-head header or stacked tool rows');
   }
   sb.switchMode('radio', false);
   sb.switchRadioChannel('sleep');
@@ -48334,19 +48135,14 @@ if (gpods37.length > 0) {
   sb.switchRadioChannel('daily');
   sb.ZB.openBandGuide();
   const bandHtml40 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
-  if (!bandHtml40.includes('is-foldable is-collapsed') || bandHtml40.includes('—')) {
-    throw new Error('Self-test 40 failed: openBandGuide must fold non-current stages with progressive disclosure');
+  if (!bandHtml40.includes('is-foldable is-collapsed') || bandHtml40.includes('知道了') || bandHtml40.includes('—')) {
+    throw new Error('Self-test 40 failed: openBandGuide must fold non-current stages with zero redundant 知道了 button');
   }
   sb.ZB.openPZList(0);
   const pzHtml40 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
   const pzNoteM40 = pzHtml40.match(/class="zb-pz-note">([^<]*)</);
-  if (!pzNoteM40 || pzNoteM40[1].trim().length > 45 || !pzHtml40.includes('id="zb-pz-list-scroll"')) {
-    throw new Error('Self-test 40 failed: openPZList pace note too dense or missing scroll container: ' + (pzNoteM40 && pzNoteM40[1]));
-  }
-  sb.openSessionModal();
-  const sessHtml40 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
-  if (!sessHtml40.includes('sess-ledger') || !sessHtml40.includes('sync-row-zen') || sessHtml40.includes('class="sync-box"') || sessHtml40.includes('—')) {
-    throw new Error('Self-test 40 failed: Session modal must use borderless .sess-ledger and .sync-row-zen without .sync-box clutter');
+  if (!pzNoteM40 || pzNoteM40[1].trim().length > 45 || !pzHtml40.includes('id="zb-pz-list-scroll"') || pzHtml40.includes('>返回<')) {
+    throw new Error('Self-test 40 failed: openPZList pace note too dense, missing scroll container, or leaked redundant 返回 button: ' + (pzNoteM40 && pzNoteM40[1]));
   }
   sb.closeModal();
 }
@@ -48663,8 +48459,8 @@ if (!Array.isArray(vb46) || vb46.length < 12) {
   throw new Error('Self-test 46 failed: curateVocabBatch returned too few cards: ' + (vb46 ? vb46.length : 0));
 }
 
-// Self-test 47 (v107): Daily Study Progress Research — DATA.daily_research embedded, zero em-dashes,
-// single-row #dash-research-btn present, and openDailyResearchSheet() renders cleanly!
+// Self-test 47 (v107): Daily Study Progress Research (v170 streamlined) — DATA.daily_research embedded, zero em-dashes,
+// #dash-hasui-vista opens clean 学习近况 sheet without CI boilerplate or redundant CTA!
 const dr47 = vm.runInNewContext('DATA.daily_research', sb);
 if (!dr47 || !dr47.deck_audit || dr47.deck_audit.bounced_clean_count !== 0) {
   throw new Error('Self-test 47 failed: DATA.daily_research missing or bounced_clean_count != 0: ' + JSON.stringify(dr47));
@@ -48674,13 +48470,13 @@ if (/[—]/.test(JSON.stringify(dr47))) {
 }
 sb.renderDashboard(true);
 const roi47 = (els['dash-roi-focus'] && els['dash-roi-focus'].innerHTML) || '';
-if (!roi47.includes('dash-research-btn') || !roi47.includes('openDailyResearchSheet')) {
-  throw new Error('Self-test 47 failed: #dash-research-btn missing from .dash-zen-head');
+if (!roi47.includes('dash-hasui-vista') || !roi47.includes('openDailyResearchSheet') || roi47.includes('dash-research-btn')) {
+  throw new Error('Self-test 47 failed: #dash-hasui-vista must be the sole entry to openDailyResearchSheet');
 }
 sb.openDailyResearchSheet();
 const drModal47 = (els['modal-content'] && els['modal-content'].innerHTML) || '';
-if (!drModal47.includes('每日学习研判') || !drModal47.includes('进度研究发现') || drModal47.includes('—')) {
-  throw new Error('Self-test 47 failed: openDailyResearchSheet rendered invalid content');
+if (!drModal47.includes('学习近况') || !drModal47.includes('昨日作答') || drModal47.includes('今日学习策略') || drModal47.includes('题误返') || drModal47.includes('开始今日') || drModal47.includes('—')) {
+  throw new Error('Self-test 47 failed: openDailyResearchSheet rendered invalid or bloated content');
 }
 sb.closeModal();
 
@@ -48949,8 +48745,8 @@ vm.runInNewContext(`(() => {
   }
   openDirectorBridgeSheet(null);
   const modalBox = document.getElementById("modal-content");
-  if (!modalBox || !modalBox.innerHTML.includes("dir-open-gpt-text-btn") || !modalBox.innerHTML.includes("dir-open-gpt-voice-btn") || !modalBox.innerHTML.includes("https://chatgpt.com/?q=") || !modalBox.innerHTML.includes("dir-auto-pill")) {
-    throw new Error("Self-test 52 failed: Director Bridge sheet missing 1-tap ChatGPT UI/voice links or Grok auto-sync pill");
+  if (!modalBox || !modalBox.innerHTML.includes("https://chatgpt.com/?q=") || !modalBox.innerHTML.includes("ChatGPT 学") || !modalBox.innerHTML.includes("语音聊") || modalBox.innerHTML.includes("dir-auto-pill")) {
+    throw new Error("Self-test 52 failed: Unified grammar sheet missing 1-tap ChatGPT/voice links or leaked retired dir-auto-pill");
   }
   const syncInput = document.getElementById("dir-diag-input");
   syncInput.value = "[N2诊断] 稳过: 〜ざるを得ない | 待补: 〜かねない | 读音坑: 規模, 傾向";
@@ -50139,7 +49935,9 @@ vm.runInNewContext(`(() => {
   }
   renderTutor();
   const teachHtml = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
-  if (!teachHtml.includes("teach-n2-title") || !teachHtml.includes("teach-peek-btn") || !teachHtml.includes("去 ChatGPT 学") || !teachHtml.includes("我学过了") || !teachHtml.includes("teach-all-gram-btn") || teachHtml.includes("teach-peek-panel") || teachHtml.includes("zen-pair") || teachHtml.includes("—")) {
+  const gmTeach65 = getTodayGrammarSummaryMeta();
+  const expectAllGramBtn65 = gmTeach65.newList.length > 1;
+  if (!teachHtml.includes("teach-n2-title") || !teachHtml.includes("teach-peek-btn") || !teachHtml.includes("去 ChatGPT 学") || !teachHtml.includes("我学过了") || (expectAllGramBtn65 !== teachHtml.includes("teach-all-gram-btn")) || teachHtml.includes("teach-peek-panel") || teachHtml.includes("zen-pair") || teachHtml.includes("—")) {
     throw new Error("Self-test 65 failed: N2 Teach gate not minimal or leaked forced textbook dump");
   }
   const teachMeta = (teachHtml.match(/<div class="meta-bar">[\\s\\S]*?<\\/div>/) || [""])[0];
@@ -50163,15 +49961,16 @@ vm.runInNewContext(`(() => {
     throw new Error("Self-test 65 failed: applySchedTuple lost teachSeen bit 4");
   }
 
-  // 3) Non-listening quiz card renders #quiz-new-gram-btn, clean 不会, and zero cluttering quiz-director-entry-btn
+  // 3) Non-listening quiz card shows #quiz-new-gram-btn ONLY while unlearned new grammar exists, clean 不会, and inline N/M progress
   setupCurrentTurn(n2g.id);
   if (viewStage !== "quiz") {
     throw new Error("Self-test 65 failed: teachSeen=true did not enter quiz stage");
   }
   renderTutor();
   const quizHtml = (document.getElementById("voice-card") && document.getElementById("voice-card").innerHTML) || "";
-  if (!quizHtml.includes('id="quiz-new-gram-btn"') || quizHtml.includes('id="quiz-director-entry-btn"') || !quizHtml.includes("不会")) {
-    throw new Error("Self-test 65 failed: N2 quiz card missing #quiz-new-gram-btn or leaked quiz-director-entry-btn");
+  const gmAfter65 = getTodayGrammarSummaryMeta();
+  if ((gmAfter65.hasUnseen !== quizHtml.includes('id="quiz-new-gram-btn"')) || quizHtml.includes('id="quiz-director-entry-btn"') || !quizHtml.includes("不会")) {
+    throw new Error("Self-test 65 failed: N2 quiz card #quiz-new-gram-btn visibility mismatch or leaked quiz-director-entry-btn");
   }
 
   // 4) Today's New Grammar modal: radically minimal by default (ONLY grammar names + manual mark toggle + ChatGPT/Voice buttons; ZERO unrequested details/reminders!)
@@ -50187,8 +49986,8 @@ vm.runInNewContext(`(() => {
     openTodayGrammarSheet(null);
     const mBox = document.getElementById("modal-content");
     const mHtml = (mBox && mBox.innerHTML) || "";
-    if (!mHtml.includes("今日新语法") || !mHtml.includes('id="gram-modal-inline-lex"') || !mHtml.includes("标为已学") || !mHtml.includes("ChatGPT 学") || !mHtml.includes("语音聊") || mHtml.includes("ng-detail") || mHtml.includes("ng-status-line") || mHtml.includes("ng-guide-line") || mHtml.includes("今日已过") || !mHtml.includes("ng-open-all-ledger-btn") || mHtml.includes("—")) {
-      throw new Error("Self-test 65 failed: Today's New Grammar modal leaked dense detail/reminders or missing manual toggle");
+    if (!mHtml.includes("今日新语法") || !mHtml.includes('id="gram-modal-inline-lex"') || !mHtml.includes("标为已学") || !mHtml.includes("ChatGPT 学") || !mHtml.includes("语音聊") || !mHtml.includes('id="dir-more-fold"') || mHtml.includes("ng-detail") || mHtml.includes("ng-status-line") || mHtml.includes("ng-guide-line") || mHtml.includes("今日已过") || mHtml.includes("ng-open-all-ledger-btn") || mHtml.includes("ng-open-director-btn") || mHtml.includes("每日自动同步") || mHtml.includes("—")) {
+      throw new Error("Self-test 65 failed: Today's New Grammar modal leaked dense detail/circular links or missing manual toggle / #dir-more-fold");
     }
     const lexRoute = getActiveInlineLexBoxId(null);
     if (lexRoute !== "gram-modal-inline-lex") {
@@ -50214,11 +50013,11 @@ vm.runInNewContext(`(() => {
   }
   const mBox = document.getElementById("modal-content");
 
-  // 5) Director sheet includes clickable #dir-open-grammar-btn and folds secondary settings in #dir-more-fold
+  // 5) Director entry converges directly into unified 今日新语法 sheet with folded #dir-more-fold (zero duplicate wrapper)
   openDirectorBridgeSheet(null);
   const dHtml = (mBox && mBox.innerHTML) || "";
-  if (!dHtml.includes('id="dir-open-grammar-btn"') || !dHtml.includes('id="dir-more-fold"') || dHtml.includes("建议普通模型") || dHtml.includes("—")) {
-    throw new Error("Self-test 65 failed: Director drawer missing #dir-open-grammar-btn / #dir-more-fold or leaked instruction bloat");
+  if (!dHtml.includes('id="dir-more-fold"') || dHtml.includes('id="dir-open-grammar-btn"') || dHtml.includes("建议普通模型") || dHtml.includes("每日自动同步") || dHtml.includes("—")) {
+    throw new Error("Self-test 65 failed: openDirectorBridgeSheet must unify directly into Today Grammar drawer without duplicate wrapper or Grok plumbing");
   }
   closeModal(false);
 
@@ -50240,13 +50039,13 @@ vm.runInNewContext(`(() => {
     throw new Error("Self-test 65 failed: Expanded N2 grammar ledger row missing playable example/ChatGPT link/actions or leaked retired audit/clinic controls");
   }
 
-  // 7) v151 Return-to-Core ("回归本心"): verify all 7 unused legacy tools stay absent from live UI
+  // 7) v151 + v170 Return-to-Core: verify all unused legacy tools & duplicate dashboard header stay absent
   if (!DATA.retire_clinic_ui || !DATA.retire_jpdeep_ui || !DATA.retire_radio_review_ui || !DATA.retire_legacy_tools) {
     throw new Error("Self-test 65 failed: v151 retirement flags must all be enabled");
   }
   const roiV151 = (document.getElementById("dash-roi-focus") && document.getElementById("dash-roi-focus").innerHTML) || "";
-  if (!roiV151.includes("外脑 ›") || !roiV151.includes("openDirectorBridgeSheet") || roiV151.includes("专项练习")) {
-    throw new Error("Self-test 65 failed: Dashboard top bar must replace 专项练习 with direct 外脑 ›");
+  if (!roiV151.includes("dash-hasui-vista") || roiV151.includes("专项练习") || roiV151.includes("dash-zen-head")) {
+    throw new Error("Self-test 65 failed: Dashboard must render clean #dash-hasui-vista without redundant .dash-zen-head bar");
   }
   openDailyResearchSheet();
   const drHtml151 = (mBox && mBox.innerHTML) || "";
@@ -50664,13 +50463,48 @@ vm.runInNewContext(`(() => {
       throw new Error("Self-test 69 failed: Tier 1 core pack missing today's new_grammar audio " + g.audio);
     }
   }
+  // v170 First-Principles Detox: Background flight offline caching stays 100% active silently (zero redundant 今日四修 modal)
   openSessionModal();
-  const sess69 = (document.getElementById("modal-content") && document.getElementById("modal-content").innerHTML) || "";
-  if (!sess69.includes('id="flight-offline-status-line"') || !sess69.includes('id="flight-offline-btn"') || sess69.includes("—")) {
-    throw new Error("Self-test 69 failed: Session modal missing clean borderless flight-offline row or leaked em dash");
+  const modalOpen69 = document.getElementById("app-modal") && document.getElementById("app-modal").classList.contains("open");
+  if (modalOpen69) {
+    throw new Error("Self-test 69 failed: retired openSessionModal should stay silent instead of popping up redundant 今日四修 sheet");
+  }
+})();
+
+// Self-test 70 (v170): First-Principles Detox — read-only horizon, unified 5-tab desktop nav, inline quiz counter,
+// zero boilerplate distractor notes, zero duplicate close buttons in swipe-down sheets
+(function() {
+  renderGreenBoard();
+  const right70 = (document.getElementById("gm-right-txt") && document.getElementById("gm-right-txt").innerHTML) || "";
+  if (right70.includes("总表") || right70.includes("收起总表")) {
+    throw new Error("Self-test 70 failed: #gm-right-txt leaked duplicate 总表 toggle: " + right70);
+  }
+  const enso70 = (document.getElementById("enso-trio") && document.getElementById("enso-trio").innerHTML) || "";
+  if (enso70.includes("onEnsoTap")) {
+    throw new Error("Self-test 70 failed: Ensō rings should be read-only ambient indicators without onEnsoTap modal trigger");
+  }
+  const allPts70 = Array.isArray(DATA.points) ? DATA.points : [];
+  for (const pt of allPts70) {
+    const qs = [pt.primary].concat(Array.isArray(pt.variants) ? pt.variants : []).filter(Boolean);
+    for (const q of qs) {
+      const notes = (q && q.opt_notes) || {};
+      for (const [k, v] of Object.entries(notes)) {
+        if (/与本句的语境或接续不匹配/.test(String(v || ""))) {
+          throw new Error("Self-test 70 failed: generic mismatch boilerplate found on " + q.id + " opt " + k);
+        }
+      }
+    }
+  }
+  ZB.openStateSheet();
+  const st70 = (document.getElementById("modal-content") && document.getElementById("modal-content").innerHTML) || "";
+  if (st70.includes(">完成<") || st70.includes("按真实体感或行程轻点一下")) {
+    throw new Error("Self-test 70 failed: openStateSheet leaked redundant 完成 button or tutorial subtitle");
   }
   closeModal();
 })();`, sb);
+if (!html.includes('id="tab-dash"') || html.includes('id="green-board" onclick="openSessionModal()"')) {
+  throw new Error('Self-test 70 failed: desktop nav missing #tab-dash or #green-board still opens redundant session modal');
+}
 """
     _smoke_proc = subprocess.run(["node", "-", HTML_PATH], input=smoke_js, text=True, capture_output=True)
     if _smoke_proc.stdout:

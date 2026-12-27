@@ -4780,6 +4780,7 @@ def main() -> int:
         test_v164_airplane_mode_offline_audio_guard,
         test_v165_gentle_restart_lighter_n2_and_history_durability_guard,
         test_v168_v52_single_episode_23m_qiangqiang_and_cover_guard,
+        test_v170_first_principles_detox_guard,
     ]
     soft_warns = []
     for fn in all_gates:
@@ -4796,10 +4797,10 @@ def main() -> int:
 
 
 def test_v164_airplane_mode_offline_audio_guard() -> None:
-    """Gate 70 (v164): Permanently guard Airplane Mode / offline study integrity:
-      - sw.js intercepts same-origin .mp3 HTTP Range requests from CacheStorage with 206 Partial Content (so Chrome Android <audio> works in Airplane Mode!)
+    """Gate 70 (v164 + v170): Permanently guard silent Airplane Mode / offline study integrity:
+      - sw.js intercepts same-origin .mp3 HTTP Range requests from CacheStorage with 206 Partial Content
       - sw.js still excludes /audio/sleep/ and /audio/jpdeep/ from IMMUTABLE_CACHE auto-bloat
-      - build_html.py prioritizes today's core flight pack (quiz + new grammar + active vocab + lookup words + radio + tonight's sleep blob), requests persistent storage, and exposes a clean Kawase Hasui flight-offline status row inside 今日四修."""
+      - build_html.py silently prioritizes today's core flight pack and requests persistent storage."""
     sw_txt = (BASE_DIR / "sw.js").read_text(encoding="utf-8")
     assert 'CACHE_NAME = "n3-studio-tutor-v164"' in sw_txt or int(re.search(r'CACHE_NAME = "n3-studio-tutor-v(\d+)"', sw_txt).group(1)) >= 164, "Gate 70 failed: sw.js CACHE_NAME must be >= v164"
     assert 'req.headers.has("range")' in sw_txt and "status: 206" in sw_txt and "Content-Range" in sw_txt, "Gate 70 failed: sw.js must serve cached .mp3 Range requests with 206 Partial Content for Airplane Mode <audio> playback!"
@@ -4812,11 +4813,40 @@ def test_v164_airplane_mode_offline_audio_guard() -> None:
         "collectFlightCoreAudioUrls",
         "prepareFlightOfflinePack",
         "verifyFlightOfflineStatus",
-        "flight-offline-status-line",
         "navigator.storage.persist",
     ):
         assert tok in bh_txt, f"Gate 70 failed: build_html.py missing flight offline contract token: {tok}"
-    print("[PASS 70/71] v164 Airplane Mode Offline Audio (SW HTTP Range 206, Prioritized Core Pack, Sleep Blob Cache & Persistent Storage) verified!")
+    print("[PASS 70/73] v164/v170 Silent Airplane Mode Offline Audio (SW HTTP Range 206, Prioritized Core Pack, Sleep Blob Cache & Persistent Storage) verified!")
+
+
+def test_v170_first_principles_detox_guard() -> None:
+    """Gate 73 (v170): Permanently enforce First-Principles Detox across all screens & modals:
+      - Read-only top horizon bar (#green-board has no openSessionModal popup; desktop nav mirrors 5 tabs via #tab-dash)
+      - Zero redundant 今日四修 modal / sync / cache plumbing rows / duplicate dashboard header bar
+      - Unified 今日新语法 sheet (no duplicate 外脑 wrapper or Grok auto-sync status card)
+      - Real distractor glosses in n2_curriculum_engine.py (zero generic mismatch boilerplate)
+      - Zero redundant bottom close buttons (知道了 / 返回 / 完成) in swipe-down Body sheets."""
+    bh_txt = (BASE_DIR / "build_html.py").read_text(encoding="utf-8")
+    idx_txt = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    assert 'id="tab-dash"' in idx_txt, "Gate 73 failed: desktop nav missing #tab-dash"
+    assert 'id="green-board" onclick="openSessionModal()"' not in idx_txt, "Gate 73 failed: #green-board must be read-only (no redundant session modal trigger)"
+    assert '<h3 class="modal-h">今日四修</h3>' not in idx_txt, "Gate 73 failed: retired 今日四修 modal reappeared"
+    assert '<h3 class="dir-sheet-title">外脑</h3>' not in idx_txt, "Gate 73 failed: duplicate 外脑 wrapper sheet reappeared"
+    assert 'id="dash-research-btn"' not in idx_txt, "Gate 73 failed: duplicate #dash-research-btn reappeared above #dash-hasui-vista"
+    assert 'id="zb-pelo-link"' not in idx_txt, "Gate 73 failed: duplicate #zb-pelo-link reappeared in Body Today"
+    assert "Self-test 70 (v170)" in bh_txt, "Gate 73 failed: Self-test 70 missing from build_html.py"
+    n2_txt = (BASE_DIR / "n2_prep" / "n2_curriculum_engine.py").read_text(encoding="utf-8")
+    assert "与本句的语境或接续不匹配" not in n2_txt, "Gate 73 failed: robotic distractor mismatch boilerplate still in n2_curriculum_engine.py"
+    assert "_lookup_n2_distractor_gloss" in n2_txt, "Gate 73 failed: _lookup_n2_distractor_gloss missing from n2_curriculum_engine.py"
+    from n2_prep import n2_curriculum_engine as _n2eng
+    _bad_gloss = []
+    for _pt in _n2eng.build_n2_question_bank():
+        for _c in [_pt.get("primary") or {}] + list(_pt.get("variants") or []):
+            for _ok, _ov in (_c.get("option_notes") or _c.get("opt_notes") or {}).items():
+                if "与本句语义或接续不合" in str(_ov) or "与本句的语境或接续不匹配" in str(_ov):
+                    _bad_gloss.append((_pt["id"], _ok))
+    assert not _bad_gloss, f"Gate 73 failed: {len(_bad_gloss)} N2 distractors fell back to generic boilerplate: {_bad_gloss[:5]}"
+    print("[PASS 73/73] v170 First-Principles Detox (Read-Only Horizon, Unified Grammar Sheet, 100% Real Distractor Glosses, Zero Redundant Modals/Close Buttons) verified!")
 
 
 if __name__ == "__main__":

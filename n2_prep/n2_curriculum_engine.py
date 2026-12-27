@@ -777,6 +777,52 @@ def _pick_n2_distractors(answer: str, family: str, all_items: list[dict]) -> lis
     return out[:3]
 
 
+_N2_POOL_GLOSS_EXTRA: dict[str, str] = {
+    "限りは": "只要某种状态还持续着，就一直成立",
+    "を中心にして": "以……为中心开展或构成",
+    "をもとにして": "以……为基础或素材创作/制定",
+    "つつも": "虽然心里知道/做着A，却还是B（带自责或无奈）",
+    "きる": "彻底做完、做到尽头（接动词ます形）",
+    "次第だ": "取决于……，或正式说明事情经过",
+    "次第では": "视情况而定，结果可能不同",
+    "うえに": "而且、再加上（叠加同类评价）",
+    "はもちろん": "A就更不用说了，连B也如此",
+    "以上は": "既然已经……，就理应/必须……",
+    "上は": "既然已经决定了/成了事实，就必须……",
+    "に決まっている": "肯定、毫无疑问（说话人强烈主观断定）",
+    "はずがない": "按道理绝不可能……",
+}
+_N2_GLOSS_CACHE: dict[str, str] | None = None
+
+
+def _lookup_n2_distractor_gloss(surface: str, all_items: list[dict]) -> str:
+    global _N2_GLOSS_CACHE
+    if _N2_GLOSS_CACHE is None:
+        m: dict[str, str] = dict(_N2_POOL_GLOSS_EXTRA)
+        for g in all_items:
+            soul = _clean_text(str(g.get("soul_meaning") or g.get("soul") or "")).replace("—", "，").strip()
+            if not soul:
+                continue
+            for part in re.split(r"\s*[/／]\s*", str(g.get("point") or "")):
+                k = re.sub(r"[〜～]", "", part).strip()
+                k_plain = re.sub(r"[（(][^）)]*[）)]", "", k).strip()
+                k_with_opt = k.replace("（", "").replace("）", "").replace("(", "").replace(")", "").strip()
+                for kk in (k, k_plain, k_with_opt):
+                    if kk and kk not in m:
+                        m[kk] = soul
+        _N2_GLOSS_CACHE = m
+    s = str(surface or "").strip()
+    if s in _N2_GLOSS_CACHE:
+        return _N2_GLOSS_CACHE[s]
+    s_clean = re.sub(r"^[〜～]+", "", s).strip()
+    if s_clean in _N2_GLOSS_CACHE:
+        return _N2_GLOSS_CACHE[s_clean]
+    for k, v in _N2_GLOSS_CACHE.items():
+        if len(k) >= 3 and (s_clean.endswith(k) or k.endswith(s_clean)):
+            return v
+    return ""
+
+
 # Explicit exact blank spans for inflected / paired N2 syllabus points so 100% of N2 cards blank cleanly with zero spoilers
 _N2_EXPLICIT_BLANK_SPANS: dict[str, tuple[str, bool]] = {
     "N2G-028": ("一方で", False),
@@ -903,9 +949,10 @@ def build_n2_question_bank() -> list[dict[str, Any]]:
                             ans = first_clause
             distractors = _pick_n2_distractors(ans, fam, N2_GRAMMAR_SYLLABUS)
             choices = [ans] + distractors
-            opt_notes = {ans: f"本题语境正是「{pt}」：{soul}"}
+            opt_notes = {ans: (f"接续：{conn}" if conn else soul)}
             for d in distractors:
-                opt_notes[d] = f"「{d}」与本句的语境或接续不匹配，此处须用「{ans}」。"
+                gloss = _lookup_n2_distractor_gloss(d, N2_GRAMMAR_SYLLABUS)
+                opt_notes[d] = gloss if gloss else f"「{d}」与本句语义或接续不合"
             prim_raw = {
                 "id": gid,
                 "prompt": prompt,
