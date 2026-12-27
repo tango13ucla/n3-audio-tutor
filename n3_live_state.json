@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 00:23 PT",
+  "updated_at": "2026-12-27 02:02 PT",
   "exam_date": "2027-07-04",
   "days_left": 190,
   "target_score": "120+ / 180",
@@ -72,15 +72,15 @@
       "core136": 136,
       "extra": 11,
       "counts": {
-        "green": 63,
-        "yellow": 62,
-        "orange": 0,
-        "red": 31,
+        "green": 60,
+        "yellow": 66,
+        "orange": 1,
+        "red": 29,
         "gray": 0
       },
-      "green": 63,
-      "yellow": 64,
-      "orange": 0,
+      "green": 60,
+      "yellow": 66,
+      "orange": 1,
       "red": 29,
       "gray": 0
     },
@@ -89,10 +89,10 @@
       "core_n3_total": 167,
       "basic_total": 83,
       "counts": {
-        "green": 19,
-        "yellow": 36,
+        "green": 15,
+        "yellow": 44,
         "orange": 0,
-        "red": 4,
+        "red": 0,
         "gray": 191
       },
       "core_counts": {
@@ -101,8 +101,8 @@
         "orange": 1,
         "red": 10
       },
-      "green": 19,
-      "yellow": 40,
+      "green": 15,
+      "yellow": 44,
       "orange": 0,
       "red": 0,
       "gray": 191
@@ -111,16 +111,16 @@
       "total_all": 403,
       "core165_total": 170,
       "counts": {
-        "green": 29,
-        "yellow": 30,
+        "green": 27,
+        "yellow": 35,
         "orange": 0,
-        "red": 9,
-        "gray": 335
+        "red": 8,
+        "gray": 349
       },
-      "green": 29,
-      "yellow": 31,
+      "green": 27,
+      "yellow": 35,
       "orange": 0,
-      "red": 10,
+      "red": 8,
       "gray": 349,
       "total": 419
     },
@@ -130,14 +130,14 @@
       "multi_source_core": 409,
       "active_tracked": 52,
       "counts": {
-        "green": 74,
-        "yellow": 54,
+        "green": 69,
+        "yellow": 58,
         "orange": 0,
-        "red": 5,
+        "red": 68,
         "gray": 0
       },
-      "green": 74,
-      "yellow": 53,
+      "green": 69,
+      "yellow": 58,
       "red": 68,
       "total": 195,
       "orange": 0,
@@ -149,7 +149,14 @@
       "orange": 0,
       "red": 15,
       "gray": 109,
-      "total": 190
+      "total": 190,
+      "counts": {
+        "green": 16,
+        "yellow": 50,
+        "orange": 0,
+        "red": 15,
+        "gray": 109
+      }
     }
   },
   "grammar_points": [
@@ -163,19 +170,19 @@
       "history": "Q105(10-20)E Q217(10-22)✅ Q313(10-23)✅ 10-25〜かけている❌(选ことにする)",
       "note": "G025❌→G035(10-27)✅ 回到初步，待牢固确认",
       "exam_alert": "",
-      "streak": 1,
-      "last_ok_date": "20261130",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261129",
       "audit_verdict": "confuse",
       "audit_date": "20261126",
       "audit_ts": 1795760549,
       "fsrs": {
-        "s": 1.44,
-        "d": 6.82,
-        "reps": 2,
+        "s": 2.52,
+        "d": 6.48,
+        "reps": 3,
         "lapses": 2,
-        "last_review": "20261130",
-        "due": "20261202"
+        "last_review": "20261114",
+        "due": "20261117"
       }
     },
     {
@@ -190,17 +197,17 @@
       "exam_alert": "课堂实错(8/29 课上)：第一人称单次动作误用遠慮がちに聞きます❌（がち表多次负面倾向，单次拘谨用遠慮して/控えめに✅）",
       "streak": 1,
       "last_ok_date": "20261130",
-      "last_ng_date": "20261126",
+      "last_ng_date": "20261114",
       "audit_verdict": "confuse",
       "audit_date": "20261124",
       "audit_ts": 1795590516,
       "fsrs": {
-        "s": 3.2,
-        "d": 5.0,
-        "reps": 1,
-        "lapses": 1,
-        "last_review": "20261130",
-        "due": "20261204"
+        "s": 0.95,
+        "d": 6.84,
+        "reps": 4,
+        "lapses": 3,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -289,17 +296,17 @@
       "note": "初步",
       "exam_alert": "",
       "streak": 3,
-      "last_ok_date": "20261125",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261120",
       "audit_verdict": "passive",
       "audit_date": "20261124",
       "audit_ts": 1795590555,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261125",
+        "last_review": "20261114",
         "due": "20261210"
       }
     },
@@ -463,18 +470,18 @@
       "note": "初步",
       "exam_alert": "⚠️ 模考2 Q8实错 + 曾被语法Bot误判N2屏蔽",
       "streak": 0,
-      "last_ok_date": "20261115",
-      "last_ng_date": "20261201",
+      "last_ok_date": "20261113",
+      "last_ng_date": "20261114",
       "audit_verdict": "blank",
       "audit_date": "20261124",
       "audit_ts": 1795590544,
       "fsrs": {
         "s": 0.6,
-        "d": 8.02,
-        "reps": 2,
-        "lapses": 3,
-        "last_review": "20261201",
-        "due": "20261202"
+        "d": 8.34,
+        "reps": 4,
+        "lapses": 4,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -512,19 +519,19 @@
       "history": "Q012(10-18)E Q055(10-19)✅ Q163(10-21)✅ Q204(10-22)✅",
       "note": "牢固",
       "exam_alert": "",
-      "streak": 1,
-      "last_ok_date": "20261129",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261126",
       "audit_verdict": "blank",
       "audit_date": "20261126",
       "audit_ts": 1795760603,
       "fsrs": {
-        "s": 3.2,
-        "d": 5.0,
-        "reps": 1,
+        "s": 5.6,
+        "d": 4.84,
+        "reps": 2,
         "lapses": 1,
-        "last_review": "20261129",
-        "due": "20261203"
+        "last_review": "20261114",
+        "due": "20261121"
       }
     },
     {
@@ -563,18 +570,18 @@
       "note": "初步",
       "exam_alert": "⚠️ 曾被语法Bot误判N2屏蔽",
       "streak": 3,
-      "last_ok_date": "20261124",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261123",
       "audit_verdict": "passive",
       "audit_date": "20261124",
       "audit_ts": 1795590242,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261124",
-        "due": "20261209"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -588,17 +595,17 @@
       "note": "牢固(10-18→10-25,7 天)",
       "exam_alert": "",
       "streak": 3,
-      "last_ok_date": "20261126",
+      "last_ok_date": "20261114",
       "audit_verdict": "instinct",
       "audit_date": "20261126",
       "audit_ts": 1795760441,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -612,17 +619,17 @@
       "note": "初步",
       "exam_alert": "课堂实错(8/29 课上)：漏掉形式名词こと说成行きますになった❌ → 行くことになりました✅",
       "streak": 3,
-      "last_ok_date": "20261126",
+      "last_ok_date": "20261114",
       "audit_verdict": "instinct",
       "audit_date": "20261126",
       "audit_ts": 1795760452,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -661,17 +668,17 @@
       "note": "G029❌→G034❌→G040✅→11-09正式D1-2✅(选「还是要考」)→11-12快速✅",
       "exam_alert": "",
       "streak": 3,
-      "last_ok_date": "20261201",
+      "last_ok_date": "20261114",
       "audit_verdict": "passive",
       "audit_date": "20261126",
       "audit_ts": 1795760644,
       "fsrs": {
-        "s": 14.98,
-        "d": 5.02,
-        "reps": 3,
+        "s": 26.21,
+        "d": 4.86,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261201",
-        "due": "20261220"
+        "last_review": "20261114",
+        "due": "20261217"
       }
     },
     {
@@ -709,19 +716,19 @@
       "history": "Q124(10-21)E Q184(10-22)E Q209(10-22)✅ Q373(10-23)✅？ 10-25✅",
       "note": "牢固(10-22→10-25,3 天;两端均干净 ✅)",
       "exam_alert": "🔥 模考2 Q13实错 + 多次把にしたがって误选为它",
-      "streak": 1,
-      "last_ok_date": "20261129",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261126",
       "audit_verdict": "confuse",
       "audit_date": "20261126",
       "audit_ts": 1795760514,
       "fsrs": {
-        "s": 3.2,
-        "d": 5.0,
-        "reps": 1,
+        "s": 5.6,
+        "d": 4.84,
+        "reps": 2,
         "lapses": 1,
-        "last_review": "20261129",
-        "due": "20261203"
+        "last_review": "20261114",
+        "due": "20261121"
       }
     },
     {
@@ -810,17 +817,17 @@
       "exam_alert": "🔥 Bunpro模考2四度牵涉头号混淆磁铁",
       "streak": 1,
       "last_ok_date": "20261129",
-      "last_ng_date": "20261125",
+      "last_ng_date": "20261114",
       "audit_verdict": "confuse",
       "audit_date": "20261125",
       "audit_ts": 1795678311,
       "fsrs": {
-        "s": 3.2,
-        "d": 5.0,
-        "reps": 1,
-        "lapses": 1,
-        "last_review": "20261129",
-        "due": "20261203"
+        "s": 0.65,
+        "d": 6.97,
+        "reps": 3,
+        "lapses": 3,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -879,23 +886,23 @@
       "pool": "核心136点",
       "family": "7. 限定・強調・添加",
       "meaning": "光是、净是",
-      "status": "yellow",
+      "status": "green",
       "history": "Q146(10-21)E Q186(10-22)✅ Q300(10-23)E Q310(10-23)✅？",
       "note": "初步",
       "exam_alert": "",
-      "streak": 2,
-      "last_ok_date": "20261128",
+      "streak": 3,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261126",
       "audit_verdict": "confuse",
       "audit_date": "20261126",
       "audit_ts": 1795760653,
       "fsrs": {
-        "s": 5.6,
-        "d": 4.84,
-        "reps": 2,
+        "s": 9.8,
+        "d": 4.69,
+        "reps": 3,
         "lapses": 1,
-        "last_review": "20261128",
-        "due": "20261205"
+        "last_review": "20261114",
+        "due": "20261126"
       }
     },
     {
@@ -934,18 +941,18 @@
       "note": "答错退出",
       "exam_alert": "⚠️ 模考2 Q17实错 + 曾被语法Bot误判N2屏蔽",
       "streak": 3,
-      "last_ok_date": "20261124",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261115",
       "audit_verdict": "instinct",
       "audit_date": "20261124",
       "audit_ts": 1795590525,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 36.75,
+        "d": 4.05,
+        "reps": 5,
         "lapses": 0,
-        "last_review": "20261124",
-        "due": "20261209"
+        "last_review": "20261114",
+        "due": "20261230"
       }
     },
     {
@@ -1039,12 +1046,12 @@
       "audit_date": "20261126",
       "audit_ts": 1795760611,
       "fsrs": {
-        "s": 14.52,
-        "d": 5.02,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261130",
-        "due": "20261218"
+        "s": 2.93,
+        "d": 6.05,
+        "reps": 4,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -1156,17 +1163,17 @@
       "note": "牢固",
       "exam_alert": "",
       "streak": 3,
-      "last_ok_date": "20261126",
+      "last_ok_date": "20261114",
       "audit_verdict": "instinct",
       "audit_date": "20261126",
       "audit_ts": 1795760469,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -1354,17 +1361,17 @@
       "exam_alert": "⚠️ 曾被语法Bot误判N2屏蔽",
       "streak": 2,
       "last_ok_date": "20261202",
-      "last_ng_date": "20261126",
+      "last_ng_date": "20261114",
       "audit_verdict": "blank",
       "audit_date": "20261125",
       "audit_ts": 1795675947,
       "fsrs": {
-        "s": 1.29,
-        "d": 7.56,
-        "reps": 3,
-        "lapses": 3,
-        "last_review": "20261127",
-        "due": "20261129"
+        "s": 0.6,
+        "d": 8.34,
+        "reps": 4,
+        "lapses": 4,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -1796,19 +1803,19 @@
       "history": "Q351(10-23)✅？",
       "note": "初步",
       "exam_alert": "",
-      "streak": 1,
-      "last_ok_date": "20261201",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261130",
       "audit_verdict": "confuse",
       "audit_date": "20261124",
       "audit_ts": 1795590247,
       "fsrs": {
-        "s": 1.29,
-        "d": 7.56,
-        "reps": 3,
+        "s": 2.26,
+        "d": 7.14,
+        "reps": 4,
         "lapses": 3,
-        "last_review": "20261201",
-        "due": "20261203"
+        "last_review": "20261114",
+        "due": "20261117"
       }
     },
     {
@@ -1822,17 +1829,17 @@
       "note": "G026❌(选うちに)→G037(10-27)✅→11-08快速✅ 初步掌握",
       "exam_alert": "",
       "streak": 3,
-      "last_ok_date": "20261127",
+      "last_ok_date": "20261114",
       "audit_verdict": "passive",
       "audit_date": "20261126",
       "audit_ts": 1795760524,
       "fsrs": {
-        "s": 21.89,
-        "d": 4.86,
-        "reps": 4,
+        "s": 38.31,
+        "d": 4.71,
+        "reps": 5,
         "lapses": 0,
-        "last_review": "20261127",
-        "due": "20261224"
+        "last_review": "20261114",
+        "due": "20270101"
       }
     },
     {
@@ -1919,17 +1926,17 @@
       "note": "G157❌(选はずがない)→11-10正式D1-1✅(标「不用再考了」牢固，11-24抽查)",
       "exam_alert": "",
       "streak": 3,
-      "last_ok_date": "20261130",
+      "last_ok_date": "20261114",
       "audit_verdict": "instinct",
       "audit_date": "20261126",
       "audit_ts": 1795760456,
       "fsrs": {
-        "s": 36.75,
-        "d": 4.05,
-        "reps": 5,
+        "s": 64.31,
+        "d": 3.98,
+        "reps": 6,
         "lapses": 0,
-        "last_review": "20261130",
-        "due": "20270115"
+        "last_review": "20261114",
+        "due": "20270202"
       }
     },
     {
@@ -2086,23 +2093,23 @@
       "pool": "核心136点",
       "family": "6. 原因・理由・根拠",
       "meaning": "由于/通过(手段)",
-      "status": "yellow",
+      "status": "green",
       "history": "Q029(10-18)✅ 10-25❌(不知道)",
       "note": "10-25❌→G168(11-08)❌(选にとって)→11-09正式✅(选「还是要考」)→11-12快速✅",
       "exam_alert": "",
-      "streak": 2,
-      "last_ok_date": "20261129",
+      "streak": 3,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261124",
       "audit_verdict": "confuse",
       "audit_date": "20261124",
       "audit_ts": 1795590250,
       "fsrs": {
-        "s": 5.4,
-        "d": 5.02,
-        "reps": 2,
+        "s": 9.45,
+        "d": 4.86,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "20261129",
-        "due": "20261206"
+        "last_review": "20261114",
+        "due": "20261126"
       }
     },
     {
@@ -2282,23 +2289,23 @@
       "pool": "核心136点",
       "family": "3. 判断・推量・道理・決定",
       "meaning": "应该、按理说会",
-      "status": "green",
+      "status": "yellow",
       "history": "Q129(10-21)✅ Q436(10-25)✅ G004(10-25)✅ (困らない题 はずだ 也通,作废)",
       "note": "初步(10-28 前后间隔拉长抽查一次;不算牢固)",
       "exam_alert": "课堂实错(6/28 课上)：想说『按理说有…但』顺嘴滑成否定はずない❌，肯定预期转折用〜はずなんですが✅",
-      "streak": 3,
-      "last_ok_date": "20261124",
-      "last_ng_date": "20261118",
+      "streak": 1,
+      "last_ok_date": "20261120",
+      "last_ng_date": "20261114",
       "audit_verdict": "instinct",
       "audit_date": "20261124",
       "audit_ts": 1795590530,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261124",
-        "due": "20261209"
+        "s": 2.83,
+        "d": 5.31,
+        "reps": 4,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -2312,17 +2319,17 @@
       "note": "G118✅→11-09正式D5-2✅(选「还是要考」)",
       "exam_alert": "",
       "streak": 3,
-      "last_ok_date": "20261201",
+      "last_ok_date": "20261114",
       "audit_verdict": "passive",
       "audit_date": "20261126",
       "audit_ts": 1795760477,
       "fsrs": {
-        "s": 14.98,
-        "d": 5.02,
-        "reps": 3,
+        "s": 26.21,
+        "d": 4.86,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261201",
-        "due": "20261220"
+        "last_review": "20261114",
+        "due": "20261217"
       }
     },
     {
@@ -2360,17 +2367,17 @@
       "note": "答错退出",
       "exam_alert": "",
       "streak": 3,
-      "last_ok_date": "20261126",
+      "last_ok_date": "20261114",
       "audit_verdict": "passive",
       "audit_date": "20261125",
       "audit_ts": 1795678354,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -2621,7 +2628,7 @@
       "note": "初步",
       "exam_alert": "课堂实错(8/23 & 9/12 课上)：传闻らしい前误加と/だ（あるとらしい❌ / 便利だらしい❌ → あるらしい / 便利らしい✅）",
       "streak": 3,
-      "last_ok_date": "20261126",
+      "last_ok_date": "20261114",
       "tier": "yellow",
       "mstate": "wip2:20261115",
       "last_pass_date": "20261115",
@@ -2630,12 +2637,12 @@
       "audit_date": "20261126",
       "audit_ts": 1795760429,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -2673,18 +2680,18 @@
       "history": "Q039(10-18)✅",
       "note": "G111(11-03)✅ → G162(11-08)选「不知道」❌ 退出待复考",
       "exam_alert": "课堂实错(6/20 & 6/28 课上)：名词/な形容词接わけだ漏掉な（ダメわけだ❌ → ダメなわけだ✅）",
-      "streak": 1,
-      "last_ok_date": "20261127",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "audit_verdict": "instinct",
       "audit_date": "20261126",
       "audit_ts": 1795760461,
       "fsrs": {
-        "s": 4.95,
-        "d": 5.12,
-        "reps": 5,
+        "s": 8.66,
+        "d": 4.95,
+        "reps": 6,
         "lapses": 1,
-        "last_review": "20261127",
-        "due": "20261203"
+        "last_review": "20261114",
+        "due": "20261125"
       },
       "last_ng_date": "20261126"
     },
@@ -2892,23 +2899,23 @@
       "pool": "核心136点",
       "family": "10. 対象・立場・条件・その他",
       "meaning": "(性质上)适合,向きだ/向きの",
-      "status": "green",
+      "status": "red",
       "history": "Q279(10-23)❌ Q303(10-23)✅？ Q344(10-23)E",
       "note": "答错退出",
       "exam_alert": "模考2 Q12 向け/向き混淆",
-      "streak": 3,
+      "streak": 0,
       "last_ng_date": "20261114",
       "last_ok_date": "20261126",
       "audit_verdict": "instinct",
       "audit_date": "20261126",
       "audit_ts": 1795760526,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "s": 2.83,
+        "d": 5.31,
+        "reps": 4,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3083,8 +3090,8 @@
       "history": "Q357(10-23)✅？",
       "note": "初步",
       "exam_alert": "",
-      "streak": 1,
-      "last_ok_date": "20261129",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "sub_audits": {
         "G-117a": {
           "verdict": "passive",
@@ -3110,12 +3117,12 @@
       "audit_ts": 1795678389,
       "last_ng_date": "20261125",
       "fsrs": {
-        "s": 3.2,
-        "d": 5.0,
-        "reps": 1,
+        "s": 5.6,
+        "d": 4.84,
+        "reps": 2,
         "lapses": 1,
-        "last_review": "20261129",
-        "due": "20261203"
+        "last_review": "20261114",
+        "due": "20261121"
       }
     },
     {
@@ -3228,19 +3235,19 @@
       "history": "Q013(10-18)❌ Q062(10-19)E Q090(10-20)E Q142(10-21)E Q151(10-21)✅ Q273(10-23)❌(原记 ✅？,按 digest e1 更正) Q360(10-23)✅？ Q380(10-24)✅ Q429(10-25)✅",
       "note": "初步(Q273 更正后连对最大间隔 2 天,不算牢固)",
       "exam_alert": "🔥 模考2 Q21实错（误选にしては）",
-      "streak": 1,
-      "last_ok_date": "20261201",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261130",
       "audit_verdict": "confuse",
       "audit_date": "20261126",
       "audit_ts": 1795760544,
       "fsrs": {
-        "s": 1.29,
-        "d": 7.56,
-        "reps": 3,
+        "s": 2.26,
+        "d": 7.14,
+        "reps": 4,
         "lapses": 3,
-        "last_review": "20261201",
-        "due": "20261203"
+        "last_review": "20261114",
+        "due": "20261117"
       }
     },
     {
@@ -3253,8 +3260,8 @@
       "history": "Q194(10-22)E Q230(10-22)E Q269(10-22)E Q422(10-24)E G005(10-25)✅",
       "note": "四连败后 11-09快速❌→11-09正式✅(选「还是要考」)→11-10快速✅",
       "exam_alert": "🔥 模考2 Q23实错（误选ぎみ）",
-      "streak": 1,
-      "last_ok_date": "20261129",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "tier": "yellow",
       "mstate": "wip2:20261115",
       "last_pass_date": "20261115",
@@ -3263,12 +3270,12 @@
       "audit_date": "20261126",
       "audit_ts": 1795760565,
       "fsrs": {
-        "s": 3.2,
-        "d": 5.0,
-        "reps": 1,
+        "s": 5.6,
+        "d": 4.84,
+        "reps": 2,
         "lapses": 1,
-        "last_review": "20261129",
-        "due": "20261203"
+        "last_review": "20261114",
+        "due": "20261121"
       }
     },
     {
@@ -3307,18 +3314,18 @@
       "note": "答错退出",
       "exam_alert": "",
       "streak": 1,
-      "last_ng_date": "20261126",
+      "last_ng_date": "20261114",
       "last_ok_date": "20261129",
       "audit_verdict": "confuse",
       "audit_date": "20261126",
       "audit_ts": 1795760472,
       "fsrs": {
-        "s": 3.2,
-        "d": 5.0,
-        "reps": 1,
-        "lapses": 1,
-        "last_review": "20261129",
-        "due": "20261203"
+        "s": 1.44,
+        "d": 6.04,
+        "reps": 2,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3331,8 +3338,8 @@
       "history": "Q348(10-23)E",
       "note": "答错退出",
       "exam_alert": "",
-      "streak": 1,
-      "last_ok_date": "20261130",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "sub_audits": {
         "G-124a": {
           "verdict": "confuse",
@@ -3352,12 +3359,12 @@
       "audit_date": "20261126",
       "audit_ts": 1795760483,
       "fsrs": {
-        "s": 1.44,
-        "d": 6.82,
-        "reps": 2,
+        "s": 2.52,
+        "d": 6.48,
+        "reps": 3,
         "lapses": 2,
-        "last_review": "20261130",
-        "due": "20261202"
+        "last_review": "20261114",
+        "due": "20261117"
       }
     },
     {
@@ -3366,12 +3373,12 @@
       "pool": "核心136点",
       "family": "1. 授受・敬語・依頼",
       "meaning": "授受(くれる 的箭头指向说话人)",
-      "status": "green",
+      "status": "yellow",
       "history": "Q349(10-23)❌ G016(10-25)❌(选あげた) G024(10-26)✅",
       "note": "G024✅ → 11-12快速Q1「请老师教了我」误选「先生に教えてくれた」❌ 从初步扣除，头号急补！",
       "exam_alert": "",
-      "streak": 3,
-      "last_ok_date": "20261126",
+      "streak": 1,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261113",
       "sub_audits": {
         "G-125a": {
@@ -3391,12 +3398,12 @@
       "audit_date": "20261126",
       "audit_ts": 1795760541,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "s": 1.05,
+        "d": 8.81,
+        "reps": 10,
+        "lapses": 6,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3430,23 +3437,23 @@
       "pool": "核心136点",
       "family": "2. 時間・局面・順序",
       "meaning": "正要……",
-      "status": "yellow",
+      "status": "green",
       "history": "Q333(10-23)E G017(10-25)❌",
       "note": "G022❌→G033❌→G039✅→11-09正式✅(还是要考) → 11-12快速Q2「〜たところだ」误选「正要」❌ 扣除，头号急补！",
       "exam_alert": "",
-      "streak": 1,
-      "last_ok_date": "20261129",
+      "streak": 3,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261125",
       "audit_verdict": "confuse",
       "audit_date": "20261125",
       "audit_ts": 1795676043,
       "fsrs": {
-        "s": 3.2,
-        "d": 5.0,
-        "reps": 1,
+        "s": 9.8,
+        "d": 4.69,
+        "reps": 3,
         "lapses": 1,
-        "last_review": "20261129",
-        "due": "20261203"
+        "last_review": "20261114",
+        "due": "20261126"
       }
     },
     {
@@ -3461,17 +3468,17 @@
       "exam_alert": "",
       "streak": 3,
       "last_ok_date": "20261129",
-      "last_ng_date": "20261115",
+      "last_ng_date": "20261114",
       "audit_verdict": "passive",
       "audit_date": "20261126",
       "audit_ts": 1795760532,
       "fsrs": {
-        "s": 14.05,
-        "d": 5.02,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261129",
-        "due": "20261216"
+        "s": 3.54,
+        "d": 5.91,
+        "reps": 5,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3486,17 +3493,17 @@
       "exam_alert": "⚠️ 曾被语法Bot误判N2屏蔽",
       "streak": 0,
       "last_ok_date": "20261114",
-      "last_ng_date": "20261130",
+      "last_ng_date": "20261114",
       "audit_verdict": "confuse",
       "audit_date": "20261125",
       "audit_ts": 1795676029,
       "fsrs": {
         "s": 0.6,
-        "d": 8.75,
-        "reps": 3,
-        "lapses": 4,
-        "last_review": "20261130",
-        "due": "20261201"
+        "d": 9.41,
+        "reps": 4,
+        "lapses": 5,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3505,23 +3512,23 @@
       "pool": "核心136点",
       "family": "7. 限定・強調・添加",
       "meaning": "……之类(出乎意料)",
-      "status": "green",
+      "status": "yellow",
       "history": "Q268(10-22)E Q365(10-23)E",
       "note": "答错退出",
       "exam_alert": "",
-      "streak": 3,
+      "streak": 2,
       "last_ng_date": "20261114",
-      "last_ok_date": "20261126",
+      "last_ok_date": "20261118",
       "audit_verdict": "instinct",
       "audit_date": "20261126",
       "audit_ts": 1795760659,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "s": 1.27,
+        "d": 6.31,
+        "reps": 5,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3560,17 +3567,17 @@
       "exam_alert": "",
       "streak": 1,
       "last_ok_date": "20261201",
-      "last_ng_date": "20261129",
+      "last_ng_date": "20261114",
       "audit_verdict": "passive",
       "audit_date": "20261125",
       "audit_ts": 1795676084,
       "fsrs": {
-        "s": 3.49,
-        "d": 5.93,
-        "reps": 4,
-        "lapses": 1,
-        "last_review": "20261201",
-        "due": "20261205"
+        "s": 0.71,
+        "d": 7.72,
+        "reps": 6,
+        "lapses": 3,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3583,19 +3590,19 @@
       "history": "Q285(10-23)E Q293(10-23)E Q384(10-24)✅？",
       "note": "初步",
       "exam_alert": "",
-      "streak": 1,
-      "last_ok_date": "20261125",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261124",
       "audit_verdict": "confuse",
       "audit_date": "20261124",
       "audit_ts": 1795590562,
       "fsrs": {
-        "s": 1.8,
-        "d": 5.2,
-        "reps": 1,
+        "s": 3.15,
+        "d": 5.02,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "20261125",
-        "due": "20261127"
+        "last_review": "20261114",
+        "due": "20261118"
       }
     },
     {
@@ -3604,23 +3611,23 @@
       "pool": "核心136点",
       "family": "8. 伝聞・様態・傾向",
       "meaning": "听说,接原形;接词干则是様態",
-      "status": "green",
+      "status": "yellow",
       "history": "Q353(10-23)❌",
       "note": "答错退出",
       "exam_alert": "",
-      "streak": 3,
-      "last_ok_date": "20261126",
-      "last_ng_date": "20261115",
+      "streak": 2,
+      "last_ok_date": "20261117",
+      "last_ng_date": "20261114",
       "audit_verdict": "instinct",
       "audit_date": "20261126",
       "audit_ts": 1795760432,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "s": 1.27,
+        "d": 6.31,
+        "reps": 5,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3635,17 +3642,17 @@
       "exam_alert": "",
       "streak": 1,
       "last_ok_date": "20261130",
-      "last_ng_date": "20261123",
+      "last_ng_date": "20261114",
       "audit_verdict": "confuse",
       "audit_date": "20261123",
       "audit_ts": 1795503383,
       "fsrs": {
-        "s": 3.2,
-        "d": 5.0,
-        "reps": 1,
-        "lapses": 1,
-        "last_review": "20261130",
-        "due": "20261204"
+        "s": 2.11,
+        "d": 5.89,
+        "reps": 3,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3689,13 +3696,14 @@
       "audit_date": "20261126",
       "audit_ts": 1795760466,
       "fsrs": {
-        "s": 14.05,
-        "d": 5.02,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261129",
-        "due": "20261216"
-      }
+        "s": 2.89,
+        "d": 6.05,
+        "reps": 4,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
+      },
+      "last_ng_date": "20261114"
     },
     {
       "id": "GX-02",
@@ -3703,23 +3711,23 @@
       "pool": "真题补漏11点",
       "family": "9. アスペクト・感情強制・否定呼応",
       "meaning": "一直开着/放任不管（维持某状态不收拾）",
-      "status": "green",
+      "status": "yellow",
       "history": "G020✅→11-09快速Q17不知道❌→11-10快速✅",
       "note": "11-09快速答不知道从初步扣除，待正式句子题收复",
       "exam_alert": "",
-      "streak": 3,
-      "last_ok_date": "20261126",
+      "streak": 2,
+      "last_ok_date": "20261124",
       "last_ng_date": "20261114",
       "audit_verdict": "instinct",
       "audit_date": "20261126",
       "audit_ts": 1795760594,
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "s": 2.83,
+        "d": 5.31,
+        "reps": 4,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3808,17 +3816,17 @@
       "exam_alert": "",
       "streak": 1,
       "last_ok_date": "20261126",
-      "last_ng_date": "20261125",
+      "last_ng_date": "20261114",
       "audit_verdict": "confuse",
       "audit_date": "20261124",
       "audit_ts": 1795590566,
       "fsrs": {
-        "s": 1.8,
-        "d": 5.2,
-        "reps": 1,
-        "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261128"
+        "s": 0.6,
+        "d": 7.82,
+        "reps": 5,
+        "lapses": 3,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3833,17 +3841,17 @@
       "exam_alert": "",
       "streak": 0,
       "last_ok_date": "20261114",
-      "last_ng_date": "20261130",
+      "last_ng_date": "20261114",
       "audit_verdict": "passive",
       "audit_date": "20261124",
       "audit_ts": 1795590522,
       "fsrs": {
-        "s": 1.8,
-        "d": 6.21,
-        "reps": 3,
-        "lapses": 1,
-        "last_review": "20261130",
-        "due": "20261201"
+        "s": 0.6,
+        "d": 8.68,
+        "reps": 6,
+        "lapses": 4,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -3877,23 +3885,23 @@
       "pool": "真题补漏11点",
       "family": "3. 判断・推量・道理・決定",
       "meaning": "没必要……、用不着……（接ない形则为「也不是不」）",
-      "status": "red",
+      "status": "orange",
       "history": "G014✅→G114❌",
       "note": "11-03正式题G114答错，待复考区分「不必」与「ないことはない」",
       "exam_alert": "",
       "streak": 0,
-      "last_ok_date": "20261115",
-      "last_ng_date": "20261130",
+      "last_ok_date": "20261114",
+      "last_ng_date": "20261114",
       "audit_verdict": "confuse",
       "audit_date": "20261124",
       "audit_ts": 1795590539,
       "fsrs": {
         "s": 0.6,
-        "d": 7.2,
-        "reps": 1,
-        "lapses": 2,
-        "last_review": "20261130",
-        "due": "20261201"
+        "d": 8.44,
+        "reps": 4,
+        "lapses": 4,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -4675,18 +4683,18 @@
       "name": "五段动词 可能形（词尾え段＋る）",
       "example": "書く → 書ける",
       "tier": "core_n3",
-      "status": "green",
+      "status": "yellow",
       "note": "11-11 正式 読む→読める 误选「読めれる」(ら抜き混淆) ❌；11-12 快速复习✅ 待正式确认",
-      "streak": 3,
-      "last_ng_date": "20261116",
+      "streak": 2,
+      "last_ng_date": "20261114",
       "last_ok_date": "20261118",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261118",
-        "due": "20261203"
+        "s": 1.27,
+        "d": 6.31,
+        "reps": 5,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -4739,14 +4747,14 @@
       "status": "green",
       "note": "2026-11-13 23:15 Grok变形：对（快速题不问）",
       "streak": 3,
-      "last_ok_date": "20261118",
+      "last_ok_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261118",
-        "due": "20261203"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -4759,15 +4767,15 @@
       "status": "green",
       "note": "ら抜き言葉高频陷阱（来れる/読めれる连续踩坑）",
       "streak": 3,
-      "last_ng_date": "20261117",
+      "last_ng_date": "20261114",
       "last_ok_date": "20261124",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261124",
-        "due": "20261209"
+        "s": 1.27,
+        "d": 6.31,
+        "reps": 5,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -4877,18 +4885,18 @@
       "name": "五段动词 使役形（词尾あ段＋せる）",
       "example": "書く → 書かせる",
       "tier": "core_n3",
-      "status": "green",
+      "status": "yellow",
       "note": "课堂实错(8/22 & 9/13 课上)：向主管请假漏掉使役形说成休んでいただけませんか❌ → 休ませていただけませんか✅",
-      "streak": 3,
-      "last_ng_date": "20261116",
+      "streak": 2,
+      "last_ng_date": "20261114",
       "last_ok_date": "20261118",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261118",
-        "due": "20261203"
+        "s": 1.27,
+        "d": 6.31,
+        "reps": 5,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -5035,18 +5043,18 @@
       "name": "五段使役受身短形（〜される）与正式形",
       "example": "待たされる（短）＝待たせられる",
       "tier": "core_n3",
-      "status": "green",
+      "status": "yellow",
       "note": "课堂实错(8/23 & 9/13 课上)：話す词尾是す，使役受身绝不能缩成話さされる❌，只能说話させられた✅",
-      "streak": 3,
-      "last_ng_date": "20261115",
+      "streak": 2,
+      "last_ng_date": "20261114",
       "last_ok_date": "20261117",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261117",
-        "due": "20261202"
+        "s": 1.27,
+        "d": 6.31,
+        "reps": 5,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -6683,18 +6691,18 @@
       "name": "いる／行く／来る → いらっしゃる",
       "example": "先生はいらっしゃいますか",
       "tier": "core_n3",
-      "status": "yellow",
+      "status": "green",
       "note": "11-10 & 11-11 正式 いらっしゃる ✅ 两次均选「还是要考」",
-      "streak": 2,
-      "last_ok_date": "",
+      "streak": 3,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261124",
       "fsrs": {
-        "s": 4.0,
-        "d": 5.2,
-        "reps": 2,
+        "s": 7.0,
+        "d": 5.02,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "20261124",
-        "due": "20261129"
+        "last_review": "20261114",
+        "due": "20261123"
       }
     },
     {
@@ -6728,13 +6736,13 @@
       "status": "green",
       "note": "11-10 正式 召し上がる ✅(还是要考) → 11-12 快速误判为「谦让语」❌ 从初步扣除！",
       "streak": 3,
-      "last_ok_date": "20261125",
+      "last_ok_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261125",
+        "last_review": "20261114",
         "due": "20261210"
       }
     },
@@ -6932,18 +6940,18 @@
       "name": "見る → 拝見する",
       "example": "拝見します",
       "tier": "core_n3",
-      "status": "green",
+      "status": "yellow",
       "note": "未单测（待按考频抽检）",
-      "streak": 3,
-      "last_ng_date": "20261115",
-      "last_ok_date": "20261126",
+      "streak": 2,
+      "last_ng_date": "20261113",
+      "last_ok_date": "20261117",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "s": 4.95,
+        "d": 5.12,
+        "reps": 5,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261120"
       }
     },
     {
@@ -7582,16 +7590,16 @@
       "tier": "core_n3",
       "status": "yellow",
       "note": "2026-11-14 10:11 Grok变形：错（未问（答错不问））",
-      "streak": 1,
-      "last_ok_date": "20261130",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261129",
       "fsrs": {
-        "s": 1.44,
-        "d": 6.82,
-        "reps": 2,
+        "s": 2.52,
+        "d": 6.48,
+        "reps": 3,
         "lapses": 2,
-        "last_review": "20261130",
-        "due": "20261202"
+        "last_review": "20261114",
+        "due": "20261117"
       }
     },
     {
@@ -7604,16 +7612,16 @@
       "status": "green",
       "note": "2026-11-14 10:13 Grok变形：对（快速题不问）",
       "streak": 3,
-      "last_ok_date": "20261115",
+      "last_ok_date": "20261114",
       "mstate": "wip2:20261115",
       "last_pass_date": "20261115",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261115",
-        "due": "20261130"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -7645,15 +7653,15 @@
       "status": "green",
       "note": "11-13 17:05 快速复习「消す→消える」答对✅",
       "streak": 3,
-      "last_ok_date": "20261117",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261115",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261117",
-        "due": "20261202"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -7683,18 +7691,18 @@
       "name": "終わる ↔ 終える／終わらせる",
       "example": "会が終わる／仕事を終える",
       "tier": "core_n3",
-      "status": "green",
+      "status": "yellow",
       "note": "课堂实错(9/13 课上)：把『把手头工作做完』说成終わってから❌，有『仕事を』必用他动/使役『仕事を終わらせてから✅』",
-      "streak": 3,
+      "streak": 1,
       "last_ng_date": "20261114",
       "last_ok_date": "20261117",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261117",
-        "due": "20261202"
+        "s": 1.27,
+        "d": 6.31,
+        "reps": 5,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -8424,15 +8432,15 @@
       "status": "green",
       "note": "11-13 09:18 快速复习「落ちる→落とす」答对✅",
       "streak": 3,
-      "last_ok_date": "20261117",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261115",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261117",
-        "due": "20261202"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -9038,13 +9046,13 @@
       "status": "green",
       "note": "未测",
       "streak": 3,
-      "last_ok_date": "20261125",
+      "last_ok_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261125",
+        "last_review": "20261114",
         "due": "20261210"
       }
     },
@@ -9060,14 +9068,14 @@
       "status": "green",
       "note": "初步答对，待隔期语音确认",
       "streak": 3,
-      "last_ok_date": "20261115",
+      "last_ok_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261115",
-        "due": "20261130"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -9083,14 +9091,14 @@
       "note": "未测",
       "streak": 3,
       "last_ok_date": "20261125",
-      "last_ng_date": "20261118",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261125",
-        "due": "20261210"
+        "s": 2.83,
+        "d": 5.31,
+        "reps": 4,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -9105,15 +9113,15 @@
       "status": "yellow",
       "note": "未测",
       "streak": 2,
-      "last_ng_date": "20261121",
+      "last_ng_date": "20261114",
       "last_ok_date": "20261124",
       "fsrs": {
-        "s": 1.8,
-        "d": 5.2,
-        "reps": 1,
-        "lapses": 0,
-        "last_review": "20261124",
-        "due": "20261126"
+        "s": 0.81,
+        "d": 6.21,
+        "reps": 2,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -9125,18 +9133,18 @@
       "meaning": "浊音版てる",
       "trap": "でる易听成「出る」",
       "is_core165": true,
-      "status": "yellow",
+      "status": "green",
       "note": "未测",
-      "streak": 2,
-      "last_ok_date": "20261130",
+      "streak": 3,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261122",
       "fsrs": {
-        "s": 7.33,
-        "d": 5.02,
-        "reps": 2,
+        "s": 12.83,
+        "d": 4.86,
+        "reps": 3,
         "lapses": 0,
-        "last_review": "20261130",
-        "due": "20261209"
+        "last_review": "20261114",
+        "due": "20261130"
       }
     },
     {
@@ -9150,16 +9158,16 @@
       "is_core165": true,
       "status": "yellow",
       "note": "未测",
-      "streak": 1,
-      "last_ok_date": "20261126",
+      "streak": 2,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261125",
       "fsrs": {
-        "s": 1.8,
-        "d": 5.2,
-        "reps": 1,
+        "s": 3.15,
+        "d": 5.02,
+        "reps": 2,
         "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261128"
+        "last_review": "20261114",
+        "due": "20261118"
       }
     },
     {
@@ -9175,14 +9183,14 @@
       "note": "快速/微题最新答错（依赖句的关键动作就在这里，听漏则答错）",
       "streak": 3,
       "last_ok_date": "20261125",
-      "last_ng_date": "20261122",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 4.0,
-        "d": 5.2,
-        "reps": 2,
-        "lapses": 0,
-        "last_review": "20261125",
-        "due": "20261130"
+        "s": 0.81,
+        "d": 7.12,
+        "reps": 4,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -9218,15 +9226,15 @@
       "status": "red",
       "note": "未测",
       "streak": 0,
-      "last_ng_date": "20261207",
+      "last_ng_date": "20261114",
       "last_ok_date": "20261125",
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 11,
-        "lapses": 10,
-        "last_review": "20261207",
-        "due": "20261208"
+        "reps": 12,
+        "lapses": 11,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -9238,18 +9246,18 @@
       "meaning": "已经…了(遗憾)",
       "trap": "听成「〜ちゃ」或漏掉完了",
       "is_core165": true,
-      "status": "green",
+      "status": "yellow",
       "note": "未测",
-      "streak": 3,
-      "last_ng_date": "20261115",
+      "streak": 2,
+      "last_ng_date": "20261114",
       "last_ok_date": "20261118",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261118",
-        "due": "20261203"
+        "s": 2.83,
+        "d": 5.31,
+        "reps": 4,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -9285,15 +9293,15 @@
       "status": "yellow",
       "note": "未测",
       "streak": 2,
-      "last_ng_date": "20261124",
+      "last_ng_date": "20261114",
       "last_ok_date": "20261201",
       "fsrs": {
-        "s": 6.74,
-        "d": 5.02,
-        "reps": 2,
-        "lapses": 0,
-        "last_review": "20261201",
-        "due": "20261209"
+        "s": 2.24,
+        "d": 6.05,
+        "reps": 3,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -9308,13 +9316,13 @@
       "status": "green",
       "note": "未测",
       "streak": 3,
-      "last_ok_date": "20261125",
+      "last_ok_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261125",
+        "last_review": "20261114",
         "due": "20261210"
       }
     },
@@ -9352,14 +9360,14 @@
       "note": "未测",
       "streak": 3,
       "last_ok_date": "20261124",
-      "last_ng_date": "20261117",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261124",
-        "due": "20261209"
+        "s": 0.6,
+        "d": 8.75,
+        "reps": 8,
+        "lapses": 5,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -9416,18 +9424,18 @@
       "meaning": "…去/带去",
       "trap": "持ってった≈持って行った，易听成「持った」",
       "is_core165": true,
-      "status": "green",
+      "status": "yellow",
       "note": "未测",
-      "streak": 3,
-      "last_ng_date": "20261115",
+      "streak": 2,
+      "last_ng_date": "20261114",
       "last_ok_date": "20261118",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261118",
-        "due": "20261203"
+        "s": 2.83,
+        "d": 5.31,
+        "reps": 4,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -9460,17 +9468,17 @@
       "meaning": "去做…再回来",
       "trap": "「見てくる」=去看再回来，不是「来看」",
       "is_core165": true,
-      "status": "red",
+      "status": "yellow",
       "note": "未测",
-      "streak": 0,
-      "last_ok_date": "20261122",
+      "streak": 1,
+      "last_ok_date": "20261114",
       "fsrs": {
-        "s": 0.6,
-        "d": 8.68,
-        "reps": 6,
+        "s": 1.17,
+        "d": 8.15,
+        "reps": 7,
         "lapses": 4,
-        "last_review": "20261208",
-        "due": "20261209"
+        "last_review": "20261114",
+        "due": "20261115"
       },
       "last_ng_date": "20261208"
     },
@@ -9572,14 +9580,14 @@
       "status": "green",
       "note": "2026-11-14 10:17 Grok听力：对（还是要考）",
       "streak": 3,
-      "last_ok_date": "20261115",
+      "last_ok_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261115",
-        "due": "20261130"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -10886,14 +10894,14 @@
       "note": "11-13 09:19 正式题答对，你点了「还是要考」",
       "streak": 3,
       "last_ok_date": "20261124",
-      "last_ng_date": "20261118",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261124",
-        "due": "20261209"
+        "s": 1.27,
+        "d": 6.31,
+        "reps": 5,
+        "lapses": 2,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -14588,18 +14596,18 @@
       "meaning": "不由得",
       "trap": "快速口语中易被当作填充词略过，需结合语境判断",
       "is_core165": false,
-      "status": "green",
+      "status": "yellow",
       "note": "未测",
-      "streak": 3,
+      "streak": 2,
       "last_ok_date": "20261126",
-      "last_ng_date": "20261115",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
-        "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "s": 3.45,
+        "d": 5.24,
+        "reps": 5,
+        "lapses": 1,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -16830,18 +16838,18 @@
       "meaning": "不是A是B",
       "trap": "后面的才是正确答案",
       "is_core165": false,
-      "status": "red",
+      "status": "yellow",
       "note": "未测",
-      "streak": 0,
-      "last_ok_date": "20261125",
+      "streak": 1,
+      "last_ok_date": "20261114",
       "last_ng_date": "20261209",
       "fsrs": {
-        "s": 0.6,
-        "d": 8.68,
-        "reps": 5,
+        "s": 1.17,
+        "d": 8.15,
+        "reps": 6,
         "lapses": 4,
-        "last_review": "20261209",
-        "due": "20261210"
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -17556,15 +17564,15 @@
       "status": "green",
       "note": "未测",
       "streak": 3,
-      "last_ok_date": "20261126",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261125",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 3,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 4,
         "lapses": 0,
-        "last_review": "20261126",
-        "due": "20261211"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -17918,84 +17926,84 @@
       "word": "書類",
       "category": "2. 汉字读音（长短音/促音/清浊）",
       "status": "green",
-      "seen": 11,
+      "seen": 14,
       "wrong": 3,
       "streak": 3,
       "due": "2026-11-14",
       "classroom_note": "课堂实错(9/12 课上长短音误读)：書類（しょるい，しょ短音无う！）",
       "note": "课堂实错(9/12 课上误读しょうるい❌)：正确为 しょるい",
-      "last_ok_date": "20261206",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261115",
       "fsrs": {
-        "s": 10.2,
-        "d": 4.95,
-        "reps": 10,
+        "s": 17.85,
+        "d": 4.79,
+        "reps": 11,
         "lapses": 3,
-        "last_review": "20261121",
-        "due": "20261204"
+        "last_review": "20261114",
+        "due": "20261206"
       }
     },
     {
       "word": "出張",
       "category": "2. 汉字读音（长短音/促音/清浊）",
-      "status": "green",
-      "seen": 13,
-      "wrong": 4,
-      "streak": 3,
+      "status": "yellow",
+      "seen": 16,
+      "wrong": 5,
+      "streak": 2,
       "due": "2026-11-14",
       "classroom_note": "课堂实错(8/21 课上漏促音)：出張（しゅっちょう，出差）≠ 主張（しゅちょう，主张）",
       "note": "课堂实错(8/21 课上漏促音)：しゅっちょう（有促音っ）",
-      "last_ok_date": "20261206",
-      "last_ng_date": "20261115",
+      "last_ok_date": "20261117",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 10.0,
-        "d": 5.03,
-        "reps": 12,
-        "lapses": 4,
-        "last_review": "20261117",
-        "due": "20261129"
+        "s": 3.14,
+        "d": 5.92,
+        "reps": 14,
+        "lapses": 5,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
       "word": "ついてない",
       "category": "3. 纯假名和语动词/副词",
-      "status": "green",
-      "seen": 24,
-      "wrong": 10,
-      "streak": 3,
+      "status": "yellow",
+      "seen": 25,
+      "wrong": 11,
+      "streak": 2,
       "due": "2026-11-14",
       "classroom_note": "课堂实错(6/28 课上忘词)：倒霉、点背、手气差（今日は本当についてない）",
       "note": "课堂实错(6/28 课上忘词)：倒霉、运气差",
       "last_ok_date": "20261125",
-      "last_ng_date": "20261123",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 9.5,
-        "d": 5.24,
-        "reps": 24,
-        "lapses": 10,
-        "last_review": "20261125",
-        "due": "20261207"
+        "s": 2.5,
+        "d": 6.25,
+        "reps": 25,
+        "lapses": 11,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
       "word": "ぎりぎり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
-      "status": "red",
-      "seen": 25,
+      "status": "yellow",
+      "seen": 27,
       "wrong": 9,
-      "streak": 0,
+      "streak": 1,
       "due": "2026-11-14",
       "classroom_note": "课堂实错(6/28 & 8/23 课上忘词)：卡着死线勉强赶上（電車にぎりぎり間に合った）",
       "note": "课堂实错(6/28 & 8/23 课上忘词)：卡点勉强赶上",
-      "last_ok_date": "20261122",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261209",
       "fsrs": {
-        "s": 0.6,
-        "d": 9.14,
-        "reps": 21,
+        "s": 1.09,
+        "d": 8.56,
+        "reps": 22,
         "lapses": 9,
-        "last_review": "20261209",
-        "due": "20261210"
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -18022,98 +18030,100 @@
       "word": "こっそり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 36,
-      "wrong": 17,
+      "seen": 42,
+      "wrong": 20,
       "streak": 3,
       "due": "2026-11-14",
       "note": "11-13 17:02 快速题误选「びっくり」❌（こっそり=偷偷地）",
       "last_ok_date": "20261129",
-      "last_ng_date": "20261126",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 3.8,
-        "d": 6.99,
-        "reps": 33,
-        "lapses": 17,
-        "last_review": "20261129",
-        "due": "20261204"
+        "s": 0.6,
+        "d": 9.26,
+        "reps": 36,
+        "lapses": 20,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
       "word": "しゃがむ",
       "category": "3. 纯假名和语动词/副词",
-      "status": "green",
-      "seen": 16,
-      "wrong": 9,
-      "streak": 3,
+      "status": "yellow",
+      "seen": 18,
+      "wrong": 10,
+      "streak": 1,
       "due": "2026-11-15",
       "note": "11-13 17:04 正式题答对✅（累计见 11 错 7，进入巩固）",
-      "last_ok_date": "20261121",
+      "last_ok_date": "20261114",
       "fsrs": {
-        "s": 8.62,
-        "d": 5.61,
-        "reps": 16,
-        "lapses": 9,
-        "last_review": "20261121",
-        "due": "20261202"
-      }
+        "s": 4.18,
+        "d": 6.26,
+        "reps": 18,
+        "lapses": 10,
+        "last_review": "20261114",
+        "due": "20261119"
+      },
+      "last_ng_date": "20261113"
     },
     {
       "word": "内緒",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
-      "status": "green",
-      "seen": 14,
-      "wrong": 8,
-      "streak": 3,
+      "status": "yellow",
+      "seen": 18,
+      "wrong": 10,
+      "streak": 1,
       "due": "2026-11-13",
       "note": "累计见 6 次｜错 5 次｜当前连对 1",
       "last_ok_date": "20261130",
       "fsrs": {
-        "s": 17.51,
-        "d": 5.5,
-        "reps": 14,
-        "lapses": 8,
-        "last_review": "20261130",
-        "due": "20261222"
-      }
+        "s": 1.38,
+        "d": 7.38,
+        "reps": 16,
+        "lapses": 10,
+        "last_review": "20261114",
+        "due": "20261115"
+      },
+      "last_ng_date": "20261114"
     },
     {
       "word": "備える",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "yellow",
-      "seen": 19,
+      "seen": 20,
       "wrong": 8,
-      "streak": 1,
+      "streak": 2,
       "due": "2026-11-09",
       "note": "累计见 8 次｜错 4 次｜当前连对 0",
-      "last_ok_date": "20261201",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261130",
       "fsrs": {
-        "s": 1.31,
-        "d": 7.47,
-        "reps": 17,
+        "s": 2.29,
+        "d": 7.06,
+        "reps": 18,
         "lapses": 8,
-        "last_review": "20261201",
-        "due": "20261203"
+        "last_review": "20261114",
+        "due": "20261117"
       }
     },
     {
       "word": "貯める",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
-      "status": "yellow",
-      "seen": 21,
+      "status": "green",
+      "seen": 22,
       "wrong": 8,
-      "streak": 2,
+      "streak": 3,
       "due": "2026-11-13",
       "note": "11-12 快速误读「ちょめる」（正读 ためる）❌｜累计见 6 错 5",
-      "last_ok_date": "20261130",
+      "last_ok_date": "20261113",
       "last_ng_date": "20261127",
       "fsrs": {
-        "s": 5.69,
-        "d": 6.34,
-        "reps": 20,
+        "s": 9.96,
+        "d": 6.04,
+        "reps": 21,
         "lapses": 8,
-        "last_review": "20261130",
-        "due": "20261207"
+        "last_review": "20261113",
+        "due": "20261125"
       }
     },
     {
@@ -18139,277 +18149,278 @@
       "word": "沈む",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "yellow",
-      "seen": 19,
+      "seen": 20,
       "wrong": 11,
-      "streak": 1,
+      "streak": 2,
       "due": "2026-10-29",
       "note": "累计见 4 次｜错 3 次｜当前连对 0",
-      "last_ok_date": "20261201",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261130",
       "fsrs": {
-        "s": 1.13,
-        "d": 8.36,
-        "reps": 18,
+        "s": 1.98,
+        "d": 7.86,
+        "reps": 19,
         "lapses": 11,
-        "last_review": "20261201",
-        "due": "20261202"
+        "last_review": "20261114",
+        "due": "20261116"
       }
     },
     {
       "word": "許す",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "green",
-      "seen": 23,
-      "wrong": 7,
+      "seen": 25,
+      "wrong": 8,
       "streak": 3,
       "due": "2026-11-12",
       "note": "累计见 5 次｜错 3 次｜当前连对 0",
       "last_ok_date": "20261123",
-      "last_ng_date": "20261118",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 10.17,
-        "d": 4.96,
-        "reps": 23,
-        "lapses": 7,
-        "last_review": "20261123",
-        "due": "20261206"
+        "s": 2.59,
+        "d": 6.0,
+        "reps": 24,
+        "lapses": 8,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
       "word": "うっかり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 36,
+      "seen": 38,
       "wrong": 10,
       "streak": 3,
       "due": "2026-11-12",
       "note": "累计见 4 次｜错 3 次｜当前连对 0",
-      "last_ok_date": "20261226",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261207",
       "fsrs": {
-        "s": 1.05,
-        "d": 9.19,
-        "reps": 20,
+        "s": 1.84,
+        "d": 8.61,
+        "reps": 21,
         "lapses": 10,
-        "last_review": "20261208",
-        "due": "20261209"
+        "last_review": "20261114",
+        "due": "20261116"
       }
     },
     {
       "word": "輝く",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
-      "status": "green",
-      "seen": 9,
-      "wrong": 5,
-      "streak": 3,
+      "status": "red",
+      "seen": 11,
+      "wrong": 6,
+      "streak": 0,
       "due": "2026-10-28",
       "note": "累计见 3 次｜错 2 次｜当前连对 0",
       "last_ok_date": "20261115",
       "fsrs": {
-        "s": 8.67,
-        "d": 5.59,
-        "reps": 9,
-        "lapses": 5,
-        "last_review": "20261115",
-        "due": "20261126"
-      }
+        "s": 2.39,
+        "d": 6.57,
+        "reps": 10,
+        "lapses": 6,
+        "last_review": "20261114",
+        "due": "20261115"
+      },
+      "last_ng_date": "20261114"
     },
     {
       "word": "かわいがる",
       "category": "3. 纯假名和语动词/副词",
       "status": "green",
-      "seen": 15,
+      "seen": 16,
       "wrong": 4,
       "streak": 3,
       "due": "2026-10-28",
       "note": "累计见 3 次｜错 2 次｜当前连对 0",
-      "last_ok_date": "20261122",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261116",
       "fsrs": {
-        "s": 10.4,
-        "d": 4.87,
-        "reps": 15,
+        "s": 18.2,
+        "d": 4.72,
+        "reps": 16,
         "lapses": 4,
-        "last_review": "20261122",
-        "due": "20261205"
+        "last_review": "20261114",
+        "due": "20261207"
       }
     },
     {
       "word": "しっかり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 7,
+      "seen": 9,
       "wrong": 2,
       "streak": 3,
       "due": "2026-11-12",
       "note": "累计见 3 次｜错 2 次｜当前连对 0",
-      "last_ok_date": "20261207",
+      "last_ok_date": "20261114",
       "fsrs": {
-        "s": 17.25,
-        "d": 5.77,
-        "reps": 7,
+        "s": 30.19,
+        "d": 5.53,
+        "reps": 8,
         "lapses": 2,
-        "last_review": "20261207",
-        "due": "20261228"
+        "last_review": "20261114",
+        "due": "20261221"
       }
     },
     {
       "word": "ぴったり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
-      "status": "yellow",
-      "seen": 20,
+      "status": "green",
+      "seen": 22,
       "wrong": 5,
-      "streak": 2,
+      "streak": 3,
       "due": "2026-11-11",
       "note": "累计见 2 次｜错 2 次｜当前连对 0",
-      "last_ok_date": "20261201",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261128",
       "fsrs": {
-        "s": 4.9,
-        "d": 6.07,
-        "reps": 18,
+        "s": 8.58,
+        "d": 5.8,
+        "reps": 19,
         "lapses": 5,
-        "last_review": "20261201",
-        "due": "20261207"
+        "last_review": "20261114",
+        "due": "20261125"
       }
     },
     {
       "word": "ぐったり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 14,
+      "seen": 15,
       "wrong": 4,
       "streak": 3,
       "due": "2026-11-11",
       "note": "累计见 2 次｜错 2 次｜当前连对 0",
-      "last_ok_date": "20261118",
+      "last_ok_date": "20261114",
       "last_ng_date": "20261116",
       "fsrs": {
-        "s": 10.29,
-        "d": 4.91,
-        "reps": 14,
+        "s": 18.01,
+        "d": 4.76,
+        "reps": 15,
         "lapses": 4,
-        "last_review": "20261118",
-        "due": "20261201"
+        "last_review": "20261114",
+        "due": "20261206"
       }
     },
     {
       "word": "うっとり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 19,
-      "wrong": 7,
+      "seen": 21,
+      "wrong": 8,
       "streak": 3,
       "due": "2026-11-12",
       "note": "累计见 2 次｜错 2 次｜当前连对 0",
       "last_ok_date": "20261123",
-      "last_ng_date": "20261118",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 9.79,
-        "d": 5.12,
-        "reps": 19,
-        "lapses": 7,
-        "last_review": "20261123",
-        "due": "20261205"
+        "s": 2.54,
+        "d": 6.14,
+        "reps": 20,
+        "lapses": 8,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
       "word": "はっきり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 27,
-      "wrong": 10,
+      "seen": 32,
+      "wrong": 12,
       "streak": 3,
       "due": "2026-11-13",
       "note": "累计见 2 次｜错 2 次｜当前连对 0",
       "last_ok_date": "20261130",
-      "last_ng_date": "20261125",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 6.93,
-        "d": 5.38,
-        "reps": 26,
-        "lapses": 10,
-        "last_review": "20261130",
-        "due": "20261209"
+        "s": 1.23,
+        "d": 7.12,
+        "reps": 29,
+        "lapses": 12,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
       "word": "続く",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
-      "status": "green",
-      "seen": 8,
-      "wrong": 3,
-      "streak": 3,
+      "status": "yellow",
+      "seen": 10,
+      "wrong": 4,
+      "streak": 1,
       "due": "2026-11-04",
       "note": "累计见 2 次｜错 1 次｜当前连对 0",
       "last_ok_date": "20261201",
       "last_ng_date": "20261114",
       "fsrs": {
-        "s": 19.81,
-        "d": 5.08,
-        "reps": 8,
-        "lapses": 3,
-        "last_review": "20261201",
-        "due": "20261226"
+        "s": 3.26,
+        "d": 6.11,
+        "reps": 9,
+        "lapses": 4,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
       "word": "わけ",
       "category": "3. 纯假名和语动词/副词",
       "status": "yellow",
-      "seen": 9,
-      "wrong": 3,
+      "seen": 11,
+      "wrong": 4,
       "streak": 1,
       "due": "2026-11-04",
       "note": "累计见 2 次｜错 1 次｜当前连对 0",
       "last_ok_date": "20261124",
-      "last_ng_date": "20261123",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 1.8,
-        "d": 6.13,
-        "reps": 9,
-        "lapses": 3,
-        "last_review": "20261124",
-        "due": "20261126"
+        "s": 0.81,
+        "d": 7.05,
+        "reps": 10,
+        "lapses": 4,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
       "word": "余る",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
-      "status": "green",
-      "seen": 21,
-      "wrong": 11,
-      "streak": 3,
+      "status": "yellow",
+      "seen": 23,
+      "wrong": 12,
+      "streak": 2,
       "due": "2026-11-04",
       "note": "累计见 2 次｜错 1 次｜当前连对 0",
-      "last_ok_date": "20261206",
-      "last_ng_date": "20261116",
+      "last_ok_date": "20261118",
+      "last_ng_date": "20261114",
       "fsrs": {
-        "s": 8.7,
-        "d": 5.58,
-        "reps": 20,
-        "lapses": 11,
-        "last_review": "20261118",
-        "due": "20261129"
+        "s": 2.4,
+        "d": 6.56,
+        "reps": 21,
+        "lapses": 12,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
       "word": "やっぱり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 6,
+      "seen": 7,
       "wrong": 0,
       "streak": 3,
       "due": "已毕业",
       "note": "累计见 2 次｜错 0 次｜当前连对 0",
-      "last_ok_date": "20261124",
+      "last_ok_date": "20261114",
       "fsrs": {
-        "s": 12.0,
-        "d": 4.2,
-        "reps": 6,
+        "s": 21.0,
+        "d": 4.12,
+        "reps": 7,
         "lapses": 0,
-        "last_review": "20261124",
-        "due": "20261209"
+        "last_review": "20261114",
+        "due": "20261210"
       }
     },
     {
@@ -18436,18 +18447,18 @@
       "word": "がらがら",
       "category": "2. 叠词副词（ABAB家族）",
       "status": "green",
-      "seen": 11,
+      "seen": 12,
       "wrong": 4,
       "streak": 3,
       "due": "2026-11-11",
       "note": "11-12 正式「平日の昼なので電車は（がらがら）だった」误选「ばらばら」❌｜累计见 7 错 4",
-      "last_ok_date": "20261122",
+      "last_ok_date": "20261113",
       "fsrs": {
-        "s": 9.82,
-        "d": 5.11,
-        "reps": 11,
+        "s": 17.19,
+        "d": 4.94,
+        "reps": 12,
         "lapses": 4,
-        "last_review": "20261122",
+        "last_review": "20261113",
         "due": "20261204"
       }
     },
@@ -27072,7 +27083,7 @@
     "ga_total_audited": 156
   },
   "study_date": "2026-12-26",
-  "_baked_epoch": 1798359789,
+  "_baked_epoch": 1798365723,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -27696,7 +27707,6 @@
     "K-017": "20261129",
     "〜にもかかわらず": "20261129",
     "〜たところ": "20261129",
-    "〜ばかり": "20261128",
     "〜わけだ": "20261127",
     "尊敬語特殊動詞组": "20261128",
     "〜だけしか〜ない": "20261128",
@@ -27715,7 +27725,6 @@
     "〜といっても": "20261129",
     "〜ずにはいられない": "20261129",
     "K-015": "20261129",
-    "〜ところだ": "20261129",
     "〜めったに〜ない": "20261201",
     "〜た結果": "20261129",
     "〜どころか": "20261129",
@@ -27859,6 +27868,34 @@
     }
   },
   "confusion_pairs": {
+    "〜てくれる／もらう": {
+      "top_wrong": "くれた",
+      "top_count": 2,
+      "total": 2,
+      "counts": {
+        "くれた": 2
+      },
+      "last_date": "20261113"
+    },
+    "しゃがむ": {
+      "top_wrong": "さけんで",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "さけんで": 1
+      },
+      "last_date": "20261113"
+    },
+    "内緒": {
+      "top_wrong": "ないしょう",
+      "top_count": 1,
+      "total": 2,
+      "counts": {
+        "ないしゅ": 1,
+        "ないしょう": 1
+      },
+      "last_date": "20261114"
+    },
     "消える vs 消す": {
       "top_wrong": "消した",
       "top_count": 1,
@@ -27878,6 +27915,25 @@
       },
       "last_date": "20261117"
     },
+    "出張": {
+      "top_wrong": "しゅちょう",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "しゅちょう": 1
+      },
+      "last_date": "20261115"
+    },
+    "V-045": {
+      "top_wrong": "飲みさせられた",
+      "top_count": 1,
+      "total": 2,
+      "counts": {
+        "話しさせられた": 1,
+        "飲みさせられた": 1
+      },
+      "last_date": "20261115"
+    },
     "〜てたまらない": {
       "top_wrong": "かまわない",
       "top_count": 3,
@@ -27887,6 +27943,43 @@
         "ことはない": 2
       },
       "last_date": "20261201"
+    },
+    "ついてない": {
+      "top_wrong": "たまらない",
+      "top_count": 4,
+      "total": 5,
+      "counts": {
+        "たまらない": 4,
+        "かまわない": 1
+      },
+      "last_date": "20261123"
+    },
+    "K-013": {
+      "top_wrong": "ご覧になり",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "ご覧になり": 1
+      },
+      "last_date": "20261115"
+    },
+    "余る": {
+      "top_wrong": "たまった",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "たまった": 1
+      },
+      "last_date": "20261116"
+    },
+    "V-037": {
+      "top_wrong": "帰らせて",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "帰らせて": 1
+      },
+      "last_date": "20261116"
     },
     "K-002": {
       "top_wrong": "申します",
@@ -27907,6 +28000,15 @@
       },
       "last_date": "20261130"
     },
+    "V-031": {
+      "top_wrong": "着れます",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "着れます": 1
+      },
+      "last_date": "20261117"
+    },
     "〜にしたがって": {
       "top_wrong": "ついでに",
       "top_count": 2,
@@ -27916,12 +28018,50 @@
       },
       "last_date": "20261125"
     },
+    "許す": {
+      "top_wrong": "はずされない",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "はずされない": 1
+      },
+      "last_date": "20261118"
+    },
+    "〜はずだ": {
+      "top_wrong": "はずがないんですが",
+      "top_count": 1,
+      "total": 1,
+      "counts": {
+        "はずがないんですが": 1
+      },
+      "last_date": "20261118"
+    },
     "ぎりぎり": {
       "top_wrong": "ぴったり",
       "top_count": 2,
       "total": 2,
       "counts": {
         "ぴったり": 2
+      },
+      "last_date": "20261118"
+    },
+    "はっきり": {
+      "top_wrong": "ぼんやり",
+      "top_count": 3,
+      "total": 5,
+      "counts": {
+        "ぼんやり": 3,
+        "うっかり": 1,
+        "ぎっしり": 1
+      },
+      "last_date": "20261125"
+    },
+    "うっとり": {
+      "top_wrong": "がっかり",
+      "top_count": 2,
+      "total": 2,
+      "counts": {
+        "がっかり": 2
       },
       "last_date": "20261118"
     },
@@ -27934,15 +28074,6 @@
         "のために": 1
       },
       "last_date": "20261120"
-    },
-    "〜ところだ": {
-      "top_wrong": "ばかり",
-      "top_count": 3,
-      "total": 3,
-      "counts": {
-        "ばかり": 3
-      },
-      "last_date": "20261121"
     },
     "V-028": {
       "top_wrong": "着れる",
@@ -28103,15 +28234,6 @@
       },
       "last_date": "20261121"
     },
-    "貯める": {
-      "top_wrong": "ちょめた",
-      "top_count": 2,
-      "total": 2,
-      "counts": {
-        "ちょめた": 2
-      },
-      "last_date": "20261127"
-    },
     "K-006": {
       "top_wrong": "いただいた",
       "top_count": 2,
@@ -28201,15 +28323,6 @@
         "たばかりいる": 1
       },
       "last_date": "20261130"
-    },
-    "K-001": {
-      "top_wrong": "参ります",
-      "top_count": 1,
-      "total": 1,
-      "counts": {
-        "参ります": 1
-      },
-      "last_date": "20261124"
     },
     "〜たものだ": {
       "top_wrong": "だところだ",
@@ -28515,6 +28628,16 @@
       },
       "last_date": "20261126"
     },
+    "こっそり": {
+      "top_wrong": "ばったり",
+      "top_count": 1,
+      "total": 2,
+      "counts": {
+        "ぎりぎり": 1,
+        "ばったり": 1
+      },
+      "last_date": "20261126"
+    },
     "〜わけだ": {
       "top_wrong": "ダメだわけだ",
       "top_count": 1,
@@ -28620,15 +28743,6 @@
         "にしては": 1
       },
       "last_date": "20261201"
-    },
-    "ぴったり": {
-      "top_wrong": "ぎっしり",
-      "top_count": 1,
-      "total": 1,
-      "counts": {
-        "ぎっしり": 1
-      },
-      "last_date": "20261128"
     },
     "〜くらい／ぐらい": {
       "top_wrong": "なんか",

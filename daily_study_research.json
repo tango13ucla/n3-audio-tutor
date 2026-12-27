@@ -1,7 +1,7 @@
 {
   "schema": "n3-daily-study-research/1",
   "plan_date": "2026-12-26",
-  "generated_at_pt": "2026-12-27 00:24 PT",
+  "generated_at_pt": "2026-12-27 02:02 PT",
   "phase": "n2_climb",
   "track_label": "N2",
   "exam_date": "2027-07-04",
@@ -12,7 +12,7 @@
   "findings": [
     "近 7 天做题最高频卡点在「核心词汇」（如 行く、台所、めったに），今天优先安排异句辨析巩固。",
     "词汇与听辨易犹豫区在「汉字读音与长短促音」（如 傾向、徹底、省く），昨日共记下 0 次犹豫，正逼近反应自动化。",
-    "全科共有 51 项停在 2/3 临门一脚（おっしゃる、上がる ↔ 上げる、一段动词 受身形（词干＋られる） 等已到期），今天干脆答对一次即可永久变真绿。"
+    "每日自检已自动追回 39 项被误压的真实连胜进度，确保每一道做对的题都如实算数。"
   ],
   "today_focus": "今日 7 题严守零隔日误返：只保留昨晚真做错或主动标犹豫的复考题，其余全部轮换新考点、1 篇短对话精听与打字听写与 2/3 到期收割题；8 张 FSRS 精磨 + 4 张规律汉字快筛（读准一次直过，读错转精磨）。",
   "radio_note": "明日顺口带出「核心词汇」核心辨析（行く、台所）",
@@ -43,9 +43,9 @@
     "henkei": {
       "label": "活用",
       "total": 250,
-      "green": 19,
-      "wip": 40,
-      "wip2": 16,
+      "green": 15,
+      "wip": 44,
+      "wip2": 20,
       "todo": 0,
       "gray": 191,
       "graduated_yesterday": 0
@@ -53,19 +53,19 @@
     "listening": {
       "label": "听力",
       "total": 419,
-      "green": 29,
-      "wip": 31,
-      "wip2": 11,
-      "todo": 10,
+      "green": 27,
+      "wip": 35,
+      "wip2": 14,
+      "todo": 8,
       "gray": 349,
       "graduated_yesterday": 0
     },
     "vocab": {
       "label": "词汇",
       "total": 195,
-      "green": 74,
-      "wip": 53,
-      "wip2": 8,
+      "green": 69,
+      "wip": 58,
+      "wip2": 11,
       "todo": 68,
       "gray": 0,
       "graduated_yesterday": 0
@@ -153,7 +153,477 @@
       "hesitant": true
     }
   ],
-  "auto_repairs": [],
+  "auto_repairs": [
+    {
+      "section": "grammar_points",
+      "key": "〜がちだ",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261130"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜にしては",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261129"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜わりに",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261117",
+        "20261118",
+        "20261130"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜しだい",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261127",
+        "20261202"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜はずだ",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261120"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜た結果",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261129"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜とすると",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261117",
+        "20261121",
+        "20261129"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜なんて",
+      "old_status": "orange",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261117",
+        "20261118"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜めったに〜ない",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261201"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "そうだ（伝聞）",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261116",
+        "20261117"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "まるで〜のように",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261130"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜ことになっている",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261116",
+        "20261117",
+        "20261129"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜っぱなし",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261123",
+        "20261124"
+      ]
+    },
+    {
+      "section": "grammar_points",
+      "key": "〜にしたがって",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261126"
+      ]
+    },
+    {
+      "section": "henkei_points",
+      "key": "V-027",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261117",
+        "20261118"
+      ]
+    },
+    {
+      "section": "henkei_points",
+      "key": "V-031",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261118",
+        "20261123",
+        "20261124"
+      ]
+    },
+    {
+      "section": "henkei_points",
+      "key": "V-037",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261117",
+        "20261118"
+      ]
+    },
+    {
+      "section": "henkei_points",
+      "key": "V-045",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261116",
+        "20261117"
+      ]
+    },
+    {
+      "section": "henkei_points",
+      "key": "K-013",
+      "old_status": "yellow",
+      "old_streak": 1,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261116",
+        "20261117"
+      ]
+    },
+    {
+      "section": "henkei_points",
+      "key": "T-006",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261117"
+      ]
+    },
+    {
+      "section": "listening_points",
+      "key": "N3L-003",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261120",
+        "20261124",
+        "20261125"
+      ]
+    },
+    {
+      "section": "listening_points",
+      "key": "N3L-004",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261122",
+        "20261124"
+      ]
+    },
+    {
+      "section": "listening_points",
+      "key": "N3L-007",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261123",
+        "20261124",
+        "20261125"
+      ]
+    },
+    {
+      "section": "listening_points",
+      "key": "N3L-010",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261117",
+        "20261118"
+      ]
+    },
+    {
+      "section": "listening_points",
+      "key": "N3L-012",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261125",
+        "20261201"
+      ]
+    },
+    {
+      "section": "listening_points",
+      "key": "N3L-015",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261118",
+        "20261123",
+        "20261124"
+      ]
+    },
+    {
+      "section": "listening_points",
+      "key": "N3L-018",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261116",
+        "20261118"
+      ]
+    },
+    {
+      "section": "listening_points",
+      "key": "N3L-087",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261122",
+        "20261123",
+        "20261124"
+      ]
+    },
+    {
+      "section": "listening_points",
+      "key": "N3L-262",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261116",
+        "20261126"
+      ]
+    },
+    {
+      "section": "vocab_tracked",
+      "key": "出張",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261116",
+        "20261117"
+      ]
+    },
+    {
+      "section": "vocab_tracked",
+      "key": "ついてない",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261124",
+        "20261125"
+      ]
+    },
+    {
+      "section": "vocab_tracked",
+      "key": "こっそり",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261127",
+        "20261128",
+        "20261129"
+      ]
+    },
+    {
+      "section": "vocab_tracked",
+      "key": "内緒",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261130"
+      ]
+    },
+    {
+      "section": "vocab_tracked",
+      "key": "許す",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261120",
+        "20261121",
+        "20261123"
+      ]
+    },
+    {
+      "section": "vocab_tracked",
+      "key": "うっとり",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261120",
+        "20261122",
+        "20261123"
+      ]
+    },
+    {
+      "section": "vocab_tracked",
+      "key": "はっきり",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "green",
+      "new_streak": 3,
+      "clean_days": [
+        "20261126",
+        "20261127",
+        "20261130"
+      ]
+    },
+    {
+      "section": "vocab_tracked",
+      "key": "続く",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261201"
+      ]
+    },
+    {
+      "section": "vocab_tracked",
+      "key": "わけ",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 1,
+      "clean_days": [
+        "20261124"
+      ]
+    },
+    {
+      "section": "vocab_tracked",
+      "key": "余る",
+      "old_status": "red",
+      "old_streak": 0,
+      "new_status": "yellow",
+      "new_streak": 2,
+      "clean_days": [
+        "20261117",
+        "20261118"
+      ]
+    }
+  ],
   "external_ai": {
     "chatgpt": {
       "days": 5,
@@ -210,7 +680,7 @@
     "hint": "每天穿插 4 篇 10 到 25 秒短对话精听（先空耳后手写），听准 24 词且正确率 ≥70% 解锁 N2 分段"
   },
   "listening_engagement": {
-    "updated_at_pt": "2026-12-27 00:24 PT",
+    "updated_at_pt": "2026-12-27 02:02 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
@@ -430,7 +900,7 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-27T00:24-0800"
+    "updated_at_pt": "2026-12-27T02:02-0800"
   },
   "daily_ledger": [
     {
@@ -551,9 +1021,9 @@
   "variant_runway": {
     "verified": true,
     "safety_runway_target": 2,
-    "n3_exhausted_0_unseen": 16,
-    "n3_listening_under2": 8,
-    "n3_henkei_low_streak_under2": 4,
+    "n3_exhausted_0_unseen": 28,
+    "n3_listening_under2": 11,
+    "n3_henkei_low_streak_under2": 5,
     "n2_upcoming_window_max_day": 42,
     "n2_upcoming_under2": 0,
     "n2_long_listening_unseen": 14,

@@ -1,8 +1,8 @@
 {
-  "closed_study_day": "2026-12-25",
+  "closed_study_day": "2026-12-26",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-26T04:05:40-08:00",
-  "day_events_count": 418,
+  "summarized_at_pt": "2026-12-27T02:02:02-08:00",
+  "day_events_count": 744,
   "missed_or_unsure_points": [
     "行く",
     "経緯",
@@ -16,12 +16,14 @@
     "物价",
     "无题",
     "hi015",
-    "hi017"
+    "hi017",
+    "fk002",
+    "以及更早的 hi015"
   ],
   "missed_vocab_words": [],
   "external_ai_summary": {
     "chatgpt": {
-      "days": 4,
+      "days": 5,
       "ok": [
         "妥協",
         "うっかり"
@@ -36,12 +38,13 @@
         "工夫",
         "せいぜい",
         "〜に際して",
-        "物价"
+        "物价",
+        "以及更早的 hi015"
       ],
       "notes": [
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261225"
+      "last_date": "20261226"
     },
     "grok": {
       "days": 0,
@@ -135,6 +138,18 @@
       "last_date": "20261128"
     },
     {
+      "point": "はっきり",
+      "wrong_choice": "ぼんやり",
+      "count": 5,
+      "last_date": "20261125"
+    },
+    {
+      "point": "ついてない",
+      "wrong_choice": "たまらない",
+      "count": 5,
+      "last_date": "20261123"
+    },
+    {
       "point": "T-013",
       "wrong_choice": "割られて",
       "count": 4,
@@ -169,47 +184,42 @@
       "wrong_choice": "たばかりで",
       "count": 4,
       "last_date": "20261130"
-    },
-    {
-      "point": "〜からこそ",
-      "wrong_choice": "ばかりに",
-      "count": 3,
-      "last_date": "20261201"
-    },
-    {
-      "point": "〜ような気がする",
-      "wrong_choice": "ように気がする",
-      "count": 3,
-      "last_date": "20261201"
     }
   ],
   "leech_words": [
     {
       "word": "工夫",
-      "wrong": 59,
-      "seen": 66,
-      "err_pct": 89,
+      "wrong": 91,
+      "seen": 98,
+      "err_pct": 93,
       "status": "red"
     },
     {
       "word": "物価",
-      "wrong": 51,
-      "seen": 52,
-      "err_pct": 98,
+      "wrong": 81,
+      "seen": 82,
+      "err_pct": 99,
       "status": "red"
     },
     {
       "word": "せいぜい",
-      "wrong": 48,
-      "seen": 48,
+      "wrong": 80,
+      "seen": 80,
       "err_pct": 100,
       "status": "red"
     },
     {
       "word": "象徴",
-      "wrong": 46,
-      "seen": 59,
-      "err_pct": 78,
+      "wrong": 48,
+      "seen": 61,
+      "err_pct": 79,
+      "status": "red"
+    },
+    {
+      "word": "こっそり",
+      "wrong": 20,
+      "seen": 42,
+      "err_pct": 48,
       "status": "red"
     },
     {
@@ -227,11 +237,11 @@
       "status": "red"
     },
     {
-      "word": "こっそり",
-      "wrong": 17,
-      "seen": 36,
-      "err_pct": 47,
-      "status": "green"
+      "word": "行く",
+      "wrong": 15,
+      "seen": 15,
+      "err_pct": 100,
+      "status": "red"
     },
     {
       "word": "わざと",
@@ -246,13 +256,6 @@
       "seen": 24,
       "err_pct": 58,
       "status": "green"
-    },
-    {
-      "word": "行く",
-      "wrong": 13,
-      "seen": 13,
-      "err_pct": 100,
-      "status": "red"
     }
   ],
   "leech_points": [
@@ -266,7 +269,7 @@
     {
       "id": "N3L-009",
       "point": "〜ちゃう",
-      "lapses": 10,
+      "lapses": 11,
       "d": 10.0,
       "status": "red"
     },
@@ -313,15 +316,15 @@
       "status": "yellow"
     },
     {
-      "id": "G-020",
-      "point": "〜ごとに",
-      "lapses": 5,
-      "d": 9.41,
-      "status": "red"
+      "id": "G-125",
+      "point": "〜てくれる／もらう",
+      "lapses": 6,
+      "d": 8.81,
+      "status": "yellow"
     },
     {
-      "id": "N2L-001",
-      "point": "課題理解 · 改口与任务先后排序",
+      "id": "G-020",
+      "point": "〜ごとに",
       "lapses": 5,
       "d": 9.41,
       "status": "red"
@@ -334,18 +337,18 @@
   "top_looked_up_words": [
     {
       "surface": "経緯",
-      "count": 59,
-      "last_ts": "2026-12-25T08:30:36-08:00"
+      "count": 93,
+      "last_ts": "2026-12-27T07:17:01Z"
     },
     {
       "surface": "物価",
-      "count": 48,
-      "last_ts": "2026-12-25T08:30:37-08:00"
+      "count": 80,
+      "last_ts": "2026-12-27T07:17:02Z"
     },
     {
       "surface": "工夫",
-      "count": 48,
-      "last_ts": "2026-12-25T08:30:38-08:00"
+      "count": 80,
+      "last_ts": "2026-12-27T07:17:03Z"
     },
     {
       "surface": "未確認",
@@ -353,19 +356,19 @@
       "last_ts": "2026-12-07T19:07:59-08:00"
     },
     {
-      "surface": "資格",
-      "count": 12,
-      "last_ts": "2026-12-10T07:51:22.000Z"
-    },
-    {
       "surface": "常識",
-      "count": 12,
-      "last_ts": "2026-12-25T08:29:26-08:00"
+      "count": 14,
+      "last_ts": "2026-12-27T07:15:41Z"
     },
     {
       "surface": "象徴",
-      "count": 11,
-      "last_ts": "2026-12-25T08:29:28-08:00"
+      "count": 13,
+      "last_ts": "2026-12-27T07:15:43Z"
+    },
+    {
+      "surface": "資格",
+      "count": 12,
+      "last_ts": "2026-12-10T07:51:22.000Z"
     },
     {
       "surface": "勉強法",
@@ -535,13 +538,26 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-26 04:05 PT",
+    "updated_at_pt": "2026-12-27 02:02 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 19,
+    "unheard_chapters_7d": 23,
     "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "n2_auto_20261224_1",
+          "n2_auto_20261224_2"
+        ],
+        "short_tab": "雪国推土机",
+        "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
+        "last_aired": "2026-12-24",
+        "status": "unheard",
+        "encore_score": 154,
+        "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
+      },
       {
         "mode": "full_encore",
         "story_ids": [
@@ -552,7 +568,7 @@
         "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -565,7 +581,7 @@
         "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -578,33 +594,21 @@
         "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
         "last_aired": "2026-12-23",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "n2_auto_20261224_1",
-          "n2_auto_20261224_2"
+          "n2_auto_20261226_1",
+          "n2_auto_20261226_2"
         ],
-        "short_tab": "雪国推土机",
-        "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
-        "last_aired": "2026-12-24",
+        "short_tab": "町中华传",
+        "title": "天津没有天津饭：一场舌尖上的‘冒名顶替’案",
+        "last_aired": "2026-12-26",
         "status": "unheard",
         "encore_score": 152,
-        "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi9_s4_world_perovskite_energy"
-        ],
-        "short_tab": "新能源暗战",
-        "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
-        "last_aired": "2026-12-22",
-        "status": "unheard",
-        "encore_score": 148,
-        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/26 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
@@ -619,5 +623,5 @@
     ],
     "skipped_topics": []
   },
-  "ever_seen_cards_count": 819
+  "ever_seen_cards_count": 825
 }
