@@ -1020,6 +1020,7 @@ def _audit_variant_runway(state: dict, plan_date: str) -> dict:
 
     return {
         "verified": True,
+        "phase": phase,
         "safety_runway_target": 2,
         "n3_exhausted_0_unseen": n3_exhausted_0,
         "n3_listening_under2": n3_listen_under2,

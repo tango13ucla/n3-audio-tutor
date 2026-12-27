@@ -2833,9 +2833,13 @@ def test_v118_proactive_2card_safety_runway_guard() -> None:
 
     # 4. Daily progress researcher proactive runway audit
     state = json.loads((BASE_DIR / "n3_live_state.json").read_text(encoding="utf-8"))
-    runway = dpr._audit_variant_runway(state, str(state.get("study_date") or "2026-12-01")[:10])
+    plan_d = str(state.get("study_date") or "2026-12-01")[:10]
+    runway = dpr._audit_variant_runway(state, plan_d)
     assert runway.get("verified"), f"Variant runway audit failed: {runway}"
-    assert runway.get("n3_exhausted_0_unseen", 99) <= 18, f"Massive variant exhaustion regression: {runway}"
+    if runway.get("phase") in ("n2_climb", "n1_sprint"):
+        assert runway.get("n2_upcoming_under2", 99) <= 2, f"N2 upcoming runway deficit regression: {runway}"
+    else:
+        assert runway.get("n3_exhausted_0_unseen", 99) <= 18, f"Massive variant exhaustion regression: {runway}"
     print(
         f"[PASS 42/43] v118 permanent 4-layer anti-repeat system (Wave-15 71 cards, N2 Days 1-25 50/50 >=3 scenarios, "
         f"ntfy relay decoder, runway: 0-unseen={runway['n3_exhausted_0_unseen']}, listen<2={runway['n3_listening_under2']}, "
