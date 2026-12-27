@@ -1,8 +1,8 @@
 {
   "closed_study_day": "2026-12-26",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-27T02:03:11-08:00",
-  "day_events_count": 744,
+  "summarized_at_pt": "2026-12-27T11:09:38-08:00",
+  "day_events_count": 1240,
   "missed_or_unsure_points": [
     "行く",
     "経緯",
@@ -23,7 +23,7 @@
   "missed_vocab_words": [],
   "external_ai_summary": {
     "chatgpt": {
-      "days": 5,
+      "days": 4,
       "ok": [
         "妥協",
         "うっかり"
@@ -217,8 +217,8 @@
     },
     {
       "word": "こっそり",
-      "wrong": 20,
-      "seen": 42,
+      "wrong": 23,
+      "seen": 48,
       "err_pct": 48,
       "status": "red"
     },
@@ -260,6 +260,20 @@
   ],
   "leech_points": [
     {
+      "id": "N3L-009",
+      "point": "〜ちゃう",
+      "lapses": 12,
+      "d": 10.0,
+      "status": "red"
+    },
+    {
+      "id": "G-125",
+      "point": "〜てくれる／もらう",
+      "lapses": 12,
+      "d": 10.0,
+      "status": "yellow"
+    },
+    {
       "id": "N3L-281",
       "point": "相談への返答",
       "lapses": 12,
@@ -267,9 +281,9 @@
       "status": "red"
     },
     {
-      "id": "N3L-009",
-      "point": "〜ちゃう",
-      "lapses": 11,
+      "id": "N3L-015",
+      "point": "〜なきゃ",
+      "lapses": 10,
       "d": 10.0,
       "status": "red"
     },
@@ -288,9 +302,23 @@
       "status": "red"
     },
     {
+      "id": "GX-07",
+      "point": "〜ように言う",
+      "lapses": 7,
+      "d": 10.0,
+      "status": "red"
+    },
+    {
       "id": "N3L-190",
       "point": "お渡しできます",
       "lapses": 7,
+      "d": 10.0,
+      "status": "red"
+    },
+    {
+      "id": "G-129",
+      "point": "〜どころか",
+      "lapses": 6,
       "d": 10.0,
       "status": "red"
     },
@@ -299,34 +327,6 @@
       "point": "お目にかかる",
       "lapses": 6,
       "d": 10.0,
-      "status": "red"
-    },
-    {
-      "id": "N3L-169",
-      "point": "〜ていただけないでしょうか",
-      "lapses": 6,
-      "d": 9.34,
-      "status": "yellow"
-    },
-    {
-      "id": "G-070",
-      "point": "〜とともに",
-      "lapses": 6,
-      "d": 9.34,
-      "status": "yellow"
-    },
-    {
-      "id": "G-125",
-      "point": "〜てくれる／もらう",
-      "lapses": 6,
-      "d": 8.81,
-      "status": "yellow"
-    },
-    {
-      "id": "G-020",
-      "point": "〜ごとに",
-      "lapses": 5,
-      "d": 9.41,
       "status": "red"
     }
   ],
@@ -538,7 +538,7 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-27 02:03 PT",
+    "updated_at_pt": "2026-12-27 11:09 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,

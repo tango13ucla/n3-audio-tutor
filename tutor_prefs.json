@@ -1,6 +1,6 @@
 {
   "schema": "n3-tutor-prefs/3",
-  "generated_at": "2026-12-27T02:03-0800",
+  "generated_at": "2026-12-27T11:09-0800",
   "exam_date": "2027-07-04",
   "daily_load": {
     "2026-12-02": {
@@ -143,16 +143,13 @@
     "納得"
   ],
   "research_directives": {
-    "plan_date": "2026-12-26",
+    "plan_date": "2026-12-27",
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
       "核心词汇"
     ],
     "boost_points": [
-      "〜にしたがって / 〜にしたがい",
-      "T-013",
-      "N3L-020",
       "〜限り（は）",
       "N3L-281",
       "N3L-368",
@@ -160,17 +157,20 @@
       "K-002",
       "T-021",
       "V-033",
+      "V-085",
+      "K-025",
+      "K-035",
       "〜に際して"
     ],
     "vocab_spotlight": [
-      "おまけに",
-      "ぐっすり",
-      "わざと",
-      "傾向",
-      "徹底",
       "行く",
+      "経緯",
+      "象徴",
+      "そっくり",
+      "せっかく",
+      "すっきり",
       "常識",
-      "経緯"
+      "物価"
     ],
     "top_confusions": [
       {
@@ -203,6 +203,19 @@
       {
         "mode": "full_encore",
         "story_ids": [
+          "n2_auto_20261224_1",
+          "n2_auto_20261224_2"
+        ],
+        "short_tab": "雪国推土机",
+        "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
+        "last_aired": "2026-12-24",
+        "status": "unheard",
+        "encore_score": 154,
+        "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
           "uchi9_s2a_osaka_expo_part1",
           "uchi9_s2b_osaka_expo_part2"
         ],
@@ -210,7 +223,7 @@
         "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -223,7 +236,7 @@
         "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -236,33 +249,21 @@
         "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
         "last_aired": "2026-12-23",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "n2_auto_20261224_1",
-          "n2_auto_20261224_2"
+          "n2_auto_20261226_1",
+          "n2_auto_20261226_2"
         ],
-        "short_tab": "雪国推土机",
-        "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
-        "last_aired": "2026-12-24",
+        "short_tab": "町中华传",
+        "title": "天津没有天津饭：一场舌尖上的‘冒名顶替’案",
+        "last_aired": "2026-12-26",
         "status": "unheard",
         "encore_score": 152,
-        "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi9_s4_world_perovskite_energy"
-        ],
-        "short_tab": "新能源暗战",
-        "title": "从日本看世界：薄如胶片的钙钛矿太阳能席卷全球，千叶地底为何藏着能源王牌",
-        "last_aired": "2026-12-22",
-        "status": "unheard",
-        "encore_score": 148,
-        "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/26 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "listening_taste": {
@@ -278,6 +279,6 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-27T02:03-0800"
+    "updated_at_pt": "2026-12-27T11:10-0800"
   }
 }
