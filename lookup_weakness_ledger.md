@@ -1,18 +1,18 @@
 # Cloud Lookup & Weakness Telemetry Ledger
 
-- Updated: `2026-12-26 23:13 PT`
+- Updated: `2026-12-27 00:23 PT`
 - Study Date: `2026-12-26`
 - Total Looked-Up Words/Phrases: `84`
 
 | Word / Phrase | Lookups | Last Seen | Contexts |
 | :--- | :---: | :--- | :--- |
-| `経緯` | 59 | `2026-12-25 08:30` | chatgpt_pit |
-| `物価` | 48 | `2026-12-25 08:30` | chatgpt_pit |
-| `工夫` | 48 | `2026-12-25 08:30` | chatgpt_pit |
+| `経緯` | 93 | `2026-12-27 07:17` | chatgpt_pit |
+| `物価` | 80 | `2026-12-27 07:17` | chatgpt_pit |
+| `工夫` | 80 | `2026-12-27 07:17` | chatgpt_pit |
 | `未確認` | 21 | `2026-12-07 19:07` | chatgpt_pit |
+| `常識` | 14 | `2026-12-27 07:15` | grok_pit, chatgpt_pit |
+| `象徴` | 13 | `2026-12-27 07:15` | chatgpt_pit |
 | `資格` | 12 | `2026-12-10 07:51` | VAR14-L40 |
-| `常識` | 12 | `2026-12-25 08:29` | grok_pit, chatgpt_pit |
-| `象徴` | 11 | `2026-12-25 08:29` | chatgpt_pit |
 | `勉強法` | 10 | `2026-12-10 07:49` | VAR14-L40 |
 | `混んで` | 6 | `2026-12-10 07:50` | VAR15-L39 |
 | `こっそり` | 2 | `2026-11-23 01:21` | N3-V11 |

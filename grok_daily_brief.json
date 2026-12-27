@@ -10,7 +10,7 @@
   "is_busy_weekday": false,
   "weekday_zh": "周六",
   "study_date": "2026-12-26",
-  "updated_at": "2026-12-26 23:13 PT",
+  "updated_at": "2026-12-27 00:23 PT",
   "days_left": 190,
   "grok_cloud_ingest_url": "https://ntfy.sh/n3grok_9c71e4b2a85f13d06e24ab891f03",
   "n2_grok_plan": {
@@ -175,7 +175,7 @@
   },
   "external_ai_summary": {
     "chatgpt": {
-      "days": 4,
+      "days": 5,
       "ok": [
         "妥協",
         "うっかり"
@@ -190,12 +190,13 @@
         "工夫",
         "せいぜい",
         "〜に際して",
-        "物价"
+        "物价",
+        "以及更早的 hi015"
       ],
       "notes": [
         "本人の文字起こし「一哭 我 には行かない」は不明瞭。動詞の否定形と文法の接続を図で分けて示し、ゆっくり再発話を促した。発音の誤り"
       ],
-      "last_date": "20261225"
+      "last_date": "20261226"
     },
     "grok": {
       "days": 0,

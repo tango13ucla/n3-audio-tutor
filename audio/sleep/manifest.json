@@ -1,7 +1,724 @@
 {
   "schema": "kyoto-sleep-library/1",
-  "updated_at": "2026-12-26T04:07:47-08:00",
+  "updated_at": "2026-12-27T00:24:46-08:00",
   "episodes": [
+    {
+      "date": "2026-12-27",
+      "slug": "little_bookshop_night",
+      "story_id": "little_bookshop_night_2026-12-27",
+      "night": 1,
+      "night_mode": "beat_twice",
+      "night_label": "第1晚 逐句引路",
+      "night_about": "每句先轻声中文点一下，再听两遍日语",
+      "title_ja": "小さな 本屋さんの 夜",
+      "title_zh": "小书店的夜晚",
+      "subtitle_zh": "翻几页画册，安静地结束今天",
+      "ambience": "soft_rain",
+      "outro_tail_sec": 90.0,
+      "voice": "Nanami+Xiaoxiao(silk)",
+      "voice_engine": "edge-silk/Nanami+Xiaoxiao",
+      "acts": [
+        {
+          "act": 1,
+          "name_ja": "駅の 近くの 本屋さん",
+          "name_zh": "车站旁的小书店"
+        },
+        {
+          "act": 2,
+          "name_ja": "きれいな 本",
+          "name_zh": "翻看温柔的书"
+        },
+        {
+          "act": 3,
+          "name_ja": "おうちへ 帰る",
+          "name_zh": "带书回家"
+        },
+        {
+          "act": 4,
+          "name_ja": "ゆっくり おやすみ",
+          "name_zh": "安心入睡"
+        }
+      ],
+      "timeline": [
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 11.0,
+          "end_sec": 14.93,
+          "text_ja": "",
+          "hint_zh": "晚上好，回家的路上顺便逛个书店。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 15.88,
+          "end_sec": 21.16,
+          "text_ja": "こんばんは。帰り道に、小さな本屋さんに寄ります。",
+          "hint_zh": "晚上好，回家的路上顺便逛个书店。"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 22.61,
+          "end_sec": 27.93,
+          "text_ja": "こんばんは。帰り道に、小さな本屋さんに寄ります。",
+          "hint_zh": "晚上好，回家的路上顺便逛个书店。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 32.13,
+          "end_sec": 35.23,
+          "text_ja": "",
+          "hint_zh": "车站附近有一间安静的小书店。",
+          "kind": "zh"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 36.18,
+          "end_sec": 40.18,
+          "text_ja": "駅の近くに、静かな本屋さんがあります。",
+          "hint_zh": "车站附近有一间安静的小书店。"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 41.63,
+          "end_sec": 45.38,
+          "text_ja": "駅の近くに、静かな本屋さんがあります。",
+          "hint_zh": "车站附近有一间安静的小书店。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 49.58,
+          "end_sec": 52.76,
+          "text_ja": "",
+          "hint_zh": "店里亮着暖黄的灯，人不多。",
+          "kind": "zh"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 53.71,
+          "end_sec": 59.28,
+          "text_ja": "お店の中は、あたたかい光です。人があまりいません。",
+          "hint_zh": "店里亮着暖黄的灯，人不多。"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 60.73,
+          "end_sec": 66.31,
+          "text_ja": "お店の中は、あたたかい光です。人があまりいません。",
+          "hint_zh": "店里亮着暖黄的灯，人不多。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 70.51,
+          "end_sec": 73.72,
+          "text_ja": "",
+          "hint_zh": "一走进去，整个人就安静下来了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 74.67,
+          "end_sec": 78.43,
+          "text_ja": "お店に入ると、心が静かになります。",
+          "hint_zh": "一走进去，整个人就安静下来了。"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 79.88,
+          "end_sec": 83.4,
+          "text_ja": "お店に入ると、心が静かになります。",
+          "hint_zh": "一走进去，整个人就安静下来了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 87.6,
+          "end_sec": 90.9,
+          "text_ja": "",
+          "hint_zh": "慢慢走在书架之间，随便看看。",
+          "kind": "zh"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 91.85,
+          "end_sec": 94.57,
+          "text_ja": "本の前を、ゆっくり歩きます。",
+          "hint_zh": "慢慢走在书架之间，随便看看。"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 96.02,
+          "end_sec": 98.58,
+          "text_ja": "本の前を、ゆっくり歩きます。",
+          "hint_zh": "慢慢走在书架之间，随便看看。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 102.78,
+          "end_sec": 105.7,
+          "text_ja": "",
+          "hint_zh": "看到很多讲旅行和风景的书。",
+          "kind": "zh"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 106.65,
+          "end_sec": 110.45,
+          "text_ja": "旅行の本や、きれいな写真の本があります。",
+          "hint_zh": "看到很多讲旅行和风景的书。"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 111.9,
+          "end_sec": 115.47,
+          "text_ja": "旅行の本や、きれいな写真の本があります。",
+          "hint_zh": "看到很多讲旅行和风景的书。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 119.67,
+          "end_sec": 122.66,
+          "text_ja": "",
+          "hint_zh": "拿起一本有很多大海照片的书。",
+          "kind": "zh"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 123.61,
+          "end_sec": 126.81,
+          "text_ja": "海の写真の本を、手に取ります。",
+          "hint_zh": "拿起一本有很多大海照片的书。"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 128.26,
+          "end_sec": 131.27,
+          "text_ja": "海の写真の本を、手に取ります。",
+          "hint_zh": "拿起一本有很多大海照片的书。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 135.47,
+          "end_sec": 139.0,
+          "text_ja": "",
+          "hint_zh": "轻轻翻开，每一页都很安静很美。",
+          "kind": "zh"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 139.95,
+          "end_sec": 145.04,
+          "text_ja": "ページを開きます。どの写真も、とてもきれいです。",
+          "hint_zh": "轻轻翻开，每一页都很安静很美。"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 146.49,
+          "end_sec": 151.6,
+          "text_ja": "ページを開きます。どの写真も、とてもきれいです。",
+          "hint_zh": "轻轻翻开，每一页都很安静很美。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 155.8,
+          "end_sec": 158.42,
+          "text_ja": "",
+          "hint_zh": "旁边还有可爱的小猫画册。",
+          "kind": "zh"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 159.37,
+          "end_sec": 162.78,
+          "text_ja": "となりには、かわいい猫の本もあります。",
+          "hint_zh": "旁边还有可爱的小猫画册。"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 164.23,
+          "end_sec": 167.41,
+          "text_ja": "となりには、かわいい猫の本もあります。",
+          "hint_zh": "旁边还有可爱的小猫画册。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 171.61,
+          "end_sec": 174.64,
+          "text_ja": "",
+          "hint_zh": "看着睡着的小猫，忍不住笑了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 175.59,
+          "end_sec": 179.36,
+          "text_ja": "寝ている猫の写真を見て、少し笑います。",
+          "hint_zh": "看着睡着的小猫，忍不住笑了。"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 180.81,
+          "end_sec": 184.35,
+          "text_ja": "寝ている猫の写真を見て、少し笑います。",
+          "hint_zh": "看着睡着的小猫，忍不住笑了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 188.55,
+          "end_sec": 191.69,
+          "text_ja": "",
+          "hint_zh": "决定买下这本安静的风景画册。",
+          "kind": "zh"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 192.64,
+          "end_sec": 195.56,
+          "text_ja": "この写真の本を買うことにします。",
+          "hint_zh": "决定买下这本安静的风景画册。"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 197.01,
+          "end_sec": 199.74,
+          "text_ja": "この写真の本を買うことにします。",
+          "hint_zh": "决定买下这本安静的风景画册。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 203.94,
+          "end_sec": 206.33,
+          "text_ja": "",
+          "hint_zh": "店员轻轻帮你把书包好。",
+          "kind": "zh"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 207.28,
+          "end_sec": 212.93,
+          "text_ja": "お店の人が、きれいに包んでくれます。ありがとうございます。",
+          "hint_zh": "店员轻轻帮你把书包好。"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 214.38,
+          "end_sec": 220.04,
+          "text_ja": "お店の人が、きれいに包んでくれます。ありがとうございます。",
+          "hint_zh": "店员轻轻帮你把书包好。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 224.24,
+          "end_sec": 227.1,
+          "text_ja": "",
+          "hint_zh": "拿着新书，心情特别愉快。",
+          "kind": "zh"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 228.05,
+          "end_sec": 231.99,
+          "text_ja": "新しい本を持って、うれしい気持ちになります。",
+          "hint_zh": "拿着新书，心情特别愉快。"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 233.44,
+          "end_sec": 237.12,
+          "text_ja": "新しい本を持って、うれしい気持ちになります。",
+          "hint_zh": "拿着新书，心情特别愉快。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 241.32,
+          "end_sec": 244.11,
+          "text_ja": "",
+          "hint_zh": "慢慢走回家，夜晚很安静。",
+          "kind": "zh"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 245.06,
+          "end_sec": 249.48,
+          "text_ja": "ゆっくりうちに帰ります。静かな夜ですね。",
+          "hint_zh": "慢慢走回家，夜晚很安静。"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 250.93,
+          "end_sec": 255.48,
+          "text_ja": "ゆっくりうちに帰ります。静かな夜ですね。",
+          "hint_zh": "慢慢走回家，夜晚很安静。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 259.68,
+          "end_sec": 262.16,
+          "text_ja": "",
+          "hint_zh": "把书放在床边的小桌上。",
+          "kind": "zh"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 263.11,
+          "end_sec": 268.83,
+          "text_ja": "本をベッドのとなりに置きます。また明日、ゆっくり見ましょう。",
+          "hint_zh": "把书放在床边的小桌上。"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 270.28,
+          "end_sec": 276.01,
+          "text_ja": "本をベッドのとなりに置きます。また明日、ゆっくり見ましょう。",
+          "hint_zh": "把书放在床边的小桌上。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 280.21,
+          "end_sec": 283.22,
+          "text_ja": "",
+          "hint_zh": "洗漱完毕，换上舒服的睡衣。",
+          "kind": "zh"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 284.17,
+          "end_sec": 287.23,
+          "text_ja": "顔を洗って、パジャマに着替えます。",
+          "hint_zh": "洗漱完毕，换上舒服的睡衣。"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 288.68,
+          "end_sec": 291.55,
+          "text_ja": "顔を洗って、パジャマに着替えます。",
+          "hint_zh": "洗漱完毕，换上舒服的睡衣。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 295.75,
+          "end_sec": 298.54,
+          "text_ja": "",
+          "hint_zh": "关掉房间里的灯，躺上床。",
+          "kind": "zh"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 299.49,
+          "end_sec": 303.58,
+          "text_ja": "電気を消します。ベッドに横になります。",
+          "hint_zh": "关掉房间里的灯，躺上床。"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 305.03,
+          "end_sec": 309.2,
+          "text_ja": "電気を消します。ベッドに横になります。",
+          "hint_zh": "关掉房间里的灯，躺上床。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 313.4,
+          "end_sec": 316.06,
+          "text_ja": "",
+          "hint_zh": "被子很轻很暖，真安心。",
+          "kind": "zh"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 317.01,
+          "end_sec": 320.11,
+          "text_ja": "お布団は軽くて、あたたかいです。",
+          "hint_zh": "被子很轻很暖，真安心。"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 321.56,
+          "end_sec": 324.46,
+          "text_ja": "お布団は軽くて、あたたかいです。",
+          "hint_zh": "被子很轻很暖，真安心。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 900,
+          "act": 3,
+          "start_sec": 328.66,
+          "end_sec": 336.29,
+          "text_ja": "",
+          "hint_zh": "接下来，闭上眼睛，安静地把刚才的故事用纯日语再听一遍，慢慢睡吧。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 338.69,
+          "end_sec": 343.98,
+          "text_ja": "こんばんは。帰り道に、小さな本屋さんに寄ります。",
+          "hint_zh": "晚上好，回家的路上顺便逛个书店。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 347.38,
+          "end_sec": 351.37,
+          "text_ja": "駅の近くに、静かな本屋さんがあります。",
+          "hint_zh": "车站附近有一间安静的小书店。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 354.77,
+          "end_sec": 360.34,
+          "text_ja": "お店の中は、あたたかい光です。人があまりいません。",
+          "hint_zh": "店里亮着暖黄的灯，人不多。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 363.74,
+          "end_sec": 367.5,
+          "text_ja": "お店に入ると、心が静かになります。",
+          "hint_zh": "一走进去，整个人就安静下来了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 370.9,
+          "end_sec": 373.62,
+          "text_ja": "本の前を、ゆっくり歩きます。",
+          "hint_zh": "慢慢走在书架之间，随便看看。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 377.02,
+          "end_sec": 380.82,
+          "text_ja": "旅行の本や、きれいな写真の本があります。",
+          "hint_zh": "看到很多讲旅行和风景的书。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 384.22,
+          "end_sec": 387.42,
+          "text_ja": "海の写真の本を、手に取ります。",
+          "hint_zh": "拿起一本有很多大海照片的书。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 390.82,
+          "end_sec": 395.91,
+          "text_ja": "ページを開きます。どの写真も、とてもきれいです。",
+          "hint_zh": "轻轻翻开，每一页都很安静很美。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 399.31,
+          "end_sec": 402.72,
+          "text_ja": "となりには、かわいい猫の本もあります。",
+          "hint_zh": "旁边还有可爱的小猫画册。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 406.12,
+          "end_sec": 409.89,
+          "text_ja": "寝ている猫の写真を見て、少し笑います。",
+          "hint_zh": "看着睡着的小猫，忍不住笑了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 413.29,
+          "end_sec": 416.21,
+          "text_ja": "この写真の本を買うことにします。",
+          "hint_zh": "决定买下这本安静的风景画册。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 419.61,
+          "end_sec": 425.26,
+          "text_ja": "お店の人が、きれいに包んでくれます。ありがとうございます。",
+          "hint_zh": "店员轻轻帮你把书包好。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 428.66,
+          "end_sec": 432.6,
+          "text_ja": "新しい本を持って、うれしい気持ちになります。",
+          "hint_zh": "拿着新书，心情特别愉快。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 3,
+          "start_sec": 436.0,
+          "end_sec": 440.42,
+          "text_ja": "ゆっくりうちに帰ります。静かな夜ですね。",
+          "hint_zh": "慢慢走回家，夜晚很安静。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 3,
+          "start_sec": 443.82,
+          "end_sec": 449.54,
+          "text_ja": "本をベッドのとなりに置きます。また明日、ゆっくり見ましょう。",
+          "hint_zh": "把书放在床边的小桌上。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 3,
+          "start_sec": 452.94,
+          "end_sec": 456.0,
+          "text_ja": "顔を洗って、パジャマに着替えます。",
+          "hint_zh": "洗漱完毕，换上舒服的睡衣。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 3,
+          "start_sec": 459.4,
+          "end_sec": 463.49,
+          "text_ja": "電気を消します。ベッドに横になります。",
+          "hint_zh": "关掉房间里的灯，躺上床。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 466.89,
+          "end_sec": 469.99,
+          "text_ja": "お布団は軽くて、あたたかいです。",
+          "hint_zh": "被子很轻很暖，真安心。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 18,
+          "act": 4,
+          "start_sec": 473.39,
+          "end_sec": 477.34,
+          "text_ja": "目を閉じます。静かな夜ですね。",
+          "hint_zh": "闭上眼睛，听着安静的夜晚。"
+        },
+        {
+          "idx": 19,
+          "act": 4,
+          "start_sec": 483.84,
+          "end_sec": 487.25,
+          "text_ja": "ゆっくり息を吸って、ゆっくり吐きます。",
+          "hint_zh": "慢慢呼吸，把今天轻轻放下。"
+        },
+        {
+          "idx": 20,
+          "act": 4,
+          "start_sec": 493.75,
+          "end_sec": 498.54,
+          "text_ja": "体が楽になります。もうすぐ眠れますよ。",
+          "hint_zh": "身体越来越轻，慢慢进入梦乡。"
+        },
+        {
+          "idx": 21,
+          "act": 4,
+          "start_sec": 505.04,
+          "end_sec": 509.54,
+          "text_ja": "今日も、おつかれさまでした。おやすみなさい。",
+          "hint_zh": "辛苦了，晚安。"
+        }
+      ],
+      "zh_share_pct": 10.3,
+      "duration_sec": 599.5,
+      "audio_file": "sleep_2026-12-27.mp3",
+      "audio_url": "./audio/sleep/sleep_2026-12-27.mp3",
+      "audio_sha": "7243aabddb",
+      "mastered_at": "2026-12-27T00:24:46-08:00"
+    },
     {
       "date": "2026-12-26",
       "slug": "winter_warm_bath",
