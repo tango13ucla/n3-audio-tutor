@@ -4013,7 +4013,25 @@
     "抜き取る": "./audio/words/w_9125a19f2c.mp3",
     "憲法": "./audio/words/w_cb6885aac9.mp3",
     "折り返す": "./audio/words/w_e2c9026b56.mp3",
-    "にとどまらない": "./audio/words/w_ed8b623691.mp3"
+    "にとどまらない": "./audio/words/w_ed8b623691.mp3",
+    "切り": "./audio/words/w_8063225e20.mp3",
+    "にともなう": "./audio/words/w_e5a2e04337.mp3",
+    "通し": "./audio/words/w_d4709033aa.mp3",
+    "抜き": "./audio/words/w_19c51c72f8.mp3",
+    "危険をものともせず": "./audio/words/w_bfbd7e6baa.mp3",
+    "危険をぬきにして": "./audio/words/w_a1ed8cb26f.mp3",
+    "終え": "./audio/words/w_50de11771c.mp3",
+    "危険にかかわらず": "./audio/words/w_b0ab688555.mp3",
+    "危険をよそに": "./audio/words/w_31b59e369c.mp3",
+    "に即した": "./audio/words/w_f9c308ee1f.mp3",
+    "変動": "./audio/words/w_261eb53628.mp3",
+    "混乱": "./audio/words/w_37d8cba22d.mp3",
+    "聞き取る": "./audio/words/w_daa84a2490.mp3",
+    "汚染": "./audio/words/w_ad0536de3d.mp3",
+    "該当": "./audio/words/w_5a134ef118.mp3",
+    "援助": "./audio/words/w_552f995552.mp3",
+    "経由": "./audio/words/w_44e6207148.mp3",
+    "盛り上がる": "./audio/words/w_8a638cf710.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -11005,6 +11023,96 @@
       "word": "./audio/words/vc_04bd312557_word.mp3?v=58b7de15",
       "clean": "./audio/words/vc_04bd312557_clean.mp3?v=8f51a7a5",
       "ask": "./audio/words/vc_04bd312557_ask.mp3?v=e34e9429"
+    },
+    "変動": {
+      "front": "",
+      "rev": "./audio/words/vc_95ee2d2705_rev.mp3?v=968ea0dc",
+      "full": "./audio/words/vc_95ee2d2705_rev.mp3?v=968ea0dc",
+      "hook": "./audio/words/vc_95ee2d2705_hook.mp3?v=b99d6793",
+      "phrase": "./audio/words/vc_95ee2d2705_phrase.mp3?v=2829fe5f",
+      "word": "./audio/words/vc_95ee2d2705_word.mp3?v=495428bb",
+      "clean": "./audio/words/vc_95ee2d2705_clean.mp3?v=8b179608",
+      "ask": "./audio/words/vc_95ee2d2705_ask.mp3?v=1cd5ae05"
+    },
+    "混乱": {
+      "front": "",
+      "rev": "./audio/words/vc_ff839e93c6_rev.mp3?v=f70f8e61",
+      "full": "./audio/words/vc_ff839e93c6_rev.mp3?v=f70f8e61",
+      "hook": "./audio/words/vc_ff839e93c6_hook.mp3?v=1c91a44e",
+      "phrase": "./audio/words/vc_ff839e93c6_phrase.mp3?v=f60d522a",
+      "word": "./audio/words/vc_ff839e93c6_word.mp3?v=afaf0968",
+      "clean": "./audio/words/vc_ff839e93c6_clean.mp3?v=bb74207a",
+      "ask": "./audio/words/vc_ff839e93c6_ask.mp3?v=aa971eaf"
+    },
+    "一生": {
+      "front": "",
+      "rev": "./audio/words/vc_92b0ef01cb_rev.mp3?v=69317bd9",
+      "full": "./audio/words/vc_92b0ef01cb_rev.mp3?v=69317bd9",
+      "hook": "./audio/words/vc_92b0ef01cb_hook.mp3?v=4329207d",
+      "phrase": "./audio/words/vc_92b0ef01cb_phrase.mp3?v=dc9dcc34",
+      "word": "./audio/words/vc_92b0ef01cb_word.mp3?v=d812ec3a",
+      "clean": "./audio/words/vc_92b0ef01cb_clean.mp3?v=dfe7fd42",
+      "ask": "./audio/words/vc_92b0ef01cb_ask.mp3?v=54b7b70b"
+    },
+    "聞き取る": {
+      "front": "",
+      "rev": "./audio/words/vc_62fee2c7aa_rev.mp3?v=389efc12",
+      "full": "./audio/words/vc_62fee2c7aa_rev.mp3?v=389efc12",
+      "hook": "./audio/words/vc_62fee2c7aa_hook.mp3?v=fbc0a900",
+      "phrase": "./audio/words/vc_62fee2c7aa_phrase.mp3?v=f50af257",
+      "word": "./audio/words/vc_62fee2c7aa_word.mp3?v=85e4384f",
+      "clean": "./audio/words/vc_62fee2c7aa_clean.mp3?v=397276e9",
+      "ask": "./audio/words/vc_62fee2c7aa_ask.mp3?v=3852a914"
+    },
+    "汚染": {
+      "front": "",
+      "rev": "./audio/words/vc_b2803050b8_rev.mp3?v=138d91a7",
+      "full": "./audio/words/vc_b2803050b8_rev.mp3?v=138d91a7",
+      "hook": "./audio/words/vc_b2803050b8_hook.mp3?v=4a66e31e",
+      "phrase": "./audio/words/vc_b2803050b8_phrase.mp3?v=ea89fe04",
+      "word": "./audio/words/vc_b2803050b8_word.mp3?v=213ec700",
+      "clean": "./audio/words/vc_b2803050b8_clean.mp3?v=44e2839f",
+      "ask": "./audio/words/vc_b2803050b8_ask.mp3?v=de0884a2"
+    },
+    "該当": {
+      "front": "",
+      "rev": "./audio/words/vc_300f054a25_rev.mp3?v=1fbdf21b",
+      "full": "./audio/words/vc_300f054a25_rev.mp3?v=1fbdf21b",
+      "hook": "./audio/words/vc_300f054a25_hook.mp3?v=7a11c210",
+      "phrase": "./audio/words/vc_300f054a25_phrase.mp3?v=813fa7d2",
+      "word": "./audio/words/vc_300f054a25_word.mp3?v=8e3b6d5b",
+      "clean": "./audio/words/vc_300f054a25_clean.mp3?v=f2de5eff",
+      "ask": "./audio/words/vc_300f054a25_ask.mp3?v=9c4baffd"
+    },
+    "援助": {
+      "front": "",
+      "rev": "./audio/words/vc_e6028283d4_rev.mp3?v=2104776d",
+      "full": "./audio/words/vc_e6028283d4_rev.mp3?v=2104776d",
+      "hook": "./audio/words/vc_e6028283d4_hook.mp3?v=d8bec673",
+      "phrase": "./audio/words/vc_e6028283d4_phrase.mp3?v=fe21600c",
+      "word": "./audio/words/vc_e6028283d4_word.mp3?v=9955fc84",
+      "clean": "./audio/words/vc_e6028283d4_clean.mp3?v=4656b236",
+      "ask": "./audio/words/vc_e6028283d4_ask.mp3?v=45b7bf1a"
+    },
+    "経由": {
+      "front": "",
+      "rev": "./audio/words/vc_409fd72b75_rev.mp3?v=4ccf6828",
+      "full": "./audio/words/vc_409fd72b75_rev.mp3?v=4ccf6828",
+      "hook": "./audio/words/vc_409fd72b75_hook.mp3?v=f5bd19cf",
+      "phrase": "./audio/words/vc_409fd72b75_phrase.mp3?v=74d3f157",
+      "word": "./audio/words/vc_409fd72b75_word.mp3?v=58702555",
+      "clean": "./audio/words/vc_409fd72b75_clean.mp3?v=9bae463f",
+      "ask": "./audio/words/vc_409fd72b75_ask.mp3?v=593fa880"
+    },
+    "盛り上がる": {
+      "front": "",
+      "rev": "./audio/words/vc_fb27b14889_rev.mp3?v=ed20d3c0",
+      "full": "./audio/words/vc_fb27b14889_rev.mp3?v=ed20d3c0",
+      "hook": "./audio/words/vc_fb27b14889_hook.mp3?v=987f9199",
+      "phrase": "./audio/words/vc_fb27b14889_phrase.mp3?v=1e38e66a",
+      "word": "./audio/words/vc_fb27b14889_word.mp3?v=9c071aa9",
+      "clean": "./audio/words/vc_fb27b14889_clean.mp3?v=df35f33e",
+      "ask": "./audio/words/vc_fb27b14889_ask.mp3?v=9d8ed99c"
     }
   },
   "vocab_card_hashes": {
@@ -14846,7 +14954,61 @@
     "vc_04bd312557_phrase.mp3": "6d0dee6769",
     "vc_04bd312557_word.mp3": "58b7de154d",
     "vc_04bd312557_clean.mp3": "8f51a7a5bf",
-    "vc_04bd312557_ask.mp3": "e34e942940"
+    "vc_04bd312557_ask.mp3": "e34e942940",
+    "vc_95ee2d2705_rev.mp3": "968ea0dc87",
+    "vc_95ee2d2705_hook.mp3": "b99d6793c3",
+    "vc_95ee2d2705_phrase.mp3": "2829fe5fe5",
+    "vc_95ee2d2705_word.mp3": "495428bbb1",
+    "vc_95ee2d2705_clean.mp3": "8b179608bf",
+    "vc_95ee2d2705_ask.mp3": "1cd5ae059a",
+    "vc_ff839e93c6_rev.mp3": "f70f8e61b0",
+    "vc_ff839e93c6_hook.mp3": "1c91a44e46",
+    "vc_ff839e93c6_phrase.mp3": "f60d522a4d",
+    "vc_ff839e93c6_word.mp3": "afaf096868",
+    "vc_ff839e93c6_clean.mp3": "bb74207a44",
+    "vc_ff839e93c6_ask.mp3": "aa971eaf04",
+    "vc_92b0ef01cb_rev.mp3": "69317bd922",
+    "vc_92b0ef01cb_hook.mp3": "4329207d0f",
+    "vc_92b0ef01cb_phrase.mp3": "dc9dcc3451",
+    "vc_92b0ef01cb_word.mp3": "d812ec3aae",
+    "vc_92b0ef01cb_clean.mp3": "dfe7fd4245",
+    "vc_92b0ef01cb_ask.mp3": "54b7b70b3d",
+    "vc_62fee2c7aa_rev.mp3": "389efc12e2",
+    "vc_62fee2c7aa_hook.mp3": "fbc0a9006b",
+    "vc_62fee2c7aa_phrase.mp3": "f50af25713",
+    "vc_62fee2c7aa_word.mp3": "85e4384f71",
+    "vc_62fee2c7aa_clean.mp3": "397276e902",
+    "vc_62fee2c7aa_ask.mp3": "3852a91437",
+    "vc_b2803050b8_rev.mp3": "138d91a7df",
+    "vc_b2803050b8_hook.mp3": "4a66e31ee3",
+    "vc_b2803050b8_phrase.mp3": "ea89fe044f",
+    "vc_b2803050b8_word.mp3": "213ec700df",
+    "vc_b2803050b8_clean.mp3": "44e2839f63",
+    "vc_b2803050b8_ask.mp3": "de0884a246",
+    "vc_300f054a25_rev.mp3": "1fbdf21b9f",
+    "vc_300f054a25_hook.mp3": "7a11c2108b",
+    "vc_300f054a25_phrase.mp3": "813fa7d25c",
+    "vc_300f054a25_word.mp3": "8e3b6d5b7d",
+    "vc_300f054a25_clean.mp3": "f2de5eff48",
+    "vc_300f054a25_ask.mp3": "9c4baffd0f",
+    "vc_e6028283d4_rev.mp3": "2104776d05",
+    "vc_e6028283d4_hook.mp3": "d8bec6739a",
+    "vc_e6028283d4_phrase.mp3": "fe21600c33",
+    "vc_e6028283d4_word.mp3": "9955fc84d3",
+    "vc_e6028283d4_clean.mp3": "4656b23649",
+    "vc_e6028283d4_ask.mp3": "45b7bf1af8",
+    "vc_409fd72b75_rev.mp3": "4ccf68282d",
+    "vc_409fd72b75_hook.mp3": "f5bd19cf26",
+    "vc_409fd72b75_phrase.mp3": "74d3f15748",
+    "vc_409fd72b75_word.mp3": "58702555ad",
+    "vc_409fd72b75_clean.mp3": "9bae463f57",
+    "vc_409fd72b75_ask.mp3": "593fa88016",
+    "vc_fb27b14889_rev.mp3": "ed20d3c0e1",
+    "vc_fb27b14889_hook.mp3": "987f9199f1",
+    "vc_fb27b14889_phrase.mp3": "1e38e66af6",
+    "vc_fb27b14889_word.mp3": "9c071aa9e6",
+    "vc_fb27b14889_clean.mp3": "df35f33eff",
+    "vc_fb27b14889_ask.mp3": "9d8ed99cb9"
   },
   "ga_cards": {
     "G-001": {
@@ -32845,6 +33007,20 @@
     "exp_audio": "./audio/N2G-067C_exp.mp3?v=b385cbaf",
     "spoken_text": "既然花了高昂学费报了课，我就要一节不落坚持学到底。 「申し込んだ以上は」＝既然钱都交了课都报了，下定决心绝不半途而废。 Vた＋以上は＋强烈决心「やり切りたい」。"
   },
+  "N2G-068_q.mp3": "354828ad341c",
+  "N2G-068_exp.mp3": "bea06cc05db9",
+  "meta:N2G-068": {
+    "q_audio": "./audio/N2G-068_q.mp3?v=354828ad",
+    "exp_audio": "./audio/N2G-068_exp.mp3?v=bea06cc0",
+    "spoken_text": "既然决定要考，就要拿高分通过。 既然都…了，那就一定要…！（比 以上（は） 主观斗志与情感色彩更浓） 接续：普通形（Naである / Nである） + からには。与 以上（は） 极近，多用于给自己或别人打气、表决心"
+  },
+  "N2G-068-AUTO-20261223-01_q.mp3": "920af8c3b331",
+  "N2G-068-AUTO-20261223-01_exp.mp3": "5f085e6b2dac",
+  "meta:N2G-068-AUTO-20261223-01": {
+    "q_audio": "./audio/N2G-068-AUTO-20261223-01_q.mp3?v=920af8c3",
+    "exp_audio": "./audio/N2G-068-AUTO-20261223-01_exp.mp3?v=5f085e6b",
+    "spoken_text": "既然承担了这个项目的负责人一职，就不允许半途而废，必须做好坚持到底的心理准备。 在接受负责人身份这一既定事实后，表达出必须履行责任的强烈主观意志与决心。 动词普通形或名次+である接续からには。强调基于某种立场或事实产生的强烈义务感与斗志。"
+  },
   "N2G-069_q.mp3": "2f81f3f23db0",
   "N2G-069_exp.mp3": "40d6afc79fe7",
   "meta:N2G-069": {
@@ -33040,6 +33216,20 @@
     "q_audio": "./audio/N2G-086-AUTO-20261216-02_q.mp3?v=24e8e5ee",
     "exp_audio": "./audio/N2G-086-AUTO-20261216-02_exp.mp3?v=34774bd9",
     "spoken_text": "如果管理层老是死守着过去的成功经验不放，无视市场的急剧变化，企业的生存恐怕就岌岌可危了。 此处表达对管理层一味重复死板行为的消极评价和不满，符合该语法老是做某事的批判语感。 Vて+ばかりいる表示反复进行同一动作且说话人带有负面评价或吐槽语气。"
+  },
+  "N2G-088_q.mp3": "7ac5d36303b9",
+  "N2G-088_exp.mp3": "b4de0bd40b15",
+  "meta:N2G-088": {
+    "q_audio": "./audio/N2G-088_q.mp3?v=7ac5d363",
+    "exp_audio": "./audio/N2G-088_exp.mp3?v=b4de0bd4",
+    "spoken_text": "历经漫长谈判之后，两家公司终于达成共识。 历经漫长波折、纠结或努力之后，终于迎来的最终结局 接续：Vた形 / Nの + 末（に）。vs N3 〜結果（纯客观结果）；末（に）必带「漫长煎熬的过程」"
+  },
+  "N2G-088-AUTO-20261223-02_q.mp3": "4e0cde83d153",
+  "N2G-088-AUTO-20261223-02_exp.mp3": "86cd713d1a97",
+  "meta:N2G-088-AUTO-20261223-02": {
+    "q_audio": "./audio/N2G-088-AUTO-20261223-02_q.mp3?v=4e0cde83",
+    "exp_audio": "./audio/N2G-088-AUTO-20261223-02_exp.mp3?v=86cd713d",
+    "spoken_text": "经过数年的反复试错，终于成功研发出了副作用极小的划时代新药。 通过试行错误这一漫长艰辛的过程，最终换来了研发成功的积极结果。 名词+の或动词た形接续末に。强调过程漫长且伴随辛苦纠结，最终产生某个结果。"
   },
   "N2G-090_q.mp3": "ed99db093569",
   "N2G-090_exp.mp3": "a4b8da23d257",

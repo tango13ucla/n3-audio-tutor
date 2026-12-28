@@ -1,156 +1,82 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "phase": "n2_climb",
   "track_label": "N2",
-  "n2_day": 22,
+  "n2_day": 23,
   "radio_ver": "v52_qq_23m_single_ep_midwoven_novid",
-  "music_mode": "sunday_theme_only",
+  "music_mode": "voice_only",
   "display_date": "锵锵三人",
-  "days_left": 189,
-  "script_sig": "d8148411c97b84",
-  "audio_url": "./audio/daily_radio.mp3?v=2026-12-27_d81484",
-  "duration_sec": 968.2,
-  "duration_label": "16 分钟",
+  "days_left": 188,
+  "script_sig": "d834bc2ac4977e",
+  "audio_url": "./audio/daily_radio.mp3?v=2026-12-28_d834bc",
+  "duration_sec": 1093.6,
+  "duration_label": "18 分钟",
   "hosts": "文涛 · 文道 · 子东",
   "immersion_365": {
-    "day_of_365": 43,
-    "post_n3_day": 21,
+    "day_of_365": 44,
+    "post_n3_day": 22,
     "ramp_days": 700,
     "phase": "n2_climb",
-    "ja_ratio": 0.2025,
+    "ja_ratio": 0.2046,
     "ja_sentence_rate": "-9%",
     "bilingual_framing": true
   },
   "immersion_vocab": {
     "graduation_threshold": 8,
-    "locked_total": 62,
-    "learning_total": 107,
-    "today_new_count": 11,
-    "today_graduated": [],
+    "locked_total": 64,
+    "learning_total": 105,
+    "today_new_count": 2,
+    "today_graduated": [
+      {
+        "kana": "くうこう",
+        "kanji": "空港",
+        "zh": "机场",
+        "total": 9,
+        "days_seen": 5
+      },
+      {
+        "kana": "パン",
+        "kanji": "パン",
+        "zh": "面包",
+        "total": 8,
+        "days_seen": 4
+      }
+    ],
     "today_spotlight": [
       {
-        "kana": "ぶっか",
-        "kanji": "物価",
-        "zh": "物价",
-        "hits_today": 5,
-        "total": 21,
+        "kana": "さいばん",
+        "kanji": "裁判",
+        "zh": "审判",
+        "hits_today": 2,
+        "total": 6,
+        "days_seen": 2,
+        "status": "learning"
+      },
+      {
+        "kana": "りえき",
+        "kanji": "利益",
+        "zh": "利润",
+        "hits_today": 1,
+        "total": 9,
         "days_seen": 7,
-        "status": "learning"
-      },
-      {
-        "kana": "はっけん",
-        "kanji": "発見",
-        "zh": "发现",
-        "hits_today": 3,
-        "total": 38,
-        "days_seen": 19,
-        "status": "learning"
-      },
-      {
-        "kana": "はんどうたい",
-        "kanji": "半導体",
-        "zh": "半导体",
-        "hits_today": 3,
-        "total": 3,
-        "days_seen": 1,
-        "status": "learning"
-      },
-      {
-        "kana": "えいきょう",
-        "kanji": "影響",
-        "zh": "影响",
-        "hits_today": 2,
-        "total": 2,
-        "days_seen": 1,
-        "status": "learning"
-      },
-      {
-        "kana": "こうりつ",
-        "kanji": "効率",
-        "zh": "效率",
-        "hits_today": 2,
-        "total": 3,
-        "days_seen": 2,
-        "status": "learning"
-      },
-      {
-        "kana": "じょうほう",
-        "kanji": "情報",
-        "zh": "信息",
-        "hits_today": 2,
-        "total": 7,
-        "days_seen": 6,
-        "status": "learning"
-      },
-      {
-        "kana": "かいはつ",
-        "kanji": "開発",
-        "zh": "开发",
-        "hits_today": 1,
-        "total": 5,
-        "days_seen": 3,
-        "status": "learning"
-      },
-      {
-        "kana": "じゆう",
-        "kanji": "自由",
-        "zh": "自由",
-        "hits_today": 1,
-        "total": 1,
-        "days_seen": 1,
-        "status": "learning"
-      },
-      {
-        "kana": "せいさん",
-        "kanji": "生産",
-        "zh": "生产",
-        "hits_today": 1,
-        "total": 2,
-        "days_seen": 2,
-        "status": "learning"
-      },
-      {
-        "kana": "せんそう",
-        "kanji": "戦争",
-        "zh": "战争",
-        "hits_today": 1,
-        "total": 3,
-        "days_seen": 3,
-        "status": "learning"
-      },
-      {
-        "kana": "てってい",
-        "kanji": "徹底",
-        "zh": "彻底",
-        "hits_today": 1,
-        "total": 21,
-        "days_seen": 10,
         "status": "learning"
       }
     ],
     "rumination_words": [
       {
-        "kana": "ぶっか",
-        "kanji": "物価",
-        "zh": "物价",
-        "hits_today": 5,
-        "total": 21,
+        "kana": "さいばん",
+        "kanji": "裁判",
+        "zh": "审判",
+        "hits_today": 2,
+        "total": 6,
         "reason": "今日聚焦"
       },
       {
-        "kana": "はっけん",
-        "kanji": "発見",
-        "zh": "发现",
-        "hits_today": 3,
-        "total": 38,
-        "reason": "今日聚焦"
-      },
-      {
-        "kana": "はんどうたい",
-        "kanji": "半導体",
-        "zh": "半导体",
-        "hits_today": 3,
-        "total": 3,
+        "kana": "りえき",
+        "kanji": "利益",
+        "zh": "利润",
+        "hits_today": 1,
+        "total": 9,
         "reason": "今日聚焦"
       },
       {
@@ -170,6 +96,14 @@
         "reason": "重点反刍"
       },
       {
+        "kana": "こうりつ",
+        "kanji": "効率",
+        "zh": "效率",
+        "hits_today": 0,
+        "total": 3,
+        "reason": "重点反刍"
+      },
+      {
         "kana": "せいど",
         "kanji": "制度",
         "zh": "制度",
@@ -178,104 +112,62 @@
         "reason": "重点反刍"
       }
     ],
-    "today_total_inline_hits": 56
+    "today_total_inline_hits": 15
   },
   "chapters": [
     {
       "idx": 0,
-      "story_id": "live_nhk_news_2026-12-27",
-      "title": "快新闻",
+      "story_id": "uchi10_s2a_yamato_part1",
+      "title": "黑猫宅急便",
       "start": 0.0,
-      "end": 136.3,
+      "end": 538.4,
       "is_encore": false,
-      "img": "./img/ch_0.jpg?v=2026-12-27_d81484_jp4"
+      "img": "./img/ch_0.jpg?v=2026-12-28_d834bc_jp4"
     },
     {
       "idx": 1,
-      "story_id": "n2_auto_20261227_1",
-      "title": "轨道荒诞",
-      "start": 136.3,
-      "end": 393.9,
+      "story_id": "uchi10_s2b_yamato_part2",
+      "title": "硬刚运输省",
+      "start": 538.4,
+      "end": 1093.6,
       "is_encore": false,
-      "img": "./img/ch_1.jpg?v=2026-12-27_d81484_jp4"
-    },
-    {
-      "idx": 2,
-      "story_id": "n2_auto_20261227_2",
-      "title": "轨道围城",
-      "start": 393.9,
-      "end": 691.7,
-      "is_encore": false,
-      "img": "./img/ch_2.jpg?v=2026-12-27_d81484_jp4"
-    },
-    {
-      "idx": 3,
-      "story_id": "n2_world_auto_20261227",
-      "title": "隐形咽喉",
-      "start": 691.7,
-      "end": 968.2,
-      "is_encore": false,
-      "img": "./img/ch_3.jpg?v=2026-12-27_d81484_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-28_d834bc_jp4"
     }
   ],
   "segments": [
     {
       "chapter": 0,
-      "story_id": "live_nhk_news_2026-12-27",
-      "point_id": "N2G-072",
+      "story_id": "uchi10_s2a_yamato_part1",
+      "point_id": "N3-G54",
       "point_ids": [
-        "N2G-072",
-        "N2G-039"
+        "N3-G54",
+        "N3-G61",
+        "N3-G68",
+        "N3-G63",
+        "N3-G124"
       ],
-      "title": "日本二手巨头泄露信用卡安全码",
-      "ja_focus": "セカンドストリートでクレジットカード情報が漏えいしました。",
+      "title": "开张第一天全国只接到十一个包裹：小仓昌男怎么靠黑猫宅急便改写日本生活（上）",
+      "ja_focus": "激しい反対にもかかわらず個人向け配送を始め、十分な準備をしたうえで地域ごとに網を広げた。",
       "start": 0.0,
-      "end": 136.3,
+      "end": 538.4,
       "is_encore": false
     },
     {
       "chapter": 1,
-      "story_id": "n2_auto_20261227_1",
-      "point_id": "N2G-017",
+      "story_id": "uchi10_s2b_yamato_part2",
+      "point_id": "G-20261114-03",
       "point_ids": [
-        "N2G-017",
-        "N2G-001",
-        "N2G-002"
+        "G-20261114-03",
+        "N3-G53",
+        "N3-G34",
+        "N3-G82",
+        "N3-V26",
+        "N3-G106"
       ],
-      "title": "萝卜地里的地产奇迹：私铁老头如何拯救三千万人的大堵车",
-      "ja_focus": "東京に限らず私鉄と不動産の連携が都市の混雑を救った。大都市では電車を使わざるを得ない。",
-      "start": 136.3,
-      "end": 393.9,
-      "is_encore": false
-    },
-    {
-      "chapter": 2,
-      "story_id": "n2_auto_20261227_2",
-      "point_id": "N2G-017",
-      "point_ids": [
-        "N2G-017",
-        "N2G-001",
-        "N2G-002"
-      ],
-      "title": "欲望号列车：从东京湾填海到香港 TOD 的“圈套”",
-      "ja_focus": "とうきょう に かぎらず、アジア の おおとし では TOD が じゅうよう です。サラリーマン は、こんで いても でんしゃ に のらざるをえない の です。",
-      "start": 393.9,
-      "end": 691.7,
-      "is_encore": false
-    },
-    {
-      "chapter": 3,
-      "story_id": "n2_world_auto_20261227",
-      "point_id": "N2G-017",
-      "point_ids": [
-        "N2G-017",
-        "N2G-001",
-        "N2G-002"
-      ],
-      "title": "光刻机神话背后的日本暗线",
-      "ja_focus": "あめりか に かぎらず せかいじゅう が にほん の ざいりょう に たよらざる を えない",
-      "start": 691.7,
-      "end": 968.2,
+      "title": "为拿一张跨县牌照把政府告上法庭：黑猫怎么发明了滑雪板与冷链快递（下）",
+      "ja_focus": "利用者の目線に立ったからこそ、スキー便ばかりでなくクール宅急便まで生まれ、運輸大臣さえ訴えた。",
+      "start": 538.4,
+      "end": 1093.6,
       "is_encore": false
     }
   ],
@@ -283,772 +175,167 @@
     {
       "chapter": 0,
       "kind": "term",
-      "ja": "ぜかんどすとりいと",
-      "kana": "ぜかんどすとりいと",
+      "ja": "くろねこやまと",
+      "kana": "くろねこやまと",
       "zh": "",
       "terms": [
         {
-          "ja": "ぜかんどすとりいと",
-          "kana": "ぜかんどすとりいと",
+          "ja": "くろねこやまと",
+          "kana": "くろねこやまと",
           "zh": ""
         }
       ],
-      "start": 16.17,
-      "end": 18.62,
+      "start": 14.71,
+      "end": 17.09,
       "id": "jc_0"
     },
     {
       "chapter": 0,
       "kind": "term",
-      "ja": "びんてーじ",
-      "kana": "びんてーじ",
+      "ja": "デパート",
+      "kana": "デパート",
       "zh": "",
       "terms": [
         {
-          "ja": "びんてーじ",
-          "kana": "びんてーじ",
+          "ja": "デパート",
+          "kana": "デパート",
           "zh": ""
         }
       ],
-      "start": 31.08,
-      "end": 34.53,
+      "start": 31.88,
+      "end": 35.11,
       "id": "jc_1"
     },
     {
       "chapter": 0,
       "kind": "term",
-      "ja": "情報",
-      "kana": "じょうほう",
-      "zh": "信息、情报",
+      "ja": "デパート",
+      "kana": "デパート",
+      "zh": "",
       "terms": [
         {
-          "ja": "情報",
-          "kana": "じょうほう",
-          "zh": "信息、情报"
+          "ja": "デパート",
+          "kana": "デパート",
+          "zh": ""
         }
       ],
-      "start": 54.28,
-      "end": 57.0,
+      "start": 125.87,
+      "end": 129.1,
       "id": "jc_2"
     },
     {
       "chapter": 0,
-      "kind": "n2_study",
-      "ja": "十分なセキュリティー対策を講じていたにもかかわらず、情報が漏えいしてしまいました。",
-      "zh": "尽管已经采取了充分的安全防护措施，信息还是泄露了。",
-      "start": 57.45,
-      "end": 78.22,
-      "zh_start": 65.79,
+      "kind": "term",
+      "ja": "でんわ",
+      "kana": "でんわ",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "でんわ",
+          "kana": "でんわ",
+          "zh": ""
+        }
+      ],
+      "start": 162.76,
+      "end": 165.81,
       "id": "jc_3"
     },
     {
       "chapter": 0,
       "kind": "term",
-      "ja": "徹底",
-      "kana": "てってい",
-      "zh": "彻底",
+      "ja": "でんわ",
+      "kana": "でんわ",
+      "zh": "",
       "terms": [
         {
-          "ja": "徹底",
-          "kana": "てってい",
-          "zh": "彻底"
+          "ja": "でんわ",
+          "kana": "でんわ",
+          "zh": ""
         }
       ],
-      "start": 80.43,
-      "end": 82.12,
+      "start": 197.02,
+      "end": 200.07,
       "id": "jc_4"
     },
     {
       "chapter": 0,
       "kind": "term",
-      "ja": "せきゅりてぃこーど",
-      "kana": "せきゅりてぃこーど",
+      "ja": "うえで",
+      "kana": "うえで",
       "zh": "",
       "terms": [
         {
-          "ja": "せきゅりてぃこーど",
-          "kana": "せきゅりてぃこーど",
+          "ja": "うえで",
+          "kana": "うえで",
           "zh": ""
         }
       ],
-      "start": 86.08,
-      "end": 90.41,
+      "start": 210.41,
+      "end": 212.01,
       "id": "jc_5"
     },
     {
       "chapter": 0,
-      "kind": "term",
-      "ja": "情報",
-      "kana": "じょうほう",
-      "zh": "信息、情报",
-      "terms": [
-        {
-          "ja": "情報",
-          "kana": "じょうほう",
-          "zh": "信息、情报"
-        }
-      ],
-      "start": 91.18,
-      "end": 94.48,
+      "kind": "sentence",
+      "ja": "じゅうぶんなじゅんびをしたうえで、サービスをかいしした。",
+      "zh": "",
+      "start": 212.46,
+      "end": 220.98,
       "id": "jc_6"
     },
     {
       "chapter": 0,
       "kind": "term",
-      "ja": "あんぜんどころか",
-      "kana": "あんぜんどころか",
+      "ja": "あとで",
+      "kana": "あとで",
       "zh": "",
       "terms": [
         {
-          "ja": "あんぜんどころか",
-          "kana": "あんぜんどころか",
+          "ja": "あとで",
+          "kana": "あとで",
           "zh": ""
         }
       ],
-      "start": 98.85,
-      "end": 102.96,
+      "start": 225.01,
+      "end": 227.37,
       "id": "jc_7"
     },
     {
       "chapter": 0,
       "kind": "term",
-      "ja": "システム",
-      "kana": "システム",
-      "zh": "系统",
+      "ja": "空港",
+      "kana": "くうこう",
+      "zh": "机场",
       "terms": [
         {
-          "ja": "システム",
-          "kana": "システム",
-          "zh": "系统"
+          "ja": "空港",
+          "kana": "くうこう",
+          "zh": "机场"
         }
       ],
-      "start": 108.7,
-      "end": 111.93,
+      "start": 241.2,
+      "end": 244.43,
       "id": "jc_8"
     },
     {
       "chapter": 0,
       "kind": "term",
-      "ja": "データ",
-      "kana": "データ",
-      "zh": "数据",
+      "ja": "利益",
+      "kana": "りえき",
+      "zh": "利益、利润",
       "terms": [
         {
-          "ja": "データ",
-          "kana": "データ",
-          "zh": "数据"
+          "ja": "利益",
+          "kana": "りえき",
+          "zh": "利益、利润"
         }
       ],
-      "start": 119.89,
-      "end": 122.09,
+      "start": 260.41,
+      "end": 262.46,
       "id": "jc_9"
     },
     {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "都市",
-      "kana": "とし",
-      "zh": "城市、都市",
-      "terms": [
-        {
-          "ja": "都市",
-          "kana": "とし",
-          "zh": "城市、都市"
-        }
-      ],
-      "start": 141.31,
-      "end": 144.36,
-      "id": "jc_10"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "都市",
-      "kana": "とし",
-      "zh": "城市、都市",
-      "terms": [
-        {
-          "ja": "都市",
-          "kana": "とし",
-          "zh": "城市、都市"
-        }
-      ],
-      "start": 161.4,
-      "end": 164.45,
-      "id": "jc_11"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "せいぜい",
-      "kana": "せいぜい",
-      "zh": "顶多、充其量",
-      "terms": [
-        {
-          "ja": "せいぜい",
-          "kana": "せいぜい",
-          "zh": "顶多、充其量"
-        }
-      ],
-      "start": 181.58,
-      "end": 184.39,
-      "id": "jc_12"
-    },
-    {
-      "chapter": 1,
-      "kind": "n2_study",
-      "ja": "電車を使わざるを得ない状況を自分で作り出した。",
-      "zh": "他亲手制造出了大家不得不乘坐电车的局面。",
-      "start": 203.05,
-      "end": 215.92,
-      "zh_start": 207.96,
-      "id": "jc_13"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "常識",
-      "kana": "じょうしき",
-      "zh": "常识",
-      "terms": [
-        {
-          "ja": "常識",
-          "kana": "じょうしき",
-          "zh": "常识"
-        }
-      ],
-      "start": 218.86,
-      "end": 220.77,
-      "id": "jc_14"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "都市",
-      "kana": "とし",
-      "zh": "城市、都市",
-      "terms": [
-        {
-          "ja": "都市",
-          "kana": "とし",
-          "zh": "城市、都市"
-        }
-      ],
-      "start": 221.49,
-      "end": 224.54,
-      "id": "jc_15"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "工夫",
-      "kana": "くふう",
-      "zh": "巧思、门道",
-      "terms": [
-        {
-          "ja": "工夫",
-          "kana": "くふう",
-          "zh": "巧思、门道"
-        }
-      ],
-      "start": 242.76,
-      "end": 245.81,
-      "id": "jc_16"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "物価",
-      "kana": "ぶっか",
-      "zh": "物价",
-      "terms": [
-        {
-          "ja": "物価",
-          "kana": "ぶっか",
-          "zh": "物价"
-        }
-      ],
-      "start": 248.48,
-      "end": 251.4,
-      "id": "jc_17"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "実施",
-      "kana": "じっし",
-      "zh": "实施、开展 · 开展调查",
-      "terms": [
-        {
-          "ja": "実施",
-          "kana": "じっし",
-          "zh": "实施、开展 · 开展调查"
-        }
-      ],
-      "start": 255.61,
-      "end": 258.63,
-      "id": "jc_18"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "影響",
-      "kana": "えいきょう",
-      "zh": "影响",
-      "terms": [
-        {
-          "ja": "影響",
-          "kana": "えいきょう",
-          "zh": "影响"
-        }
-      ],
-      "start": 260.34,
-      "end": 263.61,
-      "id": "jc_19"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "ほんね",
-      "kana": "ほんね",
-      "zh": "",
-      "terms": [
-        {
-          "ja": "ほんね",
-          "kana": "ほんね",
-          "zh": ""
-        }
-      ],
-      "start": 270.84,
-      "end": 272.98,
-      "id": "jc_20"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "現場",
-      "kana": "げんば",
-      "zh": "现场",
-      "terms": [
-        {
-          "ja": "現場",
-          "kana": "げんば",
-          "zh": "现场"
-        }
-      ],
-      "start": 273.6,
-      "end": 275.49,
-      "id": "jc_21"
-    },
-    {
-      "chapter": 1,
-      "kind": "sentence",
-      "ja": "とうきょう に かぎらず、 おおさか や はんしん えんせん でも、 してつ の けいえい は はってん しました。",
-      "zh": "",
-      "start": 275.71,
-      "end": 281.32,
-      "id": "jc_22"
-    },
-    {
-      "chapter": 1,
-      "kind": "sentence",
-      "ja": "ほんとう に そう ですね。 でんしゃ の じょうきゃく を ふやす ため に、 かんこうち や てパート を つくる の は あたりまえ の くふう でした。",
-      "zh": "",
-      "start": 281.49,
-      "end": 288.49,
-      "id": "jc_23"
-    },
-    {
-      "chapter": 1,
-      "kind": "n2_study",
-      "ja": "大都市では電車を使わないわけにはいかない。",
-      "zh": "在大都市里根本不可能不用电车。",
-      "start": 288.94,
-      "end": 299.82,
-      "zh_start": 293.16,
-      "id": "jc_24"
-    },
-    {
-      "chapter": 1,
-      "kind": "sentence",
-      "ja": "でも、 いま の ぶっか や しゃかい の けいい を みると、 くるま を つかわない らいふすたいる が しょうちょう てき ですね。",
-      "zh": "",
-      "start": 300.47,
-      "end": 306.65,
-      "id": "jc_25"
-    },
-    {
-      "chapter": 1,
-      "kind": "sentence",
-      "ja": "ええ としぶ では くるま を もたない せんたく を せざるをえません。 でんしゃ を つかわない わけにはいかない です。",
-      "zh": "",
-      "start": 306.87,
-      "end": 313.2,
-      "id": "jc_26"
-    },
-    {
-      "chapter": 1,
-      "kind": "sentence",
-      "ja": "けっきょく ひゃく ねん まえ の はっけん が、 いま の とうきょう けん を ささえている わけですね。",
-      "zh": "",
-      "start": 313.37,
-      "end": 318.28,
-      "id": "jc_27"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "とうきょうにかぎらず",
-      "kana": "とうきょうにかぎらず",
-      "zh": "",
-      "terms": [
-        {
-          "ja": "とうきょうにかぎらず",
-          "kana": "とうきょうにかぎらず",
-          "zh": ""
-        }
-      ],
-      "start": 319.91,
-      "end": 324.46,
-      "id": "jc_28"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "都市",
-      "kana": "とし",
-      "zh": "城市、都市",
-      "terms": [
-        {
-          "ja": "都市",
-          "kana": "とし",
-          "zh": "城市、都市"
-        }
-      ],
-      "start": 325.22,
-      "end": 327.62,
-      "id": "jc_29"
-    },
-    {
-      "chapter": 1,
-      "kind": "n2_study",
-      "ja": "東京に限らず、大阪や阪神沿線でも私鉄経営は発展しました。",
-      "zh": "不限于东京，在大阪和阪神沿线私铁经营也都得到了发展。",
-      "start": 331.52,
-      "end": 349.43,
-      "zh_start": 338.21,
-      "id": "jc_30"
-    },
-    {
-      "chapter": 1,
-      "kind": "term",
-      "ja": "都市",
-      "kana": "とし",
-      "zh": "城市、都市",
-      "terms": [
-        {
-          "ja": "都市",
-          "kana": "とし",
-          "zh": "城市、都市"
-        }
-      ],
-      "start": 364.66,
-      "end": 367.45,
-      "id": "jc_31"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "都市",
-      "kana": "とし",
-      "zh": "城市、都市",
-      "terms": [
-        {
-          "ja": "都市",
-          "kana": "とし",
-          "zh": "城市、都市"
-        }
-      ],
-      "start": 409.2,
-      "end": 411.7,
-      "id": "jc_32"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "おしや",
-      "kana": "おしや",
-      "zh": "",
-      "terms": [
-        {
-          "ja": "おしや",
-          "kana": "おしや",
-          "zh": ""
-        }
-      ],
-      "start": 412.99,
-      "end": 416.04,
-      "id": "jc_33"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "ほんね",
-      "kana": "ほんね",
-      "zh": "",
-      "terms": [
-        {
-          "ja": "ほんね",
-          "kana": "ほんね",
-          "zh": ""
-        }
-      ],
-      "start": 425.5,
-      "end": 428.54,
-      "id": "jc_34"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "発見",
-      "kana": "はっけん",
-      "zh": "发现",
-      "terms": [
-        {
-          "ja": "発見",
-          "kana": "はっけん",
-          "zh": "发现"
-        }
-      ],
-      "start": 442.2,
-      "end": 443.99,
-      "id": "jc_35"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "影響",
-      "kana": "えいきょう",
-      "zh": "影响",
-      "terms": [
-        {
-          "ja": "影響",
-          "kana": "えいきょう",
-          "zh": "影响"
-        }
-      ],
-      "start": 447.39,
-      "end": 450.21,
-      "id": "jc_36"
-    },
-    {
-      "chapter": 2,
-      "kind": "n2_study",
-      "ja": "とうきょう に かぎらず、おおさか や ホンコン でも おなじ しくみ が じっし されています。",
-      "zh": "不仅限于东京，在大阪和香港也实施了同样的机制。",
-      "start": 450.66,
-      "end": 467.01,
-      "zh_start": 456.88,
-      "id": "jc_37"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "効率",
-      "kana": "こうりつ",
-      "zh": "效率",
-      "terms": [
-        {
-          "ja": "効率",
-          "kana": "こうりつ",
-          "zh": "效率"
-        }
-      ],
-      "start": 470.07,
-      "end": 472.84,
-      "id": "jc_38"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "都市",
-      "kana": "とし",
-      "zh": "城市、都市",
-      "terms": [
-        {
-          "ja": "都市",
-          "kana": "とし",
-          "zh": "城市、都市"
-        }
-      ],
-      "start": 488.24,
-      "end": 491.2,
-      "id": "jc_39"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "けいい",
-      "kana": "けいい",
-      "zh": "",
-      "terms": [
-        {
-          "ja": "けいい",
-          "kana": "けいい",
-          "zh": ""
-        }
-      ],
-      "start": 497.06,
-      "end": 499.42,
-      "id": "jc_40"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "重要 · 実施",
-      "kana": "じゅうよう · じっし",
-      "zh": "重要；实施、开展 · 开展调查",
-      "terms": [
-        {
-          "ja": "重要",
-          "kana": "じゅうよう",
-          "zh": "重要"
-        },
-        {
-          "ja": "実施",
-          "kana": "じっし",
-          "zh": "实施、开展 · 开展调查"
-        }
-      ],
-      "start": 518.79,
-      "end": 524.26,
-      "id": "jc_41"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "自由",
-      "kana": "じゆう",
-      "zh": "自由",
-      "terms": [
-        {
-          "ja": "自由",
-          "kana": "じゆう",
-          "zh": "自由"
-        }
-      ],
-      "start": 529.21,
-      "end": 530.68,
-      "id": "jc_42"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "常識",
-      "kana": "じょうしき",
-      "zh": "常识",
-      "terms": [
-        {
-          "ja": "常識",
-          "kana": "じょうしき",
-          "zh": "常识"
-        }
-      ],
-      "start": 532.81,
-      "end": 535.82,
-      "id": "jc_43"
-    },
-    {
-      "chapter": 2,
-      "kind": "sentence",
-      "ja": "とうきょう の じょうしき は、せかい の じょうしき と は ちがいます ね。",
-      "zh": "",
-      "start": 535.99,
-      "end": 539.63,
-      "id": "jc_44"
-    },
-    {
-      "chapter": 2,
-      "kind": "sentence",
-      "ja": "ええまんいんでんしゃ は まさに にほん の しょうちょう です。",
-      "zh": "",
-      "start": 539.86,
-      "end": 542.88,
-      "id": "jc_45"
-    },
-    {
-      "chapter": 2,
-      "kind": "sentence",
-      "ja": "ぶっか も たかい し、せいぜい まいつき の きゅうりょう で いきて いく しか ない。",
-      "zh": "",
-      "start": 543.03,
-      "end": 547.06,
-      "id": "jc_46"
-    },
-    {
-      "chapter": 2,
-      "kind": "sentence",
-      "ja": "それなのに、かいしゃ に いかざるをえない。",
-      "zh": "",
-      "start": 547.28,
-      "end": 549.74,
-      "id": "jc_47"
-    },
-    {
-      "chapter": 2,
-      "kind": "quote",
-      "ja": "にほん の サラリーマン は、こんで いても でんしゃ に のらざるをえない の です。",
-      "zh": "日本的上班族们，即便再拥挤也只能不得不挤上电车啊。",
-      "start": 550.19,
-      "end": 566.0,
-      "zh_start": 555.97,
-      "id": "jc_48"
-    },
-    {
-      "chapter": 2,
-      "kind": "sentence",
-      "ja": "やめる わけに は いかない から ね。",
-      "zh": "",
-      "start": 566.67,
-      "end": 568.4,
-      "id": "jc_49"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "物価",
-      "kana": "ぶっか",
-      "zh": "物价",
-      "terms": [
-        {
-          "ja": "物価",
-          "kana": "ぶっか",
-          "zh": "物价"
-        }
-      ],
-      "start": 575.54,
-      "end": 578.08,
-      "id": "jc_50"
-    },
-    {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "いかざるをえない",
-      "kana": "いかざるをえない",
-      "zh": "",
-      "terms": [
-        {
-          "ja": "いかざるをえない",
-          "kana": "いかざるをえない",
-          "zh": ""
-        }
-      ],
-      "start": 583.46,
-      "end": 585.86,
-      "id": "jc_51"
-    },
-    {
-      "chapter": 2,
+      "chapter": 0,
       "kind": "term",
       "ja": "コスト",
       "kana": "コスト",
@@ -1060,637 +347,1219 @@
           "zh": "成本"
         }
       ],
-      "start": 589.15,
-      "end": 592.2,
+      "start": 284.2,
+      "end": 287.25,
+      "id": "jc_10"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "ごとに · おきに",
+      "kana": "ごとに · おきに",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "ごとに",
+          "kana": "ごとに",
+          "zh": ""
+        },
+        {
+          "ja": "おきに",
+          "kana": "おきに",
+          "zh": ""
+        }
+      ],
+      "start": 292.91,
+      "end": 295.46,
+      "id": "jc_11"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "ごとに",
+      "kana": "ごとに",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "ごとに",
+          "kana": "ごとに",
+          "zh": ""
+        }
+      ],
+      "start": 305.54,
+      "end": 307.49,
+      "id": "jc_12"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "ちいきごとに",
+      "kana": "ちいきごとに",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "ちいきごとに",
+          "kana": "ちいきごとに",
+          "zh": ""
+        }
+      ],
+      "start": 307.74,
+      "end": 311.41,
+      "id": "jc_13"
+    },
+    {
+      "chapter": 0,
+      "kind": "sentence",
+      "ja": "じゅっぷんごとにでんしゃがくる！",
+      "zh": "",
+      "start": 312.09,
+      "end": 316.83,
+      "id": "jc_14"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "おきに",
+      "kana": "おきに",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "おきに",
+          "kana": "おきに",
+          "zh": ""
+        }
+      ],
+      "start": 318.13,
+      "end": 320.48,
+      "id": "jc_15"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "ごとに",
+      "kana": "ごとに",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "ごとに",
+          "kana": "ごとに",
+          "zh": ""
+        }
+      ],
+      "start": 325.38,
+      "end": 326.65,
+      "id": "jc_16"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "毎日 · おきに",
+      "kana": "まいにち · おきに",
+      "zh": "每天",
+      "terms": [
+        {
+          "ja": "毎日",
+          "kana": "まいにち",
+          "zh": "每天"
+        },
+        {
+          "ja": "おきに",
+          "kana": "おきに",
+          "zh": ""
+        }
+      ],
+      "start": 327.06,
+      "end": 331.35,
+      "id": "jc_17"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "いちにちおきに",
+      "kana": "いちにちおきに",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "いちにちおきに",
+          "kana": "いちにちおきに",
+          "zh": ""
+        }
+      ],
+      "start": 332.13,
+      "end": 336.02,
+      "id": "jc_18"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "じゅうメートルおきに",
+      "kana": "じゅうメートルおきに",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "じゅうメートルおきに",
+          "kana": "じゅうメートルおきに",
+          "zh": ""
+        }
+      ],
+      "start": 339.13,
+      "end": 341.74,
+      "id": "jc_19"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "いちねんおきに",
+      "kana": "いちねんおきに",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "いちねんおきに",
+          "kana": "いちねんおきに",
+          "zh": ""
+        }
+      ],
+      "start": 342.65,
+      "end": 344.78,
+      "id": "jc_20"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "おきに",
+      "kana": "おきに",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "おきに",
+          "kana": "おきに",
+          "zh": ""
+        }
+      ],
+      "start": 345.06,
+      "end": 346.78,
+      "id": "jc_21"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "ごとに",
+      "kana": "ごとに",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "ごとに",
+          "kana": "ごとに",
+          "zh": ""
+        }
+      ],
+      "start": 347.29,
+      "end": 349.95,
+      "id": "jc_22"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "セールスドライバー",
+      "kana": "セールスドライバー",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "セールスドライバー",
+          "kana": "セールスドライバー",
+          "zh": ""
+        }
+      ],
+      "start": 382.64,
+      "end": 386.97,
+      "id": "jc_23"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "〜に対して",
+      "kana": "にたいして",
+      "zh": "对于……；与……相对比",
+      "terms": [
+        {
+          "ja": "〜に対して",
+          "kana": "にたいして",
+          "zh": "对于……；与……相对比"
+        }
+      ],
+      "start": 403.3,
+      "end": 405.29,
+      "id": "jc_24"
+    },
+    {
+      "chapter": 0,
+      "kind": "sentence",
+      "ja": "ひとつひとつのにもつにたいして、ていねいにあつかう。",
+      "zh": "",
+      "start": 405.74,
+      "end": 413.9,
+      "id": "jc_25"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "〜にもかかわらず",
+      "kana": "にもかかわらず",
+      "zh": "【必辨双胞胎】① にかかわらず = 不论（晴雨/经验/…",
+      "terms": [
+        {
+          "ja": "〜にもかかわらず",
+          "kana": "にもかかわらず",
+          "zh": "【必辨双胞胎】① にかかわらず = 不论（晴雨/经验/…"
+        }
+      ],
+      "start": 427.31,
+      "end": 430.59,
+      "id": "jc_26"
+    },
+    {
+      "chapter": 0,
+      "kind": "sentence",
+      "ja": "はげしいはんたいにもかかわらず、こじんむけのはいそうをつづけた。",
+      "zh": "",
+      "start": 431.04,
+      "end": 441.25,
+      "id": "jc_27"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "たっきゅうびん",
+      "kana": "たっきゅうびん",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "たっきゅうびん",
+          "kana": "たっきゅうびん",
+          "zh": ""
+        }
+      ],
+      "start": 443.75,
+      "end": 447.64,
+      "id": "jc_28"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "たっきゅうびん",
+      "kana": "たっきゅうびん",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "たっきゅうびん",
+          "kana": "たっきゅうびん",
+          "zh": ""
+        }
+      ],
+      "start": 464.77,
+      "end": 467.06,
+      "id": "jc_29"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "にもつ",
+      "kana": "にもつ",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "にもつ",
+          "kana": "にもつ",
+          "zh": ""
+        }
+      ],
+      "start": 494.86,
+      "end": 497.91,
+      "id": "jc_30"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "くろねこ",
+      "kana": "くろねこ",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "くろねこ",
+          "kana": "くろねこ",
+          "zh": ""
+        }
+      ],
+      "start": 504.45,
+      "end": 507.45,
+      "id": "jc_31"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "たっきゅうびん",
+      "kana": "たっきゅうびん",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "たっきゅうびん",
+          "kana": "たっきゅうびん",
+          "zh": ""
+        }
+      ],
+      "start": 508.75,
+      "end": 512.64,
+      "id": "jc_32"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "たっきゅうびん",
+      "kana": "たっきゅうびん",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "たっきゅうびん",
+          "kana": "たっきゅうびん",
+          "zh": ""
+        }
+      ],
+      "start": 521.71,
+      "end": 524.35,
+      "id": "jc_33"
+    },
+    {
+      "chapter": 0,
+      "kind": "term",
+      "ja": "にもつ",
+      "kana": "にもつ",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "にもつ",
+          "kana": "にもつ",
+          "zh": ""
+        }
+      ],
+      "start": 525.28,
+      "end": 528.33,
+      "id": "jc_34"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "関係",
+      "kana": "かんけい",
+      "zh": "关系",
+      "terms": [
+        {
+          "ja": "関係",
+          "kana": "かんけい",
+          "zh": "关系"
+        }
+      ],
+      "start": 551.52,
+      "end": 554.75,
+      "id": "jc_35"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "官僚",
+      "kana": "かんりょう",
+      "zh": "官僚",
+      "terms": [
+        {
+          "ja": "官僚",
+          "kana": "かんりょう",
+          "zh": "官僚"
+        }
+      ],
+      "start": 565.42,
+      "end": 568.15,
+      "id": "jc_36"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "官僚",
+      "kana": "かんりょう",
+      "zh": "官僚",
+      "terms": [
+        {
+          "ja": "官僚",
+          "kana": "かんりょう",
+          "zh": "官僚"
+        }
+      ],
+      "start": 574.13,
+      "end": 576.67,
+      "id": "jc_37"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "官僚",
+      "kana": "かんりょう",
+      "zh": "官僚",
+      "terms": [
+        {
+          "ja": "官僚",
+          "kana": "かんりょう",
+          "zh": "官僚"
+        }
+      ],
+      "start": 602.28,
+      "end": 605.73,
+      "id": "jc_38"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "ルール",
+      "kana": "ルール",
+      "zh": "规则、规矩",
+      "terms": [
+        {
+          "ja": "ルール",
+          "kana": "ルール",
+          "zh": "规则、规矩"
+        }
+      ],
+      "start": 609.39,
+      "end": 612.35,
+      "id": "jc_39"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "裁判",
+      "kana": "さいばん",
+      "zh": "裁判、法庭、审判",
+      "terms": [
+        {
+          "ja": "裁判",
+          "kana": "さいばん",
+          "zh": "裁判、法庭、审判"
+        }
+      ],
+      "start": 638.63,
+      "end": 641.86,
+      "id": "jc_40"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "〜さえ",
+      "kana": "さえ",
+      "zh": "举出最极端的例子：连那么厉害/那么简单的对象都这样，别…",
+      "terms": [
+        {
+          "ja": "〜さえ",
+          "kana": "さえ",
+          "zh": "举出最极端的例子：连那么厉害/那么简单的对象都这样，别…"
+        }
+      ],
+      "start": 662.54,
+      "end": 667.35,
+      "id": "jc_41"
+    },
+    {
+      "chapter": 1,
+      "kind": "sentence",
+      "ja": "うんゆだいじんさえさいばんにうったえた。",
+      "zh": "",
+      "start": 669.21,
+      "end": 675.24,
+      "id": "jc_42"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "ひるごはんをたべるじかんさえない",
+      "kana": "ひるごはんをたべるじかんさえない",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "ひるごはんをたべるじかんさえない",
+          "kana": "ひるごはんをたべるじかんさえない",
+          "zh": ""
+        }
+      ],
+      "start": 677.14,
+      "end": 680.25,
+      "id": "jc_43"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "てがみ",
+      "kana": "てがみ",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "てがみ",
+          "kana": "てがみ",
+          "zh": ""
+        }
+      ],
+      "start": 686.57,
+      "end": 689.62,
+      "id": "jc_44"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "裁判",
+      "kana": "さいばん",
+      "zh": "裁判、法庭、审判",
+      "terms": [
+        {
+          "ja": "裁判",
+          "kana": "さいばん",
+          "zh": "裁判、法庭、审判"
+        }
+      ],
+      "start": 698.82,
+      "end": 702.05,
+      "id": "jc_45"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "新幹線",
+      "kana": "しんかんせん",
+      "zh": "新干线",
+      "terms": [
+        {
+          "ja": "新幹線",
+          "kana": "しんかんせん",
+          "zh": "新干线"
+        }
+      ],
+      "start": 725.7,
+      "end": 729.37,
+      "id": "jc_46"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "へや",
+      "kana": "へや",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "へや",
+          "kana": "へや",
+          "zh": ""
+        }
+      ],
+      "start": 746.71,
+      "end": 748.9,
+      "id": "jc_47"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "空港",
+      "kana": "くうこう",
+      "zh": "机场",
+      "terms": [
+        {
+          "ja": "空港",
+          "kana": "くうこう",
+          "zh": "机场"
+        }
+      ],
+      "start": 753.9,
+      "end": 757.13,
+      "id": "jc_48"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "わざわざ",
+      "kana": "わざわざ",
+      "zh": "专程、特意费心 · 专程赶来",
+      "terms": [
+        {
+          "ja": "わざわざ",
+          "kana": "わざわざ",
+          "zh": "专程、特意费心 · 专程赶来"
+        }
+      ],
+      "start": 771.72,
+      "end": 773.47,
+      "id": "jc_49"
+    },
+    {
+      "chapter": 1,
+      "kind": "sentence",
+      "ja": "わざわざスキーをでんしゃではこぶひつようがない。",
+      "zh": "",
+      "start": 777.15,
+      "end": 784.72,
+      "id": "jc_50"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "せっかく · わざわざ",
+      "kana": "せっかく · わざわざ",
+      "zh": "好不容易、难得一番好意 · 好不容易才来却…；专程、特意费心 · 专程赶来",
+      "terms": [
+        {
+          "ja": "せっかく",
+          "kana": "せっかく",
+          "zh": "好不容易、难得一番好意 · 好不容易才来却…"
+        },
+        {
+          "ja": "わざわざ",
+          "kana": "わざわざ",
+          "zh": "专程、特意费心 · 专程赶来"
+        }
+      ],
+      "start": 787.23,
+      "end": 791.62,
+      "id": "jc_51"
+    },
+    {
+      "chapter": 1,
+      "kind": "term",
+      "ja": "クールたっきゅうびん",
+      "kana": "クールたっきゅうびん",
+      "zh": "",
+      "terms": [
+        {
+          "ja": "クールたっきゅうびん",
+          "kana": "クールたっきゅうびん",
+          "zh": ""
+        }
+      ],
+      "start": 799.53,
+      "end": 802.48,
       "id": "jc_52"
     },
     {
-      "chapter": 2,
+      "chapter": 1,
       "kind": "term",
-      "ja": "〜わけにはいかない",
-      "kana": "わけにはいかない",
-      "zh": "绝不能……",
+      "ja": "お取り寄せ",
+      "kana": "おとりよせ",
+      "zh": "网购各地名产",
       "terms": [
         {
-          "ja": "〜わけにはいかない",
-          "kana": "わけにはいかない",
-          "zh": "绝不能……"
+          "ja": "お取り寄せ",
+          "kana": "おとりよせ",
+          "zh": "网购各地名产"
         }
       ],
-      "start": 595.78,
-      "end": 599.89,
+      "start": 870.09,
+      "end": 873.54,
       "id": "jc_53"
     },
     {
-      "chapter": 2,
+      "chapter": 1,
       "kind": "term",
-      "ja": "効率",
-      "kana": "こうりつ",
-      "zh": "效率",
+      "ja": "てはじめて",
+      "kana": "てはじめて",
+      "zh": "",
       "terms": [
         {
-          "ja": "効率",
-          "kana": "こうりつ",
-          "zh": "效率"
+          "ja": "てはじめて",
+          "kana": "てはじめて",
+          "zh": ""
         }
       ],
-      "start": 604.14,
-      "end": 607.37,
+      "start": 882.45,
+      "end": 884.29,
       "id": "jc_54"
     },
     {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "じょうちょう",
-      "kana": "じょうちょう",
+      "chapter": 1,
+      "kind": "sentence",
+      "ja": "じぶんでおくってはじめて、よろこびがわかった。",
       "zh": "",
-      "terms": [
-        {
-          "ja": "じょうちょう",
-          "kana": "じょうちょう",
-          "zh": ""
-        }
-      ],
-      "start": 610.06,
-      "end": 613.73,
+      "start": 884.74,
+      "end": 892.52,
       "id": "jc_55"
     },
     {
-      "chapter": 2,
+      "chapter": 1,
       "kind": "term",
-      "ja": "じゅんきゅう",
-      "kana": "じゅんきゅう",
-      "zh": "",
+      "ja": "〜からこそ",
+      "kana": "からこそ",
+      "zh": "恰恰正是因为这个理由（排他性强调），才格外如此",
       "terms": [
         {
-          "ja": "じゅんきゅう",
-          "kana": "じゅんきゅう",
-          "zh": ""
+          "ja": "〜からこそ",
+          "kana": "からこそ",
+          "zh": "恰恰正是因为这个理由（排他性强调），才格外如此"
         }
       ],
-      "start": 617.15,
-      "end": 620.82,
+      "start": 907.49,
+      "end": 909.83,
       "id": "jc_56"
     },
     {
-      "chapter": 2,
+      "chapter": 1,
       "kind": "term",
-      "ja": "実施",
-      "kana": "じっし",
-      "zh": "实施、开展 · 开展调查",
+      "ja": "〜ばかりでなく",
+      "kana": "ばかりでなく",
+      "zh": "不仅如此，而且还…（常呼应 〜も，比 〜だけでなく 稍…",
       "terms": [
         {
-          "ja": "実施",
-          "kana": "じっし",
-          "zh": "实施、开展 · 开展调查"
+          "ja": "〜ばかりでなく",
+          "kana": "ばかりでなく",
+          "zh": "不仅如此，而且还…（常呼应 〜も，比 〜だけでなく 稍…"
         }
       ],
-      "start": 623.54,
-      "end": 626.15,
+      "start": 910.46,
+      "end": 912.61,
       "id": "jc_57"
     },
     {
-      "chapter": 2,
-      "kind": "term",
-      "ja": "実施",
-      "kana": "じっし",
-      "zh": "实施、开展 · 开展调查",
-      "terms": [
-        {
-          "ja": "実施",
-          "kana": "じっし",
-          "zh": "实施、开展 · 开展调查"
-        }
-      ],
-      "start": 640.84,
-      "end": 643.31,
+      "chapter": 1,
+      "kind": "sentence",
+      "ja": "りようしゃのめせんにたったからこそ、スキーびんばかりでなくクールたっきゅうびんまでうまれた。",
+      "zh": "",
+      "start": 913.06,
+      "end": 926.5,
       "id": "jc_58"
     },
     {
-      "chapter": 2,
+      "chapter": 1,
       "kind": "term",
-      "ja": "工夫",
-      "kana": "くふう",
-      "zh": "巧思、门道",
+      "ja": "おちゅうげん · おせいぼ",
+      "kana": "おちゅうげん · おせいぼ",
+      "zh": "",
       "terms": [
         {
-          "ja": "工夫",
-          "kana": "くふう",
-          "zh": "巧思、门道"
+          "ja": "おちゅうげん",
+          "kana": "おちゅうげん",
+          "zh": ""
+        },
+        {
+          "ja": "おせいぼ",
+          "kana": "おせいぼ",
+          "zh": ""
         }
       ],
-      "start": 646.88,
-      "end": 649.93,
+      "start": 928.85,
+      "end": 933.83,
       "id": "jc_59"
     },
     {
-      "chapter": 2,
+      "chapter": 1,
       "kind": "term",
-      "ja": "ほんね",
-      "kana": "ほんね",
+      "ja": "スワンベーカリー",
+      "kana": "スワンベーカリー",
       "zh": "",
       "terms": [
         {
-          "ja": "ほんね",
-          "kana": "ほんね",
+          "ja": "スワンベーカリー",
+          "kana": "スワンベーカリー",
           "zh": ""
         }
       ],
-      "start": 675.35,
-      "end": 677.63,
+      "start": 981.47,
+      "end": 984.12,
       "id": "jc_60"
     },
     {
-      "chapter": 2,
+      "chapter": 1,
       "kind": "term",
-      "ja": "けいい",
-      "kana": "けいい",
-      "zh": "",
+      "ja": "パン",
+      "kana": "パン",
+      "zh": "面包",
       "terms": [
         {
-          "ja": "けいい",
-          "kana": "けいい",
-          "zh": ""
+          "ja": "パン",
+          "kana": "パン",
+          "zh": "面包"
         }
       ],
-      "start": 682.46,
-      "end": 685.06,
+      "start": 995.87,
+      "end": 998.92,
       "id": "jc_61"
     },
     {
-      "chapter": 3,
+      "chapter": 1,
       "kind": "term",
-      "ja": "半導体",
-      "kana": "はんどうたい",
-      "zh": "半导体",
+      "ja": "〜ため（に）",
+      "kana": "ために",
+      "zh": "极高雅书面因果：正因如此（若さゆえの過ち = 年轻气盛…",
       "terms": [
         {
-          "ja": "半導体",
-          "kana": "はんどうたい",
-          "zh": "半导体"
+          "ja": "〜ため（に）",
+          "kana": "ために",
+          "zh": "极高雅书面因果：正因如此（若さゆえの過ち = 年轻气盛…"
         }
       ],
-      "start": 693.59,
-      "end": 697.26,
+      "start": 1017.91,
+      "end": 1020.96,
       "id": "jc_62"
     },
     {
-      "chapter": 3,
-      "kind": "term",
-      "ja": "設計",
-      "kana": "せっけい",
-      "zh": "设计",
-      "terms": [
-        {
-          "ja": "設計",
-          "kana": "せっけい",
-          "zh": "设计"
-        }
-      ],
-      "start": 704.0,
-      "end": 706.93,
+      "chapter": 1,
+      "kind": "sentence",
+      "ja": "じぶんでじりつするために、ほんきでパンをつくる。",
+      "zh": "",
+      "start": 1022.49,
+      "end": 1025.54,
       "id": "jc_63"
     },
     {
-      "chapter": 3,
-      "kind": "sentence",
-      "ja": "あーるえすえむえる の さいせんたん そうち も、にほん の ざいりょう が ない と、ただ の はこ です。",
-      "zh": "",
-      "start": 726.62,
-      "end": 732.05,
+      "chapter": 1,
+      "kind": "term",
+      "ja": "〜ため（に）",
+      "kana": "ために",
+      "zh": "极高雅书面因果：正因如此（若さゆえの過ち = 年轻气盛…",
+      "terms": [
+        {
+          "ja": "〜ため（に）",
+          "kana": "ために",
+          "zh": "极高雅书面因果：正因如此（若さゆえの過ち = 年轻气盛…"
+        }
+      ],
+      "start": 1027.21,
+      "end": 1029.47,
       "id": "jc_64"
     },
     {
-      "chapter": 3,
-      "kind": "sentence",
-      "ja": "その とおり です。あめりか に かぎらず、せかいじゅう が にほん の しゃしん かんこうざい や じゅんすい な わいはー に たよらざる を えません。",
+      "chapter": 1,
+      "kind": "term",
+      "ja": "スワンベーカリー",
+      "kana": "スワンベーカリー",
       "zh": "",
-      "start": 732.27,
-      "end": 739.9,
+      "terms": [
+        {
+          "ja": "スワンベーカリー",
+          "kana": "スワンベーカリー",
+          "zh": ""
+        }
+      ],
+      "start": 1038.06,
+      "end": 1041.58,
       "id": "jc_65"
     },
     {
-      "chapter": 3,
-      "kind": "sentence",
-      "ja": "にほん は はんどうたい の しょうたい で まけた と いわれました が、ほんね は ちがいます ね。",
-      "zh": "",
-      "start": 740.07,
-      "end": 744.8,
+      "chapter": 1,
+      "kind": "term",
+      "ja": "パン",
+      "kana": "パン",
+      "zh": "面包",
+      "terms": [
+        {
+          "ja": "パン",
+          "kana": "パン",
+          "zh": "面包"
+        }
+      ],
+      "start": 1043.88,
+      "end": 1046.58,
       "id": "jc_66"
     },
     {
-      "chapter": 3,
-      "kind": "sentence",
-      "ja": "そう です。あす の ぎじゅつ も にほん の くふう なし に は じっし できない の です。",
-      "zh": "",
-      "start": 744.95,
-      "end": 749.41,
+      "chapter": 1,
+      "kind": "term",
+      "ja": "新幹線",
+      "kana": "しんかんせん",
+      "zh": "新干线",
+      "terms": [
+        {
+          "ja": "新幹線",
+          "kana": "しんかんせん",
+          "zh": "新干线"
+        }
+      ],
+      "start": 1063.85,
+      "end": 1067.34,
       "id": "jc_67"
-    },
-    {
-      "chapter": 3,
-      "kind": "term",
-      "ja": "生産",
-      "kana": "せいさん",
-      "zh": "生产",
-      "terms": [
-        {
-          "ja": "生産",
-          "kana": "せいさん",
-          "zh": "生产"
-        }
-      ],
-      "start": 761.23,
-      "end": 764.46,
-      "id": "jc_68"
-    },
-    {
-      "chapter": 3,
-      "kind": "n2_study",
-      "ja": "あめりか に かぎらず、せかいじゅう の はんどうたい が にほん の ざいりょう なし では うごきません。",
-      "zh": "不仅限于美国，全世界的半导体如果没有日本的材料就无法运转。",
-      "start": 774.6,
-      "end": 793.25,
-      "zh_start": 781.42,
-      "id": "jc_69"
-    },
-    {
-      "chapter": 3,
-      "kind": "term",
-      "ja": "半導体",
-      "kana": "はんどうたい",
-      "zh": "半导体",
-      "terms": [
-        {
-          "ja": "半導体",
-          "kana": "はんどうたい",
-          "zh": "半导体"
-        }
-      ],
-      "start": 804.57,
-      "end": 808.24,
-      "id": "jc_70"
-    },
-    {
-      "chapter": 3,
-      "kind": "n2_study",
-      "ja": "がわ だけ つくっても、にほん の くふう を みとめざる を えない の です。",
-      "zh": "哪怕造出了外壳，也不得不承认日本在细节上的心思。",
-      "start": 837.53,
-      "end": 852.7,
-      "zh_start": 843.05,
-      "id": "jc_71"
-    },
-    {
-      "chapter": 3,
-      "kind": "term",
-      "ja": "発見",
-      "kana": "はっけん",
-      "zh": "发现",
-      "terms": [
-        {
-          "ja": "発見",
-          "kana": "はっけん",
-          "zh": "发现"
-        }
-      ],
-      "start": 871.17,
-      "end": 874.4,
-      "id": "jc_72"
-    },
-    {
-      "chapter": 3,
-      "kind": "term",
-      "ja": "戦争",
-      "kana": "せんそう",
-      "zh": "战争",
-      "terms": [
-        {
-          "ja": "戦争",
-          "kana": "せんそう",
-          "zh": "战争"
-        }
-      ],
-      "start": 876.97,
-      "end": 880.2,
-      "id": "jc_73"
-    },
-    {
-      "chapter": 3,
-      "kind": "term",
-      "ja": "開発",
-      "kana": "かいはつ",
-      "zh": "研发、开发",
-      "terms": [
-        {
-          "ja": "開発",
-          "kana": "かいはつ",
-          "zh": "研发、开发"
-        }
-      ],
-      "start": 895.67,
-      "end": 898.9,
-      "id": "jc_74"
-    },
-    {
-      "chapter": 3,
-      "kind": "term",
-      "ja": "物価",
-      "kana": "ぶっか",
-      "zh": "物价",
-      "terms": [
-        {
-          "ja": "物価",
-          "kana": "ぶっか",
-          "zh": "物价"
-        }
-      ],
-      "start": 915.02,
-      "end": 918.07,
-      "id": "jc_75"
     }
   ],
   "review_items": [
     {
-      "id": "RVR-N2G-039",
+      "id": "RVR-N3-G54",
       "kind": "grammar",
-      "key": "〜どころか",
-      "point_id": "N2G-039",
-      "title": "〜どころか",
+      "key": "〜うえで",
+      "point_id": "N3-G54",
+      "title": "〜うえで",
       "kana": "",
       "trap_hl": [],
       "trap_tag": "",
-      "zh": "别提 A 了，非但没做到 A，反…",
+      "zh": "在……基础上再",
       "chapter_idx": 0,
-      "chapter_title": "快新闻",
-      "story_cue": "日本二手巨头泄露信用卡安全码",
-      "speaker": "子东",
-      "context_line": "这哪是丢情報（じょうほう）啊，这是直接把家里的保险柜钥匙挂在大街上请客。别提什么购物安全了，现在这情况是 あんぜん どころか，连最基本的门闩都还没插好呢。",
-      "full_context": "这哪是丢情報（じょうほう）啊，这是直接把家里的保险柜钥匙挂在大街上请客。别提什么购物安全了，现在这情况是 あんぜん どころか，连最基本的门闩都还没插好呢。",
-      "ja_example": "セカンドストリートでクレジットカード情報が漏えいしました。",
-      "nuance": "接续：普通形（Na・N直接接） + どころか。别提 A 了，非但没做到 A，反而连更离谱的 B 都出现了（远不止/恰恰相反）",
-      "twin": "强烈反差转折，常把预期彻底打翻",
+      "chapter_title": "黑猫宅急便",
+      "story_cue": "开张第一天全国只接到十一个包裹",
+      "speaker": "文涛",
+      "context_line": "这里头在充分筹备的基础上再启动服务，正是日语里最稳妥的句型 うえで： じゅうぶんなじゅんびをしたうえで、サービスをかいしした！",
+      "full_context": "这里头在充分筹备的基础上再启动服务，正是日语里最稳妥的句型 うえで： じゅうぶんなじゅんびをしたうえで、サービスをかいしした！记住它强调前一步是后一步的必要前提，比普通表示先后的 あとで 分量重得多！",
+      "ja_example": "激しい反対にもかかわらず個人向け配送を始め、十分な準備をしたうえで地域ごとに網を広げた。",
+      "nuance": "把前项作为慎重前提彻底完成后，再做后项郑重决定或动作，用「た形／名词の＋うえで」。",
+      "twin": "確認したうえでサインする：た形＋うえで＝先彻底核对完，再郑重签字 · 对比 確認しているあいだに：正在核对的期间里（动作同时发生）",
       "mnemonic": "",
-      "clip_start": 90.2,
-      "clip_end": 104.8,
+      "clip_start": 204.8,
+      "clip_end": 228.6,
       "demo_audio": "",
       "hook_audio": "",
-      "is_new_n2": true,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_0.jpg?v=2026-12-27_d81484_jp4",
-      "story_ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-27_d81484_jp4",
-      "ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-27_d81484_jp4"
-    },
-    {
-      "id": "RVR-N2G-002",
-      "kind": "grammar",
-      "key": "〜わけにはいかない",
-      "point_id": "N2G-002",
-      "title": "〜わけにはいかない",
-      "kana": "",
-      "trap_hl": [],
-      "trap_tag": "",
-      "zh": "于情于理、顾及面子或社会常识，绝…",
-      "chapter_idx": 1,
-      "chapter_title": "轨道荒诞",
-      "story_cue": "萝卜地里的地产奇迹",
-      "speaker": "文道",
-      "context_line": "ええ、 としぶ では くるま を もたない せんたく を せざるをえません。 でんしゃ を つかわない わけにはいかない です。",
-      "full_context": "ええ、 としぶ では くるま を もたない せんたく を せざるをえません。 でんしゃ を つかわない わけにはいかない です。",
-      "ja_example": "東京に限らず私鉄と不動産の連携が都市の混雑を救った。大都市では電車を使わざるを得ない。",
-      "nuance": "接续：V辞书形 / Vない形 + わけにはいかない。于情于理、顾及面子或社会常识，绝对不能这么做（也不能不…）",
-      "twin": "vs 〜ざるを得ない（被迫做）；わけにはいかない强调心理与道义底线",
-      "mnemonic": "",
-      "clip_start": 305.9,
-      "clip_end": 314.4,
-      "demo_audio": "",
-      "hook_audio": "",
-      "is_new_n2": true,
+      "is_new_n2": false,
       "status": "yellow",
       "streak": 1,
-      "img": "./img/ch_1.jpg?v=2026-12-27_d81484_jp4",
-      "story_ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-27_d81484_jp4",
-      "ex_audio": "./audio/rv_ex_1.mp3?v=2026-12-27_d81484_jp4"
+      "img": "./img/ch_0.jpg?v=2026-12-28_d834bc_jp4",
+      "story_ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-28_d834bc_jp4",
+      "ex_audio": "./audio/rv_ex_0.mp3?v=2026-12-28_d834bc_jp4"
     },
     {
-      "id": "RVR-N2G-001",
+      "id": "RVW-りえき",
+      "kind": "vocab",
+      "key": "利益",
+      "point_id": "",
+      "title": "利益",
+      "kana": "りえき",
+      "trap_hl": [
+        "り"
+      ],
+      "trap_tag": "短音",
+      "zh": "利润",
+      "chapter_idx": 0,
+      "chapter_title": "黑猫宅急便",
+      "story_cue": "开张第一天全国只接到十一个包裹",
+      "speaker": "子东",
+      "context_line": "同时小仓昌男留下一句传遍日本商学院的名言：服务在先，利益（りえき）在后！",
+      "full_context": "同时小仓昌男留下一句传遍日本商学院的名言：服务在先，利益（りえき）在后！为了方便主妇出门买菜顺手就能寄东西，他走遍大街小巷，把社区里的米店、酒铺、文具店统统签成代理收件点！而且他绝不等凑满一整车货才发车，而是雷打不动按片区织密网格、定时发车！",
+      "ja_example": "利益（りえき）",
+      "nuance": "本期播客出现 1 次 · 累计 9 次",
+      "twin": "",
+      "mnemonic": "“Re(り) E-Key(えき)” 收益钥匙，三拍全短清 → りえき",
+      "clip_start": 254.2,
+      "clip_end": 274.2,
+      "demo_audio": "./audio/words/vc_a6782b9cf3_word.mp3?v=831be503",
+      "hook_audio": "./audio/words/vc_a6782b9cf3_hook.mp3?v=9d75c807",
+      "is_new_n2": false,
+      "status": "red",
+      "streak": 0,
+      "img": "./img/ch_0.jpg?v=2026-12-28_d834bc_jp4"
+    },
+    {
+      "id": "RVR-N3-G61",
       "kind": "grammar",
-      "key": "〜ざるを得ない",
-      "point_id": "N2G-001",
-      "title": "〜ざるを得ない",
+      "key": "〜ごとに",
+      "point_id": "N3-G61",
+      "title": "〜ごとに",
       "kana": "",
       "trap_hl": [],
       "trap_tag": "",
-      "zh": "心里一百个不情愿，但客观形势逼着…",
-      "chapter_idx": 2,
-      "chapter_title": "轨道围城",
-      "story_cue": "欲望号列车",
-      "speaker": "文道",
-      "context_line": "それなのに、かいしゃ に いかざるをえない。",
-      "full_context": "それなのに、かいしゃ に いかざるをえない。",
-      "ja_example": "サラリーマン は、こんで いても でんしゃ に のらざるをえない の です。",
-      "nuance": "接续：Vない形(去ない)+ざるを得ない / する→せざるを得ない。心里一百个不情愿，但客观形势逼着只能这么做（不得不）",
-      "twin": "vs N3 〜なければならない（普通义务）；ざるを得ない带强烈无奈感",
+      "zh": "每隔……、每逢",
+      "chapter_idx": 0,
+      "chapter_title": "黑猫宅急便",
+      "story_cue": "开张第一天全国只接到十一个包裹",
+      "speaker": "子东",
+      "context_line": "顺嘴把一对考卷上超级容易打架的时间空间双胞胎彻底钉死： ごとに 还有 おきに！",
+      "full_context": "正是如此！顺嘴把一对考卷上超级容易打架的时间空间双胞胎彻底钉死： ごとに 还有 おきに！小仓昌男按每一个小片区逐个建集散站，每扩大一个片区成本就降一截！像这种『每到某一个单位、毫无遗漏地每一个』，全用 ごとに，比如按地区划分就是 ちいきごとに，每十分钟发一班电车就是 じゅっぷんごとにでんしゃがくる！",
+      "ja_example": "ごとに还有おきに！",
+      "nuance": "表示无一例外规律重复的「每…一次」或「每当做一次就加深一层」，用「〜ごとに」。",
+      "twin": "十五分ごとに出発：数量词／动词原形＋ごとに＝每隔十五分钟发一班（规律周期） · 对比 十五年ぶりに会う：数量词＋ぶりに＝时隔十五年头一回重逢（单次久别）",
       "mnemonic": "",
-      "clip_start": 546.3,
-      "clip_end": 567.7,
+      "clip_start": 286.5,
+      "clip_end": 308.5,
       "demo_audio": "",
       "hook_audio": "",
-      "is_new_n2": true,
-      "status": "yellow",
+      "is_new_n2": false,
+      "status": "red",
       "streak": 0,
-      "img": "./img/ch_2.jpg?v=2026-12-27_d81484_jp4",
-      "story_ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-27_d81484_jp4",
-      "ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-27_d81484_jp4"
+      "img": "./img/ch_0.jpg?v=2026-12-28_d834bc_jp4",
+      "story_ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-28_d834bc_jp4",
+      "ex_audio": "./audio/rv_ex_2.mp3?v=2026-12-28_d834bc_jp4"
     },
     {
-      "id": "RVW-てってい",
-      "kind": "vocab",
-      "key": "徹底",
-      "point_id": "",
-      "title": "徹底",
-      "kana": "てってい",
-      "trap_hl": [
-        "っ"
-      ],
-      "trap_tag": "促音",
-      "zh": "彻底",
+      "id": "RVR-N3-G124",
+      "kind": "grammar",
+      "key": "〜おきに",
+      "point_id": "N3-G124",
+      "title": "〜おきに",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "每隔……重复",
       "chapter_idx": 0,
-      "chapter_title": "快新闻",
-      "story_cue": "日本二手巨头泄露信用卡安全码",
-      "speaker": "文道",
-      "context_line": "关键是这次泄露得太徹底（てってい）。不只是姓名电话，连信用卡的十六位卡号和背面那个最要命的 せきゅりてぃ こーど，也就是三位安全码，全都丢了。",
-      "full_context": "关键是这次泄露得太徹底（てってい）。不只是姓名电话，连信用卡的十六位卡号和背面那个最要命的 せきゅりてぃ こーど，也就是三位安全码，全都丢了。",
-      "ja_example": "徹底（てってい）",
-      "nuance": "本期播客出现 1 次 · 累计 21 次",
-      "twin": "",
-      "mnemonic": "“Ted(てっ) Tay(てい)” 促音加长音一路干到底的彻底 → てってい",
-      "clip_start": 78.1,
-      "clip_end": 92.0,
-      "demo_audio": "./audio/words/vc_e817394af7_word.mp3?v=de86dbec",
-      "hook_audio": "./audio/words/vc_e817394af7_hook.mp3?v=597a7ff7",
-      "is_new_n2": true,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_0.jpg?v=2026-12-27_d81484_jp4"
-    },
-    {
-      "id": "RVW-はっけん",
-      "kind": "vocab",
-      "key": "発見",
-      "point_id": "",
-      "title": "発見",
-      "kana": "はっけん",
-      "trap_hl": [
-        "っ"
-      ],
-      "trap_tag": "促音",
-      "zh": "发现",
-      "chapter_idx": 2,
-      "chapter_title": "轨道围城",
-      "story_cue": "欲望号列车",
-      "speaker": "文道",
-      "context_line": "你発見（はっけん）没？",
-      "full_context": "其实你想想看，这恰恰是小林一三，也就是阪急电铁创始人的天才之处。他当年那个 ほんね，也就是真心话，其实特别冷酷。他说铁路不只是为了运人，铁路是为了创造消费。他先在荒郊野外买下便宜的土地，然后修铁路，再在终点站盖百货大楼、盖宝冢歌剧院。你発見（はっけん）没？这是一种闭环。不仅限于东京，这种模式后来深刻影響（えいきょう）了整个东亚。",
-      "ja_example": "新星を発見する",
-      "nuance": "本期播客出现 3 次 · 累计 38 次",
-      "twin": "注意促音 っ（对比：発言 はつげん 发言，无促音）",
-      "mnemonic": "“Hack(はっ) in(けん)” 一黑进去就发现秘密，促音 っ 顿一下",
-      "clip_start": 417.9,
-      "clip_end": 437.9,
-      "demo_audio": "./audio/words/vc_eff44e759d_word.mp3?v=61d81df9",
-      "hook_audio": "./audio/words/vc_eff44e759d_hook.mp3?v=9a1b4cd0",
+      "chapter_title": "黑猫宅急便",
+      "story_cue": "开张第一天全国只接到十一个包裹",
+      "speaker": "子东",
+      "context_line": "顺嘴把一对考卷上超级容易打架的时间空间双胞胎彻底钉死： ごとに 还有 おきに！",
+      "full_context": "正是如此！顺嘴把一对考卷上超级容易打架的时间空间双胞胎彻底钉死： ごとに 还有 おきに！小仓昌男按每一个小片区逐个建集散站，每扩大一个片区成本就降一截！像这种『每到某一个单位、毫无遗漏地每一个』，全用 ごとに，比如按地区划分就是 ちいきごとに，每十分钟发一班电车就是 じゅっぷんごとにでんしゃがくる！",
+      "ja_example": "ごとに还有おきに！",
+      "nuance": "表示时间或空间上等间距周期重复「每隔…」，用「数量词＋おきに」。",
+      "twin": "十メートルおきに植える：等间距排列：每隔十米种一棵行道树 · 对比 十年ぶりに会う：单次久别：时隔十年头一回重逢",
+      "mnemonic": "",
+      "clip_start": 286.5,
+      "clip_end": 308.5,
+      "demo_audio": "",
+      "hook_audio": "",
       "is_new_n2": false,
       "status": "red",
       "streak": 0,
-      "img": "./img/ch_2.jpg?v=2026-12-27_d81484_jp4"
+      "img": "./img/ch_0.jpg?v=2026-12-28_d834bc_jp4",
+      "story_ex_audio": "./audio/rv_ex_3.mp3?v=2026-12-28_d834bc_jp4",
+      "ex_audio": "./audio/rv_ex_3.mp3?v=2026-12-28_d834bc_jp4"
     },
     {
-      "id": "RVW-こうりつ",
-      "kind": "vocab",
-      "key": "効率",
-      "point_id": "",
-      "title": "効率",
-      "kana": "こうりつ",
-      "trap_hl": [
-        "こう"
-      ],
-      "trap_tag": "长音",
-      "zh": "效率",
-      "chapter_idx": 2,
-      "chapter_title": "轨道围城",
-      "story_cue": "欲望号列车",
-      "speaker": "子东",
-      "context_line": "不不不，我的问题是，这简直是一种‘高効率（こうりつ）的奴役’，对不对？",
-      "full_context": "不不不，我的问题是，这简直是一种‘高効率（こうりつ）的奴役’，对不对？你住在小林一三盖的房子里，坐着小林一三的电车去上班，下班在小林一三的超市买菜，周末带孩子去小林一三的游乐园。你这辈子挣的钱，最后全回到了铁道公司的口袋里。这哪里是都市（とし）开发，这简直是现代版的‘圈地运动’，把人圈在了轨道上。",
-      "ja_example": "効率（こうりつ）",
-      "nuance": "本期播客出现 2 次 · 累计 3 次",
-      "twin": "",
-      "mnemonic": "“Core(こう) Ritz(りつ)” 核心效率，效 长音 こう + 率 りつ → こうりつ",
-      "clip_start": 466.7,
-      "clip_end": 486.7,
-      "demo_audio": "./audio/words/vc_892f6a325f_word.mp3?v=8b6a3ef5",
-      "hook_audio": "./audio/words/vc_892f6a325f_hook.mp3?v=964f7715",
-      "is_new_n2": true,
-      "status": "red",
-      "streak": 0,
-      "img": "./img/ch_2.jpg?v=2026-12-27_d81484_jp4"
-    },
-    {
-      "id": "RVW-はんどうたい",
-      "kind": "vocab",
-      "key": "半導体",
-      "point_id": "",
-      "title": "半導体",
-      "kana": "はんどうたい",
-      "trap_hl": [
-        "どう"
-      ],
-      "trap_tag": "连浊+长音",
-      "zh": "半导体",
-      "chapter_idx": 3,
-      "chapter_title": "隐形咽喉",
-      "story_cue": "光刻机神话背后的日本暗线",
+      "id": "RVR-N3-G63",
+      "kind": "grammar",
+      "key": "〜にもかかわらず",
+      "point_id": "N3-G63",
+      "title": "〜にもかかわらず",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "尽管……却依然",
+      "chapter_idx": 0,
+      "chapter_title": "黑猫宅急便",
+      "story_cue": "开张第一天全国只接到十一个包裹",
       "speaker": "文涛",
-      "context_line": "这两年大家聊起全球半導体（はんどうたい），嘴里念叨的都是荷兰阿斯麦那台动辄两三亿美元的极紫外光刻机，好像拿到它就能统治芯片世界了。",
-      "full_context": "这两年大家聊起全球半導体（はんどうたい），嘴里念叨的都是荷兰阿斯麦那台动辄两三亿美元的极紫外光刻机，好像拿到它就能统治芯片世界了。",
-      "ja_example": "半導体（はんどうたい）",
-      "nuance": "本期播客出现 3 次 · 累计 3 次",
-      "twin": "",
-      "mnemonic": "半(はん) + 導(どう) 浊长 + 体(たい) → はんどうたい",
-      "clip_start": 691.7,
-      "clip_end": 704.8,
-      "demo_audio": "./audio/words/w_1e8fa52111.mp3",
+      "context_line": "日语里表达强烈转折的 にもかかわらず 放在这儿太提气了： はげしいはんたいにもかかわらず、こじんむけのはいそうをつづけた！",
+      "full_context": "哎呀，这个画面感太戳主妇心窝子了！难怪尽管开张遭到几乎全公司和同行猛烈反对，口碑一旦在主妇圈子里传开，单量立刻像滚雪球一样狂飙！日语里表达强烈转折的 にもかかわらず 放在这儿太提气了： はげしいはんたいにもかかわらず、こじんむけのはいそうをつづけた！",
+      "ja_example": "はげしいはんたいにもかかわらず、こじんむけのはいそうをつづけた。",
+      "nuance": "比「のに」更正式郑重，表示不顾不利条件结果依然出人意料，用「〜にもかかわらず」。",
+      "twin": "台風にもかかわらず集まった：尽管台风逼近却依然来了大批客人（正式强逆接） · 对比 晴れたおかげで成功した：多亏天晴活动大获成功（正面因果）",
+      "mnemonic": "",
+      "clip_start": 413.1,
+      "clip_end": 435.1,
+      "demo_audio": "",
       "hook_audio": "",
-      "is_new_n2": true,
+      "is_new_n2": false,
+      "status": "yellow",
+      "streak": 2,
+      "img": "./img/ch_0.jpg?v=2026-12-28_d834bc_jp4",
+      "story_ex_audio": "./audio/rv_ex_4.mp3?v=2026-12-28_d834bc_jp4",
+      "ex_audio": "./audio/rv_ex_4.mp3?v=2026-12-28_d834bc_jp4"
+    },
+    {
+      "id": "RVW-さいばん",
+      "kind": "vocab",
+      "key": "裁判",
+      "point_id": "",
+      "title": "裁判",
+      "kana": "さいばん",
+      "trap_hl": [
+        "ば"
+      ],
+      "trap_tag": "连浊",
+      "zh": "审判",
+      "chapter_idx": 1,
+      "chapter_title": "硬刚运输省",
+      "story_cue": "为拿一张跨县牌照把政府告上法庭",
+      "speaker": "子东",
+      "context_line": "裁判（さいばん）上运输省律师还在拿什么『维护行业秩序』打官腔，结果在极度讲究和气、民不与官斗的日本社会，一家民营物流公司甚至连手握生死大权的运输大臣都敢直接告上法庭！",
+      "full_context": "他居然直接以行政不作为为由，一纸诉状把日本国运输大臣告上了东京地方法院！裁判（さいばん）上运输省律师还在拿什么『维护行业秩序』打官腔，结果在极度讲究和气、民不与官斗的日本社会，一家民营物流公司甚至连手握生死大权的运输大臣都敢直接告上法庭！",
+      "ja_example": "裁判（さいばん）",
+      "nuance": "本期播客出现 2 次 · 累计 6 次",
+      "twin": "",
+      "mnemonic": "日剧《白色巨塔》法庭高频 “Sign(さい) Ban(ばん)” 宣判，判 浊音 ばん → さいばん",
+      "clip_start": 630.5,
+      "clip_end": 650.5,
+      "demo_audio": "./audio/rv_w_5.mp3?v=2026-12-28_d834bc_jp4",
+      "hook_audio": "",
+      "is_new_n2": false,
       "status": "yellow",
       "streak": 0,
-      "img": "./img/ch_3.jpg?v=2026-12-27_d81484_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-28_d834bc_jp4",
+      "word_audio": "./audio/rv_w_5.mp3?v=2026-12-28_d834bc_jp4"
     },
     {
-      "id": "RVW-ぶっか",
-      "kind": "vocab",
-      "key": "物価",
-      "point_id": "",
-      "title": "物価",
-      "kana": "ぶっか",
-      "trap_hl": [
-        "っ"
-      ],
-      "trap_tag": "促音",
-      "zh": "物价",
-      "chapter_idx": 3,
-      "chapter_title": "隐形咽喉",
-      "story_cue": "光刻机神话背后的日本暗线",
+      "id": "RVR-N3-G34",
+      "kind": "grammar",
+      "key": "〜てはじめて",
+      "point_id": "N3-G34",
+      "title": "〜てはじめて",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "做了之后才领悟",
+      "chapter_idx": 1,
+      "chapter_title": "硬刚运输省",
+      "story_cue": "为拿一张跨县牌照把政府告上法庭",
       "speaker": "文道",
-      "context_line": "而且按现在的物価（ぶっか）和研发成本，其他国家就算想从零开始砸钱搞替代，至多也只能做出个次品。",
-      "full_context": "而且按现在的物価（ぶっか）和研发成本，其他国家就算想从零开始砸钱搞替代，至多也只能做出个次品。因为日本这些隐形冠军企业早把专利墙堵得死死的，你只要想干，就必须去碰人家的专利网，最后只能乖乖回头继续买。",
-      "ja_example": "物価（ぶっか）",
-      "nuance": "本期播客出现 5 次 · 累计 21 次",
-      "twin": "",
-      "mnemonic": "“Book(ぶっ) Car(か)” 东西涨价，物 浊促 ぶっ + 价 清短 か → ぶっか",
-      "clip_start": 912.9,
-      "clip_end": 934.2,
-      "demo_audio": "./audio/words/vc_645801b482_word.mp3?v=4b8ef7fe",
-      "hook_audio": "./audio/words/vc_645801b482_hook.mp3?v=15446a8b",
+      "context_line": "你看『亲身经历之后才头一回明白』，正是高频重点 てはじめて： じぶんでおくってはじめて、よろこびがわかった！",
+      "full_context": "一点没错！而且受益的不只是城里吃货！以前日本偏远渔村和果农被层层批发商压得喘不过气，自从有了低温冷链，乡下农户头一回能把自家种的苹果和海鲜直接寄到东京顾客手里，亲身收到赞美信以后才第一次真切体会到产销直连的喜悦！今天全日本风靡的产地直邮美食文化，叫 おとりよせ，从青森苹果到长崎蜂蜜蛋糕足不出户隔天送上门，根子全埋在一九八八年这一招里！你看『亲身经历之后才头一回明白』，正是高频重点 てはじめて： じぶんでおくってはじめて、よろこびがわかった！",
+      "ja_example": "じぶんでおくってはじめて、よろこびがわかった。",
+      "nuance": "经历某事之后才头一回深刻醒悟（生病才知健康宝贵、独居才知父母不易），固定用「て形＋はじめて」。",
+      "twin": "病気になってはじめてわかった：て形 ＋ はじめて ＝ 生了病才第一次真正体会到 · 对比 散歩のついでに：顺便做某事（不能接生病领悟）",
+      "mnemonic": "",
+      "clip_start": 845.3,
+      "clip_end": 867.3,
+      "demo_audio": "",
+      "hook_audio": "",
       "is_new_n2": false,
       "status": "red",
       "streak": 0,
-      "img": "./img/ch_3.jpg?v=2026-12-27_d81484_jp4"
+      "img": "./img/ch_1.jpg?v=2026-12-28_d834bc_jp4",
+      "story_ex_audio": "./audio/rv_ex_6.mp3?v=2026-12-28_d834bc_jp4",
+      "ex_audio": "./audio/rv_ex_6.mp3?v=2026-12-28_d834bc_jp4"
+    },
+    {
+      "id": "RVR-N3-G53",
+      "kind": "grammar",
+      "key": "〜ばかりでなく",
+      "point_id": "N3-G53",
+      "title": "〜ばかりでなく",
+      "kana": "",
+      "trap_hl": [],
+      "trap_tag": "",
+      "zh": "不仅……而且",
+      "chapter_idx": 1,
+      "chapter_title": "硬刚运输省",
+      "story_cue": "为拿一张跨县牌照把政府告上法庭",
+      "speaker": "子东",
+      "context_line": "两个高频表达又无缝牵手：前头正因为如此用 からこそ，后头不仅如此连……也……用 ばかりでなく： りようしゃのめせんにたったからこそ、スキーびんばかりでなくクールたっきゅうびんまでうまれた！",
+      "full_context": "正因小仓昌男一辈子死死站在普通使用者的视角琢磨痛点，才不仅发明了滑雪板快递，连颠覆全国餐桌的低温冷链都一并造了出来！两个高频表达又无缝牵手：前头正因为如此用 からこそ，后头不仅如此连……也……用 ばかりでなく： りようしゃのめせんにたったからこそ、スキーびんばかりでなくクールたっきゅうびんまでうまれた！",
+      "ja_example": "りようしゃのめせんにたったからこそ、スキーびんばかりでなくクールたっきゅうびんまでうまれた。",
+      "nuance": "客观递进「不仅A，而且B也…」，常与后句「〜も」呼应，用「〜ばかりでなく」。",
+      "twin": "英語ばかりでなく仏語も：不仅会英语，连法语也说得流利（中性递进） · 对比 英語だけしか話せない：只会说英语（限定）",
+      "mnemonic": "",
+      "clip_start": 891.7,
+      "clip_end": 913.7,
+      "demo_audio": "",
+      "hook_audio": "",
+      "is_new_n2": false,
+      "status": "green",
+      "streak": 3,
+      "img": "./img/ch_1.jpg?v=2026-12-28_d834bc_jp4",
+      "story_ex_audio": "./audio/rv_ex_7.mp3?v=2026-12-28_d834bc_jp4",
+      "ex_audio": "./audio/rv_ex_7.mp3?v=2026-12-28_d834bc_jp4"
     }
   ],
   "speaking_prompts": [
     {
-      "id": "SPK-N2G-039",
-      "point_id": "N2G-039",
-      "key": "〜どころか",
-      "title": "〜どころか",
-      "zh": "别提 A 了，非但没做到 A，反…",
+      "id": "SPK-N3-G54",
+      "point_id": "N3-G54",
+      "key": "〜うえで",
+      "title": "〜うえで",
+      "zh": "在……基础上再",
       "chapter_idx": 0,
-      "chapter_title": "快新闻",
-      "story_cue": "日本二手巨头泄露信用卡安全码",
-      "prompt_short": "别说降价反倒还涨价了",
-      "prompt_ja": "安くなると思っていたのに高くなった",
-      "prompt_zh": "非但没降价，反而涨得更高了",
+      "chapter_title": "黑猫宅急便",
+      "story_cue": "开张第一天全国只接到十一个包裹",
+      "prompt_short": "确认完之后再回复",
+      "prompt_ja": "よく確認してから返事する",
+      "prompt_zh": "确认完内容后再回复",
       "target_stems": [
-        "どころか"
+        "うえで",
+        "上で"
       ],
-      "model_ja": "安くなるどころか、かえって高くなりました。",
-      "model_zh": "别说便宜了，反而更贵了。",
-      "coaching_tip": "AどころかB，表「何止A／别说A，反而B」",
-      "clip_start": 90.2,
-      "clip_end": 104.8,
+      "model_ja": "確認したうえで、お返事します。",
+      "model_zh": "确认完之后再回复。",
+      "coaching_tip": "动词た形 ＋ うえで",
+      "clip_start": 204.8,
+      "clip_end": 228.6,
       "demo_audio": "",
-      "is_new_n2": true,
-      "img": "./img/ch_0.jpg?v=2026-12-27_d81484_jp4",
-      "model_audio": "./audio/spk_0.mp3?v=2026-12-27_d81484_jp4",
-      "ask_audio": "./audio/spk_0_ask.mp3?v=2026-12-27_d81484_jp4",
-      "ask_spoken": "想表达「别说降价反倒还涨价了」，试着用「どころか」说一句日语。"
+      "is_new_n2": false,
+      "img": "./img/ch_0.jpg?v=2026-12-28_d834bc_jp4",
+      "model_audio": "./audio/spk_0.mp3?v=2026-12-28_d834bc_jp4",
+      "ask_audio": "./audio/spk_0_ask.mp3?v=2026-12-28_d834bc_jp4",
+      "ask_spoken": "想表达「确认完之后再回复」，试着用「うえで」说一句日语。"
     },
     {
-      "id": "SPK-SLIP-10",
-      "point_id": "SLIP-10",
+      "id": "SPK-SLIP-31",
+      "point_id": "SLIP-31",
       "key": "〜からこそ",
       "title": "〜からこそ",
       "zh": "正因为难才值得做",
@@ -1711,27 +1580,38 @@
       "demo_audio": "",
       "is_new_n2": false,
       "img": "",
-      "model_audio": "./audio/spk_1.mp3?v=2026-12-27_d81484_jp4",
-      "ask_audio": "./audio/spk_1_ask.mp3?v=2026-12-27_d81484_jp4",
+      "model_audio": "./audio/spk_1.mp3?v=2026-12-28_d834bc_jp4",
+      "ask_audio": "./audio/spk_1_ask.mp3?v=2026-12-28_d834bc_jp4",
       "ask_spoken": "想表达「正因为难才值得做」，试着用「からこそ」说一句日语。"
     }
   ],
   "jp_video_retired": true,
   "n2_pedagogy": {
-    "day": 21,
+    "day": 22,
     "primary_new_grammar": [
       {
-        "id": "N2G-017",
-        "point": "〜に限らず",
+        "id": "N2G-040",
+        "point": "〜どころではない",
         "meaning": ""
       }
     ],
     "spaced_callbacks": [
       {
-        "id": "N2G-067",
-        "point": "〜以上（は）",
-        "family": "既然与以上",
-        "learned_on_day": 20,
+        "id": "N2G-093",
+        "point": "〜からこそ",
+        "family": "正因与既然",
+        "learned_on_day": 21,
+        "days_ago": 1,
+        "delivery_mode": "next_day_echo",
+        "max_seconds": 6,
+        "delivery_rule": "顺嘴一用 + 半句默契轻点（如「就是昨天聊过那个…」），绝不展开重讲接续",
+        "personal_confusion_wrong": "ばかりに"
+      },
+      {
+        "id": "N2G-072",
+        "point": "〜にかかわらず / 〜にもかかわらず",
+        "family": "不论不管",
+        "learned_on_day": 21,
         "days_ago": 1,
         "delivery_mode": "next_day_echo",
         "max_seconds": 6,
@@ -1739,21 +1619,10 @@
         "personal_confusion_wrong": ""
       },
       {
-        "id": "N2G-090",
-        "point": "〜につき",
-        "family": "因果书面组",
-        "learned_on_day": 20,
-        "days_ago": 1,
-        "delivery_mode": "next_day_echo",
-        "max_seconds": 6,
-        "delivery_rule": "顺嘴一用 + 半句默契轻点（如「就是昨天聊过那个…」），绝不展开重讲接续",
-        "personal_confusion_wrong": ""
-      },
-      {
-        "id": "N2G-012",
-        "point": "〜をもとに（して）",
-        "family": "依据与中心",
-        "learned_on_day": 16,
+        "id": "N2G-042",
+        "point": "〜気味だ",
+        "family": "倾向与样子",
+        "learned_on_day": 17,
         "days_ago": 5,
         "delivery_mode": "week1_reunion",
         "max_seconds": 8,
@@ -1774,35 +1643,35 @@
           "教授(きょうじゅ)",
           "時代(じだい)",
           "官僚(かんりょう)",
-          "文化(ぶんか)",
           "設計(せっけい)",
+          "文化(ぶんか)",
+          "常識(じょうしき)",
           "時間(じかん)",
           "ルール(ルール)",
+          "都市(とし)",
           "ニュース(ニュース)",
           "警察(けいさつ)",
           "建築(けんちく)",
-          "常識(じょうしき)",
           "会社(かいしゃ)",
           "社長(しゃちょう)",
+          "安全(あんぜん)",
           "記者(きしゃ)",
           "国会(こっかい)",
           "新幹線(しんかんせん)",
           "スーパー(スーパー)",
-          "安全(あんぜん)",
+          "車(くるま)",
+          "電車(でんしゃ)",
           "テレビ(テレビ)",
           "現場(げんば)",
-          "車(くるま)",
           "新聞(しんぶん)",
-          "電車(でんしゃ)",
-          "予算(よさん)",
-          "政治(せいじ)"
+          "予算(よさん)"
         ],
         "learning_in_progress": [
-          "発見(はっけん:35/8)",
-          "工夫(くふう:24/8)",
-          "象徴(しょうちょう:22/8)",
-          "徹底(てってい:20/8)",
-          "物価(ぶっか:16/8)",
+          "発見(はっけん:38/8)",
+          "工夫(くふう:28/8)",
+          "象徴(しょうちょう:24/8)",
+          "徹底(てってい:21/8)",
+          "物価(ぶっか:21/8)",
           "金融(きんゆう:12/8)",
           "記憶(きおく:11/8)",
           "現実(げんじつ:11/8)",
@@ -1814,14 +1683,15 @@
           "学生(がくせい:7/8)",
           "企業(きぎょう:7/8)",
           "空港(くうこう:7/8)",
+          "情報(じょうほう:7/8)",
+          "出張(しゅっちょう:6/8)",
           "飛行機(ひこうき:6/8)",
-          "パン(パン:6/8)",
-          "ラーメン(ラーメン:6/8)",
-          "未来(みらい:6/8)"
+          "パン(パン:6/8)"
         ],
         "priority_to_introduce": [
           "図書館(としょかん)",
-          "博物館(はくぶつかん)"
+          "博物館(はくぶつかん)",
+          "出張(しゅっちょう)"
         ]
       }
     },
@@ -1834,15 +1704,15 @@
     "flow_guardrail": "整期故事与世界视野占主体，回声点总数严控≤3个，单次回声不超过3-8秒，严禁打断叙事流畅性。",
     "canonical_new_grammar": [
       {
-        "id": "N2G-017",
-        "point": "〜に限らず",
+        "id": "N2G-040",
+        "point": "〜どころではない",
         "meaning": ""
       }
     ],
     "new_grammar": [
       {
-        "id": "N2G-017",
-        "point": "〜に限らず",
+        "id": "N2G-040",
+        "point": "〜どころではない",
         "meaning": ""
       }
     ],
@@ -1871,50 +1741,27 @@
     "end_of_act_drill": false,
     "cold_yesterday_opener": false,
     "act_echo_count": 0,
-    "quote_anchor_count": 8,
+    "quote_anchor_count": 0,
     "slow_dual_read": true,
     "yesterday_echo": null
   },
-  "next_program": {
-    "lead_in": "接着下来为您播出",
-    "show": "曲江楼观文明启示录",
-    "line": "接着下来为您播出，曲江楼观文明启示录。",
-    "source": "original_2012_zhang_miaoyang",
-    "real_wav": "audio/qq_ann_zmy_2012.wav"
-  },
-  "artwork_url": "./img/ch_0.jpg?v=2026-12-27_d81484_jp4",
+  "artwork_url": "./img/ch_0.jpg?v=2026-12-28_d834bc_jp4",
   "story_arts": [
     {
       "chapters": [
         0
       ],
-      "img": "./img/ch_0.jpg?v=2026-12-27_d81484_jp4",
-      "title": "快新闻",
-      "subtitle": "日本二手巨头泄露信用卡安全码"
+      "img": "./img/ch_0.jpg?v=2026-12-28_d834bc_jp4",
+      "title": "黑猫宅急便",
+      "subtitle": "开张第一天全国只接到十一个包裹：小仓昌男怎么靠黑猫宅急便改写日本生活（上）"
     },
     {
       "chapters": [
         1
       ],
-      "img": "./img/ch_1.jpg?v=2026-12-27_d81484_jp4",
-      "title": "轨道荒诞",
-      "subtitle": "萝卜地里的地产奇迹：私铁老头如何拯救三千万人的大堵车"
-    },
-    {
-      "chapters": [
-        2
-      ],
-      "img": "./img/ch_2.jpg?v=2026-12-27_d81484_jp4",
-      "title": "轨道围城",
-      "subtitle": "欲望号列车：从东京湾填海到香港 TOD 的“圈套”"
-    },
-    {
-      "chapters": [
-        3
-      ],
-      "img": "./img/ch_3.jpg?v=2026-12-27_d81484_jp4",
-      "title": "隐形咽喉",
-      "subtitle": "光刻机神话背后的日本暗线"
+      "img": "./img/ch_1.jpg?v=2026-12-28_d834bc_jp4",
+      "title": "硬刚运输省",
+      "subtitle": "为拿一张跨县牌照把政府告上法庭：黑猫怎么发明了滑雪板与冷链快递（下）"
     }
   ]
 }
