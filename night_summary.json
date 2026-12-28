@@ -1,8 +1,8 @@
 {
-  "closed_study_day": "2026-12-26",
+  "closed_study_day": "2026-12-27",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-27T11:15:56-08:00",
-  "day_events_count": 1074,
+  "summarized_at_pt": "2026-12-28T02:02:02-08:00",
+  "day_events_count": 0,
   "missed_or_unsure_points": [
     "行く",
     "経緯",
@@ -217,9 +217,23 @@
     },
     {
       "word": "こっそり",
-      "wrong": 23,
-      "seen": 48,
-      "err_pct": 48,
+      "wrong": 38,
+      "seen": 78,
+      "err_pct": 49,
+      "status": "red"
+    },
+    {
+      "word": "はっきり",
+      "wrong": 24,
+      "seen": 62,
+      "err_pct": 39,
+      "status": "red"
+    },
+    {
+      "word": "内緒",
+      "wrong": 22,
+      "seen": 42,
+      "err_pct": 52,
       "status": "red"
     },
     {
@@ -237,102 +251,86 @@
       "status": "red"
     },
     {
-      "word": "行く",
-      "wrong": 15,
-      "seen": 15,
-      "err_pct": 100,
+      "word": "余る",
+      "wrong": 18,
+      "seen": 35,
+      "err_pct": 51,
       "status": "red"
-    },
-    {
-      "word": "わざと",
-      "wrong": 14,
-      "seen": 19,
-      "err_pct": 74,
-      "status": "red"
-    },
-    {
-      "word": "ぼんやり",
-      "wrong": 14,
-      "seen": 24,
-      "err_pct": 58,
-      "status": "green"
     }
   ],
   "leech_points": [
     {
-      "id": "N3L-009",
-      "point": "〜ちゃう",
-      "lapses": 12,
-      "d": 10.0,
-      "status": "red"
-    },
-    {
       "id": "G-125",
       "point": "〜てくれる／もらう",
-      "lapses": 12,
+      "lapses": 42,
       "d": 10.0,
       "status": "yellow"
     },
     {
-      "id": "N3L-281",
-      "point": "相談への返答",
-      "lapses": 12,
-      "d": 10.0,
-      "status": "red"
-    },
-    {
       "id": "N3L-015",
       "point": "〜なきゃ",
-      "lapses": 10,
-      "d": 10.0,
-      "status": "red"
-    },
-    {
-      "id": "N2L-002",
-      "point": "ポイント理解 · 抓决策背后的真正原因",
-      "lapses": 10,
-      "d": 10.0,
-      "status": "red"
-    },
-    {
-      "id": "G-011",
-      "point": "〜あまり（に）",
-      "lapses": 7,
+      "lapses": 35,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "GX-07",
       "point": "〜ように言う",
-      "lapses": 7,
+      "lapses": 22,
       "d": 10.0,
       "status": "red"
     },
     {
-      "id": "N3L-190",
-      "point": "お渡しできます",
-      "lapses": 7,
+      "id": "GX-06",
+      "point": "〜にしたがって",
+      "lapses": 21,
       "d": 10.0,
       "status": "red"
     },
     {
-      "id": "G-129",
-      "point": "〜どころか",
-      "lapses": 6,
+      "id": "N3L-009",
+      "point": "〜ちゃう",
+      "lapses": 17,
       "d": 10.0,
       "status": "red"
     },
     {
-      "id": "N3L-192",
-      "point": "お目にかかる",
-      "lapses": 6,
+      "id": "GX-09",
+      "point": "〜ことはない",
+      "lapses": 16,
+      "d": 10.0,
+      "status": "orange"
+    },
+    {
+      "id": "G-002",
+      "point": "〜がちだ",
+      "lapses": 15,
+      "d": 10.0,
+      "status": "red"
+    },
+    {
+      "id": "G-027",
+      "point": "〜にしては",
+      "lapses": 15,
+      "d": 10.0,
+      "status": "red"
+    },
+    {
+      "id": "G-132",
+      "point": "〜めったに〜ない",
+      "lapses": 15,
+      "d": 10.0,
+      "status": "red"
+    },
+    {
+      "id": "N3L-087",
+      "point": "「まず/先に/その前に」",
+      "lapses": 14,
       "d": 10.0,
       "status": "red"
     }
   ],
-  "looked_up_expressions": [
-    "chatgpt_pit"
-  ],
+  "looked_up_expressions": [],
   "looked_up_words_count": 84,
   "top_looked_up_words": [
     {
@@ -538,13 +536,26 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-27 11:15 PT",
+    "updated_at_pt": "2026-12-28 02:02 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 23,
+    "unheard_chapters_7d": 27,
     "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "n2_auto_20261226_1",
+          "n2_auto_20261226_2"
+        ],
+        "short_tab": "町中华传",
+        "title": "天津没有天津饭：一场舌尖上的‘冒名顶替’案",
+        "last_aired": "2026-12-26",
+        "status": "unheard",
+        "encore_score": 154,
+        "reason_zh": "12/26 没播到这节，高口碑专题值得完整返场"
+      },
       {
         "mode": "full_encore",
         "story_ids": [
@@ -555,8 +566,21 @@
         "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
         "last_aired": "2026-12-24",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 152,
         "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "n2_auto_20261225_1",
+          "n2_auto_20261225_2"
+        ],
+        "short_tab": "客厅权杖",
+        "title": "九十年代中国客厅记忆与日本彩电帝国",
+        "last_aired": "2026-12-25",
+        "status": "unheard",
+        "encore_score": 151,
+        "reason_zh": "12/25 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -568,7 +592,7 @@
         "title": "捅穿大师的未来大屋顶：1970 大阪万博六千万人狂欢与冈本太郎的太阳之塔",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -581,34 +605,8 @@
         "title": "写信把警察戏耍得团团转：1984 格力高森永案与关西超市恐慌",
         "last_aired": "2026-12-22",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/22 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "n2_auto_20261223_1",
-          "n2_auto_20261223_2"
-        ],
-        "short_tab": "罗生门变",
-        "title": "从“看不懂”到金狮奖：永田雅一的惊天大反转",
-        "last_aired": "2026-12-23",
-        "status": "unheard",
-        "encore_score": 152,
-        "reason_zh": "12/23 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "n2_auto_20261226_1",
-          "n2_auto_20261226_2"
-        ],
-        "short_tab": "町中华传",
-        "title": "天津没有天津饭：一场舌尖上的‘冒名顶替’案",
-        "last_aired": "2026-12-26",
-        "status": "unheard",
-        "encore_score": 152,
-        "reason_zh": "12/26 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
