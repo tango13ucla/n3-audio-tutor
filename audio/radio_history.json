@@ -193,7 +193,12 @@
     "2026-12-28": [
       "uchi10_s2a_yamato_part1",
       "uchi10_s2b_yamato_part2"
+    ],
+    "2026-12-29": [
+      "live_nhk_news_2026-12-29",
+      "uchi10_s3a_nintendo_part1",
+      "uchi10_s3b_nintendo_part2"
     ]
   },
-  "last_date": "2026-12-28"
+  "last_date": "2026-12-29"
 }

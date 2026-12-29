@@ -1,7 +1,7 @@
 {
   "closed_study_day": "2026-12-28",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-29T02:03:21-08:00",
+  "summarized_at_pt": "2026-12-29T04:05:37-08:00",
   "day_events_count": 0,
   "missed_or_unsure_points": [
     "行く",
@@ -210,8 +210,8 @@
     },
     {
       "word": "こっそり",
-      "wrong": 59,
-      "seen": 120,
+      "wrong": 62,
+      "seen": 126,
       "err_pct": 49,
       "status": "red"
     },
@@ -224,36 +224,36 @@
     },
     {
       "word": "はっきり",
-      "wrong": 38,
-      "seen": 97,
+      "wrong": 40,
+      "seen": 102,
       "err_pct": 39,
       "status": "red"
     },
     {
       "word": "内緒",
-      "wrong": 36,
-      "seen": 70,
+      "wrong": 38,
+      "seen": 74,
       "err_pct": 51,
       "status": "red"
     },
     {
       "word": "余る",
-      "wrong": 25,
-      "seen": 49,
+      "wrong": 26,
+      "seen": 51,
       "err_pct": 51,
       "status": "red"
     },
     {
       "word": "ついてない",
-      "wrong": 24,
-      "seen": 38,
-      "err_pct": 63,
+      "wrong": 25,
+      "seen": 39,
+      "err_pct": 64,
       "status": "red"
     },
     {
       "word": "しゃがむ",
-      "wrong": 23,
-      "seen": 44,
+      "wrong": 24,
+      "seen": 46,
       "err_pct": 52,
       "status": "yellow"
     }
@@ -262,70 +262,70 @@
     {
       "id": "G-125",
       "point": "〜てくれる／もらう",
-      "lapses": 84,
+      "lapses": 90,
       "d": 10.0,
       "status": "yellow"
     },
     {
       "id": "N3L-015",
       "point": "〜なきゃ",
-      "lapses": 70,
+      "lapses": 75,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "GX-07",
       "point": "〜ように言う",
-      "lapses": 43,
+      "lapses": 46,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "GX-06",
       "point": "〜にしたがって",
-      "lapses": 42,
+      "lapses": 45,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "GX-09",
       "point": "〜ことはない",
-      "lapses": 30,
+      "lapses": 32,
       "d": 10.0,
       "status": "orange"
     },
     {
       "id": "G-002",
       "point": "〜がちだ",
-      "lapses": 29,
+      "lapses": 31,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "G-027",
       "point": "〜にしては",
-      "lapses": 29,
+      "lapses": 31,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "G-132",
       "point": "〜めったに〜ない",
-      "lapses": 29,
+      "lapses": 31,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "N3L-087",
       "point": "「まず/先に/その前に」",
-      "lapses": 28,
+      "lapses": 30,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "N3L-007",
       "point": "〜といて",
-      "lapses": 28,
+      "lapses": 30,
       "d": 10.0,
       "status": "red"
     }
@@ -536,7 +536,7 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-29 02:03 PT",
+    "updated_at_pt": "2026-12-29 04:05 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,

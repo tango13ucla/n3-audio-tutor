@@ -4031,7 +4031,11 @@
     "該当": "./audio/words/w_5a134ef118.mp3",
     "援助": "./audio/words/w_552f995552.mp3",
     "経由": "./audio/words/w_44e6207148.mp3",
-    "盛り上がる": "./audio/words/w_8a638cf710.mp3"
+    "盛り上がる": "./audio/words/w_8a638cf710.mp3",
+    "捗る": "./audio/words/w_98be187dd4.mp3",
+    "若干": "./audio/words/w_b5961b3f49.mp3",
+    "打ち消す": "./audio/words/w_3123219a36.mp3",
+    "持ち越す": "./audio/words/w_19411f6d6b.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -11113,6 +11117,46 @@
       "word": "./audio/words/vc_fb27b14889_word.mp3?v=9c071aa9",
       "clean": "./audio/words/vc_fb27b14889_clean.mp3?v=df35f33e",
       "ask": "./audio/words/vc_fb27b14889_ask.mp3?v=9d8ed99c"
+    },
+    "若干": {
+      "front": "",
+      "rev": "./audio/words/vc_2bc64b8b22_rev.mp3?v=ef7cfb71",
+      "full": "./audio/words/vc_2bc64b8b22_rev.mp3?v=ef7cfb71",
+      "hook": "./audio/words/vc_2bc64b8b22_hook.mp3?v=b39f3b12",
+      "phrase": "./audio/words/vc_2bc64b8b22_phrase.mp3?v=0fc38e9b",
+      "word": "./audio/words/vc_2bc64b8b22_word.mp3?v=735da20a",
+      "clean": "./audio/words/vc_2bc64b8b22_clean.mp3?v=fddf049c",
+      "ask": "./audio/words/vc_2bc64b8b22_ask.mp3?v=c314bf5f"
+    },
+    "打ち消す": {
+      "front": "",
+      "rev": "./audio/words/vc_04ed2c98c5_rev.mp3?v=e35b26ec",
+      "full": "./audio/words/vc_04ed2c98c5_rev.mp3?v=e35b26ec",
+      "hook": "./audio/words/vc_04ed2c98c5_hook.mp3?v=e083c69b",
+      "phrase": "./audio/words/vc_04ed2c98c5_phrase.mp3?v=262d341e",
+      "word": "./audio/words/vc_04ed2c98c5_word.mp3?v=00a4243e",
+      "clean": "./audio/words/vc_04ed2c98c5_clean.mp3?v=234f8e90",
+      "ask": "./audio/words/vc_04ed2c98c5_ask.mp3?v=f98eb8be"
+    },
+    "持ち越す": {
+      "front": "",
+      "rev": "./audio/words/vc_62c94caba1_rev.mp3?v=e67093a6",
+      "full": "./audio/words/vc_62c94caba1_rev.mp3?v=e67093a6",
+      "hook": "./audio/words/vc_62c94caba1_hook.mp3?v=353b9a76",
+      "phrase": "./audio/words/vc_62c94caba1_phrase.mp3?v=d2880442",
+      "word": "./audio/words/vc_62c94caba1_word.mp3?v=2072de2f",
+      "clean": "./audio/words/vc_62c94caba1_clean.mp3?v=e130d91f",
+      "ask": "./audio/words/vc_62c94caba1_ask.mp3?v=4f1b5282"
+    },
+    "捗る": {
+      "front": "",
+      "rev": "./audio/words/vc_eea6de10c6_rev.mp3?v=8273ac83",
+      "full": "./audio/words/vc_eea6de10c6_rev.mp3?v=8273ac83",
+      "hook": "./audio/words/vc_eea6de10c6_hook.mp3?v=9ed655b7",
+      "phrase": "./audio/words/vc_eea6de10c6_phrase.mp3?v=577d7342",
+      "word": "./audio/words/vc_eea6de10c6_word.mp3?v=eb873206",
+      "clean": "./audio/words/vc_eea6de10c6_clean.mp3?v=1cd8b930",
+      "ask": "./audio/words/vc_eea6de10c6_ask.mp3?v=0e05acd9"
     }
   },
   "vocab_card_hashes": {
@@ -15008,7 +15052,31 @@
     "vc_fb27b14889_phrase.mp3": "1e38e66af6",
     "vc_fb27b14889_word.mp3": "9c071aa9e6",
     "vc_fb27b14889_clean.mp3": "df35f33eff",
-    "vc_fb27b14889_ask.mp3": "9d8ed99cb9"
+    "vc_fb27b14889_ask.mp3": "9d8ed99cb9",
+    "vc_2bc64b8b22_rev.mp3": "ef7cfb7170",
+    "vc_2bc64b8b22_hook.mp3": "b39f3b12e9",
+    "vc_2bc64b8b22_phrase.mp3": "0fc38e9bad",
+    "vc_2bc64b8b22_word.mp3": "735da20a43",
+    "vc_2bc64b8b22_clean.mp3": "fddf049c01",
+    "vc_2bc64b8b22_ask.mp3": "c314bf5f03",
+    "vc_04ed2c98c5_rev.mp3": "e35b26ec63",
+    "vc_04ed2c98c5_hook.mp3": "e083c69b3e",
+    "vc_04ed2c98c5_phrase.mp3": "262d341e22",
+    "vc_04ed2c98c5_word.mp3": "00a4243e9e",
+    "vc_04ed2c98c5_clean.mp3": "234f8e908e",
+    "vc_04ed2c98c5_ask.mp3": "f98eb8be8c",
+    "vc_62c94caba1_rev.mp3": "e67093a67d",
+    "vc_62c94caba1_hook.mp3": "353b9a76d1",
+    "vc_62c94caba1_phrase.mp3": "d288044274",
+    "vc_62c94caba1_word.mp3": "2072de2f31",
+    "vc_62c94caba1_clean.mp3": "e130d91f0a",
+    "vc_62c94caba1_ask.mp3": "4f1b528223",
+    "vc_eea6de10c6_rev.mp3": "8273ac8382",
+    "vc_eea6de10c6_hook.mp3": "9ed655b78d",
+    "vc_eea6de10c6_phrase.mp3": "577d73422a",
+    "vc_eea6de10c6_word.mp3": "eb873206c7",
+    "vc_eea6de10c6_clean.mp3": "1cd8b93052",
+    "vc_eea6de10c6_ask.mp3": "0e05acd998"
   },
   "ga_cards": {
     "G-001": {
@@ -33252,6 +33320,13 @@
     "exp_audio": "./audio/N2G-090C_exp.mp3?v=2f438498",
     "spoken_text": "因目前正受强风影响进行安全确认，暂缓开放屋顶展望台入场。 公告牌「〜中につき（因正在…之中）」是 JLPT N2 必考高频实景句式。 改装中／確認中／清掃中＋につき＝因正在进行某作业，请谅解。"
   },
+  "N2G-091_q.mp3": "3bd780cacbba",
+  "N2G-091_exp.mp3": "324ae407daf7",
+  "meta:N2G-091": {
+    "q_audio": "./audio/N2G-091_q.mp3?v=3bd780ca",
+    "exp_audio": "./audio/N2G-091_exp.mp3?v=324ae407",
+    "spoken_text": "因为形状酷似富士山，那座山被称为「乡土富士」。 正因为某个特征或线索，由此得名、由此判断或引发某事 接续：普通形（Naである / Nである） + ことから。常用于介绍地名由来、外号由来或推理根据"
+  },
   "N2G-093_q.mp3": "09cc3f06d483",
   "N2G-093_exp.mp3": "11fcdda753fe",
   "meta:N2G-093": {
@@ -33307,6 +33382,13 @@
     "q_audio": "./audio/N2G-103-AUTO-20261211-03_q.mp3?v=96f6fd57",
     "exp_audio": "./audio/N2G-103-AUTO-20261211-03_exp.mp3?v=472e5fb7",
     "spoken_text": "从观测到的地壳变动和震源深度来看，今后几天仍有持续发生同等规模余震的可能。 句意是根据观测到的地壳变动和震源深度来推断未来几天仍有余震风险，からすると专门用于凭客观迹象或数据做判断。 接续为名词加からすると（からすれば），既可表示站在某人立场来看，也可表示从线索迹象推断；孪生词にとって强调对某方的利害影响，不用于凭数据推测。"
+  },
+  "N2G-114_q.mp3": "9348c18360c1",
+  "N2G-114_exp.mp3": "42b6bae7403b",
+  "meta:N2G-114": {
+    "q_audio": "./audio/N2G-114_q.mp3?v=9348c183",
+    "exp_audio": "./audio/N2G-114_exp.mp3?v=42b6bae7",
+    "spoken_text": "和十年前相比，无现金支付一下子普及开了。 拿两者放一起比（书面常省略 て 直接用 に比べ） 接续：N + に比べ（て）。与 〜に比べて 相对的极端强调是下面的 〜どころの騒ぎではない"
   },
   "done.mp3": "94a98c1616ad"
 }

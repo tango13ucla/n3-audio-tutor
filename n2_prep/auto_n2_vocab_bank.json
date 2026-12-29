@@ -2686,5 +2686,61 @@
     "onyomi_rule": "",
     "twin": "",
     "mnemonic": "もり是盛，あがる是上，气氛堆高。"
+  },
+  {
+    "word": "若干",
+    "kana": "じゃっかん",
+    "track": "reading_trap",
+    "family": "若干",
+    "zh": "若干",
+    "chunk_ja": "若干の余裕がある",
+    "chunk_zh": "有一点点余地",
+    "trap_hl": "っ",
+    "trap_tag": "促音陷阱",
+    "onyomi_rule": "若(jaku)干(kan)",
+    "twin": "若い",
+    "mnemonic": "じゃく若和かん干碰撞出促音っ"
+  },
+  {
+    "word": "打ち消す",
+    "kana": "うちけす",
+    "track": "hard_bone",
+    "family": "打ち消す",
+    "zh": "否定",
+    "chunk_ja": "噂を打ち消す",
+    "chunk_zh": "辟谣否定传闻",
+    "trap_hl": "うちけす",
+    "trap_tag": "复合动词",
+    "onyomi_rule": "null",
+    "twin": "否定",
+    "mnemonic": "うち击打+けす消灭,打消了念头即否定"
+  },
+  {
+    "word": "持ち越す",
+    "kana": "もちこす",
+    "track": "hard_bone",
+    "family": "持ち越す",
+    "zh": "延迟",
+    "chunk_ja": "結論を持ち越す",
+    "chunk_zh": "结论推迟到下次",
+    "trap_hl": "もちこす",
+    "trap_tag": "复合动词",
+    "onyomi_rule": "null",
+    "twin": "延期",
+    "mnemonic": "もち持有+こす越过,带着问题越过期限"
+  },
+  {
+    "word": "捗る",
+    "kana": "はかどる",
+    "track": "hard_bone",
+    "family": "捗る",
+    "zh": "进展顺利",
+    "chunk_ja": "勉強が捗る",
+    "chunk_zh": "学习进展很快",
+    "trap_hl": "はかどる",
+    "trap_tag": "固有词",
+    "onyomi_rule": "null",
+    "twin": "進む",
+    "mnemonic": "はか进展+どる动作,事情在动即进展顺利"
   }
 ]
