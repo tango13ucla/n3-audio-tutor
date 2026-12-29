@@ -4032,10 +4032,10 @@
     "援助": "./audio/words/w_552f995552.mp3",
     "経由": "./audio/words/w_44e6207148.mp3",
     "盛り上がる": "./audio/words/w_8a638cf710.mp3",
-    "捗る": "./audio/words/w_98be187dd4.mp3",
     "若干": "./audio/words/w_b5961b3f49.mp3",
+    "持ち越す": "./audio/words/w_19411f6d6b.mp3",
     "打ち消す": "./audio/words/w_3123219a36.mp3",
-    "持ち越す": "./audio/words/w_19411f6d6b.mp3"
+    "捗る": "./audio/words/w_98be187dd4.mp3"
   },
   "vocab_cards": {
     "書類": {

@@ -1,6 +1,6 @@
 {
   "schema": "n3-tutor-prefs/3",
-  "generated_at": "2026-12-29T04:05-0800",
+  "generated_at": "2026-12-29T04:39-0800",
   "exam_date": "2027-07-04",
   "daily_load": {
     "2026-12-02": {
@@ -279,6 +279,6 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2026-12-29T04:07-0800"
+    "updated_at_pt": "2026-12-29T04:41-0800"
   }
 }
