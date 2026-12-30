@@ -2742,5 +2742,61 @@
     "onyomi_rule": "null",
     "twin": "進む",
     "mnemonic": "はか进展+どる动作,事情在动即进展顺利"
+  },
+  {
+    "word": "保障",
+    "kana": "ほしょう",
+    "track": "fast_screen",
+    "family": "社会制度",
+    "zh": "保障、担保",
+    "chunk_ja": "保障",
+    "chunk_zh": "保障、担保",
+    "trap_hl": "",
+    "trap_tag": "",
+    "onyomi_rule": "后鼻音变长音",
+    "twin": "保証",
+    "mnemonic": "保ほ护住生计，障しょう筑起安全屏障来保障生活。"
+  },
+  {
+    "word": "乾燥",
+    "kana": "かんそう",
+    "track": "fast_screen",
+    "family": "自然状态",
+    "zh": "干燥",
+    "chunk_ja": "乾燥",
+    "chunk_zh": "干燥",
+    "trap_hl": "",
+    "trap_tag": "",
+    "onyomi_rule": "前鼻音变拨音与复韵母变长音",
+    "twin": "湿気",
+    "mnemonic": "干かん拧干水分，燥そう晒在烈日下变得干燥爽脆。"
+  },
+  {
+    "word": "冷ます",
+    "kana": "さます",
+    "track": "hard_bone",
+    "family": "训读他动词",
+    "zh": "冷却、退烧",
+    "chunk_ja": "熱を冷ます",
+    "chunk_zh": "退烧降温",
+    "trap_hl": "さます",
+    "trap_tag": "自他动词",
+    "onyomi_rule": "",
+    "twin": "冷める",
+    "mnemonic": "热汤太烫时吹口气さます，让滚烫的热气慢慢消散降温。"
+  },
+  {
+    "word": "批判",
+    "kana": "ひはん",
+    "track": "fast_screen",
+    "family": "评论意见",
+    "zh": "批评，批判",
+    "chunk_ja": "批判",
+    "chunk_zh": "批评批判",
+    "trap_hl": "ひはん",
+    "trap_tag": "前鼻音拨音",
+    "onyomi_rule": "批读短音ひ，判前鼻音变拨音はん",
+    "twin": "評価",
+    "mnemonic": "评论家拿着红笔在报纸上ひはん这部电影的剧情漏洞。"
   }
 ]

@@ -1,7 +1,934 @@
 {
   "schema": "kyoto-sleep-library/1",
-  "updated_at": "2026-12-29T04:41:03-08:00",
+  "updated_at": "2026-12-30T04:08:45-08:00",
   "episodes": [
+    {
+      "date": "2026-12-30",
+      "slug": "rainy_warm_room",
+      "story_id": "rainy_warm_room_2026-12-30",
+      "night": 1,
+      "night_mode": "beat_twice",
+      "night_label": "第1晚 逐句引路",
+      "night_about": "每句先轻声中文点一下，再听两遍日语",
+      "title_ja": "雨の 夜の あたたかい 部屋",
+      "title_zh": "雨夜温暖的房间",
+      "subtitle_zh": "回家泡杯热茶，听着小雨安心休息",
+      "ambience": "soft_rain",
+      "outro_tail_sec": 90.0,
+      "voice": "Nanami+Xiaoxiao(silk)",
+      "voice_engine": "edge-silk/Nanami+Xiaoxiao",
+      "acts": [
+        {
+          "act": 1,
+          "name_ja": "おうちに かえる",
+          "name_zh": "回到温暖的家"
+        },
+        {
+          "act": 2,
+          "name_ja": "あたたかい お茶",
+          "name_zh": "泡一杯热茶"
+        },
+        {
+          "act": 3,
+          "name_ja": "窓の 外の 雨",
+          "name_zh": "听窗外的小雨"
+        },
+        {
+          "act": 4,
+          "name_ja": "ゆっくり おやすみ",
+          "name_zh": "安心入睡"
+        }
+      ],
+      "timeline": [
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 11.0,
+          "end_sec": 13.67,
+          "text_ja": "",
+          "hint_zh": "晚上好，今天一天辛苦了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 14.62,
+          "end_sec": 19.11,
+          "text_ja": "こんばんは。今日も一日、おつかれさまでした。",
+          "hint_zh": "晚上好，今天一天辛苦了。"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 20.56,
+          "end_sec": 25.11,
+          "text_ja": "こんばんは。今日も一日、おつかれさまでした。",
+          "hint_zh": "晚上好，今天一天辛苦了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 29.31,
+          "end_sec": 31.78,
+          "text_ja": "",
+          "hint_zh": "外面正下着安静的小雨。",
+          "kind": "zh"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 32.73,
+          "end_sec": 37.68,
+          "text_ja": "外は、静かな雨が降っています。もう夜です。",
+          "hint_zh": "外面正下着安静的小雨。"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 39.13,
+          "end_sec": 44.14,
+          "text_ja": "外は、静かな雨が降っています。もう夜です。",
+          "hint_zh": "外面正下着安静的小雨。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 48.34,
+          "end_sec": 50.63,
+          "text_ja": "",
+          "hint_zh": "你回到家，打开了门。",
+          "kind": "zh"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 51.58,
+          "end_sec": 56.5,
+          "text_ja": "うちに帰りました。ドアを開けます。ただいま。",
+          "hint_zh": "你回到家，打开了门。"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 57.95,
+          "end_sec": 63.28,
+          "text_ja": "うちに帰りました。ドアを開けます。ただいま。",
+          "hint_zh": "你回到家，打开了门。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 67.48,
+          "end_sec": 70.57,
+          "text_ja": "",
+          "hint_zh": "打开灯，房间里又暖又安静。",
+          "kind": "zh"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 71.52,
+          "end_sec": 76.65,
+          "text_ja": "電気をつけます。部屋は、あたたかくて静かです。",
+          "hint_zh": "打开灯，房间里又暖又安静。"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 78.1,
+          "end_sec": 83.34,
+          "text_ja": "電気をつけます。部屋は、あたたかくて静かです。",
+          "hint_zh": "打开灯，房间里又暖又安静。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 87.54,
+          "end_sec": 89.71,
+          "text_ja": "",
+          "hint_zh": "放下包，脱掉外套。",
+          "kind": "zh"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 90.66,
+          "end_sec": 96.5,
+          "text_ja": "かばんを置きます。コートを脱ぎます。やっと休めますね。",
+          "hint_zh": "放下包，脱掉外套。"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 97.95,
+          "end_sec": 104.18,
+          "text_ja": "かばんを置きます。コートを脱ぎます。やっと休めますね。",
+          "hint_zh": "放下包，脱掉外套。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 108.38,
+          "end_sec": 111.11,
+          "text_ja": "",
+          "hint_zh": "换上舒服的衣服，洗个手。",
+          "kind": "zh"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 112.06,
+          "end_sec": 117.83,
+          "text_ja": "楽な服に着替えます。手を洗います。気持ちがいいです。",
+          "hint_zh": "换上舒服的衣服，洗个手。"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 119.28,
+          "end_sec": 125.49,
+          "text_ja": "楽な服に着替えます。手を洗います。気持ちがいいです。",
+          "hint_zh": "换上舒服的衣服，洗个手。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 129.69,
+          "end_sec": 132.1,
+          "text_ja": "",
+          "hint_zh": "去厨房，烧一点热水。",
+          "kind": "zh"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 133.05,
+          "end_sec": 138.73,
+          "text_ja": "キッチンに行きます。お湯をわかします。ゆっくり待ちます。",
+          "hint_zh": "去厨房，烧一点热水。"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 140.18,
+          "end_sec": 146.28,
+          "text_ja": "キッチンに行きます。お湯をわかします。ゆっくり待ちます。",
+          "hint_zh": "去厨房，烧一点热水。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 150.48,
+          "end_sec": 153.74,
+          "text_ja": "",
+          "hint_zh": "拿出最喜欢的杯子，泡杯热茶。",
+          "kind": "zh"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 154.69,
+          "end_sec": 159.22,
+          "text_ja": "好きなカップを出します。あたたかいお茶を入れます。",
+          "hint_zh": "拿出最喜欢的杯子，泡杯热茶。"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 160.67,
+          "end_sec": 165.32,
+          "text_ja": "好きなカップを出します。あたたかいお茶を入れます。",
+          "hint_zh": "拿出最喜欢的杯子，泡杯热茶。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 169.52,
+          "end_sec": 171.71,
+          "text_ja": "",
+          "hint_zh": "屋里飘来很香的味道。",
+          "kind": "zh"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 172.66,
+          "end_sec": 177.89,
+          "text_ja": "部屋に、いい匂いがします。とてもやさしい匂いです。",
+          "hint_zh": "屋里飘来很香的味道。"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 179.34,
+          "end_sec": 184.66,
+          "text_ja": "部屋に、いい匂いがします。とてもやさしい匂いです。",
+          "hint_zh": "屋里飘来很香的味道。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 188.86,
+          "end_sec": 191.49,
+          "text_ja": "",
+          "hint_zh": "走到沙发旁，轻轻坐下。",
+          "kind": "zh"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 192.44,
+          "end_sec": 196.72,
+          "text_ja": "ソファーの所へ行きます。ゆっくり座ります。",
+          "hint_zh": "走到沙发旁，轻轻坐下。"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 198.16,
+          "end_sec": 202.56,
+          "text_ja": "ソファーの所へ行きます。ゆっくり座ります。",
+          "hint_zh": "走到沙发旁，轻轻坐下。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 206.76,
+          "end_sec": 209.95,
+          "text_ja": "",
+          "hint_zh": "双手捧着杯子，手心暖暖的。",
+          "kind": "zh"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 210.9,
+          "end_sec": 216.11,
+          "text_ja": "両手でカップを持ちます。手が、とてもあたたかいです。",
+          "hint_zh": "双手捧着杯子，手心暖暖的。"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 217.56,
+          "end_sec": 222.82,
+          "text_ja": "両手でカップを持ちます。手が、とてもあたたかいです。",
+          "hint_zh": "双手捧着杯子，手心暖暖的。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 227.02,
+          "end_sec": 229.92,
+          "text_ja": "",
+          "hint_zh": "慢慢喝一口热茶，很好喝。",
+          "kind": "zh"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 230.87,
+          "end_sec": 235.69,
+          "text_ja": "お茶を一口飲みます。あたたかくて、おいしいです。",
+          "hint_zh": "慢慢喝一口热茶，很好喝。"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 237.14,
+          "end_sec": 242.03,
+          "text_ja": "お茶を一口飲みます。あたたかくて、おいしいです。",
+          "hint_zh": "慢慢喝一口热茶，很好喝。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 246.23,
+          "end_sec": 249.16,
+          "text_ja": "",
+          "hint_zh": "喝完热茶，身体也暖起来了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 250.11,
+          "end_sec": 255.2,
+          "text_ja": "体の中も、あたたかくなりました。ほっとしますね。",
+          "hint_zh": "喝完热茶，身体也暖起来了。"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 256.65,
+          "end_sec": 261.76,
+          "text_ja": "体の中も、あたたかくなりました。ほっとしますね。",
+          "hint_zh": "喝完热茶，身体也暖起来了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 2,
+          "start_sec": 265.96,
+          "end_sec": 268.19,
+          "text_ja": "",
+          "hint_zh": "把杯子轻轻放在桌上。",
+          "kind": "zh"
+        },
+        {
+          "idx": 13,
+          "act": 2,
+          "start_sec": 269.14,
+          "end_sec": 274.04,
+          "text_ja": "カップを、テーブルに置きます。少し休みましょう。",
+          "hint_zh": "把杯子轻轻放在桌上。"
+        },
+        {
+          "idx": 13,
+          "act": 2,
+          "start_sec": 275.49,
+          "end_sec": 280.46,
+          "text_ja": "カップを、テーブルに置きます。少し休みましょう。",
+          "hint_zh": "把杯子轻轻放在桌上。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 2,
+          "start_sec": 284.66,
+          "end_sec": 287.73,
+          "text_ja": "",
+          "hint_zh": "靠在软软的靠垫上，很舒服。",
+          "kind": "zh"
+        },
+        {
+          "idx": 14,
+          "act": 2,
+          "start_sec": 288.68,
+          "end_sec": 293.42,
+          "text_ja": "やわらかいクッションに、もたれます。とても楽ですね。",
+          "hint_zh": "靠在软软的靠垫上，很舒服。"
+        },
+        {
+          "idx": 14,
+          "act": 2,
+          "start_sec": 294.87,
+          "end_sec": 299.72,
+          "text_ja": "やわらかいクッションに、もたれます。とても楽ですね。",
+          "hint_zh": "靠在软软的靠垫上，很舒服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 2,
+          "start_sec": 303.92,
+          "end_sec": 306.15,
+          "text_ja": "",
+          "hint_zh": "听一听屋里安静的声音。",
+          "kind": "zh"
+        },
+        {
+          "idx": 15,
+          "act": 2,
+          "start_sec": 307.1,
+          "end_sec": 313.29,
+          "text_ja": "部屋の静かな音を、聞いてみます。時計の音だけ、聞こえます。",
+          "hint_zh": "听一听屋里安静的声音。"
+        },
+        {
+          "idx": 15,
+          "act": 2,
+          "start_sec": 314.74,
+          "end_sec": 320.92,
+          "text_ja": "部屋の静かな音を、聞いてみます。時計の音だけ、聞こえます。",
+          "hint_zh": "听一听屋里安静的声音。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 2,
+          "start_sec": 325.12,
+          "end_sec": 328.59,
+          "text_ja": "",
+          "hint_zh": "没有电话，也没有消息，很清静。",
+          "kind": "zh"
+        },
+        {
+          "idx": 16,
+          "act": 2,
+          "start_sec": 329.54,
+          "end_sec": 335.58,
+          "text_ja": "電話も、メールも、来ません。今は、自分だけの時間です。",
+          "hint_zh": "没有电话，也没有消息，很清静。"
+        },
+        {
+          "idx": 16,
+          "act": 2,
+          "start_sec": 337.03,
+          "end_sec": 343.0,
+          "text_ja": "電話も、メールも、来ません。今は、自分だけの時間です。",
+          "hint_zh": "没有电话，也没有消息，很清静。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 347.2,
+          "end_sec": 350.19,
+          "text_ja": "",
+          "hint_zh": "看看窗外，雨还在轻轻地下。",
+          "kind": "zh"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 351.14,
+          "end_sec": 356.48,
+          "text_ja": "窓の外を見ます。雨は、まだ静かに降っています。",
+          "hint_zh": "看看窗外，雨还在轻轻地下。"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 357.93,
+          "end_sec": 363.38,
+          "text_ja": "窓の外を見ます。雨は、まだ静かに降っています。",
+          "hint_zh": "看看窗外，雨还在轻轻地下。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 18,
+          "act": 3,
+          "start_sec": 367.58,
+          "end_sec": 370.34,
+          "text_ja": "",
+          "hint_zh": "远处的路灯亮着暖暖的光。",
+          "kind": "zh"
+        },
+        {
+          "idx": 18,
+          "act": 3,
+          "start_sec": 371.29,
+          "end_sec": 376.81,
+          "text_ja": "遠くのあかりが、やさしく光っています。とてもきれいですね。",
+          "hint_zh": "远处的路灯亮着暖暖的光。"
+        },
+        {
+          "idx": 18,
+          "act": 3,
+          "start_sec": 378.26,
+          "end_sec": 383.82,
+          "text_ja": "遠くのあかりが、やさしく光っています。とてもきれいですね。",
+          "hint_zh": "远处的路灯亮着暖暖的光。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 19,
+          "act": 3,
+          "start_sec": 388.02,
+          "end_sec": 390.36,
+          "text_ja": "",
+          "hint_zh": "路上的车已经很少了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 19,
+          "act": 3,
+          "start_sec": 391.31,
+          "end_sec": 397.7,
+          "text_ja": "道の車は、もう少ないです。町も、静かに休んでいます。",
+          "hint_zh": "路上的车已经很少了。"
+        },
+        {
+          "idx": 19,
+          "act": 3,
+          "start_sec": 399.15,
+          "end_sec": 405.52,
+          "text_ja": "道の車は、もう少ないです。町も、静かに休んでいます。",
+          "hint_zh": "路上的车已经很少了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 20,
+          "act": 3,
+          "start_sec": 409.72,
+          "end_sec": 412.84,
+          "text_ja": "",
+          "hint_zh": "安静地听着雨声，心里很踏实。",
+          "kind": "zh"
+        },
+        {
+          "idx": 20,
+          "act": 3,
+          "start_sec": 413.79,
+          "end_sec": 418.97,
+          "text_ja": "雨の音を聞きます。とても静かで、安心します。",
+          "hint_zh": "安静地听着雨声，心里很踏实。"
+        },
+        {
+          "idx": 20,
+          "act": 3,
+          "start_sec": 420.42,
+          "end_sec": 425.72,
+          "text_ja": "雨の音を聞きます。とても静かで、安心します。",
+          "hint_zh": "安静地听着雨声，心里很踏实。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 21,
+          "act": 3,
+          "start_sec": 429.92,
+          "end_sec": 432.75,
+          "text_ja": "",
+          "hint_zh": "今天的事，已经全部结束了。",
+          "kind": "zh"
+        },
+        {
+          "idx": 21,
+          "act": 3,
+          "start_sec": 433.7,
+          "end_sec": 439.31,
+          "text_ja": "今日の仕事は、もう終わりました。何もしなくていいですよ。",
+          "hint_zh": "今天的事，已经全部结束了。"
+        },
+        {
+          "idx": 21,
+          "act": 3,
+          "start_sec": 440.76,
+          "end_sec": 446.37,
+          "text_ja": "今日の仕事は、もう終わりました。何もしなくていいですよ。",
+          "hint_zh": "今天的事，已经全部结束了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 22,
+          "act": 3,
+          "start_sec": 450.57,
+          "end_sec": 453.38,
+          "text_ja": "",
+          "hint_zh": "明天的事，明天再想就好。",
+          "kind": "zh"
+        },
+        {
+          "idx": 22,
+          "act": 3,
+          "start_sec": 454.33,
+          "end_sec": 460.59,
+          "text_ja": "明日のことは、明日考えましょう。今は、休む時間です。",
+          "hint_zh": "明天的事，明天再想就好。"
+        },
+        {
+          "idx": 22,
+          "act": 3,
+          "start_sec": 462.04,
+          "end_sec": 468.27,
+          "text_ja": "明日のことは、明日考えましょう。今は、休む時間です。",
+          "hint_zh": "明天的事，明天再想就好。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 23,
+          "act": 3,
+          "start_sec": 472.47,
+          "end_sec": 475.45,
+          "text_ja": "",
+          "hint_zh": "关掉大灯，只留一盏小暖灯。",
+          "kind": "zh"
+        },
+        {
+          "idx": 23,
+          "act": 3,
+          "start_sec": 476.4,
+          "end_sec": 482.12,
+          "text_ja": "大きい電気を消します。小さい電気だけ、つけておきます。",
+          "hint_zh": "关掉大灯，只留一盏小暖灯。"
+        },
+        {
+          "idx": 23,
+          "act": 3,
+          "start_sec": 483.57,
+          "end_sec": 489.34,
+          "text_ja": "大きい電気を消します。小さい電気だけ、つけておきます。",
+          "hint_zh": "关掉大灯，只留一盏小暖灯。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 900,
+          "act": 3,
+          "start_sec": 493.54,
+          "end_sec": 501.17,
+          "text_ja": "",
+          "hint_zh": "接下来，闭上眼睛，安静地把刚才的故事用纯日语再听一遍，慢慢睡吧。",
+          "kind": "zh"
+        },
+        {
+          "idx": 0,
+          "act": 1,
+          "start_sec": 503.57,
+          "end_sec": 508.06,
+          "text_ja": "こんばんは。今日も一日、おつかれさまでした。",
+          "hint_zh": "晚上好，今天一天辛苦了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 1,
+          "act": 1,
+          "start_sec": 511.46,
+          "end_sec": 516.41,
+          "text_ja": "外は、静かな雨が降っています。もう夜です。",
+          "hint_zh": "外面正下着安静的小雨。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 2,
+          "act": 1,
+          "start_sec": 519.81,
+          "end_sec": 524.73,
+          "text_ja": "うちに帰りました。ドアを開けます。ただいま。",
+          "hint_zh": "你回到家，打开了门。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 3,
+          "act": 1,
+          "start_sec": 528.13,
+          "end_sec": 533.26,
+          "text_ja": "電気をつけます。部屋は、あたたかくて静かです。",
+          "hint_zh": "打开灯，房间里又暖又安静。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 4,
+          "act": 1,
+          "start_sec": 536.66,
+          "end_sec": 542.5,
+          "text_ja": "かばんを置きます。コートを脱ぎます。やっと休めますね。",
+          "hint_zh": "放下包，脱掉外套。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 5,
+          "act": 2,
+          "start_sec": 545.9,
+          "end_sec": 551.68,
+          "text_ja": "楽な服に着替えます。手を洗います。気持ちがいいです。",
+          "hint_zh": "换上舒服的衣服，洗个手。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 6,
+          "act": 2,
+          "start_sec": 555.08,
+          "end_sec": 560.75,
+          "text_ja": "キッチンに行きます。お湯をわかします。ゆっくり待ちます。",
+          "hint_zh": "去厨房，烧一点热水。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 7,
+          "act": 2,
+          "start_sec": 564.15,
+          "end_sec": 568.68,
+          "text_ja": "好きなカップを出します。あたたかいお茶を入れます。",
+          "hint_zh": "拿出最喜欢的杯子，泡杯热茶。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 8,
+          "act": 2,
+          "start_sec": 572.08,
+          "end_sec": 577.31,
+          "text_ja": "部屋に、いい匂いがします。とてもやさしい匂いです。",
+          "hint_zh": "屋里飘来很香的味道。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 9,
+          "act": 2,
+          "start_sec": 580.71,
+          "end_sec": 584.98,
+          "text_ja": "ソファーの所へ行きます。ゆっくり座ります。",
+          "hint_zh": "走到沙发旁，轻轻坐下。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 10,
+          "act": 2,
+          "start_sec": 588.38,
+          "end_sec": 593.59,
+          "text_ja": "両手でカップを持ちます。手が、とてもあたたかいです。",
+          "hint_zh": "双手捧着杯子，手心暖暖的。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 11,
+          "act": 2,
+          "start_sec": 596.99,
+          "end_sec": 601.81,
+          "text_ja": "お茶を一口飲みます。あたたかくて、おいしいです。",
+          "hint_zh": "慢慢喝一口热茶，很好喝。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 12,
+          "act": 2,
+          "start_sec": 605.21,
+          "end_sec": 610.3,
+          "text_ja": "体の中も、あたたかくなりました。ほっとしますね。",
+          "hint_zh": "喝完热茶，身体也暖起来了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 13,
+          "act": 2,
+          "start_sec": 613.7,
+          "end_sec": 618.6,
+          "text_ja": "カップを、テーブルに置きます。少し休みましょう。",
+          "hint_zh": "把杯子轻轻放在桌上。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 14,
+          "act": 2,
+          "start_sec": 622.0,
+          "end_sec": 626.74,
+          "text_ja": "やわらかいクッションに、もたれます。とても楽ですね。",
+          "hint_zh": "靠在软软的靠垫上，很舒服。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 15,
+          "act": 2,
+          "start_sec": 630.14,
+          "end_sec": 636.33,
+          "text_ja": "部屋の静かな音を、聞いてみます。時計の音だけ、聞こえます。",
+          "hint_zh": "听一听屋里安静的声音。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 16,
+          "act": 2,
+          "start_sec": 639.73,
+          "end_sec": 645.77,
+          "text_ja": "電話も、メールも、来ません。今は、自分だけの時間です。",
+          "hint_zh": "没有电话，也没有消息，很清静。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 17,
+          "act": 3,
+          "start_sec": 649.17,
+          "end_sec": 654.51,
+          "text_ja": "窓の外を見ます。雨は、まだ静かに降っています。",
+          "hint_zh": "看看窗外，雨还在轻轻地下。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 18,
+          "act": 3,
+          "start_sec": 657.91,
+          "end_sec": 663.43,
+          "text_ja": "遠くのあかりが、やさしく光っています。とてもきれいですね。",
+          "hint_zh": "远处的路灯亮着暖暖的光。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 19,
+          "act": 3,
+          "start_sec": 666.83,
+          "end_sec": 673.21,
+          "text_ja": "道の車は、もう少ないです。町も、静かに休んでいます。",
+          "hint_zh": "路上的车已经很少了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 20,
+          "act": 3,
+          "start_sec": 676.61,
+          "end_sec": 681.8,
+          "text_ja": "雨の音を聞きます。とても静かで、安心します。",
+          "hint_zh": "安静地听着雨声，心里很踏实。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 21,
+          "act": 3,
+          "start_sec": 685.2,
+          "end_sec": 690.8,
+          "text_ja": "今日の仕事は、もう終わりました。何もしなくていいですよ。",
+          "hint_zh": "今天的事，已经全部结束了。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 22,
+          "act": 3,
+          "start_sec": 694.2,
+          "end_sec": 700.46,
+          "text_ja": "明日のことは、明日考えましょう。今は、休む時間です。",
+          "hint_zh": "明天的事，明天再想就好。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 23,
+          "act": 3,
+          "start_sec": 703.86,
+          "end_sec": 709.59,
+          "text_ja": "大きい電気を消します。小さい電気だけ、つけておきます。",
+          "hint_zh": "关掉大灯，只留一盏小暖灯。",
+          "kind": "ja_repeat"
+        },
+        {
+          "idx": 24,
+          "act": 4,
+          "start_sec": 712.99,
+          "end_sec": 718.55,
+          "text_ja": "ベッドに入ります。お布団は、とてもやわらかいです。",
+          "hint_zh": "躺进柔软温暖的被窝里。"
+        },
+        {
+          "idx": 25,
+          "act": 4,
+          "start_sec": 725.05,
+          "end_sec": 730.33,
+          "text_ja": "ゆっくり息を吸います。そして、ゆっくり吐きます。",
+          "hint_zh": "轻轻吸气，再慢慢吐气。"
+        },
+        {
+          "idx": 26,
+          "act": 4,
+          "start_sec": 736.83,
+          "end_sec": 741.69,
+          "text_ja": "静かに目を閉じます。体の力をぬきます。",
+          "hint_zh": "眼睛慢慢合上，身体放松下来。"
+        },
+        {
+          "idx": 27,
+          "act": 4,
+          "start_sec": 748.19,
+          "end_sec": 755.48,
+          "text_ja": "もう、大丈夫ですよ。いい夢を見てくださいね。おやすみなさい。",
+          "hint_zh": "什么都不用想了，晚安。"
+        }
+      ],
+      "zh_share_pct": 8.7,
+      "duration_sec": 845.5,
+      "audio_file": "sleep_2026-12-30.mp3",
+      "audio_url": "./audio/sleep/sleep_2026-12-30.mp3",
+      "audio_sha": "9b3b9ef12a",
+      "mastered_at": "2026-12-30T04:08:45-08:00"
+    },
     {
       "date": "2026-12-29",
       "slug": "little_bookshop_night",
