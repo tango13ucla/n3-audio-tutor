@@ -1,7 +1,7 @@
 {
-  "closed_study_day": "2026-12-28",
+  "closed_study_day": "2026-12-29",
   "phase": "n2_climb",
-  "summarized_at_pt": "2026-12-29T04:39:45-08:00",
+  "summarized_at_pt": "2026-12-30T02:02:03-08:00",
   "day_events_count": 0,
   "missed_or_unsure_points": [
     "行く",
@@ -195,6 +195,13 @@
       "status": "red"
     },
     {
+      "word": "こっそり",
+      "wrong": 83,
+      "seen": 168,
+      "err_pct": 49,
+      "status": "red"
+    },
+    {
       "word": "物価",
       "wrong": 81,
       "seen": 82,
@@ -209,10 +216,17 @@
       "status": "red"
     },
     {
-      "word": "こっそり",
-      "wrong": 62,
-      "seen": 126,
-      "err_pct": 49,
+      "word": "はっきり",
+      "wrong": 54,
+      "seen": 137,
+      "err_pct": 39,
+      "status": "red"
+    },
+    {
+      "word": "内緒",
+      "wrong": 52,
+      "seen": 102,
+      "err_pct": 51,
       "status": "red"
     },
     {
@@ -223,37 +237,23 @@
       "status": "red"
     },
     {
-      "word": "はっきり",
-      "wrong": 40,
-      "seen": 102,
-      "err_pct": 39,
-      "status": "red"
-    },
-    {
-      "word": "内緒",
-      "wrong": 38,
-      "seen": 74,
-      "err_pct": 51,
-      "status": "red"
-    },
-    {
       "word": "余る",
-      "wrong": 26,
-      "seen": 51,
+      "wrong": 33,
+      "seen": 65,
       "err_pct": 51,
       "status": "red"
     },
     {
       "word": "ついてない",
-      "wrong": 25,
-      "seen": 39,
-      "err_pct": 64,
+      "wrong": 32,
+      "seen": 46,
+      "err_pct": 70,
       "status": "red"
     },
     {
       "word": "しゃがむ",
-      "wrong": 24,
-      "seen": 46,
+      "wrong": 31,
+      "seen": 60,
       "err_pct": 52,
       "status": "yellow"
     }
@@ -262,70 +262,70 @@
     {
       "id": "G-125",
       "point": "〜てくれる／もらう",
-      "lapses": 90,
+      "lapses": 132,
       "d": 10.0,
       "status": "yellow"
     },
     {
       "id": "N3L-015",
       "point": "〜なきゃ",
-      "lapses": 75,
+      "lapses": 110,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "GX-07",
       "point": "〜ように言う",
-      "lapses": 46,
+      "lapses": 67,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "GX-06",
       "point": "〜にしたがって",
-      "lapses": 45,
+      "lapses": 66,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "GX-09",
       "point": "〜ことはない",
-      "lapses": 32,
+      "lapses": 46,
       "d": 10.0,
       "status": "orange"
     },
     {
       "id": "G-002",
       "point": "〜がちだ",
-      "lapses": 31,
+      "lapses": 45,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "G-027",
       "point": "〜にしては",
-      "lapses": 31,
+      "lapses": 45,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "G-132",
       "point": "〜めったに〜ない",
-      "lapses": 31,
+      "lapses": 45,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "N3L-087",
       "point": "「まず/先に/その前に」",
-      "lapses": 30,
+      "lapses": 44,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "N3L-007",
       "point": "〜といて",
-      "lapses": 30,
+      "lapses": 44,
       "d": 10.0,
       "status": "red"
     }
@@ -536,11 +536,11 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2026-12-29 04:39 PT",
+    "updated_at_pt": "2026-12-30 02:02 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 29,
+    "unheard_chapters_7d": 25,
     "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
       {
@@ -553,7 +553,7 @@
         "title": "天津没有天津饭：一场舌尖上的‘冒名顶替’案",
         "last_aired": "2026-12-26",
         "status": "unheard",
-        "encore_score": 156,
+        "encore_score": 154,
         "reason_zh": "12/26 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -566,7 +566,7 @@
         "title": "萝卜地里的地产奇迹：私铁老头如何拯救三千万人的大堵车",
         "last_aired": "2026-12-27",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/27 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -579,8 +579,21 @@
         "title": "开张第一天全国只接到十一个包裹：小仓昌男怎么靠黑猫宅急便改写日本生活",
         "last_aired": "2026-12-28",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/28 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi10_s3a_nintendo_part1",
+          "uchi10_s3b_nintendo_part2"
+        ],
+        "short_tab": "任天堂红白机",
+        "title": "京都百年花札老店怎么成了游戏霸主：山内溥一万四千八百日元的生死赌注",
+        "last_aired": "2026-12-29",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "12/29 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -592,21 +605,8 @@
         "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
         "last_aired": "2026-12-24",
         "status": "unheard",
-        "encore_score": 150,
+        "encore_score": 148,
         "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "n2_auto_20261225_1",
-          "n2_auto_20261225_2"
-        ],
-        "short_tab": "客厅权杖",
-        "title": "九十年代中国客厅记忆与日本彩电帝国",
-        "last_aired": "2026-12-25",
-        "status": "unheard",
-        "encore_score": 149,
-        "reason_zh": "12/25 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
