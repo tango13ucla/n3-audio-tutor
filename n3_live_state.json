@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31 02:02 PT",
+  "updated_at": "2026-12-31 04:05 PT",
   "exam_date": "2027-07-04",
-  "days_left": 186,
+  "days_left": 185,
   "target_score": "120+ / 180",
   "mocks": [
     {
@@ -204,8 +204,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 60,
-        "lapses": 59,
+        "reps": 64,
+        "lapses": 63,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -478,8 +478,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 32,
+        "reps": 34,
+        "lapses": 34,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -824,8 +824,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 59,
-        "lapses": 59,
+        "reps": 63,
+        "lapses": 63,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -949,7 +949,7 @@
       "fsrs": {
         "s": 365.0,
         "d": 3.43,
-        "reps": 61,
+        "reps": 65,
         "lapses": 0,
         "last_review": "20261114",
         "due": "20270513"
@@ -1048,8 +1048,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 29,
+        "reps": 34,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -1368,8 +1368,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 32,
+        "reps": 34,
+        "lapses": 34,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -2302,8 +2302,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 29,
+        "reps": 34,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -2912,8 +2912,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 29,
+        "reps": 34,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3322,8 +3322,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 30,
-        "lapses": 30,
+        "reps": 32,
+        "lapses": 32,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3400,8 +3400,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 178,
-        "lapses": 174,
+        "reps": 190,
+        "lapses": 186,
         "last_review": "20261113",
         "due": "20261114"
       }
@@ -3450,7 +3450,7 @@
       "fsrs": {
         "s": 365.0,
         "d": 3.43,
-        "reps": 59,
+        "reps": 63,
         "lapses": 1,
         "last_review": "20261114",
         "due": "20270513"
@@ -3475,8 +3475,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 33,
-        "lapses": 29,
+        "reps": 35,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3500,8 +3500,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 33,
+        "reps": 34,
+        "lapses": 35,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3525,8 +3525,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 61,
-        "lapses": 58,
+        "reps": 65,
+        "lapses": 62,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3574,8 +3574,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 62,
-        "lapses": 59,
+        "reps": 66,
+        "lapses": 63,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3624,8 +3624,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 61,
-        "lapses": 58,
+        "reps": 65,
+        "lapses": 62,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3649,8 +3649,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 31,
-        "lapses": 30,
+        "reps": 33,
+        "lapses": 32,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3698,8 +3698,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 29,
+        "reps": 34,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       },
@@ -3724,8 +3724,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 29,
+        "reps": 34,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3823,8 +3823,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 89,
-        "lapses": 87,
+        "reps": 95,
+        "lapses": 93,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3848,8 +3848,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 90,
-        "lapses": 88,
+        "reps": 96,
+        "lapses": 94,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -3898,8 +3898,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 60,
-        "lapses": 60,
+        "reps": 64,
+        "lapses": 64,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -4691,8 +4691,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 61,
-        "lapses": 58,
+        "reps": 65,
+        "lapses": 62,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -4772,8 +4772,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 61,
-        "lapses": 58,
+        "reps": 65,
+        "lapses": 62,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -4893,8 +4893,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 61,
-        "lapses": 58,
+        "reps": 65,
+        "lapses": 62,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -5051,8 +5051,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 61,
-        "lapses": 58,
+        "reps": 65,
+        "lapses": 62,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -6946,12 +6946,12 @@
       "last_ng_date": "20261113",
       "last_ok_date": "20261117",
       "fsrs": {
-        "s": 0.6,
-        "d": 10.0,
-        "reps": 45,
-        "lapses": 29,
-        "last_review": "20261113",
-        "due": "20261114"
+        "s": 1.05,
+        "d": 9.28,
+        "reps": 49,
+        "lapses": 31,
+        "last_review": "20261114",
+        "due": "20261115"
       }
     },
     {
@@ -7699,8 +7699,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 61,
-        "lapses": 58,
+        "reps": 65,
+        "lapses": 62,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -9095,8 +9095,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 29,
+        "reps": 34,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -9118,8 +9118,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 30,
-        "lapses": 29,
+        "reps": 32,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -9187,8 +9187,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 60,
-        "lapses": 58,
+        "reps": 64,
+        "lapses": 62,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -9231,8 +9231,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 40,
-        "lapses": 39,
+        "reps": 42,
+        "lapses": 41,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -9254,8 +9254,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 29,
+        "reps": 34,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -9298,8 +9298,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 31,
-        "lapses": 29,
+        "reps": 33,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -9364,8 +9364,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 148,
-        "lapses": 145,
+        "reps": 158,
+        "lapses": 155,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -9432,8 +9432,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 32,
-        "lapses": 29,
+        "reps": 34,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -10898,8 +10898,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 61,
-        "lapses": 58,
+        "reps": 65,
+        "lapses": 62,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -14604,8 +14604,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 33,
-        "lapses": 29,
+        "reps": 35,
+        "lapses": 31,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -17926,7 +17926,7 @@
       "word": "書類",
       "category": "2. 汉字读音（长短音/促音/清浊）",
       "status": "green",
-      "seen": 98,
+      "seen": 104,
       "wrong": 3,
       "streak": 3,
       "due": "2026-11-14",
@@ -17947,8 +17947,8 @@
       "word": "出張",
       "category": "2. 汉字读音（长短音/促音/清浊）",
       "status": "yellow",
-      "seen": 100,
-      "wrong": 33,
+      "seen": 106,
+      "wrong": 35,
       "streak": 2,
       "due": "2026-11-14",
       "classroom_note": "课堂实错(8/21 课上漏促音)：出張（しゅっちょう，出差）≠ 主張（しゅちょう，主张）",
@@ -17958,8 +17958,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 42,
-        "lapses": 33,
+        "reps": 44,
+        "lapses": 35,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -17968,8 +17968,8 @@
       "word": "ついてない",
       "category": "3. 纯假名和语动词/副词",
       "status": "yellow",
-      "seen": 53,
-      "wrong": 39,
+      "seen": 55,
+      "wrong": 41,
       "streak": 2,
       "due": "2026-11-14",
       "classroom_note": "课堂实错(6/28 课上忘词)：倒霉、点背、手气差（今日は本当についてない）",
@@ -17979,8 +17979,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 53,
-        "lapses": 39,
+        "reps": 55,
+        "lapses": 41,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -17989,7 +17989,7 @@
       "word": "ぎりぎり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "yellow",
-      "seen": 83,
+      "seen": 87,
       "wrong": 9,
       "streak": 1,
       "due": "2026-11-14",
@@ -18030,8 +18030,8 @@
       "word": "こっそり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 210,
-      "wrong": 104,
+      "seen": 222,
+      "wrong": 110,
       "streak": 3,
       "due": "2026-11-14",
       "note": "11-13 17:02 快速题误选「びっくり」❌（こっそり=偷偷地）",
@@ -18040,8 +18040,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 120,
-        "lapses": 104,
+        "reps": 126,
+        "lapses": 110,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -18050,8 +18050,8 @@
       "word": "しゃがむ",
       "category": "3. 纯假名和语动词/副词",
       "status": "yellow",
-      "seen": 74,
-      "wrong": 38,
+      "seen": 78,
+      "wrong": 40,
       "streak": 1,
       "due": "2026-11-15",
       "note": "11-13 17:04 正式题答对✅（累计见 11 错 7，进入巩固）",
@@ -18059,8 +18059,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 46,
-        "lapses": 38,
+        "reps": 48,
+        "lapses": 40,
         "last_review": "20261113",
         "due": "20261114"
       },
@@ -18070,8 +18070,8 @@
       "word": "内緒",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "yellow",
-      "seen": 130,
-      "wrong": 66,
+      "seen": 138,
+      "wrong": 70,
       "streak": 1,
       "due": "2026-11-13",
       "note": "累计见 6 次｜错 5 次｜当前连对 1",
@@ -18079,8 +18079,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 72,
-        "lapses": 66,
+        "reps": 76,
+        "lapses": 70,
         "last_review": "20261114",
         "due": "20261115"
       },
@@ -18090,7 +18090,7 @@
       "word": "備える",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "yellow",
-      "seen": 48,
+      "seen": 50,
       "wrong": 8,
       "streak": 2,
       "due": "2026-11-09",
@@ -18110,7 +18110,7 @@
       "word": "貯める",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "green",
-      "seen": 50,
+      "seen": 52,
       "wrong": 8,
       "streak": 3,
       "due": "2026-11-13",
@@ -18149,7 +18149,7 @@
       "word": "沈む",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "yellow",
-      "seen": 48,
+      "seen": 50,
       "wrong": 11,
       "streak": 2,
       "due": "2026-10-29",
@@ -18169,8 +18169,8 @@
       "word": "許す",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "green",
-      "seen": 81,
-      "wrong": 36,
+      "seen": 85,
+      "wrong": 38,
       "streak": 3,
       "due": "2026-11-12",
       "note": "累计见 5 次｜错 3 次｜当前连对 0",
@@ -18179,8 +18179,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 52,
-        "lapses": 36,
+        "reps": 54,
+        "lapses": 38,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -18189,7 +18189,7 @@
       "word": "うっかり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 94,
+      "seen": 98,
       "wrong": 10,
       "streak": 3,
       "due": "2026-11-12",
@@ -18209,8 +18209,8 @@
       "word": "輝く",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "red",
-      "seen": 67,
-      "wrong": 34,
+      "seen": 71,
+      "wrong": 36,
       "streak": 0,
       "due": "2026-10-28",
       "note": "累计见 3 次｜错 2 次｜当前连对 0",
@@ -18218,8 +18218,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 38,
-        "lapses": 34,
+        "reps": 40,
+        "lapses": 36,
         "last_review": "20261114",
         "due": "20261115"
       },
@@ -18229,7 +18229,7 @@
       "word": "かわいがる",
       "category": "3. 纯假名和语动词/副词",
       "status": "green",
-      "seen": 44,
+      "seen": 46,
       "wrong": 4,
       "streak": 3,
       "due": "2026-10-28",
@@ -18249,7 +18249,7 @@
       "word": "しっかり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 65,
+      "seen": 69,
       "wrong": 2,
       "streak": 3,
       "due": "2026-11-12",
@@ -18268,7 +18268,7 @@
       "word": "ぴったり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 78,
+      "seen": 82,
       "wrong": 5,
       "streak": 3,
       "due": "2026-11-11",
@@ -18288,7 +18288,7 @@
       "word": "ぐったり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 43,
+      "seen": 45,
       "wrong": 4,
       "streak": 3,
       "due": "2026-11-11",
@@ -18308,8 +18308,8 @@
       "word": "うっとり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 77,
-      "wrong": 36,
+      "seen": 81,
+      "wrong": 38,
       "streak": 3,
       "due": "2026-11-12",
       "note": "累计见 2 次｜错 2 次｜当前连对 0",
@@ -18318,8 +18318,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 48,
-        "lapses": 36,
+        "reps": 50,
+        "lapses": 38,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -18328,8 +18328,8 @@
       "word": "はっきり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 172,
-      "wrong": 68,
+      "seen": 182,
+      "wrong": 72,
       "streak": 3,
       "due": "2026-11-13",
       "note": "累计见 2 次｜错 2 次｜当前连对 0",
@@ -18338,8 +18338,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 85,
-        "lapses": 68,
+        "reps": 89,
+        "lapses": 72,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -18348,8 +18348,8 @@
       "word": "続く",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "yellow",
-      "seen": 66,
-      "wrong": 32,
+      "seen": 70,
+      "wrong": 34,
       "streak": 1,
       "due": "2026-11-04",
       "note": "累计见 2 次｜错 1 次｜当前连对 0",
@@ -18358,8 +18358,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 37,
-        "lapses": 32,
+        "reps": 39,
+        "lapses": 34,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -18368,8 +18368,8 @@
       "word": "わけ",
       "category": "3. 纯假名和语动词/副词",
       "status": "yellow",
-      "seen": 67,
-      "wrong": 32,
+      "seen": 71,
+      "wrong": 34,
       "streak": 1,
       "due": "2026-11-04",
       "note": "累计见 2 次｜错 1 次｜当前连对 0",
@@ -18378,8 +18378,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 38,
-        "lapses": 32,
+        "reps": 40,
+        "lapses": 34,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -18388,8 +18388,8 @@
       "word": "余る",
       "category": "4. 汉字词读音（连浊/长短音/训读）与搭配",
       "status": "yellow",
-      "seen": 79,
-      "wrong": 40,
+      "seen": 83,
+      "wrong": 42,
       "streak": 2,
       "due": "2026-11-04",
       "note": "累计见 2 次｜错 1 次｜当前连对 0",
@@ -18398,8 +18398,8 @@
       "fsrs": {
         "s": 0.6,
         "d": 10.0,
-        "reps": 49,
-        "lapses": 40,
+        "reps": 51,
+        "lapses": 42,
         "last_review": "20261114",
         "due": "20261115"
       }
@@ -18408,7 +18408,7 @@
       "word": "やっぱり",
       "category": "1. 拟声拟态（〜っ〜り家族）",
       "status": "green",
-      "seen": 35,
+      "seen": 37,
       "wrong": 0,
       "streak": 3,
       "due": "已毕业",
@@ -18447,7 +18447,7 @@
       "word": "がらがら",
       "category": "2. 叠词副词（ABAB家族）",
       "status": "green",
-      "seen": 40,
+      "seen": 42,
       "wrong": 4,
       "streak": 3,
       "due": "2026-11-11",
@@ -27071,7 +27071,7 @@
     "経済": 1796888763
   },
   "daily_rituals": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "quiz_green": 0,
     "radio_max_sec": 0,
     "flash_seen": 0,
@@ -27082,8 +27082,8 @@
     "ga_done": false,
     "ga_total_audited": 156
   },
-  "study_date": "2026-12-30",
-  "_baked_epoch": 1798711367,
+  "study_date": "2026-12-31",
+  "_baked_epoch": 1798718738,
   "word_lookups": {
     "おく": {
       "count": 1,
@@ -29131,7 +29131,7 @@
   },
   "phase": "n2_climb",
   "track_label": "N2",
-  "n2_day": 25,
+  "n2_day": 26,
   "is_travel_floor": true,
   "sla_telemetry": {
     "fossil_slips": {},

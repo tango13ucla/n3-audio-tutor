@@ -202,7 +202,13 @@
     "2026-12-30": [
       "live_nhk_news_2026-12-30",
       "uchi10_s4_world_ai_markets"
+    ],
+    "2026-12-31": [
+      "live_nhk_news_2026-12-31",
+      "uchi11_s2a_oilshock_part1",
+      "uchi11_s2b_oilshock_part2",
+      "uchi11_s4_world_global_health"
     ]
   },
-  "last_date": "2026-12-30"
+  "last_date": "2026-12-31"
 }

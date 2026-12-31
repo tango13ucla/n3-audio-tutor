@@ -4037,7 +4037,18 @@
     "打ち消す": "./audio/words/w_3123219a36.mp3",
     "捗る": "./audio/words/w_98be187dd4.mp3",
     "保障": "./audio/words/w_1c1e3f3ff4.mp3",
-    "冷ます": "./audio/words/w_9af7c81224.mp3"
+    "冷ます": "./audio/words/w_9af7c81224.mp3",
+    "短気": "./audio/words/w_dbf6d61663.mp3",
+    "素人": "./audio/words/w_aaf8ee1913.mp3",
+    "取り締まる": "./audio/words/w_3dca3390b9.mp3",
+    "作用": "./audio/words/w_8e48b1a597.mp3",
+    "削らんばかり": "./audio/words/w_f1e4946175.mp3",
+    "訓練": "./audio/words/w_35a4b42cc7.mp3",
+    "結び付く": "./audio/words/w_19e28d2394.mp3",
+    "団結": "./audio/words/w_8c5b5dcff9.mp3",
+    "削るばかりか": "./audio/words/w_cdd87cba96.mp3",
+    "削ったばかり": "./audio/words/w_7702dbda6a.mp3",
+    "削るばかりに": "./audio/words/w_6135e76675.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -11199,6 +11210,76 @@
       "word": "./audio/words/vc_59ab4af0e4_word.mp3?v=45dc0e61",
       "clean": "./audio/words/vc_59ab4af0e4_word.mp3?v=45dc0e61",
       "ask": "./audio/words/vc_59ab4af0e4_ask.mp3?v=12fcdb34"
+    },
+    "短気": {
+      "front": "",
+      "rev": "./audio/words/vc_aea2b83ee7_rev.mp3?v=fbc6b8bb",
+      "full": "./audio/words/vc_aea2b83ee7_rev.mp3?v=fbc6b8bb",
+      "hook": "./audio/words/vc_aea2b83ee7_hook.mp3?v=441c335f",
+      "phrase": "./audio/words/vc_aea2b83ee7_phrase.mp3?v=afcae8f9",
+      "word": "./audio/words/vc_aea2b83ee7_word.mp3?v=4c425704",
+      "clean": "./audio/words/vc_aea2b83ee7_clean.mp3?v=534c5b75",
+      "ask": "./audio/words/vc_aea2b83ee7_ask.mp3?v=04a9954c"
+    },
+    "作用": {
+      "front": "",
+      "rev": "./audio/words/vc_40f6d6bab7_rev.mp3?v=c6a080ff",
+      "full": "./audio/words/vc_40f6d6bab7_rev.mp3?v=c6a080ff",
+      "hook": "./audio/words/vc_40f6d6bab7_hook.mp3?v=b26ad944",
+      "phrase": "./audio/words/vc_40f6d6bab7_phrase.mp3?v=ce5fd5a1",
+      "word": "./audio/words/vc_40f6d6bab7_word.mp3?v=59e12d05",
+      "clean": "./audio/words/vc_40f6d6bab7_clean.mp3?v=b1c7c04b",
+      "ask": "./audio/words/vc_40f6d6bab7_ask.mp3?v=57169ead"
+    },
+    "素人": {
+      "front": "",
+      "rev": "./audio/words/vc_39c1366188_rev.mp3?v=e2fe4a8e",
+      "full": "./audio/words/vc_39c1366188_rev.mp3?v=e2fe4a8e",
+      "hook": "./audio/words/vc_39c1366188_hook.mp3?v=f4cd6acb",
+      "phrase": "./audio/words/vc_39c1366188_phrase.mp3?v=4b98cff8",
+      "word": "./audio/words/vc_39c1366188_word.mp3?v=e70b8f5f",
+      "clean": "./audio/words/vc_39c1366188_clean.mp3?v=7c04b71d",
+      "ask": "./audio/words/vc_39c1366188_ask.mp3?v=8337cc6c"
+    },
+    "取り締まる": {
+      "front": "",
+      "rev": "./audio/words/vc_d52cec5e9d_rev.mp3?v=3c0ceaf1",
+      "full": "./audio/words/vc_d52cec5e9d_rev.mp3?v=3c0ceaf1",
+      "hook": "./audio/words/vc_d52cec5e9d_hook.mp3?v=732f8edd",
+      "phrase": "./audio/words/vc_d52cec5e9d_phrase.mp3?v=ed2e0b81",
+      "word": "./audio/words/vc_d52cec5e9d_word.mp3?v=c4c83f9b",
+      "clean": "./audio/words/vc_d52cec5e9d_clean.mp3?v=196d6ad8",
+      "ask": "./audio/words/vc_d52cec5e9d_ask.mp3?v=400db620"
+    },
+    "結び付く": {
+      "front": "",
+      "rev": "./audio/words/vc_436de87b18_rev.mp3?v=81387a76",
+      "full": "./audio/words/vc_436de87b18_rev.mp3?v=81387a76",
+      "hook": "./audio/words/vc_436de87b18_hook.mp3?v=51179189",
+      "phrase": "./audio/words/vc_436de87b18_phrase.mp3?v=fd3ba606",
+      "word": "./audio/words/vc_436de87b18_word.mp3?v=c6f98026",
+      "clean": "./audio/words/vc_436de87b18_clean.mp3?v=e5f499d9",
+      "ask": "./audio/words/vc_436de87b18_ask.mp3?v=55c1c788"
+    },
+    "訓練": {
+      "front": "",
+      "rev": "./audio/words/vc_2504f9b082_word.mp3?v=68738521",
+      "full": "./audio/words/vc_2504f9b082_word.mp3?v=68738521",
+      "hook": "./audio/words/vc_2504f9b082_hook.mp3?v=16028a17",
+      "phrase": "./audio/words/vc_2504f9b082_word.mp3?v=68738521",
+      "word": "./audio/words/vc_2504f9b082_word.mp3?v=68738521",
+      "clean": "./audio/words/vc_2504f9b082_word.mp3?v=68738521",
+      "ask": "./audio/words/vc_2504f9b082_ask.mp3?v=76c3e712"
+    },
+    "団結": {
+      "front": "",
+      "rev": "./audio/words/vc_7810a8bc78_word.mp3?v=d4151ea3",
+      "full": "./audio/words/vc_7810a8bc78_word.mp3?v=d4151ea3",
+      "hook": "./audio/words/vc_7810a8bc78_hook.mp3?v=ccad79ba",
+      "phrase": "./audio/words/vc_7810a8bc78_word.mp3?v=d4151ea3",
+      "word": "./audio/words/vc_7810a8bc78_word.mp3?v=d4151ea3",
+      "clean": "./audio/words/vc_7810a8bc78_word.mp3?v=d4151ea3",
+      "ask": "./audio/words/vc_7810a8bc78_ask.mp3?v=feda6bf4"
     }
   },
   "vocab_card_hashes": {
@@ -15133,7 +15214,43 @@
     "vc_5fd163b199_ask.mp3": "a5e7977363",
     "vc_59ab4af0e4_word.mp3": "45dc0e61fe",
     "vc_59ab4af0e4_hook.mp3": "a925433caa",
-    "vc_59ab4af0e4_ask.mp3": "12fcdb3402"
+    "vc_59ab4af0e4_ask.mp3": "12fcdb3402",
+    "vc_aea2b83ee7_rev.mp3": "fbc6b8bb11",
+    "vc_aea2b83ee7_hook.mp3": "441c335fb9",
+    "vc_aea2b83ee7_phrase.mp3": "afcae8f9de",
+    "vc_aea2b83ee7_word.mp3": "4c4257044e",
+    "vc_aea2b83ee7_clean.mp3": "534c5b750f",
+    "vc_aea2b83ee7_ask.mp3": "04a9954cdc",
+    "vc_40f6d6bab7_rev.mp3": "c6a080ff3a",
+    "vc_40f6d6bab7_hook.mp3": "b26ad944cb",
+    "vc_40f6d6bab7_phrase.mp3": "ce5fd5a182",
+    "vc_40f6d6bab7_word.mp3": "59e12d0580",
+    "vc_40f6d6bab7_clean.mp3": "b1c7c04b4e",
+    "vc_40f6d6bab7_ask.mp3": "57169ead74",
+    "vc_39c1366188_rev.mp3": "e2fe4a8e2f",
+    "vc_39c1366188_hook.mp3": "f4cd6acbb7",
+    "vc_39c1366188_phrase.mp3": "4b98cff863",
+    "vc_39c1366188_word.mp3": "e70b8f5faf",
+    "vc_39c1366188_clean.mp3": "7c04b71dcc",
+    "vc_39c1366188_ask.mp3": "8337cc6cf7",
+    "vc_d52cec5e9d_rev.mp3": "3c0ceaf139",
+    "vc_d52cec5e9d_hook.mp3": "732f8edd8d",
+    "vc_d52cec5e9d_phrase.mp3": "ed2e0b81cb",
+    "vc_d52cec5e9d_word.mp3": "c4c83f9bf3",
+    "vc_d52cec5e9d_clean.mp3": "196d6ad82a",
+    "vc_d52cec5e9d_ask.mp3": "400db620ee",
+    "vc_436de87b18_rev.mp3": "81387a76a9",
+    "vc_436de87b18_hook.mp3": "511791899a",
+    "vc_436de87b18_phrase.mp3": "fd3ba60620",
+    "vc_436de87b18_word.mp3": "c6f98026e9",
+    "vc_436de87b18_clean.mp3": "e5f499d976",
+    "vc_436de87b18_ask.mp3": "55c1c78876",
+    "vc_2504f9b082_word.mp3": "6873852174",
+    "vc_2504f9b082_hook.mp3": "16028a1758",
+    "vc_2504f9b082_ask.mp3": "76c3e7123c",
+    "vc_7810a8bc78_word.mp3": "d4151ea34e",
+    "vc_7810a8bc78_hook.mp3": "ccad79bac5",
+    "vc_7810a8bc78_ask.mp3": "feda6bf407"
   },
   "ga_cards": {
     "G-001": {
@@ -33447,6 +33564,13 @@
     "exp_audio": "./audio/N2G-094-AUTO-20261223-02_exp.mp3?v=164a244b",
     "spoken_text": "正因为该地区发生特大地震的风险极高，这次的抗震设计才毫不吝惜地投入了最新的免震技术。 强调因前项“风险极高”这一特殊背景，必然导致后项“投入最新技术”这一相应的高规格结果。 普通形（Naな / N）+ だけに。表示正因为程度非同寻常，其结果或反应也相应地呈现出高水平。"
   },
+  "N2G-096_q.mp3": "7517f42acc61",
+  "N2G-096_exp.mp3": "400af34a6ff8",
+  "meta:N2G-096": {
+    "q_audio": "./audio/N2G-096_q.mp3?v=7517f42a",
+    "exp_audio": "./audio/N2G-096_exp.mp3?v=400af34a",
+    "spoken_text": "这个应用不仅能通勤时听，还能帮你管好复习节奏。 不仅如此，而且还…（常呼应 〜も，比 〜だけでなく 稍正式） 接续：普通形（Naな / N直接） + ばかりでなく。与 〜ばかりか 放一起辨析：ばかりか 递进惊叹感更强"
+  },
   "N2G-098_q.mp3": "51c079144ac2",
   "N2G-098_exp.mp3": "ee66a5a7372f",
   "meta:N2G-098": {
@@ -33467,6 +33591,20 @@
     "q_audio": "./audio/N2G-098C_q.mp3?v=3b4ec41c",
     "exp_audio": "./audio/N2G-098C_exp.mp3?v=2457bd52",
     "spoken_text": "不论白天黑夜还是星期几，紧急时刻二十四小时随时可以联系客服窗口。 「昼夜や曜日にかかわりなく」＋「二十四時間いつでも」双重强调全天候无限制。 时间/身份对立词＋にかかわりなく＝全无限制、一律适用。"
+  },
+  "N2G-099_q.mp3": "167290ad1de4",
+  "N2G-099_exp.mp3": "8ef4afe4a886",
+  "meta:N2G-099": {
+    "q_audio": "./audio/N2G-099_q.mp3?v=167290ad",
+    "exp_audio": "./audio/N2G-099_exp.mp3?v=8ef4afe4",
+    "spoken_text": "外观暂且不论，功能性是迄今产品里最好的。 先把 A 搁在一边暂且不谈，眼下最要紧/最突出的是 B 接续：N + はともかく（として）。常用于评判：値段はともかく、味は最高だ（价格先放一边，味道绝了）"
+  },
+  "N2G-099-AUTO-20261223-03_q.mp3": "f81b976605b4",
+  "N2G-099-AUTO-20261223-03_exp.mp3": "b8ed2ccbd77b",
+  "meta:N2G-099-AUTO-20261223-03": {
+    "q_audio": "./audio/N2G-099-AUTO-20261223-03_q.mp3?v=f81b9766",
+    "exp_audio": "./audio/N2G-099-AUTO-20261223-03_exp.mp3?v=b8ed2ccb",
+    "spoken_text": "研发成本的问题暂且不论，这款新药显著提高了罕见病患者生存率的事实，应该得到高度评价。 语境是在进行价值评判，将次要的成本问题先搁置，重点强调新药带来的医学成就。 名词 + はともかく（として）。将 A 暂时排除在讨论范围外，重点讨论更有价值或更紧急的 B。"
   },
   "N2G-103_q.mp3": "60c57880165e",
   "N2G-103_exp.mp3": "839a8fb77cb2",
