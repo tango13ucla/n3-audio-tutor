@@ -1,6 +1,6 @@
 {
   "schema": "n3-tutor-prefs/3",
-  "generated_at": "2027-01-01T02:03-0800",
+  "generated_at": "2027-01-01T04:05-0800",
   "exam_date": "2027-07-04",
   "daily_load": {
     "2026-12-02": {
@@ -143,7 +143,7 @@
     "納得"
   ],
   "research_directives": {
-    "plan_date": "2026-12-31",
+    "plan_date": "2027-01-01",
     "priority_families": [
       "汉字读音与长短促音",
       "纯假名与拟态副词",
@@ -203,19 +203,6 @@
       {
         "mode": "full_encore",
         "story_ids": [
-          "uchi10_s2a_yamato_part1",
-          "uchi10_s2b_yamato_part2"
-        ],
-        "short_tab": "黑猫宅急便",
-        "title": "开张第一天全国只接到十一个包裹：小仓昌男怎么靠黑猫宅急便改写日本生活",
-        "last_aired": "2026-12-28",
-        "status": "unheard",
-        "encore_score": 156,
-        "reason_zh": "12/28 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
           "uchi10_s3a_nintendo_part1",
           "uchi10_s3b_nintendo_part2"
         ],
@@ -223,8 +210,34 @@
         "title": "京都百年花札老店怎么成了游戏霸主：山内溥一万四千八百日元的生死赌注",
         "last_aired": "2026-12-29",
         "status": "unheard",
-        "encore_score": 154,
+        "encore_score": 156,
         "reason_zh": "12/29 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi10_s2a_yamato_part1",
+          "uchi10_s2b_yamato_part2"
+        ],
+        "short_tab": "黑猫宅急便",
+        "title": "开张第一天全国只接到十一个包裹：小仓昌男怎么靠黑猫宅急便改写日本生活",
+        "last_aired": "2026-12-28",
+        "status": "unheard",
+        "encore_score": 154,
+        "reason_zh": "12/28 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi11_s2a_oilshock_part1",
+          "uchi11_s2b_oilshock_part2"
+        ],
+        "short_tab": "卫生纸骚动",
+        "title": "一条传言买空全国超市：1973 石油危机大阪主妇抢购卫生纸的真实一夜",
+        "last_aired": "2026-12-31",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "12/31 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -236,7 +249,7 @@
         "title": "天津没有天津饭：一场舌尖上的‘冒名顶替’案",
         "last_aired": "2026-12-26",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/26 没播到这节，高口碑专题值得完整返场"
       },
       {
@@ -249,21 +262,8 @@
         "title": "萝卜地里的地产奇迹：私铁老头如何拯救三千万人的大堵车",
         "last_aired": "2026-12-27",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 150,
         "reason_zh": "12/27 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "n2_auto_20261224_1",
-          "n2_auto_20261224_2"
-        ],
-        "short_tab": "雪国推土机",
-        "title": "从大雪乡到首相府：田中角荣的权力与雪国挽歌",
-        "last_aired": "2026-12-24",
-        "status": "unheard",
-        "encore_score": 146,
-        "reason_zh": "12/24 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "listening_taste": {
@@ -279,6 +279,6 @@
       ],
       "skipped_topics": []
     },
-    "updated_at_pt": "2027-01-01T02:03-0800"
+    "updated_at_pt": "2027-01-01T04:08-0800"
   }
 }

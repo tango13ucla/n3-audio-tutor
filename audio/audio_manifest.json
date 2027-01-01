@@ -4048,7 +4048,9 @@
     "団結": "./audio/words/w_8c5b5dcff9.mp3",
     "削るばかりか": "./audio/words/w_cdd87cba96.mp3",
     "削ったばかり": "./audio/words/w_7702dbda6a.mp3",
-    "削るばかりに": "./audio/words/w_6135e76675.mp3"
+    "削るばかりに": "./audio/words/w_6135e76675.mp3",
+    "なおさら": "./audio/words/w_23f5fca637.mp3",
+    "に先立って": "./audio/words/w_3b79cdd57c.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -11280,6 +11282,56 @@
       "word": "./audio/words/vc_7810a8bc78_word.mp3?v=d4151ea3",
       "clean": "./audio/words/vc_7810a8bc78_word.mp3?v=d4151ea3",
       "ask": "./audio/words/vc_7810a8bc78_ask.mp3?v=feda6bf4"
+    },
+    "範囲": {
+      "front": "",
+      "rev": "./audio/words/vc_0d603e6d0a_word.mp3?v=fc921564",
+      "full": "./audio/words/vc_0d603e6d0a_word.mp3?v=fc921564",
+      "hook": "./audio/words/vc_0d603e6d0a_hook.mp3?v=e356b650",
+      "phrase": "./audio/words/vc_0d603e6d0a_word.mp3?v=fc921564",
+      "word": "./audio/words/vc_0d603e6d0a_word.mp3?v=fc921564",
+      "clean": "./audio/words/vc_0d603e6d0a_word.mp3?v=fc921564",
+      "ask": "./audio/words/vc_0d603e6d0a_ask.mp3?v=76f40c4a"
+    },
+    "感想": {
+      "front": "",
+      "rev": "./audio/words/vc_dcc23a4141_word.mp3?v=6a9eea4d",
+      "full": "./audio/words/vc_dcc23a4141_word.mp3?v=6a9eea4d",
+      "hook": "./audio/words/vc_dcc23a4141_hook.mp3?v=8ed82711",
+      "phrase": "./audio/words/vc_dcc23a4141_word.mp3?v=6a9eea4d",
+      "word": "./audio/words/vc_dcc23a4141_word.mp3?v=6a9eea4d",
+      "clean": "./audio/words/vc_dcc23a4141_word.mp3?v=6a9eea4d",
+      "ask": "./audio/words/vc_dcc23a4141_ask.mp3?v=0f5b94e9"
+    },
+    "冷たい": {
+      "front": "",
+      "rev": "./audio/words/vc_391c95870c_rev.mp3?v=ab19ef4b",
+      "full": "./audio/words/vc_391c95870c_rev.mp3?v=ab19ef4b",
+      "hook": "./audio/words/vc_391c95870c_hook.mp3?v=a40b0aec",
+      "phrase": "./audio/words/vc_391c95870c_phrase.mp3?v=bf96540a",
+      "word": "./audio/words/vc_391c95870c_word.mp3?v=120b0135",
+      "clean": "./audio/words/vc_391c95870c_clean.mp3?v=0f60c8d3",
+      "ask": "./audio/words/vc_391c95870c_ask.mp3?v=2889ba7d"
+    },
+    "返す": {
+      "front": "",
+      "rev": "./audio/words/vc_b44ca32c4d_rev.mp3?v=4d9ed4aa",
+      "full": "./audio/words/vc_b44ca32c4d_rev.mp3?v=4d9ed4aa",
+      "hook": "./audio/words/vc_b44ca32c4d_hook.mp3?v=cd420ecb",
+      "phrase": "./audio/words/vc_b44ca32c4d_phrase.mp3?v=a7b4f34b",
+      "word": "./audio/words/vc_b44ca32c4d_word.mp3?v=d39d4cf8",
+      "clean": "./audio/words/vc_b44ca32c4d_clean.mp3?v=2d2f338a",
+      "ask": "./audio/words/vc_b44ca32c4d_ask.mp3?v=91dcce1c"
+    },
+    "なおさら": {
+      "front": "./audio/words/vc_23f5fca637_word.mp3?v=e58c09a3",
+      "rev": "./audio/words/vc_23f5fca637_rev.mp3?v=463151f5",
+      "full": "./audio/words/vc_23f5fca637_rev.mp3?v=463151f5",
+      "hook": "./audio/words/vc_23f5fca637_hook.mp3?v=39fe317b",
+      "phrase": "./audio/words/vc_23f5fca637_phrase.mp3?v=d3aa14b1",
+      "word": "./audio/words/vc_23f5fca637_word.mp3?v=e58c09a3",
+      "clean": "./audio/words/vc_23f5fca637_clean.mp3?v=3f69aa72",
+      "ask": "./audio/words/vc_23f5fca637_ask.mp3?v=6bbc5c24"
     }
   },
   "vocab_card_hashes": {
@@ -15250,7 +15302,31 @@
     "vc_2504f9b082_ask.mp3": "76c3e7123c",
     "vc_7810a8bc78_word.mp3": "d4151ea34e",
     "vc_7810a8bc78_hook.mp3": "ccad79bac5",
-    "vc_7810a8bc78_ask.mp3": "feda6bf407"
+    "vc_7810a8bc78_ask.mp3": "feda6bf407",
+    "vc_0d603e6d0a_word.mp3": "fc9215642c",
+    "vc_0d603e6d0a_hook.mp3": "e356b65037",
+    "vc_0d603e6d0a_ask.mp3": "76f40c4aa5",
+    "vc_dcc23a4141_word.mp3": "6a9eea4d34",
+    "vc_dcc23a4141_hook.mp3": "8ed8271137",
+    "vc_dcc23a4141_ask.mp3": "0f5b94e910",
+    "vc_391c95870c_rev.mp3": "ab19ef4b1e",
+    "vc_391c95870c_hook.mp3": "a40b0aec77",
+    "vc_391c95870c_phrase.mp3": "bf96540a6e",
+    "vc_391c95870c_word.mp3": "120b0135be",
+    "vc_391c95870c_clean.mp3": "0f60c8d33f",
+    "vc_391c95870c_ask.mp3": "2889ba7dd7",
+    "vc_b44ca32c4d_rev.mp3": "4d9ed4aac3",
+    "vc_b44ca32c4d_hook.mp3": "cd420ecb1a",
+    "vc_b44ca32c4d_phrase.mp3": "a7b4f34b94",
+    "vc_b44ca32c4d_word.mp3": "d39d4cf871",
+    "vc_b44ca32c4d_clean.mp3": "2d2f338a8e",
+    "vc_b44ca32c4d_ask.mp3": "91dcce1c9a",
+    "vc_23f5fca637_rev.mp3": "463151f5f4",
+    "vc_23f5fca637_hook.mp3": "39fe317b59",
+    "vc_23f5fca637_phrase.mp3": "d3aa14b122",
+    "vc_23f5fca637_word.mp3": "e58c09a353",
+    "vc_23f5fca637_clean.mp3": "3f69aa7270",
+    "vc_23f5fca637_ask.mp3": "6bbc5c2487"
   },
   "ga_cards": {
     "G-001": {
@@ -33396,6 +33472,20 @@
     "exp_audio": "./audio/N2G-075C_exp.mp3?v=659fe158",
     "spoken_text": "虽说数字化让业务效率提高了，不过最终把关果然还是离不开人的眼睛。 先承认数字化提效，再用「とはいうものの」点破「终审依然离不开人工把关」。 「とはいうものの」极擅长在议论文与商业分析里做客观反面补充。"
   },
+  "N2G-076_q.mp3": "53a749155733",
+  "N2G-076_exp.mp3": "7c199c9848f0",
+  "meta:N2G-076": {
+    "q_audio": "./audio/N2G-076_q.mp3?v=53a74915",
+    "exp_audio": "./audio/N2G-076_exp.mp3?v=7c199c98",
+    "spoken_text": "听完解释懂是懂了，但还用不顺手。 先勉强承认一件事（做是做了/懂是懂了），紧接着转折说出不足 接续：普通形 + ことは + 同一词 + が。口语书面双高频：高いことは高いが、品質は確かだ"
+  },
+  "N2G-076-AUTO-20261223-01_q.mp3": "037f52c6e640",
+  "N2G-076-AUTO-20261223-01_exp.mp3": "f7b55b994b48",
+  "meta:N2G-076-AUTO-20261223-01": {
+    "q_audio": "./audio/N2G-076-AUTO-20261223-01_q.mp3?v=037f52c6",
+    "exp_audio": "./audio/N2G-076-AUTO-20261223-01_exp.mp3?v=f7b55b99",
+    "spoken_text": "董事会提议的新业务计划，虽然确实可以预见收益，但初期投资的回收需要十年以上，这一点成了瓶颈。 语境先承认计划有收益这一事实，随后用转折引出回收期太长这一负面评价，符合该语法勉强承认前项但强调后项不足的用法。 动词或形容词普通形+ことは+同一动词或形容词+が/けれど，用于折中评价，注意前后必须重复同一个词。"
+  },
   "N2G-077_q.mp3": "1afb38cf80f4",
   "N2G-077_exp.mp3": "623fb8c9f397",
   "meta:N2G-077": {
@@ -33606,6 +33696,20 @@
     "exp_audio": "./audio/N2G-099-AUTO-20261223-03_exp.mp3?v=b8ed2ccb",
     "spoken_text": "研发成本的问题暂且不论，这款新药显著提高了罕见病患者生存率的事实，应该得到高度评价。 语境是在进行价值评判，将次要的成本问题先搁置，重点强调新药带来的医学成就。 名词 + はともかく（として）。将 A 暂时排除在讨论范围外，重点讨论更有价值或更紧急的 B。"
   },
+  "N2G-101_q.mp3": "7771cfb537bc",
+  "N2G-101_exp.mp3": "c0cb0ecbee3e",
+  "meta:N2G-101": {
+    "q_audio": "./audio/N2G-101_q.mp3?v=7771cfb5",
+    "exp_audio": "./audio/N2G-101_exp.mp3?v=c0cb0ecb",
+    "spoken_text": "通过共同的爱好，结交了跨越年龄差的朋友。 ① 通过某媒介/渠道/中间人；② 贯穿整个时间段（一年を通じて） 接续：N + を通じて / を通して。注意区分：表「一整年/终生」通常用 を通じて；媒介两者通用"
+  },
+  "N2G-101-AUTO-20261223-02_q.mp3": "b301f324d59d",
+  "N2G-101-AUTO-20261223-02_exp.mp3": "ab65fd450e2a",
+  "meta:N2G-101-AUTO-20261223-02": {
+    "q_audio": "./audio/N2G-101-AUTO-20261223-02_q.mp3?v=b301f324",
+    "exp_audio": "./audio/N2G-101-AUTO-20261223-02_exp.mp3?v=ab65fd45",
+    "spoken_text": "在这个特别自然保护区，一年四季都在持续进行濒危物种的生态调查，积累了宝贵的学术数据。 语境强调在一年这一完整的时间跨度内不间断地进行调查，使用表贯穿全过程的用法最为地道。 体言+を通じて/を通して，既可表示以某物为中介，也可表示在整个时间或空间范围内贯穿始终。"
+  },
   "N2G-103_q.mp3": "60c57880165e",
   "N2G-103_exp.mp3": "839a8fb77cb2",
   "meta:N2G-103": {
@@ -33626,6 +33730,20 @@
     "q_audio": "./audio/N2G-114_q.mp3?v=9348c183",
     "exp_audio": "./audio/N2G-114_exp.mp3?v=42b6bae7",
     "spoken_text": "和十年前相比，无现金支付一下子普及开了。 拿两者放一起比（书面常省略 て 直接用 に比べ） 接续：N + に比べ（て）。与 〜に比べて 相对的极端强调是下面的 〜どころの騒ぎではない"
+  },
+  "N2G-123_q.mp3": "895808b22c98",
+  "N2G-123_exp.mp3": "c3696da2f022",
+  "meta:N2G-123": {
+    "q_audio": "./audio/N2G-123_q.mp3?v=895808b2",
+    "exp_audio": "./audio/N2G-123_exp.mp3?v=c3696da2",
+    "spoken_text": "第一次写的日语报告，满纸都是批改的红笔。 满眼全是不想要的脏乱差或麻烦（满是错字、满身是泥、满是伤痕） 接续：N + だらけ。带强烈嫌弃/负面感，绝不用于好东西（不能说 笑顔だらけ）"
+  },
+  "N2G-123-AUTO-20261224-01_q.mp3": "d90a422e052c",
+  "N2G-123-AUTO-20261224-01_exp.mp3": "727828b0552d",
+  "meta:N2G-123-AUTO-20261224-01": {
+    "q_audio": "./audio/N2G-123-AUTO-20261224-01_q.mp3?v=d90a422e",
+    "exp_audio": "./audio/N2G-123-AUTO-20261224-01_exp.mp3?v=727828b0",
+    "spoken_text": "对长期搁置的核心系统进行详细检查后发现，到处都是安全漏洞。 系统漏洞是典型的令人头疼的负面事物，只有だらけ能体现这种满目疮痍的负面感。 接续为名词加だらけ，用于表达满是不好的东西，与表示总体的ずくめ有褒贬之分。"
   },
   "done.mp3": "94a98c1616ad"
 }

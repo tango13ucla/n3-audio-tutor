@@ -208,7 +208,12 @@
       "uchi11_s2a_oilshock_part1",
       "uchi11_s2b_oilshock_part2",
       "uchi11_s4_world_global_health"
+    ],
+    "2027-01-01": [
+      "live_nhk_news_2027-01-01",
+      "uchi11_s3a_tokyotower_part1",
+      "uchi11_s3b_tokyotower_part2"
     ]
   },
-  "last_date": "2026-12-31"
+  "last_date": "2027-01-01"
 }
