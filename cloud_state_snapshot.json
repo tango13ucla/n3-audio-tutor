@@ -7714,6 +7714,19 @@
       "retestAt": {},
       "learning": {},
       "sched": {}
+    },
+    "2027-01-02": {
+      "resetAt": 0,
+      "radioMaxSec": 0,
+      "radioPos": [
+        0,
+        0
+      ],
+      "radioSig": "",
+      "greenAt": {},
+      "retestAt": {},
+      "learning": {},
+      "sched": {}
     }
   },
   "masteryOverrides": {

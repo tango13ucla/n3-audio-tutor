@@ -2966,5 +2966,61 @@
     "onyomi_rule": "和语递进副词",
     "twin": "いっそう",
     "mnemonic": "本来なお已经如此，さら上添花再加一层，表示程度比之前更加厉害。"
+  },
+  {
+    "word": "追い越す",
+    "kana": "おいこす",
+    "track": "hard_bone",
+    "family": "追越",
+    "zh": "赶超",
+    "chunk_ja": "前の車を追い越す",
+    "chunk_zh": "超过前面的车",
+    "trap_hl": "おいこす",
+    "trap_tag": "复合动词",
+    "onyomi_rule": "训读复合",
+    "twin": "追い付く",
+    "mnemonic": "おう追赶后こす越过去"
+  },
+  {
+    "word": "確率",
+    "kana": "かくりつ",
+    "track": "fast_screen",
+    "family": "確",
+    "zh": "概率、几率",
+    "chunk_ja": "確率",
+    "chunk_zh": "概率",
+    "trap_hl": "りつ",
+    "trap_tag": "规律音读",
+    "onyomi_rule": "古入声字尾变く与つ",
+    "twin": "効率",
+    "mnemonic": "确(かく)定范围后立(りつ)下数字，算出某件事发生的真正几率。"
+  },
+  {
+    "word": "物騒",
+    "kana": "ぶっそう",
+    "track": "reading_trap",
+    "family": "物",
+    "zh": "治安不佳、危险",
+    "chunk_ja": "物騒",
+    "chunk_zh": "不安宁",
+    "trap_hl": "ぶっ",
+    "trap_tag": "促音与中日异义",
+    "onyomi_rule": "",
+    "twin": "騒音",
+    "mnemonic": "东西没乱喊乱叫，而是突然蹦(ぶっ)出噪(そう)音让人心里发毛觉得不安全。"
+  },
+  {
+    "word": "取得",
+    "kana": "しゅとく",
+    "track": "reading_trap",
+    "family": "取",
+    "zh": "取得、获得",
+    "chunk_ja": "取得",
+    "chunk_zh": "取得获得",
+    "trap_hl": "しゅ",
+    "trap_tag": "短音陷阱",
+    "onyomi_rule": "",
+    "twin": "収入",
+    "mnemonic": "手(しゅ)短促一抓就把东西得(とく)到手，可别把抓的动作拖长了。"
   }
 ]

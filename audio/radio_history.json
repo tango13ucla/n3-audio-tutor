@@ -213,7 +213,13 @@
       "live_nhk_news_2027-01-01",
       "uchi11_s3a_tokyotower_part1",
       "uchi11_s3b_tokyotower_part2"
+    ],
+    "2027-01-02": [
+      "live_nhk_news_2027-01-02",
+      "n2_auto_20270102_1",
+      "n2_auto_20270102_2",
+      "n2_world_auto_20270102"
     ]
   },
-  "last_date": "2027-01-01"
+  "last_date": "2027-01-02"
 }

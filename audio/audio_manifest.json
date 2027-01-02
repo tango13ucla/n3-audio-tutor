@@ -4050,7 +4050,18 @@
     "削ったばかり": "./audio/words/w_7702dbda6a.mp3",
     "削るばかりに": "./audio/words/w_6135e76675.mp3",
     "なおさら": "./audio/words/w_23f5fca637.mp3",
-    "に先立って": "./audio/words/w_3b79cdd57c.mp3"
+    "に先立って": "./audio/words/w_3b79cdd57c.mp3",
+    "追い越す": "./audio/words/w_ca8b9cdb37.mp3",
+    "泥まみれ": "./audio/words/w_891042724a.mp3",
+    "泥ずくめ": "./audio/words/w_dcc2be2eed.mp3",
+    "させてございます": "./audio/words/w_f6cf69ef23.mp3",
+    "させられます": "./audio/words/w_a38ad2d60b.mp3",
+    "確率": "./audio/words/w_f65bcf6294.mp3",
+    "泥ばかり": "./audio/words/w_4855b9d7a8.mp3",
+    "泥だらけ": "./audio/words/w_3d6ccaf3b0.mp3",
+    "させ申し上げます": "./audio/words/w_2913adae9f.mp3",
+    "物騒": "./audio/words/w_d591a36e4d.mp3",
+    "取得": "./audio/words/w_b36d9ab226.mp3"
   },
   "vocab_cards": {
     "書類": {
@@ -11332,6 +11343,46 @@
       "word": "./audio/words/vc_23f5fca637_word.mp3?v=e58c09a3",
       "clean": "./audio/words/vc_23f5fca637_clean.mp3?v=3f69aa72",
       "ask": "./audio/words/vc_23f5fca637_ask.mp3?v=6bbc5c24"
+    },
+    "追い越す": {
+      "front": "",
+      "rev": "./audio/words/vc_18be8d2cf2_rev.mp3?v=9d1c172f",
+      "full": "./audio/words/vc_18be8d2cf2_rev.mp3?v=9d1c172f",
+      "hook": "./audio/words/vc_18be8d2cf2_hook.mp3?v=145fc305",
+      "phrase": "./audio/words/vc_18be8d2cf2_phrase.mp3?v=4bad1016",
+      "word": "./audio/words/vc_18be8d2cf2_word.mp3?v=59a5c27e",
+      "clean": "./audio/words/vc_18be8d2cf2_clean.mp3?v=0f9abad0",
+      "ask": "./audio/words/vc_18be8d2cf2_ask.mp3?v=1a5715b6"
+    },
+    "確率": {
+      "front": "",
+      "rev": "./audio/words/vc_67ce8cd31b_word.mp3?v=d1e8a6c2",
+      "full": "./audio/words/vc_67ce8cd31b_word.mp3?v=d1e8a6c2",
+      "hook": "./audio/words/vc_67ce8cd31b_hook.mp3?v=b55279d5",
+      "phrase": "./audio/words/vc_67ce8cd31b_word.mp3?v=d1e8a6c2",
+      "word": "./audio/words/vc_67ce8cd31b_word.mp3?v=d1e8a6c2",
+      "clean": "./audio/words/vc_67ce8cd31b_word.mp3?v=d1e8a6c2",
+      "ask": "./audio/words/vc_67ce8cd31b_ask.mp3?v=9d6abf9c"
+    },
+    "物騒": {
+      "front": "",
+      "rev": "./audio/words/vc_f8720184f5_rev.mp3?v=facd88b6",
+      "full": "./audio/words/vc_f8720184f5_rev.mp3?v=facd88b6",
+      "hook": "./audio/words/vc_f8720184f5_hook.mp3?v=137faffe",
+      "phrase": "./audio/words/vc_f8720184f5_phrase.mp3?v=a4e4f754",
+      "word": "./audio/words/vc_f8720184f5_word.mp3?v=737ac59d",
+      "clean": "./audio/words/vc_f8720184f5_clean.mp3?v=7300dc86",
+      "ask": "./audio/words/vc_f8720184f5_ask.mp3?v=1bd41ded"
+    },
+    "取得": {
+      "front": "",
+      "rev": "./audio/words/vc_03ecfee0d0_rev.mp3?v=023ef5a9",
+      "full": "./audio/words/vc_03ecfee0d0_rev.mp3?v=023ef5a9",
+      "hook": "./audio/words/vc_03ecfee0d0_hook.mp3?v=883d3d30",
+      "phrase": "./audio/words/vc_03ecfee0d0_phrase.mp3?v=f08ae5e2",
+      "word": "./audio/words/vc_03ecfee0d0_word.mp3?v=692c1dc6",
+      "clean": "./audio/words/vc_03ecfee0d0_clean.mp3?v=a7fb88b5",
+      "ask": "./audio/words/vc_03ecfee0d0_ask.mp3?v=9e3f9788"
     }
   },
   "vocab_card_hashes": {
@@ -15326,7 +15377,28 @@
     "vc_23f5fca637_phrase.mp3": "d3aa14b122",
     "vc_23f5fca637_word.mp3": "e58c09a353",
     "vc_23f5fca637_clean.mp3": "3f69aa7270",
-    "vc_23f5fca637_ask.mp3": "6bbc5c2487"
+    "vc_23f5fca637_ask.mp3": "6bbc5c2487",
+    "vc_18be8d2cf2_rev.mp3": "9d1c172f56",
+    "vc_18be8d2cf2_hook.mp3": "145fc30536",
+    "vc_18be8d2cf2_phrase.mp3": "4bad10162e",
+    "vc_18be8d2cf2_word.mp3": "59a5c27e3b",
+    "vc_18be8d2cf2_clean.mp3": "0f9abad02f",
+    "vc_18be8d2cf2_ask.mp3": "1a5715b6ea",
+    "vc_67ce8cd31b_word.mp3": "d1e8a6c27e",
+    "vc_67ce8cd31b_hook.mp3": "b55279d534",
+    "vc_67ce8cd31b_ask.mp3": "9d6abf9c36",
+    "vc_f8720184f5_rev.mp3": "facd88b64a",
+    "vc_f8720184f5_hook.mp3": "137faffe7f",
+    "vc_f8720184f5_phrase.mp3": "a4e4f75446",
+    "vc_f8720184f5_word.mp3": "737ac59d07",
+    "vc_f8720184f5_clean.mp3": "7300dc86bb",
+    "vc_f8720184f5_ask.mp3": "1bd41dedcf",
+    "vc_03ecfee0d0_rev.mp3": "023ef5a91c",
+    "vc_03ecfee0d0_hook.mp3": "883d3d30fd",
+    "vc_03ecfee0d0_phrase.mp3": "f08ae5e247",
+    "vc_03ecfee0d0_word.mp3": "692c1dc6c7",
+    "vc_03ecfee0d0_clean.mp3": "a7fb88b561",
+    "vc_03ecfee0d0_ask.mp3": "9e3f978816"
   },
   "ga_cards": {
     "G-001": {
@@ -33521,6 +33593,20 @@
     "exp_audio": "./audio/N2G-078-AUTO-20261210-03_exp.mp3?v=ef248c6d",
     "spoken_text": "那家新兴企业的股价刚觉得还在连日创下新高，转眼间就因为丑闻报道而暴跌了。 前后的股价表现发生了极速且令人意外的逆转，且描述对象是客观的股价，完美符合该语法的惊愕感。 动词た形 + かと思うと。表示前一个动作或状态刚发生，紧接着就发生了反差极大的另一件事。"
   },
+  "N2G-079_q.mp3": "da42241e0085",
+  "N2G-079_exp.mp3": "49562da0f29c",
+  "meta:N2G-079": {
+    "q_audio": "./audio/N2G-079_q.mp3?v=da42241e",
+    "exp_audio": "./audio/N2G-079_exp.mp3?v=49562da0",
+    "spoken_text": "下课铃刚响甚至还没响完，学生们就冲出去了。 A 几乎还没来得及彻底结束，B 就迫不及待紧贴着发生了 接续：V辞书形/た形 + か + Vない形 + かのうちに。画面感极紧迫：ベルが鳴るか鳴らないかのうちに"
+  },
+  "N2G-079-AUTO-20261224-02_q.mp3": "80d23c70d897",
+  "N2G-079-AUTO-20261224-02_exp.mp3": "d4f412dd548d",
+  "meta:N2G-079-AUTO-20261224-02": {
+    "q_audio": "./audio/N2G-079-AUTO-20261224-02_q.mp3?v=80d23c70",
+    "exp_audio": "./audio/N2G-079-AUTO-20261224-02_exp.mp3?v=d4f412dd",
+    "spoken_text": "急救员刚一到达现场，失去意识的患者就微微睁开了眼睛。 描述急救人员刚到场病人就睁眼的瞬间紧迫感，强调前后动作几乎重合发生。 接续为动词原形或た形加か加该动词否定形加かのうちに，描述极短时间内的接连动作。"
+  },
   "N2G-080_q.mp3": "5f9d581521b3",
   "N2G-080_exp.mp3": "0ecf7cde1cc9",
   "meta:N2G-080": {
@@ -33534,6 +33620,20 @@
     "q_audio": "./audio/N2G-080-AUTO-20261210-01_q.mp3?v=081a6977",
     "exp_audio": "./audio/N2G-080-AUTO-20261210-01_exp.mp3?v=d20b220c",
     "spoken_text": "在药物研发领域，如果不通过临床试验确认长期的副作用，就无法获得当局的大规模生产销售许可。 本题强调确认副作用是获得许可的绝对前提条件，后项使用否定表达表示结果无法达成，完美契合该语法逻辑。 Vて形 + からでないと，后项多接否定、困难或不可能的表达，强调前项是后项成立的硬性门槛。"
+  },
+  "N2G-081_q.mp3": "d5accf044c3a",
+  "N2G-081_exp.mp3": "64bedc5feeaf",
+  "meta:N2G-081": {
+    "q_audio": "./audio/N2G-081_q.mp3?v=d5accf04",
+    "exp_audio": "./audio/N2G-081_exp.mp3?v=64bedc5f",
+    "spoken_text": "趁着还没忘，赶紧把想到的点子记下来吧。 趁着坏变化还没来之前赶紧把事办了（趁还没忘/趁天还没黑） 接续：Vない形 + うちに。vs N3 〜うちに（趁热/在期间）；ないうちに 强调「抢在变糟之前」"
+  },
+  "N2G-081-AUTO-20261224-01_q.mp3": "1983fd69e8a7",
+  "N2G-081-AUTO-20261224-01_exp.mp3": "863da9e73f8f",
+  "meta:N2G-081-AUTO-20261224-01": {
+    "q_audio": "./audio/N2G-081-AUTO-20261224-01_q.mp3?v=1983fd69",
+    "exp_audio": "./audio/N2G-081-AUTO-20261224-01_exp.mp3?v=863da9e7",
+    "spoken_text": "趁着网络攻击造成的损害还没进一步恶化、重要数据还没完全丢失之前，赶紧把同步备份到备用云端服务器上吧。 语境强调在数据丢失这一无法挽回的恶果发生之前，抓紧时间采取补救措施，最契合该语法的紧迫感 动词ない形接うちに，表示趁着某种负面状态尚未出现或恶化之前，赶紧做某事以防万一"
   },
   "N2G-082_q.mp3": "f86279b2d42d",
   "N2G-082_exp.mp3": "4fc879dfb5cd",
@@ -33723,6 +33823,20 @@
     "q_audio": "./audio/N2G-103-AUTO-20261211-03_q.mp3?v=96f6fd57",
     "exp_audio": "./audio/N2G-103-AUTO-20261211-03_exp.mp3?v=472e5fb7",
     "spoken_text": "从观测到的地壳变动和震源深度来看，今后几天仍有持续发生同等规模余震的可能。 句意是根据观测到的地壳变动和震源深度来推断未来几天仍有余震风险，からすると专门用于凭客观迹象或数据做判断。 接续为名词加からすると（からすれば），既可表示站在某人立场来看，也可表示从线索迹象推断；孪生词にとって强调对某方的利害影响，不用于凭数据推测。"
+  },
+  "N2G-106_q.mp3": "ffbf80a7543f",
+  "N2G-106_exp.mp3": "833b3ee09f65",
+  "meta:N2G-106": {
+    "q_audio": "./audio/N2G-106_q.mp3?v=ffbf80a7",
+    "exp_audio": "./audio/N2G-106_exp.mp3?v=833b3ee0",
+    "spoken_text": "从成本角度来说，这个方案更现实。 单从某个维度（成本/实力/性格）来说的话 接续：N + からいうと（からいえば・からいって）。常用于分维度评价：今の実力からいえば、十分合格圏内だ"
+  },
+  "N2G-106-AUTO-20261224-03_q.mp3": "1c35bc31c7fb",
+  "N2G-106-AUTO-20261224-03_exp.mp3": "133b31e75ab8",
+  "meta:N2G-106-AUTO-20261224-03": {
+    "q_audio": "./audio/N2G-106-AUTO-20261224-03_q.mp3?v=1c35bc31",
+    "exp_audio": "./audio/N2G-106-AUTO-20261224-03_exp.mp3?v=133b31e7",
+    "spoken_text": "最新款的性能无可挑剔，但从向普通家庭普及的可能性来看，定价太高了。 专门从普及的可能性这一个特定维度来评价价格的高低，符合该语法的分维度评价用法。 接续为名词加からいうと，常用于从某一立场或角度出发对事物进行判断或评价。"
   },
   "N2G-114_q.mp3": "9348c18360c1",
   "N2G-114_exp.mp3": "42b6bae7403b",
