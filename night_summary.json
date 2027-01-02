@@ -1,7 +1,7 @@
 {
-  "closed_study_day": "2026-12-31",
+  "closed_study_day": "2027-01-01",
   "phase": "n2_climb",
-  "summarized_at_pt": "2027-01-01T04:05:33-08:00",
+  "summarized_at_pt": "2027-01-02T02:02:02-08:00",
   "day_events_count": 0,
   "missed_or_unsure_points": [
     "行く",
@@ -189,9 +189,23 @@
   "leech_words": [
     {
       "word": "こっそり",
-      "wrong": 131,
-      "seen": 264,
+      "wrong": 152,
+      "seen": 306,
       "err_pct": 50,
+      "status": "red"
+    },
+    {
+      "word": "はっきり",
+      "wrong": 100,
+      "seen": 252,
+      "err_pct": 40,
+      "status": "red"
+    },
+    {
+      "word": "内緒",
+      "wrong": 98,
+      "seen": 194,
+      "err_pct": 51,
       "status": "red"
     },
     {
@@ -199,20 +213,6 @@
       "wrong": 91,
       "seen": 98,
       "err_pct": 93,
-      "status": "red"
-    },
-    {
-      "word": "はっきり",
-      "wrong": 86,
-      "seen": 217,
-      "err_pct": 40,
-      "status": "red"
-    },
-    {
-      "word": "内緒",
-      "wrong": 84,
-      "seen": 166,
-      "err_pct": 51,
       "status": "red"
     },
     {
@@ -231,101 +231,101 @@
     },
     {
       "word": "余る",
-      "wrong": 49,
-      "seen": 97,
-      "err_pct": 51,
-      "status": "red"
-    },
-    {
-      "word": "象徴",
-      "wrong": 48,
-      "seen": 61,
-      "err_pct": 79,
+      "wrong": 56,
+      "seen": 111,
+      "err_pct": 50,
       "status": "red"
     },
     {
       "word": "ついてない",
-      "wrong": 48,
-      "seen": 62,
-      "err_pct": 77,
+      "wrong": 55,
+      "seen": 69,
+      "err_pct": 80,
       "status": "red"
     },
     {
       "word": "しゃがむ",
-      "wrong": 47,
-      "seen": 92,
+      "wrong": 54,
+      "seen": 106,
       "err_pct": 51,
       "status": "yellow"
+    },
+    {
+      "word": "うっとり",
+      "wrong": 52,
+      "seen": 109,
+      "err_pct": 48,
+      "status": "red"
     }
   ],
   "leech_points": [
     {
       "id": "G-125",
       "point": "〜てくれる／もらう",
-      "lapses": 228,
+      "lapses": 270,
       "d": 10.0,
       "status": "yellow"
     },
     {
       "id": "N3L-015",
       "point": "〜なきゃ",
-      "lapses": 190,
+      "lapses": 225,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "GX-07",
       "point": "〜ように言う",
-      "lapses": 115,
+      "lapses": 136,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "GX-06",
       "point": "〜にしたがって",
-      "lapses": 114,
+      "lapses": 135,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "GX-09",
       "point": "〜ことはない",
-      "lapses": 78,
+      "lapses": 92,
       "d": 10.0,
       "status": "orange"
     },
     {
       "id": "G-002",
       "point": "〜がちだ",
-      "lapses": 77,
+      "lapses": 91,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "G-027",
       "point": "〜にしては",
-      "lapses": 77,
+      "lapses": 91,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "G-132",
       "point": "〜めったに〜ない",
-      "lapses": 77,
+      "lapses": 91,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "N3L-087",
       "point": "「まず/先に/その前に」",
-      "lapses": 76,
+      "lapses": 90,
       "d": 10.0,
       "status": "red"
     },
     {
       "id": "N3L-007",
       "point": "〜といて",
-      "lapses": 76,
+      "lapses": 90,
       "d": 10.0,
       "status": "red"
     }
@@ -536,11 +536,11 @@
   ],
   "recent_radio_feedback": [],
   "listening_engagement": {
-    "updated_at_pt": "2027-01-01 04:05 PT",
+    "updated_at_pt": "2027-01-02 02:02 PT",
     "deep_chapters_7d": 0,
     "skimmed_chapters_7d": 0,
     "skipped_chapters_7d": 0,
-    "unheard_chapters_7d": 23,
+    "unheard_chapters_7d": 22,
     "real_listened_min_7d": 0.0,
     "encore_queue_top5": [
       {
@@ -553,21 +553,8 @@
         "title": "京都百年花札老店怎么成了游戏霸主：山内溥一万四千八百日元的生死赌注",
         "last_aired": "2026-12-29",
         "status": "unheard",
-        "encore_score": 156,
-        "reason_zh": "12/29 没播到这节，高口碑专题值得完整返场"
-      },
-      {
-        "mode": "full_encore",
-        "story_ids": [
-          "uchi10_s2a_yamato_part1",
-          "uchi10_s2b_yamato_part2"
-        ],
-        "short_tab": "黑猫宅急便",
-        "title": "开张第一天全国只接到十一个包裹：小仓昌男怎么靠黑猫宅急便改写日本生活",
-        "last_aired": "2026-12-28",
-        "status": "unheard",
         "encore_score": 154,
-        "reason_zh": "12/28 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/29 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
@@ -579,34 +566,46 @@
         "title": "一条传言买空全国超市：1973 石油危机大阪主妇抢购卫生纸的真实一夜",
         "last_aired": "2026-12-31",
         "status": "unheard",
-        "encore_score": 152,
+        "encore_score": 154,
         "reason_zh": "12/31 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "n2_auto_20261226_1",
-          "n2_auto_20261226_2"
+          "uchi10_s2a_yamato_part1",
+          "uchi10_s2b_yamato_part2"
         ],
-        "short_tab": "町中华传",
-        "title": "天津没有天津饭：一场舌尖上的‘冒名顶替’案",
-        "last_aired": "2026-12-26",
+        "short_tab": "黑猫宅急便",
+        "title": "开张第一天全国只接到十一个包裹：小仓昌男怎么靠黑猫宅急便改写日本生活",
+        "last_aired": "2026-12-28",
         "status": "unheard",
-        "encore_score": 150,
-        "reason_zh": "12/26 没播到这节，高口碑专题值得完整返场"
+        "encore_score": 152,
+        "reason_zh": "12/28 没播到这节，高口碑专题值得完整返场"
       },
       {
         "mode": "full_encore",
         "story_ids": [
-          "n2_auto_20261227_1",
-          "n2_auto_20261227_2"
+          "uchi11_s3a_tokyotower_part1",
+          "uchi11_s3b_tokyotower_part2"
         ],
-        "short_tab": "轨道荒诞",
-        "title": "萝卜地里的地产奇迹：私铁老头如何拯救三千万人的大堵车",
-        "last_aired": "2026-12-27",
+        "short_tab": "东京塔传奇",
+        "title": "比巴黎铁塔高却少用一半钢材：1958 东京塔与美军废坦克钢材的秘密",
+        "last_aired": "2027-01-01",
+        "status": "unheard",
+        "encore_score": 152,
+        "reason_zh": "01/01 没播到这节，高口碑专题值得完整返场"
+      },
+      {
+        "mode": "full_encore",
+        "story_ids": [
+          "uchi10_s4_world_ai_markets"
+        ],
+        "short_tab": "全球股市潮",
+        "title": "从日本看世界：纳斯达克单周蒸发四兆美元与 AI 巨震，美韩日散户的三种心跳",
+        "last_aired": "2026-12-30",
         "status": "unheard",
         "encore_score": 150,
-        "reason_zh": "12/27 没播到这节，高口碑专题值得完整返场"
+        "reason_zh": "12/30 没播到这节，高口碑专题值得完整返场"
       }
     ],
     "deep_favorites": [
